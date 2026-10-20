@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
 
 /// D-12: Moves is a filter chip, not a separate tab.
 class ActivityFilterChipRow extends StatelessWidget {
@@ -18,42 +18,27 @@ class ActivityFilterChipRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    Widget chip({required String label, required String? filterValue}) {
-      final isSelected = selectedFilter == filterValue;
-      return FilterChip(
-        label: Text(label),
-        selected: isSelected,
-        onSelected: (selected) =>
-            onFilterChanged(selected ? filterValue : null),
-        backgroundColor: isSelected ? colorScheme.primaryContainer : null,
-        labelStyle: isSelected ? TextStyle(color: colorScheme.primary) : null,
-        showCheckmark: false,
-      );
-    }
-
+    final chips = <(String, String?)>[
+      (l10n.activityFilterAll, null),
+      (l10n.activityFilterMoves, 'move'),
+      (l10n.activityFilterFieldChanges, 'field_change'),
+      (l10n.activityFilterConditionChanges, 'condition_change'),
+    ];
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          chip(label: l10n.activityFilterAll, filterValue: null),
-          const SizedBox(width: HoomiSpacing.sm),
-          chip(label: l10n.activityFilterMoves, filterValue: 'move'),
-          const SizedBox(width: HoomiSpacing.sm),
-          chip(
-            label: l10n.activityFilterFieldChanges,
-            filterValue: 'field_change',
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          chip(
-            label: l10n.activityFilterConditionChanges,
-            filterValue: 'condition_change',
-          ),
+          for (final (i, (label, value)) in chips.indexed) ...[
+            if (i > 0) const SizedBox(width: 8),
+            HChip(
+              label: label,
+              selected: selectedFilter == value,
+              // Tapping the selected chip again falls back to "All".
+              onTap: () =>
+                  onFilterChanged(selectedFilter == value ? null : value),
+            ),
+          ],
         ],
       ),
     );

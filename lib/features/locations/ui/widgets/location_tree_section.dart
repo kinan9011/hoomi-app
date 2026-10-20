@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/taxonomy_controller.dart';
@@ -108,7 +108,7 @@ class LocationTreeSection extends ConsumerWidget {
       );
     }
 
-    return HoomiCard(
+    return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -158,11 +158,10 @@ class _SearchResultRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     final node = match.node;
     return Material(
-      color: colors.surfaceAlt,
+      color: context.glass.field,
       borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       child: ListTile(
         shape: RoundedRectangleBorder(

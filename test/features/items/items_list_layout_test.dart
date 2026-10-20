@@ -11,6 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/conflict_record_store.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
+import 'package:hoomi_app/features/items/data/item_tab_permissions.dart';
 import 'package:hoomi_app/features/items/data/items_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -19,6 +21,7 @@ import 'package:hoomi_app/features/items/ui/conflict_review_sheet.dart';
 import 'package:hoomi_app/features/items/ui/items_list_screen.dart';
 import 'package:hoomi_app/features/items/ui/trash_bin_screen.dart';
 import 'package:hoomi_app/features/items/ui/widgets/items_filter_sheet.dart';
+import 'package:hoomi_app/features/items/ui/widgets/items_table_view.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
@@ -134,6 +137,11 @@ ItemsState _state({
   viewMode: viewMode,
 );
 
+// Bulk delete / bulk edit / add are gated on `items:*` permissions.
+final _allowAllItems = itemTabPermissionsProvider.overrideWith(
+  (ref, _) => (view: true, create: true, edit: true, delete: true),
+);
+
 const _narrowLocales = [
   MatrixLocale(Locale('de'), 2.0),
   MatrixLocale(Locale('ar'), 2.0),
@@ -187,6 +195,7 @@ Future<void> _pumpList(
       taxonomyControllerProvider.overrideWith(
         (ref) => _ScreenTaxonomyController(),
       ),
+      _allowAllItems,
     ],
     width: 320,
     height: 640,
@@ -260,7 +269,7 @@ void main() {
         locale,
       );
       expect(tester.takeException(), isNull);
-      _expectSaneLabel(tester, l10n.itemsShownCount(3, 10), reason: '$locale');
+      _expectSaneLabel(tester, l10n.itemsListShown(3), reason: '$locale');
       _expectSaneLabel(tester, l10n.itemsListArchivedChip, reason: '$locale');
       // Filter badge shows the count of active facets.
       expect(find.text('4'), findsOneWidget);
@@ -271,10 +280,10 @@ void main() {
       await _pumpList(tester, _state(selected: const {'item-1'}), locale);
       expect(tester.takeException(), isNull);
       for (final label in [
-        l10n.itemsClearSelection,
+        l10n.commonClear,
         l10n.itemsListSelectAll,
         l10n.itemsListBulkDelete,
-        l10n.itemsBulkChooseAction,
+        l10n.itemsListBulkEdit,
       ]) {
         _expectSaneLabel(tester, label, reason: '$locale');
       }
@@ -295,15 +304,25 @@ void main() {
     });
 
     testWidgets('table view at 320dp $locale', (tester) async {
-      await _pumpList(
+      // The list screen shows rows below 600 px even with table mode
+      // persisted, so the narrow table is pumped on its own.
+      await _pumpInApp(
         tester,
-        _state(viewMode: ItemsViewMode.table, selected: const {'item-2'}),
+        Scaffold(
+          body: SingleChildScrollView(
+            child: ItemsTableView(
+              items: _items,
+              sort: ItemsSort.newest,
+              onSort: (_) {},
+              onRowTap: (_) {},
+              selectedItemIds: const {'item-2'},
+              onToggleSelection: (_) {},
+              onSelectAll: (_) {},
+            ),
+          ),
+        ),
         locale,
       );
-      expect(tester.takeException(), isNull);
-      // The table sliver starts below the 2x-text header; bring it in.
-      await tester.drag(find.byType(CustomScrollView), const Offset(0, -500));
-      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       // Controlled selection: the selected row's checkbox is ticked.
       final checked = tester
@@ -391,8 +410,11 @@ void main() {
         overrides: [itemsRepositoryProvider.overrideWithValue(repository)],
       );
       expect(tester.takeException(), isNull);
-      expect(find.byTooltip(l10n.trashRestore), findsOneWidget);
-      expect(find.byTooltip(l10n.itemsListTrashEmptyAction), findsOneWidget);
+      expect(find.widgetWithText(HButton, l10n.trashRestore), findsOneWidget);
+      expect(
+        find.widgetWithText(HButton, l10n.itemsListTrashEmptyAction),
+        findsOneWidget,
+      );
       _expectSaneLabel(
         tester,
         'Akku-Schlagbohrschrauber mit Zubehörkoffer',
@@ -473,6 +495,7 @@ void main() {
         taxonomyControllerProvider.overrideWith(
           (ref) => _ScreenTaxonomyController(),
         ),
+        _allowAllItems,
       ],
     );
 

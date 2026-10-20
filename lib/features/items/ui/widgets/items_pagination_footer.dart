@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'items_inline_error.dart';
 
@@ -35,16 +37,18 @@ class ItemsPaginationFooter extends StatelessWidget {
     if (isLoadingMore) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-        child: Center(child: Text(l10n.itemsLoadingMore)),
+        child: Center(
+          child: Text(
+            l10n.itemsLoadingMore,
+            style: hText(context, 14, color: context.glass.inkSoft),
+          ),
+        ),
       );
     }
 
     if (hasMore) {
       return Center(
-        child: FilledButton(
-          onPressed: onLoadMore,
-          child: Text(l10n.itemsLoadMore),
-        ),
+        child: HButton.tonal(label: l10n.itemsLoadMore, onPressed: onLoadMore),
       );
     }
     return const SizedBox();

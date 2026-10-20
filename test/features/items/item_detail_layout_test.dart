@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/items/data/item_detail_controller.dart';
 import 'package:hoomi_app/features/items/data/item_tab_permissions.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
@@ -25,6 +26,10 @@ import 'package:hoomi_app/features/items/ui/widgets/maintenance_entry_tile.dart'
 import 'package:hoomi_app/features/items/ui/widgets/maintenance_form_sheet.dart';
 import 'package:hoomi_app/features/items/ui/widgets/tabs/lending_tab_view.dart';
 import 'package:hoomi_app/features/items/ui/widgets/tabs/maintenance_tab_view.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
+import 'package:hoomi_app/features/locations/data/locations_repository.dart';
+import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
+import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -48,6 +53,23 @@ class _StubDetailController extends ItemDetailController {
 
   @override
   Future<void> retry() async {}
+}
+
+/// Empty, never-loading taxonomy: the detail screen watches it for the room
+/// hue (Wave 07) and the real one would hit the network.
+class _StubTaxonomy extends TaxonomyController {
+  _StubTaxonomy()
+    : super(
+        locationsRepository: LocationsRepository(Dio()),
+        tagsRepository: TagsRepository(Dio()),
+        cancelToken: CancelToken(),
+      );
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
 }
 
 const _narrow = Size(320, 640);
@@ -255,14 +277,31 @@ void main() {
           ],
         );
         expect(tester.takeException(), isNull);
-        _expectNotSqueezed(tester, find.text(_longName));
+        // Wave 07: the name and location breadcrumb moved to the page hero
+        // (checked in "ItemDetailScreen loaded"); the info rows stay here.
+        _expectNotSqueezed(tester, find.text('000-123'), min: 60);
         expect(find.byKey(const Key('itemDetailQuantity')), findsOneWidget);
-        // No path from the server → falls back to the item's location.
-        expect(find.text('Garage'), findsOneWidget);
       });
 
       testWidgets('ItemDetailScreen loaded [$tag]', (tester) async {
         final detail = _detail();
+        // Wave 07: the History section loads on open (it was a lazy tab).
+        final repo = _MockItemsRepository();
+        when(
+          () => repo.fetchActivity(
+            any(),
+            page: any(named: 'page'),
+            pageSize: any(named: 'pageSize'),
+            eventType: any(named: 'eventType'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => const ActivityLogPage());
+        when(
+          () => repo.fetchConditionEntries(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => const []);
         await _pump(
           tester,
           const ItemDetailScreen(itemId: 'item-1'),
@@ -270,6 +309,8 @@ void main() {
           textScale: scale,
           wrapInScaffold: false,
           overrides: [
+            itemsRepositoryProvider.overrideWithValue(repo),
+            taxonomyControllerProvider.overrideWith((ref) => _StubTaxonomy()),
             itemDetailControllerProvider('item-1').overrideWith(
               (ref) => _StubDetailController(
                 ItemDetailState.initial(
@@ -281,11 +322,11 @@ void main() {
         );
         await tester.pump();
         expect(tester.takeException(), isNull);
-        expect(find.byType(TabBar), findsOneWidget);
-        // Five tabs fit by scrolling, not by squeezing.
-        final tabBar = tester.widget<TabBar>(find.byType(TabBar));
-        expect(tabBar.isScrollable, isTrue);
+        // Wave 07: one scrolling page (hero + sections) instead of tabs.
+        expect(find.byType(DetailLayout), findsOneWidget);
         _expectNotSqueezed(tester, find.text(_longName).last);
+        // No path from the server → breadcrumb falls back to the location.
+        expect(find.text('Garage'), findsOneWidget);
       });
     }
   });
@@ -318,10 +359,10 @@ void main() {
       );
       await _pump(
         tester,
-        const Scaffold(body: LendingTabView(itemId: 'item-1')),
+        // Wave 07: a page section now (scrolls with the page).
+        const LendingTabView(itemId: 'item-1'),
         locale: const Locale('de'),
         textScale: 2,
-        wrapInScaffold: false,
         overrides: [
           itemsRepositoryProvider.overrideWithValue(repo),
           itemTabPermissionsProvider.overrideWith(
@@ -363,10 +404,10 @@ void main() {
       );
       await _pump(
         tester,
-        const Scaffold(body: MaintenanceTabView(itemId: 'item-1')),
+        // Wave 07: a page section now (scrolls with the page).
+        const MaintenanceTabView(itemId: 'item-1'),
         locale: const Locale('ar'),
         textScale: 2,
-        wrapInScaffold: false,
         overrides: [
           itemsRepositoryProvider.overrideWithValue(repo),
           itemTabPermissionsProvider.overrideWith(
@@ -400,7 +441,9 @@ void main() {
             ),
           ],
         );
-        expect(find.byType(AppBar), findsOneWidget);
+        // Wave 07: the glass top bar (with Back) replaced the AppBar.
+        expect(find.byType(GlassTopBar), findsOneWidget);
+        expect(find.byTooltip('Back'), findsOneWidget);
         if (status == ItemDetailStatus.failure) {
           expect(find.text('Reload Item Details'), findsOneWidget);
         }

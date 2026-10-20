@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../core/theme/hoomi_spacing.dart';
-import '../../../../../core/widgets/empty_state_view.dart';
-import '../../../../../core/widgets/error_view.dart';
-import '../../../../../core/widgets/loading_view.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/item_tab_permissions.dart';
 import '../../../data/maintenance_tab_controller.dart';
 import '../../../models/item_models.dart';
 import '../maintenance_entry_tile.dart';
 import '../maintenance_form_sheet.dart';
-import 'item_tab_fab.dart';
+import 'item_section_states.dart';
 
+/// Maintenance section of the item detail page (was a tab): title with
+/// "Add Maintenance", then the entries in a glass list.
 class MaintenanceTabView extends ConsumerStatefulWidget {
   const MaintenanceTabView({super.key, required this.itemId});
 
@@ -22,117 +21,76 @@ class MaintenanceTabView extends ConsumerStatefulWidget {
   ConsumerState<MaintenanceTabView> createState() => _MaintenanceTabViewState();
 }
 
-class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView>
-    with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
-
+class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView> {
   @override
   void initState() {
     super.initState();
-    // D-05: lazy load — fire only on first tab tap, not on screen open
+    // The detail page may already have loaded it (for its banner).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && ref.read(itemTabPermissionsProvider('maintenance')).view) {
-        ref
-            .read(maintenanceTabControllerProvider(widget.itemId).notifier)
-            .load();
+      if (!mounted ||
+          !ref.read(itemTabPermissionsProvider('maintenance')).view) {
+        return;
+      }
+      final provider = maintenanceTabControllerProvider(widget.itemId);
+      if (ref.read(provider).status == MaintenanceTabStatus.initial) {
+        ref.read(provider.notifier).load();
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    super.build(context); // REQUIRED — AutomaticKeepAliveClientMixin contract
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(maintenanceTabControllerProvider(widget.itemId));
     final controller = ref.read(
       maintenanceTabControllerProvider(widget.itemId).notifier,
     );
     final perms = ref.watch(itemTabPermissionsProvider('maintenance'));
+    final title = SecTitle(
+      title: l10n.tabMaintenance,
+      actionLabel: perms.view && perms.create
+          ? l10n.maintenanceAddAction
+          : null,
+      onAction: () => _showMaintenanceForm(context),
+    );
 
     // The maintenance routes need `maintenance:view` (a 403 otherwise).
+    final Widget body;
     if (!perms.view) {
-      return Center(
-        child: EmptyStateView(
-          icon: Icons.lock_outline,
-          title: l10n.itemsTabNoPermission,
-        ),
+      body = ItemSectionNotice(
+        icon: Icons.lock_outline_rounded,
+        title: l10n.itemsTabNoPermission,
       );
-    }
-
-    // `initial` is the frame before the post-frame load fires.
-    if ((state.status == MaintenanceTabStatus.loading ||
+    } else if ((state.status == MaintenanceTabStatus.loading ||
             state.status == MaintenanceTabStatus.initial) &&
         state.entries.isEmpty) {
-      return const LoadingView();
-    }
-
-    if (state.status == MaintenanceTabStatus.failure && state.entries.isEmpty) {
-      return ErrorView(
-        message: l10n.maintenanceLoadError,
-        retryLabel: l10n.maintenanceReloadAction,
-        onRetry: controller.load,
+      // `initial` is the frame before the post-frame load fires.
+      body = const ItemSectionLoading();
+    } else if (state.status == MaintenanceTabStatus.failure &&
+        state.entries.isEmpty) {
+      body = ItemSectionNotice(
+        icon: Icons.error_outline_rounded,
+        title: l10n.maintenanceLoadError,
+        actionLabel: l10n.maintenanceReloadAction,
+        onAction: controller.load,
+      );
+    } else if (state.entries.isEmpty) {
+      body = ItemSectionNotice(
+        icon: Icons.build_circle_outlined,
+        title: l10n.maintenanceEmptyTitle,
+        subtitle: l10n.maintenanceEmptyBody,
+      );
+    } else {
+      body = GlassList(
+        children: [
+          for (final entry in sortMaintenanceEntries(state.entries))
+            _buildDismissibleEntry(context, entry, controller, perms),
+        ],
       );
     }
-
-    if (state.entries.isEmpty) {
-      return RefreshIndicator(
-        onRefresh: controller.load,
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Center(
-                child: EmptyStateView(
-                  icon: Icons.build_circle_outlined,
-                  title: l10n.maintenanceEmptyTitle,
-                  subtitle: l10n.maintenanceEmptyBody,
-                  action: perms.create
-                      ? FilledButton.icon(
-                          onPressed: () => _showMaintenanceForm(context),
-                          icon: const Icon(Icons.add),
-                          label: Text(l10n.maintenanceAddAction),
-                        )
-                      : null,
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    final entries = sortMaintenanceEntries(state.entries);
-
-    return Stack(
-      children: [
-        RefreshIndicator(
-          onRefresh: controller.load,
-          child: ListView.separated(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
-            itemCount: entries.length,
-            separatorBuilder: (context, index) => const Divider(height: 1),
-            itemBuilder: (context, index) => _buildDismissibleEntry(
-              context,
-              entries[index],
-              controller,
-              perms,
-            ),
-          ),
-        ),
-        if (perms.create)
-          PositionedDirectional(
-            end: 16,
-            bottom: 16,
-            child: ItemTabFab(
-              heroTag: 'maintenance-fab-${widget.itemId}',
-              onPressed: () => _showMaintenanceForm(context),
-              label: l10n.maintenanceAddAction,
-            ),
-          ),
-      ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [title, body],
     );
   }
 
@@ -244,11 +202,6 @@ class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView>
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
       builder: (_) =>
           MaintenanceFormSheet(itemId: widget.itemId, existing: existing),
     );

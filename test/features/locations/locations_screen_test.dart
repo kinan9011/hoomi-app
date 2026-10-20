@@ -12,6 +12,7 @@ import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/locations/ui/locations_screen.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -141,6 +142,12 @@ void main() {
     return controller;
   }
 
+  // Rooms is the default view; the hierarchy lives in the Tree segment.
+  Future<void> showTree(WidgetTester tester) async {
+    await tester.tap(find.text('Tree'));
+    await tester.pumpAndSettle();
+  }
+
   TaxonomyState buildLoadedState({bool isRefreshing = false}) {
     return TaxonomyState(
       locationTree: const [
@@ -184,6 +191,7 @@ void main() {
     tester,
   ) async {
     await pumpScreen(tester, state: buildLoadedState());
+    await showTree(tester);
 
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Garage'), findsNothing);
@@ -199,6 +207,7 @@ void main() {
     tester,
   ) async {
     final controller = await pumpScreen(tester, state: buildLoadedState());
+    await showTree(tester);
     controller.expandAll();
     await tester.pumpAndSettle();
 
@@ -214,8 +223,8 @@ void main() {
 
     expect(find.text('No locations yet'), findsOneWidget);
     expect(find.text('Create first location'), findsOneWidget);
-    // AppBar stays so the drawer/menu is reachable.
-    expect(find.byType(AppBar), findsOneWidget);
+    // The top bar stays so the drawer/menu is reachable.
+    expect(find.byType(GlassTopBar), findsOneWidget);
 
     await tester.tap(find.text('Create first location'));
     await tester.pumpAndSettle();
@@ -227,7 +236,7 @@ void main() {
   ) async {
     await pumpScreen(tester, state: buildLoadedState());
 
-    await tester.tap(find.byTooltip('Add Location'));
+    await tester.tap(find.text('Add a room'));
     await tester.pumpAndSettle();
 
     expect(find.text('New location'), findsOneWidget);
@@ -241,7 +250,7 @@ void main() {
   ) async {
     await pumpScreen(tester, state: buildLoadedState());
 
-    await tester.tap(find.byTooltip('Add Location'));
+    await tester.tap(find.text('Add a room'));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const Key('locationNameField')),
@@ -326,6 +335,7 @@ void main() {
 
   testWidgets('search lists deep matches flat with their path', (tester) async {
     await pumpScreen(tester, state: buildLoadedState());
+    await showTree(tester);
 
     await tester.enterText(
       find.byKey(const Key('locationsSearchField')),
@@ -371,7 +381,7 @@ void main() {
       user: _user(const ['locations:view']),
     );
 
-    expect(find.byTooltip('Add Location'), findsNothing);
+    expect(find.text('Add a room'), findsNothing);
     await tester.tap(find.byTooltip('Actions for Home'));
     await tester.pumpAndSettle();
     expect(find.text('Floor Plan'), findsOneWidget);
@@ -394,7 +404,7 @@ void main() {
       ]),
     );
 
-    expect(find.byTooltip('Add Location'), findsOneWidget);
+    expect(find.text('Add a room'), findsOneWidget);
     await tester.tap(find.byTooltip('Actions for Home'));
     await tester.pumpAndSettle();
     expect(find.text('Edit location'), findsOneWidget);

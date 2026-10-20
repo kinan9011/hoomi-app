@@ -3,15 +3,36 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/items/data/item_detail_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/items/ui/item_detail_screen.dart';
 import 'package:hoomi_app/features/items/ui/widgets/item_detail_sections.dart';
+import 'package:hoomi_app/features/items/ui/widgets/item_photo_gallery.dart';
+import 'package:hoomi_app/features/locations/data/locations_repository.dart';
+import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
+import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class _FakeItemsRepository extends ItemsRepository {
   _FakeItemsRepository() : super(Dio());
+
+  // Wave 07: the History section loads on open (it was a lazy tab).
+  @override
+  Future<ActivityLogPage> fetchActivity(
+    String itemId, {
+    int page = 1,
+    int pageSize = 25,
+    String? eventType,
+    CancelToken? cancelToken,
+  }) async => const ActivityLogPage();
+
+  @override
+  Future<List<ConditionEntry>> fetchConditionEntries(
+    String itemId, {
+    CancelToken? cancelToken,
+  }) async => const [];
 }
 
 class _TestItemDetailController extends ItemDetailController {
@@ -34,6 +55,23 @@ class _TestItemDetailController extends ItemDetailController {
 
   @override
   Future<void> retry() async {}
+}
+
+/// Empty, never-loading taxonomy: the detail screen watches it for the room
+/// hue (Wave 07) and the real one would hit the network.
+class _StubTaxonomy extends TaxonomyController {
+  _StubTaxonomy()
+    : super(
+        locationsRepository: LocationsRepository(Dio()),
+        tagsRepository: TagsRepository(Dio()),
+        cancelToken: CancelToken(),
+      );
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
 }
 
 void main() {
@@ -76,6 +114,8 @@ void main() {
           itemDetailControllerProvider(
             state.itemId,
           ).overrideWith((ref) => controller),
+          itemsRepositoryProvider.overrideWithValue(_FakeItemsRepository()),
+          taxonomyControllerProvider.overrideWith((ref) => _StubTaxonomy()),
           // The "sub-items" section reads the real itemsRepositoryProvider
           // directly and issues a live Dio GET on build; under flutter_test's
           // fake-async zone that request never resolves, leaving a pending
@@ -137,10 +177,29 @@ void main() {
     );
 
     expect(find.text('Workshop Lamp'), findsWidgets);
-    expect(find.text('Item Location'), findsOneWidget);
+    // Wave 07: the "Item Location" card became the hero breadcrumb.
+    expect(find.text('Garage'), findsWidgets);
   });
 
-  testWidgets('renders TabBar with 5 tabs', (tester) async {
+  // Wave 07: the five tabs became sections of one page (Details,
+  // Maintenance, Lending, History = activity + condition history).
+  testWidgets('renders the five former tabs as sections', (tester) async {
+    await pumpDetail(
+      tester,
+      size: const Size(390, 4000),
+      state: ItemDetailState.initial(
+        'item-1',
+      ).copyWith(status: ItemDetailStatus.loaded, detail: detail),
+    );
+
+    expect(find.byType(TabBar), findsNothing);
+    expect(find.widgetWithText(SecTitle, 'Details'), findsOneWidget);
+    expect(find.widgetWithText(SecTitle, 'Maintenance'), findsOneWidget);
+    expect(find.widgetWithText(SecTitle, 'Lending'), findsOneWidget);
+    expect(find.widgetWithText(SecTitle, 'History'), findsOneWidget);
+  });
+
+  testWidgets('DetailLayout holds the hero and the sections', (tester) async {
     await pumpDetail(
       tester,
       state: ItemDetailState.initial(
@@ -148,44 +207,10 @@ void main() {
       ).copyWith(status: ItemDetailStatus.loaded, detail: detail),
     );
 
-    // 5 Tab widgets should be present
-    expect(find.byType(Tab), findsNWidgets(5));
-    expect(find.text('Details'), findsOneWidget);
-    expect(find.text('Maintenance'), findsOneWidget);
-    expect(find.text('Lending'), findsOneWidget);
-    expect(find.text('Activity'), findsOneWidget);
-    expect(find.text('Condition History'), findsOneWidget);
+    expect(find.byType(DetailLayout), findsOneWidget);
+    expect(find.byType(ItemPhotoGallery), findsOneWidget);
+    expect(find.byType(ItemDetailSections), findsOneWidget);
   });
-
-  testWidgets('DefaultTabController wraps Scaffold', (tester) async {
-    await pumpDetail(
-      tester,
-      state: ItemDetailState.initial(
-        'item-1',
-      ).copyWith(status: ItemDetailStatus.loaded, detail: detail),
-    );
-
-    expect(find.byType(DefaultTabController), findsOneWidget);
-    expect(find.byType(TabBar), findsOneWidget);
-    expect(find.byType(TabBarView), findsOneWidget);
-  });
-
-  testWidgets(
-    'tab resets to 0 on rebuild — DefaultTabController index is 0 initially',
-    (tester) async {
-      await pumpDetail(
-        tester,
-        state: ItemDetailState.initial(
-          'item-1',
-        ).copyWith(status: ItemDetailStatus.loaded, detail: detail),
-      );
-
-      final tabController = DefaultTabController.of(
-        tester.element(find.byType(TabBar)),
-      );
-      expect(tabController.index, 0);
-    },
-  );
 
   testWidgets(
     'passes canWrite and onAddAttachment to DetailsTabView — skip until provider plumbing is available',

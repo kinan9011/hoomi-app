@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
@@ -38,6 +40,13 @@ class _ItemsTableViewState extends State<ItemsTableView> {
   final Set<String> _localSelection = {};
 
   bool get _controlled => widget.selectedItemIds != null;
+
+  /// A controlled table without selection callbacks (no edit/delete
+  /// rights) shows no checkboxes.
+  bool get _selectable =>
+      !_controlled ||
+      widget.onToggleSelection != null ||
+      widget.onSelectAll != null;
 
   Set<String> get _selectedItems => widget.selectedItemIds ?? _localSelection;
 
@@ -83,24 +92,19 @@ class _ItemsTableViewState extends State<ItemsTableView> {
     final l10n = AppLocalizations.of(context)!;
 
     if (widget.items.isEmpty) {
+      final g = context.glass;
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(32.0),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.inbox_outlined,
-                size: 64,
-                color: Theme.of(context).disabledColor.withValues(alpha: 0.5),
-              ),
+              Icon(Icons.inbox_outlined, size: 56, color: g.inkMuted),
               const SizedBox(height: 16),
               Text(
                 l10n.itemsNoResultsTitle,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: Theme.of(context).disabledColor,
-                ),
+                style: hText(context, 17, weight: FontWeight.w800),
               ),
             ],
           ),
@@ -120,50 +124,62 @@ class _ItemsTableViewState extends State<ItemsTableView> {
   }
 
   Widget _buildMobileView(AppLocalizations l10n) {
-    final theme = Theme.of(context);
+    final g = context.glass;
     return Column(
       children: widget.items.map((item) {
         final isSelected = _selectedItems.contains(item.id);
-
-        return Card(
-          margin: const EdgeInsets.symmetric(vertical: 6.0),
-          elevation: isSelected ? 2 : 0,
-          color: isSelected
-              ? theme.colorScheme.primaryContainer.withValues(alpha: 0.3)
-              : theme.colorScheme.surfaceContainerLowest,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: isSelected
-                ? BorderSide(color: theme.colorScheme.primary, width: 1.5)
-                : BorderSide(color: theme.colorScheme.outlineVariant),
-          ),
-          child: ListTile(
-            contentPadding: const EdgeInsetsDirectional.only(
-              start: 4.0,
-              end: 12.0,
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5),
+          child: DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(g.radius),
+              border: isSelected
+                  ? Border.all(color: g.accent, width: 1.5)
+                  : null,
             ),
-            leading: Checkbox(
-              value: isSelected,
-              semanticLabel: item.name,
-              onChanged: (val) => _onRowSelected(val, item.id),
+            child: GlassCard(
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 14, 6),
+              onTap: () => widget.onRowTap(item.id),
+              child: Row(
+                children: [
+                  if (_selectable)
+                    Checkbox(
+                      value: isSelected,
+                      semanticLabel: item.name,
+                      activeColor: g.accent,
+                      onChanged: (val) => _onRowSelected(val, item.id),
+                    )
+                  else
+                    const SizedBox(width: 10, height: 48),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: hText(context, 15.5, weight: FontWeight.w700),
+                        ),
+                        // Value moves under the name: as a trailing it took
+                        // the name's width on 320dp at 2x text.
+                        Text(
+                          [
+                            item.location?.name ?? '—',
+                            _valueText(context, item),
+                          ].join(' • '),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: hText(context, 13.5, color: g.inkSoft),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-            title: Text(
-              item.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            // Value moves under the name: as a ListTile trailing it took the
-            // title's width on 320dp at 2x text.
-            subtitle: Text(
-              [
-                item.location?.name ?? '—',
-                _valueText(context, item),
-              ].join(' • '),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            onTap: () => widget.onRowTap(item.id),
           ),
         );
       }).toList(),
@@ -192,106 +208,109 @@ class _ItemsTableViewState extends State<ItemsTableView> {
         sortAscending = true;
     }
 
-    final headerStyle = Theme.of(context).textTheme.titleSmall;
+    final g = context.glass;
+    final headerStyle = hText(
+      context,
+      13.5,
+      weight: FontWeight.w700,
+      color: g.inkSoft,
+    );
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      physics: const ClampingScrollPhysics(),
-      child: ConstrainedBox(
-        // The parent's width, not the window's: the list pads its content,
-        // so the window width always forced a sliver of horizontal scroll.
-        constraints: BoxConstraints(minWidth: maxWidth),
-        child: DataTable(
-          sortColumnIndex: sortColumnIndex,
-          sortAscending: sortAscending,
-          onSelectAll: _onSelectAll,
-          headingRowColor: WidgetStateProperty.resolveWith(
-            (states) => Theme.of(
-              context,
-            ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-          ),
-          columns: [
-            DataColumn(
-              label: Text(l10n.itemsTableColName, style: headerStyle),
-              onSort: widget.sort == ItemsSort.name
-                  ? null
-                  : (col, asc) => widget.onSort(ItemsSort.name),
-            ),
-            DataColumn(
-              label: Text(l10n.itemsTableColCategory, style: headerStyle),
-            ),
-            DataColumn(
-              label: Text(l10n.itemsTableColLocation, style: headerStyle),
-            ),
-            DataColumn(
-              label: Text(l10n.itemsTableColValue, style: headerStyle),
-              numeric: true,
-              onSort: (col, asc) => widget.onSort(
-                widget.sort == ItemsSort.valueHigh
-                    ? ItemsSort.valueLow
-                    : ItemsSort.valueHigh,
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const ClampingScrollPhysics(),
+        child: ConstrainedBox(
+          // The parent's width, not the window's: the list pads its content,
+          // so the window width always forced a sliver of horizontal scroll.
+          constraints: BoxConstraints(minWidth: maxWidth),
+          child: DataTable(
+            sortColumnIndex: sortColumnIndex,
+            sortAscending: sortAscending,
+            showCheckboxColumn: _selectable,
+            onSelectAll: _selectable ? _onSelectAll : null,
+            headingRowColor: WidgetStatePropertyAll(g.field),
+            dividerThickness: 1,
+            dataTextStyle: hText(context, 14.5),
+            columns: [
+              DataColumn(
+                label: Text(l10n.itemsTableColName, style: headerStyle),
+                onSort: widget.sort == ItemsSort.name
+                    ? null
+                    : (col, asc) => widget.onSort(ItemsSort.name),
               ),
-            ),
-            DataColumn(
-              label: Text(l10n.itemsTableColCondition, style: headerStyle),
-            ),
-          ],
-          rows: widget.items.map((item) {
-            final isSelected = _selectedItems.contains(item.id);
+              DataColumn(
+                label: Text(l10n.itemsTableColCategory, style: headerStyle),
+              ),
+              DataColumn(
+                label: Text(l10n.itemsTableColLocation, style: headerStyle),
+              ),
+              DataColumn(
+                label: Text(l10n.itemsTableColValue, style: headerStyle),
+                numeric: true,
+                onSort: (col, asc) => widget.onSort(
+                  widget.sort == ItemsSort.valueHigh
+                      ? ItemsSort.valueLow
+                      : ItemsSort.valueHigh,
+                ),
+              ),
+              DataColumn(
+                label: Text(l10n.itemsTableColCondition, style: headerStyle),
+              ),
+            ],
+            rows: widget.items.map((item) {
+              final isSelected = _selectedItems.contains(item.id);
 
-            return DataRow(
-              selected: isSelected,
-              onSelectChanged: (val) {
-                _onRowSelected(val, item.id);
-              },
-              color: WidgetStateProperty.resolveWith<Color?>((
-                Set<WidgetState> states,
-              ) {
-                if (states.contains(WidgetState.selected)) {
-                  return Theme.of(
-                    context,
-                  ).colorScheme.primaryContainer.withValues(alpha: 0.3);
-                }
-                return null;
-              }),
-              cells: [
-                DataCell(
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 280),
-                    child: Text(
-                      item.name,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+              return DataRow(
+                selected: isSelected,
+                onSelectChanged: _selectable
+                    ? (val) => _onRowSelected(val, item.id)
+                    : null,
+                color: WidgetStateProperty.resolveWith<Color?>(
+                  (states) => states.contains(WidgetState.selected)
+                      ? g.accentSoft
+                      : null,
+                ),
+                cells: [
+                  DataCell(
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 280),
+                      child: Text(
+                        item.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
+                    onTap: () => widget.onRowTap(item.id),
                   ),
-                  onTap: () => widget.onRowTap(item.id),
-                ),
-                DataCell(
-                  Text(item.itemType ?? '—'),
-                  onTap: () => widget.onRowTap(item.id),
-                ),
-                DataCell(
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 200),
-                    child: Text(
-                      item.location?.name ?? '—',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                  DataCell(
+                    Text(item.itemType ?? '—'),
+                    onTap: () => widget.onRowTap(item.id),
+                  ),
+                  DataCell(
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 200),
+                      child: Text(
+                        item.location?.name ?? '—',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
+                    onTap: () => widget.onRowTap(item.id),
                   ),
-                  onTap: () => widget.onRowTap(item.id),
-                ),
-                DataCell(
-                  Text(_valueText(context, item)),
-                  onTap: () => widget.onRowTap(item.id),
-                ),
-                DataCell(
-                  Text(item.condition ?? '—'),
-                  onTap: () => widget.onRowTap(item.id),
-                ),
-              ],
-            );
-          }).toList(),
+                  DataCell(
+                    Text(_valueText(context, item)),
+                    onTap: () => widget.onRowTap(item.id),
+                  ),
+                  DataCell(
+                    Text(item.condition ?? '—'),
+                    onTap: () => widget.onRowTap(item.id),
+                  ),
+                ],
+              );
+            }).toList(),
+          ),
         ),
       ),
     );

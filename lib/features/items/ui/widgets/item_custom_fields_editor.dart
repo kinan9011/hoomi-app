@@ -178,6 +178,9 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
         ],
       ),
       contentPadding: EdgeInsets.zero,
+      // Tight leading: the row sits inside a padded glass section.
+      minLeadingWidth: 24,
+      horizontalTitleGap: 10,
       dense: true,
     );
   }

@@ -2,12 +2,159 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/item_form_controller.dart';
 import '../../models/item_models.dart';
 import 'item_custom_fields_editor.dart';
 import 'item_form_fields.dart';
+
+/// How many fields each "More details" section has filled in, by section id.
+/// Drives the "N filled" badges so collapsed sections show what they hold.
+Map<String, int> itemFormFilledCounts(ItemFormState s) {
+  int n(Iterable<bool> filled) => filled.where((f) => f).length;
+  final queuedFiles = s.queuedMediaByCategory.entries
+      .where((e) => e.key != 'photo')
+      .fold<int>(0, (sum, e) => sum + e.value.length);
+  return {
+    'condition': n([s.condition.isNotEmpty]),
+    'type': n([
+      s.itemType == 'consumable',
+      s.itemType == 'consumable' && s.lowStockThresholdText.isNotEmpty,
+    ]),
+    'description': n([s.description.isNotEmpty]),
+    'tags': n([s.tagIds.isNotEmpty]),
+    'parent': n([s.args.parentId == null && (s.parentId?.isNotEmpty ?? false)]),
+    'identification': n([
+      s.assetId.isNotEmpty,
+      s.barcode.isNotEmpty,
+      s.serialNumber.isNotEmpty,
+      s.modelNumber.isNotEmpty,
+      s.manufacturer.isNotEmpty,
+    ]),
+    'attachments':
+        queuedFiles + s.savedAttachments.where((a) => a.type != 'photo').length,
+    'purchase': n([s.purchaseFrom.isNotEmpty, s.purchaseTime != null]),
+    'warranty': n([
+      s.lifetimeWarranty,
+      s.warrantyExpires != null,
+      s.warrantyDetails.isNotEmpty,
+    ]),
+    'insurance': n([
+      s.insured,
+      s.insuranceProvider.isNotEmpty,
+      s.insurancePolicyNumber.isNotEmpty,
+      s.insuranceValueText.isNotEmpty,
+      s.insuranceStartDate != null,
+      s.insuranceEndDate != null,
+      s.insuranceNotes.isNotEmpty,
+    ]),
+    'sold': n([
+      s.soldTo.isNotEmpty,
+      s.soldPriceText.isNotEmpty,
+      s.soldDate != null,
+      s.soldNotes.isNotEmpty,
+    ]),
+    'custom-fields': s.customFields.length,
+    'notes': n([s.notes.isNotEmpty]),
+    'status': n([s.archived]),
+  };
+}
+
+/// Collapsible glass section of the item form's "More details" with an
+/// "N filled" badge on its header. Starts open when it holds data or an
+/// error, and re-opens when it gets an error. The tile keeps a stable key so
+/// typing that clears the error doesn't remount it (and drop focus).
+class ItemFormSection extends StatefulWidget {
+  const ItemFormSection({
+    super.key,
+    required this.id,
+    required this.icon,
+    required this.title,
+    required this.filled,
+    required this.children,
+    this.hasError = false,
+    this.initiallyExpanded = false,
+  });
+
+  final String id;
+  final IconData icon;
+  final String title;
+  final int filled;
+  final bool hasError;
+  final bool initiallyExpanded;
+  final List<Widget> children;
+
+  @override
+  State<ItemFormSection> createState() => _ItemFormSectionState();
+}
+
+class _ItemFormSectionState extends State<ItemFormSection> {
+  final _tile = ExpansibleController();
+
+  @override
+  void didUpdateWidget(covariant ItemFormSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.hasError && !oldWidget.hasError) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_tile.isExpanded) _tile.expand();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _tile.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final l10n = AppLocalizations.of(context)!;
+    final ItemFormSection(:id, :title, :filled, :hasError) = widget;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: GlassCard(
+        padding: EdgeInsets.zero,
+        child: Theme(
+          // ExpansionTile draws divider lines when open; the card is enough.
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            key: ValueKey(id),
+            controller: _tile,
+            initiallyExpanded:
+                widget.initiallyExpanded || filled > 0 || hasError,
+            leading: Icon(widget.icon, color: g.inkMuted),
+            iconColor: g.ink,
+            collapsedIconColor: g.inkMuted,
+            tilePadding: const EdgeInsetsDirectional.fromSTEB(14, 2, 10, 2),
+            childrenPadding: const EdgeInsetsDirectional.fromSTEB(
+              12,
+              0,
+              12,
+              HoomiSpacing.sm,
+            ),
+            shape: const Border(),
+            collapsedShape: const Border(),
+            title: Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(title, style: hText(context, 15, weight: FontWeight.w700)),
+                if (filled > 0) HPill(label: l10n.itemFormFilledCount(filled)),
+              ],
+            ),
+            children: widget.children,
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class ItemFormAdvancedSections extends StatefulWidget {
   const ItemFormAdvancedSections({
@@ -131,28 +278,6 @@ class _ItemFormAdvancedSectionsState extends State<ItemFormAdvancedSections> {
     );
   }
 
-  /// Collapsed sections hide their fields, so a section re-opens (the key
-  /// flips) when it gets an error, and starts open when it holds data.
-  Widget _section({
-    required String id,
-    required String title,
-    required bool hasData,
-    required bool hasError,
-    required List<Widget> children,
-    Widget? leading,
-  }) {
-    return ExpansionTile(
-      key: ValueKey('$id-$hasError'),
-      initiallyExpanded: hasData || hasError,
-      leading: leading,
-      tilePadding: EdgeInsets.zero,
-      shape: const Border(),
-      collapsedShape: const Border(),
-      title: Text(title),
-      children: children,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -161,17 +286,17 @@ class _ItemFormAdvancedSectionsState extends State<ItemFormAdvancedSections> {
     final anchors = widget.errorAnchors;
     final errors = state.validationErrors;
     const fieldPadding = EdgeInsets.only(bottom: HoomiSpacing.md);
+    final filled = itemFormFilledCounts(state);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // 1. Purchase
-        _section(
+        ItemFormSection(
           id: 'purchase',
-          leading: const Icon(Icons.shopping_bag_outlined),
+          icon: Icons.shopping_bag_outlined,
           title: l10n.purchaseSection,
-          hasData: state.purchaseFrom.isNotEmpty || state.purchaseTime != null,
-          hasError: false,
+          filled: filled['purchase']!,
           children: [
             Padding(
               padding: fieldPadding,
@@ -202,14 +327,11 @@ class _ItemFormAdvancedSectionsState extends State<ItemFormAdvancedSections> {
         ),
 
         // 2. Warranty
-        _section(
+        ItemFormSection(
           id: 'warranty',
-          leading: const Icon(Icons.verified_user_outlined),
+          icon: Icons.verified_user_outlined,
           title: l10n.warrantySection,
-          hasData:
-              state.lifetimeWarranty ||
-              state.warrantyExpires != null ||
-              state.warrantyDetails.isNotEmpty,
+          filled: filled['warranty']!,
           hasError: errors[ItemFormField.warrantyExpires] != null,
           children: [
             SwitchListTile(
@@ -255,17 +377,11 @@ class _ItemFormAdvancedSectionsState extends State<ItemFormAdvancedSections> {
         ),
 
         // 3. Insurance
-        _section(
+        ItemFormSection(
           id: 'insurance',
-          leading: const Icon(Icons.health_and_safety_outlined),
+          icon: Icons.health_and_safety_outlined,
           title: l10n.insuranceSection,
-          hasData:
-              state.insured ||
-              state.insuranceProvider.isNotEmpty ||
-              state.insurancePolicyNumber.isNotEmpty ||
-              state.insuranceValueText.isNotEmpty ||
-              state.insuranceStartDate != null ||
-              state.insuranceEndDate != null,
+          filled: filled['insurance']!,
           hasError:
               errors[ItemFormField.insuranceValue] != null ||
               errors[ItemFormField.insuranceEndDate] != null,
@@ -375,15 +491,11 @@ class _ItemFormAdvancedSectionsState extends State<ItemFormAdvancedSections> {
         ),
 
         // 4. Sold details
-        _section(
+        ItemFormSection(
           id: 'sold',
-          leading: const Icon(Icons.sell_outlined),
+          icon: Icons.point_of_sale_outlined,
           title: l10n.itemFormSoldDetailsSection,
-          hasData:
-              state.soldTo.isNotEmpty ||
-              state.soldPriceText.isNotEmpty ||
-              state.soldDate != null ||
-              state.soldNotes.isNotEmpty,
+          filled: filled['sold']!,
           hasError:
               errors[ItemFormField.soldPrice] != null ||
               errors[ItemFormField.soldDate] != null,
@@ -459,12 +571,11 @@ class _ItemFormAdvancedSectionsState extends State<ItemFormAdvancedSections> {
         ),
 
         // 5. Custom fields
-        _section(
+        ItemFormSection(
           id: 'custom-fields',
-          leading: const Icon(Icons.tune_outlined),
+          icon: Icons.tune_outlined,
           title: l10n.customFieldsSection,
-          hasData: state.customFields.isNotEmpty,
-          hasError: false,
+          filled: filled['custom-fields']!,
           children: [
             ItemCustomFieldsEditor(
               fields: state.customFields,
@@ -474,12 +585,11 @@ class _ItemFormAdvancedSectionsState extends State<ItemFormAdvancedSections> {
         ),
 
         // 6. Notes
-        _section(
+        ItemFormSection(
           id: 'notes',
-          leading: const Icon(Icons.notes_outlined),
+          icon: Icons.notes_outlined,
           title: l10n.itemFormNotesLabel,
-          hasData: state.notes.isNotEmpty,
-          hasError: false,
+          filled: filled['notes']!,
           children: [
             Padding(
               padding: fieldPadding,
@@ -495,12 +605,11 @@ class _ItemFormAdvancedSectionsState extends State<ItemFormAdvancedSections> {
         ),
 
         // 7. Status (archiving is rare, so it comes last)
-        _section(
+        ItemFormSection(
           id: 'status',
-          leading: const Icon(Icons.archive_outlined),
+          icon: Icons.archive_outlined,
           title: l10n.itemFormStatusSection,
-          hasData: state.archived,
-          hasError: false,
+          filled: filled['status']!,
           children: [
             SwitchListTile(
               contentPadding: EdgeInsets.zero,

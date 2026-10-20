@@ -9,16 +9,21 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/routing/auth_redirect.dart' show isManifestModuleAllowed;
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/providers.dart';
 import '../../dashboard/data/dashboard_controller.dart';
 import '../../locations/data/taxonomy_controller.dart';
 import '../data/item_detail_controller.dart';
 import '../data/item_form_controller.dart';
 import '../data/items_controller.dart';
 import '../models/item_models.dart';
+import 'widgets/attachment_source_sheet.dart';
 import 'widgets/item_form_advanced_sections.dart';
 import 'widgets/item_form_attachment_section.dart';
 import 'widgets/item_form_fields.dart';
@@ -150,18 +155,29 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
 
   void _scrollToField(ItemFormField? field) {
     if (field == null) return;
-    // Next frame: a collapsed section re-opens on error and only then has a
-    // context for its field.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final fieldContext = _anchors[field]?.currentContext;
-      if (fieldContext == null || !fieldContext.mounted) return;
-      Scrollable.ensureVisible(
-        fieldContext,
-        alignment: 0.1,
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeOut,
-      );
-    });
+    // A collapsed section re-opens on error one frame after the rebuild and
+    // only then has a context for its field: retry for a couple of frames.
+    void attempt(int framesLeft) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final fieldContext = _anchors[field]?.currentContext;
+        if (fieldContext == null || !fieldContext.mounted) {
+          if (framesLeft > 0) {
+            attempt(framesLeft - 1);
+            WidgetsBinding.instance.scheduleFrame();
+          }
+          return;
+        }
+        Scrollable.ensureVisible(
+          fieldContext,
+          alignment: 0.1,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      });
+    }
+
+    attempt(2);
   }
 
   Future<void> _showDuplicateDialog(List<ItemDuplicateMatch> matches) async {
@@ -169,6 +185,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     // true = save anyway, String = open that item.
     final choice = await showDialog<Object>(
       context: context,
+      barrierColor: context.glass.scrim,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.itemFormDuplicateTitle),
         content: SingleChildScrollView(
@@ -194,13 +211,15 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           ),
         ),
         actions: [
-          TextButton(
+          HButton.ghost(
+            small: true,
+            label: l10n.cancel,
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(l10n.cancel),
           ),
-          FilledButton(
+          HButton(
+            small: true,
+            label: l10n.itemFormDuplicateSaveAnyway,
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.itemFormDuplicateSaveAnyway),
           ),
         ],
       ),
@@ -218,22 +237,39 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     final l10n = AppLocalizations.of(context)!;
     final discard = await showDialog<bool>(
       context: context,
+      barrierColor: context.glass.scrim,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.itemFormDiscardTitle),
         content: Text(l10n.itemFormDiscardBody),
         actions: [
-          TextButton(
+          HButton.ghost(
+            small: true,
+            label: l10n.itemFormKeepEditing,
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.itemFormKeepEditing),
           ),
-          FilledButton(
+          HButton.danger(
+            small: true,
+            label: l10n.itemFormDiscardAction,
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.itemFormDiscardAction),
           ),
         ],
       ),
     );
     return discard ?? false;
+  }
+
+  void _addPhoto() => showAttachmentSourceSheet(
+    context,
+    category: 'photo',
+    onDraftReady: (draft) => _controller.addQueuedMedia('photo', draft),
+  );
+
+  /// Fills the barcode from the shared barcode scanner route.
+  Future<void> _scanBarcode() async {
+    final code = await context.push<String>(Routes.foodBarcodeScan_);
+    final value = code?.trim() ?? '';
+    if (!mounted || value.isEmpty) return;
+    _controller.updateForm(barcode: value);
   }
 
   Future<void> _deleteSaved(String attachmentId) async {
@@ -318,17 +354,23 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     final controller = _controller;
 
     final title = state.isCreateMode
-        ? l10n.itemFormTitleCreate
-        : l10n.itemFormTitleEdit;
+        ? l10n.itemFormTitleNew
+        : l10n.itemFormTitleEditItem;
 
+    // Loading / failure keep a top bar so the user can always leave.
     if (state.status == ItemFormStatus.loading) {
       return Scaffold(
-        appBar: AppBar(title: Text(title)),
-        body: SafeArea(
-          child: LoadingView(
-            message: l10n.itemFormLoading,
-            semanticsLabel: l10n.itemFormLoading,
-          ),
+        backgroundColor: Colors.transparent,
+        body: Column(
+          children: [
+            _FormTopBar(title: title),
+            Expanded(
+              child: LoadingView(
+                message: l10n.itemFormLoading,
+                semanticsLabel: l10n.itemFormLoading,
+              ),
+            ),
+          ],
         ),
       );
     }
@@ -337,107 +379,111 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
         state.isEditMode &&
         state.itemId == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(title)),
-        body: SafeArea(
-          child: ErrorView(
-            message: l10n.itemFormLoadError,
-            retryLabel: l10n.retry,
-            onRetry: controller.load,
-          ),
+        backgroundColor: Colors.transparent,
+        body: Column(
+          children: [
+            _FormTopBar(title: title),
+            Expanded(
+              child: ErrorView(
+                message: l10n.itemFormLoadError,
+                retryLabel: l10n.retry,
+                onRetry: controller.load,
+              ),
+            ),
+          ],
         ),
       );
     }
 
     _listenForOcr(l10n);
 
-    final primaryAction = state.isCreateMode
-        ? l10n.itemFormTitleCreate
-        : l10n.saveItemChanges;
     final isSubmitting = state.status == ItemFormStatus.submitting;
     final canLeave =
         state.status == ItemFormStatus.success ||
         (!isSubmitting && !controller.hasUnsavedChanges);
+    final save = isSubmitting ? null : _save;
+    // Barcode scanning lives on the pantry scan route; hide it when that
+    // module is off (the route guard would bounce the user to Home).
+    final canScan = isManifestModuleAllowed(
+      'pantry',
+      ref.watch(permittedModulesProvider),
+    );
 
     final failureWarning = state.hasPartialMediaFailure
         ? Padding(
-            padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-            child: Card(
-              child: ListTile(
-                leading: const Icon(Icons.warning_amber_outlined),
-                title: Text(l10n.itemPartialMediaFailure),
-                subtitle: Text(
-                  state.failedMedia.map((item) => item.name).join(', '),
-                ),
-              ),
+            padding: const EdgeInsets.only(bottom: 12),
+            child: HBanner(
+              tone: HTone.warn,
+              icon: Icons.warning_amber_rounded,
+              title: l10n.itemPartialMediaFailure,
+              subtitle: state.failedMedia.map((item) => item.name).join(', '),
+              margin: EdgeInsets.zero,
             ),
           )
         : null;
 
-    final attachmentSection = ItemFormAttachmentSection(
-      itemId: state.itemId ?? _args.itemId ?? state.savedItemId ?? '',
-      queuedMediaByCategory: state.queuedMediaByCategory,
-      savedAttachments: state.savedAttachments,
-      uploadingDraftIds: state.uploadingDraftIds,
-      failedDraftIds: {
-        for (final draft in state.failedMedia)
-          if (draft.draftId != null) draft.draftId!,
-      },
-      onRetryUpload: isSubmitting ? null : _save,
-      onAddQueued: controller.addQueuedMedia,
-      onRemoveQueued: controller.removeQueuedMedia,
-      onRenameQueued: controller.renameQueuedMedia,
-      onReorderQueuedPhotos: controller.reorderQueuedPhotos,
-      onRenameSaved: _renameSaved,
-      onDeleteSaved: _deleteSaved,
-    );
-
-    final formFieldsSection = ItemFormFields(
-      state: state,
-      errorAnchors: _anchors,
-      onChanged:
-          ({
-            String? name,
-            String? locationId,
-            String? quantityText,
-            String? valueText,
-            List<String>? tagIds,
-            String? condition,
-            String? description,
-            String? barcode,
-            String? serialNumber,
-            String? modelNumber,
-            String? manufacturer,
-            String? itemType,
-            String? lowStockThresholdText,
-            String? assetId,
-            String? parentId,
-            String? parentName,
-            bool? clearParent,
-            bool? syncChildItemsLocations,
-          }) {
-            controller.updateForm(
-              name: name,
-              locationId: locationId,
-              quantityText: quantityText,
-              valueText: valueText,
-              tagIds: tagIds,
-              condition: condition,
-              description: description,
-              barcode: barcode,
-              serialNumber: serialNumber,
-              modelNumber: modelNumber,
-              manufacturer: manufacturer,
-              itemType: itemType,
-              lowStockThresholdText: lowStockThresholdText,
-              assetId: assetId,
-              parentId: clearParent == true ? null : parentId,
-              clearParentId: clearParent == true,
-              parentName: clearParent == true ? null : parentName,
-              clearParentName: clearParent == true,
-              syncChildItemsLocations: syncChildItemsLocations,
-            );
+    ItemFormAttachmentSection attachments(ItemAttachmentScope scope) =>
+        ItemFormAttachmentSection(
+          scope: scope,
+          itemId: state.itemId ?? _args.itemId ?? state.savedItemId ?? '',
+          queuedMediaByCategory: state.queuedMediaByCategory,
+          savedAttachments: state.savedAttachments,
+          uploadingDraftIds: state.uploadingDraftIds,
+          failedDraftIds: {
+            for (final draft in state.failedMedia)
+              if (draft.draftId != null) draft.draftId!,
           },
-    );
+          onRetryUpload: save,
+          onAddQueued: controller.addQueuedMedia,
+          onRemoveQueued: controller.removeQueuedMedia,
+          onRenameQueued: controller.renameQueuedMedia,
+          onReorderQueuedPhotos: controller.reorderQueuedPhotos,
+          onRenameSaved: _renameSaved,
+          onDeleteSaved: _deleteSaved,
+        );
+
+    void onFieldsChanged({
+      String? name,
+      String? locationId,
+      String? quantityText,
+      String? valueText,
+      List<String>? tagIds,
+      String? condition,
+      String? description,
+      String? barcode,
+      String? serialNumber,
+      String? modelNumber,
+      String? manufacturer,
+      String? itemType,
+      String? lowStockThresholdText,
+      String? assetId,
+      String? parentId,
+      String? parentName,
+      bool? clearParent,
+      bool? syncChildItemsLocations,
+    }) {
+      controller.updateForm(
+        name: name,
+        locationId: locationId,
+        quantityText: quantityText,
+        valueText: valueText,
+        tagIds: tagIds,
+        condition: condition,
+        description: description,
+        barcode: barcode,
+        serialNumber: serialNumber,
+        modelNumber: modelNumber,
+        manufacturer: manufacturer,
+        itemType: itemType,
+        lowStockThresholdText: lowStockThresholdText,
+        assetId: assetId,
+        parentId: clearParent == true ? null : parentId,
+        clearParentId: clearParent == true,
+        parentName: clearParent == true ? null : parentName,
+        clearParentName: clearParent == true,
+        syncChildItemsLocations: syncChildItemsLocations,
+      );
+    }
 
     final advancedSection = ItemFormAdvancedSections(
       state: state,
@@ -498,100 +544,214 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           },
     );
 
-    final saveBar = Material(
-      color: Theme.of(context).colorScheme.surface,
-      elevation: 3,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
+    final hasPhotos =
+        (state.queuedMediaByCategory['photo']?.isNotEmpty ?? false) ||
+        state.savedAttachments.any((a) => a.type == 'photo');
+    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+
+    final photoButtons = LayoutBuilder(
+      builder: (context, constraints) {
+        final buttons = [
+          HButton.glass(
+            small: true,
+            full: true,
+            icon: Icons.photo_camera_rounded,
+            label: l10n.itemFormTakePhoto,
+            onPressed: _addPhoto,
           ),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final wide = constraints.maxWidth >= _twoColumnBreakpoint;
-              // heightFactor 1: without it Align grows to the full height
-              // the Scaffold offers a bottom bar and covers the whole form.
-              return Align(
-                alignment: AlignmentDirectional.centerEnd,
-                heightFactor: 1,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minWidth: wide ? 240 : constraints.maxWidth,
-                    minHeight: 48,
-                  ),
-                  child: FilledButton.icon(
-                    key: const ValueKey('item-form-save'),
-                    onPressed: isSubmitting ? null : _save,
-                    icon: isSubmitting
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.check),
-                    label: Text(
-                      isSubmitting ? l10n.itemFormSaving : primaryAction,
-                      textAlign: TextAlign.center,
-                    ),
+          if (canScan)
+            HButton.glass(
+              small: true,
+              full: true,
+              icon: Icons.qr_code_scanner_rounded,
+              label: l10n.scanBarcode,
+              onPressed: _scanBarcode,
+            ),
+        ];
+        if (constraints.maxWidth / textScale < 320) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final b in buttons)
+                Padding(padding: const EdgeInsets.only(top: 8), child: b),
+            ],
+          );
+        }
+        return Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Row(
+            children: [
+              for (final (i, b) in buttons.indexed) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(child: b),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+
+    final mainColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ?failureWarning,
+        if (state.args.parentId != null) ItemFormParentBanner(state: state),
+        if (hasPhotos)
+          GlassCard(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: attachments(ItemAttachmentScope.photos),
+          )
+        else
+          Semantics(
+            button: true,
+            label: l10n.itemFormPhotoPlaceholder,
+            excludeSemantics: true,
+            child: Pressable(
+              onTap: _addPhoto,
+              borderRadius: BorderRadius.circular(context.glass.radius),
+              child: HPlaceholder(
+                label: l10n.itemFormPhotoPlaceholder,
+                height: 150,
+              ),
+            ),
+          ),
+        photoButtons,
+        ItemFormFields(
+          state: state,
+          errorAnchors: _anchors,
+          onChanged: onFieldsChanged,
+        ),
+      ],
+    );
+
+    final filled = itemFormFilledCounts(state);
+    final filledTotal = filled.values.fold<int>(0, (a, b) => a + b);
+    final detailsColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // SecTitle look; a Wrap so the badge drops below a long title.
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 26, 4, 12),
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.itemFormMoreDetails,
+                  style: hText(
+                    context,
+                    18,
+                    weight: FontWeight.w800,
+                    letterSpacing: -0.2,
                   ),
                 ),
-              );
-            },
+              ),
+              if (filledTotal > 0)
+                HPill(label: l10n.itemFormFilledCount(filledTotal)),
+            ],
           ),
         ),
+        ItemFormDetailFields(
+          state: state,
+          errorAnchors: _anchors,
+          onChanged: onFieldsChanged,
+        ),
+        ItemFormSection(
+          id: 'attachments',
+          icon: Icons.attach_file_rounded,
+          title: l10n.attachmentsSection,
+          filled: filled['attachments']!,
+          // Short when empty and holds "Add attachment": always open.
+          initiallyExpanded: true,
+          children: [attachments(ItemAttachmentScope.files)],
+        ),
+        advancedSection,
+      ],
+    );
+
+    final saveButton = Padding(
+      padding: const EdgeInsets.only(top: 18),
+      child: HButton(
+        key: const ValueKey('item-form-save'),
+        full: true,
+        icon: Icons.check_rounded,
+        label: isSubmitting
+            ? l10n.itemFormSaving
+            : state.isCreateMode
+            ? l10n.itemFormSaveItem
+            : l10n.saveItemChanges,
+        onPressed: save,
       ),
     );
 
+    // Narrow or large text: the bar's Save shrinks to an icon so the title
+    // keeps its room.
+    final compactBar = MediaQuery.sizeOf(context).width / textScale < 400;
+    final topSave = compactBar
+        ? HIconButton(
+            icon: Icons.check_rounded,
+            label: l10n.commonSave,
+            accent: true,
+            onPressed: save,
+          )
+        : HButton(small: true, label: l10n.commonSave, onPressed: save);
+
     final scaffold = Scaffold(
-      appBar: AppBar(title: Text(title)),
-      bottomNavigationBar: saveBar,
-      body: SafeArea(
-        bottom: false,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isWide = constraints.maxWidth >= _twoColumnBreakpoint;
-            final padding = constraints.maxWidth < 600
-                ? HoomiSpacing.md
-                : HoomiSpacing.lg;
-
-            final mainColumn = Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ?failureWarning,
-                formFieldsSection,
-                const SizedBox(height: HoomiSpacing.lg),
-                attachmentSection,
-              ],
-            );
-
-            return SingleChildScrollView(
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: EdgeInsets.all(padding),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: isWide ? 1200 : 720),
-                  child: isWide
-                      ? Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(flex: 5, child: mainColumn),
-                            const SizedBox(width: HoomiSpacing.xl),
-                            Expanded(flex: 4, child: advancedSection),
-                          ],
-                        )
-                      : Column(
+      backgroundColor: Colors.transparent,
+      body: BackdropGroup(
+        child: Column(
+          children: [
+            _FormTopBar(title: title, action: topSave),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final isWide = constraints.maxWidth >= _twoColumnBreakpoint;
+                  final side = constraints.maxWidth < 600 ? 16.0 : 24.0;
+                  // Not a lazy ListView: scroll-to-error needs every field
+                  // built.
+                  return SingleChildScrollView(
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      side,
+                      4,
+                      side,
+                      40 + MediaQuery.paddingOf(context).bottom,
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: isWide ? 1200 : 720,
+                        ),
+                        child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            mainColumn,
-                            const SizedBox(height: HoomiSpacing.md),
-                            advancedSection,
+                            if (isWide)
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(flex: 5, child: mainColumn),
+                                  const SizedBox(width: 32),
+                                  Expanded(flex: 4, child: detailsColumn),
+                                ],
+                              )
+                            else ...[
+                              mainColumn,
+                              detailsColumn,
+                            ],
+                            saveButton,
                           ],
                         ),
-                ),
+                      ),
+                    ),
+                  );
+                },
               ),
-            );
-          },
+            ),
+          ],
         ),
       ),
     );
@@ -633,6 +793,60 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           ),
         },
         child: Focus(autofocus: true, child: guarded),
+      ),
+    );
+  }
+}
+
+/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
+/// centred title, small primary Save. Close pops through the form's
+/// [PopScope], so unsaved changes still ask first.
+class _FormTopBar extends StatelessWidget {
+  const _FormTopBar({required this.title, this.action});
+
+  final String title;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final mq = MediaQuery.of(context);
+    final desk = mq.size.width >= 900;
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        desk ? 32 : 16,
+        mq.padding.top + (desk ? 22 : 10),
+        desk ? 32 : 16,
+        desk ? 14 : 10,
+      ),
+      child: Row(
+        children: [
+          HIconButton(
+            icon: Icons.close_rounded,
+            label: l10n.commonClose,
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: desk ? TextAlign.start : TextAlign.center,
+                style: hText(
+                  context,
+                  desk ? 22 : 16,
+                  weight: desk ? FontWeight.w800 : FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          // Keeps the title centred when there is no action yet.
+          action ?? const SizedBox(width: 44),
+        ],
       ),
     );
   }

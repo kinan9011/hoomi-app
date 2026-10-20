@@ -294,7 +294,8 @@ void main() {
       ),
     );
     expect(find.text('Add Marker'), findsNothing);
-    expect(find.byTooltip('Delete Floor Plan'), findsNothing);
+    // Replace / delete live in the overflow menu, hidden without rights.
+    expect(find.byTooltip('More options'), findsNothing);
     await tester.tap(find.bySemanticsLabel('Marker: Drill'));
     await tester.pumpAndSettle();
     expect(find.text('Open item'), findsOneWidget);
@@ -339,7 +340,9 @@ void main() {
       screenBuilder: _screen,
       overrides: _overrides(repo),
     );
-    await tester.tap(find.byTooltip('Delete Floor Plan'));
+    await tester.tap(find.byTooltip('More options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete Floor Plan'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
@@ -375,7 +378,9 @@ void main() {
       screenBuilder: _screen,
       overrides: _overrides(_FakeRepo(plan: _plan)),
     );
-    await tester.tap(find.byTooltip('Replace image'));
+    await tester.tap(find.byTooltip('More options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Replace image'));
     await tester.pumpAndSettle();
     expect(
       find.text(

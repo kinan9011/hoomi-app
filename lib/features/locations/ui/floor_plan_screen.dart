@@ -8,8 +8,10 @@ import '../../../core/routing/generated/manifest.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/floor_plan_controller.dart';
 import '../data/location_detail_controller.dart';
 import '../data/locations_repository.dart';
@@ -34,6 +36,8 @@ final floorPlanImagePickerProvider = Provider<FloorPlanImagePicker>(
 
 /// Server-side upload limit (`max_file_upload`, default 10 MB).
 const _maxUploadBytes = 10 * 1024 * 1024;
+
+enum _PlanAction { replace, delete }
 
 class FloorPlanScreen extends ConsumerStatefulWidget {
   const FloorPlanScreen({
@@ -100,100 +104,138 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
         if (!didPop) _showSnack(l10n.floorPlanSaving);
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-          bottom: busy
-              ? const PreferredSize(
-                  preferredSize: Size.fromHeight(4),
-                  child: LinearProgressIndicator(minHeight: 4),
-                )
-              : null,
-          actions: [
-            if (hasFloorPlan && perms.canUpload)
-              IconButton(
-                icon: const Icon(Icons.add_photo_alternate_outlined),
-                tooltip: l10n.floorPlanReplace,
-                onPressed: state.isBusy ? null : () => _onReplace(plan),
-              ),
-            if (hasFloorPlan && perms.canDelete)
-              IconButton(
-                icon: const Icon(Icons.delete_outline),
-                color: Theme.of(context).colorScheme.error,
-                tooltip: l10n.locationsDeleteFloorPlan,
-                onPressed: state.isBusy ? null : _onDeleteFloorPlan,
-              ),
-          ],
-        ),
-        body: SafeArea(
-          child: switch (state.loadStatus) {
-            FloorPlanLoadStatus.initial ||
-            FloorPlanLoadStatus.loading => const LoadingView(),
-            FloorPlanLoadStatus.failure => _Scrollable(
-              child: ErrorView(
-                message: l10n.locationsFloorPlanLoadError,
-                retryLabel: l10n.commonRetry,
-                onRetry: _controller.load,
-              ),
-            ),
-            FloorPlanLoadStatus.empty => _Scrollable(
-              child: EmptyStateView(
-                icon: Icons.map_outlined,
-                title: l10n.locationsFloorPlanEmpty,
-                subtitle: perms.canUpload
-                    ? l10n.locationsFloorPlanEmptyBody
-                    : l10n.floorPlanNoPermissionBody,
-                action: perms.canUpload
-                    ? FilledButton.icon(
-                        icon: const Icon(Icons.upload_outlined),
-                        label: Text(l10n.locationsUploadFloorPlan),
-                        onPressed: state.isBusy ? null : _onUpload,
-                      )
-                    : null,
-              ),
-            ),
-            FloorPlanLoadStatus.loaded when plan != null => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _HintBar(
-                  text: state.placementMode
-                      ? l10n.locationsMarkerPlacementHint
-                      : perms.canEditMarkers && plan.markers.isNotEmpty
-                      ? l10n.floorPlanMoveHint
-                      : null,
-                  highlighted: state.placementMode,
-                ),
-                Expanded(
-                  child: FloorPlanCanvas(
-                    floorPlan: plan,
-                    transformController: _transformController,
-                    onPlace: state.placementMode ? _onPlace : null,
-                    onMarkerTap: (marker) => _onMarkerTap(marker, perms),
-                    onMarkerMoved: perms.canEditMarkers ? _onMarkerMoved : null,
-                    onImageSize: _controller.useImageSize,
+        backgroundColor: Colors.transparent,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            GlassTopBar(
+              leading: TopBarLeading.back,
+              title: Text(title),
+              actions: [
+                // Replace and delete share a menu so the destructive one is
+                // never a stray tap away.
+                if (hasFloorPlan && (perms.canUpload || perms.canDelete))
+                  PopupMenuButton<_PlanAction>(
+                    icon: const Icon(Icons.more_horiz_rounded),
+                    tooltip: l10n.locationsMoreOptions,
+                    enabled: !state.isBusy,
+                    onSelected: (action) => switch (action) {
+                      _PlanAction.replace => _onReplace(plan),
+                      _PlanAction.delete => _onDeleteFloorPlan(),
+                    },
+                    itemBuilder: (_) => [
+                      if (perms.canUpload)
+                        _menuItem(
+                          _PlanAction.replace,
+                          Icons.image_outlined,
+                          l10n.floorPlanReplace,
+                        ),
+                      if (perms.canDelete)
+                        _menuItem(
+                          _PlanAction.delete,
+                          Icons.delete_outline,
+                          l10n.locationsDeleteFloorPlan,
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                    ],
                   ),
-                ),
               ],
             ),
-            FloorPlanLoadStatus.loaded => const LoadingView(),
-          },
+            if (busy) const LinearProgressIndicator(minHeight: 4),
+            Expanded(
+              child: SafeArea(
+                top: false,
+                child: switch (state.loadStatus) {
+                  FloorPlanLoadStatus.initial ||
+                  FloorPlanLoadStatus.loading => const LoadingView(),
+                  FloorPlanLoadStatus.failure => _Scrollable(
+                    child: ErrorView(
+                      message: l10n.locationsFloorPlanLoadError,
+                      retryLabel: l10n.commonRetry,
+                      onRetry: _controller.load,
+                    ),
+                  ),
+                  FloorPlanLoadStatus.empty => _Scrollable(
+                    child: EmptyStateView(
+                      icon: Icons.map_outlined,
+                      title: l10n.locationsFloorPlanEmpty,
+                      subtitle: perms.canUpload
+                          ? l10n.locationsFloorPlanEmptyBody
+                          : l10n.floorPlanNoPermissionBody,
+                      action: perms.canUpload
+                          ? FilledButton.icon(
+                              icon: const Icon(Icons.upload_outlined),
+                              label: Text(l10n.locationsUploadFloorPlan),
+                              onPressed: state.isBusy ? null : _onUpload,
+                            )
+                          : null,
+                    ),
+                  ),
+                  FloorPlanLoadStatus.loaded when plan != null => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _Hint(
+                        text: state.placementMode
+                            ? l10n.locationsMarkerPlacementHint
+                            : perms.canEditMarkers && plan.markers.isNotEmpty
+                            ? l10n.floorPlanMoveHint
+                            : null,
+                        placing: state.placementMode,
+                      ),
+                      Expanded(
+                        child: FloorPlanCanvas(
+                          floorPlan: plan,
+                          transformController: _transformController,
+                          onPlace: state.placementMode ? _onPlace : null,
+                          onMarkerTap: (marker) => _onMarkerTap(marker, perms),
+                          onMarkerMoved: perms.canEditMarkers
+                              ? _onMarkerMoved
+                              : null,
+                          onImageSize: _controller.useImageSize,
+                        ),
+                      ),
+                    ],
+                  ),
+                  FloorPlanLoadStatus.loaded => const LoadingView(),
+                },
+              ),
+            ),
+          ],
         ),
-        floatingActionButton: hasFloorPlan && perms.canEditMarkers
-            ? FloatingActionButton.extended(
-                onPressed: state.isBusy
-                    ? null
-                    : () => _controller.setPlacementMode(!state.placementMode),
-                icon: Icon(
-                  state.placementMode
-                      ? Icons.close
-                      : Icons.add_location_alt_outlined,
-                ),
-                label: Text(
-                  state.placementMode
-                      ? l10n.floorPlanCancelPlacement
-                      : l10n.locationsAddMarker,
-                ),
+        // Hidden while a save / upload / delete is in flight.
+        floatingActionButton:
+            hasFloorPlan && perms.canEditMarkers && !state.isBusy
+            ? HFab(
+                icon: state.placementMode
+                    ? Icons.close_rounded
+                    : Icons.add_location_alt_outlined,
+                label: state.placementMode
+                    ? l10n.floorPlanCancelPlacement
+                    : l10n.locationsAddMarker,
+                onPressed: () =>
+                    _controller.setPlacementMode(!state.placementMode),
               )
             : null,
+      ),
+    );
+  }
+
+  PopupMenuItem<_PlanAction> _menuItem(
+    _PlanAction value,
+    IconData icon,
+    String label, {
+    Color? color,
+  }) {
+    return PopupMenuItem(
+      value: value,
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: HoomiSpacing.md),
+          Flexible(
+            child: Text(label, style: TextStyle(color: color)),
+          ),
+        ],
       ),
     );
   }
@@ -462,52 +504,23 @@ class _Scrollable extends StatelessWidget {
   }
 }
 
-/// One-line contextual hint above the canvas (placement / move help).
-class _HintBar extends StatelessWidget {
-  const _HintBar({required this.text, required this.highlighted});
+/// Contextual hint above the canvas (placement / move help).
+class _Hint extends StatelessWidget {
+  const _Hint({required this.text, required this.placing});
 
   final String? text;
-  final bool highlighted;
+  final bool placing;
 
   @override
   Widget build(BuildContext context) {
     final message = text;
     if (message == null) return const SizedBox.shrink();
-    final scheme = Theme.of(context).colorScheme;
     return Semantics(
-      liveRegion: highlighted,
-      child: Material(
-        color: highlighted
-            ? scheme.primaryContainer
-            : scheme.surfaceContainerHigh,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
-          ),
-          child: Row(
-            children: [
-              Icon(
-                highlighted ? Icons.touch_app_outlined : Icons.info_outline,
-                size: 20,
-                color: highlighted
-                    ? scheme.onPrimaryContainer
-                    : scheme.onSurfaceVariant,
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Text(
-                  message,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: highlighted
-                        ? scheme.onPrimaryContainer
-                        : scheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+      liveRegion: placing,
+      child: HBanner(
+        icon: placing ? Icons.touch_app_outlined : Icons.info_outline_rounded,
+        title: message,
+        margin: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 8),
       ),
     );
   }

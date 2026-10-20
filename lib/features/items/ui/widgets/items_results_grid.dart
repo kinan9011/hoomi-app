@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/breakpoints.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../locations/data/taxonomy_controller.dart';
+import '../../../locations/ui/widgets/room_identity.dart';
 import '../../data/items_controller.dart';
 import '../../models/item_models.dart';
 import 'duplicate_item_dialog.dart';
 import 'item_card.dart';
 
+/// Item results as one glass list of rows or a grid of tiles
+/// (`hoomi-screens1.jsx:37-60`).
 class ItemsResultsGrid extends ConsumerWidget {
   const ItemsResultsGrid({
     super.key,
@@ -19,11 +24,14 @@ class ItemsResultsGrid extends ConsumerWidget {
     required this.onTapSelectedItem,
     required this.onOpenItem,
     this.sliver = false,
+    this.layout,
+    this.canSelect = true,
+    this.canCreate = true,
   });
 
-  /// Renders as a lazily-built [SliverList]/[SliverGrid] for use directly in
-  /// a [CustomScrollView]. The default box mode (shrink-wrapped) builds every
-  /// card up front, which is fine for short embedded lists only.
+  /// Renders as a lazily-built sliver for use directly in a
+  /// [CustomScrollView]. The default box mode (shrink-wrapped) builds every
+  /// row up front, which is fine for short embedded lists only.
   final bool sliver;
 
   final List<ItemSummary> items;
@@ -33,32 +41,65 @@ class ItemsResultsGrid extends ConsumerWidget {
   final ValueChanged<String> onTapSelectedItem;
   final ValueChanged<String> onOpenItem;
 
-  static const _gridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(
-    maxCrossAxisExtent: 320,
-    mainAxisSpacing: HoomiSpacing.md,
-    crossAxisSpacing: HoomiSpacing.md,
-    childAspectRatio: 1.08,
-  );
+  /// [ItemCardLayout.row] or [ItemCardLayout.grid]; null keeps rows on
+  /// compact widths and tiles on wider ones.
+  final ItemCardLayout? layout;
+
+  /// Long-press / "Select" enter multi-select (bulk edit or delete rights).
+  final bool canSelect;
+
+  /// "Duplicate" and "Save as template" (create rights).
+  final bool canCreate;
+
+  static const _gap = 10.0;
+
+  bool _grid(double width) =>
+      (layout ??
+          (width < HoomiBreakpoints.compact ? null : ItemCardLayout.grid)) ==
+      ItemCardLayout.grid;
+
+  static int _columns(double width) => (width / 220).ceil().clamp(2, 4);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Only the tree and the parent map: other taxonomy changes (tags,
+    // refresh flags) don't rebuild every row.
+    final (tree, parents) = ref.watch(
+      taxonomyControllerProvider.select((t) => (t.locationTree, t.parentOfId)),
+    );
+    final taxonomy = const TaxonomyState.initial().copyWith(
+      locationTree: tree,
+      parentOfId: parents,
+    );
+    Widget card(ItemSummary item, ItemCardLayout l) =>
+        _buildCard(context, ref, item, l, roomFor(taxonomy, item.location?.id));
+
     if (sliver) {
       return SliverLayoutBuilder(
         builder: (context, constraints) {
-          if (constraints.crossAxisExtent < HoomiBreakpoints.compact) {
-            return SliverList.separated(
-              itemCount: items.length,
-              separatorBuilder: (_, _) =>
-                  const SizedBox(height: HoomiSpacing.md),
-              itemBuilder: (context, i) =>
-                  _buildCard(context, ref, items[i], isGrid: false),
+          final width = constraints.crossAxisExtent;
+          if (_grid(width)) {
+            final cols = _columns(width);
+            return SliverList.builder(
+              itemCount: (items.length / cols).ceil(),
+              itemBuilder: (context, r) => _tileRow([
+                for (final it in items.skip(r * cols).take(cols))
+                  card(it, ItemCardLayout.grid),
+              ], cols),
             );
           }
-          return SliverGrid.builder(
-            gridDelegate: _gridDelegate,
-            itemCount: items.length,
-            itemBuilder: (context, i) =>
-                _buildCard(context, ref, items[i], isGrid: true),
+          final g = context.glass;
+          return DecoratedSliver(
+            decoration: g.card(radius: g.radius),
+            sliver: SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 2, 14, 2),
+              sliver: SliverList.separated(
+                itemCount: items.length,
+                separatorBuilder: (_, _) =>
+                    Divider(height: 1, thickness: 1, color: g.hair),
+                itemBuilder: (context, i) => card(items[i], ItemCardLayout.row),
+              ),
+            ),
           );
         },
       );
@@ -66,84 +107,104 @@ class ItemsResultsGrid extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final breakpoint = constraints.breakpoint;
-        if (breakpoint == LayoutBreakpoint.compact) {
-          // Lazy list — only builds visible cards. For 1000+ items this
-          // keeps first-frame bounded; the eager Column+for pattern was
-          // a perf trap identified in Phase 125 audit.
-          return ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: items.length,
-            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.md),
-            itemBuilder: (_, i) =>
-                _buildCard(context, ref, items[i], isGrid: false),
+        final width = constraints.maxWidth;
+        if (_grid(width)) {
+          final cols = _columns(width);
+          return Column(
+            children: [
+              for (var r = 0; r * cols < items.length; r++)
+                _tileRow([
+                  for (final it in items.skip(r * cols).take(cols))
+                    card(it, ItemCardLayout.grid),
+                ], cols),
+            ],
           );
         }
-
-        return GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: items.length,
-          gridDelegate: _gridDelegate,
-          itemBuilder: (context, index) =>
-              _buildCard(context, ref, items[index], isGrid: true),
+        return GlassList(
+          children: [for (final it in items) card(it, ItemCardLayout.row)],
         );
       },
+    );
+  }
+
+  /// One grid row; tiles share the tallest tile's height, so text scaling
+  /// never overflows a fixed cell.
+  Widget _tileRow(List<Widget> tiles, int cols) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: _gap),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < cols; i++) ...[
+              if (i > 0) const SizedBox(width: _gap),
+              Expanded(child: i < tiles.length ? tiles[i] : const SizedBox()),
+            ],
+          ],
+        ),
+      ),
     );
   }
 
   Widget _buildCard(
     BuildContext context,
     WidgetRef ref,
-    ItemSummary item, {
-    required bool isGrid,
-  }) {
+    ItemSummary item,
+    ItemCardLayout layout,
+    RoomRef? room,
+  ) {
     return ItemCard(
       item: item,
+      room: room,
       isSelected: selectedItemIds.contains(item.id),
       isSelectionMode: isSelectionMode,
-      layout: isGrid ? ItemCardLayout.grid : ItemCardLayout.list,
-      onLongPress: () => onLongPressItem(item.id),
-      onSelect: () => onLongPressItem(item.id),
+      layout: layout,
+      onLongPress: canSelect ? () => onLongPressItem(item.id) : null,
+      onSelect: canSelect ? () => onLongPressItem(item.id) : null,
       onTap: isSelectionMode
           ? () => onTapSelectedItem(item.id)
           : () => onOpenItem(item.id),
-      onSaveAsTemplate: () async {
-        final controller = ref.read(itemsControllerProvider.notifier);
-        final success = await controller.saveAsTemplate(item.id);
-        if (context.mounted) {
-          final l10n = AppLocalizations.of(context)!;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                success ? l10n.saveAsTemplateSuccess : l10n.saveAsTemplateError,
-              ),
-            ),
-          );
-        }
-      },
-      onDuplicate: () {
-        final controller = ref.read(itemsControllerProvider.notifier);
-        showDialog<void>(
-          context: context,
-          builder: (_) => DuplicateItemDialog(
-            itemId: item.id,
-            onSuccess: (_) {
-              controller.refreshAfterItemMutation();
+      onSaveAsTemplate: !canCreate
+          ? null
+          : () async {
+              final controller = ref.read(itemsControllerProvider.notifier);
+              final success = await controller.saveAsTemplate(item.id);
               if (context.mounted) {
+                final l10n = AppLocalizations.of(context)!;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
-                      AppLocalizations.of(context)!.duplicateItemConfirm,
+                      success
+                          ? l10n.saveAsTemplateSuccess
+                          : l10n.saveAsTemplateError,
                     ),
                   ),
                 );
               }
             },
-          ),
-        );
-      },
+      onDuplicate: !canCreate
+          ? null
+          : () {
+              final controller = ref.read(itemsControllerProvider.notifier);
+              showDialog<void>(
+                context: context,
+                builder: (_) => DuplicateItemDialog(
+                  itemId: item.id,
+                  onSuccess: (_) {
+                    controller.refreshAfterItemMutation();
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            AppLocalizations.of(context)!.duplicateItemConfirm,
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                ),
+              );
+            },
     );
   }
 }

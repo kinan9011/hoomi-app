@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -16,17 +14,11 @@ class ItemDeleteDialog {
     required String itemName,
     required VoidCallback onConfirm,
   }) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
+    // Glass sheet colour + radius come from the theme's bottomSheetTheme.
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: colors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
       builder: (_) => ConfirmDeleteSheet(
         icon: Icons.delete_outline,
         title: l10n.deleteItemTitle(itemName),

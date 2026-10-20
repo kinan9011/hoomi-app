@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -276,7 +277,9 @@ class _MarkerPin extends StatelessWidget {
                 child: Icon(
                   Icons.location_on,
                   size: 36,
-                  color: dragging ? scheme.tertiary : scheme.primary,
+                  color: dragging
+                      ? context.glass.accentDeep
+                      : context.glass.accent,
                   shadows: [
                     Shadow(
                       color: scheme.shadow.withValues(alpha: 0.45),

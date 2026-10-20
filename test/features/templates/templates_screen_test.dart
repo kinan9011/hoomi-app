@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
 import 'package:hoomi_app/core/websocket/websocket_provider.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
@@ -137,7 +138,7 @@ void main() {
       // TPL7 usage count on each card.
       expect(find.text('3 items created'), findsOneWidget);
       expect(find.text('No items created yet'), findsOneWidget);
-      expect(find.text('Create template'), findsOneWidget); // FAB
+      expect(find.text('New template'), findsOneWidget); // FAB
 
       await tester.enterText(find.byType(TextField), 'drill');
       await tester.pump();
@@ -181,7 +182,7 @@ void main() {
       );
       expect(find.text('Laptop'), findsOneWidget);
       expect(find.byIcon(Icons.more_vert), findsNothing);
-      expect(find.byType(FloatingActionButton), findsNothing);
+      expect(find.byType(HFab), findsNothing);
     });
 
     testWidgets('load failure shows retry that refetches', (tester) async {
@@ -222,7 +223,7 @@ void main() {
         overrides: _overrides(repo),
       );
 
-      await tester.tap(find.byType(FloatingActionButton));
+      await tester.tap(find.byType(HFab));
       await tester.pumpAndSettle();
       await _tapInSheet(tester, find.text('Save template'));
       await tester.pumpAndSettle();
@@ -328,7 +329,11 @@ void main() {
         width: 320,
         locale: kMatrixLocaleArScaled,
       );
-      await tester.tap(find.byType(FloatingActionButton));
+      // Locale-independent: the hero's Create item button.
+      final createItem = find.widgetWithIcon(HButton, Icons.add_box_outlined);
+      await tester.ensureVisible(createItem);
+      await tester.pumpAndSettle();
+      await tester.tap(createItem);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.byType(TextFormField), findsWidgets);

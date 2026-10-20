@@ -15,8 +15,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | 03 | module-identity-and-layout-model | done | `83fd8dd8` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5294 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 04 | adaptive-shell | done | `8cb6738a` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5370 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 05 | home | done | `379986f3` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5427 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 06 | search-scanner-notifications | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5510 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 07 | inventory-core | pending | | |
+| 06 | search-scanner-notifications | done | `58abd354` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5510 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
+| 07 | inventory-core | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5612 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 08 | food-and-shopping | pending | | |
 | 09 | money | pending | | |
 | 10 | home-and-hobbies | pending | | |
@@ -232,3 +232,60 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 - **Tests:** search overlay 49, scanner +92 → +97 incl. new desk/overlay/result/clip tests, notifications +88, new `test/features/food/food_barcode_scan_clip_test.dart`. Finder-only updates: `app_router_test` (/scan on Linux shows the desk scanner), search group-scoped finders, "Nothing found for “q”", Pantry→Food chip. Final full run (JSON reporter, `-j 2`): **+5510, 27 skipped, 0 failed**. Route guard 3/3. Analyze: 155 info, identical per rule and file. `flutter build linux --debug` ok.
   - Process: 3 parallel implementers (search / scanner / notifications), a task review each, one fix round each for scanner and notifications, then a final whole-wave review (1 critical: desktop inbox Back; 2 important: scan dim leak, second typed code ignored; plus minors), one fix wave and a scoped re-review, all addressed.
 - **Limitations:** no GUI smoke walk (headless); the smoke script is covered only by widget tests. Not device-tested: the `hoomi://scan` link from the desk QR, item/spool scanning without `scanWindow`, and the food screen camera path (it has no camera test hook). Android permission-denied has no "Open settings" (unchanged; iOS has it). On ≥900 Android tablets "Use this computer's camera" then Close leaves the scanner. On short screens with camera denied, the result card can cover "Type the code instead"; "Scan again" clears it.
+
+### Wave 07 — inventory-core
+
+- **Decisions:**
+  - **Shared pieces (made first by the controller):** `lib/features/locations/ui/widgets/room_identity.dart` (`kRoomHues`, `roomFor(TaxonomyState, locationId)` → `RoomRef` with top-level room, hue and spot path) and `lib/features/items/ui/widgets/item_status_pill.dart` (`ItemStatusPill`). `ItemCard` takes an optional `room:`; `ItemsResultsGrid` resolves it for each row, and room detail and tag detail use those same rows.
+  - **HFab** (`glass_buttons.dart`): it measures its label, and if the pill does not fit the FAB width it becomes a 54 px accent `HIconButton` with the label as tooltip and semantics. No caller wraps it anymore: the `FittedBox` wrappers and `LocationFab` were removed.
+  - **Items list:**
+    - The "Needs attention" and "Lent out" chips are omitted, because there is no server filter (Review Focus 3/D8). The room chips use the same `locations` server filter the filter sheet uses.
+    - The list status pill shows only warranty, because `ItemSummary` has no lent or service data.
+    - List vs grid is not persisted; table is still persisted, as the third segment at ≥600 px. The switch is `HoomiViewToggle` (48 px), not `HSeg` (42 px).
+    - Read-only users cannot select items, so they lose "Export selected". "Export CSV" of everything stays.
+  - **Item detail:**
+    - The 5 tabs are now sections. `tabs/item_history_section.dart` and `item_section_states.dart` are new; `details_tab_view`, `activity_tab_view`, `condition_history_tab_view` and `item_tab_fab` were deleted.
+    - Move is a partial PATCH called from the screen and guarded against double taps. Lend needs `items:edit` as well as `lending:create`.
+    - Delete Undo is still a `SnackBar`, because `showHToast` has no action.
+  - **Item form:**
+    - Name, worth and quantity are `TextFormField`s styled like `HField`, not `HField`/`HStepper`. This keeps the 255 limit, the formatters, scroll-to-error and a typed quantity.
+    - It has its own small top bar, because the desktop `GlassTopBar` adds search, bell and Add.
+    - `screen_factories` `'itemsNew'` now passes `parentId` and `locationId` (`ItemFormArgs.create(initialLocationId:)`). This fixes an old bug where both were dropped.
+    - Scan barcode opens `/scan/food`, and is hidden when Pantry is off.
+  - **Rooms:**
+    - The Rooms/Tree switch is `HoomiViewToggle`.
+    - A spot chip filters through the spot's own detail controller; long-press opens the spot.
+    - The floor plan's Replace and Delete are in the overflow menu.
+    - The sheets and dialogs were not restructured; they get the glass themes.
+  - **Tags, templates, trash:**
+    - The tag swatches are the 7 Look & feel hues, plus a custom colour.
+    - Template rows show the description, because the list model has no defaults; the per-row detail fetch was removed. Template detail shows the defaults as `HFacts`.
+    - Trash restore uses `showHToast`. On phones the trash row puts its actions under the subtitle.
+    - The a11y tag and template matrices check 44 px (`kHoomiTapTargetGuideline` in `test/helpers/screen_matrix.dart`).
+- **For later waves:**
+  - `test/helpers/screen_matrix.dart` `pumpScreenAt` now adds hermetic fakes for notifications and subscription status, so ≥900 runs no longer build Dio. A test's own override still wins.
+  - Wave 12:
+    - `HChip` is 40 px (under 44). Decide whether hit areas are 48 or 44.
+    - The trash row is duplicated between items and settings; it needs a core widget.
+    - `curatedTagColors` is unused.
+    - The room-detail bulk bar has no direct Delete for delete-only users (this was already so).
+    - The `tabs/` folder name is legacy.
+    - Unused l10n keys: `copyItemLinkTooltip`, `itemFormLocationLabel`, `itemFormNoLocationSelected`, `itemFormSectionBasics`, `itemFormSectionPlacement`, `itemFormTitleCreate`, `itemFormTitleEdit`, `itemInsuranceCoverageLabel`, `itemInsuranceProviderLabel`, `itemLocationSection`, `itemPurchaseFromLabel`, `itemsClearSelection`, `itemsSearchHint`, `itemValueLabel`, `locationsUiSubLocations`.
+  - **Backend handoff TPL-R1:** add the default fields to `ItemTemplateSummary` / `GET /templates`, so template rows can show the "Brand, model, location…" summary.
+  - **Not verifiable locally:** whether the backend `locations=` filter includes sub-locations.
+- **Tests:**
+  - New files: `items_list_redesign` 26, `item_detail_redesign` 17, `item_form_redesign` 20, `rooms_redesign` 15, `room_identity` 3, `tags_redesign` 6, `templates_redesign` 8, `trash_redesign` 5, `hfab` 3 (incl. RTL).
+  - Finder-only and expectation updates in the existing items, locations, tags, templates and settings tests, `app_router_test` and `hoomi_network_image_test` (thumb 50).
+  - Final full run (`-j 2`): **+5612, 27 skipped, 0 failed**. Route guard 3/3. Analyze: 155 info, identical per rule and file. `flutter build linux --debug` ok.
+  - Process: 5 parallel implementers, then a task review and 1–2 fix rounds for each task, plus a scoped re-review of 7.5. After that came the integration fixes:
+    - the bulk quantity accepts digits only;
+    - the archived toggle is dimmed and locked while submitting;
+    - `Semantics` labels on the hint-only fields;
+    - the HFab wrappers were removed.
+  - The final whole-wave review found 0 Critical/Important. Its minors were fixed (tag-detail room rows, Move guard, HFab RTL test) or deferred (above).
+- **Limitations:**
+  - No GUI smoke walk (headless); the smoke script is covered only by widget tests.
+  - The history preview shares the activity filter state with `/items/:id/activity`.
+  - Opening item detail now makes up to 4 extra GETs, because the sections used to load lazily as tabs.
+  - A condition change can appear twice in History (as the event and as the entry).
+  - Not device-tested: the floor-plan thumbnail, and the camera/OCR paths in the form.

@@ -3,14 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/app_exception.dart';
-import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/tags_providers.dart';
 import '../data/tags_repository.dart';
 import '../models/tag_models.dart';
@@ -18,6 +19,8 @@ import 'widgets/tag_color_dot.dart';
 import 'widgets/tag_delete_dialog.dart';
 import 'widgets/tag_editor_sheet.dart';
 
+/// Tags (`TagsScreen`, `hoomi-screens3.jsx:270`): big title, search, a glass
+/// list of colour-toned rows and a "New tag" FAB.
 class TagsListScreen extends ConsumerStatefulWidget {
   const TagsListScreen({super.key, this.openCreate = false});
 
@@ -61,72 +64,62 @@ class _TagsListScreenState extends ConsumerState<TagsListScreen> {
   Widget build(BuildContext context) {
     final tagsAsync = ref.watch(tagsListProvider);
     final perms = ref.watch(tagPermissionsProvider);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: colors.bg,
-      appBar: AppBar(
-        leading: shellLeading(context),
-        title: Text(l10n.navTags),
-        backgroundColor: colors.bg,
-      ),
+      backgroundColor: Colors.transparent,
       floatingActionButton: perms.create
-          ? FloatingActionButton.extended(
-              heroTag: null,
-              tooltip: l10n.tagsNewTag,
+          ? HFab(
+              label: l10n.tagsNewTag,
               onPressed: () => TagEditorSheet.show(context),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.tagsNewTag),
             )
           : null,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: RefreshIndicator(
-              onRefresh: _refresh,
-              child: tagsAsync.when(
-                skipLoadingOnRefresh: true,
-                skipLoadingOnReload: true,
-                loading: () => const LoadingView(),
-                error: (e, _) => _Scrollable(
-                  child: ErrorView(
-                    message: l10n.couldNotLoadTags,
-                    retryLabel: l10n.retry,
-                    onRetry: () => ref.invalidate(tagsListProvider),
-                  ),
-                ),
-                data: (tags) => _buildList(context, tags, perms),
-              ),
-            ),
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: _refresh,
+        children: [
+          BigTitle(
+            title: l10n.navTags,
+            subtitle: l10n.moduleDescTags,
+            module: HoomiModule.tags,
           ),
-        ),
+          ...tagsAsync.when(
+            skipLoadingOnRefresh: true,
+            skipLoadingOnReload: true,
+            loading: () => [const SizedBox(height: 320, child: LoadingView())],
+            error: (e, _) => [
+              ErrorView(
+                message: l10n.couldNotLoadTags,
+                retryLabel: l10n.retry,
+                onRetry: () => ref.invalidate(tagsListProvider),
+              ),
+            ],
+            data: (tags) => _buildList(context, tags, perms),
+          ),
+          // Keeps the last row clear of the FAB.
+          if (perms.create) const SizedBox(height: 72),
+        ],
       ),
     );
   }
 
-  Widget _buildList(
+  List<Widget> _buildList(
     BuildContext context,
     List<InventoryTag> tags,
     TagPermissions perms,
   ) {
     final l10n = AppLocalizations.of(context)!;
     if (tags.isEmpty) {
-      return _Scrollable(
-        child: EmptyStateView(
+      return [
+        EmptyStateView(
           icon: Icons.sell_outlined,
           title: l10n.tagsEmptyTitle,
           subtitle: l10n.tagsEmptySubtitle,
-          action: perms.create
-              ? FilledButton.icon(
-                  onPressed: () => TagEditorSheet.show(context),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.tagsCreateFirst),
-                )
-              : null,
+          actionLabel: perms.create ? l10n.tagsCreateFirst : null,
+          actionIcon: Icons.add_rounded,
+          onAction: perms.create ? () => TagEditorSheet.show(context) : null,
         ),
-      );
+      ];
     }
 
     final query = _query.trim().toLowerCase();
@@ -136,82 +129,32 @@ class _TagsListScreenState extends ConsumerState<TagsListScreen> {
               .where((t) => t.name.toLowerCase().contains(query))
               .toList(growable: false);
 
-    return CustomScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(
-            HoomiSpacing.md,
-            HoomiSpacing.sm,
-            HoomiSpacing.md,
-            HoomiSpacing.sm,
-          ),
-          sliver: SliverToBoxAdapter(
-            child: TextField(
-              controller: _searchController,
-              onChanged: (v) => setState(() => _query = v),
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: l10n.tagsSearchHint,
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _query.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: l10n.clearSearch,
-                        icon: const Icon(Icons.close),
-                        onPressed: () {
-                          _searchController.clear();
-                          setState(() => _query = '');
-                        },
-                      ),
-              ),
-            ),
-          ),
-        ),
-        if (visible.isEmpty)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: EmptyStateView(
-              icon: Icons.search_off,
-              title: l10n.tagsNoMatches(_query.trim()),
-            ),
-          )
-        else
-          SliverPadding(
-            // Room for the extended FAB over the last row.
-            padding: const EdgeInsets.only(bottom: 96),
-            sliver: SliverList.separated(
-              itemCount: visible.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, index) =>
-                  _buildTile(context, visible[index], perms),
-            ),
-          ),
-      ],
-    );
+    return [
+      HField(
+        controller: _searchController,
+        hint: l10n.tagsSearchHint,
+        icon: Icons.search_rounded,
+        onChanged: (v) => setState(() => _query = v),
+      ),
+      const SizedBox(height: 14),
+      if (visible.isEmpty)
+        EmptyStateView(
+          icon: Icons.search_off,
+          title: l10n.tagsNoMatches(_query.trim()),
+        )
+      else
+        GlassList(children: [for (final tag in visible) _buildRow(tag, perms)]),
+    ];
   }
 
-  Widget _buildTile(
-    BuildContext context,
-    InventoryTag tag,
-    TagPermissions perms,
-  ) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+  Widget _buildRow(InventoryTag tag, TagPermissions perms) {
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final count = l10n.tagsItemCount(tag.itemCount ?? 0);
 
-    return ListTile(
-      leading: SizedBox(
-        width: 40,
-        child: Center(child: TagColorDot(color: tag.color, size: 20)),
-      ),
-      title: Text(
-        tag.name,
-        style: theme.textTheme.bodyLarge,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      ),
+    return HRow(
+      leading: TagToneIcon(color: tag.color),
+      title: Text(tag.name),
       subtitle: Text(
         tag.description.isEmpty ? count : '$count · ${tag.description}',
         maxLines: 1,
@@ -220,7 +163,7 @@ class _TagsListScreenState extends ConsumerState<TagsListScreen> {
       trailing: perms.edit || perms.delete
           ? PopupMenuButton<_TagAction>(
               tooltip: l10n.tagsMoreActions(tag.name),
-              icon: Icon(Icons.more_vert, color: colors.inkSoft),
+              icon: Icon(Icons.more_vert, color: g.inkSoft),
               onSelected: (action) => switch (action) {
                 _TagAction.edit => TagEditorSheet.show(context, tag: tag),
                 _TagAction.delete => _confirmDelete(context, tag),
@@ -240,10 +183,10 @@ class _TagsListScreenState extends ConsumerState<TagsListScreen> {
                   PopupMenuItem(
                     value: _TagAction.delete,
                     child: ListTile(
-                      leading: Icon(Icons.delete_outline, color: colors.danger),
+                      leading: Icon(Icons.delete_outline, color: g.danger.fg),
                       title: Text(
                         l10n.tagsMenuDelete,
-                        style: TextStyle(color: colors.danger),
+                        style: TextStyle(color: g.danger.fg),
                       ),
                       contentPadding: EdgeInsets.zero,
                       dense: true,
@@ -251,7 +194,7 @@ class _TagsListScreenState extends ConsumerState<TagsListScreen> {
                   ),
               ],
             )
-          : null,
+          : Icon(Icons.chevron_right_rounded, color: g.inkMuted),
       onTap: () => context.push(Routes.tagDetail_(id: tag.id)),
     );
   }
@@ -281,21 +224,6 @@ class _TagsListScreenState extends ConsumerState<TagsListScreen> {
         ),
       );
     }
-  }
-}
-
-/// Lets a non-list state (error, empty) take part in pull-to-refresh.
-class _Scrollable extends StatelessWidget {
-  const _Scrollable({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [SliverFillRemaining(hasScrollBody: false, child: child)],
-    );
   }
 }
 

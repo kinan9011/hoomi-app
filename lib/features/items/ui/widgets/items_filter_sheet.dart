@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 import '../../../locations/models/location_models.dart';
 import '../../../locations/ui/widgets/catalog_chips.dart';
@@ -106,12 +107,7 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
     final viewInsets = MediaQuery.viewInsetsOf(context);
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-        HoomiSpacing.md,
-        viewInsets.bottom + HoomiSpacing.lg,
-      ),
+      padding: EdgeInsets.fromLTRB(16, 20, 16, viewInsets.bottom + 20),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,9 +115,9 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
           children: [
             Text(
               l10n.itemsFilterTitle,
-              style: Theme.of(context).textTheme.titleLarge,
+              style: hText(context, 22, weight: FontWeight.w800),
             ),
-            const SizedBox(height: HoomiSpacing.md),
+            const SizedBox(height: 16),
             TaxonomyPickerField(
               label: l10n.itemsLocationIdsLabel,
               emptyLabel: l10n.itemsNoLocations,
@@ -133,7 +129,7 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
                     .toList(growable: false);
               }),
             ),
-            const SizedBox(height: HoomiSpacing.md),
+            const SizedBox(height: 12),
             TaxonomyPickerField(
               label: l10n.itemsTagIdsLabel,
               emptyLabel: l10n.itemsNoTags,
@@ -145,13 +141,13 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
                     .toList(growable: false);
               }),
             ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.itemsExcludeSelectedTags),
-              value: _negateTags,
-              onChanged: (v) => setState(() => _negateTags = v),
+            _toggleRow(
+              context,
+              l10n.itemsExcludeSelectedTags,
+              _negateTags,
+              (v) => setState(() => _negateTags = v),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
+            const SizedBox(height: 8),
             CatalogChips(
               itemTypes: _itemTypes,
               assignedModules: _assignedModules,
@@ -162,81 +158,96 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
             // Custom field filter rows
             for (var i = 0; i < _customFieldFilters.length; i++)
               _buildCustomFieldRow(context, l10n, i),
-            TextButton.icon(
-              icon: const Icon(Icons.add),
-              label: Text(l10n.itemsAddCustomFieldFilter),
+            HButton.ghost(
+              icon: Icons.add_rounded,
+              label: l10n.itemsAddCustomFieldFilter,
               onPressed: () => setState(() {
                 _customFieldFilters.add((fieldName: '', value: ''));
                 _valueControllers.add(TextEditingController());
               }),
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.itemsIncludeArchived),
-              value: _includeArchived,
-              onChanged: (value) => setState(() => _includeArchived = value),
+            _toggleRow(
+              context,
+              l10n.itemsIncludeArchived,
+              _includeArchived,
+              (v) => setState(() => _includeArchived = v),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.itemsPhotoFilterLabel,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            // Wrapping chips instead of a SegmentedButton: three equal
+            SecTitle(title: l10n.itemsPhotoFilterLabel),
+            // Wrapping chips instead of a segmented control: three equal
             // segments at 320dp / 2x text broke labels one letter per line.
             Wrap(
-              spacing: HoomiSpacing.sm,
-              runSpacing: HoomiSpacing.sm,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 for (final (value, label) in [
                   (PhotoFilter.any, l10n.itemsPhotoFilterAny),
                   (PhotoFilter.withPhoto, l10n.itemsHasPhotos),
                   (PhotoFilter.withoutPhoto, l10n.itemsWithoutPhotos),
                 ])
-                  ChoiceChip(
-                    label: Text(label),
+                  HChip(
+                    label: label,
                     selected: _photoFilter == value,
-                    onSelected: (_) => setState(() => _photoFilter = value),
+                    onTap: () => setState(() => _photoFilter = value),
                   ),
               ],
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            DropdownButtonFormField<int>(
-              initialValue: _pageSize,
-              decoration: InputDecoration(labelText: l10n.itemsPerPageLabel),
-              items: const [25, 50, 100]
-                  .map(
-                    (value) =>
-                        DropdownMenuItem(value: value, child: Text('$value')),
-                  )
-                  .toList(growable: false),
-              onChanged: (value) {
-                if (value != null) {
-                  setState(() => _pageSize = value);
-                }
-              },
+            SecTitle(title: l10n.itemsPerPageLabel),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final value in const [25, 50, 100])
+                  HChip(
+                    label: '$value',
+                    selected: _pageSize == value,
+                    onTap: () => setState(() => _pageSize = value),
+                  ),
+              ],
             ),
-            const SizedBox(height: HoomiSpacing.lg),
+            const SizedBox(height: 24),
             // OverflowBar stacks the buttons when they don't fit side by
             // side (German at 2x text) instead of squeezing the labels.
             OverflowBar(
               alignment: MainAxisAlignment.end,
-              spacing: HoomiSpacing.sm,
-              overflowSpacing: HoomiSpacing.sm,
+              spacing: 8,
+              overflowSpacing: 8,
               overflowAlignment: OverflowBarAlignment.end,
               children: [
-                TextButton(
+                HButton.ghost(
+                  label: l10n.itemsListFilterReset,
                   onPressed: _reset,
-                  child: Text(l10n.itemsListFilterReset),
                 ),
-                FilledButton.icon(
+                HButton(
+                  icon: Icons.check_rounded,
+                  label: l10n.itemsApplyFilters,
                   onPressed: _apply,
-                  icon: const Icon(Icons.check),
-                  label: Text(l10n.itemsApplyFilters),
                 ),
               ],
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Label + [HToggle] (44 px hit area); the whole row toggles too.
+  Widget _toggleRow(
+    BuildContext context,
+    String label,
+    bool value,
+    ValueChanged<bool> onChanged,
+  ) {
+    return InkWell(
+      onTap: () => onChanged(!value),
+      excludeFromSemantics: true,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            Expanded(child: Text(label, style: hText(context, 15.5))),
+            const SizedBox(width: 12),
+            HToggle(value: value, onChanged: onChanged, semanticLabel: label),
           ],
         ),
       ),
@@ -336,9 +347,10 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
                         },
                       ),
               ),
-              IconButton(
-                icon: const Icon(Icons.close),
-                tooltip: l10n.itemsListRemoveFieldFilter,
+              const SizedBox(width: 8),
+              HIconButton(
+                icon: Icons.close_rounded,
+                label: l10n.itemsListRemoveFieldFilter,
                 onPressed: () => setState(() {
                   _customFieldFilters.removeAt(index);
                   _valueControllers.removeAt(index).dispose();
@@ -346,17 +358,22 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
               ),
             ],
           ),
-          TextField(
-            controller: valueCtrl,
-            decoration: InputDecoration(labelText: l10n.itemsCustomFieldValue),
-            onChanged: (val) {
-              // Read the current entry: `filter` was captured at build time
-              // and would overwrite a field name picked after this build.
-              _customFieldFilters[index] = (
-                fieldName: _customFieldFilters[index].fieldName,
-                value: val,
-              );
-            },
+          const SizedBox(height: 8),
+          // HField's hint goes away once typed; keep the name for a11y.
+          Semantics(
+            label: l10n.itemsCustomFieldValue,
+            child: HField(
+              controller: valueCtrl,
+              hint: l10n.itemsCustomFieldValue,
+              onChanged: (val) {
+                // Read the current entry: `filter` was captured at build time
+                // and would overwrite a field name picked after this build.
+                _customFieldFilters[index] = (
+                  fieldName: _customFieldFilters[index].fieldName,
+                  value: val,
+                );
+              },
+            ),
           ),
         ],
       ),

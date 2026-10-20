@@ -126,9 +126,14 @@ void main() {
       state: ItemFormState.initial(args).copyWith(status: ItemFormStatus.ready),
     );
 
-    expect(find.text('Create Item'), findsWidgets);
-    expect(find.byType(SingleChildScrollView), findsOneWidget);
-    expect(find.text('Location'), findsOneWidget);
+    expect(find.text('New item'), findsWidgets);
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is SingleChildScrollView && w.scrollDirection == Axis.vertical,
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Which room?'), findsOneWidget);
   });
 
   testWidgets('validation messages render inline', (tester) async {
@@ -147,7 +152,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Enter an item name before saving.'), findsOneWidget);
+    expect(find.text('Please give it a name'), findsOneWidget);
     expect(
       find.text('Choose a location before saving this item.'),
       findsOneWidget,
@@ -176,7 +181,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Edit Item'), findsOneWidget);
+    expect(find.text('Edit item'), findsOneWidget);
     expect(find.text('Save Item Changes'), findsOneWidget);
     // ItemFormAttachmentSection renders an "Attachments" header
     expect(find.text('Attachments'), findsWidgets);
@@ -206,7 +211,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('Save Item Changes'));
+    await tester.tap(find.text('Save'));
     await tester.pump();
 
     expect(

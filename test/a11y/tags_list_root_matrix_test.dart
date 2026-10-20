@@ -80,7 +80,7 @@ void main() {
         locale: kMatrixLocaleEn,
       );
 
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(kHoomiTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     },
   );

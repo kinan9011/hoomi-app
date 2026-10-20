@@ -85,9 +85,9 @@ void main() {
       image.url,
       'https://example.test/api/v1/items/item-1/attachments/thumb-1',
     );
-    expect(image.width, 60);
-    expect(image.height, 60);
-    expect(image.thumbWidth, 120);
+    expect(image.width, 50);
+    expect(image.height, 50);
+    expect(image.thumbWidth, 100);
   });
 
   testWidgets('HoomiNetworkImage wraps in Hero when heroTag is set', (

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -48,9 +49,6 @@ class LocationTreeRow extends ConsumerWidget {
     final expanded = expandedIds.contains(node.id);
     final hasChildren = node.children.isNotEmpty || node.items.isNotEmpty;
     final indent = locationTreeIndent(context, level);
-    final canCreate = canLocationAction(ref, LocationPerms.create);
-    final canEdit = canLocationAction(ref, LocationPerms.edit);
-    final canDelete = canLocationAction(ref, LocationPerms.delete);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -58,7 +56,7 @@ class LocationTreeRow extends ConsumerWidget {
         Padding(
           padding: EdgeInsetsDirectional.only(start: indent),
           child: Material(
-            color: colors.surfaceAlt,
+            color: context.glass.field,
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
             child: InkWell(
               borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -138,39 +136,10 @@ class LocationTreeRow extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    PopupMenuButton<_RowAction>(
-                      key: ValueKey('locationRowMenu-${node.id}'),
-                      tooltip: l10n.locationsUiRowActions(node.name),
-                      icon: Icon(Icons.more_vert, color: colors.inkSoft),
-                      onSelected: (action) => _onAction(context, action),
-                      itemBuilder: (_) => [
-                        if (canCreate)
-                          _menuItem(
-                            _RowAction.addChild,
-                            Icons.add_location_alt_outlined,
-                            l10n.locationsUiAddChild,
-                          ),
-                        if (canEdit)
-                          _menuItem(
-                            _RowAction.edit,
-                            Icons.edit_outlined,
-                            l10n.locationsUiEdit,
-                          ),
-                        _menuItem(
-                          _RowAction.floorPlan,
-                          Icons.map_outlined,
-                          l10n.locationsFloorPlan,
-                        ),
-                        if (canDelete) ...[
-                          const PopupMenuDivider(),
-                          _menuItem(
-                            _RowAction.delete,
-                            Icons.delete_outline,
-                            l10n.locationsUiDelete,
-                            color: colors.danger,
-                          ),
-                        ],
-                      ],
+                    LocationRowMenu(
+                      node: node,
+                      parentId: parentId,
+                      parentName: parentName,
                     ),
                   ],
                 ),
@@ -195,6 +164,60 @@ class LocationTreeRow extends ConsumerWidget {
             const SizedBox(height: HoomiSpacing.sm),
             _ItemTreeRow(key: ValueKey(item.id), item: item, level: level + 1),
           ],
+        ],
+      ],
+    );
+  }
+}
+
+/// Kebab with a location's row actions (Add sub-location, Edit, Floor plan,
+/// Delete), permission-gated. Shared by tree rows and room cards.
+class LocationRowMenu extends ConsumerWidget {
+  const LocationRowMenu({
+    super.key,
+    required this.node,
+    this.parentId,
+    this.parentName,
+  });
+
+  final LocationTreeNode node;
+  final String? parentId;
+  final String? parentName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
+    final canCreate = canLocationAction(ref, LocationPerms.create);
+    final canEdit = canLocationAction(ref, LocationPerms.edit);
+    final canDelete = canLocationAction(ref, LocationPerms.delete);
+    return PopupMenuButton<_RowAction>(
+      key: ValueKey('locationRowMenu-${node.id}'),
+      tooltip: l10n.locationsUiRowActions(node.name),
+      icon: Icon(Icons.more_vert, color: colors.inkSoft),
+      onSelected: (action) => _onAction(context, action),
+      itemBuilder: (_) => [
+        if (canCreate)
+          _menuItem(
+            _RowAction.addChild,
+            Icons.add_location_alt_outlined,
+            l10n.locationsUiAddChild,
+          ),
+        if (canEdit)
+          _menuItem(_RowAction.edit, Icons.edit_outlined, l10n.locationsUiEdit),
+        _menuItem(
+          _RowAction.floorPlan,
+          Icons.map_outlined,
+          l10n.locationsFloorPlan,
+        ),
+        if (canDelete) ...[
+          const PopupMenuDivider(),
+          _menuItem(
+            _RowAction.delete,
+            Icons.delete_outline,
+            l10n.locationsUiDelete,
+            color: colors.danger,
+          ),
         ],
       ],
     );
@@ -267,7 +290,7 @@ class _ItemTreeRow extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: colors.hairline),
+          side: BorderSide(color: context.glass.hair),
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         ),
         child: InkWell(

@@ -4,7 +4,39 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/features/notifications/data/notifications_repository.dart';
+import 'package:hoomi_app/features/payments/data/payment_repository.dart';
+import 'package:hoomi_app/features/payments/data/subscription_status_notifier.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+
+/// The project's tap-target floor (>= 44 px): the design's glass bar buttons
+/// (shell `HIconButton`) are 44, so Android's 48 guideline is stricter than
+/// the rule. Use with `meetsGuideline`.
+const kHoomiTapTargetGuideline = MinimumTapTargetGuideline(
+  size: Size(44, 44),
+  link: 'https://developer.apple.com/design/human-interface-guidelines/',
+);
+
+/// Never called: the notifications feed only loads when signed in.
+class _NoNetworkNotificationsRepository extends Fake
+    implements NotificationsRepository {}
+
+/// Never called while `Env.paymentsEnabled` is false (the tier is free).
+class _NoNetworkPaymentRepository extends Fake implements PaymentRepository {}
+
+/// Keeps the >= 900 px top bar (notification bell, Quick add's usable
+/// modules → subscription tier) from building a real Dio client. Prepended,
+/// so a test's own override of the same provider wins; each uses the same
+/// override kind as the existing tests (riverpod rejects a kind change when
+/// the matrix re-pumps).
+List<Override> get _hermeticShellOverrides => [
+  notificationsRepositoryProvider.overrideWithValue(
+    _NoNetworkNotificationsRepository(),
+  ),
+  subscriptionStatusNotifierProvider.overrideWith(
+    (ref) => SubscriptionStatusNotifier(_NoNetworkPaymentRepository())..load(),
+  ),
+];
 
 /// Widths exercised by the module-root responsive matrix (plan §Wave 8 Step 2).
 const List<double> kMatrixWidths = [320, 390, 600, 768, 1024];
@@ -67,7 +99,7 @@ Future<GoRouter> pumpScreenAt(
 
   await tester.pumpWidget(
     ProviderScope(
-      overrides: overrides,
+      overrides: [..._hermeticShellOverrides, ...overrides],
       child: MaterialApp.router(
         theme: AppTheme.buildTheme(
           state: AppearanceState(),

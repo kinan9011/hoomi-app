@@ -63,6 +63,7 @@ class ItemFormArgs {
     this.initialBarcode,
     this.parentId,
     this.parentName,
+    this.initialLocationId,
   }) : mode = ItemFormMode.create,
        itemId = null;
 
@@ -70,13 +71,17 @@ class ItemFormArgs {
     : mode = ItemFormMode.edit,
       initialBarcode = null,
       parentId = null,
-      parentName = null;
+      parentName = null,
+      initialLocationId = null;
 
   final ItemFormMode mode;
   final String? itemId;
   final String? initialBarcode;
   final String? parentId;
   final String? parentName;
+
+  /// Pre-selected location (e.g. "Add item" on a room page).
+  final String? initialLocationId;
 
   bool get isEdit => mode == ItemFormMode.edit;
 
@@ -87,12 +92,19 @@ class ItemFormArgs {
         other.itemId == itemId &&
         other.initialBarcode == initialBarcode &&
         other.parentId == parentId &&
-        other.parentName == parentName;
+        other.parentName == parentName &&
+        other.initialLocationId == initialLocationId;
   }
 
   @override
-  int get hashCode =>
-      Object.hash(mode, itemId, initialBarcode, parentId, parentName);
+  int get hashCode => Object.hash(
+    mode,
+    itemId,
+    initialBarcode,
+    parentId,
+    parentName,
+    initialLocationId,
+  );
 }
 
 class ItemFormValidationErrors {
@@ -190,7 +202,7 @@ class ItemFormState {
     : status = ItemFormStatus.initial,
       itemId = null,
       name = '',
-      locationId = '',
+      locationId = args.initialLocationId ?? '',
       quantityText = args.isEdit ? '' : '1',
       valueText = '',
       tagIds = const <String>[],
@@ -522,9 +534,26 @@ class ItemFormController extends StateNotifier<ItemFormState> {
   /// Locale used to parse numbers typed in the form; set by [save].
   String _locale = 'en';
 
+  /// A sub-item opened from a route only knows its parent's id: fetch the
+  /// name for the "Sub-item of" banner. Best effort; the id stays usable.
+  Future<void> _loadParentName() async {
+    final parentId = state.args.parentId;
+    if (parentId == null || (state.parentName?.isNotEmpty ?? false)) return;
+    try {
+      final parent = await _repository.fetchItem(
+        parentId,
+        cancelToken: _cancelToken,
+      );
+      if (mounted) state = state.copyWith(parentName: parent.name);
+    } catch (e) {
+      printLog('[ItemFormController] parent name lookup failed: $e');
+    }
+  }
+
   Future<void> load() async {
     if (!state.isEditMode || state.args.itemId == null) {
       state = state.copyWith(status: ItemFormStatus.ready, clearError: true);
+      await _loadParentName();
       return;
     }
 

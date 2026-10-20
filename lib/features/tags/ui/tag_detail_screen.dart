@@ -5,18 +5,25 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../items/ui/widgets/item_card.dart';
+import '../../locations/data/taxonomy_controller.dart';
+import '../../locations/ui/widgets/room_identity.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/tag_detail_controller.dart';
 import '../data/tags_providers.dart';
+import '../models/tag_models.dart';
 import 'widgets/tag_color_dot.dart';
 import 'widgets/tag_delete_dialog.dart';
 import 'widgets/tag_editor_sheet.dart';
 
+/// Tag detail (Detail pattern): a header card in the tag's colour with its
+/// description and count, then the tagged items.
 class TagDetailScreen extends ConsumerWidget {
   const TagDetailScreen({super.key, required this.tagId});
 
@@ -27,212 +34,125 @@ class TagDetailScreen extends ConsumerWidget {
     final state = ref.watch(tagDetailControllerProvider(tagId));
     final controller = ref.read(tagDetailControllerProvider(tagId).notifier);
     final perms = ref.watch(tagPermissionsProvider);
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final textTheme = theme.textTheme;
+    final taxonomy = ref.watch(taxonomyControllerProvider);
     final l10n = AppLocalizations.of(context)!;
     final tag = state.tag;
 
-    // The screen keeps its own AppBar in every state so Back is always there.
-    PreferredSizeWidget appBar({List<Widget>? actions}) => AppBar(
-      title: Text(
-        tag?.name ?? l10n.navTags,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-      backgroundColor: colors.bg,
-      actions: actions,
+    // The top bar stays in every state so Back is always there.
+    final top = shellTopBar(
+      context,
+      actions: [
+        if (tag != null && perms.edit)
+          HIconButton(
+            icon: Icons.edit_outlined,
+            label: l10n.tagsMenuEdit,
+            onPressed: () async {
+              final saved = await TagEditorSheet.show(context, tag: tag);
+              if (saved != null) controller.load();
+            },
+          ),
+        if (tag != null && perms.delete)
+          PopupMenuButton<int>(
+            tooltip: l10n.tagsMoreActions(tag.name),
+            icon: const Icon(Icons.more_horiz_rounded),
+            style: IconButton.styleFrom(
+              backgroundColor: context.glass.bar.color,
+              side: BorderSide(color: context.glass.rim),
+              fixedSize: const Size.square(44),
+            ),
+            onSelected: (_) => _confirmDelete(context, ref, controller),
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: 0,
+                child: Text(
+                  l10n.tagsMenuDelete,
+                  style: TextStyle(color: context.glass.danger.fg),
+                ),
+              ),
+            ],
+          ),
+      ],
     );
 
+    final List<Widget> children;
     if (tag == null) {
-      final Widget body;
       if (state.status == TagDetailStatus.failure) {
         final notFound = state.error is NotFoundException;
-        body = ErrorView(
-          message: notFound ? l10n.tagDetailNotFound : l10n.tagDetailLoadFailed,
-          retryLabel: notFound ? null : l10n.retry,
-          onRetry: notFound ? null : controller.load,
-        );
+        children = [
+          ErrorView(
+            message: notFound
+                ? l10n.tagDetailNotFound
+                : l10n.tagDetailLoadFailed,
+            retryLabel: notFound ? null : l10n.retry,
+            onRetry: notFound ? null : controller.load,
+          ),
+        ];
       } else {
-        body = const LoadingView();
+        children = [const SizedBox(height: 320, child: LoadingView())];
       }
-      return Scaffold(
-        backgroundColor: colors.bg,
-        appBar: appBar(),
-        body: SafeArea(child: body),
-      );
+    } else {
+      children = [
+        DetailLayout(
+          hero: _TagHeader(
+            tag: tag,
+            // The paged total follows the item filter; the tag's count may
+            // lag a WS refresh behind.
+            count: state.status == TagDetailStatus.empty ? 0 : state.total,
+          ),
+          body: [
+            SecTitle(title: l10n.tagDetailItemsHeader),
+            if (state.status == TagDetailStatus.empty)
+              EmptyStateView(
+                icon: Icons.label_off_outlined,
+                title: l10n.tagDetailEmptyTitle,
+                subtitle: l10n.tagDetailEmptySubtitle,
+              )
+            else ...[
+              GlassList(
+                children: [
+                  for (final item in state.items)
+                    ItemCard(
+                      item: item,
+                      // Same room hue + "Room · spot" as the items list.
+                      room: roomFor(taxonomy, item.location?.id),
+                      layout: ItemCardLayout.row,
+                      isSelected: false,
+                      isSelectionMode: false,
+                      onTap: () =>
+                          context.push(Routes.itemsDetail_(id: item.id)),
+                    ),
+                ],
+              ),
+              if (state.hasMore)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Center(
+                    child: state.isLoadingMore
+                        ? const Padding(
+                            padding: EdgeInsets.all(12),
+                            child: SizedBox.square(
+                              dimension: 24,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          )
+                        : HButton.ghost(
+                            label: l10n.tagDetailLoadMore,
+                            onPressed: controller.loadMore,
+                          ),
+                  ),
+                ),
+            ],
+          ],
+        ),
+      ];
     }
 
     return Scaffold(
-      backgroundColor: colors.bg,
-      appBar: appBar(
-        actions: [
-          if (perms.edit)
-            IconButton(
-              tooltip: l10n.tagsMenuEdit,
-              icon: const Icon(Icons.edit_outlined),
-              onPressed: () async {
-                final saved = await TagEditorSheet.show(context, tag: tag);
-                if (saved != null) controller.load();
-              },
-            ),
-          if (perms.delete)
-            IconButton(
-              tooltip: l10n.tagsMenuDelete,
-              icon: Icon(Icons.delete_outline, color: colors.danger),
-              onPressed: () => _confirmDelete(context, ref, controller),
-            ),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: RefreshIndicator(
-              onRefresh: controller.load,
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Card(
-                      margin: const EdgeInsets.fromLTRB(
-                        HoomiSpacing.md,
-                        HoomiSpacing.md,
-                        HoomiSpacing.md,
-                        0,
-                      ),
-                      color: colors.surfaceAlt,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusLg,
-                        ),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(HoomiSpacing.md),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            TagColorDot(color: tag.color, size: 32),
-                            const SizedBox(width: HoomiSpacing.md),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    tag.name,
-                                    style: textTheme.titleLarge?.copyWith(
-                                      color: colors.ink,
-                                    ),
-                                  ),
-                                  if (tag.description.isNotEmpty) ...[
-                                    const SizedBox(height: HoomiSpacing.xs),
-                                    Text(
-                                      tag.description,
-                                      style: textTheme.bodyMedium?.copyWith(
-                                        color: colors.inkSoft,
-                                      ),
-                                    ),
-                                  ],
-                                  const SizedBox(height: HoomiSpacing.xs),
-                                  Text(
-                                    // The paged total follows the item
-                                    // filter; the tag's count may lag a WS
-                                    // refresh behind.
-                                    l10n.tagsItemCount(
-                                      state.status == TagDetailStatus.empty
-                                          ? 0
-                                          : state.total,
-                                    ),
-                                    style: textTheme.bodyMedium?.copyWith(
-                                      color: colors.inkSoft,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        HoomiSpacing.md,
-                        HoomiSpacing.lg,
-                        HoomiSpacing.md,
-                        HoomiSpacing.sm,
-                      ),
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          l10n.tagDetailItemsHeader,
-                          style: textTheme.titleSmall?.copyWith(
-                            color: colors.inkSoft,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (state.status == TagDetailStatus.empty)
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: EmptyStateView(
-                        icon: Icons.label_off_outlined,
-                        title: l10n.tagDetailEmptyTitle,
-                        subtitle: l10n.tagDetailEmptySubtitle,
-                      ),
-                    )
-                  else ...[
-                    SliverPadding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: HoomiSpacing.md,
-                      ),
-                      sliver: SliverList.separated(
-                        itemCount: state.items.length,
-                        separatorBuilder: (_, _) =>
-                            const SizedBox(height: HoomiSpacing.sm),
-                        itemBuilder: (context, index) {
-                          final item = state.items[index];
-                          return ItemCard(
-                            item: item,
-                            isSelected: false,
-                            isSelectionMode: false,
-                            onTap: () =>
-                                context.push(Routes.itemsDetail_(id: item.id)),
-                          );
-                        },
-                      ),
-                    ),
-                    if (state.hasMore)
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.all(HoomiSpacing.md),
-                          child: Center(
-                            child: state.isLoadingMore
-                                ? const SizedBox.square(
-                                    dimension: 24,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : TextButton(
-                                    onPressed: controller.loadMore,
-                                    child: Text(l10n.tagDetailLoadMore),
-                                  ),
-                          ),
-                        ),
-                      ),
-                    const SliverToBoxAdapter(
-                      child: SizedBox(height: HoomiSpacing.lg),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ),
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: top,
+        onRefresh: tag == null ? null : controller.load,
+        children: children,
       ),
     );
   }
@@ -279,5 +199,71 @@ class TagDetailScreen extends ConsumerWidget {
     } else {
       router.go(Routes.tags_);
     }
+  }
+}
+
+/// Header card tinted with the tag's colour: tone square, name,
+/// description and item count.
+class _TagHeader extends StatelessWidget {
+  const _TagHeader({required this.tag, required this.count});
+
+  final InventoryTag tag;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final l10n = AppLocalizations.of(context)!;
+    final color = parseTagColor(tag.color);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: GlassCard(
+        tintHue: color == null ? null : HoomiColors.hueOf(color),
+        padding: const EdgeInsets.all(18),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TagToneIcon(color: tag.color, size: 64),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      tag.name,
+                      style: hText(
+                        context,
+                        24,
+                        weight: FontWeight.w800,
+                        height: 1.15,
+                      ),
+                    ),
+                  ),
+                  if (tag.description.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      tag.description,
+                      style: hText(context, 15, color: g.inkSoft),
+                    ),
+                  ],
+                  const SizedBox(height: 6),
+                  Text(
+                    l10n.tagsItemCount(count),
+                    style: hText(
+                      context,
+                      14,
+                      weight: FontWeight.w700,
+                      color: g.inkSoft,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

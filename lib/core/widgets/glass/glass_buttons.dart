@@ -280,9 +280,11 @@ class HFab extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
 
+  /// Pill width besides the label: 20 + 20 padding, 20 icon, 8 gap.
+  static const double _chrome = 68;
+
   @override
   Widget build(BuildContext context) {
-    final g = context.glass;
     final desk = MediaQuery.sizeOf(context).width >= 900;
     // Scaffold already keeps kFloatingActionButtonMargin (16) to the edges.
     const m = kFloatingActionButtonMargin;
@@ -291,41 +293,80 @@ class HFab extends StatelessWidget {
         bottom: desk ? 32 - m : 0,
         end: desk ? 40 - m : 0,
       ),
-      child: Semantics(
-        button: true,
-        child: Pressable(
-          onTap: onPressed,
-          borderRadius: BorderRadius.circular(999),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 54),
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            decoration: BoxDecoration(
-              color: g.accent,
-              borderRadius: BorderRadius.circular(999),
-              boxShadow: [
-                BoxShadow(
-                  offset: const Offset(0, 10),
-                  blurRadius: 26,
-                  color: HoomiColors.oklch(0.5, 0.18, g.hue, 0.4),
+      // Scaffold hands the FAB its own (body) width, so a nav rail beside
+      // the screen is already taken off.
+      child: LayoutBuilder(
+        builder: (context, c) {
+          // The Padding above already took the desktop end inset off.
+          final room = c.maxWidth - 2 * m;
+          return _fits(context, room)
+              ? _pill(context)
+              : HIconButton(
+                  icon: icon,
+                  label: label,
+                  accent: true,
+                  size: 54,
+                  onPressed: onPressed,
+                );
+        },
+      ),
+    );
+  }
+
+  /// Whether the labelled pill fits [room] at the ambient text size; long
+  /// translations at 320 px / 2x text fall back to a round icon button.
+  bool _fits(BuildContext context, double room) {
+    if (!room.isFinite) return true;
+    final painter = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: hText(context, 15.5, weight: FontWeight.w700),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final fits = painter.width + _chrome <= room;
+    painter.dispose();
+    return fits;
+  }
+
+  Widget _pill(BuildContext context) {
+    final g = context.glass;
+    return Semantics(
+      button: true,
+      child: Pressable(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 54),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          decoration: BoxDecoration(
+            color: g.accent,
+            borderRadius: BorderRadius.circular(999),
+            boxShadow: [
+              BoxShadow(
+                offset: const Offset(0, 10),
+                blurRadius: 26,
+                color: HoomiColors.oklch(0.5, 0.18, g.hue, 0.4),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 20, color: g.accentInk),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: hText(
+                  context,
+                  15.5,
+                  weight: FontWeight.w700,
+                  color: g.accentInk,
                 ),
-              ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 20, color: g.accentInk),
-                const SizedBox(width: 8),
-                Text(
-                  label,
-                  style: hText(
-                    context,
-                    15.5,
-                    weight: FontWeight.w700,
-                    color: g.accentInk,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

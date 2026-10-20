@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
@@ -12,17 +13,22 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/glass/glass.dart' show HFab;
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../_shared/module_definitions.dart';
 import '../../locations/data/taxonomy_controller.dart';
+import '../../locations/ui/widgets/room_identity.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/item_tab_permissions.dart';
 import '../data/items_controller.dart';
 import '../models/item_models.dart';
 import 'widgets/active_filter_chips.dart';
+import 'widgets/item_card.dart';
 import 'widgets/bulk_action_sheet.dart';
 import 'widgets/bulk_selection_bar.dart';
 import 'widgets/items_filter_sheet.dart';
@@ -33,7 +39,6 @@ import 'widgets/items_search_field.dart';
 import 'widgets/items_search_tips_sheet.dart';
 import 'widgets/items_table_view.dart';
 import 'conflict_review_sheet.dart';
-import '../../shell/widgets/quick_add_sheet.dart';
 
 enum _AppBarAction { importCsv, exportCsv, trash }
 
@@ -48,6 +53,9 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
   String? _lastHandledStaleFilterKey;
+
+  /// List rows or grid tiles; the controller only knows grid vs table.
+  bool _gridTiles = false;
 
   @override
   void initState() {
@@ -207,6 +215,9 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     }
 
     final isMac = defaultTargetPlatform == TargetPlatform.macOS;
+    final perms = ref.watch(itemTabPermissionsProvider('items'));
+    // Nothing to filter, sort or switch yet: keep the first-run card in view.
+    final firstRun = state.status == ItemsStatus.empty && !state.hasActiveQuery;
 
     return CallbackShortcuts(
       bindings: {
@@ -229,32 +240,32 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
           },
           excludeFromSemantics: true,
           child: Scaffold(
-            // Smoothly hide FAB when in Selection Mode to avoid UI clutter
-            // ponytail: temporary quick add FAB; Wave 7 replaces it with the
-            // items screen's own HFab.
-            floatingActionButton: quickAddEntries(ref, l10n).isEmpty
-                ? null
-                : AnimatedScale(
-                    scale: state.isSelectionMode ? 0.0 : 1.0,
-                    duration: const Duration(milliseconds: 200),
-                    curve: Curves.easeOutCubic,
-                    child: HFab(
-                      label: l10n.shellAdd,
-                      onPressed: () => showQuickAdd(context),
-                    ),
-                  ),
+            backgroundColor: Colors.transparent,
+            // Hidden while selecting so it doesn't cover the bulk bar.
+            floatingActionButton: perms.create && !state.isSelectionMode
+                ? HFab(
+                    label: l10n.itemsListAddItem,
+                    onPressed: () => context.push(Routes.itemsNew_),
+                  )
+                : null,
             body: SafeArea(
               child: RefreshIndicator(
                 onRefresh: controller.refresh,
                 semanticsLabel: l10n.itemsRefreshing,
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final breakpoint = constraints.breakpoint;
-                    final hPad = switch (breakpoint) {
-                      LayoutBreakpoint.compact => HoomiSpacing.md,
-                      LayoutBreakpoint.medium => HoomiSpacing.lg,
-                      LayoutBreakpoint.expanded => HoomiSpacing.xl,
-                    };
+                    final width = constraints.maxWidth;
+                    // GlassScreen gutters: 16 on phones; 32+ and centred at
+                    // 1120 on desktop.
+                    final hPad = width >= 900
+                        ? math.max(
+                            32.0,
+                            (width - GlassScreen.maxContentWidth) / 2,
+                          )
+                        : 16.0;
+                    // Table is a third view only at >= 600 px; a persisted
+                    // table choice shows the list on narrower screens.
+                    final showTable = width - 2 * hPad >= 600;
 
                     return NotificationListener<ScrollNotification>(
                       onNotification: _onScrollNotification,
@@ -262,28 +273,47 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                         physics: const AlwaysScrollableScrollPhysics(),
                         slivers: [
                           SliverPadding(
-                            padding: EdgeInsets.fromLTRB(
-                              hPad,
-                              HoomiSpacing.sm,
-                              hPad,
-                              0,
+                            padding: EdgeInsets.fromLTRB(hPad, 4, hPad, 0),
+                            sliver: SliverToBoxAdapter(
+                              child: _buildSearch(context, state, l10n),
                             ),
+                          ),
+                          if (!firstRun)
+                            SliverToBoxAdapter(
+                              child: _RoomChips(
+                                padding: hPad,
+                                selectedIds: state.query.locationIds,
+                                onSelect: (ids) =>
+                                    controller.applyFilters(locationIds: ids),
+                              ),
+                            ),
+                          SliverPadding(
+                            padding: EdgeInsets.fromLTRB(hPad, 12, hPad, 0),
                             sliver: SliverToBoxAdapter(
                               child: _buildHeader(
                                 context,
                                 state,
                                 l10n,
                                 controller,
+                                perms,
+                                showTable: showTable,
+                                firstRun: firstRun,
                               ),
                             ),
                           ),
                           SliverPadding(
                             padding: EdgeInsets.symmetric(horizontal: hPad),
-                            sliver: _buildMainContent(state, l10n, controller),
+                            sliver: _buildMainContent(
+                              state,
+                              l10n,
+                              controller,
+                              perms,
+                              showTable: showTable,
+                            ),
                           ),
                           SliverPadding(
                             // Bottom inset keeps the footer and the last
-                            // card clear of the FAB.
+                            // row clear of the FAB.
                             padding: EdgeInsets.fromLTRB(
                               hPad,
                               HoomiSpacing.md,
@@ -313,34 +343,35 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     );
   }
 
-  Widget _buildHeader(
+  int _activeFilterCount(ItemsQuery query) =>
+      query.locationIds.length +
+      query.tagIds.length +
+      query.customFieldFilters.length +
+      query.itemTypes.length +
+      query.assignedModules.length +
+      (query.includeArchived ? 1 : 0) +
+      (query.photoFilter != PhotoFilter.any ? 1 : 0);
+
+  /// Title, search field (tips / clear inside, filter + badge beside it).
+  Widget _buildSearch(
     BuildContext context,
     ItemsState state,
     AppLocalizations l10n,
-    ItemsController controller,
   ) {
     final query = state.query;
-    final activeFilterCount =
-        query.locationIds.length +
-        query.tagIds.length +
-        query.customFieldFilters.length +
-        query.itemTypes.length +
-        query.assignedModules.length +
-        (query.includeArchived ? 1 : 0) +
-        (query.photoFilter != PhotoFilter.any ? 1 : 0);
-    final allLoadedSelected =
-        state.items.isNotEmpty &&
-        state.selectedItemIds.length >= state.items.length;
-
+    final controller = ref.read(itemsControllerProvider.notifier);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Search + filter only: sort, view mode and import/export live in
-        // the header row below so the field keeps a usable width at 320dp.
+        BigTitle(
+          title: l10n.items,
+          subtitle: l10n.itemsListSubtitle(state.total),
+          module: HoomiModule.inventory,
+        ),
         ItemsSearchField(
           controller: _searchController,
           focusNode: _searchFocusNode,
-          hintText: l10n.itemsSearchHint,
+          hintText: l10n.itemsListSearchHint,
           filterTooltip: l10n.itemsFilterTooltip,
           sortTooltip: l10n.itemsSortTooltip,
           onChanged: controller.updateSearch,
@@ -350,34 +381,80 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
           onInfoTap: () => _showSearchTipsSheet(context),
           onSubmitted: _onSearchSubmitted,
           showSort: false,
-          activeFilterCount: activeFilterCount,
+          activeFilterCount: _activeFilterCount(query),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        if (state.isRefreshing) const LinearProgressIndicator(),
+        if (state.isRefreshing) ...[
+          const SizedBox(height: 8),
+          const LinearProgressIndicator(),
+        ],
+      ],
+    );
+  }
 
+  Widget _buildHeader(
+    BuildContext context,
+    ItemsState state,
+    AppLocalizations l10n,
+    ItemsController controller,
+    ItemTabPermissions perms, {
+    required bool showTable,
+    required bool firstRun,
+  }) {
+    final query = state.query;
+    final allLoadedSelected =
+        state.items.isNotEmpty &&
+        state.selectedItemIds.length >= state.items.length;
+    final view = state.viewMode == ItemsViewMode.table && showTable
+        ? _ItemsView.table
+        : _gridTiles
+        ? _ItemsView.grid
+        : _ItemsView.list;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         // Header or Bulk Selection Bar with smooth transition
         AnimatedSwitcher(
-          duration: const Duration(milliseconds: 300),
-          child: state.isSelectionMode
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 300),
+          child: firstRun
+              ? const SizedBox.shrink()
+              : state.isSelectionMode
               ? BulkSelectionBar(
                   key: const ValueKey('bulk_bar'),
                   selectedCount: state.selectedItemIds.length,
                   isBusy: state.bulkEditStatus == BulkEditStatus.submitting,
                   onClearSelection: controller.clearSelection,
                   onSelectAll: allLoadedSelected ? null : controller.selectAll,
-                  onDelete: () => _confirmBulkDelete(),
-                  onChooseAction: () => _showBulkActionSheet(context),
+                  onDelete: perms.delete ? _confirmBulkDelete : null,
+                  onChooseAction: perms.edit
+                      ? () => _showBulkActionSheet(context)
+                      : null,
+                  // Without edit rights there is no bulk sheet; keep its
+                  // "Export selected" reachable from the bar.
+                  onExport: perms.edit
+                      ? null
+                      : () => _onExportCsv(selectedOnly: true),
                 )
               : _ItemsHeader(
                   key: const ValueKey('header_bar'),
-                  resultCountLabel: l10n.itemsShownCount(
-                    state.shownCount,
-                    state.total,
-                  ),
+                  resultCountLabel: l10n.itemsListShown(state.shownCount),
                   sort: query.sort,
                   onSortSelected: controller.applySort,
-                  viewMode: state.viewMode,
-                  onViewModeChanged: controller.setViewMode,
+                  view: view,
+                  showTable: showTable,
+                  onViewChanged: (next) {
+                    if (next == _ItemsView.table) {
+                      controller.setViewMode(ItemsViewMode.table);
+                      return;
+                    }
+                    setState(() => _gridTiles = next == _ItemsView.grid);
+                    if (state.viewMode == ItemsViewMode.table && showTable) {
+                      controller.setViewMode(ItemsViewMode.grid);
+                    }
+                  },
+                  canImport: perms.create,
                   onMenuAction: (action) => switch (action) {
                     _AppBarAction.importCsv => _onImportCsv(),
                     _AppBarAction.exportCsv => _onExportCsv(),
@@ -429,10 +506,10 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
             onRetry: controller.retry,
           ),
         ],
-        const SizedBox(height: HoomiSpacing.md),
+        const SizedBox(height: HoomiSpacing.sm),
 
-        // CONFLICT-04: tappable banner above the items list when at least
-        // one conflict is unreviewed. Hidden when count is 0.
+        // CONFLICT-04: banner above the items list when at least one
+        // conflict is unreviewed. Hidden when count is 0.
         const UnreviewedConflictBanner(),
       ],
     );
@@ -442,31 +519,36 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     ItemsState state,
     AppLocalizations l10n,
     ItemsController controller,
-  ) {
+    ItemTabPermissions perms, {
+    required bool showTable,
+  }) {
+    final canSelect = perms.edit || perms.delete;
     if (state.status == ItemsStatus.empty) {
       final hasQuery = state.hasActiveQuery;
       return SliverToBoxAdapter(
-        child: EmptyStateView(
+        child: GlassCard(
           key: const ValueKey('empty_state'),
-          icon: Icons.inventory_2_outlined,
-          title: hasQuery ? l10n.itemsNoResultsTitle : l10n.itemsEmptyTitle,
-          subtitle: hasQuery ? l10n.itemsNoResultsBody : l10n.itemsEmptyBody,
-          action: hasQuery
-              ? OutlinedButton.icon(
-                  onPressed: controller.clearFilters,
-                  icon: const Icon(Icons.filter_alt_off_outlined),
-                  label: Text(l10n.itemsClearAllFilters),
-                )
-              : FilledButton.icon(
-                  onPressed: () => context.push(Routes.itemsNew_),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.itemsListAddFirstItem),
-                ),
+          child: EmptyStateView(
+            icon: Icons.inventory_2_outlined,
+            title: hasQuery ? l10n.itemsNoResultsTitle : l10n.itemsEmptyTitle,
+            subtitle: hasQuery ? l10n.itemsNoResultsBody : l10n.itemsEmptyBody,
+            actionLabel: hasQuery
+                ? l10n.itemsClearAllFilters
+                : perms.create
+                ? l10n.itemsListAddFirstItem
+                : null,
+            actionIcon: hasQuery
+                ? Icons.filter_alt_off_outlined
+                : Icons.add_rounded,
+            onAction: hasQuery
+                ? controller.clearFilters
+                : () => context.push(Routes.itemsNew_),
+          ),
         ),
       );
     }
 
-    if (state.viewMode == ItemsViewMode.table) {
+    if (state.viewMode == ItemsViewMode.table && showTable) {
       return SliverToBoxAdapter(
         child: ItemsTableView(
           key: const ValueKey('table_view'),
@@ -475,9 +557,12 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
           onSort: controller.applySort,
           onRowTap: (itemId) => context.go(Routes.itemsDetail_(id: itemId)),
           selectedItemIds: state.selectedItemIds,
-          onToggleSelection: controller.toggleSelection,
-          onSelectAll: (all) =>
-              all ? controller.selectAll() : controller.clearSelection(),
+          // Read-only users get no checkboxes.
+          onToggleSelection: canSelect ? controller.toggleSelection : null,
+          onSelectAll: canSelect
+              ? (all) =>
+                    all ? controller.selectAll() : controller.clearSelection()
+              : null,
         ),
       );
     }
@@ -485,6 +570,9 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     return ItemsResultsGrid(
       key: const ValueKey('grid_view'),
       sliver: true,
+      layout: _gridTiles ? ItemCardLayout.grid : ItemCardLayout.row,
+      canSelect: canSelect,
+      canCreate: perms.create,
       items: state.items,
       selectedItemIds: state.selectedItemIds,
       isSelectionMode: state.isSelectionMode,
@@ -736,94 +824,163 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
   }
 }
 
+enum _ItemsView { list, grid, table }
+
+/// "All" plus the five top-level locations holding the most items
+/// (`hoomi-screens1.jsx:23`), mapped to the server `locations` filter so
+/// every page is filtered, not just the loaded one.
+class _RoomChips extends ConsumerWidget {
+  const _RoomChips({
+    required this.padding,
+    required this.selectedIds,
+    required this.onSelect,
+  });
+
+  final double padding;
+  final List<String> selectedIds;
+  final ValueChanged<List<String>> onSelect;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tree = ref.watch(
+      taxonomyControllerProvider.select((s) => s.locationTree),
+    );
+    if (tree.isEmpty) return const SizedBox.shrink();
+    final rooms = [...tree]
+      ..sort((a, b) => b.recursiveItemCount.compareTo(a.recursiveItemCount));
+    final l10n = AppLocalizations.of(context)!;
+    final chips = <Widget>[
+      HChip(
+        label: l10n.itemsListFilterAll,
+        selected: selectedIds.isEmpty,
+        onTap: () => onSelect(const <String>[]),
+      ),
+      for (final room in rooms.take(5))
+        HChip(
+          label: room.name,
+          icon: kRoomIcon,
+          selected: selectedIds.length == 1 && selectedIds.first == room.id,
+          onTap: () => onSelect(
+            selectedIds.length == 1 && selectedIds.first == room.id
+                ? const <String>[]
+                : [room.id],
+          ),
+        ),
+    ];
+    // Full-bleed and 48 high: chips meet the tap-target guideline and
+    // scroll under the screen edge like the design's `hm-hscroll`.
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: SizedBox(
+        height: 48,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: padding),
+          itemCount: chips.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          itemBuilder: (_, i) => chips[i],
+        ),
+      ),
+    );
+  }
+}
+
 class _ItemsHeader extends StatelessWidget {
   const _ItemsHeader({
     super.key,
     required this.resultCountLabel,
     required this.sort,
     required this.onSortSelected,
-    required this.viewMode,
-    required this.onViewModeChanged,
+    required this.view,
+    required this.showTable,
+    required this.onViewChanged,
+    required this.canImport,
     required this.onMenuAction,
   });
 
   final String resultCountLabel;
   final ItemsSort sort;
   final ValueChanged<ItemsSort> onSortSelected;
-  final ItemsViewMode viewMode;
-  final ValueChanged<ItemsViewMode> onViewModeChanged;
+  final _ItemsView view;
+  final bool showTable;
+  final ValueChanged<_ItemsView> onViewChanged;
+  final bool canImport;
   final ValueChanged<_AppBarAction> onMenuAction;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-    final nextMode = viewMode == ItemsViewMode.grid
-        ? ItemsViewMode.table
-        : ItemsViewMode.grid;
 
-    // Count text is the only flexible child; the three 48dp icon buttons
-    // keep their size, and secondary actions sit in the overflow menu.
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+    // Wrap: at 320dp / 2x text the controls drop below the count instead
+    // of squeezing it to a sliver.
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      runSpacing: 4,
       children: [
-        Expanded(
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4),
           child: Text(
             resultCountLabel,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+            style: hText(
+              context,
+              14,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
             ),
           ),
         ),
-        PopupMenuButton<ItemsSort>(
-          tooltip: l10n.itemsSortTooltip,
-          initialValue: sort,
-          icon: const Icon(Icons.sort),
-          onSelected: onSortSelected,
-          itemBuilder: (context) => [
-            for (final (value, label) in [
-              (ItemsSort.newest, l10n.itemsSortNewest),
-              (ItemsSort.updated, l10n.itemsSortUpdated),
-              (ItemsSort.name, l10n.itemsSortName),
-              (ItemsSort.valueHigh, l10n.itemsSortValueHigh),
-              (ItemsSort.valueLow, l10n.itemsSortValueLow),
-            ])
-              CheckedPopupMenuItem(
-                value: value,
-                checked: value == sort,
-                child: Text(label),
-              ),
-          ],
-        ),
-        IconButton(
-          icon: Icon(
-            nextMode == ItemsViewMode.table
-                ? Icons.table_rows_outlined
-                : Icons.grid_view,
-          ),
-          tooltip: nextMode == ItemsViewMode.table
-              ? l10n.itemsViewToggleTable
-              : l10n.itemsViewToggleGrid,
-          onPressed: () => onViewModeChanged(nextMode),
-        ),
-        PopupMenuButton<_AppBarAction>(
-          tooltip: l10n.commonMore,
-          icon: const Icon(Icons.more_vert),
-          onSelected: onMenuAction,
-          itemBuilder: (_) => [
-            PopupMenuItem(
-              value: _AppBarAction.importCsv,
-              child: Text(l10n.itemsImportCsv),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ItemsSortButton(
+              tooltip: l10n.itemsSortTooltip,
+              sort: sort,
+              onSelected: onSortSelected,
             ),
-            PopupMenuItem(
-              value: _AppBarAction.exportCsv,
-              child: Text(l10n.itemsExportCsv),
+            HoomiViewToggle<_ItemsView>(
+              showLabels: false,
+              selected: view,
+              onChanged: onViewChanged,
+              options: [
+                HoomiViewOption(
+                  value: _ItemsView.list,
+                  icon: Icons.view_list_rounded,
+                  label: l10n.itemsListViewList,
+                ),
+                HoomiViewOption(
+                  value: _ItemsView.grid,
+                  icon: Icons.grid_view_rounded,
+                  label: l10n.itemsViewToggleGrid,
+                ),
+                if (showTable)
+                  HoomiViewOption(
+                    value: _ItemsView.table,
+                    icon: Icons.table_rows_rounded,
+                    label: l10n.itemsViewToggleTable,
+                  ),
+              ],
             ),
-            PopupMenuItem(
-              value: _AppBarAction.trash,
-              child: Text(l10n.trashTitle),
+            PopupMenuButton<_AppBarAction>(
+              tooltip: l10n.commonMore,
+              icon: Icon(Icons.more_vert_rounded, color: g.ink),
+              onSelected: onMenuAction,
+              itemBuilder: (_) => [
+                if (canImport)
+                  PopupMenuItem(
+                    value: _AppBarAction.importCsv,
+                    child: Text(l10n.itemsImportCsv),
+                  ),
+                PopupMenuItem(
+                  value: _AppBarAction.exportCsv,
+                  child: Text(l10n.itemsExportCsv),
+                ),
+                PopupMenuItem(
+                  value: _AppBarAction.trash,
+                  child: Text(l10n.trashTitle),
+                ),
+              ],
             ),
           ],
         ),

@@ -307,13 +307,13 @@ void main() {
           onAddAttachment: (c) => captured = c,
         ),
       );
-      // Tree order: [0]=quantity +, [1]=warranty header +,
-      // [2..4]=manual/receipt/other empty-body buttons. Warranty is index 1.
+      // Wave 07: the quantity stepper and the empty-category rows use
+      // `add_rounded`, so the warranty header + is the only `add_outlined`.
       final addIcons = find.byIcon(Icons.add_outlined);
       expect(addIcons, findsWidgets);
-      await tester.ensureVisible(addIcons.at(1));
+      await tester.ensureVisible(addIcons.at(0));
       await tester.pumpAndSettle();
-      await tester.tap(addIcons.at(1));
+      await tester.tap(addIcons.at(0));
       await tester.pumpAndSettle();
       expect(captured, 'warranty');
     });
@@ -325,7 +325,8 @@ void main() {
       await tester.pumpWidget(
         harness(attachments: const [], onAddAttachment: (c) => captured = c),
       );
-      final addBtns = find.widgetWithText(OutlinedButton, 'Add attachment');
+      // Wave 07: one "Add attachment" row per empty category (glass list).
+      final addBtns = find.text('Add attachment');
       expect(
         addBtns,
         findsWidgets,

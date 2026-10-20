@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/routing/adaptive_shell.dart';
-import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../../items/models/item_models.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/templates_providers.dart';
 import 'widgets/template_card.dart';
 import 'widgets/template_form_sheet.dart';
 
-/// Content column cap so rows stay readable on tablets and desktop.
-const double _maxContentWidth = 720;
-
+/// Templates (`TemplatesScreen`, `hoomi-screens3.jsx:319`): big title,
+/// search, a glass list of template rows with "Use", and a "New template"
+/// FAB.
 class TemplatesScreen extends ConsumerStatefulWidget {
   const TemplatesScreen({super.key});
 
@@ -51,38 +52,60 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     final l10n = AppLocalizations.of(context)!;
     final templates = ref.watch(templatesListProvider);
     final canCreate = ref.watch(templatePermissionsProvider).create;
-    final hasTemplates = templates.valueOrNull?.isNotEmpty ?? false;
+    // The empty state carries its own create button.
+    final showFab = canCreate && (templates.valueOrNull?.isNotEmpty ?? false);
 
     return Scaffold(
-      appBar: AppBar(
-        leading: shellLeading(context),
-        title: Text(l10n.templatesModule),
-      ),
-      floatingActionButton: canCreate && hasTemplates
-          ? FloatingActionButton.extended(
-              icon: const Icon(Icons.add),
-              label: Text(l10n.templatesCreateAction),
+      backgroundColor: Colors.transparent,
+      floatingActionButton: showFab
+          ? HFab(
+              label: l10n.templatesNewTemplate,
               onPressed: () => TemplateFormSheet.show(context),
             )
           : null,
-      body: SafeArea(
-        child: templates.when(
-          skipError: true,
-          loading: () => const LoadingView(),
-          error: (_, _) => ErrorView(
-            message: l10n.templatesLoadError,
-            onRetry: () => ref.invalidate(templatesListProvider),
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: _refresh,
+        children: [
+          BigTitle(
+            title: l10n.templatesModule,
+            subtitle: l10n.moduleDescTemplates,
+            module: HoomiModule.templates,
           ),
-          data: (list) => list.isEmpty
-              ? _EmptyTemplates(canCreate: canCreate, onRefresh: _refresh)
-              : _buildList(context, l10n, list),
-        ),
+          ...templates.when(
+            skipError: true,
+            loading: () => [const SizedBox(height: 320, child: LoadingView())],
+            error: (_, _) => [
+              ErrorView(
+                message: l10n.templatesLoadError,
+                onRetry: () => ref.invalidate(templatesListProvider),
+              ),
+            ],
+            data: (list) => list.isEmpty
+                ? [
+                    EmptyStateView(
+                      icon: Icons.copy_all_outlined,
+                      title: l10n.templatesEmptyTitle,
+                      subtitle: l10n.templatesEmptyBody,
+                      actionLabel: canCreate
+                          ? l10n.templatesCreateAction
+                          : null,
+                      actionIcon: Icons.add_rounded,
+                      onAction: canCreate
+                          ? () => TemplateFormSheet.show(context)
+                          : null,
+                    ),
+                  ]
+                : _buildList(l10n, list),
+          ),
+          // Keeps the last row clear of the FAB.
+          if (showFab) const SizedBox(height: 72),
+        ],
       ),
     );
   }
 
-  Widget _buildList(
-    BuildContext context,
+  List<Widget> _buildList(
     AppLocalizations l10n,
     List<ItemTemplateSummary> all,
   ) {
@@ -97,95 +120,27 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
               )
               .toList(growable: false);
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final side =
-            ((constraints.maxWidth - _maxContentWidth) / 2).clamp(
-              HoomiSpacing.md,
-              double.infinity,
-            ) +
-            0.0;
-        return RefreshIndicator(
-          onRefresh: _refresh,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            // Bottom inset keeps the last row clear of the FAB.
-            padding: EdgeInsets.fromLTRB(side, HoomiSpacing.sm, side, 96),
-            children: [
-              TextField(
-                controller: _search,
-                onChanged: (v) => setState(() => _query = v),
-                textInputAction: TextInputAction.search,
-                decoration: InputDecoration(
-                  hintText: l10n.templatesSearchHint,
-                  prefixIcon: const Icon(Icons.search),
-                  suffixIcon: _query.isEmpty
-                      ? null
-                      : IconButton(
-                          icon: const Icon(Icons.close),
-                          tooltip: MaterialLocalizations.of(
-                            context,
-                          ).deleteButtonTooltip,
-                          onPressed: () {
-                            _search.clear();
-                            setState(() => _query = '');
-                          },
-                        ),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              if (shown.isEmpty)
-                EmptyStateView(
-                  icon: Icons.search_off,
-                  title: l10n.templatesNoMatchTitle,
-                  subtitle: l10n.templatesNoMatchBody,
-                )
-              else
-                for (final t in shown) ...[
-                  TemplateCard(key: ValueKey(t.id), template: t),
-                  const SizedBox(height: HoomiSpacing.sm),
-                ],
-            ],
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _EmptyTemplates extends StatelessWidget {
-  const _EmptyTemplates({required this.canCreate, required this.onRefresh});
-
-  final bool canCreate;
-  final Future<void> Function() onRefresh;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      child: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: Center(
-              child: EmptyStateView(
-                icon: Icons.copy_all_outlined,
-                title: l10n.templatesEmptyTitle,
-                subtitle: l10n.templatesEmptyBody,
-                action: canCreate
-                    ? FilledButton.icon(
-                        icon: const Icon(Icons.add),
-                        onPressed: () => TemplateFormSheet.show(context),
-                        label: Text(l10n.templatesCreateAction),
-                      )
-                    : null,
-              ),
-            ),
-          ),
-        ),
+    return [
+      HField(
+        controller: _search,
+        hint: l10n.templatesSearchHint,
+        icon: Icons.search_rounded,
+        onChanged: (v) => setState(() => _query = v),
       ),
-    );
+      const SizedBox(height: 14),
+      if (shown.isEmpty)
+        EmptyStateView(
+          icon: Icons.search_off,
+          title: l10n.templatesNoMatchTitle,
+          subtitle: l10n.templatesNoMatchBody,
+        )
+      else
+        GlassList(
+          children: [
+            for (final t in shown)
+              TemplateCard(key: ValueKey(t.id), template: t),
+          ],
+        ),
+    ];
   }
 }

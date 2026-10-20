@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/app_exception.dart';
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../items/models/item_models.dart';
 import '../../data/templates_providers.dart';
@@ -82,29 +82,15 @@ Future<bool> deleteTemplateWithConfirm(
   final messenger = ScaffoldMessenger.of(context);
   final l10n = AppLocalizations.of(context)!;
   final container = ProviderScope.containerOf(context, listen: false);
-  final danger =
-      Theme.of(context).extension<HoomiColors>()?.danger ??
-      Theme.of(context).colorScheme.error;
-
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(l10n.templatesDeleteConfirmTitle),
-      content: Text(l10n.templatesDeleteConfirmBody(name)),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(l10n.templatesDeleteConfirmCancel),
-        ),
-        TextButton(
-          style: TextButton.styleFrom(foregroundColor: danger),
-          onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(l10n.templatesDeleteConfirmAction),
-        ),
-      ],
-    ),
+  final confirmed = await ConfirmDeleteSheet.show(
+    context,
+    icon: Icons.delete_outline,
+    title: l10n.templatesDeleteConfirmTitle,
+    description: l10n.templatesDeleteConfirmBody(name),
+    destructiveLabel: l10n.templatesDeleteConfirmAction,
+    keepLabel: l10n.templatesDeleteConfirmCancel,
   );
-  if (confirmed != true) return false;
+  if (!confirmed) return false;
 
   String message;
   try {

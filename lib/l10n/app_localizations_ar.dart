@@ -5849,6 +5849,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemShareTooltip => 'مشاركة العنصر';
 
   @override
+  String itemStatusLentTo(String name) {
+    return 'مُعار إلى $name';
+  }
+
+  @override
+  String get itemStatusServiceDue => 'الصيانة مستحقة';
+
+  @override
+  String get itemStatusWarrantySoon => 'الضمان ينتهي قريبًا';
+
+  @override
   String get itemsHasPhotos => 'تحتوي على صور';
 
   @override
@@ -15683,6 +15694,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get templatesCreateAction => 'إنشاء قالب';
 
   @override
+  String get templatesNewTemplate => 'قالب جديد';
+
+  @override
+  String get templatesUse => 'استخدام';
+
+  @override
   String get templatesCreatedSnackbar => 'تم إنشاء القالب';
 
   @override
@@ -16283,6 +16300,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trashRestoreSuccess => 'تم استعادة العنصر.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count يومًا',
+      few: 'بقيت $count أيام',
+      two: 'بقي يومان',
+      one: 'بقي يوم واحد',
+      zero: 'اليوم الأخير',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get trashRetry => 'إعادة المحاولة';
@@ -24032,6 +24063,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsListAddFirstItem => 'أضف أول عنصر';
 
   @override
+  String itemsListSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شيء في منزلك',
+      many: '$count شيئًا في منزلك',
+      few: '$count أشياء في منزلك',
+      two: 'شيئان في منزلك',
+      one: 'شيء واحد في منزلك',
+      zero: 'لا أشياء في منزلك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListSearchHint => 'ابحث عن عنصر';
+
+  @override
+  String itemsListShown(int count) {
+    return '$count معروض';
+  }
+
+  @override
+  String get itemsListAddItem => 'إضافة عنصر';
+
+  @override
+  String get itemsListBulkEdit => 'تعديل جماعي…';
+
+  @override
+  String get itemsListViewList => 'عرض القائمة';
+
+  @override
+  String get itemsListFilterAll => 'الكل';
+
+  @override
   String get itemsListSelectAll => 'تحديد الكل';
 
   @override
@@ -24224,6 +24290,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemFormMediaFailed => 'تم حفظ العنصر، لكن تعذر رفع بعض المرفقات.';
+
+  @override
+  String get itemFormTitleNew => 'عنصر جديد';
+
+  @override
+  String get itemFormTitleEditItem => 'تعديل العنصر';
+
+  @override
+  String get itemFormPhotoPlaceholder => 'انقر لإضافة صورة';
+
+  @override
+  String get itemFormTakePhoto => 'التقط صورة';
+
+  @override
+  String get itemFormWhatIsIt => 'ما هو؟';
+
+  @override
+  String get itemFormNameHint => 'مثلاً: صندوق العدة';
+
+  @override
+  String get itemFormNameRequired => 'يرجى إعطاؤه اسمًا';
+
+  @override
+  String get itemFormWhichRoom => 'أي غرفة؟';
+
+  @override
+  String itemFormWhereInRoom(String room) {
+    return 'أين في $room؟';
+  }
+
+  @override
+  String get itemFormOtherPlace => 'مكان آخر…';
+
+  @override
+  String get itemFormNewSpot => 'مكان جديد';
+
+  @override
+  String get itemFormHowMany => 'كم العدد؟';
+
+  @override
+  String get itemFormWorthOptional => 'القيمة (اختياري)';
+
+  @override
+  String get itemFormMoreDetails => 'مزيد من التفاصيل';
+
+  @override
+  String itemFormFilledCount(int count) {
+    return '$count مُعبّأ';
+  }
+
+  @override
+  String get itemFormSaveItem => 'حفظ العنصر';
 
   @override
   String get itemFormSavedOfflinePartial =>
@@ -24457,6 +24575,72 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemDetailDuplicateCopyPrefix => 'نسخة من ';
+
+  @override
+  String get itemDetailShare => 'مشاركة';
+
+  @override
+  String get itemDetailShareLinkCopied => 'تم نسخ رابط المشاركة';
+
+  @override
+  String get itemDetailActionMove => 'نقل';
+
+  @override
+  String get itemDetailActionLend => 'إعارة';
+
+  @override
+  String get itemDetailActionLabel => 'ملصق';
+
+  @override
+  String get itemDetailActionCopy => 'نسخ';
+
+  @override
+  String get itemDetailMoved => 'تم نقل العنصر';
+
+  @override
+  String get itemDetailMoveError => 'تعذّر نقل هذا العنصر.';
+
+  @override
+  String get itemDetailFactWorth => 'القيمة';
+
+  @override
+  String get itemDetailFactBought => 'تاريخ الشراء';
+
+  @override
+  String get itemDetailFactWarrantyUntil => 'الضمان حتى';
+
+  @override
+  String get itemDetailFactHowMany => 'الكمية';
+
+  @override
+  String get itemDetailHistoryTitle => 'السجل';
+
+  @override
+  String get itemDetailSeeAll => 'عرض الكل';
+
+  @override
+  String itemDetailLentSince(String date) {
+    return 'منذ $date';
+  }
+
+  @override
+  String itemDetailServiceDueOn(String date) {
+    return 'مستحقة في $date';
+  }
+
+  @override
+  String itemDetailWarrantyUntil(String date) {
+    return 'حتى $date';
+  }
+
+  @override
+  String get itemDetailMarkDone => 'تحديد كمنجزة';
+
+  @override
+  String get itemDetailSaveReceipt => 'حفظ الإيصال';
+
+  @override
+  String get itemDetailSectionEmpty => 'لم تتم إضافة شيء بعد';
 
   @override
   String get itemsListImportDone => 'اكتمل الاستيراد. قائمة العناصر محدّثة.';
@@ -24779,6 +24963,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get floorPlanNoPermissionBody => 'اطلب من مسؤول المجموعة إضافة مخطط.';
+
+  @override
+  String get floorPlanAddPreview => 'أضف مخطط طابق';
+
+  @override
+  String get roomsViewTree => 'شجرة';
+
+  @override
+  String roomsSummary(int rooms, int items) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rooms,
+      locale: localeName,
+      other: '$rooms غرف',
+      one: 'غرفة واحدة',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      items,
+      locale: localeName,
+      other: '$items عناصر',
+      one: 'عنصر واحد',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String roomsCardCounts(int items, int spots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      items,
+      locale: localeName,
+      other: '$items عناصر',
+      one: 'عنصر واحد',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      spots,
+      locale: localeName,
+      other: '$spots أماكن',
+      one: 'مكان واحد',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get roomsAddRoom => 'أضف غرفة';
+
+  @override
+  String get roomsSpotsTitle => 'الأماكن في هذه الغرفة';
+
+  @override
+  String get roomsEverywhere => 'في كل مكان';
+
+  @override
+  String get roomsSpotOpenHint => 'فتح هذا المكان';
+
+  @override
+  String get roomsRecentlyAdded => 'أُضيف هنا مؤخرًا';
 
   @override
   String get catalogTypeFilament => 'خيوط طباعة';

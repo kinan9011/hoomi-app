@@ -168,7 +168,11 @@ final Map<String, ScreenFactory> screenFactories = {
   ),
   'items': (c, s) => const ItemsListScreen(),
   'itemsNew': (c, s) => ItemFormScreen(
-    args: ItemFormArgs.create(initialBarcode: s.uri.queryParameters['barcode']),
+    args: ItemFormArgs.create(
+      initialBarcode: s.uri.queryParameters['barcode'],
+      parentId: s.uri.queryParameters['parentId'],
+      initialLocationId: s.uri.queryParameters['locationId'],
+    ),
   ),
   'itemsDetail': (c, s) => ItemDetailScreen(itemId: s.pathParameters['id']!),
   'itemsEdit': (c, s) =>

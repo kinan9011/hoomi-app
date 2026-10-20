@@ -378,6 +378,17 @@ void main() {
         tester,
       ) async {
         await _pumpLocations(tester, v, _deepTreeState());
+        _drainExceptions(tester, 'rooms');
+        _expectNoSqueezedText(tester);
+        // The hierarchy lives in the Tree segment (Rooms is the default).
+        await tester.tap(
+          find.bySemanticsLabel(switch (v.locale.languageCode) {
+            'de' => 'Baum',
+            'ar' => 'شجرة',
+            _ => 'Tree',
+          }),
+        );
+        await tester.pumpAndSettle();
         _drainExceptions(tester, 'tree');
         // The deepest location row must still be readable.
         final deepest = find.text('$_longName 5');

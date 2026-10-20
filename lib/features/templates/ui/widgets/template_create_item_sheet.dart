@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../items/models/item_models.dart';
 import '../../data/templates_providers.dart';
@@ -21,15 +22,9 @@ class TemplateCreateItemSheet extends ConsumerStatefulWidget {
   final ItemTemplateOut template;
 
   static Future<void> show(BuildContext context, ItemTemplateOut template) {
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
+    return showGlassSheet<void>(
+      context,
+      title: AppLocalizations.of(context)!.itemTemplatesCreateItemTitle,
       builder: (_) => TemplateCreateItemSheet(template: template),
     );
   }
@@ -117,111 +112,110 @@ class _TemplateCreateItemSheetState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    const gap = SizedBox(height: HoomiSpacing.md);
+    final g = context.glass;
+    const gap = SizedBox(height: 14);
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Form(
-          key: _formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.itemTemplatesCreateItemTitle,
-                style: theme.textTheme.titleLarge,
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                l10n.itemTemplatesCreateItemBody(_t.name),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              gap,
-              TextFormField(
-                controller: _name,
-                maxLength: 255,
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesItemName,
-                  counterText: '',
-                ),
-                validator: (v) => (v ?? '').trim().isEmpty
-                    ? l10n.itemTemplatesItemNameRequired
-                    : null,
-              ),
-              gap,
-              TemplateLocationField(
-                locationId: _locationId,
-                knownNames: _knownNames,
-                allowClear: false,
-                errorText: _locationMissing
-                    ? l10n.itemTemplatesLocationRequired
-                    : null,
-                onChanged: (id) => setState(() {
-                  _locationId = id;
-                  if (id != null) _locationMissing = false;
-                }),
-              ),
-              gap,
-              TextFormField(
-                controller: _quantity,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesQuantity,
-                ),
-                validator: (v) => validTemplateQuantity(v)
-                    ? null
-                    : l10n.itemTemplatesQuantityInvalid,
-              ),
-              gap,
-              TemplateTagsField(
-                tagIds: _tagIds,
-                knownNames: _knownNames,
-                onChanged: (ids) => setState(() => _tagIds = ids),
-              ),
-              gap,
-              TextFormField(
-                controller: _description,
-                maxLength: 1000,
-                minLines: 1,
-                maxLines: 3,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesItemDescription,
-                  counterText: '',
-                ),
-              ),
-              if (_error != null) ...[
-                gap,
-                Text(
-                  _error!,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.error,
-                  ),
-                ),
-              ],
-              const SizedBox(height: HoomiSpacing.lg),
-              FilledButton.icon(
-                onPressed: _submitting ? null : _create,
-                icon: _submitting
-                    ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.add_box_outlined),
-                label: Text(l10n.templatesCreateItemAction),
-              ),
-            ],
+    return Form(
+      key: _formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.itemTemplatesCreateItemBody(_t.name),
+            style: hText(context, 14, color: g.inkSoft),
           ),
-        ),
+          gap,
+          TextFormField(
+            controller: _name,
+            maxLength: 255,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l10n.itemTemplatesItemName,
+              counterText: '',
+            ),
+            validator: (v) => (v ?? '').trim().isEmpty
+                ? l10n.itemTemplatesItemNameRequired
+                : null,
+          ),
+          gap,
+          TemplateLocationField(
+            locationId: _locationId,
+            knownNames: _knownNames,
+            allowClear: false,
+            errorText: _locationMissing
+                ? l10n.itemTemplatesLocationRequired
+                : null,
+            onChanged: (id) => setState(() {
+              _locationId = id;
+              if (id != null) _locationMissing = false;
+            }),
+          ),
+          gap,
+          TextFormField(
+            controller: _quantity,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: InputDecoration(labelText: l10n.itemTemplatesQuantity),
+            validator: (v) => validTemplateQuantity(v)
+                ? null
+                : l10n.itemTemplatesQuantityInvalid,
+          ),
+          gap,
+          TemplateTagsField(
+            tagIds: _tagIds,
+            knownNames: _knownNames,
+            onChanged: (ids) => setState(() => _tagIds = ids),
+          ),
+          gap,
+          TextFormField(
+            controller: _description,
+            maxLength: 1000,
+            minLines: 1,
+            maxLines: 3,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: l10n.itemTemplatesItemDescription,
+              counterText: '',
+            ),
+          ),
+          if (_error != null) ...[
+            gap,
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _error!,
+                style: hText(
+                  context,
+                  13.5,
+                  weight: FontWeight.w700,
+                  color: g.danger.fg,
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 20),
+          // Same busy state as the tag editor.
+          if (_submitting)
+            const SizedBox(
+              height: 50,
+              child: Center(
+                child: SizedBox.square(
+                  dimension: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
+            )
+          else
+            HButton(
+              full: true,
+              icon: Icons.add_box_outlined,
+              label: l10n.templatesCreateItemAction,
+              onPressed: _create,
+            ),
+        ],
       ),
     );
   }

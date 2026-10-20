@@ -3,7 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/app_exception.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../items/models/item_models.dart';
 import '../../data/templates_providers.dart';
@@ -22,15 +23,13 @@ class TemplateFormSheet extends ConsumerStatefulWidget {
   final ItemTemplateOut? template;
 
   static Future<bool> show(BuildContext context, {ItemTemplateOut? template}) {
-    return showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
+    final l10n = AppLocalizations.of(context)!;
+    return showGlassSheet<bool>(
+      context,
+      title: template == null
+          ? l10n.templatesCreateTitle
+          : l10n.templatesEditTitle,
+      tall: true,
       builder: (_) => TemplateFormSheet(template: template),
     ).then((saved) => saved ?? false);
   }
@@ -161,190 +160,192 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    const gap = SizedBox(height: HoomiSpacing.md);
+    final g = context.glass;
+    const gap = SizedBox(height: 14);
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Form(
-          key: _formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                _isEdit ? l10n.templatesEditTitle : l10n.templatesCreateTitle,
-                style: theme.textTheme.titleLarge,
-              ),
-              gap,
-              TextFormField(
-                controller: _name,
-                autofocus: !_isEdit,
-                maxLength: 255,
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                  labelText: l10n.templatesFieldName,
-                  counterText: '',
-                ),
-                validator: (v) => (v ?? '').trim().isEmpty
-                    ? l10n.templatesFieldNameRequired
-                    : null,
-              ),
-              gap,
-              TextFormField(
-                controller: _description,
-                maxLength: 1000,
-                minLines: 1,
-                maxLines: 3,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: l10n.templatesFieldDescription,
-                  counterText: '',
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              Text(
-                l10n.itemTemplatesDefaultsSection,
-                style: theme.textTheme.titleMedium,
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                l10n.itemTemplatesDefaultsHint,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              gap,
-              TextFormField(
-                controller: _itemName,
-                maxLength: 255,
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesItemName,
-                  helperText: l10n.itemTemplatesItemNameHelper,
-                  helperMaxLines: 2,
-                  counterText: '',
-                ),
-              ),
-              gap,
-              TextFormField(
-                controller: _quantity,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesQuantity,
-                ),
-                validator: (v) => validTemplateQuantity(v)
-                    ? null
-                    : l10n.itemTemplatesQuantityInvalid,
-              ),
-              gap,
-              TemplateLocationField(
-                locationId: _locationId,
-                knownNames: _knownNames,
-                onChanged: (id) => setState(() => _locationId = id),
-              ),
-              gap,
-              TemplateTagsField(
-                tagIds: _tagIds,
-                knownNames: _knownNames,
-                onChanged: (ids) => setState(() => _tagIds = ids),
-              ),
-              gap,
-              TextFormField(
-                controller: _itemDescription,
-                maxLength: 1000,
-                minLines: 1,
-                maxLines: 3,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesItemDescription,
-                  counterText: '',
-                ),
-              ),
-              gap,
-              TextFormField(
-                controller: _manufacturer,
-                maxLength: 255,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesManufacturer,
-                  counterText: '',
-                ),
-              ),
-              gap,
-              TextFormField(
-                controller: _modelNumber,
-                maxLength: 255,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesModelNumber,
-                  counterText: '',
-                ),
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.itemTemplatesInsured),
-                value: _insured,
-                onChanged: (v) => setState(() => _insured = v),
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.itemTemplatesLifetimeWarranty),
-                value: _lifetimeWarranty,
-                onChanged: (v) => setState(() => _lifetimeWarranty = v),
-              ),
-              TextFormField(
-                controller: _warrantyDetails,
-                maxLength: 1000,
-                minLines: 1,
-                maxLines: 3,
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesWarrantyDetails,
-                  counterText: '',
-                ),
-              ),
-              gap,
-              TextFormField(
-                controller: _notes,
-                maxLength: 1000,
-                minLines: 1,
-                maxLines: 4,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: l10n.itemTemplatesNotes,
-                  counterText: '',
-                ),
-              ),
-              if (_error != null) ...[
-                gap,
-                Text(
-                  _error!,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.error,
-                  ),
-                ),
-              ],
-              const SizedBox(height: HoomiSpacing.lg),
-              FilledButton.icon(
-                onPressed: _submitting ? null : _save,
-                icon: _submitting
-                    ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.save_outlined),
-                label: Text(l10n.templatesSaveAction),
-              ),
-            ],
+    return Form(
+      key: _formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextFormField(
+            controller: _name,
+            autofocus: !_isEdit,
+            maxLength: 255,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l10n.templatesFieldName,
+              counterText: '',
+            ),
+            validator: (v) => (v ?? '').trim().isEmpty
+                ? l10n.templatesFieldNameRequired
+                : null,
           ),
-        ),
+          gap,
+          TextFormField(
+            controller: _description,
+            maxLength: 1000,
+            minLines: 1,
+            maxLines: 3,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: l10n.templatesFieldDescription,
+              counterText: '',
+            ),
+          ),
+          const SizedBox(height: 20),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.itemTemplatesDefaultsSection,
+              style: hText(context, 14.5, weight: FontWeight.w800),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.itemTemplatesDefaultsHint,
+            style: hText(context, 13.5, color: g.inkSoft),
+          ),
+          gap,
+          TextFormField(
+            controller: _itemName,
+            maxLength: 255,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l10n.itemTemplatesItemName,
+              helperText: l10n.itemTemplatesItemNameHelper,
+              helperMaxLines: 2,
+              counterText: '',
+            ),
+          ),
+          gap,
+          TextFormField(
+            controller: _quantity,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(labelText: l10n.itemTemplatesQuantity),
+            validator: (v) => validTemplateQuantity(v)
+                ? null
+                : l10n.itemTemplatesQuantityInvalid,
+          ),
+          gap,
+          TemplateLocationField(
+            locationId: _locationId,
+            knownNames: _knownNames,
+            onChanged: (id) => setState(() => _locationId = id),
+          ),
+          gap,
+          TemplateTagsField(
+            tagIds: _tagIds,
+            knownNames: _knownNames,
+            onChanged: (ids) => setState(() => _tagIds = ids),
+          ),
+          gap,
+          TextFormField(
+            controller: _itemDescription,
+            maxLength: 1000,
+            minLines: 1,
+            maxLines: 3,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: l10n.itemTemplatesItemDescription,
+              counterText: '',
+            ),
+          ),
+          gap,
+          TextFormField(
+            controller: _manufacturer,
+            maxLength: 255,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l10n.itemTemplatesManufacturer,
+              counterText: '',
+            ),
+          ),
+          gap,
+          TextFormField(
+            controller: _modelNumber,
+            maxLength: 255,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l10n.itemTemplatesModelNumber,
+              counterText: '',
+            ),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.itemTemplatesInsured),
+            value: _insured,
+            onChanged: (v) => setState(() => _insured = v),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.itemTemplatesLifetimeWarranty),
+            value: _lifetimeWarranty,
+            onChanged: (v) => setState(() => _lifetimeWarranty = v),
+          ),
+          TextFormField(
+            controller: _warrantyDetails,
+            maxLength: 1000,
+            minLines: 1,
+            maxLines: 3,
+            decoration: InputDecoration(
+              labelText: l10n.itemTemplatesWarrantyDetails,
+              counterText: '',
+            ),
+          ),
+          gap,
+          TextFormField(
+            controller: _notes,
+            maxLength: 1000,
+            minLines: 1,
+            maxLines: 4,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: l10n.itemTemplatesNotes,
+              counterText: '',
+            ),
+          ),
+          if (_error != null) ...[
+            gap,
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _error!,
+                style: hText(
+                  context,
+                  13.5,
+                  weight: FontWeight.w700,
+                  color: g.danger.fg,
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 20),
+          // Same busy state as the tag editor.
+          if (_submitting)
+            const SizedBox(
+              height: 50,
+              child: Center(
+                child: SizedBox.square(
+                  dimension: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
+            )
+          else
+            HButton(
+              full: true,
+              icon: Icons.save_outlined,
+              label: l10n.templatesSaveAction,
+              onPressed: _save,
+            ),
+        ],
       ),
     );
   }

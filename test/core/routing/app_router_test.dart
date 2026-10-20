@@ -605,9 +605,9 @@ void main() {
       initialLocation: Routes.itemsNew_,
     );
 
-    expect(find.text('Create Item'), findsWidgets);
+    expect(find.text('New item'), findsWidgets);
     expect(
-      currentLocation(tester, find.text('Create Item').first),
+      currentLocation(tester, find.text('New item').first),
       Routes.itemsNew_,
     );
   });

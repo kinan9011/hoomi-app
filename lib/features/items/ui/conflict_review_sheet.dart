@@ -8,6 +8,7 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import 'conflict_review_providers.dart';
@@ -273,45 +274,16 @@ class UnreviewedConflictBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final countAsync = ref.watch(unreviewedConflictCountProvider);
     final count = countAsync.valueOrNull ?? 0;
     if (count == 0) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-      child: Semantics(
-        button: true,
-        label: l10n.unreviewedConflictsBanner(count),
-        child: Material(
-          color: colors.warning.withValues(alpha: 0.10),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            onTap: () => _openSheet(context),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.sm,
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.merge_type, size: 18, color: colors.warning),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      l10n.unreviewedConflictsBanner(count),
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelLarge?.copyWith(color: colors.warning),
-                    ),
-                  ),
-                  Icon(Icons.chevron_right, size: 18, color: colors.inkSoft),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+    return HBanner(
+      tone: HTone.warn,
+      icon: Icons.merge_type_rounded,
+      title: l10n.unreviewedConflictsBanner(count),
+      actionLabel: l10n.syncBannerReview,
+      onAction: () => _openSheet(context),
+      margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
     );
   }
 
@@ -319,12 +291,6 @@ class UnreviewedConflictBanner extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
       builder: (_) => const ConflictReviewSheet(),
     );
   }

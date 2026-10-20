@@ -324,7 +324,7 @@ void main() {
       size: const Size(1024, 768),
       textScale: 1,
     );
-    final name = tester.getTopLeft(find.text('Item Name'));
+    final name = tester.getTopLeft(find.text('What is it?'));
     final purchase = tester.getTopLeft(find.text('Purchase'));
     expect(purchase.dx, greaterThan(name.dx + 300));
     expect(tester.takeException(), isNull);
@@ -345,7 +345,7 @@ void main() {
     );
 
     // Untouched form: back just leaves.
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     expect(find.text('open'), findsOneWidget);
 
@@ -353,15 +353,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).first, 'Drill');
     await tester.pump();
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
 
     expect(find.text('Discard changes?'), findsOneWidget);
     await tester.tap(find.text('Keep editing'));
     await tester.pumpAndSettle();
-    expect(find.text('Create Item'), findsWidgets);
+    expect(find.text('New item'), findsWidgets);
 
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Discard'));
     await tester.pumpAndSettle();

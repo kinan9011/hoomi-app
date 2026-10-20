@@ -3815,6 +3815,10 @@
   "itemsFilterTitle": "Apply Item Filters",
   "itemsFilterTooltip": "Open Item Filters",
   "itemShareTooltip": "Share Item",
+  "itemStatusLentTo": "Lent to {name}",
+  "@itemStatusLentTo": {"placeholders": {"name": {"type": "String"}}},
+  "itemStatusServiceDue": "Service due",
+  "itemStatusWarrantySoon": "Warranty ends soon",
   "itemsHasPhotos": "Has Photos",
   "itemsImportCsv": "Import CSV",
   "@itemsImportCsv": {
@@ -10614,6 +10618,8 @@
   "templatesCardTagsEmpty": "No tags",
   "templatesClearFilters": "Clear filters",
   "templatesCreateAction": "Create template",
+  "templatesNewTemplate": "New template",
+  "templatesUse": "Use",
   "templatesCreatedSnackbar": "Template created",
   "templatesCreateError": "Could not create template. Try again.",
   "templatesCreateItemAction": "Create item",
@@ -10864,6 +10870,11 @@
   "trashRestoreAllConfirmTitle": "Restore All Items?",
   "trashRestoreError": "Could not restore item. Try again.",
   "trashRestoreSuccess": "Item restored.",
+  "trashDaysLeft": "{count, plural, =0{Last day} =1{1 day left} other{{count} days left}}",
+  "@trashDaysLeft": {
+    "description": "Trash row countdown pill: days until the item is deleted for good",
+    "placeholders": {"count": {"type": "int"}}
+  },
   "trashRetry": "Retry",
   "trashTile": "Trash",
   "@trashTile": {
@@ -15647,6 +15658,44 @@
   "@itemsListAddFirstItem": {
     "description": "CTA on the empty items list"
   },
+  "itemsListSubtitle": "{count, plural, =1{1 thing in your home} other{{count} things in your home}}",
+  "@itemsListSubtitle": {
+    "description": "Items list title subtitle with the total item count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsListSearchHint": "Find an item",
+  "@itemsListSearchHint": {
+    "description": "Items list search field hint"
+  },
+  "itemsListShown": "{count} shown",
+  "@itemsListShown": {
+    "description": "Number of items loaded in the items list",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsListAddItem": "Add item",
+  "@itemsListAddItem": {
+    "description": "Floating button on the items list that opens the item form"
+  },
+  "itemsListBulkEdit": "Bulk edit…",
+  "@itemsListBulkEdit": {
+    "description": "Selection bar button that opens the bulk edit sheet"
+  },
+  "itemsListViewList": "List view",
+  "@itemsListViewList": {
+    "description": "Tooltip of the list segment of the items view switch"
+  },
+  "itemsListFilterAll": "All",
+  "@itemsListFilterAll": {
+    "description": "Items list chip that clears the room filter"
+  },
   "itemsListSelectAll": "Select all",
   "@itemsListSelectAll": {
     "description": "Bulk selection bar: select every loaded item"
@@ -15876,6 +15925,80 @@
   "itemFormMediaFailed": "Item saved, but some attachments didn't upload.",
   "@itemFormMediaFailed": {
     "description": "Item form: partial attachment upload failure"
+  },
+  "itemFormTitleNew": "New item",
+  "@itemFormTitleNew": {
+    "description": "Item form top bar title when creating an item"
+  },
+  "itemFormTitleEditItem": "Edit item",
+  "@itemFormTitleEditItem": {
+    "description": "Item form top bar title when editing an item"
+  },
+  "itemFormPhotoPlaceholder": "tap to add a photo",
+  "@itemFormPhotoPlaceholder": {
+    "description": "Item form: label of the empty photo area"
+  },
+  "itemFormTakePhoto": "Take photo",
+  "@itemFormTakePhoto": {
+    "description": "Item form: button that adds a photo"
+  },
+  "itemFormWhatIsIt": "What is it?",
+  "@itemFormWhatIsIt": {
+    "description": "Item form: question label above the item name field"
+  },
+  "itemFormNameHint": "e.g. Toolbox",
+  "@itemFormNameHint": {
+    "description": "Item form: placeholder of the item name field"
+  },
+  "itemFormNameRequired": "Please give it a name",
+  "@itemFormNameRequired": {
+    "description": "Item form: error shown when saving without a name"
+  },
+  "itemFormWhichRoom": "Which room?",
+  "@itemFormWhichRoom": {
+    "description": "Item form: question label above the room chips"
+  },
+  "itemFormWhereInRoom": "Where in the {room}?",
+  "@itemFormWhereInRoom": {
+    "description": "Item form: question label above the chips for places inside the chosen room",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "itemFormOtherPlace": "Other place…",
+  "@itemFormOtherPlace": {
+    "description": "Item form: chip that opens the full location picker"
+  },
+  "itemFormNewSpot": "New spot",
+  "@itemFormNewSpot": {
+    "description": "Item form: chip that creates a new place inside the chosen room"
+  },
+  "itemFormHowMany": "How many?",
+  "@itemFormHowMany": {
+    "description": "Item form: question label above the quantity stepper"
+  },
+  "itemFormWorthOptional": "Worth (optional)",
+  "@itemFormWorthOptional": {
+    "description": "Item form: question label above the value field"
+  },
+  "itemFormMoreDetails": "More details",
+  "@itemFormMoreDetails": {
+    "description": "Item form: heading above the optional collapsible sections"
+  },
+  "itemFormFilledCount": "{count} filled",
+  "@itemFormFilledCount": {
+    "description": "Item form: badge with how many fields of a section are filled in",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemFormSaveItem": "Save item",
+  "@itemFormSaveItem": {
+    "description": "Item form: full-width save button when creating an item"
   },
   "itemFormSavedOfflinePartial": "Saved offline. Add photos and extra details once it has synced.",
   "@itemFormSavedOfflinePartial": {
@@ -16203,6 +16326,101 @@
   "@itemDetailDuplicateCopyPrefix": {
     "description": "Prefix the server prepends to a duplicated item's name (keep the trailing space)"
   },
+  "itemDetailShare": "Share",
+  "@itemDetailShare": {
+    "description": "Item detail top bar: copy the item's deep link to share it"
+  },
+  "itemDetailShareLinkCopied": "Share link copied",
+  "@itemDetailShareLinkCopied": {
+    "description": "Toast after the item's share link was copied"
+  },
+  "itemDetailActionMove": "Move",
+  "@itemDetailActionMove": {
+    "description": "Item detail quick action: move the item to another location"
+  },
+  "itemDetailActionLend": "Lend",
+  "@itemDetailActionLend": {
+    "description": "Item detail quick action: lend the item to someone"
+  },
+  "itemDetailActionLabel": "Label",
+  "@itemDetailActionLabel": {
+    "description": "Item detail quick action: open the QR label maker"
+  },
+  "itemDetailActionCopy": "Copy",
+  "@itemDetailActionCopy": {
+    "description": "Item detail quick action: duplicate the item"
+  },
+  "itemDetailMoved": "Item moved",
+  "@itemDetailMoved": {
+    "description": "Toast after the item was moved to another location"
+  },
+  "itemDetailMoveError": "Couldn't move this item.",
+  "@itemDetailMoveError": {
+    "description": "Toast when moving the item to another location failed"
+  },
+  "itemDetailFactWorth": "Worth",
+  "@itemDetailFactWorth": {
+    "description": "Item detail fact tile: purchase price"
+  },
+  "itemDetailFactBought": "Bought",
+  "@itemDetailFactBought": {
+    "description": "Item detail fact tile: purchase date"
+  },
+  "itemDetailFactWarrantyUntil": "Warranty until",
+  "@itemDetailFactWarrantyUntil": {
+    "description": "Item detail fact tile: warranty end date"
+  },
+  "itemDetailFactHowMany": "How many",
+  "@itemDetailFactHowMany": {
+    "description": "Item detail fact tile: quantity"
+  },
+  "itemDetailHistoryTitle": "History",
+  "@itemDetailHistoryTitle": {
+    "description": "Item detail section with the latest activity and condition changes"
+  },
+  "itemDetailSeeAll": "See all",
+  "@itemDetailSeeAll": {
+    "description": "Item detail history section: open the full activity screen"
+  },
+  "itemDetailLentSince": "Since {date}",
+  "@itemDetailLentSince": {
+    "description": "Item detail lent banner subtitle",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "itemDetailServiceDueOn": "Due {date}",
+  "@itemDetailServiceDueOn": {
+    "description": "Item detail maintenance-due banner subtitle",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "itemDetailWarrantyUntil": "Until {date}",
+  "@itemDetailWarrantyUntil": {
+    "description": "Item detail warranty-ending banner subtitle",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "itemDetailMarkDone": "Mark as done",
+  "@itemDetailMarkDone": {
+    "description": "Item detail maintenance-due banner action: mark the maintenance as completed"
+  },
+  "itemDetailSaveReceipt": "Save receipt",
+  "@itemDetailSaveReceipt": {
+    "description": "Item detail warranty banner action: add a receipt attachment"
+  },
+  "itemDetailSectionEmpty": "Nothing added yet",
+  "@itemDetailSectionEmpty": {
+    "description": "Summary line of an empty item detail section (Purchase, Warranty, ...)"
+  },
   "itemsListImportDone": "Import complete. Your items list is up to date.",
   "@itemsListImportDone": {
     "description": "Snackbar after a CSV import succeeds (backend returns no count)"
@@ -16382,6 +16600,27 @@
   "floorPlanSaving": "Saving changes…",
   "floorPlanUnnamedItem": "Unnamed item",
   "floorPlanNoPermissionBody": "Ask a collection admin to add a floor plan.",
+  "floorPlanAddPreview": "Add a floor plan",
+  "roomsViewTree": "Tree",
+  "roomsSummary": "{rooms, plural, =1{1 room} other{{rooms} rooms}} · {items, plural, =1{1 item} other{{items} items}}",
+  "@roomsSummary": {
+    "placeholders": {
+      "rooms": {"type": "int"},
+      "items": {"type": "int"}
+    }
+  },
+  "roomsCardCounts": "{items, plural, =1{1 item} other{{items} items}} · {spots, plural, =1{1 spot} other{{spots} spots}}",
+  "@roomsCardCounts": {
+    "placeholders": {
+      "items": {"type": "int"},
+      "spots": {"type": "int"}
+    }
+  },
+  "roomsAddRoom": "Add a room",
+  "roomsSpotsTitle": "Spots in this room",
+  "roomsEverywhere": "Everywhere",
+  "roomsSpotOpenHint": "Open this spot",
+  "roomsRecentlyAdded": "Recently added here",
   "catalogTypeFilament": "Filament",
   "catalogTypeResin": "Resin",
   "catalogTypeSpool": "Spool",

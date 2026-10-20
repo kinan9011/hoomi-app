@@ -18,6 +18,7 @@ import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/locations/ui/location_detail_screen.dart';
 import 'package:hoomi_app/features/locations/ui/widgets/location_bulk_progress_dialog.dart';
 import 'package:hoomi_app/features/locations/ui/widgets/location_label_dialog.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -108,9 +109,10 @@ void main() {
     final location = _buildLocation(name: 'Bedroom');
     await pumpScreen(tester, state: _buildLoadedState(location));
 
-    expect(find.widgetWithText(AppBar, 'Bedroom'), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
+    expect(find.text('Bedroom'), findsOneWidget);
     expect(find.byTooltip('Back'), findsOneWidget);
-    expect(find.byIcon(Icons.more_vert), findsOneWidget);
+    expect(find.byTooltip('More options'), findsOneWidget);
   });
 
   testWidgets('back button pops the branch Navigator', (tester) async {
@@ -130,7 +132,7 @@ void main() {
     final location = _buildLocation();
     await pumpScreen(tester, state: _buildLoadedState(location));
 
-    expect(find.widgetWithText(AppBar, 'Bedroom'), findsOneWidget);
+    expect(find.text('Bedroom'), findsOneWidget);
   });
 
   testWidgets('search field appears under app bar', (tester) async {
@@ -216,7 +218,7 @@ void main() {
     final loc = _buildLocation();
     await pumpScreen(tester, state: _buildLoadedState(loc));
 
-    await tester.tap(find.byIcon(Icons.qr_code_2));
+    await tester.tap(find.byTooltip('Print location label'));
     await tester.pumpAndSettle();
 
     expect(find.byType(LocationLabelDialog), findsOneWidget);
@@ -233,7 +235,7 @@ void main() {
       ).copyWith(status: LocationDetailStatus.notFound),
     );
 
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
     await tester.tap(find.text('Back to locations'));
     await tester.pumpAndSettle();
     expect(find.text('locations-root'), findsOneWidget);
@@ -254,7 +256,7 @@ void main() {
 
     expect(find.text('In House'), findsOneWidget);
     expect(find.text('Upstairs, left'), findsOneWidget);
-    expect(find.text('Sub-locations'), findsOneWidget);
+    expect(find.text('Spots in this room'), findsOneWidget);
     expect(find.text('Wardrobe'), findsOneWidget);
     expect(find.text('Nightstand'), findsOneWidget);
   });
@@ -264,7 +266,7 @@ void main() {
   ) async {
     await pumpScreen(tester, state: _buildLoadedState(_buildLocation()));
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byTooltip('More options'));
     await tester.pumpAndSettle();
     for (final label in [
       'Edit location',
@@ -283,7 +285,7 @@ void main() {
     final loc = _buildLocation().copyWith(description: 'Keep me');
     await pumpScreen(tester, state: _buildLoadedState(loc));
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byTooltip('More options'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Edit location'));
     await tester.pumpAndSettle();
@@ -304,7 +306,7 @@ void main() {
     );
     final stub = await pumpScreen(tester, state: _buildLoadedState(loc));
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byTooltip('More options'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete location'));
     await tester.pumpAndSettle();
@@ -332,14 +334,14 @@ void main() {
     );
     stub.deleteResult = false;
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byTooltip('More options'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete location'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(HButton, 'Delete location'));
     await tester.pumpAndSettle();
 
-    expect(find.widgetWithText(AppBar, 'Bedroom'), findsOneWidget);
+    expect(find.text('Bedroom'), findsOneWidget);
     expect(
       find.text('Hoomi could not delete this location. Try again.'),
       findsOneWidget,
@@ -371,7 +373,7 @@ void main() {
     // No invisible, non-dismissible barrier left behind.
     expect(find.byType(LocationBulkProgressDialog), findsNothing);
     expect(find.byType(ModalBarrier), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byTooltip('More options'));
     await tester.pumpAndSettle();
     expect(find.text('Edit location'), findsOneWidget);
   });

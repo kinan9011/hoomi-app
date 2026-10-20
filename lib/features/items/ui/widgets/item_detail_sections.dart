@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../../../core/widgets/inline_error_banner.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/routing/generated/manifest.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/hoomi_card.dart';
-import '../../../../core/widgets/meta_chip.dart';
-import '../../../../core/widgets/section_header.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/item_detail_controller.dart';
 import '../../data/items_repository.dart';
@@ -27,6 +24,9 @@ final itemSubItemsProvider = FutureProvider.autoDispose
       return page.items.where((i) => i.id != itemId).toList(growable: false);
     });
 
+/// Body of the item detail page (`hoomi-screens1.jsx:104-108`): Details
+/// facts, item information, description, tags, the field sections and
+/// attachments. The name, photos and breadcrumb are the page's hero.
 class ItemDetailSections extends ConsumerWidget {
   const ItemDetailSections({
     super.key,
@@ -43,6 +43,8 @@ class ItemDetailSections extends ConsumerWidget {
   });
 
   final ItemDetail item;
+
+  /// Server breadcrumb; shown by the page hero, kept for callers.
   final List<ItemPathEntry> path;
   final bool showAll;
   final void Function(String attachmentId)? onSetPrimary;
@@ -56,10 +58,13 @@ class ItemDetailSections extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final currency = NumberFormat.simpleCurrency(locale: locale);
+    final day = DateFormat.yMMMd(locale);
     final dateFmt = DateFormat.yMd(locale).add_jm();
+    String? date(DateTime? d) => d == null ? null : day.format(d);
+    String? money(num? v) => v == null ? null : currency.format(v);
+    String? text(String? v) => (v ?? '').trim().isEmpty ? null : v!.trim();
 
     // Group non-photo attachments by type — unknown types fall into 'other' (T-12-04-01)
     const attachmentOrder = ['warranty', 'manual', 'receipt', 'other'];
@@ -73,415 +78,231 @@ class ItemDetailSections extends ConsumerWidget {
       grouped[key]!.add(attachment);
     }
 
-    String labelForType(String type) {
-      switch (type) {
-        case 'warranty':
-          return l10n.attachmentSectionWarranty;
-        case 'manual':
-          return l10n.attachmentSectionManuals;
-        case 'receipt':
-          return l10n.attachmentSectionReceipts;
-        default:
-          return l10n.attachmentSectionOther;
-      }
-    }
+    String labelForType(String type) => switch (type) {
+      'warranty' => l10n.attachmentSectionWarranty,
+      'manual' => l10n.attachmentSectionManuals,
+      'receipt' => l10n.attachmentSectionReceipts,
+      _ => l10n.attachmentSectionOther,
+    };
 
-    Widget detailRow(IconData icon, String label, String value) =>
-        _DetailRow(icon: icon, label: label, value: value, colors: colors);
-
-    final pathChips = path.isNotEmpty
-        ? path
-        : [
-            if (item.location != null)
-              ItemPathEntry(
-                type: ItemPathEntryType.location,
-                id: item.location!.id,
-                name: item.location!.name,
-              ),
-          ];
+    final canAdd = onAddAttachment != null && canWrite;
+    final assetId = item.assetId.trim();
+    final info = <(IconData, String, String?)>[
+      (Icons.qr_code_2_rounded, l10n.itemFormAssetIdLabel, text(assetId)),
+      (
+        Icons.fingerprint_rounded,
+        l10n.itemFormSerialNumberLabel,
+        text(item.serialNumber),
+      ),
+      (
+        Icons.info_outline_rounded,
+        l10n.itemFormModelNumberLabel,
+        text(item.modelNumber),
+      ),
+      (
+        Icons.factory_outlined,
+        l10n.itemFormManufacturerLabel,
+        text(item.manufacturer),
+      ),
+      (
+        Icons.fact_check_outlined,
+        l10n.itemFormConditionLabel,
+        text(item.condition) == null
+            ? null
+            : ConditionEntryTile.conditionLabel(l10n, item.condition!),
+      ),
+      (
+        Icons.add_circle_outline_rounded,
+        l10n.createdAt,
+        dateFmt.format(item.createdAt.toLocal()),
+      ),
+      (
+        Icons.update_rounded,
+        l10n.updatedAt,
+        dateFmt.format(item.updatedAt.toLocal()),
+      ),
+    ].where((r) => showAll || r.$3 != null).toList();
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ItemHeaderCard(item: item, canEditQuantity: canEditQuantity),
-        const SizedBox(height: HoomiSpacing.md),
-        if ((item.description ?? '').isNotEmpty) ...[
-          HoomiCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.description,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  item.description!,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ],
+        SecTitle(title: l10n.tabDetails),
+        _DetailFacts(item: item, canEditQuantity: canEditQuantity),
+        SecTitle(title: l10n.itemInformationSection),
+        GlassList(
+          children: [
+            for (final (icon, label, value) in info)
+              _InfoRow(icon: icon, label: label, value: value),
+          ],
+        ),
+        if (text(item.description) != null) ...[
+          SecTitle(title: l10n.description),
+          GlassCard(
+            child: Text(
+              item.description!.trim(),
+              style: hText(context, 15, height: 1.45),
             ),
           ),
-          const SizedBox(height: HoomiSpacing.md),
         ],
-        // ── Location section ───────────────────────────────────────────────
-        HoomiCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.itemLocationSection,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              if (pathChips.isEmpty)
-                Text(
-                  l10n.itemDetailsNoLocation,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
-                ),
-              Wrap(
-                spacing: HoomiSpacing.xs,
-                runSpacing: HoomiSpacing.xs,
-                children: pathChips
-                    .map(
-                      (entry) => entry.id == item.id
-                          ? Chip(label: Text(entry.name))
-                          : ActionChip(
-                              label: Text(entry.name),
-                              onPressed: () => context.push(
-                                entry.type == ItemPathEntryType.location
-                                    ? Routes.locationDetail_(id: entry.id)
-                                    : Routes.itemsDetail_(id: entry.id),
-                              ),
-                            ),
-                    )
-                    .toList(growable: false),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-
         if (item.tags.isNotEmpty) ...[
-          HoomiCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.itemTagsSection,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Wrap(
-                  spacing: HoomiSpacing.xs,
-                  runSpacing: HoomiSpacing.xs,
-                  children: item.tags
-                      .map((entry) => Chip(label: Text(entry.name)))
-                      .toList(growable: false),
-                ),
-              ],
-            ),
+          SecTitle(title: l10n.itemTagsSection),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final tag in item.tags)
+                HPill(label: tag.name, icon: Icons.sell_rounded),
+            ],
           ),
-          const SizedBox(height: HoomiSpacing.md),
         ],
-
-        // ── Information section ────────────────────────────────────────────
-        HoomiCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.itemInformationSection,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              if ((item.serialNumber ?? '').isNotEmpty) ...[
-                detailRow(
-                  Icons.fingerprint_outlined,
-                  l10n.itemFormSerialNumberLabel,
-                  item.serialNumber!,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-              ],
-              if ((item.modelNumber ?? '').isNotEmpty) ...[
-                detailRow(
-                  Icons.info_outline,
-                  l10n.itemFormModelNumberLabel,
-                  item.modelNumber!,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-              ],
-              if ((item.manufacturer ?? '').isNotEmpty) ...[
-                detailRow(
-                  Icons.factory_outlined,
-                  l10n.itemFormManufacturerLabel,
-                  item.manufacturer!,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-              ],
-              if ((item.condition ?? '').isNotEmpty) ...[
-                detailRow(
-                  Icons.fact_check_outlined,
-                  l10n.itemFormConditionLabel,
-                  ConditionEntryTile.conditionLabel(l10n, item.condition!),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-              ],
-              detailRow(
-                Icons.add_circle_outline,
-                l10n.createdAt,
-                dateFmt.format(item.createdAt.toLocal()),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              detailRow(
-                Icons.update,
-                l10n.updatedAt,
-                dateFmt.format(item.updatedAt.toLocal()),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-
-        // ── Purchase section ───────────────────────────────────────────────
-        ExpansionTile(
-          title: Text(l10n.purchaseSection),
-          children: [
-            if (item.lifetimeWarranty)
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                  vertical: HoomiSpacing.xs,
-                ),
-                child: Chip(
-                  label: Text(l10n.lifetimeWarrantyLabel),
-                  backgroundColor: Theme.of(
-                    context,
-                  ).extension<HoomiColors>()!.primaryContainer,
-                  labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: Theme.of(context).extension<HoomiColors>()!.primary,
-                  ),
-                ),
-              ),
-            _SectionText(
-              showAll: showAll,
-              value: item.purchasePrice == null
-                  ? null
-                  : l10n.itemValueLabel(currency.format(item.purchasePrice)),
-            ),
-            _SectionText(
-              showAll: showAll,
-              value: item.purchaseFrom?.isEmpty ?? true
-                  ? null
-                  : l10n.itemPurchaseFromLabel(item.purchaseFrom!),
-            ),
-            _SectionText(
-              showAll: showAll,
-              value: item.purchaseTime == null
-                  ? null
-                  : '${l10n.purchaseDateLabel}: ${DateFormat.yMd(locale).format(item.purchaseTime!)}',
-            ),
-          ],
-        ),
-
-        // ── Warranty section ───────────────────────────────────────────────
-        ExpansionTile(
-          title: Text(l10n.warrantySection),
-          children: [
-            _SectionText(
-              showAll: showAll,
-              value: item.warrantyDetails?.isEmpty ?? true
-                  ? null
-                  : item.warrantyDetails,
-            ),
-            _SectionText(
-              showAll: showAll,
-              value: item.warrantyExpires == null
-                  ? null
-                  : '${l10n.warrantyExpiresLabel}: ${DateFormat.yMd(locale).format(item.warrantyExpires!)}',
-            ),
-          ],
-        ),
-
-        if (item.insured)
-          ExpansionTile(
-            title: Text(l10n.insuranceSection),
-            children: [
-              _SectionText(
-                showAll: showAll,
-                value: item.insuranceProvider?.isEmpty ?? true
-                    ? null
-                    : l10n.itemInsuranceProviderLabel(item.insuranceProvider!),
-              ),
-              _SectionText(
-                showAll: showAll,
-                value: item.insuranceValue == null
-                    ? null
-                    : l10n.itemInsuranceCoverageLabel(
-                        currency.format(item.insuranceValue),
-                      ),
-              ),
-              _SectionText(
-                showAll: showAll,
-                value: item.insuranceStartDate == null
-                    ? null
-                    : '${l10n.insuranceCoverageStartLabel}: ${DateFormat.yMd(locale).format(item.insuranceStartDate!)}',
-              ),
-              _SectionText(
-                showAll: showAll,
-                value: item.insuranceEndDate == null
-                    ? null
-                    : '${l10n.insuranceCoverageEndLabel}: ${DateFormat.yMd(locale).format(item.insuranceEndDate!)}',
-              ),
-              _SectionText(
-                showAll: showAll,
-                value: (item.insurancePolicyNumber ?? '').isEmpty
-                    ? null
-                    : '${l10n.insurancePolicyNumberLabel}: ${item.insurancePolicyNumber}',
-              ),
-              _SectionText(
-                showAll: showAll,
-                value: (item.insuranceNotes ?? '').isEmpty
-                    ? null
-                    : '${l10n.insuranceNotesLabel}: ${item.insuranceNotes}',
-              ),
-            ],
-          ),
-
-        // ── Sold section ───────────────────────────────────────────────────
-        if (item.soldTime != null)
-          ExpansionTile(
-            title: Text(l10n.soldDetailsSection),
-            children: [
-              _SectionText(
-                showAll: showAll,
-                value:
-                    '${l10n.soldDateLabel}: ${DateFormat.yMd(locale).format(item.soldTime!)}',
-              ),
-              _SectionText(
-                showAll: showAll,
-                value: item.soldTo?.isEmpty ?? true
-                    ? null
-                    : '${l10n.soldToLabel}: ${item.soldTo!}',
-              ),
-              _SectionText(
-                showAll: showAll,
-                value: item.soldPrice == null
-                    ? null
-                    : '${l10n.soldPriceLabel}: ${currency.format(item.soldPrice)}',
-              ),
-              _SectionText(
-                showAll: showAll,
-                value: item.soldNotes?.isEmpty ?? true
-                    ? null
-                    : '${l10n.soldNotesLabel}: ${item.soldNotes!}',
-              ),
-            ],
-          ),
-
-        // ── Custom fields section ──────────────────────────────────────────
-        ExpansionTile(
-          title: Text(l10n.customFieldsSection),
-          children: [
-            if (item.fields.isEmpty)
-              ListTile(title: Text(l10n.noCustomFields))
-            else
-              for (final field in item.fields)
-                ListTile(
-                  title: Text(field.name),
-                  subtitle: Text(_customFieldValue(l10n, field)),
-                ),
-          ],
-        ),
-
-        // ── Sub-items section (top-level items only) (ITEM-02) ─────────────
-        if (item.parent == null)
-          Consumer(
-            builder: (context, ref, _) {
-              final subItemsAsync = ref.watch(itemSubItemsProvider(item.id));
-              // Only show the section once we know there is something to
-              // show (or something went wrong) — no spinner flash for the
-              // common no-children case.
-              final hide = subItemsAsync.maybeWhen(
-                data: (s) => s.isEmpty,
-                error: (_, _) => false,
-                orElse: () => true,
-              );
-              if (hide) return const SizedBox.shrink();
-              return ExpansionTile(
-                initiallyExpanded: true,
-                title: Text(l10n.subItemsSectionLabel),
-                children: subItemsAsync.when(
-                  loading: () => const [],
-                  error: (e, _) => [
-                    HoomiInlineErrorBanner(
-                      message: l10n.itemDetailSubItemsError,
-                      retryLabel: l10n.commonRetry,
-                      onRetry: () =>
-                          ref.invalidate(itemSubItemsProvider(item.id)),
-                    ),
-                  ],
-                  data: (subItems) => [
-                    for (final sub in subItems)
-                      ListTile(
-                        title: Text(sub.name),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () =>
-                            context.push(Routes.itemsDetail_(id: sub.id)),
-                      ),
-                  ],
-                ),
-              );
-            },
-          ),
-        // ── Notes ──────────────────────────────────────────────────────────
-        _SectionText(
+        _FieldSection(
+          title: l10n.purchaseSection,
           showAll: showAll,
-          value: item.notes?.isEmpty ?? true ? null : item.notes,
+          rows: [
+            (l10n.itemFormPurchasePriceLabel, money(item.purchasePrice)),
+            (l10n.itemFormPurchaseFromLabel, text(item.purchaseFrom)),
+            (l10n.purchaseDateLabel, date(item.purchaseTime)),
+          ],
         ),
+        _FieldSection(
+          title: l10n.warrantySection,
+          showAll: showAll,
+          header: item.lifetimeWarranty
+              ? HPill(
+                  label: l10n.lifetimeWarrantyLabel,
+                  tone: HTone.ok,
+                  icon: Icons.verified_user_rounded,
+                )
+              : null,
+          rows: [
+            (l10n.warrantyExpiresLabel, date(item.warrantyExpires)),
+            (l10n.itemFormWarrantyDetailsLabel, text(item.warrantyDetails)),
+          ],
+        ),
+        if (item.insured)
+          _FieldSection(
+            title: l10n.insuranceSection,
+            showAll: showAll,
+            rows: [
+              (
+                l10n.itemFormInsuranceProviderLabel,
+                text(item.insuranceProvider),
+              ),
+              (l10n.itemFormInsuranceValueLabel, money(item.insuranceValue)),
+              (l10n.insuranceCoverageStartLabel, date(item.insuranceStartDate)),
+              (l10n.insuranceCoverageEndLabel, date(item.insuranceEndDate)),
+              (
+                l10n.insurancePolicyNumberLabel,
+                text(item.insurancePolicyNumber),
+              ),
+              (l10n.insuranceNotesLabel, text(item.insuranceNotes)),
+            ],
+          ),
+        if (item.soldTime != null)
+          _FieldSection(
+            title: l10n.soldDetailsSection,
+            showAll: showAll,
+            rows: [
+              (l10n.soldDateLabel, date(item.soldTime)),
+              (l10n.soldToLabel, text(item.soldTo)),
+              (l10n.soldPriceLabel, money(item.soldPrice)),
+              (l10n.soldNotesLabel, text(item.soldNotes)),
+            ],
+          ),
+        _FieldSection(
+          title: l10n.customFieldsSection,
+          showAll: showAll,
+          emptyLabel: l10n.noCustomFields,
+          rows: [
+            for (final field in item.fields)
+              (field.name, _customFieldValue(l10n, field)),
+          ],
+        ),
+        // ── Sub-items (top-level items only) (ITEM-02) ─────────────────────
+        if (item.parent == null) _SubItems(itemId: item.id),
+        if (showAll || text(item.notes) != null) ...[
+          SecTitle(title: l10n.itemFormNotesLabel),
+          GlassCard(
+            child: Text(
+              text(item.notes) ?? l10n.nullFieldPlaceholder,
+              style: hText(context, 15, height: 1.45),
+            ),
+          ),
+        ],
 
-        // ── Categorized non-photo attachment sections ───────────────────────
-        for (final type in attachmentOrder) ...[
-          if ((grouped[type] ?? []).isNotEmpty) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            Row(
+        // ── Categorized non-photo attachments ──────────────────────────────
+        SecTitle(title: l10n.attachmentsSection),
+        for (final type in attachmentOrder)
+          if (grouped[type]!.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 0, 6),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      labelForType(type),
+                      style: hText(context, 15, weight: FontWeight.w800),
+                    ),
+                  ),
+                  if (canAdd)
+                    HIconButton(
+                      icon: Icons.add_outlined,
+                      label: l10n.addItemAttachmentTooltip,
+                      onPressed: () => onAddAttachment!(type),
+                    ),
+                ],
+              ),
+            ),
+            GlassList(
               children: [
-                Expanded(child: SectionHeader(label: labelForType(type))),
-                if (onAddAttachment != null && canWrite)
-                  IconButton(
-                    icon: const Icon(Icons.add_outlined),
-                    tooltip: l10n.addItemAttachmentTooltip,
-                    onPressed: () => onAddAttachment!(type),
+                for (final attachment in grouped[type]!)
+                  ItemAttachmentRow(
+                    key: ValueKey(attachment.id),
+                    attachment: attachment,
+                    onPreview: onPreviewAttachment != null
+                        ? () => onPreviewAttachment!(attachment)
+                        : null,
+                    onDownload: onDownloadAttachment != null
+                        ? () => onDownloadAttachment!(attachment)
+                        : null,
+                    onDelete: onDeleteAttachment != null
+                        ? () => onDeleteAttachment!(attachment)
+                        : null,
                   ),
               ],
             ),
-            for (final attachment in grouped[type]!)
-              ItemAttachmentRow(
-                key: ValueKey(attachment.id),
-                attachment: attachment,
-                onPreview: onPreviewAttachment != null
-                    ? () => onPreviewAttachment!(attachment)
-                    : null,
-                onDownload: onDownloadAttachment != null
-                    ? () => onDownloadAttachment!(attachment)
-                    : null,
-                onDelete: onDeleteAttachment != null
-                    ? () => onDeleteAttachment!(attachment)
-                    : null,
-              ),
-          ] else if (onAddAttachment != null && canWrite) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            Center(
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.add_outlined),
-                label: Text(l10n.itemFormAddAttachment),
-                onPressed: () => onAddAttachment!(type),
-              ),
-            ),
           ],
-        ],
+        // Empty groups: one "add" row each, so the category stays explicit.
+        if (canAdd && attachmentOrder.any((t) => grouped[t]!.isEmpty))
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: GlassList(
+              children: [
+                for (final type in attachmentOrder)
+                  if (grouped[type]!.isEmpty)
+                    HRow(
+                      leading: Icon(
+                        Icons.attach_file_rounded,
+                        color: context.glass.inkSoft,
+                      ),
+                      title: Text(labelForType(type)),
+                      subtitle: Text(l10n.itemFormAddAttachment),
+                      trailing: Icon(
+                        Icons.add_rounded,
+                        color: context.glass.accentText,
+                      ),
+                      onTap: () => onAddAttachment!(type),
+                    ),
+              ],
+            ),
+          )
+        else if (item.nonPhotoAttachments.isEmpty)
+          GlassCard(
+            child: Text(
+              l10n.itemDetailSectionEmpty,
+              style: hText(context, 14.5, color: context.glass.inkSoft),
+            ),
+          ),
       ],
     );
   }
@@ -497,9 +318,10 @@ String _customFieldValue(AppLocalizations l10n, ItemCustomField field) {
   };
 }
 
-/// Top-of-page summary: name, asset ID and the inline quantity stepper.
-class _ItemHeaderCard extends ConsumerWidget {
-  const _ItemHeaderCard({required this.item, required this.canEditQuantity});
+/// Worth / Bought / Warranty until / How many tiles (`hoomi-screens1.jsx:105`);
+/// "How many" is an inline stepper (PATCH right away) for editors.
+class _DetailFacts extends ConsumerWidget {
+  const _DetailFacts({required this.item, required this.canEditQuantity});
 
   final ItemDetail item;
   final bool canEditQuantity;
@@ -507,144 +329,263 @@ class _ItemHeaderCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final day = DateFormat.yMMMd(locale);
     final controller = ref.read(itemDetailControllerProvider(item.id).notifier);
-    final assetId = item.assetId.trim();
+    final quantity = canEditQuantity
+        ? KeyedSubtree(
+            key: const Key('itemDetailQuantity'),
+            child: HStepper(
+              value: item.quantity,
+              onChanged: (v) =>
+                  controller.patchQuantity(v.toInt() - item.quantity),
+            ),
+          )
+        : _factValue(
+            context,
+            '${item.quantity}',
+            const Key('itemDetailQuantity'),
+          );
+    final tiles = [
+      _FactTile(
+        icon: Icons.sell_rounded,
+        label: l10n.itemDetailFactWorth,
+        value: _factValue(
+          context,
+          item.purchasePrice == null
+              ? null
+              : NumberFormat.simpleCurrency(
+                  locale: locale,
+                ).format(item.purchasePrice),
+        ),
+      ),
+      _FactTile(
+        icon: Icons.event_rounded,
+        label: l10n.itemDetailFactBought,
+        value: _factValue(
+          context,
+          item.purchaseTime == null ? null : day.format(item.purchaseTime!),
+        ),
+      ),
+      _FactTile(
+        icon: Icons.verified_user_rounded,
+        label: l10n.itemDetailFactWarrantyUntil,
+        value: _factValue(
+          context,
+          item.lifetimeWarranty
+              ? l10n.lifetimeWarrantyLabel
+              : item.warrantyExpires == null
+              ? null
+              : day.format(item.warrantyExpires!),
+        ),
+      ),
+      _FactTile(
+        icon: Icons.tag_rounded,
+        label: l10n.itemDetailFactHowMany,
+        value: quantity,
+      ),
+    ];
+    return Column(
+      children: [
+        for (var i = 0; i < tiles.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: 10),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: tiles[i]),
+                const SizedBox(width: 10),
+                Expanded(child: tiles[i + 1]),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
 
-    return HoomiCard(
+  static Widget _factValue(BuildContext context, String? v, [Key? key]) => Text(
+    v == null || v.isEmpty
+        ? AppLocalizations.of(context)!.nullFieldPlaceholder
+        : v,
+    key: key,
+    style: hText(context, 17, weight: FontWeight.w800),
+  );
+}
+
+/// One `HFacts` tile whose value can be any widget (the stepper).
+class _FactTile extends StatelessWidget {
+  const _FactTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final Widget value;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return GlassCard(
+      flat: true,
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(item.name, style: theme.textTheme.headlineSmall),
-          if (assetId.isNotEmpty || item.archived) ...[
-            const SizedBox(height: HoomiSpacing.xs),
-            Wrap(
-              spacing: HoomiSpacing.xs,
-              runSpacing: HoomiSpacing.xs,
-              children: [
-                if (assetId.isNotEmpty)
-                  HoomiMetaChip(
-                    icon: Icons.qr_code_2,
-                    label: '${l10n.itemFormAssetIdLabel} $assetId',
-                  ),
-                if (item.archived)
-                  HoomiMetaChip(
-                    icon: Icons.archive_outlined,
-                    label: l10n.itemFormArchivedLabel,
-                  ),
-              ],
-            ),
-          ],
-          const SizedBox(height: HoomiSpacing.sm),
-          // ── Inline quantity control (ITEM-09) ────────────────────────────
-          // Label in an Expanded, stepper sized to its content: the label
-          // wraps before the buttons get squeezed.
           Row(
             children: [
+              Icon(icon, size: 18, color: g.inkSoft),
+              const SizedBox(width: 6),
               Expanded(
-                child: Text(l10n.quantity, style: theme.textTheme.titleMedium),
-              ),
-              if (canEditQuantity)
-                IconButton(
-                  icon: const Icon(Icons.remove_outlined),
-                  tooltip: l10n.decreaseQuantityTooltip,
-                  onPressed: item.quantity <= 1
-                      ? null
-                      : () => controller.patchQuantity(-1),
-                ),
-              ConstrainedBox(
-                constraints: const BoxConstraints(minWidth: 32),
                 child: Text(
-                  '${item.quantity}',
-                  key: const Key('itemDetailQuantity'),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleLarge,
+                  label,
+                  style: hText(
+                    context,
+                    13,
+                    weight: FontWeight.w700,
+                    color: g.inkSoft,
+                  ),
                 ),
               ),
-              if (canEditQuantity)
-                IconButton(
-                  icon: const Icon(Icons.add_outlined),
-                  tooltip: l10n.increaseQuantityTooltip,
-                  onPressed: () => controller.patchQuantity(1),
-                ),
             ],
           ),
+          const SizedBox(height: 6),
+          value,
         ],
       ),
     );
   }
 }
 
-/// Detail row with 28dp squared icon container, 13/w400/muted label, 13/w800/ink value.
-class _DetailRow extends StatelessWidget {
-  const _DetailRow({
-    required this.icon,
-    required this.label,
-    required this.value,
-    required this.colors,
-  });
+/// Icon-led value row with its label underneath.
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({required this.icon, required this.label, this.value});
 
   final IconData icon;
   final String label;
-  final String value;
-  final HoomiColors colors;
+  final String? value;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final l10n = AppLocalizations.of(context)!;
+    return HRow(
+      leading: Icon(icon, size: 22, color: context.glass.inkSoft),
+      title: Text(value ?? l10n.nullFieldPlaceholder),
+      subtitle: Text(label),
+    );
+  }
+}
+
+/// `SecTitle` + glass card of label/value rows. Empty rows show "—" under
+/// "Show all fields"; otherwise an empty section collapses to one summary
+/// line.
+class _FieldSection extends StatelessWidget {
+  const _FieldSection({
+    required this.title,
+    required this.rows,
+    required this.showAll,
+    this.header,
+    this.emptyLabel,
+  });
+
+  final String title;
+  final List<(String, String?)> rows;
+  final bool showAll;
+  final Widget? header;
+  final String? emptyLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final shown = rows.where((r) => showAll || r.$2 != null).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          width: 28,
-          height: 28,
-          decoration: BoxDecoration(
-            color: colors.surfaceVariant,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        SecTitle(title: title),
+        if (header != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: header,
+            ),
           ),
-          child: Center(
-            child: Icon(icon, size: 16, color: colors.onSurfaceVariant),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        if (shown.isEmpty)
+          GlassCard(
+            child: Text(
+              emptyLabel ?? l10n.itemDetailSectionEmpty,
+              style: hText(context, 14.5, color: g.inkSoft),
+            ),
+          )
+        else
+          GlassList(
             children: [
-              Text(
-                label,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                value,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: colors.onSurface,
+              for (final (label, value) in shown)
+                HRow(
+                  title: Text(value ?? l10n.nullFieldPlaceholder),
+                  subtitle: Text(label),
                 ),
-              ),
             ],
           ),
-        ),
       ],
     );
   }
 }
 
-class _SectionText extends StatelessWidget {
-  const _SectionText({required this.value, required this.showAll});
+/// Child items; hidden until there is something to show (or it failed).
+class _SubItems extends ConsumerWidget {
+  const _SubItems({required this.itemId});
 
-  final String? value;
-  final bool showAll;
+  final String itemId;
 
   @override
-  Widget build(BuildContext context) {
-    if (value == null || value!.isEmpty) {
-      if (!showAll) return const SizedBox.shrink();
-      final l10n = AppLocalizations.of(context)!;
-      return ListTile(title: Text(l10n.nullFieldPlaceholder));
-    }
-    return ListTile(title: Text(value!));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final subItemsAsync = ref.watch(itemSubItemsProvider(itemId));
+    // No spinner flash for the common no-children case.
+    final hide = subItemsAsync.maybeWhen(
+      data: (s) => s.isEmpty,
+      error: (_, _) => false,
+      orElse: () => true,
+    );
+    if (hide) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(title: l10n.subItemsSectionLabel),
+        ...subItemsAsync.when(
+          loading: () => const <Widget>[],
+          error: (e, _) => [
+            HoomiInlineErrorBanner(
+              message: l10n.itemDetailSubItemsError,
+              retryLabel: l10n.commonRetry,
+              onRetry: () => ref.invalidate(itemSubItemsProvider(itemId)),
+            ),
+          ],
+          data: (subItems) => [
+            GlassList(
+              children: [
+                for (final sub in subItems)
+                  HRow(
+                    leading: Icon(
+                      Icons.inventory_2_rounded,
+                      color: context.glass.inkSoft,
+                    ),
+                    title: Text(sub.name),
+                    trailing: Icon(
+                      Icons.chevron_right_rounded,
+                      color: context.glass.inkMuted,
+                    ),
+                    onTap: () => context.push(Routes.itemsDetail_(id: sub.id)),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }

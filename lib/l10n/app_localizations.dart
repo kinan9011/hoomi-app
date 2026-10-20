@@ -10675,6 +10675,24 @@ abstract class AppLocalizations {
   /// **'Share Item'**
   String get itemShareTooltip;
 
+  /// No description provided for @itemStatusLentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent to {name}'**
+  String itemStatusLentTo(String name);
+
+  /// No description provided for @itemStatusServiceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Service due'**
+  String get itemStatusServiceDue;
+
+  /// No description provided for @itemStatusWarrantySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty ends soon'**
+  String get itemStatusWarrantySoon;
+
   /// No description provided for @itemsHasPhotos.
   ///
   /// In en, this message translates to:
@@ -27632,6 +27650,18 @@ abstract class AppLocalizations {
   /// **'Create template'**
   String get templatesCreateAction;
 
+  /// No description provided for @templatesNewTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'New template'**
+  String get templatesNewTemplate;
+
+  /// No description provided for @templatesUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get templatesUse;
+
   /// No description provided for @templatesCreatedSnackbar.
   ///
   /// In en, this message translates to:
@@ -28741,6 +28771,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item restored.'**
   String get trashRestoreSuccess;
+
+  /// Trash row countdown pill: days until the item is deleted for good
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Last day} =1{1 day left} other{{count} days left}}'**
+  String trashDaysLeft(int count);
 
   /// No description provided for @trashRetry.
   ///
@@ -41874,6 +41910,48 @@ abstract class AppLocalizations {
   /// **'Add your first item'**
   String get itemsListAddFirstItem;
 
+  /// Items list title subtitle with the total item count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing in your home} other{{count} things in your home}}'**
+  String itemsListSubtitle(int count);
+
+  /// Items list search field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Find an item'**
+  String get itemsListSearchHint;
+
+  /// Number of items loaded in the items list
+  ///
+  /// In en, this message translates to:
+  /// **'{count} shown'**
+  String itemsListShown(int count);
+
+  /// Floating button on the items list that opens the item form
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get itemsListAddItem;
+
+  /// Selection bar button that opens the bulk edit sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Bulk edit…'**
+  String get itemsListBulkEdit;
+
+  /// Tooltip of the list segment of the items view switch
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get itemsListViewList;
+
+  /// Items list chip that clears the room filter
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get itemsListFilterAll;
+
   /// Bulk selection bar: select every loaded item
   ///
   /// In en, this message translates to:
@@ -42131,6 +42209,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item saved, but some attachments didn\'t upload.'**
   String get itemFormMediaFailed;
+
+  /// Item form top bar title when creating an item
+  ///
+  /// In en, this message translates to:
+  /// **'New item'**
+  String get itemFormTitleNew;
+
+  /// Item form top bar title when editing an item
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get itemFormTitleEditItem;
+
+  /// Item form: label of the empty photo area
+  ///
+  /// In en, this message translates to:
+  /// **'tap to add a photo'**
+  String get itemFormPhotoPlaceholder;
+
+  /// Item form: button that adds a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get itemFormTakePhoto;
+
+  /// Item form: question label above the item name field
+  ///
+  /// In en, this message translates to:
+  /// **'What is it?'**
+  String get itemFormWhatIsIt;
+
+  /// Item form: placeholder of the item name field
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Toolbox'**
+  String get itemFormNameHint;
+
+  /// Item form: error shown when saving without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Please give it a name'**
+  String get itemFormNameRequired;
+
+  /// Item form: question label above the room chips
+  ///
+  /// In en, this message translates to:
+  /// **'Which room?'**
+  String get itemFormWhichRoom;
+
+  /// Item form: question label above the chips for places inside the chosen room
+  ///
+  /// In en, this message translates to:
+  /// **'Where in the {room}?'**
+  String itemFormWhereInRoom(String room);
+
+  /// Item form: chip that opens the full location picker
+  ///
+  /// In en, this message translates to:
+  /// **'Other place…'**
+  String get itemFormOtherPlace;
+
+  /// Item form: chip that creates a new place inside the chosen room
+  ///
+  /// In en, this message translates to:
+  /// **'New spot'**
+  String get itemFormNewSpot;
+
+  /// Item form: question label above the quantity stepper
+  ///
+  /// In en, this message translates to:
+  /// **'How many?'**
+  String get itemFormHowMany;
+
+  /// Item form: question label above the value field
+  ///
+  /// In en, this message translates to:
+  /// **'Worth (optional)'**
+  String get itemFormWorthOptional;
+
+  /// Item form: heading above the optional collapsible sections
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get itemFormMoreDetails;
+
+  /// Item form: badge with how many fields of a section are filled in
+  ///
+  /// In en, this message translates to:
+  /// **'{count} filled'**
+  String itemFormFilledCount(int count);
+
+  /// Item form: full-width save button when creating an item
+  ///
+  /// In en, this message translates to:
+  /// **'Save item'**
+  String get itemFormSaveItem;
 
   /// Item form: create queued offline, extended fields not saved
   ///
@@ -42489,6 +42663,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy of '**
   String get itemDetailDuplicateCopyPrefix;
+
+  /// Item detail top bar: copy the item's deep link to share it
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get itemDetailShare;
+
+  /// Toast after the item's share link was copied
+  ///
+  /// In en, this message translates to:
+  /// **'Share link copied'**
+  String get itemDetailShareLinkCopied;
+
+  /// Item detail quick action: move the item to another location
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get itemDetailActionMove;
+
+  /// Item detail quick action: lend the item to someone
+  ///
+  /// In en, this message translates to:
+  /// **'Lend'**
+  String get itemDetailActionLend;
+
+  /// Item detail quick action: open the QR label maker
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get itemDetailActionLabel;
+
+  /// Item detail quick action: duplicate the item
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get itemDetailActionCopy;
+
+  /// Toast after the item was moved to another location
+  ///
+  /// In en, this message translates to:
+  /// **'Item moved'**
+  String get itemDetailMoved;
+
+  /// Toast when moving the item to another location failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t move this item.'**
+  String get itemDetailMoveError;
+
+  /// Item detail fact tile: purchase price
+  ///
+  /// In en, this message translates to:
+  /// **'Worth'**
+  String get itemDetailFactWorth;
+
+  /// Item detail fact tile: purchase date
+  ///
+  /// In en, this message translates to:
+  /// **'Bought'**
+  String get itemDetailFactBought;
+
+  /// Item detail fact tile: warranty end date
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty until'**
+  String get itemDetailFactWarrantyUntil;
+
+  /// Item detail fact tile: quantity
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get itemDetailFactHowMany;
+
+  /// Item detail section with the latest activity and condition changes
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get itemDetailHistoryTitle;
+
+  /// Item detail history section: open the full activity screen
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get itemDetailSeeAll;
+
+  /// Item detail lent banner subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String itemDetailLentSince(String date);
+
+  /// Item detail maintenance-due banner subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String itemDetailServiceDueOn(String date);
+
+  /// Item detail warranty-ending banner subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String itemDetailWarrantyUntil(String date);
+
+  /// Item detail maintenance-due banner action: mark the maintenance as completed
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get itemDetailMarkDone;
+
+  /// Item detail warranty banner action: add a receipt attachment
+  ///
+  /// In en, this message translates to:
+  /// **'Save receipt'**
+  String get itemDetailSaveReceipt;
+
+  /// Summary line of an empty item detail section (Purchase, Warranty, ...)
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing added yet'**
+  String get itemDetailSectionEmpty;
 
   /// Snackbar after a CSV import succeeds (backend returns no count)
   ///
@@ -42987,6 +43281,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask a collection admin to add a floor plan.'**
   String get floorPlanNoPermissionBody;
+
+  /// No description provided for @floorPlanAddPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a floor plan'**
+  String get floorPlanAddPreview;
+
+  /// No description provided for @roomsViewTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree'**
+  String get roomsViewTree;
+
+  /// No description provided for @roomsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{rooms, plural, =1{1 room} other{{rooms} rooms}} · {items, plural, =1{1 item} other{{items} items}}'**
+  String roomsSummary(int rooms, int items);
+
+  /// No description provided for @roomsCardCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{items, plural, =1{1 item} other{{items} items}} · {spots, plural, =1{1 spot} other{{spots} spots}}'**
+  String roomsCardCounts(int items, int spots);
+
+  /// No description provided for @roomsAddRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a room'**
+  String get roomsAddRoom;
+
+  /// No description provided for @roomsSpotsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spots in this room'**
+  String get roomsSpotsTitle;
+
+  /// No description provided for @roomsEverywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Everywhere'**
+  String get roomsEverywhere;
+
+  /// No description provided for @roomsSpotOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this spot'**
+  String get roomsSpotOpenHint;
+
+  /// No description provided for @roomsRecentlyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently added here'**
+  String get roomsRecentlyAdded;
 
   /// No description provided for @catalogTypeFilament.
   ///

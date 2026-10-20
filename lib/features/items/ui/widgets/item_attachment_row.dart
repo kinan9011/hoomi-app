@@ -30,13 +30,9 @@ class ItemAttachmentRow extends ConsumerWidget {
       (l10n.deleteAttachment, Icons.delete_outline, onDelete),
     ];
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: HoomiSpacing.xs),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
+    // A row inside the section's glass list (no card of its own).
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
       child: LayoutBuilder(
         builder: (context, constraints) {
           // Three icon buttons take 144dp; on narrow rows (or big text)

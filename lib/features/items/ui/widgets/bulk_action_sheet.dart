@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 import '../../../locations/models/location_models.dart';
 import '../../../locations/ui/widgets/taxonomy_picker.dart';
@@ -47,8 +48,8 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
     final viewInsets = MediaQuery.viewInsetsOf(context);
     final isSubmitting = state.bulkEditStatus == BulkEditStatus.submitting;
     final quantityText = _quantityController.text.trim();
-    final quantityValid =
-        (int.tryParse(quantityText) ?? -1) >= 0 && quantityText.isNotEmpty;
+    // int.tryParse also takes "0x10" and "-0"; the backend wants digits.
+    final quantityValid = RegExp(r'^\d+$').hasMatch(quantityText);
     // Apply stays disabled until the action has a value; the backend
     // rejects an empty value with a 4xx the user never saw explained.
     final hasValue = switch (_action) {
@@ -57,13 +58,11 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
       _ => _selectedIds.isNotEmpty,
     };
 
+    final g = context.glass;
+    final result = state.lastBulkEditResult;
+
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-        HoomiSpacing.md,
-        viewInsets.bottom + HoomiSpacing.lg,
-      ),
+      padding: EdgeInsets.fromLTRB(16, 20, 16, viewInsets.bottom + 20),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,81 +70,95 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
           children: [
             Text(
               l10n.itemsBulkActionTitle,
-              style: Theme.of(context).textTheme.titleLarge,
+              style: hText(context, 22, weight: FontWeight.w800),
             ),
-            const SizedBox(height: HoomiSpacing.xs),
+            const SizedBox(height: 4),
             Text(
               l10n.itemsSelectedCount(state.selectedItemIds.length),
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: hText(context, 14.5, color: g.inkSoft),
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            DropdownButtonFormField<BulkEditAction>(
-              initialValue: _action,
-              decoration: InputDecoration(
-                labelText: l10n.itemsBulkChooseAction,
-              ),
-              items: [
-                DropdownMenuItem(
-                  value: BulkEditAction.setLocation,
-                  child: Text(l10n.itemsBulkSetLocation),
-                ),
-                DropdownMenuItem(
-                  value: BulkEditAction.addTags,
-                  child: Text(l10n.itemsBulkAddTags),
-                ),
-                DropdownMenuItem(
-                  value: BulkEditAction.removeTags,
-                  child: Text(l10n.itemsBulkRemoveTags),
-                ),
-                DropdownMenuItem(
-                  value: BulkEditAction.setField,
-                  child: Text(l10n.itemsBulkSetField),
-                ),
-                DropdownMenuItem(
-                  value: BulkEditAction.setArchived,
-                  child: Text(l10n.itemsBulkSetArchived),
-                ),
+            SecTitle(title: l10n.itemsBulkChooseAction),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (value, label) in [
+                  (BulkEditAction.setLocation, l10n.itemsBulkSetLocation),
+                  (BulkEditAction.addTags, l10n.itemsBulkAddTags),
+                  (BulkEditAction.removeTags, l10n.itemsBulkRemoveTags),
+                  (BulkEditAction.setField, l10n.itemsBulkSetField),
+                  (BulkEditAction.setArchived, l10n.itemsBulkSetArchived),
+                ])
+                  HChip(
+                    label: label,
+                    selected: _action == value,
+                    onTap: isSubmitting
+                        ? null
+                        : () => setState(() {
+                            _action = value;
+                            _selectedIds = const <String>[];
+                            _quantityController.clear();
+                          }),
+                  ),
               ],
-              onChanged: isSubmitting
-                  ? null
-                  : (value) {
-                      if (value != null) {
-                        setState(() {
-                          _action = value;
-                          _selectedIds = const <String>[];
-                          _quantityController.clear();
-                        });
-                      }
-                    },
             ),
-            const SizedBox(height: HoomiSpacing.md),
+            const SizedBox(height: 16),
             if (_action == BulkEditAction.setArchived)
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.itemsBulkArchivedSwitch),
-                value: _archived,
-                onChanged: isSubmitting
-                    ? null
-                    : (value) => setState(() => _archived = value),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.itemsBulkArchivedSwitch,
+                      style: hText(context, 15.5),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  // HToggle has no disabled state: dim and lock it while
+                  // the bulk edit runs.
+                  Opacity(
+                    opacity: isSubmitting ? 0.4 : 1,
+                    child: IgnorePointer(
+                      ignoring: isSubmitting,
+                      child: HToggle(
+                        value: _archived,
+                        semanticLabel: l10n.itemsBulkArchivedSwitch,
+                        onChanged: (value) {
+                          if (!isSubmitting) setState(() => _archived = value);
+                        },
+                      ),
+                    ),
+                  ),
+                ],
               )
-            else if (_action == BulkEditAction.setField)
-              TextField(
-                controller: _quantityController,
-                // Whole numbers only: the backend scans "%d", so "2.5" was
-                // silently stored as 2.
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                onChanged: (_) => setState(() {}),
-                decoration: InputDecoration(
-                  labelText: l10n.itemsQuantityFieldLabel,
-                  helperText: l10n.itemsListQuantityHelper,
-                  helperMaxLines: 2,
-                  errorText: quantityText.isEmpty || quantityValid
-                      ? null
-                      : l10n.itemsListQuantityInvalid,
+            else if (_action == BulkEditAction.setField) ...[
+              // Whole numbers only: the backend scans "%d", so "2.5" was
+              // silently stored as 2; anything else shows the error below.
+              // HField's hint goes away once typed; keep the name for a11y.
+              Semantics(
+                label: l10n.itemsQuantityFieldLabel,
+                child: HField(
+                  controller: _quantityController,
+                  hint: l10n.itemsQuantityFieldLabel,
+                  keyboardType: TextInputType.number,
+                  onChanged: (_) => setState(() {}),
                 ),
-              )
-            else
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 16, 0),
+                child: Text(
+                  quantityText.isEmpty || quantityValid
+                      ? l10n.itemsListQuantityHelper
+                      : l10n.itemsListQuantityInvalid,
+                  style: hText(
+                    context,
+                    13,
+                    color: quantityText.isEmpty || quantityValid
+                        ? g.inkSoft
+                        : g.danger.fg,
+                  ),
+                ),
+              ),
+            ] else
               TaxonomyPickerField(
                 label: _action == BulkEditAction.setLocation
                     ? l10n.itemsLocationIdsLabel
@@ -161,71 +174,64 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
                       .toList(growable: false);
                 }),
               ),
-            if (state.lastBulkEditResult != null) ...[
-              const SizedBox(height: HoomiSpacing.md),
+            if (result != null) ...[
+              const SizedBox(height: 16),
               Text(
-                state.lastBulkEditResult!.errors.isEmpty
-                    ? l10n.itemsBulkSuccess(state.lastBulkEditResult!.updated)
-                    : l10n.itemsBulkPartialSuccess(
-                        state.lastBulkEditResult!.updated,
-                      ),
+                result.errors.isEmpty
+                    ? l10n.itemsBulkSuccess(result.updated)
+                    : l10n.itemsBulkPartialSuccess(result.updated),
+                style: hText(context, 14.5),
               ),
-              if (state.lastBulkEditResult!.errors.isNotEmpty)
+              if (result.errors.isNotEmpty)
                 Text(
-                  l10n.itemsListBulkEditErrors(
-                    state.lastBulkEditResult!.errors.length,
-                  ),
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                  l10n.itemsListBulkEditErrors(result.errors.length),
+                  style: hText(context, 14.5, color: g.danger.fg),
                 ),
             ],
             if (state.bulkEditError != null) ...[
-              const SizedBox(height: HoomiSpacing.md),
+              const SizedBox(height: 16),
               Text(
                 l10n.itemsBulkFailure,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+                style: hText(context, 14.5, color: g.danger.fg),
               ),
             ],
-            const SizedBox(height: HoomiSpacing.lg),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: isSubmitting || !hasValue
-                    ? null
-                    : () async {
-                        final value = switch (_action) {
-                          BulkEditAction.setLocation =>
-                            _selectedIds.isEmpty ? '' : _selectedIds.first,
-                          BulkEditAction.addTags ||
-                          BulkEditAction.removeTags => _selectedIds.join(','),
-                          BulkEditAction.setField =>
-                            'quantity:${_quantityController.text.trim()}',
-                          BulkEditAction.setArchived => '$_archived',
-                          BulkEditAction.delete => '',
-                        };
-                        await controller.applyBulkEdit(_action, value);
-                        if (context.mounted &&
-                            ref.read(itemsControllerProvider).bulkEditStatus !=
-                                BulkEditStatus.failure) {
-                          Navigator.of(context).pop();
-                        }
-                      },
-                child: Text(
-                  isSubmitting ? l10n.itemsBulkSubmitting : l10n.itemsBulkApply,
-                ),
-              ),
+            const SizedBox(height: 24),
+            HButton(
+              full: true,
+              label: isSubmitting
+                  ? l10n.itemsBulkSubmitting
+                  : l10n.itemsBulkApply,
+              onPressed: isSubmitting || !hasValue
+                  ? null
+                  : () async {
+                      final value = switch (_action) {
+                        BulkEditAction.setLocation =>
+                          _selectedIds.isEmpty ? '' : _selectedIds.first,
+                        BulkEditAction.addTags ||
+                        BulkEditAction.removeTags => _selectedIds.join(','),
+                        BulkEditAction.setField =>
+                          'quantity:${_quantityController.text.trim()}',
+                        BulkEditAction.setArchived => '$_archived',
+                        BulkEditAction.delete => '',
+                      };
+                      await controller.applyBulkEdit(_action, value);
+                      if (context.mounted &&
+                          ref.read(itemsControllerProvider).bulkEditStatus !=
+                              BulkEditStatus.failure) {
+                        Navigator.of(context).pop();
+                      }
+                    },
             ),
             if (widget.onExport != null) ...[
-              const SizedBox(height: HoomiSpacing.sm),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  icon: const Icon(Icons.download_outlined),
-                  label: Text(l10n.itemsBulkExportSelected),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    widget.onExport?.call();
-                  },
-                ),
+              const SizedBox(height: 8),
+              HButton.glass(
+                full: true,
+                icon: Icons.download_rounded,
+                label: l10n.itemsBulkExportSelected,
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  widget.onExport?.call();
+                },
               ),
             ],
           ],

@@ -28,6 +28,19 @@ const List<String> _kCategoryOrder = [
   'receipt',
 ];
 
+/// Which attachments an [ItemFormAttachmentSection] shows.
+enum ItemAttachmentScope {
+  /// Every category in a card with an "Attachments" header.
+  all,
+
+  /// Only the reorderable photo list (the form's photo area).
+  photos,
+
+  /// Every category but photos, without card or title (inside a section
+  /// that already has one).
+  files,
+}
+
 /// Full attachment management section for the item form.
 /// Groups queued and saved attachments by category in ExpansionTiles.
 /// Photo category uses ReorderableListView; other categories use Column.
@@ -46,7 +59,10 @@ class ItemFormAttachmentSection extends StatefulWidget {
     required this.onDeleteSaved,
     this.failedDraftIds = const <String>{},
     this.onRetryUpload,
+    this.scope = ItemAttachmentScope.all,
   });
+
+  final ItemAttachmentScope scope;
 
   final String itemId;
 
@@ -289,10 +305,39 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
       savedByCategory.putIfAbsent(category, () => []).add(attachment);
     }
 
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    if (widget.scope == ItemAttachmentScope.photos) {
+      return _buildPhotoCategory(
+        context,
+        l10n,
+        widget.queuedMediaByCategory['photo'] ?? const [],
+        savedByCategory['photo'] ?? const [],
+      );
+    }
+
+    final files = widget.scope == ItemAttachmentScope.files;
+    final addButton = TextButton.icon(
+      onPressed: () => _showCategoryThenSourceSheet(context),
+      icon: const Icon(Icons.add_photo_alternate_outlined),
+      label: Text(l10n.itemFormAddAttachment),
+    );
+    final categories = [
+      for (final category in _kCategoryOrder)
+        if (!files || category != 'photo') category,
+    ];
+    final empty = files
+        ? categories.every(
+            (c) =>
+                (widget.queuedMediaByCategory[c] ?? const []).isEmpty &&
+                (savedByCategory[c] ?? const []).isEmpty,
+          )
+        : !hasAny;
+
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (files)
+          Align(alignment: AlignmentDirectional.centerEnd, child: addButton)
+        else
           // Header: wraps the button under the title when space is tight
           // rather than squeezing the title into one letter per line.
           Wrap(
@@ -302,45 +347,41 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
             runSpacing: HoomiSpacing.xs,
             children: [
               Text(l10n.attachmentsSection, style: theme.textTheme.titleMedium),
-              TextButton.icon(
-                onPressed: () => _showCategoryThenSourceSheet(context),
-                icon: const Icon(Icons.add_photo_alternate_outlined),
-                label: Text(l10n.itemFormAddAttachment),
-              ),
+              addButton,
             ],
           ),
-          if (!hasAny)
-            Padding(
-              padding: const EdgeInsets.only(top: HoomiSpacing.xs),
-              child: Text(
-                l10n.itemFormAttachmentsNone,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+        if (empty)
+          Padding(
+            padding: const EdgeInsets.only(top: HoomiSpacing.xs),
+            child: Text(
+              l10n.itemFormAttachmentsNone,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
               ),
-            )
-          else ...[
-            // Per-category sections in canonical order
-            for (final category in _kCategoryOrder) ...[
-              if (category == 'photo')
-                _buildPhotoCategory(
-                  context,
-                  l10n,
-                  widget.queuedMediaByCategory['photo'] ?? const [],
-                  savedByCategory['photo'] ?? const [],
-                )
-              else
-                _buildNonPhotoCategory(
-                  context,
-                  l10n,
-                  category,
-                  widget.queuedMediaByCategory[category] ?? const [],
-                  savedByCategory[category] ?? const [],
-                ),
-            ],
+            ),
+          )
+        else ...[
+          // Per-category sections in canonical order
+          for (final category in categories) ...[
+            if (category == 'photo')
+              _buildPhotoCategory(
+                context,
+                l10n,
+                widget.queuedMediaByCategory['photo'] ?? const [],
+                savedByCategory['photo'] ?? const [],
+              )
+            else
+              _buildNonPhotoCategory(
+                context,
+                l10n,
+                category,
+                widget.queuedMediaByCategory[category] ?? const [],
+                savedByCategory[category] ?? const [],
+              ),
           ],
         ],
-      ),
+      ],
     );
+    return files ? body : HoomiCard(child: body);
   }
 }

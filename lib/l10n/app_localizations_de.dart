@@ -5911,6 +5911,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemShareTooltip => 'Share Item';
 
   @override
+  String itemStatusLentTo(String name) {
+    return 'Verliehen an $name';
+  }
+
+  @override
+  String get itemStatusServiceDue => 'Wartung fällig';
+
+  @override
+  String get itemStatusWarrantySoon => 'Garantie endet bald';
+
+  @override
   String get itemsHasPhotos => 'Has Photos';
 
   @override
@@ -15829,6 +15840,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get templatesCreateAction => 'Vorlage erstellen';
 
   @override
+  String get templatesNewTemplate => 'Neue Vorlage';
+
+  @override
+  String get templatesUse => 'Verwenden';
+
+  @override
   String get templatesCreatedSnackbar => 'Vorlage erstellt';
 
   @override
@@ -16429,6 +16446,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get trashRestoreSuccess => 'Gegenstand wiederhergestellt.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Noch $count Tage',
+      one: 'Noch 1 Tag',
+      zero: 'Letzter Tag',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get trashRetry => 'Erneut versuchen';
@@ -24262,6 +24291,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemsListAddFirstItem => 'Ersten Gegenstand hinzufügen';
 
   @override
+  String itemsListSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände in deinem Zuhause',
+      one: '1 Gegenstand in deinem Zuhause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListSearchHint => 'Gegenstand finden';
+
+  @override
+  String itemsListShown(int count) {
+    return '$count angezeigt';
+  }
+
+  @override
+  String get itemsListAddItem => 'Gegenstand hinzufügen';
+
+  @override
+  String get itemsListBulkEdit => 'Mehrfach bearbeiten…';
+
+  @override
+  String get itemsListViewList => 'Listenansicht';
+
+  @override
+  String get itemsListFilterAll => 'Alle';
+
+  @override
   String get itemsListSelectAll => 'Alle auswählen';
 
   @override
@@ -24457,6 +24517,58 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get itemFormMediaFailed =>
       'Gegenstand gespeichert, aber einige Anhänge wurden nicht hochgeladen.';
+
+  @override
+  String get itemFormTitleNew => 'Neuer Gegenstand';
+
+  @override
+  String get itemFormTitleEditItem => 'Gegenstand bearbeiten';
+
+  @override
+  String get itemFormPhotoPlaceholder => 'Tippen, um ein Foto hinzuzufügen';
+
+  @override
+  String get itemFormTakePhoto => 'Foto aufnehmen';
+
+  @override
+  String get itemFormWhatIsIt => 'Was ist es?';
+
+  @override
+  String get itemFormNameHint => 'z. B. Werkzeugkasten';
+
+  @override
+  String get itemFormNameRequired => 'Bitte gib ihm einen Namen';
+
+  @override
+  String get itemFormWhichRoom => 'Welcher Raum?';
+
+  @override
+  String itemFormWhereInRoom(String room) {
+    return 'Wo in „$room“?';
+  }
+
+  @override
+  String get itemFormOtherPlace => 'Anderer Ort…';
+
+  @override
+  String get itemFormNewSpot => 'Neuer Platz';
+
+  @override
+  String get itemFormHowMany => 'Wie viele?';
+
+  @override
+  String get itemFormWorthOptional => 'Wert (optional)';
+
+  @override
+  String get itemFormMoreDetails => 'Weitere Details';
+
+  @override
+  String itemFormFilledCount(int count) {
+    return '$count ausgefüllt';
+  }
+
+  @override
+  String get itemFormSaveItem => 'Gegenstand speichern';
 
   @override
   String get itemFormSavedOfflinePartial =>
@@ -24690,6 +24802,73 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemDetailDuplicateCopyPrefix => 'Kopie von ';
+
+  @override
+  String get itemDetailShare => 'Teilen';
+
+  @override
+  String get itemDetailShareLinkCopied => 'Freigabelink kopiert';
+
+  @override
+  String get itemDetailActionMove => 'Verschieben';
+
+  @override
+  String get itemDetailActionLend => 'Verleihen';
+
+  @override
+  String get itemDetailActionLabel => 'Etikett';
+
+  @override
+  String get itemDetailActionCopy => 'Kopieren';
+
+  @override
+  String get itemDetailMoved => 'Gegenstand verschoben';
+
+  @override
+  String get itemDetailMoveError =>
+      'Der Gegenstand konnte nicht verschoben werden.';
+
+  @override
+  String get itemDetailFactWorth => 'Wert';
+
+  @override
+  String get itemDetailFactBought => 'Gekauft';
+
+  @override
+  String get itemDetailFactWarrantyUntil => 'Garantie bis';
+
+  @override
+  String get itemDetailFactHowMany => 'Anzahl';
+
+  @override
+  String get itemDetailHistoryTitle => 'Verlauf';
+
+  @override
+  String get itemDetailSeeAll => 'Alle anzeigen';
+
+  @override
+  String itemDetailLentSince(String date) {
+    return 'Seit $date';
+  }
+
+  @override
+  String itemDetailServiceDueOn(String date) {
+    return 'Fällig am $date';
+  }
+
+  @override
+  String itemDetailWarrantyUntil(String date) {
+    return 'Bis $date';
+  }
+
+  @override
+  String get itemDetailMarkDone => 'Als erledigt markieren';
+
+  @override
+  String get itemDetailSaveReceipt => 'Beleg speichern';
+
+  @override
+  String get itemDetailSectionEmpty => 'Noch nichts eingetragen';
 
   @override
   String get itemsListImportDone =>
@@ -25014,6 +25193,61 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get floorPlanNoPermissionBody =>
       'Bitte eine Person mit Adminrechten der Sammlung, einen Grundriss hinzuzufügen.';
+
+  @override
+  String get floorPlanAddPreview => 'Grundriss hinzufügen';
+
+  @override
+  String get roomsViewTree => 'Baum';
+
+  @override
+  String roomsSummary(int rooms, int items) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rooms,
+      locale: localeName,
+      other: '$rooms Räume',
+      one: '1 Raum',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      items,
+      locale: localeName,
+      other: '$items Artikel',
+      one: '1 Artikel',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String roomsCardCounts(int items, int spots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      items,
+      locale: localeName,
+      other: '$items Artikel',
+      one: '1 Artikel',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      spots,
+      locale: localeName,
+      other: '$spots Plätze',
+      one: '1 Platz',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get roomsAddRoom => 'Raum hinzufügen';
+
+  @override
+  String get roomsSpotsTitle => 'Plätze in diesem Raum';
+
+  @override
+  String get roomsEverywhere => 'Überall';
+
+  @override
+  String get roomsSpotOpenHint => 'Diesen Platz öffnen';
+
+  @override
+  String get roomsRecentlyAdded => 'Kürzlich hier hinzugefügt';
 
   @override
   String get catalogTypeFilament => 'Filament';

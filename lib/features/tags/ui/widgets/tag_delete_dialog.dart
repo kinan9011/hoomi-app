@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/api/app_exception.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -16,29 +14,17 @@ class TagDeleteDialog {
     BuildContext context, {
     required String tagName,
     int? itemCount,
-  }) async {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+  }) {
     final l10n = AppLocalizations.of(context)!;
-    var confirmed = false;
-    await showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: colors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) => ConfirmDeleteSheet(
-        icon: Icons.delete_outline,
-        title: l10n.tagsDeleteTitle(tagName),
-        // Backend deletes only the tag and its item links; items stay.
-        description: l10n.tagsDeleteDescription(itemCount ?? 0),
-        onConfirm: () => confirmed = true,
-        destructiveLabel: l10n.tagsMenuDelete,
-        keepLabel: l10n.tagsDeleteKeep,
-      ),
+    return ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.delete_outline,
+      title: l10n.tagsDeleteTitle(tagName),
+      // Backend deletes only the tag and its item links; items stay.
+      description: l10n.tagsDeleteDescription(itemCount ?? 0),
+      destructiveLabel: l10n.tagsMenuDelete,
+      keepLabel: l10n.tagsDeleteKeep,
     );
-    return confirmed;
   }
 }
 

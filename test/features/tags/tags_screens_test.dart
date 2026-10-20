@@ -4,10 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
 import 'package:hoomi_app/core/websocket/websocket_provider.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
+import 'package:hoomi_app/core/widgets/hoomi_color_picker_field.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
+import 'package:hoomi_app/features/locations/data/locations_repository.dart';
+import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/features/tags/data/tag_detail_controller.dart';
 import 'package:hoomi_app/features/tags/data/tags_providers.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
@@ -57,6 +63,14 @@ List<Override> _overrides(
   tagPermissionsProvider.overrideWithValue(perms),
   wsEventStreamProvider.overrideWith((ref) => const Stream<WsEvent>.empty()),
   currentBaseUrlProvider.overrideWithValue('https://example.test'),
+  // Tag detail rows read room identity; keep it off the network.
+  taxonomyControllerProvider.overrideWith(
+    (ref) => TaxonomyController(
+      locationsRepository: LocationsRepository(Dio()),
+      tagsRepository: repo,
+      cancelToken: CancelToken(),
+    ),
+  ),
   if (items != null) itemsRepositoryProvider.overrideWithValue(items),
 ];
 
@@ -126,7 +140,7 @@ void main() {
         overrides: _overrides(repo, perms: _noPerms),
       );
 
-      expect(find.byType(FloatingActionButton), findsNothing);
+      expect(find.byType(HFab), findsNothing);
       expect(find.byIcon(Icons.more_vert), findsNothing);
       expect(find.text('Fragile'), findsOneWidget);
     });
@@ -147,7 +161,7 @@ void main() {
         overrides: _overrides(repo),
       );
 
-      await tester.tap(find.byType(FloatingActionButton));
+      await tester.tap(find.byType(HFab));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Create tag'));
       await tester.pumpAndSettle();
@@ -156,7 +170,7 @@ void main() {
 
       await tester.enterText(find.byType(TextFormField).at(0), '  Garage ');
       await tester.enterText(find.byType(TextFormField).at(1), 'Tools');
-      await tester.tap(find.bySemanticsLabel('Color #DC2626'));
+      await tester.tap(find.bySemanticsLabel('Color Coral'));
       await tester.pump();
       await tester.tap(find.text('Create tag'));
       await tester.pumpAndSettle();
@@ -166,7 +180,10 @@ void main() {
               as TagCreateInput;
       expect(input.name, 'Garage');
       expect(input.description, 'Tools');
-      expect(input.color, '#DC2626');
+      expect(
+        input.color,
+        hoomiColorToHex(HoomiColors.oklchToColor(0.64, 0.17, 25)),
+      );
       expect(find.text('Enter a tag name'), findsNothing, reason: 'closed');
       expect(find.text('Garage'), findsOneWidget, reason: 'list refetched');
     });
@@ -373,7 +390,7 @@ void main() {
 
       expect(find.text('This tag no longer exists.'), findsOneWidget);
       expect(find.text('Retry'), findsNothing);
-      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.byType(GlassTopBar), findsOneWidget);
     });
 
     testWidgets('shows the tag header and its items', (tester) async {

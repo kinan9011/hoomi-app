@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/notifications/controllers/notifications_controller.dart';
@@ -104,18 +103,7 @@ void main() {
         locale: kMatrixLocaleEn,
       );
 
-      // 44 px: the design's glass bar buttons (shell `HIconButton`) are 44,
-      // and the project rule is >= 44 (Android's 48 is stricter than both).
-      await expectLater(
-        tester,
-        meetsGuideline(
-          const MinimumTapTargetGuideline(
-            size: Size(44, 44),
-            link:
-                'https://developer.apple.com/design/human-interface-guidelines/',
-          ),
-        ),
-      );
+      await expectLater(tester, meetsGuideline(kHoomiTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     },
   );
