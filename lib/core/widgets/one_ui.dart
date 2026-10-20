@@ -2,6 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../theme/hoomi_glass.dart';
+import 'glass/glass.dart';
+
 /// Official One UI layout values used across Hoomi features.
 ///
 /// These values come from the project design contract and are shared so
@@ -45,57 +48,62 @@ abstract final class HoomiOneUi {
     return reduceMotion(context) ? Duration.zero : normal;
   }
 
+  /// Design text size [size] scaled by the user's Hoomi text-size setting
+  /// (the theme's text styles already carry it; explicit sizes must too).
+  static double _sized(BuildContext context, double size) {
+    final scale = Theme.of(context).extension<HoomiGlass>()?.textScale ?? 1;
+    return (size * scale * 10).round() / 10;
+  }
+
+  /// Screen title, `BigTitle` look (`hoomi-core.jsx:273`).
   static TextStyle? expandedTitle(BuildContext context) {
     return Theme.of(context).textTheme.displaySmall?.copyWith(
-      fontFamily: 'Roboto',
-      fontSize: 40,
-      fontWeight: FontWeight.w300,
-      height: 1.12,
-      letterSpacing: -0.4,
+      fontSize: _sized(context, 30),
+      fontWeight: FontWeight.w800,
+      height: 1.1,
+      letterSpacing: -0.6,
     );
   }
 
+  /// Section / card title, `SecTitle` look (`hoomi-core.jsx:263`).
   static TextStyle? title(BuildContext context) {
     return Theme.of(context).textTheme.titleLarge?.copyWith(
-      fontFamily: 'Roboto',
-      fontSize: 19,
-      fontWeight: FontWeight.w400,
+      fontSize: _sized(context, 18),
+      fontWeight: FontWeight.w800,
       height: 1.25,
+      letterSpacing: -0.2,
     );
   }
 
+  /// Row title, `Row` look (`hoomi-core.jsx` list rows).
   static TextStyle? mainList(BuildContext context) {
     return Theme.of(context).textTheme.titleMedium?.copyWith(
-      fontFamily: 'Roboto',
-      fontSize: 18,
-      fontWeight: FontWeight.w400,
+      fontSize: _sized(context, 16),
+      fontWeight: FontWeight.w700,
       height: 1.3,
     );
   }
 
   static TextStyle? body(BuildContext context) {
     return Theme.of(context).textTheme.bodyLarge?.copyWith(
-      fontFamily: 'Roboto',
-      fontSize: 16,
-      fontWeight: FontWeight.w400,
+      fontSize: _sized(context, 15),
+      fontWeight: FontWeight.w500,
       height: 1.45,
     );
   }
 
   static TextStyle? subheader(BuildContext context) {
     return Theme.of(context).textTheme.titleSmall?.copyWith(
-      fontFamily: 'Roboto',
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
+      fontSize: _sized(context, 14),
+      fontWeight: FontWeight.w700,
       height: 1.3,
     );
   }
 
   static TextStyle? subList(BuildContext context) {
     return Theme.of(context).textTheme.bodySmall?.copyWith(
-      fontFamily: 'Roboto',
-      fontSize: 13,
-      fontWeight: FontWeight.w400,
+      fontSize: _sized(context, 14),
+      fontWeight: FontWeight.w500,
       height: 1.35,
     );
   }
@@ -178,6 +186,7 @@ class HoomiOneUiSliverContent extends StatelessWidget {
 }
 
 /// Large emphasis surface. Use sparingly for overview or primary context.
+/// A glass card at the user's card radius.
 class HoomiOneUiFocusBlock extends StatelessWidget {
   const HoomiOneUiFocusBlock({
     super.key,
@@ -194,27 +203,24 @@ class HoomiOneUiFocusBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final content = Padding(padding: padding, child: child);
-
     return Semantics(
       container: true,
       button: onTap != null,
       label: semanticLabel,
-      child: Material(
-        color: colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiOneUi.focusBlockRadius),
-          side: BorderSide(color: colorScheme.outlineVariant),
+      child: Builder(
+        builder: (context) => GlassCard(
+          radius: context.glass.radius,
+          padding: padding,
+          onTap: onTap,
+          child: child,
         ),
-        clipBehavior: Clip.antiAlias,
-        child: onTap == null ? content : InkWell(onTap: onTap, child: content),
       ),
     );
   }
 }
 
 /// Medium-density grouped control surface for the Interaction Area.
+/// A glass card a step tighter than the focus block.
 class HoomiOneUiInteractionBlock extends StatelessWidget {
   const HoomiOneUiInteractionBlock({
     super.key,
@@ -227,15 +233,12 @@ class HoomiOneUiInteractionBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Material(
-      color: colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
-        side: BorderSide(color: colorScheme.outlineVariant),
+    return Builder(
+      builder: (context) => GlassCard(
+        radius: math.max(0, context.glass.radius - 6),
+        padding: padding,
+        child: child,
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Padding(padding: padding, child: child),
     );
   }
 }
@@ -259,59 +262,62 @@ class HoomiOneUiSelectionOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Semantics(
-      selected: selected,
-      child: ListTile(
-        contentPadding: const EdgeInsetsDirectional.symmetric(
-          horizontal: HoomiOneUi.minimumSideMargin,
-        ),
-        leading: CircleAvatar(
-          backgroundColor: selected
-              ? colorScheme.primaryContainer
-              : colorScheme.surfaceContainerHighest,
-          foregroundColor: selected
-              ? colorScheme.onPrimaryContainer
-              : colorScheme.onSurfaceVariant,
-          child: Icon(icon),
-        ),
-        title: Text(
-          title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: HoomiOneUi.mainList(context),
-        ),
-        subtitle: subtitle == null
-            ? null
-            : Text(
-                subtitle!,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: HoomiOneUi.subList(context),
+    return Builder(
+      builder: (context) {
+        final g = context.glass;
+        return Semantics(
+          selected: selected,
+          child: ListTile(
+            contentPadding: const EdgeInsetsDirectional.symmetric(
+              horizontal: HoomiOneUi.minimumSideMargin,
+            ),
+            leading: CircleAvatar(
+              backgroundColor: selected ? g.accentSoft : g.field,
+              foregroundColor: selected ? g.accentText : g.inkSoft,
+              child: Icon(icon),
+            ),
+            title: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: HoomiOneUi.mainList(context)?.copyWith(color: g.ink),
+            ),
+            subtitle: subtitle == null
+                ? null
+                : Text(
+                    subtitle!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: HoomiOneUi.subList(
+                      context,
+                    )?.copyWith(color: g.inkSoft),
+                  ),
+            trailing: AnimatedSwitcher(
+              duration: HoomiOneUi.motionDuration(
+                context,
+                const Duration(milliseconds: 160),
               ),
-        trailing: AnimatedSwitcher(
-          duration: HoomiOneUi.motionDuration(
-            context,
-            const Duration(milliseconds: 160),
+              child: selected
+                  ? Icon(
+                      Icons.check_circle,
+                      key: const ValueKey(true),
+                      color: g.accent,
+                    )
+                  : const SizedBox.shrink(key: ValueKey(false)),
+            ),
+            selected: selected,
+            selectedColor: g.accentText,
+            onTap: onTap,
           ),
-          child: selected
-              ? Icon(
-                  Icons.check_circle,
-                  key: const ValueKey(true),
-                  color: colorScheme.primary,
-                )
-              : const SizedBox.shrink(key: ValueKey(false)),
-        ),
-        selected: selected,
-        onTap: onTap,
-      ),
+        );
+      },
     );
   }
 }
 
-/// First-depth viewing area. On compact portrait windows it reserves generous
-/// vertical space and anchors the title near the bottom for comfortable reach.
+/// First-depth viewing area in the `BigTitle` look (`hoomi-core.jsx:273`).
+/// On compact portrait windows it reserves vertical space and anchors the
+/// title near the bottom for comfortable reach.
 class HoomiOneUiViewingHeader extends StatelessWidget {
   const HoomiOneUiViewingHeader({
     super.key,
@@ -332,17 +338,14 @@ class HoomiOneUiViewingHeader extends StatelessWidget {
     final minHeight = compactPortrait && !largeText
         ? (size.height * 0.26).clamp(176.0, 280.0)
         : 136.0;
-    final colorScheme = Theme.of(context).colorScheme;
+    final inkSoft = Theme.of(context).extension<HoomiGlass>()?.inkSoft;
 
     return ConstrainedBox(
       constraints: BoxConstraints(minHeight: minHeight),
       child: Align(
         alignment: AlignmentDirectional.bottomStart,
         child: Padding(
-          padding: const EdgeInsets.only(
-            top: HoomiOneUi.sectionSpacing,
-            bottom: HoomiOneUi.sectionSpacing,
-          ),
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 24, 4, 18),
           child: Builder(
             builder: (context) {
               final heading = Column(
@@ -354,7 +357,7 @@ class HoomiOneUiViewingHeader extends StatelessWidget {
                     child: Text(
                       title,
                       style: HoomiOneUi.expandedTitle(context),
-                      // 40px is already large text. Scaling it 2x gives 80px
+                      // 30px is already large text. Scaling it 2x gives 60px
                       // glyphs that break single words letter by letter on
                       // phones, so cap it like platform large titles do.
                       textScaler: MediaQuery.textScalerOf(
@@ -366,12 +369,14 @@ class HoomiOneUiViewingHeader extends StatelessWidget {
                   // filled the first screen (8 lines at 2x on 320dp), so the
                   // content started below the fold; the title stays.
                   if (!(largeText && compactPortrait)) ...[
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: HoomiOneUi.body(
-                        context,
-                      )?.copyWith(color: colorScheme.onSurfaceVariant),
+                      style: HoomiOneUi.body(context)?.copyWith(
+                        color:
+                            inkSoft ??
+                            Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ],
@@ -407,6 +412,7 @@ class HoomiOneUiViewingHeader extends StatelessWidget {
   }
 }
 
+/// Glass bottom bar (`hoomi-core.jsx` bar surface) with a hair top edge.
 class HoomiOneUiBottomActionBar extends StatelessWidget {
   const HoomiOneUiBottomActionBar({
     super.key,
@@ -419,24 +425,35 @@ class HoomiOneUiBottomActionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Material(
-      color: colorScheme.surface,
-      elevation: 1,
-      child: SafeArea(
-        top: false,
-        child: HoomiOneUiResponsiveContent(
-          maxWidth: maxWidth,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          shrinkWrapHeight: true,
-          child: child,
-        ),
-      ),
+    return Builder(
+      builder: (context) {
+        final g = context.glass;
+        return Material(
+          type: MaterialType.transparency,
+          child: GlassSurface(
+            decoration: g.bar.copyWith(
+              border: Border(top: BorderSide(color: g.hair)),
+              boxShadow: const [],
+            ),
+            blur: g.barBlur,
+            child: SafeArea(
+              top: false,
+              child: HoomiOneUiResponsiveContent(
+                maxWidth: maxWidth,
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                shrinkWrapHeight: true,
+                child: child,
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
 
-/// A consistently styled form section for create and edit flows.
+/// A consistently styled form section for create and edit flows: a
+/// `SecTitle` heading over a glass card holding [child].
 class HoomiOneUiFormSection extends StatelessWidget {
   const HoomiOneUiFormSection({
     super.key,
@@ -453,35 +470,42 @@ class HoomiOneUiFormSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final content = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(title, style: HoomiOneUi.title(context)),
-        const SizedBox(height: 6),
-        Text(
-          description,
-          style: HoomiOneUi.subList(
-            context,
-          )?.copyWith(color: colorScheme.onSurfaceVariant),
-        ),
-        const SizedBox(height: HoomiOneUi.sectionSpacing),
-        child,
-      ],
-    );
-
-    if (focus) {
-      return HoomiOneUiFocusBlock(child: content);
-    }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiOneUi.internalPadding),
-      child: content,
+    return Builder(
+      builder: (context) {
+        final g = context.glass;
+        return Padding(
+          padding: const EdgeInsets.only(bottom: HoomiOneUi.internalPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SecTitle(title: title),
+              if (description.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 12),
+                  child: Text(
+                    description,
+                    style: hText(context, 14, color: g.inkSoft),
+                  ),
+                ),
+              GlassCard(
+                radius: g.radius,
+                padding: EdgeInsets.all(
+                  focus
+                      ? HoomiOneUi.sectionSpacing
+                      : HoomiOneUi.internalPadding,
+                ),
+                child: child,
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
 
-/// Standard cancel/submit action bar for create and edit flows.
+/// Standard cancel/submit action bar for create and edit flows: a glass
+/// Cancel and a primary Submit pill.
 class HoomiOneUiSubmitBar extends StatelessWidget {
   const HoomiOneUiSubmitBar({
     super.key,
@@ -500,7 +524,6 @@ class HoomiOneUiSubmitBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     // Never accept a second submit while one is in flight, even if the caller
     // forgot to null out [onSubmit].
     final effectiveOnSubmit = isSubmitting ? null : onSubmit;
@@ -509,44 +532,49 @@ class HoomiOneUiSubmitBar extends StatelessWidget {
       maxWidth: HoomiOneUi.formMaxContentWidth,
       child: LayoutBuilder(
         builder: (context, constraints) {
+          final g = context.glass;
           final isWide = constraints.maxWidth >= 720;
-          final cancelButton = FilledButton.tonal(
+          final cancelButton = HButton.glass(
+            full: true,
+            label: cancelLabel,
             onPressed: onCancel,
-            child: Text(
-              cancelLabel,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
           );
-          final submitButton = FilledButton(
-            onPressed: effectiveOnSubmit,
-            child: AnimatedSwitcher(
-              duration: HoomiOneUi.motionDuration(
-                context,
-                const Duration(milliseconds: 180),
-              ),
-              child: isSubmitting
-                  ? Semantics(
-                      key: const ValueKey('progress'),
-                      label: submitLabel,
-                      child: SizedBox.square(
-                        dimension: 20,
-                        // The button is disabled while submitting, so draw
-                        // in the disabled foreground — onPrimary would be
-                        // white-on-light-grey and invisible.
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colorScheme.onSurface.withValues(alpha: 0.38),
-                        ),
-                      ),
-                    )
-                  : Text(
-                      submitLabel,
-                      key: const ValueKey('label'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+          final submitButton = AnimatedSwitcher(
+            duration: HoomiOneUi.motionDuration(
+              context,
+              const Duration(milliseconds: 180),
             ),
+            child: isSubmitting
+                ? Semantics(
+                    key: const ValueKey('progress'),
+                    container: true,
+                    button: true,
+                    enabled: false,
+                    label: submitLabel,
+                    child: ExcludeSemantics(
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          const HButton(full: true),
+                          SizedBox.square(
+                            dimension: 20,
+                            // The pill is faded while disabled, so draw in
+                            // ink — accentInk would vanish on it.
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: g.ink,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                : HButton(
+                    key: const ValueKey('label'),
+                    full: true,
+                    label: submitLabel,
+                    onPressed: effectiveOnSubmit,
+                  ),
           );
 
           if (isWide) {
@@ -554,30 +582,34 @@ class HoomiOneUiSubmitBar extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 SizedBox(width: 160, child: cancelButton),
-                const SizedBox(width: HoomiOneUi.sectionSpacing),
+                const SizedBox(width: HoomiOneUi.internalPadding),
                 SizedBox(width: 240, child: submitButton),
               ],
             );
           }
 
           // The cancel slot is a third of the row. Below ~100dp per text
-          // scale step "Cancel"/"Abbrechen" wrapped one letter per line
-          // (320dp phones, or large text), so stack the buttons instead.
+          // scale step "Cancel"/"Abbrechen" was cut off (320dp phones, or
+          // large text), so stack the buttons instead.
           final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
           final cancelSlot =
-              (constraints.maxWidth - HoomiOneUi.sectionSpacing) / 3;
+              (constraints.maxWidth - HoomiOneUi.internalPadding) / 3;
           if (cancelSlot < 100 * textScale) {
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [submitButton, const SizedBox(height: 8), cancelButton],
+              children: [
+                submitButton,
+                const SizedBox(height: 10),
+                cancelButton,
+              ],
             );
           }
 
           return Row(
             children: [
               Expanded(child: cancelButton),
-              const SizedBox(width: HoomiOneUi.sectionSpacing),
+              const SizedBox(width: HoomiOneUi.internalPadding),
               Expanded(flex: 2, child: submitButton),
             ],
           );

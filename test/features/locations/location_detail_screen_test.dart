@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/items/data/items_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -313,7 +314,7 @@ void main() {
     );
     // With a parent, "move to parent" is offered and preselected.
     expect(find.text('Move them to “House”'), findsOneWidget);
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Delete location'));
+    await tester.tap(find.widgetWithText(HButton, 'Delete location'));
     await tester.pumpAndSettle();
 
     expect(stub.deleteCalls, 1);
@@ -335,7 +336,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete location'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Delete location'));
+    await tester.tap(find.widgetWithText(HButton, 'Delete location'));
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(AppBar, 'Bedroom'), findsOneWidget);

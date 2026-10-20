@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../theme/hoomi_colors.dart';
-import '../theme/hoomi_spacing.dart';
+import '../theme/hoomi_glass.dart';
+import 'glass/glass.dart';
 
-/// Reusable bottom sheet widget for destructive confirmation actions.
+/// Reusable glass bottom sheet for destructive confirmation actions: a
+/// danger icon tile, a danger confirm pill and a glass Keep pill.
+///
+/// Prefer [ConfirmDeleteSheet.show], which opens it in [showGlassSheet] and
+/// completes with `true` on confirm. Existing callers that pass it to
+/// `showModalBottomSheet` get the same look (the theme's sheet is glass).
 ///
 /// Usage:
 /// ```dart
@@ -38,7 +43,46 @@ class ConfirmDeleteSheet extends StatefulWidget {
     this.destructiveLabel,
     this.keepLabel,
     this.content,
-  });
+  }) : _framed = false;
+
+  const ConfirmDeleteSheet._framed({
+    required this.icon,
+    required this.title,
+    required this.description,
+    required this.onConfirm,
+    this.destructiveLabel,
+    this.keepLabel,
+    this.content,
+  }) : _framed = true;
+
+  /// Opens the confirmation in a glass sheet ([showGlassSheet]: bottom sheet
+  /// on phones, centred dialog from 900 px). Completes with `true` when the
+  /// user confirmed (after [onConfirm] ran), `false` on Keep or dismissal.
+  static Future<bool> show(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String description,
+    VoidCallback? onConfirm,
+    String? destructiveLabel,
+    String? keepLabel,
+    Widget? content,
+  }) async {
+    final result = await showGlassSheet<bool>(
+      context,
+      title: title,
+      builder: (_) => ConfirmDeleteSheet._framed(
+        icon: icon,
+        title: title,
+        description: description,
+        onConfirm: onConfirm ?? () {},
+        destructiveLabel: destructiveLabel,
+        keepLabel: keepLabel,
+        content: content,
+      ),
+    );
+    return result ?? false;
+  }
 
   final IconData icon;
   final String title;
@@ -54,6 +98,10 @@ class ConfirmDeleteSheet extends StatefulWidget {
   /// Optional extra widget (e.g. choices) shown under [description].
   final Widget? content;
 
+  /// Inside [showGlassSheet]'s frame (which draws handle, title and close);
+  /// confirm / keep then pop `true` / `false`.
+  final bool _framed;
+
   @override
   State<ConfirmDeleteSheet> createState() => _ConfirmDeleteSheetState();
 }
@@ -67,23 +115,28 @@ class _ConfirmDeleteSheetState extends State<ConfirmDeleteSheet> {
     final route = ModalRoute.of(context);
     final navigator = Navigator.of(context);
     widget.onConfirm();
-    _closeIfStillOpen(route, navigator);
+    _closeIfStillOpen(route, navigator, widget._framed ? true : null);
   }
 
   void _keep() {
     if (_handled) return;
     setState(() => _handled = true);
-    _closeIfStillOpen(ModalRoute.of(context), Navigator.of(context));
+    _closeIfStillOpen(
+      ModalRoute.of(context),
+      Navigator.of(context),
+      widget._framed ? false : null,
+    );
   }
 
   static void _closeIfStillOpen(
     ModalRoute<Object?>? route,
     NavigatorState nav,
+    bool? result,
   ) {
     if (route == null) {
-      nav.pop();
+      nav.pop(result);
     } else if (route.isCurrent) {
-      nav.pop();
+      nav.pop(result);
     } else if (route.isActive) {
       // onConfirm pushed something on top; drop the sheet underneath it.
       nav.removeRoute(route);
@@ -92,120 +145,99 @@ class _ConfirmDeleteSheetState extends State<ConfirmDeleteSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>();
-    final colorScheme = theme.colorScheme;
-    final textTheme = theme.textTheme;
+    return Builder(builder: _buildSheet);
+  }
+
+  Widget _buildSheet(BuildContext context) {
+    final g = context.glass;
     final l10n = AppLocalizations.of(context);
-    final danger = colors?.danger ?? colorScheme.error;
-    final onDanger = HoomiColors.readableOn(danger);
+    final danger = g.tone(HTone.danger);
 
-    return SafeArea(
-      top: false,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Drag handle
-            Container(
-              width: 32,
-              height: 4,
-              margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+    final body = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!widget._framed)
+          // Drag handle (`SheetFrame`, `hoomi-core.jsx:386`).
+          Center(
+            child: Container(
+              width: 40,
+              height: 5,
+              margin: const EdgeInsets.only(bottom: 14),
               decoration: BoxDecoration(
-                color: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
-                borderRadius: BorderRadius.circular(2),
+                color: g.hair,
+                borderRadius: BorderRadius.circular(9),
               ),
             ),
+          ),
 
-            // Icon container
-            ExcludeSemantics(
-              child: Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: danger.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Icon(widget.icon, size: 28, color: danger),
+        // Icon tile
+        Center(
+          child: ExcludeSemantics(
+            child: Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                color: danger.bg,
+                borderRadius: BorderRadius.circular(18),
               ),
+              child: Icon(widget.icon, size: 28, color: danger.fg),
             ),
+          ),
+        ),
 
-            // Title
-            Padding(
-              padding: const EdgeInsets.only(top: HoomiSpacing.md),
-              child: Semantics(
-                header: true,
-                child: Text(
-                  widget.title,
-                  style: textTheme.titleLarge?.copyWith(
-                    color: colors?.onSurface ?? colorScheme.onSurface,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
-
-            // Description
-            Padding(
-              padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+        // Title (the glass frame shows it in its header when framed)
+        if (!widget._framed)
+          Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Semantics(
+              header: true,
               child: Text(
-                widget.description,
-                style: textTheme.bodyMedium?.copyWith(
-                  color:
-                      colors?.onSurfaceVariant ?? colorScheme.onSurfaceVariant,
-                ),
+                widget.title,
+                style: hText(context, 21, weight: FontWeight.w800),
                 textAlign: TextAlign.center,
               ),
             ),
+          ),
 
-            if (widget.content case final content?)
-              Padding(
-                padding: const EdgeInsets.only(top: HoomiSpacing.md),
-                child: content,
-              ),
-
-            // Button column
-            Padding(
-              padding: const EdgeInsets.only(top: HoomiSpacing.lg),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Destructive button
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: danger,
-                      foregroundColor: onDanger,
-                      minimumSize: const Size(double.infinity, 48),
-                    ),
-                    onPressed: _handled ? null : _confirm,
-                    child: Text(
-                      widget.destructiveLabel ?? l10n?.delete ?? 'Delete',
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-
-                  const SizedBox(height: HoomiSpacing.sm),
-
-                  // Keep button
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      foregroundColor:
-                          colors?.onSurfaceVariant ??
-                          colorScheme.onSurfaceVariant,
-                      minimumSize: const Size(double.infinity, 48),
-                    ),
-                    onPressed: _handled ? null : _keep,
-                    child: Text(
-                      widget.keepLabel ?? l10n?.commonKeep ?? 'Keep',
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+        // Description
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            widget.description,
+            style: hText(context, 15, color: g.inkSoft, height: 1.4),
+            textAlign: TextAlign.center,
+          ),
         ),
+
+        if (widget.content case final content?)
+          Padding(padding: const EdgeInsets.only(top: 16), child: content),
+
+        // Buttons: danger confirm over glass keep.
+        Padding(
+          padding: const EdgeInsets.only(top: 22),
+          child: HButton.danger(
+            full: true,
+            label: widget.destructiveLabel ?? l10n?.delete ?? 'Delete',
+            onPressed: _handled ? null : _confirm,
+          ),
+        ),
+        const SizedBox(height: 10),
+        HButton.glass(
+          full: true,
+          label: widget.keepLabel ?? l10n?.commonKeep ?? 'Keep',
+          onPressed: _handled ? null : _keep,
+        ),
+      ],
+    );
+
+    // Framed: [showGlassSheet] already scrolls and pads its content.
+    if (widget._framed) return body;
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(18, 10, 18, 24),
+        child: body,
       ),
     );
   }

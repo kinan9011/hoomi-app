@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/locations/data/location_detail_controller.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
@@ -144,7 +145,7 @@ void main() {
 
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Delete'));
+    await tester.tap(find.widgetWithText(HButton, 'Delete'));
     await tester.pumpAndSettle();
     expect(stub.deleteCalls, 1);
   });

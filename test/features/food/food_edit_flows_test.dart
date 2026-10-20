@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/food/data/food_detail_controller.dart';
 import 'package:hoomi_app/features/food/models/food_models.dart';
 import 'package:hoomi_app/features/food/ui/food_audit_screen.dart';
@@ -403,7 +404,7 @@ void main() {
       await _settle(tester);
       await tester.tap(find.text('Delete item'));
       await _settle(tester);
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Delete'));
+      await tester.tap(find.widgetWithText(HButton, 'Delete'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 800));
 

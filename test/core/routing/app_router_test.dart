@@ -30,6 +30,7 @@ import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../helpers/still_background.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(const FlutterSecureStorage());
@@ -257,6 +258,7 @@ void main() {
   late SharedPreferences prefs;
 
   setUp(() async {
+    stillGlassBackground();
     SharedPreferences.setMockInitialValues({'onboarding_complete': true});
     prefs = await SharedPreferences.getInstance();
   });

@@ -10,6 +10,7 @@ import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/core/widgets/filter_controls.dart';
 import 'package:hoomi_app/features/subscription_tracker/data/subscription_tracker_list_controller.dart';
 import 'package:hoomi_app/features/subscription_tracker/data/subscription_tracker_repository.dart';
 import 'package:hoomi_app/features/subscription_tracker/data/subscription_tracker_stats_provider.dart';
@@ -523,7 +524,10 @@ void main() {
       expect(visibleNames(tester), ['Adobe']);
       // Badge on the filter button shows one active filter.
       expect(
-        find.descendant(of: find.byType(Badge), matching: find.text('1')),
+        find.descendant(
+          of: find.byType(HoomiFilterButton),
+          matching: find.text('1'),
+        ),
         findsOneWidget,
       );
     });

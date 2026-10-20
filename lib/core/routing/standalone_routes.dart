@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,6 +18,7 @@ import '../../features/admin/ui/admin_subscriptions_screen.dart';
 import '../../features/admin/ui/admin_unblock_screen.dart';
 import '../../features/admin/ui/admin_users_screen.dart';
 import '../offline/requires_connection_screen.dart';
+import '../widgets/glass/glass_gallery_screen.dart';
 import '../../features/auth/ui/blocked_screen.dart';
 import '../../features/auth/ui/forgot_password_screen.dart';
 import '../../features/auth/ui/login_screen.dart';
@@ -111,6 +113,13 @@ final List<RouteBase> standaloneTopLevelRoutes = [
     ],
   ),
   GoRoute(path: '/utilities/meters', redirect: (_, _) => Routes.utilitiesRoot_),
+  // Glass primitive gallery (redesign wave 2). Debug builds only and not in
+  // the manifest, so it has no route id, module gate or drawer entry.
+  if (kDebugMode)
+    GoRoute(
+      path: '/dev/glass',
+      builder: (context, state) => const GlassGalleryScreen(),
+    ),
   // Top-level legacy aliases declared in the manifest (e.g. /subscriptions).
   for (final r in routeManifest)
     if (r.redirectTo != null && r.parent == null)

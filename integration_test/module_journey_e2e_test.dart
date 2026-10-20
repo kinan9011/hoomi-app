@@ -71,6 +71,12 @@ void main() {
       return;
     }
 
+    // GlassBackground's blobs drift forever; reduce-motion lets
+    // pumpAndSettle settle.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
     // --- Boot: clean local state so onboarding shows, real plugins/network ---
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();

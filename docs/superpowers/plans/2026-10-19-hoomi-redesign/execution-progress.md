@@ -10,8 +10,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | Wave | Name | Status | Commit | Tests |
 |------|------|--------|--------|-------|
 | 00 | baseline | done | `c3c64be3` (+ `d01ad4f3` style) | analyze 155 info = baseline; `flutter test -j 2` +5158 ~27 0 fail; guard 3/3 |
-| 01 | theme-engine | done | see git log | analyze 155 info = baseline (per-rule identical); `flutter test -j 2` +5199 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 02 | glass-primitives | pending | | |
+| 01 | theme-engine | done | `177e4017` | analyze 155 info = baseline (per-rule identical); `flutter test -j 2` +5199 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
+| 02 | glass-primitives | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5252 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 03 | module-identity-and-layout-model | pending | | |
 | 04 | adaptive-shell | pending | | |
 | 05 | home | pending | | |
@@ -86,3 +86,49 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
   - No GUI smoke walk. `flutter build linux --debug` succeeds. The bundle ran for 30 s under Xvfb with no Flutter exceptions (only backend connection-refused), but the Xvfb screenshot was black (no GL), so nothing visual was verified.
   - `HoomiCard` and the bottom bar only had their enums remapped; they get re-skinned in Waves 2 and 4.
   - Legacy ARB keys (`appearancePalette*`, `appearanceCardFlat/Outlined/Elevated`, `appearanceBottomBar*`) and `Env.defaultCardStyle` are now unused; Wave 12 cleans them up.
+
+### Wave 02 — glass-primitives
+
+- **Decisions:**
+  - Primitives live in `lib/core/widgets/glass/` (barrel `glass.dart`; the gallery is not exported). Names and defaults follow the wave doc. Additive extras: the named ctors `HButton.tonal/.glass/.ghost/.danger`, `HButton.tooltip` (needed for icon-only buttons), `HSegOption.tooltip`, `HBanner.margin` (default top 16), `HBar.semanticLabel`, `GlassSurface` (decoration + grouped blur, shadow drawn only outside the shape like CSS), `hText(context, size, weight:, color:)` (design size × user text size, on the theme font), and `context.glass.tone(HTone)`.
+  - `BigTitle` takes `Widget? leading` for now; Wave 3 adds the module param and `ModIcon.module`.
+  - Blur: `GlassScreen` wraps its body in one `BackdropGroup`. `GlassCard` blurs only when `cardStyle == glass && blur > 0`. Bars, icon buttons and sheets always blur at `barBlur`/`sheetBlur` (the design's `max(blur, 20/24)`). The CSS `saturate(170%)` is skipped.
+  - `scaffoldBackgroundColor` is now transparent and `canvasColor` = bg. `GlassBackground` wraps `NetworkBanner` in `MaterialApp.router(builder:)`.
+  - `context.glass` falls back to the default-appearance tokens when a theme has no `HoomiGlass` (plain `MaterialApp` in tests or previews).
+  - `ConfirmDeleteSheet` keeps its widget API (its 43 callers still use their own `showModalBottomSheet`, and the theme makes those sheets glass). Its new `ConfirmDeleteSheet.show(...)` returns `Future<bool>` through `showGlassSheet`; no caller uses it yet.
+  - `EmptyStateView` gains optional `actionLabel/actionIcon/onAction` and `secondaryAction*` (`HButton`s). A passed `action` button is stretched to full width. The `iconSize` default is 40 (was 48).
+  - New l10n keys: `commonBack`, `commonClear` (en/ar/de).
+  - Logo copied to `assets/branding/hoomi_logo.png`, and `assets/branding/` added to the pubspec.
+  - `/dev/glass` (`GlassGalleryScreen`) is registered in `standaloneTopLevelRoutes` only under `kDebugMode`. It is not a manifest route, it requires login, and it has a mini Look & feel (hue, dark, card style, text size).
+- **For later waves:**
+  - **Tests:** `GlassBackground` drifts forever, so a test that pumps the full `HoomiApp` and calls `pumpAndSettle` must first call `stillGlassBackground()` (`test/helpers/still_background.dart`, which turns reduce-motion on for that test). It was added to 7 app-level test files, to one test in `app_smoke_test`, and inline in `integration_test/module_journey_e2e_test.dart`. Don't call it in tests that depend on route-transition timing: `app_smoke_test`'s login test would then see the onboarding redirect.
+  - Theme changes animate in `MaterialApp`, so `HoomiGlass` snaps at the midpoint. Tests that re-pump with a new appearance need `pumpAndSettle`.
+  - **`showGlassSheet`:** the content is wrapped in a `SingleChildScrollView`, so builders must not return an unbounded scrollable.
+  - **`HFab`:** it adds its own bottom offset (104 floating / 112 docked minus Scaffold's 16), assuming the Wave 4 bottom bar overlays the content. Re-check this once the shell exists. `showHToast` uses a 110 bottom margin on phones for the same reason.
+  - `GlassScreen` is a body, not a `Scaffold`. Put it in `Scaffold(backgroundColor: Colors.transparent)`. `DetailScreen` already includes that Scaffold and a simple back bar; Wave 4's `GlassTopBar` should replace that bar.
+  - Shared widget mapping deviations:
+    - `HoomiFilterButton` uses a 50 px tonal button, not the small one, for the 48 dp a11y guideline.
+    - `HoomiViewToggle` is a local HSeg-style toggle with 48 px segments that is not `Expanded`-based.
+    - `InlineErrorBanner` is a local danger banner in the HBanner look that keeps live-region semantics and stacks.
+    - `SectionHeader` keeps its 4/8 spacing to avoid double gaps.
+    - `ShimmerBox` is unchanged: `baseColor` is required, so call sites pass `glass.field` when they're redone.
+    - One UI `FormSection` now always draws a `GlassCard`.
+  - Test finders updated (no expectation removed): `ElevatedButton`/`FilledButton`→`HButton` in 9 feature tests; uppercase section-header text→sentence case in the dashboard, shopping analytics and trip tests; `Badge`→`HoomiFilterButton` in the subscription tracker test.
+- **Tests:**
+  - New files: `test/core/widgets/glass/` `glass_background_test` (5), `primitives_test` (26), `overlays_test` (10), `gallery_test` (8); `test/core/widgets/reskin_test` (4).
+  - Final full run (JSON reporter, `-j 2`): **+5252, 27 skipped, 0 failed**. The route guard passes 3/3.
+  - Analyze: 155 info, identical per rule and file to the baseline.
+  - The primitive tests were written right after the implementation, not test-first.
+- **Review (code-review subagent) fixes applied:**
+  - `HIconButton`, the icon-only `HSeg` options and `HoomiViewToggle` used `excludeSemantics`, which dropped the tap action; it is now re-exported, and a test now covers it.
+  - `HSlider` now has a semantics label.
+  - The `SecTitle` action now ellipsizes.
+  - Badge bubbles now use a min height, not a fixed one.
+  - `EmptyStateView` keeps the action's tooltip.
+  - Deliberately not changed: bar/sheet blur stays on when the user's blur is 0 (that is the design); there is no per-card `RepaintBoundary` (`ListView` already adds one).
+- **Limitations:**
+  - No GUI smoke walk: this run was headless, and the earlier Xvfb attempt in Wave 1 rendered black. `flutter build linux --debug` succeeds.
+  - Not built: the design's `EditBadge` (Review Focus 4, Wave 5 home edit mode).
+  - Tap targets below 44 come from the design itself: `HButton.small` and `HChip` are 40, the sheet close button is 40, `HStepper` ± is 42, and `HSeg` segments are 42 inside a 50 px pill. Wave 12 should decide whether to pad their hit areas.
+  - With transparent scaffolds, the old page shows through during route transitions. This is accepted for now; Wave 12 should check it.
+

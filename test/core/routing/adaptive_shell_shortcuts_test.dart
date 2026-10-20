@@ -28,6 +28,7 @@ import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import '../../helpers/still_background.dart';
 
 // --- Fakes (mirror adaptive_shell_test.dart patterns) ---
 
@@ -222,6 +223,7 @@ void main() {
   late SharedPreferences prefs;
 
   setUp(() async {
+    stillGlassBackground();
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
     SharedPreferences.setMockInitialValues({'onboarding_complete': true});

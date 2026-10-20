@@ -99,6 +99,8 @@
   "collectionsModule": "Sammlungen",
   "columns": "Spalten",
   "commonCancel": "Abbrechen",
+  "commonBack": "Zurück",
+  "commonClear": "Leeren",
   "commonClose": "Schließen",
   "commonCopied": "Kopiert",
   "commonCopy": "Kopieren",

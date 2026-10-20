@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../theme/hoomi_colors.dart';
-import '../theme/hoomi_spacing.dart';
+import '../theme/hoomi_glass.dart';
+import 'glass/glass.dart';
 
+/// Shortcut tile: a glass card with a [ModIcon] in the caller [color]'s hue
+/// over a two-line label.
 class QuickActionCard extends StatelessWidget {
   const QuickActionCard({
     super.key,
@@ -19,44 +22,32 @@ class QuickActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(HoomiSpacing.lg),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            vertical: HoomiSpacing.md,
-            horizontal: HoomiSpacing.sm,
+    final g = context.glass;
+    // Greys have no hue; use the accent hue instead of red (hue 0).
+    final hue = HSLColor.fromColor(color).saturation < 0.12
+        ? g.hue
+        : HoomiColors.hueOf(color);
+    return GlassCard(
+      onTap: onTap,
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          ExcludeSemantics(
+            child: ModIcon(hue: hue, icon: icon, size: 44),
           ),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(HoomiSpacing.lg),
-            border: Border.all(color: color.withValues(alpha: 0.2)),
+          const SizedBox(height: 8),
+          Flexible(
+            child: Text(
+              label,
+              style: hText(context, 13, weight: FontWeight.w700),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, color: color, size: 28),
-              const SizedBox(height: HoomiSpacing.sm),
-              Flexible(
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-        ),
+        ],
       ),
     );
   }

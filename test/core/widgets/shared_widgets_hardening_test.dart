@@ -7,6 +7,7 @@ import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
 import 'package:hoomi_app/core/widgets/confirm_delete_sheet.dart';
 import 'package:hoomi_app/core/widgets/error_view.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/widgets/hoomi_color_picker_field.dart';
 import 'package:hoomi_app/core/widgets/image_viewer/image_viewer.dart';
 import 'package:hoomi_app/core/widgets/image_viewer/viewer_image.dart';
@@ -252,10 +253,10 @@ void main() {
           ),
         ),
       );
-      final button = tester.widget<FilledButton>(
-        find.ancestor(
-          of: find.byType(CircularProgressIndicator),
-          matching: find.byType(FilledButton),
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      final button = tester.widget<HButton>(
+        find.byWidgetPredicate(
+          (w) => w is HButton && w.kind == HButtonKind.primary,
         ),
       );
       expect(button.onPressed, isNull);

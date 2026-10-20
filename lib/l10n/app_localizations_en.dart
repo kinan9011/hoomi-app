@@ -1169,6 +1169,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonCancel => 'Cancel';
 
   @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonClear => 'Clear';
+
+  @override
   String get commonClose => 'Close';
 
   @override

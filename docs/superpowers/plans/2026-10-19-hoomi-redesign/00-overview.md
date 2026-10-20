@@ -19,7 +19,7 @@
 |---|------|----------|-----------|
 | 0 ✅ `c3c64be3` | `wave-00-baseline.md` | Baseline test/analyze record, route-inventory guard test, design bundle committed | — |
 | 1 ✅ | `wave-01-theme-engine.md` | Hue-based OKLCH tokens, `HoomiGlass` theme extension, new appearance model + migration, presets, Material component themes | 0 |
-| 2 | `wave-02-glass-primitives.md` | `lib/core/widgets/glass/` primitive library, glass background, all shared widgets re-skinned (whole app changes look) | 1 |
+| 2 ✅ | `wave-02-glass-primitives.md` | `lib/core/widgets/glass/` primitive library, glass background, all shared widgets re-skinned (whole app changes look) | 1 |
 | 3 | `wave-03-module-identity-and-layout-model.md` | Module hue/glyph/group/copy, `ShellLayout` model + controller (bar slots, sidebar, home blocks), persistence + server mirror, migration | 2 |
 | 4 | `wave-04-adaptive-shell.md` | Top bar, customizable bottom bar, drawer, desktop sidebar, medium rail, sidebar editor, All apps, Quick add, switcher | 3 |
 | 5 | `wave-05-home.md` | Home grid (icons / small / wide widgets), edit mode, drag reorder, block & add sheets, Today aggregator, legacy dashboard widgets as options | 4 |

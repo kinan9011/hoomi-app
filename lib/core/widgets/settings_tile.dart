@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
-import '../theme/hoomi_colors.dart';
-import '../theme/hoomi_spacing.dart';
 
+import '../theme/hoomi_glass.dart';
+import 'glass/glass.dart';
+
+/// Settings row (`MoreScreen` rows, `hoomi-screens2.jsx:319`): a 40 px
+/// accent-soft icon square, title + subtitle and a chevron when tappable.
+/// [isDestructive] switches icon and title to the danger tone.
 class SettingsTile extends StatelessWidget {
   const SettingsTile({
     super.key,
@@ -22,55 +26,38 @@ class SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
+    final iconColor = isDestructive ? g.danger.fg : g.accentText;
+    final iconBgColor = isDestructive ? g.danger.bg : g.accentSoft;
 
-    final iconColor = isDestructive ? colors.danger : colors.accent;
-    final iconBgColor = isDestructive
-        // 0.5 made the danger icon sit on a half-danger fill (~1.5:1).
-        ? colors.danger.withValues(alpha: 0.12)
-        : colors.accentSoft;
-    final textColor = isDestructive ? colors.danger : colors.ink;
-
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.xs,
-      ),
-      leading: ExcludeSemantics(
-        child: Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: iconBgColor,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+    return Semantics(
+      button: onTap != null,
+      child: HRow(
+        onTap: onTap,
+        leading: ExcludeSemantics(
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: iconBgColor,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: iconColor, size: 22),
           ),
-          child: Icon(icon, color: iconColor, size: 20),
         ),
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w500,
-          color: textColor,
+        title: Text(
+          title,
+          style: isDestructive ? TextStyle(color: g.danger.fg) : null,
         ),
+        subtitle: subtitle != null ? Text(subtitle!) : null,
+        trailing:
+            trailing ??
+            (onTap != null
+                // chevron_right_rounded has matchTextDirection, so it
+                // points left in RTL.
+                ? Icon(Icons.chevron_right_rounded, color: g.inkMuted, size: 24)
+                : null),
       ),
-      subtitle: subtitle != null
-          ? Text(
-              subtitle!,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
-              ),
-            )
-          : null,
-      trailing:
-          trailing ??
-          (onTap != null
-              ? Icon(Icons.chevron_right, color: colors.inkSoft, size: 20)
-              : null),
-      onTap: onTap,
     );
   }
 }

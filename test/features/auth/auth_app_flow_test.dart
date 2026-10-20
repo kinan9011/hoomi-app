@@ -20,6 +20,7 @@ import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/test_database.dart';
+import '../../helpers/still_background.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(_InMemorySecureStorage());
@@ -208,9 +209,10 @@ void main() {
   // Without mock values SharedPreferences.getInstance() never completes
   // inside testWidgets' fake-async zone and the first test hangs.
   // Onboarding done, so unauthenticated users land on login, not first-run.
-  setUp(
-    () => SharedPreferences.setMockInitialValues({'onboarding_complete': true}),
-  );
+  setUp(() {
+    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    stillGlassBackground();
+  });
 
   testWidgets('checking state renders sessionLoading', (tester) async {
     tester.view.physicalSize = const Size(1200, 2400);

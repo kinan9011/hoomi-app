@@ -368,8 +368,8 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Home inventory'), findsOneWidget);
-    // SectionHeader uppercases its label.
-    expect(find.text('INVENTORY SNAPSHOT'), findsOneWidget);
+    // SectionHeader keeps its label in sentence case (glass SecTitle).
+    expect(find.text('Inventory Snapshot'), findsOneWidget);
     expect(find.text('Total Items'), findsOneWidget);
     expect(find.text('Locations'), findsOneWidget);
     expect(
@@ -377,7 +377,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Maintenance Due'), findsWidgets);
-    expect(find.text('RECENT ITEMS'), findsOneWidget);
+    expect(find.text('Recent Items'), findsOneWidget);
   });
 
   testWidgets('all failure with no data renders whole-screen error', (
@@ -646,12 +646,12 @@ void main() {
       enabledModules: const {'inventory', 'locations', 'tags', 'scanner'},
     );
 
-    expect(find.text('INVENTORY SNAPSHOT'), findsOneWidget);
+    expect(find.text('Inventory Snapshot'), findsOneWidget);
     expect(find.text('Discover more modules'), findsOneWidget);
     for (final header in const [
-      'MAINTENANCE ALERTS',
-      'SUBSCRIPTION TRACKER',
-      '3D PRINTING',
+      'Maintenance Alerts',
+      'Subscription Tracker',
+      '3D Printing',
     ]) {
       expect(find.text(header), findsNothing);
     }
@@ -666,12 +666,12 @@ void main() {
       enabledModules: HoomiModule.values.map((m) => m.id).toSet(),
     );
 
-    expect(find.text('INVENTORY SNAPSHOT'), findsOneWidget);
+    expect(find.text('Inventory Snapshot'), findsOneWidget);
     expect(find.byType(MaintenanceAlertsSection), findsOneWidget);
     // Premium-gated sections render their header (+ an upgrade prompt when
     // payments are enabled; subscription is faked to free tier here).
-    expect(find.text('PANTRY SNAPSHOT'), findsOneWidget);
-    expect(find.text('3D PRINTING'), findsOneWidget);
+    expect(find.text('Pantry Snapshot'), findsOneWidget);
+    expect(find.text('3D Printing'), findsOneWidget);
     expect(find.byType(SubscriptionGuard), findsWidgets);
     expect(find.text('Discover more modules'), findsNothing);
   });
@@ -694,7 +694,7 @@ void main() {
       },
     );
 
-    expect(find.text('INVENTORY SNAPSHOT'), findsOneWidget);
+    expect(find.text('Inventory Snapshot'), findsOneWidget);
     expect(find.byType(MaintenanceAlertsSection), findsNothing);
   });
 
@@ -843,7 +843,7 @@ void main() {
     );
 
     expect(find.text('Today'), findsOneWidget);
-    expect(find.text('UPCOMING'), findsOneWidget);
+    expect(find.text('Upcoming'), findsOneWidget);
     await tester.tap(find.text('Boiler check with a deliberately long title'));
     await tester.pumpAndSettle();
     expect(find.text('MAINTENANCE SCREEN'), findsOneWidget);
@@ -883,7 +883,7 @@ void main() {
 
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
-    expect(find.text('INVENTORY SNAPSHOT'), findsNothing);
+    expect(find.text('Inventory Snapshot'), findsNothing);
     expect(find.byType(MaintenanceAlertsSection), findsOneWidget);
 
     await tester.tap(find.byTooltip('Customize dashboard'));

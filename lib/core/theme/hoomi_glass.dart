@@ -201,7 +201,18 @@ class HoomiGlass extends ThemeExtension<HoomiGlass> {
       other == null || t < 0.5 ? this : other;
 }
 
+final Map<Brightness, HoomiGlass> _defaultGlass = {};
+
 extension HoomiGlassContext on BuildContext {
   /// Glass tokens of the ambient theme (always attached by `AppTheme`).
-  HoomiGlass get glass => Theme.of(this).extension<HoomiGlass>()!;
+  /// Themes without them (plain `MaterialApp` in tests, previews) get the
+  /// default appearance's tokens instead of a crash.
+  HoomiGlass get glass {
+    final theme = Theme.of(this);
+    return theme.extension<HoomiGlass>() ??
+        _defaultGlass.putIfAbsent(
+          theme.brightness,
+          () => HoomiGlass.resolve(const AppearanceState(), theme.brightness),
+        );
+  }
 }

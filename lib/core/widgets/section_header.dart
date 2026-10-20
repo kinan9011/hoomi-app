@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../theme/hoomi_colors.dart';
-import '../theme/hoomi_spacing.dart';
+import '../theme/hoomi_glass.dart';
+import 'glass/glass.dart';
 
 /// Shared section header used across dashboard and item screens.
 ///
-/// Displays an uppercase muted label on the left and an optional
-/// accent-colored action link on the right.
+/// The design's `SecTitle` (`hoomi-core.jsx:263`): a sentence-case 18/800
+/// heading on the left and an optional accent text action on the right.
+/// Vertical rhythm stays as before (callers already space their sections).
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
@@ -21,27 +22,29 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
+    final g = context.glass;
     return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 4, 8),
       child: Row(
         children: [
           Expanded(
-            child: Text(
-              label.toUpperCase(),
-              semanticsLabel: label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
-                letterSpacing: 0.5,
+            child: Semantics(
+              header: true,
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: hText(
+                  context,
+                  18,
+                  weight: FontWeight.w800,
+                  letterSpacing: -0.2,
+                ),
               ),
             ),
           ),
           if (actionLabel != null) ...[
-            const SizedBox(width: HoomiSpacing.sm),
+            const SizedBox(width: 8),
             // TextButton (not a bare GestureDetector) gives the link a 48dp
             // hit area, ink feedback, and button semantics.
             // Flexible so a long label at large text scales ellipsizes
@@ -50,19 +53,20 @@ class SectionHeader extends StatelessWidget {
               child: TextButton(
                 onPressed: onAction,
                 style: TextButton.styleFrom(
-                  foregroundColor: colors.accent,
+                  foregroundColor: g.accentText,
                   minimumSize: const Size(48, 48),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.sm,
-                  ),
-                  textStyle: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 child: Text(
                   actionLabel!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
+                  style: hText(
+                    context,
+                    14,
+                    weight: FontWeight.w700,
+                    color: g.accentText,
+                  ),
                 ),
               ),
             ),

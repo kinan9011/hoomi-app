@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/utilities/data/utilities_repository.dart';
 import 'package:hoomi_app/features/utilities/models/utilities_models.dart';
 import 'package:hoomi_app/features/utilities/ui/utilities_meter_detail_screen.dart';
@@ -209,7 +210,7 @@ void main() {
     final submitButton = find
         .descendant(
           of: find.byType(HoomiOneUiSubmitBar),
-          matching: find.byType(FilledButton),
+          matching: find.byType(HButton),
         )
         .last;
     await tester.tap(submitButton);

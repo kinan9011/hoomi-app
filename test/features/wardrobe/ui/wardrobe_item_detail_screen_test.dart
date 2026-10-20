@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_item_detail_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_lifecycle_controller.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_capabilities_provider.dart';
@@ -394,7 +395,7 @@ void main() {
     expect(find.text('Delete this item?'), findsOneWidget);
     expect(itemsRepository.deleteCalls, 0);
 
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Delete'));
+    await tester.tap(find.widgetWithText(HButton, 'Delete'));
     await tester.pumpAndSettle();
 
     expect(itemsRepository.deleteCalls, 1);

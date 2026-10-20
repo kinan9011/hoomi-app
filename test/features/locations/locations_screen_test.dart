@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/widgets/glass/glass_buttons.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
@@ -284,7 +285,7 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Delete location'));
+      await tester.tap(find.widgetWithText(HButton, 'Delete location'));
       await tester.pumpAndSettle();
 
       expect(controller.deletedIds, ['loc-root']);
@@ -314,7 +315,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete location'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Delete location'));
+    await tester.tap(find.widgetWithText(HButton, 'Delete location'));
     await tester.pumpAndSettle();
 
     expect(

@@ -29,6 +29,7 @@ import 'package:hoomi_app/features/tags/models/tag_models.dart';
 import 'package:dio/dio.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../helpers/still_background.dart';
 
 class _MockAuthTokenStore extends Mock implements AuthTokenStore {}
 
@@ -158,6 +159,7 @@ void main() {
   late SharedPreferences prefs;
 
   setUp(() async {
+    stillGlassBackground();
     SharedPreferences.setMockInitialValues({'onboarding_complete': true});
     prefs = await SharedPreferences.getInstance();
   });

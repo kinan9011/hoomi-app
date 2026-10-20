@@ -37,6 +37,7 @@ import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'helpers/test_database.dart';
+import 'helpers/still_background.dart';
 
 class _StubCurrenciesController extends CurrenciesController {
   _StubCurrenciesController({required SharedPreferences prefs})
@@ -343,6 +344,7 @@ void main() {
   testWidgets('authenticated app navigates to Items from primary navigation', (
     tester,
   ) async {
+    stillGlassBackground();
     SharedPreferences.setMockInitialValues({});
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();

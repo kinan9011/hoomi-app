@@ -25,6 +25,7 @@ import 'core/theme/appearance_notifier.dart';
 import 'l10n/app_localizations.dart';
 import 'core/theme/app_theme.dart';
 import 'core/network/network_banner.dart';
+import 'core/widgets/glass/glass_background.dart';
 import 'core/env.dart';
 
 class HoomiApp extends ConsumerStatefulWidget {
@@ -279,13 +280,17 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
       routerConfig: router,
       // Inside the app so the banner gets Directionality, Theme (dark mode)
       // and Localizations; above it, its Row could not even lay out.
-      builder: (context, child) => NetworkBanner(
-        onOpenDiagnostics: () {
-          // Phase 164 OFFUX-03 — the pending/error banner taps land here.
-          // Push (not go) so the user returns to whatever screen they were on.
-          router.push(Routes.syncDiagnostics_);
-        },
-        child: child!,
+      // GlassBackground paints the blobs once behind every (transparent)
+      // scaffold.
+      builder: (context, child) => GlassBackground(
+        child: NetworkBanner(
+          onOpenDiagnostics: () {
+            // Phase 164 OFFUX-03 — the pending/error banner taps land here.
+            // Push (not go) so the user returns to whatever screen they were on.
+            router.push(Routes.syncDiagnostics_);
+          },
+          child: child!,
+        ),
       ),
     );
   }

@@ -26,6 +26,7 @@ import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../helpers/still_background.dart';
 
 // ---------------------------------------------------------------------------
 // Mocktail fakes — avoid FlutterSecureStorage construction
@@ -172,6 +173,7 @@ void main() {
   late SharedPreferences prefs;
 
   setUp(() async {
+    stillGlassBackground();
     SharedPreferences.setMockInitialValues({
       'onboarding_complete': true,
       // Reports is an optional, device-local module.

@@ -1,0 +1,190 @@
+import 'package:flutter/material.dart';
+
+import '../../theme/hoomi_glass.dart';
+
+/// Text style at design size [size] (scaled by the user's text size like the
+/// prototype's `T.f`), on top of the theme's body font.
+TextStyle hText(
+  BuildContext context,
+  double size, {
+  FontWeight weight = FontWeight.w500,
+  Color? color,
+  double? height,
+  double? letterSpacing,
+}) {
+  final g = context.glass;
+  return (Theme.of(context).textTheme.bodyMedium ?? const TextStyle()).copyWith(
+    fontSize: (size * g.textScale * 10).round() / 10,
+    fontWeight: weight,
+    color: color ?? g.ink,
+    height: height,
+    letterSpacing: letterSpacing ?? 0,
+  );
+}
+
+/// Section heading with an optional text action (`SecTitle`,
+/// `hoomi-core.jsx:263`).
+class SecTitle extends StatelessWidget {
+  const SecTitle({
+    super.key,
+    required this.title,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final String title;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 26, 4, 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                style: hText(
+                  context,
+                  18,
+                  weight: FontWeight.w800,
+                  letterSpacing: -0.2,
+                ),
+              ),
+            ),
+          ),
+          if (actionLabel != null)
+            Flexible(
+              child: TextButton(
+                onPressed: onAction,
+                style: TextButton.styleFrom(
+                  foregroundColor: g.accentText,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 2,
+                    vertical: 6,
+                  ),
+                  minimumSize: const Size(44, 44),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Text(
+                  actionLabel!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: hText(
+                    context,
+                    14,
+                    weight: FontWeight.w700,
+                    color: g.accentText,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Screen title (`BigTitle`, `hoomi-core.jsx:273`). [leading] is the 48 px
+/// module icon; Wave 3 adds a typed module parameter.
+class BigTitle extends StatelessWidget {
+  const BigTitle({super.key, required this.title, this.subtitle, this.leading});
+
+  final String title;
+  final String? subtitle;
+  final Widget? leading;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 4, 18),
+      child: Row(
+        children: [
+          if (leading != null) ...[leading!, const SizedBox(width: 14)],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: hText(
+                      context,
+                      30,
+                      weight: FontWeight.w800,
+                      height: 1.1,
+                      letterSpacing: -0.6,
+                    ),
+                  ),
+                ),
+                if (subtitle != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      subtitle!,
+                      style: hText(context, 15, color: g.inkSoft),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Detail-page title with optional chip row (`HeroTitle`,
+/// `hoomi-details1.jsx:50`).
+class HeroTitle extends StatelessWidget {
+  const HeroTitle({super.key, required this.title, this.subtitle, this.chips});
+
+  final String title;
+  final String? subtitle;
+  final List<Widget>? chips;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 16, 4, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: hText(
+                context,
+                28,
+                weight: FontWeight.w800,
+                height: 1.15,
+                letterSpacing: -0.5,
+              ),
+            ),
+          ),
+          if (subtitle != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                subtitle!,
+                style: hText(context, 15, color: g.inkSoft),
+              ),
+            ),
+          if (chips != null && chips!.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Wrap(spacing: 6, runSpacing: 6, children: chips!),
+            ),
+        ],
+      ),
+    );
+  }
+}

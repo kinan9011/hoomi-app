@@ -152,8 +152,10 @@ class AppTheme {
       brightness: brightness,
       colorScheme: colorScheme,
       textTheme: textTheme,
-      // Wave 2 switches this to transparent once GlassBackground exists.
-      scaffoldBackgroundColor: colors.bg,
+      // GlassBackground (MaterialApp.builder) shows through every scaffold;
+      // canvas (menus, drawers, Material canvas) stays the opaque bg.
+      scaffoldBackgroundColor: Colors.transparent,
+      canvasColor: colors.bg,
       extensions: [colors, typography, glass],
 
       // Buttons [178-192]

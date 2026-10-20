@@ -103,6 +103,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
+    - assets/branding/
 flutter_assets_generator:
   output_dir: generated/
   output_filename: assets

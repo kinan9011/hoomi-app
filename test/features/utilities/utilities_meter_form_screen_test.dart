@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/utilities/data/utilities_repository.dart';
 import 'package:hoomi_app/features/utilities/models/utilities_models.dart';
 import 'package:hoomi_app/features/utilities/ui/utilities_meter_form_screen.dart';
@@ -156,8 +157,8 @@ void main() {
     await tester.enterText(find.widgetWithText(TextField, 'Name'), 'Kitchen');
     await tester.tap(find.text('Electricity'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.widgetWithText(FilledButton, 'Add Meter'));
-    await tester.tap(find.widgetWithText(FilledButton, 'Add Meter'));
+    await tester.ensureVisible(find.widgetWithText(HButton, 'Add Meter'));
+    await tester.tap(find.widgetWithText(HButton, 'Add Meter'));
     await tester.pumpAndSettle();
 
     expect(find.text('Add first reading'), findsOneWidget);

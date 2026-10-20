@@ -125,9 +125,9 @@ void main() {
         find.byType(SegmentedButton<ShoppingSpendingPeriod>),
         findsOneWidget,
       );
-      expect(find.text('SPENDING'), findsOneWidget);
-      expect(find.text('PURCHASE FREQUENCY'), findsOneWidget);
-      expect(find.text('SEASONAL SUGGESTIONS'), findsOneWidget);
+      expect(find.text('Spending'), findsOneWidget);
+      expect(find.text('Purchase frequency'), findsOneWidget);
+      expect(find.text('Seasonal suggestions'), findsOneWidget);
       expect(find.text('Spending trend'), findsOneWidget);
       expect(find.text('By store'), findsOneWidget);
       expect(find.text('Top items'), findsOneWidget);

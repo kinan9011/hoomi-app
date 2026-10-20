@@ -8,6 +8,7 @@ import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
@@ -486,7 +487,7 @@ void main() {
     await tester.tap(find.text('Delete').last);
     await tester.pumpAndSettle();
     expect(repo.calls, isNot(contains('deleteNotifier:n1')));
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Delete'));
+    await tester.tap(find.widgetWithText(HButton, 'Delete'));
     await tester.pumpAndSettle();
     expect(repo.calls, contains('deleteNotifier:n1'));
   });
@@ -552,7 +553,7 @@ void main() {
     await tester.tap(find.byTooltip('Delete forever'));
     await tester.pumpAndSettle();
     expect(repo.calls, isEmpty);
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Delete forever'));
+    await tester.tap(find.widgetWithText(HButton, 'Delete forever'));
     await tester.pumpAndSettle();
     expect(repo.calls, contains('purge:t1'));
     expect(find.text('Akku-Bohrschrauber mit Zubehörkoffer'), findsNothing);

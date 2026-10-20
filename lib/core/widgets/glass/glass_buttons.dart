@@ -1,0 +1,337 @@
+import 'package:flutter/material.dart';
+
+import '../../theme/glass_options.dart';
+import '../../theme/hoomi_colors.dart';
+import '../../theme/hoomi_glass.dart';
+import 'glass_card.dart';
+import 'glass_text.dart';
+import 'pressable.dart';
+
+enum HButtonKind { primary, tonal, glass, ghost, danger }
+
+/// Pill button (`Btn`, `hoomi-core.jsx:178`): 50 high, 40 when [small];
+/// [full] stretches to the available width. Disabled when [onPressed] is
+/// null.
+class HButton extends StatelessWidget {
+  const HButton({
+    super.key,
+    this.kind = HButtonKind.primary,
+    this.icon,
+    this.label,
+    this.onPressed,
+    this.small = false,
+    this.full = false,
+    this.tooltip,
+  });
+
+  const HButton.tonal({
+    super.key,
+    this.icon,
+    this.label,
+    this.onPressed,
+    this.small = false,
+    this.full = false,
+    this.tooltip,
+  }) : kind = HButtonKind.tonal;
+
+  const HButton.glass({
+    super.key,
+    this.icon,
+    this.label,
+    this.onPressed,
+    this.small = false,
+    this.full = false,
+    this.tooltip,
+  }) : kind = HButtonKind.glass;
+
+  const HButton.ghost({
+    super.key,
+    this.icon,
+    this.label,
+    this.onPressed,
+    this.small = false,
+    this.full = false,
+    this.tooltip,
+  }) : kind = HButtonKind.ghost;
+
+  const HButton.danger({
+    super.key,
+    this.icon,
+    this.label,
+    this.onPressed,
+    this.small = false,
+    this.full = false,
+    this.tooltip,
+  }) : kind = HButtonKind.danger;
+
+  final HButtonKind kind;
+  final IconData? icon;
+  final String? label;
+  final VoidCallback? onPressed;
+  final bool small;
+  final bool full;
+
+  /// Tooltip + screen-reader label; required in practice for icon-only
+  /// buttons.
+  final String? tooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final pill = BorderRadius.circular(999);
+    final (Color? bg, Color fg) = switch (kind) {
+      HButtonKind.primary => (g.accent, g.accentInk),
+      HButtonKind.tonal => (g.accentSoft, g.accentText),
+      HButtonKind.glass => (null, g.ink),
+      HButtonKind.ghost => (Colors.transparent, g.accentText),
+      HButtonKind.danger => (g.danger.bg, g.danger.fg),
+    };
+    final deco = kind == HButtonKind.glass
+        ? g.card(radius: 999)
+        : BoxDecoration(color: bg, borderRadius: pill);
+    final hasLabel = label != null && label!.isNotEmpty;
+    final content = ConstrainedBox(
+      constraints: BoxConstraints(minHeight: small ? 40 : 50, minWidth: 44),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: small ? 14 : 20),
+        child: Row(
+          mainAxisSize: full ? MainAxisSize.max : MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) Icon(icon, size: small ? 18 : 20, color: fg),
+            if (icon != null && hasLabel) const SizedBox(width: 8),
+            if (hasLabel)
+              Flexible(
+                child: Text(
+                  label!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: hText(
+                    context,
+                    small ? 14 : 15.5,
+                    weight: FontWeight.w700,
+                    color: fg,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    final enabled = onPressed != null;
+    final Widget button = Semantics(
+      button: true,
+      enabled: enabled,
+      label: hasLabel ? null : tooltip,
+      child: Opacity(
+        opacity: enabled ? 1 : 0.45,
+        child: Pressable(
+          onTap: onPressed,
+          borderRadius: pill,
+          child: GlassSurface(decoration: deco, child: content),
+        ),
+      ),
+    );
+    return tooltip == null ? button : Tooltip(message: tooltip!, child: button);
+  }
+}
+
+/// Round icon button (`IconBtn`, `hoomi-core.jsx:194`) with tooltip +
+/// semantics [label], optional red [badge] dot or [badgeCount] bubble, and
+/// the [accent] filled variant.
+class HIconButton extends StatelessWidget {
+  const HIconButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    this.onPressed,
+    this.badge = false,
+    this.badgeCount,
+    this.accent = false,
+    this.size = 44,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+  final bool badge;
+  final int? badgeCount;
+  final bool accent;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final circle = BorderRadius.circular(999);
+    final deco = accent
+        ? BoxDecoration(
+            color: g.accent,
+            borderRadius: circle,
+            boxShadow: [
+              BoxShadow(
+                offset: const Offset(0, 6),
+                blurRadius: 18,
+                color: HoomiColors.oklch(0.55, 0.18, g.hue, 0.35),
+              ),
+            ],
+          )
+        : g.bar.copyWith(borderRadius: circle);
+    final count = badgeCount ?? 0;
+    final ring = g.dark ? const Color(0xFF222222) : Colors.white;
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        button: true,
+        enabled: onPressed != null,
+        label: label,
+        // excludeSemantics drops the InkWell's tap action; re-export it.
+        onTap: onPressed,
+        excludeSemantics: true,
+        child: Pressable(
+          onTap: onPressed,
+          borderRadius: circle,
+          child: SizedBox(
+            width: size,
+            height: size,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  // No Opacity layer when disabled: it would cut the
+                  // backdrop blur off; fade the icon instead.
+                  child: GlassSurface(
+                    decoration: deco,
+                    blur: accent ? 0 : g.barBlur,
+                    child: Center(
+                      child: Icon(
+                        icon,
+                        size: 22,
+                        color: (accent ? g.accentInk : g.ink).withValues(
+                          alpha: onPressed == null ? 0.38 : 1,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (count > 0)
+                  PositionedDirectional(
+                    top: 2,
+                    end: 0,
+                    child: Container(
+                      constraints: const BoxConstraints(
+                        minWidth: 18,
+                        minHeight: 18,
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: g.danger.fg,
+                        borderRadius: circle,
+                        border: Border.all(color: ring, width: 2),
+                      ),
+                      child: Text(
+                        count > 99 ? '99+' : '$count',
+                        style: TextStyle(
+                          fontSize: 10,
+                          height: 1,
+                          fontWeight: FontWeight.w800,
+                          color: HoomiColors.readableOn(g.danger.fg),
+                        ),
+                      ),
+                    ),
+                  )
+                else if (badge)
+                  PositionedDirectional(
+                    top: 6,
+                    end: 7,
+                    child: Container(
+                      key: const ValueKey('hIconButtonBadge'),
+                      width: 9,
+                      height: 9,
+                      decoration: BoxDecoration(
+                        color: g.danger.fg,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: ring, width: 2),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Floating add button (`Fab`, `hoomi-screens1.jsx:8`): a 54 high primary
+/// pill with an accent shadow. Use as `Scaffold.floatingActionButton`; it
+/// lifts itself over the bottom bar on phones (104 floating / 112 docked)
+/// and sits 32 from the bottom, 40 from the edge on desktop.
+class HFab extends StatelessWidget {
+  const HFab({
+    super.key,
+    this.icon = Icons.add_rounded,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final desk = MediaQuery.sizeOf(context).width >= 900;
+    // Scaffold already keeps kFloatingActionButtonMargin (16) to the edges.
+    const m = kFloatingActionButtonMargin;
+    final bottom = desk
+        ? 32.0
+        : (g.barStyle == HoomiBarStyle.floating ? 104.0 : 112.0);
+    return Padding(
+      padding: EdgeInsetsDirectional.only(
+        bottom: bottom - m,
+        end: desk ? 40 - m : 0,
+      ),
+      child: Semantics(
+        button: true,
+        child: Pressable(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(999),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 54),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            decoration: BoxDecoration(
+              color: g.accent,
+              borderRadius: BorderRadius.circular(999),
+              boxShadow: [
+                BoxShadow(
+                  offset: const Offset(0, 10),
+                  blurRadius: 26,
+                  color: HoomiColors.oklch(0.5, 0.18, g.hue, 0.4),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 20, color: g.accentInk),
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: hText(
+                    context,
+                    15.5,
+                    weight: FontWeight.w700,
+                    color: g.accentInk,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1174,6 +1174,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonCancel => 'إلغاء';
 
   @override
+  String get commonBack => 'رجوع';
+
+  @override
+  String get commonClear => 'مسح';
+
+  @override
   String get commonClose => 'إغلاق';
 
   @override

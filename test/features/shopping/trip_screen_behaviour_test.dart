@@ -93,9 +93,9 @@ void main() {
     stubItems([_item('i1', 'Soap')]);
     await pumpTrip(tester, locale: const MatrixLocale(Locale('de'), 1));
 
-    // SectionHeader renders its label upper-cased.
-    expect(find.text('WEITERE ARTIKEL'), findsOneWidget);
-    expect(find.text('OTHER ITEMS'), findsNothing);
+    // SectionHeader renders its label as given (glass SecTitle).
+    expect(find.text('Weitere Artikel'), findsOneWidget);
+    expect(find.text('Other items'), findsNothing);
   });
 
   testWidgets('progress counts items, not the stale list counters', (
