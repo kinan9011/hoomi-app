@@ -14,6 +14,7 @@ import 'package:hoomi_app/features/wardrobe/data/wardrobe_trips_repository.dart'
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_secondary_models.dart';
 import 'package:hoomi_app/features/wardrobe/ui/trips/wardrobe_trip_detail_screen.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -288,7 +289,7 @@ void main() {
     await pump(tester);
 
     expect(find.text('Trip not found'), findsOneWidget);
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
   });
 
   testWidgets('fits 320 px in Arabic with 2x text in dark mode', (

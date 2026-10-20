@@ -12,9 +12,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/utils/calendar_days.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_trip_detail_controller.dart';
 import '../../controllers/wardrobe_trips_controller.dart';
 import '../../models/wardrobe_secondary_models.dart';
@@ -135,191 +138,217 @@ class _WardrobeTripFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
 
+    final start = _DateField(
+      label: l10n.wardrobeTripStartDateLabel,
+      icon: Icons.flight_takeoff_rounded,
+      value: formatWardrobeTripDate(_startDate, locale),
+      onTap: _pickStartDate,
+    );
+    final end = _DateField(
+      label: l10n.wardrobeTripEndDateLabel,
+      icon: Icons.flight_land_rounded,
+      value: formatWardrobeTripDate(_endDate, locale),
+      onTap: _pickEndDate,
+    );
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _isEdit ? l10n.wardrobeTripEditTitle : l10n.wardrobeTripNewTitle,
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(
+          context,
+          title: _isEdit
+              ? l10n.wardrobeTripEditTitle
+              : l10n.wardrobeTripNewTitle,
+          leading: TopBarLeading.close,
+          actions: const [],
         ),
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
+        children: [
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
               child: Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    TextFormField(
-                      controller: _destinationController,
-                      textCapitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.next,
-                      maxLength: 120,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeTripDestinationLabel,
-                        hintText: l10n.wardrobeTripDestinationHint,
-                        prefixIcon: const Icon(Icons.location_on_outlined),
-                        counterText: '',
-                      ),
-                      validator: (val) => val == null || val.trim().isEmpty
-                          ? l10n.requiredFieldError
-                          : null,
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final start = _DateField(
-                          label: l10n.wardrobeTripStartDateLabel,
-                          icon: Icons.flight_takeoff_rounded,
-                          value: formatWardrobeTripDate(_startDate, locale),
-                          onTap: _pickStartDate,
-                        );
-                        final end = _DateField(
-                          label: l10n.wardrobeTripEndDateLabel,
-                          icon: Icons.flight_land_rounded,
-                          value: formatWardrobeTripDate(_endDate, locale),
-                          onTap: _pickEndDate,
-                        );
-                        if (constraints.maxWidth < 480) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              start,
-                              const SizedBox(height: HoomiSpacing.md),
-                              end,
-                            ],
-                          );
-                        }
-                        return Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: start),
-                            const SizedBox(width: HoomiSpacing.sm),
-                            Expanded(child: end),
-                          ],
-                        );
-                      },
-                    ),
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        start: HoomiSpacing.sm,
-                        top: HoomiSpacing.xs,
-                      ),
-                      child: Text(
-                        l10n.wardrobeTripDurationLabel(
-                          _endDate.difference(_startDate).inDays + 1,
-                        ),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    DropdownButtonFormField<String>(
-                      initialValue: _luggageCapacity,
-                      isExpanded: true,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeTripLuggageLabel,
-                        prefixIcon: const Icon(Icons.luggage_outlined),
-                      ),
-                      items: [
-                        for (final capacity in WardrobeLuggageCapacity.values)
-                          DropdownMenuItem(
-                            value: capacity,
+                    GlassCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          TextFormField(
+                            controller: _destinationController,
+                            textCapitalization: TextCapitalization.words,
+                            textInputAction: TextInputAction.next,
+                            maxLength: 120,
+                            decoration: InputDecoration(
+                              labelText: l10n.wardrobeTripDestinationLabel,
+                              hintText: l10n.wardrobeTripDestinationHint,
+                              prefixIcon: const Icon(
+                                Icons.location_on_outlined,
+                              ),
+                              counterText: '',
+                            ),
+                            validator: (val) =>
+                                val == null || val.trim().isEmpty
+                                ? l10n.requiredFieldError
+                                : null,
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              if (constraints.maxWidth < 480) {
+                                return Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    start,
+                                    const SizedBox(height: HoomiSpacing.md),
+                                    end,
+                                  ],
+                                );
+                              }
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(child: start),
+                                  const SizedBox(width: HoomiSpacing.sm),
+                                  Expanded(child: end),
+                                ],
+                              );
+                            },
+                          ),
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              start: 4,
+                              top: 8,
+                            ),
                             child: Text(
-                              wardrobeLuggageLabel(l10n, capacity),
-                              overflow: TextOverflow.ellipsis,
+                              l10n.wardrobeTripDurationLabel(
+                                _endDate.difference(_startDate).inDays + 1,
+                              ),
+                              style: hText(context, 13.5, color: g.inkSoft),
                             ),
                           ),
-                      ],
-                      onChanged: (val) {
-                        if (val != null) setState(() => _luggageCapacity = val);
-                      },
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(l10n.wardrobeTripLaundryLabel),
-                      secondary: const Icon(
-                        Icons.local_laundry_service_outlined,
-                      ),
-                      value: _laundryAvailable,
-                      onChanged: (val) =>
-                          setState(() => _laundryAvailable = val),
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    Text(
-                      l10n.wardrobeTripActivitiesLabel,
-                      style: theme.textTheme.titleSmall,
-                    ),
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Text(
-                      l10n.wardrobeTripActivitiesHelp,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                        ],
                       ),
                     ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    Wrap(
-                      spacing: HoomiSpacing.xs,
-                      runSpacing: HoomiSpacing.xs,
-                      children: [
-                        for (final key in kWardrobeTripActivities)
-                          FilterChip(
-                            label: Text(wardrobeTripActivityLabel(l10n, key)),
-                            selected: _activities.contains(key),
-                            onSelected: (selected) => setState(() {
-                              if (selected) {
-                                _activities.add(key);
-                              } else {
-                                _activities.remove(key);
-                              }
-                            }),
+                    const SizedBox(height: 14),
+                    GlassCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _Question(l10n.wardrobeTripLuggageLabel),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final capacity
+                                  in WardrobeLuggageCapacity.values)
+                                HChip(
+                                  label: wardrobeLuggageLabel(l10n, capacity),
+                                  selected: _luggageCapacity == capacity,
+                                  onTap: () => setState(
+                                    () => _luggageCapacity = capacity,
+                                  ),
+                                ),
+                            ],
                           ),
-                      ],
+                          const SizedBox(height: 8),
+                          HRow(
+                            leading: Icon(
+                              Icons.local_laundry_service_outlined,
+                              color: g.inkSoft,
+                            ),
+                            title: Text(l10n.wardrobeTripLaundryLabel),
+                            trailing: HToggle(
+                              value: _laundryAvailable,
+                              semanticLabel: l10n.wardrobeTripLaundryLabel,
+                              onChanged: (val) =>
+                                  setState(() => _laundryAvailable = val),
+                            ),
+                            onTap: () => setState(
+                              () => _laundryAvailable = !_laundryAvailable,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    TextFormField(
-                      controller: _notesController,
-                      minLines: 2,
-                      maxLines: 5,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeTripNotesLabel,
-                        alignLabelWithHint: true,
+                    const SizedBox(height: 14),
+                    GlassCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _Question(
+                            l10n.wardrobeTripActivitiesLabel,
+                            help: l10n.wardrobeTripActivitiesHelp,
+                          ),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final key in kWardrobeTripActivities)
+                                HChip(
+                                  label: wardrobeTripActivityLabel(l10n, key),
+                                  selected: _activities.contains(key),
+                                  onTap: () => setState(() {
+                                    if (!_activities.remove(key)) {
+                                      _activities.add(key);
+                                    }
+                                  }),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          TextFormField(
+                            controller: _notesController,
+                            minLines: 2,
+                            maxLines: 5,
+                            textCapitalization: TextCapitalization.sentences,
+                            decoration: InputDecoration(
+                              labelText: l10n.wardrobeTripNotesLabel,
+                              alignLabelWithHint: true,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     if (_errorText != null) ...[
-                      const SizedBox(height: HoomiSpacing.md),
-                      Text(
-                        _errorText!,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.error,
-                        ),
+                      const SizedBox(height: 14),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.error_rounded,
+                            size: 20,
+                            color: g.danger.fg,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              _errorText!,
+                              style: hText(context, 14, color: g.danger.fg),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
-                    const SizedBox(height: HoomiSpacing.lg),
-                    FilledButton.icon(
-                      onPressed: _isSubmitting ? null : _submit,
-                      icon: _isSubmitting
-                          ? const SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.check),
-                      label: Text(l10n.save),
+                    const SizedBox(height: 20),
+                    HButton(
+                      full: true,
+                      icon: Icons.check_rounded,
+                      label: l10n.save,
+                      loading: _isSubmitting,
+                      onPressed: _submit,
                     ),
                   ],
                 ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -372,7 +401,7 @@ class _WardrobeTripFormScreenState
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_isSubmitting || !_formKey.currentState!.validate()) return;
     final l10n = AppLocalizations.of(context)!;
     if (_endDate.isBefore(_startDate)) {
       setState(() => _errorText = l10n.wardrobeTripDateOrderError);
@@ -418,6 +447,33 @@ class _WardrobeTripFormScreenState
     );
     // Straight to the new trip, where packing starts.
     context.pushReplacement(Routes.wardrobeTripDetail_(id: tripId));
+  }
+}
+
+/// Question-style label (14.5 / 800) with an optional help line.
+class _Question extends StatelessWidget {
+  const _Question(this.text, {this.help});
+
+  final String text;
+  final String? help;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(text, style: hText(context, 14.5, weight: FontWeight.w800)),
+          if (help != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(help!, style: hText(context, 13, color: g.inkSoft)),
+            ),
+        ],
+      ),
+    );
   }
 }
 

@@ -1054,6 +1054,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get calendarSwitchToMonthView => 'التبديل إلى عرض الشهر';
 
   @override
+  String get calendarGlassSubtitle => 'كل ما حان موعده، من كل التطبيقات';
+
+  @override
+  String get calendarDayToday => 'اليوم';
+
+  @override
+  String get calendarDayTomorrow => 'غدًا';
+
+  @override
+  String calendarMoreEvents(int count) {
+    return '+$count';
+  }
+
+  @override
   String get cameraPermissionBody =>
       'يحتاج هومي إلى الوصول إلى الكاميرا لمسح الرموز. امنح الإذن من الإعدادات.';
 
@@ -9768,6 +9782,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingLabelPresetsCreated => 'تم إنشاء القالب.';
 
   @override
+  String printingLabelPresetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قالب',
+      many: '$count قالباً',
+      few: '$count قوالب',
+      two: 'قالبان',
+      one: 'قالب واحد',
+      zero: 'لا قوالب',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get printingLabelPresetsDeleted => 'تم حذف القالب.';
 
   @override
@@ -10317,6 +10346,82 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingPrintersTitle => 'الطابعات';
 
   @override
+  String printingPrintersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طابعة',
+      many: '$count طابعة',
+      few: '$count طابعات',
+      two: 'طابعتان',
+      one: 'طابعة واحدة',
+      zero: 'لا توجد طابعات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printingPrintersPrintingCount(int count) {
+    return '$count تطبع الآن';
+  }
+
+  @override
+  String printingPrinterLoadedSpool(String name) {
+    return 'المحمّل: $name';
+  }
+
+  @override
+  String get printingPrinterMoreActions => 'المزيد من الإجراءات';
+
+  @override
+  String printingMaterialsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مادة',
+      many: '$count مادة',
+      few: '$count مواد',
+      two: 'مادتان',
+      one: 'مادة واحدة',
+      zero: 'لا توجد مواد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printingMaterialsMoreActions => 'المزيد من الإجراءات';
+
+  @override
+  String printingManufacturersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شركة مصنعة',
+      many: '$count شركة مصنعة',
+      few: '$count شركات مصنعة',
+      two: 'شركتان مصنعتان',
+      one: 'شركة مصنعة واحدة',
+      zero: 'لا توجد شركات مصنعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printingCatalogCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خيط',
+      many: '$count خيطًا',
+      few: '$count خيوط',
+      two: 'خيطان',
+      one: 'خيط واحد',
+      zero: 'لا توجد خيوط',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get printingPrintersTooltip => 'الطابعات';
 
   @override
@@ -10433,6 +10538,148 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingSeeAll => 'عرض الكل';
+
+  @override
+  String printingHomeSubtitle(int count, int low) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بكرة',
+      many: '$count بكرة',
+      few: '$count بكرات',
+      two: 'بكرتان',
+      one: 'بكرة واحدة',
+      zero: 'لا بكرات',
+    );
+    return '$_temp0 · $low على وشك النفاد';
+  }
+
+  @override
+  String get printingHomeRunningLow => 'على وشك النفاد';
+
+  @override
+  String printingHomePercentLeft(String percent) {
+    return 'متبقٍ $percent٪';
+  }
+
+  @override
+  String printingHomeGramsLeft(String brand, String grams) {
+    return '$brand · متبقٍ $grams غ';
+  }
+
+  @override
+  String printingHomeGramsLeftNoBrand(String grams) {
+    return 'متبقٍ $grams غ';
+  }
+
+  @override
+  String printingHomeLoaded(String spool) {
+    return 'المحمّلة: $spool';
+  }
+
+  @override
+  String get printingHomeScanLabel => 'امسح ملصق بكرة';
+
+  @override
+  String get printingHomePrintInProgress => 'الطباعة جارية';
+
+  @override
+  String printingSpoolRingOf(String total) {
+    return 'من $total غ متبقية';
+  }
+
+  @override
+  String printingSpoolGrams(String grams) {
+    return '$grams غ';
+  }
+
+  @override
+  String printingSpoolDiameterValue(String mm) {
+    return '$mm مم';
+  }
+
+  @override
+  String printingSpoolTempRange(String min, String max) {
+    return '$min–$max °م';
+  }
+
+  @override
+  String printingSpoolTemp(String value) {
+    return '$value °م';
+  }
+
+  @override
+  String printingSpoolLowBannerBody(String grams) {
+    return 'تبقّى $grams غ من الخيط';
+  }
+
+  @override
+  String get printingSpoolBuyMore => 'اشترِ المزيد';
+
+  @override
+  String get printingSpoolPrintLabel => 'اطبع الملصق';
+
+  @override
+  String get printingSpoolLoad => 'حمّل';
+
+  @override
+  String get printingSpoolLoadTitle => 'حمّل في طابعة';
+
+  @override
+  String printingSpoolLoaded(String printer) {
+    return 'حُمّلت في $printer';
+  }
+
+  @override
+  String get printingSpoolLoadError =>
+      'تعذّر تحميل هذه البكرة. تحقّق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get printingSpoolPrintSettings => 'إعدادات الطباعة';
+
+  @override
+  String get printingSpoolNozzle => 'الفوهة';
+
+  @override
+  String get printingSpoolBed => 'السرير';
+
+  @override
+  String get printingSpoolDiameter => 'القطر';
+
+  @override
+  String get printingSpoolDetailsSection => 'التفاصيل';
+
+  @override
+  String get printingSpoolUsedFor => 'استُخدمت في';
+
+  @override
+  String get printingSpoolMoreActions => 'إجراءات أخرى';
+
+  @override
+  String get printingWeighTitle => 'زِن البكرة';
+
+  @override
+  String printingWeighBody(String grams) {
+    return 'ضع البكرة على ميزان مطبخ واكتب ما يظهر. يطرح Hoomi وزن البكرة الفارغة ($grams غ).';
+  }
+
+  @override
+  String get printingWeighBodyNoTare =>
+      'ضع البكرة على ميزان مطبخ واكتب ما يظهر. لم يُحدَّد وزن البكرة الفارغة، لذا تُحتسب القراءة كلها خيطاً.';
+
+  @override
+  String get printingWeighHint => 'مثلاً 1070';
+
+  @override
+  String get printingWeighFieldLabel => 'قراءة الميزان بالغرام';
+
+  @override
+  String printingWeighBelowEmpty(String grams) {
+    return 'هذا أقل من وزن البكرة الفارغة ($grams غ).';
+  }
+
+  @override
+  String get printingWeighInvalid => 'اكتب الوزن بالغرام.';
 
   @override
   String printingSelectionModeSemantics(int count) {
@@ -19359,6 +19606,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeLookDetailLoadError => 'تعذّر تحميل الإطلالة';
 
   @override
+  String get wardrobeLookDetailWearToday => 'ارتدِ هذه الإطلالة اليوم';
+
+  @override
+  String get wardrobeLookDetailPlanSection => 'خطّط لها ليوم ما';
+
+  @override
+  String wardrobeLookDetailPlannedFor(String day) {
+    return 'مخطط لها يوم $day';
+  }
+
+  @override
+  String get wardrobeLookDetailPackForTrip => 'احزمها لرحلة';
+
+  @override
   String get wardrobeLookItemsHeading => 'القطع في هذه الإطلالة';
 
   @override
@@ -26431,6 +26692,114 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maintenanceNoDate => 'بلا تاريخ';
 
   @override
+  String maintenanceThisWeekCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة هذا الأسبوع',
+      few: '$count مهام هذا الأسبوع',
+      two: 'مهمتان هذا الأسبوع',
+      one: 'مهمة واحدة هذا الأسبوع',
+      zero: 'لا شيء لتنجزه هذا الأسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceGroupLate => 'متأخرة';
+
+  @override
+  String get maintenanceGroupLater => 'لاحقًا';
+
+  @override
+  String maintenanceDaysLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متأخرة $count يومًا',
+      few: 'متأخرة $count أيام',
+      two: 'متأخرة يومين',
+      one: 'متأخرة يومًا واحدًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceDueToday => 'اليوم';
+
+  @override
+  String get maintenanceDueTomorrow => 'غدًا';
+
+  @override
+  String maintenanceDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بعد $count يومًا',
+      few: 'بعد $count أيام',
+      two: 'بعد يومين',
+      one: 'بعد يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceDoneAction => 'تم';
+
+  @override
+  String maintenanceDoneNextIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم. الموعد التالي بعد $count يومًا',
+      few: 'تم. الموعد التالي بعد $count أيام',
+      two: 'تم. الموعد التالي بعد يومين',
+      one: 'تم. الموعد التالي بعد يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceAddReminder => 'إضافة تذكير';
+
+  @override
+  String get maintenanceDetailDueToday => 'مستحقة اليوم';
+
+  @override
+  String maintenanceDetailDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مستحقة بعد $count يومًا',
+      few: 'مستحقة بعد $count أيام',
+      two: 'مستحقة بعد يومين',
+      one: 'مستحقة غدًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceNextWeekAction => 'الأسبوع القادم';
+
+  @override
+  String get maintenanceMarkDoneAction => 'تحديد كمنجزة';
+
+  @override
+  String get maintenanceHowToTitle => 'طريقة التنفيذ';
+
+  @override
+  String get maintenanceDetailsTitle => 'التفاصيل';
+
+  @override
+  String get maintenanceRepeatsLabel => 'التكرار';
+
+  @override
+  String get maintenanceRepeatsNever => 'لا تتكرر';
+
+  @override
+  String get maintenanceForItemLabel => 'للعنصر';
+
+  @override
   String maintenanceOpenItem(String name) {
     return 'فتح العنصر $name';
   }
@@ -26726,10 +27095,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String printingSpoolOpenLocationSemantics(String name) {
     return 'فتح الموقع $name';
   }
-
-  @override
-  String get printingSpoolLoadError =>
-      'تعذّر تحميل هذه البكرة. تحقّق من الاتصال وحاول مرة أخرى.';
 
   @override
   String get printingSpoolDeleteError => 'تعذّر حذف البكرة. حاول مرة أخرى.';
@@ -27604,6 +27969,68 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeHomeLoadMoreError => 'تعذّر تحميل المزيد من النتائج';
 
   @override
+  String wardrobeHomePieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قطعة',
+      many: '$count قطعة',
+      few: '$count قطع',
+      two: 'قطعتان',
+      one: 'قطعة واحدة',
+      zero: 'لا توجد قطع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeHomeOutfits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إطلالة',
+      many: '$count إطلالة',
+      few: '$count إطلالات',
+      two: 'إطلالتان',
+      one: 'إطلالة واحدة',
+      zero: 'لا توجد إطلالات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeHomeClothesTab => 'الملابس';
+
+  @override
+  String get wardrobeHomeOutfitsTab => 'الإطلالات';
+
+  @override
+  String get wardrobeHomeTodaysOutfit => 'إطلالة اليوم';
+
+  @override
+  String get wardrobeHomeWearThis => 'سأرتدي هذه';
+
+  @override
+  String get wardrobeHomeWearThisDone => 'سُجّلت كملابس اليوم';
+
+  @override
+  String get wardrobeHomeOutfitWornToday => 'ارتُديت اليوم';
+
+  @override
+  String wardrobeHomeWornTimes(int count) {
+    return 'ارتُدي $count×';
+  }
+
+  @override
+  String get wardrobeHomeAddClothing => 'إضافة ملابس';
+
+  @override
+  String get wardrobeHomeAiStylist => 'منسّق الأزياء الذكي';
+
+  @override
+  String get wardrobeHomeAllOutfits => 'كل الإطلالات';
+
+  @override
   String get wardrobeSavedViewUpdateError => 'تعذّر تحديث هذا العرض المحفوظ';
 
   @override
@@ -28322,6 +28749,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeDetailRuleKindRestrictedTo => 'مقيد بـ';
+
+  @override
+  String get wardrobeDetailWearingToday => 'أرتدي هذه القطعة اليوم';
+
+  @override
+  String wardrobeDetailSizeValue(String size) {
+    return 'المقاس $size';
+  }
+
+  @override
+  String get wardrobeDetailCleanState => 'نظيفة';
+
+  @override
+  String get wardrobeDetailNeedsWashState => 'تحتاج إلى غسل';
+
+  @override
+  String get wardrobeDetailWashAction => 'غسل';
+
+  @override
+  String get wardrobeDetailMovedToLaundry => 'نُقلت إلى الغسيل';
+
+  @override
+  String get wardrobeDetailGiveAwayAction => 'التبرع بها';
+
+  @override
+  String get wardrobeDetailGiveAwayTitle => 'هل تريد التبرع بهذه القطعة؟';
+
+  @override
+  String get wardrobeDetailGiveAwayBody => 'سيتم تمييزها على أنها متبرَّع بها.';
+
+  @override
+  String get wardrobeDetailGaveAway => 'مُيّزت على أنها متبرَّع بها';
+
+  @override
+  String get wardrobeDetailFactsSection => 'التفاصيل';
+
+  @override
+  String get wardrobeDetailFactWorn => 'مرات الارتداء';
+
+  @override
+  String wardrobeDetailFactWornTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرة',
+      one: 'مرة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeDetailFactLastWorn => 'آخر ارتداء';
+
+  @override
+  String get wardrobeDetailFactBought => 'تاريخ الشراء';
 
   @override
   String get wardrobeFormNotSetOption => 'غير محدد';

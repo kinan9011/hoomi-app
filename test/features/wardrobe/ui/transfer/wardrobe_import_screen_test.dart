@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_import_controller.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_transfer_repository.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_transfer_models.dart';
@@ -58,6 +59,13 @@ void main() {
     );
     addTearDown(router.dispose);
 
+    // Tall enough that the screen's lazily built bottom buttons exist
+    // (unless a test set its own size).
+    if (tester.view.physicalSize.width >= 2000) {
+      tester.view.physicalSize = const Size(800, 1800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+    }
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -140,10 +148,8 @@ void main() {
     expect(find.text('Name'), findsOneWidget);
     expect(find.text('name'), findsNothing);
     expect(find.text('Wool coat'), findsOneWidget);
-    final checkbox = tester.widget<CheckboxListTile>(
-      find.byType(CheckboxListTile),
-    );
-    expect(checkbox.value, isTrue);
+    final toggle = tester.widget<HToggle>(find.byType(HToggle));
+    expect(toggle.value, isTrue);
     verifyNever(
       () => repository.apply(
         any(),
@@ -320,11 +326,8 @@ void main() {
       find.text('Map one column to Name. Every item needs a name.'),
       findsOneWidget,
     );
-    final button = tester.widget<ButtonStyleButton>(
-      find.ancestor(
-        of: find.text('Import items'),
-        matching: find.bySubtype<ButtonStyleButton>(),
-      ),
+    final button = tester.widget<HButton>(
+      find.widgetWithText(HButton, 'Import items'),
     );
     expect(button.onPressed, isNull);
   });

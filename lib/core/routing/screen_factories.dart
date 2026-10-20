@@ -45,6 +45,7 @@ import '../../features/food/ui/food_item_create_screen.dart';
 import '../../features/food/ui/food_item_detail_screen.dart';
 import '../../features/food/ui/food_items_list_screen.dart';
 import '../../features/maintenance/ui/maintenance_screen.dart';
+import '../../features/maintenance/ui/maintenance_task_detail_screen.dart';
 import '../../features/notifications/ui/notification_channel_settings_screen.dart';
 import '../../features/notifications/ui/notification_preferences_screen.dart';
 import '../../features/notifications/ui/notifications_screen.dart';
@@ -449,6 +450,8 @@ final Map<String, ScreenFactory> screenFactories = {
   'notificationsPreferences': (c, s) => const NotificationPreferencesScreen(),
   'maintenance': (c, s) =>
       MaintenanceScreen(openCreate: s.uri.queryParameters['create'] == '1'),
+  'maintenanceDetail': (c, s) =>
+      MaintenanceTaskDetailScreen(entryId: s.pathParameters['id']!),
   'templatesRoot': (c, s) => const TemplatesScreen(),
   'templateDetail': (c, s) =>
       TemplateDetailScreen(templateId: s.pathParameters['id']!),

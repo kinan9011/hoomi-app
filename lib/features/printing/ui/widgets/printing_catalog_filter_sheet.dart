@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_manufacturers_controller.dart';
 import 'printing_number_input.dart';
@@ -75,7 +76,7 @@ class _PrintingCatalogFilterSheetState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     // Watch the manufacturers list to display as search suggestions
     final mfrState = ref.watch(printingManufacturersControllerProvider);
@@ -126,7 +127,7 @@ class _PrintingCatalogFilterSheetState
                     Text(
                       l10n.printingCatalogFilterManufacturer,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: colors.inkMuted,
+                        color: g.inkMuted,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -150,12 +151,12 @@ class _PrintingCatalogFilterSheetState
                             padding: const EdgeInsets.only(top: 4.0),
                             child: Material(
                               elevation: 4.0,
-                              color: colors.surface,
+                              color: g.sheet.color,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(
                                   HoomiSpacing.radiusMd,
                                 ),
-                                side: BorderSide(color: colors.hairline),
+                                side: BorderSide(color: g.hair),
                               ),
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(
@@ -209,7 +210,7 @@ class _PrintingCatalogFilterSheetState
                                       )
                                     : null,
                                 filled: true,
-                                fillColor: colors.surfaceAlt,
+                                fillColor: g.field,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(
                                     HoomiSpacing.radiusMd,
@@ -226,7 +227,7 @@ class _PrintingCatalogFilterSheetState
                     Text(
                       l10n.printingCatalogFilterMaterial,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: colors.inkMuted,
+                        color: g.inkMuted,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -235,42 +236,34 @@ class _PrintingCatalogFilterSheetState
                       spacing: HoomiSpacing.sm,
                       runSpacing: HoomiSpacing.sm,
                       children: [
-                        ChoiceChip(
-                          label: Text(l10n.all),
+                        HChip(
+                          label: l10n.all,
                           selected: _selectedMaterial == null,
-                          onSelected: (selected) {
-                            if (selected) {
-                              setState(() {
-                                _selectedMaterial = null;
-                                _showCustomMaterial = false;
-                              });
-                            }
-                          },
+                          onTap: () => setState(() {
+                            _selectedMaterial = null;
+                            _showCustomMaterial = false;
+                          }),
                         ),
                         ..._commonMaterials.map((material) {
                           final isSelected =
                               _selectedMaterial == material &&
                               !_showCustomMaterial;
-                          return ChoiceChip(
-                            label: Text(material),
+                          return HChip(
+                            label: material,
                             selected: isSelected,
-                            onSelected: (selected) {
-                              if (selected) {
-                                setState(() {
-                                  _selectedMaterial = material;
-                                  _showCustomMaterial = false;
-                                });
-                              }
-                            },
+                            onTap: () => setState(() {
+                              _selectedMaterial = material;
+                              _showCustomMaterial = false;
+                            }),
                           );
                         }),
-                        ChoiceChip(
-                          label: Text(l10n.printingCatalogFilterCustomMaterial),
+                        HChip(
+                          label: l10n.printingCatalogFilterCustomMaterial,
                           selected: _showCustomMaterial,
-                          onSelected: (selected) {
+                          onTap: () {
                             setState(() {
-                              _showCustomMaterial = selected;
-                              if (selected) {
+                              _showCustomMaterial = !_showCustomMaterial;
+                              if (_showCustomMaterial) {
                                 _selectedMaterial =
                                     _customMaterialController.text;
                               } else {
@@ -289,7 +282,7 @@ class _PrintingCatalogFilterSheetState
                           hintText:
                               l10n.printingCatalogFilterCustomMaterialHint,
                           filled: true,
-                          fillColor: colors.surfaceAlt,
+                          fillColor: g.field,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(
                               HoomiSpacing.radiusMd,
@@ -312,7 +305,7 @@ class _PrintingCatalogFilterSheetState
                     Text(
                       l10n.printingCatalogFilterDiameter,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: colors.inkMuted,
+                        color: g.inkMuted,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -321,24 +314,16 @@ class _PrintingCatalogFilterSheetState
                       spacing: HoomiSpacing.sm,
                       runSpacing: HoomiSpacing.sm,
                       children: [
-                        ChoiceChip(
-                          label: Text(l10n.printingCatalogDiameterAny),
+                        HChip(
+                          label: l10n.printingCatalogDiameterAny,
                           selected: _selectedDiameter == null,
-                          onSelected: (selected) {
-                            if (selected) {
-                              setState(() => _selectedDiameter = null);
-                            }
-                          },
+                          onTap: () => setState(() => _selectedDiameter = null),
                         ),
                         for (final d in const [1.75, 2.85])
-                          ChoiceChip(
-                            label: Text('${printingNum(context, d)} mm'),
+                          HChip(
+                            label: '${printingNum(context, d)} mm',
                             selected: _selectedDiameter == d,
-                            onSelected: (selected) {
-                              if (selected) {
-                                setState(() => _selectedDiameter = d);
-                              }
-                            },
+                            onTap: () => setState(() => _selectedDiameter = d),
                           ),
                       ],
                     ),
@@ -352,7 +337,9 @@ class _PrintingCatalogFilterSheetState
               child: Row(
                 children: [
                   Expanded(
-                    child: OutlinedButton(
+                    child: HButton.tonal(
+                      full: true,
+                      label: l10n.printingCatalogFilterClear,
                       onPressed: () {
                         widget.onApply(
                           material: null,
@@ -361,12 +348,13 @@ class _PrintingCatalogFilterSheetState
                         );
                         Navigator.pop(context);
                       },
-                      child: Text(l10n.printingCatalogFilterClear),
                     ),
                   ),
                   const SizedBox(width: HoomiSpacing.md),
                   Expanded(
-                    child: FilledButton(
+                    child: HButton(
+                      full: true,
+                      label: l10n.printingCatalogFilterApply,
                       onPressed: () {
                         final mfr = _manufacturerController.text.trim();
                         final mat = _selectedMaterial?.trim() ?? '';
@@ -378,7 +366,6 @@ class _PrintingCatalogFilterSheetState
                         );
                         Navigator.pop(context);
                       },
-                      child: Text(l10n.printingCatalogFilterApply),
                     ),
                   ),
                 ],

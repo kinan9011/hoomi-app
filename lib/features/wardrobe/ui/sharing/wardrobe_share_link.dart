@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/api/server_config_provider.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// `https://host/` + token -> `https://host/wardrobe/share/<token>`.
@@ -26,12 +27,9 @@ String wardrobeShareLinkFor(WidgetRef ref, String token) =>
     wardrobeShareLink(ref.read(currentBaseUrlProvider), token);
 
 Future<void> copyWardrobeShareLink(BuildContext context, String link) async {
-  final messenger = ScaffoldMessenger.of(context);
   final message = AppLocalizations.of(context)!.shareLinkCopied;
   await Clipboard.setData(ClipboardData(text: link));
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(message)));
+  if (context.mounted) showHToast(context, message);
 }
 
 /// Opens the system share sheet for [link]. On platforms without one

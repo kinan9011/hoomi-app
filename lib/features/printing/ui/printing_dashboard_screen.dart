@@ -7,23 +7,27 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
-import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../data/printing_analytics_controller.dart';
 import '../data/printing_dashboard_config_controller.dart';
+import '../data/printing_printers_controller.dart';
 import '../data/printing_spool_event_listener.dart';
 import '../data/printing_spools_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_batch_spool_form_sheet.dart';
 import 'widgets/printing_consumption_chart.dart';
 import 'widgets/printing_cost_by_material_chart.dart';
+import 'printer_status_label.dart';
 import 'widgets/printing_low_stock_row.dart';
+import 'widgets/printing_printer_auto_jobs_section.dart';
 import 'widgets/printing_material_donut.dart';
 import 'widgets/printing_spend_chart.dart';
 import 'widgets/printing_spool_card.dart';
@@ -46,8 +50,6 @@ class PrintingDashboardScreen extends ConsumerStatefulWidget {
 
 class _PrintingDashboardScreenState
     extends ConsumerState<PrintingDashboardScreen> {
-  static const double _maxContentWidth = 1440;
-
   final Set<String> _selectedIds = <String>{};
 
   late final void Function(String spoolName) _autoArchiveHandler;
@@ -307,64 +309,6 @@ class _PrintingDashboardScreenState
     );
   }
 
-  List<_DashboardAction> _dashboardActions(
-    BuildContext context,
-    AppLocalizations l10n,
-  ) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return <_DashboardAction>[
-      _DashboardAction(
-        icon: Icons.qr_code_scanner_rounded,
-        label: l10n.printingScanSpoolFabTooltip,
-        color: colorScheme.primary,
-        onTap: () => context.push(Routes.printingScanPrinting_),
-      ),
-      _DashboardAction(
-        icon: Icons.category_outlined,
-        label: l10n.printingMaterialsTitle,
-        color: colorScheme.tertiary,
-        onTap: () => context.push(Routes.printingMaterials_),
-      ),
-      _DashboardAction(
-        icon: Icons.print_outlined,
-        label: l10n.printingPrintersTitle,
-        color: colorScheme.secondary,
-        onTap: () => context.push(Routes.printingPrinters_),
-      ),
-      _DashboardAction(
-        icon: Icons.location_on_outlined,
-        label: l10n.printingLocationsTitle,
-        color: colorScheme.primary,
-        onTap: () => context.push(Routes.printingLocations_),
-      ),
-      _DashboardAction(
-        icon: Icons.inventory_2_outlined,
-        label: l10n.printingInventoryTitle,
-        color: colorScheme.tertiary,
-        onTap: () => context.push(Routes.printingInventory_),
-      ),
-      _DashboardAction(
-        icon: Icons.factory_outlined,
-        label: l10n.printingManufacturersTitle,
-        color: colorScheme.secondary,
-        onTap: () => context.push(Routes.printingManufacturers_),
-      ),
-      _DashboardAction(
-        icon: Icons.settings_outlined,
-        label: l10n.printingSettingsTitle,
-        color: colorScheme.primary,
-        onTap: () => context.push(Routes.printingSettings_),
-      ),
-      _DashboardAction(
-        icon: Icons.download_outlined,
-        label: l10n.printingCatalogTitle,
-        color: colorScheme.tertiary,
-        onTap: () => context.push(Routes.printingCatalog_),
-      ),
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -399,15 +343,19 @@ class _PrintingDashboardScreenState
       );
     }
 
+    final spools = spoolsState.allSpools;
     final lowStockSpools =
         spoolsState.lowStockSpools ??
-        spoolsState.allSpools
+        spools
             .where(
               (spool) =>
                   spool.weightTotal > 0 &&
                   spool.weightRemaining / spool.weightTotal < 0.10,
             )
             .toList(growable: false);
+    final runningLow = spools
+        .where((s) => !s.archived && printingSpoolIsLow(s))
+        .length;
 
     final analyticsEntries = _buildConfigGatedEntries(
       l10n: l10n,
@@ -419,100 +367,21 @@ class _PrintingDashboardScreenState
         spoolsState.status == PrintingSpoolsStatus.failure ||
         analyticsState.status == PrintingAnalyticsStatus.failure;
 
-    Widget buildLowStockGrid() {
-      return LayoutBuilder(
-        builder: (context, constraints) {
-          final columns = switch (constraints.maxWidth) {
-            < 680 => 1,
-            < 1080 => 2,
-            _ => 3,
-          };
-          final itemWidth =
-              (constraints.maxWidth - HoomiSpacing.sm * (columns - 1)) /
-              columns;
+    Widget spoolCard(SpoolOut spool) => RepaintBoundary(
+      key: ValueKey<String>('printing-spool-${spool.id}'),
+      child: PrintingSpoolRingCard(
+        spool: spool,
+        selected: _selectedIds.contains(spool.id),
+        selectionMode: _selecting,
+        onTap: _selecting
+            ? () => _toggleSelected(spool.id)
+            : () => context.push(Routes.printingSpoolDetail_(id: spool.id)),
+        onLongPress: () =>
+            _selecting ? _toggleSelected(spool.id) : _enterSelection(spool.id),
+      ),
+    );
 
-          return Wrap(
-            spacing: HoomiSpacing.sm,
-            runSpacing: HoomiSpacing.sm,
-            children: [
-              for (final spool in lowStockSpools)
-                SizedBox(
-                  width: itemWidth,
-                  child: PrintingLowStockRow(spool: spool),
-                ),
-            ],
-          );
-        },
-      );
-    }
-
-    Widget buildSpoolRows({
-      required int columns,
-      required double horizontalPadding,
-    }) {
-      final spools = spoolsState.allSpools;
-      final rowCount = (spools.length / columns).ceil();
-
-      return SliverPadding(
-        padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-        sliver: SliverList(
-          delegate: SliverChildBuilderDelegate(
-            (context, rowIndex) {
-              final firstIndex = rowIndex * columns;
-
-              return Padding(
-                padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (var column = 0; column < columns; column++) ...[
-                      if (column > 0) const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: firstIndex + column < spools.length
-                            ? RepaintBoundary(
-                                key: ValueKey<String>(
-                                  'printing-spool-${spools[firstIndex + column].id}',
-                                ),
-                                child: PrintingSpoolCard(
-                                  spool: spools[firstIndex + column],
-                                  selected: _selectedIds.contains(
-                                    spools[firstIndex + column].id,
-                                  ),
-                                  selectionMode: _selecting,
-                                  onTap: _selecting
-                                      ? () => _toggleSelected(
-                                          spools[firstIndex + column].id,
-                                        )
-                                      : () => context.push(
-                                          Routes.printingSpoolDetail_(
-                                            id: spools[firstIndex + column].id,
-                                          ),
-                                        ),
-                                  onLongPress: () {
-                                    final id = spools[firstIndex + column].id;
-                                    if (_selecting) {
-                                      _toggleSelected(id);
-                                    } else {
-                                      _enterSelection(id);
-                                    }
-                                  },
-                                ),
-                              )
-                            : const SizedBox.shrink(),
-                      ),
-                    ],
-                  ],
-                ),
-              );
-            },
-            childCount: rowCount,
-            addAutomaticKeepAlives: false,
-            addRepaintBoundaries: true,
-            addSemanticIndexes: true,
-          ),
-        ),
-      );
-    }
+    Widget box(Widget child) => SliverToBoxAdapter(child: child);
 
     return PopScope(
       // Back while selecting only leaves selection mode.
@@ -530,25 +399,28 @@ class _PrintingDashboardScreenState
         child: Focus(
           autofocus: true,
           child: Scaffold(
+            backgroundColor: Colors.transparent,
             floatingActionButton: _selecting
                 ? null
-                : FloatingActionButton.extended(
-                    heroTag: null,
-                    tooltip: l10n.printingAddSpoolTooltip,
-                    icon: const Icon(Icons.add_rounded),
-                    label: Text(l10n.printingAddSpoolTooltip),
+                : HFab(
+                    label: l10n.printingAddSpoolTooltip,
                     onPressed: () => context.push(Routes.printingCreate_),
                   ),
             body: SafeArea(
-              // bottom: false,
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  final breakpoint = constraints.breakpoint;
-                  final layout = _DashboardLayout.from(
-                    viewportWidth: constraints.maxWidth,
-                    breakpoint: breakpoint,
-                    maxContentWidth: _maxContentWidth,
-                  );
+                  final width = constraints.maxWidth;
+                  // GlassScreen gutters: 16 on phones; 32+ and centred at
+                  // 1120 on desktop.
+                  final side = width >= 900
+                      ? math.max(
+                          32.0,
+                          (width - GlassScreen.maxContentWidth) / 2,
+                        )
+                      : 16.0;
+                  // Design `useCols(2, 4)`; 3 on the medium rail layout.
+                  final columns = width >= 900 ? 4 : (width >= 600 ? 3 : 2);
+                  final rowCount = (spools.length / columns).ceil();
 
                   return RefreshIndicator(
                     semanticsLabel: l10n.dashboardRefreshing,
@@ -558,155 +430,149 @@ class _PrintingDashboardScreenState
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
-                        // Shell chrome owns the normal app bar; this bar only
-                        // appears while selecting so bulk actions stay reachable.
+                        // The shell draws the normal bar at this root; this
+                        // bar only appears while selecting so bulk actions
+                        // stay reachable.
                         if (_selecting) _buildSelectionBar(l10n),
                         SliverPadding(
-                          padding: EdgeInsets.fromLTRB(
-                            layout.sidePadding,
-                            HoomiSpacing.lg,
-                            layout.sidePadding,
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                            side,
+                            4,
+                            side,
                             0,
                           ),
-                          sliver: SliverToBoxAdapter(
-                            child: _DashboardOverviewCard(
-                              description:
-                                  l10n.printingDashboardOverviewDescription,
-                              inventoryLabel: l10n.printingInventoryTitle,
-                              inventoryCount: spoolsState.allSpools.length,
-                              lowStockLabel: l10n.printingLowStockSection,
-                              lowStockCount: lowStockSpools.length,
-                              addLabel: l10n.printingAddSpoolTooltip,
-                              scanLabel: l10n.printingScanSpoolFabTooltip,
-                              onAdd: () => context.push(Routes.printingCreate_),
-                              onScan: () =>
-                                  context.push(Routes.printingScanPrinting_),
-                              createBatch: l10n.printingBatchCreateTooltip,
-                              showBatchSheet: _showBatchSheet,
-                            ),
-                          ),
-                        ),
-                        if (hasPartialFailure)
-                          SliverPadding(
-                            padding: EdgeInsets.fromLTRB(
-                              layout.sidePadding,
-                              HoomiSpacing.md,
-                              layout.sidePadding,
-                              0,
-                            ),
-                            sliver: SliverToBoxAdapter(
-                              child: _InlineErrorBanner(
-                                message: l10n.printingPartialErrorMessage,
-                                retryLabel: l10n.retry,
-                                onRetry: _refreshAll,
-                              ),
-                            ),
-                          ),
-                        SliverPadding(
-                          padding: EdgeInsets.fromLTRB(
-                            layout.sidePadding,
-                            HoomiSpacing.xl,
-                            layout.sidePadding,
-                            0,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: SectionHeader(
-                              label: l10n.printingQuickActionsSection,
-                            ),
-                          ),
-                        ),
-                        SliverPadding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: layout.sidePadding,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: _QuickActionsGrid(
-                              actions: _dashboardActions(context, l10n),
-                            ),
-                          ),
-                        ),
-                        if (analyticsEntries.isNotEmpty)
-                          SliverPadding(
-                            padding: EdgeInsets.fromLTRB(
-                              layout.sidePadding,
-                              HoomiSpacing.xl,
-                              layout.sidePadding,
-                              0,
-                            ),
-                            sliver: SliverToBoxAdapter(
-                              child: _AnalyticsLayout(
-                                entries: analyticsEntries,
-                                gap: density.gap,
-                              ),
-                            ),
-                          ),
-                        if (lowStockSpools.isNotEmpty) ...[
-                          SliverPadding(
-                            padding: EdgeInsets.fromLTRB(
-                              layout.sidePadding,
-                              HoomiSpacing.xl,
-                              layout.sidePadding,
-                              0,
-                            ),
-                            sliver: SliverToBoxAdapter(
-                              child: SectionHeader(
-                                label: l10n.printingLowStockSection,
-                              ),
-                            ),
-                          ),
-                          SliverPadding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: layout.sidePadding,
-                            ),
-                            sliver: SliverToBoxAdapter(
-                              child: buildLowStockGrid(),
-                            ),
-                          ),
-                        ],
-                        SliverPadding(
-                          padding: EdgeInsets.fromLTRB(
-                            layout.sidePadding,
-                            HoomiSpacing.xl,
-                            layout.sidePadding,
-                            0,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: SectionHeader(
-                              label: l10n.printingActiveSpoolsSection,
-                              actionLabel: l10n.printingSeeAll,
-                              onAction: () =>
-                                  context.push(Routes.printingInventory_),
-                            ),
-                          ),
-                        ),
-                        if (spoolsState.allSpools.isEmpty)
-                          SliverPadding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: layout.sidePadding,
-                            ),
-                            sliver: SliverToBoxAdapter(
-                              child: _SurfacePanel(
-                                child: EmptyStateView(
-                                  icon: Icons.print_outlined,
-                                  title: l10n.printingEmptyHeading,
-                                  subtitle: l10n.printingEmptyBody,
-                                  action: FilledButton.icon(
-                                    onPressed: () =>
-                                        context.push(Routes.printingCreate_),
-                                    icon: const Icon(Icons.add_rounded),
-                                    label: Text(l10n.printingEmptyCta),
+                          sliver: SliverMainAxisGroup(
+                            slivers: [
+                              box(
+                                _Header(
+                                  subtitle: l10n.printingHomeSubtitle(
+                                    spools.length,
+                                    runningLow,
                                   ),
                                 ),
                               ),
-                            ),
-                          )
-                        else
-                          buildSpoolRows(
-                            columns: layout.spoolColumns,
-                            horizontalPadding: layout.sidePadding,
+                              if (hasPartialFailure)
+                                box(
+                                  Semantics(
+                                    liveRegion: true,
+                                    child: HBanner(
+                                      tone: HTone.danger,
+                                      icon: Icons.error_outline_rounded,
+                                      title: l10n.printingPartialErrorMessage,
+                                      actionLabel: l10n.retry,
+                                      onAction: _refreshAll,
+                                    ),
+                                  ),
+                                ),
+                              box(
+                                SecTitle(
+                                  title: l10n.printingActiveSpoolsSection,
+                                  actionLabel: l10n.printingSeeAll,
+                                  onAction: () =>
+                                      context.push(Routes.printingInventory_),
+                                ),
+                              ),
+                              if (spools.isEmpty)
+                                box(
+                                  GlassCard(
+                                    child: EmptyStateView(
+                                      icon: Icons.print_outlined,
+                                      title: l10n.printingEmptyHeading,
+                                      subtitle: l10n.printingEmptyBody,
+                                      action: HButton(
+                                        icon: Icons.add_rounded,
+                                        label: l10n.printingEmptyCta,
+                                        onPressed: () => context.push(
+                                          Routes.printingCreate_,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              else
+                                SliverList.separated(
+                                  itemCount: rowCount,
+                                  separatorBuilder: (_, _) =>
+                                      const SizedBox(height: 10),
+                                  itemBuilder: (context, row) => Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      for (var c = 0; c < columns; c++) ...[
+                                        if (c > 0) const SizedBox(width: 10),
+                                        Expanded(
+                                          child:
+                                              row * columns + c < spools.length
+                                              ? spoolCard(
+                                                  spools[row * columns + c],
+                                                )
+                                              : const SizedBox.shrink(),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                              box(const _PrintersSection()),
+                              box(
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 14),
+                                  child: HButton.glass(
+                                    full: true,
+                                    icon: Icons.qr_code_scanner_rounded,
+                                    label: l10n.printingHomeScanLabel,
+                                    onPressed: () => context.push(
+                                      Routes.printingScanPrinting_,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              box(
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 10),
+                                  child: HButton.glass(
+                                    full: true,
+                                    icon: Icons.playlist_add_rounded,
+                                    label: l10n.printingBatchCreateTooltip,
+                                    onPressed: _showBatchSheet,
+                                  ),
+                                ),
+                              ),
+                              if (lowStockSpools.isNotEmpty) ...[
+                                box(
+                                  SecTitle(title: l10n.printingLowStockSection),
+                                ),
+                                box(
+                                  GlassList(
+                                    children: [
+                                      for (
+                                        var i = 0;
+                                        i < lowStockSpools.length;
+                                        i++
+                                      )
+                                        PrintingLowStockRow(
+                                          spool: lowStockSpools[i],
+                                          divider: i > 0,
+                                          onTap: () => context.push(
+                                            Routes.printingSpoolDetail_(
+                                              id: lowStockSpools[i].id,
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                              if (analyticsEntries.isNotEmpty)
+                                box(
+                                  _AnalyticsLayout(
+                                    entries: analyticsEntries,
+                                    gap: density.gap,
+                                  ),
+                                ),
+                              // Clears the FAB.
+                              box(const SizedBox(height: 96)),
+                            ],
                           ),
-                        const SliverToBoxAdapter(
-                          child: SizedBox(height: HoomiSpacing.xl2),
                         ),
                       ],
                     ),
@@ -723,6 +589,7 @@ class _PrintingDashboardScreenState
   Widget _buildInitialStateScaffold({required Widget child}) {
     // Shell chrome owns the app bar (menu + title), as in the loaded state.
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -740,14 +607,16 @@ class _PrintingDashboardScreenState
   SliverAppBar _buildSelectionBar(AppLocalizations l10n) {
     return SliverAppBar(
       pinned: true,
-      // Opaque: the theme app bar is transparent and list rows scroll
-      // under this pinned bar.
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      // Opaque (canvas = app background): the scaffold is transparent and
+      // the cards scroll under this pinned bar.
+      backgroundColor: Theme.of(context).canvasColor,
       automaticallyImplyLeading: false,
-      leading: IconButton(
-        tooltip: l10n.printingBulkDeleteCancel,
-        onPressed: _bulkBusy ? null : _exitSelection,
-        icon: const Icon(Icons.close_rounded),
+      leading: Center(
+        child: HIconButton(
+          icon: Icons.close_rounded,
+          label: l10n.printingBulkDeleteCancel,
+          onPressed: _bulkBusy ? null : _exitSelection,
+        ),
       ),
       title: Semantics(
         label: l10n.printingSelectionModeSemantics(_selectedIds.length),
@@ -764,14 +633,15 @@ class _PrintingDashboardScreenState
             )
           : null,
       actions: [
-        IconButton(
+        HIconButton(
           key: const ValueKey('bulkActionsBtn'),
-          tooltip: l10n.dashboardMoreActions,
+          icon: Icons.more_horiz_rounded,
+          label: l10n.dashboardMoreActions,
           onPressed: _selectedIds.isEmpty || _bulkBusy
               ? null
               : _showBulkActionsSheet,
-          icon: const Icon(Icons.more_vert_rounded),
         ),
+        const SizedBox(width: 12),
       ],
     );
   }
@@ -883,308 +753,81 @@ class _PrintingDashboardScreenState
   }
 }
 
-class _DashboardLayout {
-  const _DashboardLayout({
-    required this.sidePadding,
-    required this.spoolColumns,
-  });
+/// `BigTitle` plus the design's top-bar tools (catalog, materials,
+/// manufacturers, label presets, locations, settings); the shell owns the
+/// bar at this root. On phones the buttons sit above the title.
+class _Header extends StatelessWidget {
+  const _Header({required this.subtitle});
 
-  factory _DashboardLayout.from({
-    required double viewportWidth,
-    required LayoutBreakpoint breakpoint,
-    required double maxContentWidth,
-  }) {
-    final basePadding = switch (breakpoint) {
-      LayoutBreakpoint.compact => HoomiSpacing.md,
-      LayoutBreakpoint.medium => HoomiSpacing.lg,
-      LayoutBreakpoint.expanded => HoomiSpacing.xl,
-    };
-    final boundedWidth = math.min(viewportWidth, maxContentWidth);
-    final centeredMargin = math.max(0, (viewportWidth - boundedWidth) / 2);
-    final contentWidth = math.max(0, boundedWidth - (basePadding * 2));
-
-    final columns = switch (contentWidth) {
-      < 680 => 1,
-      < 1080 => 2,
-      _ => 3,
-    };
-
-    return _DashboardLayout(
-      sidePadding: centeredMargin + basePadding,
-      spoolColumns: columns,
-    );
-  }
-
-  final double sidePadding;
-  final int spoolColumns;
-}
-
-class _DashboardOverviewCard extends StatelessWidget {
-  const _DashboardOverviewCard({
-    required this.description,
-    required this.inventoryLabel,
-    required this.inventoryCount,
-    required this.createBatch,
-    required this.lowStockLabel,
-    required this.lowStockCount,
-    required this.addLabel,
-    required this.scanLabel,
-    required this.onAdd,
-    required this.onScan,
-    required this.showBatchSheet,
-  });
-
-  final String description;
-  final String inventoryLabel;
-  final String createBatch;
-  final int inventoryCount;
-  final String lowStockLabel;
-  final int lowStockCount;
-  final String addLabel;
-  final String scanLabel;
-  final VoidCallback onAdd;
-  final VoidCallback onScan;
-  final VoidCallback showBatchSheet;
+  final String subtitle;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: colorScheme.outlineVariant),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // The shell app bar already shows the module title; the
-            // one-line description orients first-time users.
-            Text(
-              description,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Wrap(
-              spacing: HoomiSpacing.sm,
-              runSpacing: HoomiSpacing.sm,
-              children: [
-                _MetricPill(
-                  icon: Icons.inventory_2_outlined,
-                  label: inventoryLabel,
-                  value: inventoryCount,
-                ),
-                _MetricPill(
-                  icon: Icons.warning_amber_rounded,
-                  label: lowStockLabel,
-                  value: lowStockCount,
-                  emphasized: lowStockCount > 0,
-                ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.lg),
-            Wrap(
-              spacing: HoomiSpacing.sm,
-              runSpacing: HoomiSpacing.sm,
-              children: [
-                FilledButton.icon(
-                  onPressed: onAdd,
-                  icon: const Icon(Icons.add_rounded),
-                  label: Text(addLabel),
-                ),
-                OutlinedButton.icon(
-                  onPressed: onScan,
-                  icon: const Icon(Icons.qr_code_scanner_rounded),
-                  label: Text(scanLabel),
-                ),
-                OutlinedButton.icon(
-                  onPressed: showBatchSheet,
-                  icon: const Icon(Icons.playlist_add_rounded),
-                  label: Text(createBatch),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
+    final l10n = AppLocalizations.of(context)!;
+    final title = BigTitle(
+      title: l10n.moduleShortPrinting,
+      subtitle: subtitle,
+      module: HoomiModule.printing,
     );
-  }
-}
-
-class _MetricPill extends StatelessWidget {
-  const _MetricPill({
-    required this.icon,
-    required this.label,
-    required this.value,
-    this.emphasized = false,
-  });
-
-  final IconData icon;
-  final String label;
-  final int value;
-  final bool emphasized;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final background = emphasized
-        ? colorScheme.errorContainer
-        : colorScheme.surfaceContainerHighest;
-    final foreground = emphasized
-        ? colorScheme.onErrorContainer
-        : colorScheme.onSurfaceVariant;
-
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 280),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: background,
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
+    final buttons = Wrap(
+      alignment: WrapAlignment.end,
+      children: [
+        for (final (icon, label, route) in [
+          (
+            Icons.download_outlined,
+            l10n.printingCatalogTitle,
+            Routes.printingCatalog_,
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 20, color: foreground),
-              const SizedBox(width: HoomiSpacing.sm),
-              Text(
-                '$value',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: foreground,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(width: (HoomiSpacing.sm / 2)),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: foreground,
-                  ),
-                ),
-              ),
-            ],
+          (
+            Icons.category_outlined,
+            l10n.printingMaterialsTitle,
+            Routes.printingMaterials_,
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _InlineErrorBanner extends StatelessWidget {
-  const _InlineErrorBanner({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final Future<void> Function() onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return Semantics(
-      liveRegion: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colorScheme.errorContainer,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Row(
-            children: [
-              Icon(
-                Icons.error_outline_rounded,
-                color: colorScheme.onErrorContainer,
-              ),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(
-                child: Text(
-                  message,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onErrorContainer,
-                  ),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              TextButton(
-                onPressed: onRetry,
-                style: TextButton.styleFrom(
-                  foregroundColor: colorScheme.onErrorContainer,
-                ),
-                child: Text(retryLabel),
-              ),
-            ],
+          (
+            Icons.factory_outlined,
+            l10n.printingManufacturersTitle,
+            Routes.printingManufacturers_,
           ),
-        ),
-      ),
+          (
+            Icons.qr_code_2_rounded,
+            l10n.printingLabelPresetsTitle,
+            Routes.printingLabelPresets_,
+          ),
+          (
+            Icons.location_on_outlined,
+            l10n.printingLocationsTitle,
+            Routes.printingLocations_,
+          ),
+          (
+            Icons.settings_outlined,
+            l10n.printingSettingsTitle,
+            Routes.printingSettings_,
+          ),
+        ])
+          HIconButton(
+            icon: icon,
+            label: label,
+            size: 48,
+            onPressed: () => context.push(route),
+          ),
+      ],
     );
-  }
-}
-
-class _DashboardAction {
-  const _DashboardAction({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color color;
-  final VoidCallback onTap;
-}
-
-class _QuickActionsGrid extends StatelessWidget {
-  const _QuickActionsGrid({required this.actions});
-
-  final List<_DashboardAction> actions;
-
-  @override
-  Widget build(BuildContext context) {
     return LayoutBuilder(
-      builder: (context, constraints) {
-        const minimumTileWidth = 148.0;
-        final columns = math.max(
-          2,
-          math.min(
-            5,
-            ((constraints.maxWidth + HoomiSpacing.sm) /
-                    (minimumTileWidth + HoomiSpacing.sm))
-                .floor(),
-          ),
-        );
-        final tileWidth =
-            (constraints.maxWidth - HoomiSpacing.sm * (columns - 1)) / columns;
-
-        return Wrap(
-          spacing: HoomiSpacing.sm,
-          runSpacing: HoomiSpacing.sm,
+      builder: (context, c) {
+        if (c.maxWidth < 600) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Align(alignment: AlignmentDirectional.centerEnd, child: buttons),
+              title,
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final action in actions)
-              SizedBox(
-                width: tileWidth,
-                child: _QuickActionTile(action: action),
-              ),
+            Expanded(child: title),
+            Flexible(child: buttons),
           ],
         );
       },
@@ -1192,60 +835,107 @@ class _QuickActionsGrid extends StatelessWidget {
   }
 }
 
-class _QuickActionTile extends StatelessWidget {
-  const _QuickActionTile({required this.action});
-
-  final _DashboardAction action;
+/// "Printers" `GlassList` (`hoomi-screens3.jsx:306-311`).
+class _PrintersSection extends ConsumerWidget {
+  const _PrintersSection();
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return Semantics(
-      button: true,
-      label: action.label,
-      child: Material(
-        color: colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(24),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: action.onTap,
-          borderRadius: BorderRadius.circular(24),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 112),
-            child: Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: action.color.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(HoomiSpacing.sm),
-                      child: Icon(action.icon, color: action.color),
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  Text(
-                    action.label,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: colorScheme.onSurface,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(printingPrintersControllerProvider);
+    final printers = state.printers;
+    final loading =
+        state.status == PrintingPrintersStatus.initial ||
+        state.status == PrintingPrintersStatus.loading;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(
+          title: l10n.printingPrintersTitle,
+          actionLabel: l10n.printingSeeAll,
+          onAction: () => context.push(Routes.printingPrinters_),
         ),
+        if (printers.isNotEmpty)
+          GlassList(
+            children: [
+              for (var i = 0; i < printers.length; i++)
+                _PrinterRow(printer: printers[i], divider: i > 0),
+            ],
+          )
+        else if (!loading)
+          GlassList(
+            children: [
+              HRow(
+                leading: HThumb(
+                  icon: Icons.print_rounded,
+                  hue: HoomiModule.printing.hue,
+                  size: 46,
+                ),
+                title: Text(l10n.printingPrintersEmptyHeading),
+                subtitle: Text(l10n.printingPrintersEmptyBody),
+                trailing: Icon(
+                  Icons.chevron_right_rounded,
+                  color: context.glass.inkMuted,
+                ),
+                onTap: () => context.push(Routes.printingPrinters_),
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+class _PrinterRow extends ConsumerWidget {
+  const _PrinterRow({required this.printer, required this.divider});
+
+  final PrinterOut printer;
+  final bool divider;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final printing = printer.status == 'printing';
+    // Same fetch + cache key as the printer detail (no second GET on
+    // root → detail); only watched while printing, so idle printers cost
+    // nothing.
+    final job = printing
+        ? currentPrintJob(
+            printer,
+            ref
+                    .watch(printerJobsProvider(printerJobsKey(printer)))
+                    .valueOrNull ??
+                const [],
+          )
+        : null;
+    final loaded = printer.activeSpoolName.isNotEmpty
+        ? l10n.printingHomeLoaded(printer.activeSpoolName)
+        : l10n.printingPrinterNoActiveSpool;
+    return HRow(
+      divider: divider,
+      leading: HThumb(
+        icon: Icons.print_rounded,
+        hue: HoomiModule.printing.hue,
+        size: 46,
       ),
+      title: Text(printer.name),
+      subtitle: printing
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(job == null || job.name.isEmpty ? loaded : job.name),
+                const SizedBox(height: 6),
+                const PrintProgressBar(),
+              ],
+            )
+          : Text(loaded),
+      // Capped so a long status at large text ellipsizes instead of
+      // squeezing the title out (HRow's trailing is not flexible).
+      trailing: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 120),
+        child: PrinterStatusPill(status: printer.status, showIcon: true),
+      ),
+      onTap: () => context.push(Routes.printingPrinterDetail_(id: printer.id)),
     );
   }
 }
@@ -1279,7 +969,6 @@ class _AnalyticsLayout extends StatelessWidget {
 
         return Wrap(
           spacing: gap,
-          runSpacing: gap,
           children: [
             for (final entry in entries)
               SizedBox(
@@ -1305,32 +994,13 @@ class _AnalyticsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(label: entry.label),
-        entry.child,
+        SecTitle(title: entry.label),
+        // Stat cards are their own glass tiles; charts sit in one card.
+        if (entry.id == 'stat_cards')
+          entry.child
+        else
+          GlassCard(child: entry.child),
       ],
-    );
-  }
-}
-
-class _SurfacePanel extends StatelessWidget {
-  const _SurfacePanel({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: colorScheme.outlineVariant),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: child,
-      ),
     );
   }
 }

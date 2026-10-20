@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,15 +7,17 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/printing_spools_controller.dart';
 import '../models/printing_models.dart';
 
@@ -363,14 +367,35 @@ class _PrintingInventoryScreenState
   ) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: hPad),
-      child: _ViewToggle(
-        viewMode: _viewMode,
-        onChanged: (v) {
-          setState(() => _viewMode = v);
-          ref
-              .read(serverPreferencesStoreProvider)
-              .setString(Env.keyPrintingViewMode, v.name);
-        },
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          _ViewToggle(
+            viewMode: _viewMode,
+            onChanged: (v) {
+              setState(() => _viewMode = v);
+              ref
+                  .read(serverPreferencesStoreProvider)
+                  .setString(Env.keyPrintingViewMode, v.name);
+            },
+          ),
+          if (_viewMode == PrintingViewMode.table)
+            HIconButton(
+              icon: Icons.view_column_outlined,
+              label: l10n.columns,
+              size: 48,
+              onPressed: _showColumnsSheet,
+            ),
+          if (_anyFilterActive)
+            HIconButton(
+              icon: Icons.filter_alt_off_outlined,
+              label: l10n.printingInventoryClearFilters,
+              size: 48,
+              onPressed: _clearFilters,
+            ),
+        ],
       ),
     );
   }
@@ -459,10 +484,17 @@ class _PrintingInventoryScreenState
     final notifier = ref.read(printingSpoolsControllerProvider.notifier);
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
+    PreferredSizeWidget bar() => shellTopBar(
+      context,
+      title: l10n.printingInventoryTitle,
+      actions: const [],
+    );
+
     if (state.status == PrintingSpoolsStatus.loading &&
         state.allSpools.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingInventoryTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: bar(),
         body: SafeArea(
           child: LoadingView(
             message: l10n.printingLoadingSpools,
@@ -475,7 +507,8 @@ class _PrintingInventoryScreenState
     if (state.status == PrintingSpoolsStatus.failure &&
         state.allSpools.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingInventoryTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: bar(),
         body: SafeArea(
           child: ErrorView(
             message: l10n.printingErrorState,
@@ -508,25 +541,47 @@ class _PrintingInventoryScreenState
         if (!didPop && !_bulkBusy) _exitSelection();
       },
       child: Scaffold(
+        backgroundColor: Colors.transparent,
+        // While selecting, the bar shows the count instead of the search
+        // field, with Cancel and the bulk delete.
+        appBar: _selecting
+            ? shellTopBar(
+                context,
+                title: l10n.printingSelectedCount(_selectedIds.length),
+                actions: [
+                  HIconButton(
+                    icon: Icons.close_rounded,
+                    label: l10n.printingBulkDeleteCancel,
+                    onPressed: _bulkBusy ? null : _exitSelection,
+                  ),
+                  const SizedBox(width: 8),
+                  HIconButton(
+                    key: const ValueKey('inventoryBulkDeleteBtn'),
+                    icon: Icons.delete_outline_rounded,
+                    label: l10n.printingBulkDeleteAction(_selectedIds.length),
+                    onPressed: (_bulkBusy || _selectedIds.isEmpty)
+                        ? null
+                        : _confirmBulkDelete,
+                  ),
+                ],
+              )
+            : bar(),
         floatingActionButton: _selecting
             ? null
-            : FloatingActionButton(
-                heroTag: null,
-                tooltip: l10n.printingAddSpoolTooltip,
+            : HFab(
+                label: l10n.printingAddSpoolTooltip,
                 onPressed: () => context.push(Routes.printingCreate_),
-                child: const Icon(Icons.add),
               ),
         body: SafeArea(
           child: RefreshIndicator(
             onRefresh: notifier.refresh,
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final breakpoint = constraints.breakpoint;
-                final hPad = switch (breakpoint) {
-                  LayoutBreakpoint.compact => HoomiSpacing.md,
-                  LayoutBreakpoint.medium => HoomiSpacing.lg,
-                  LayoutBreakpoint.expanded => HoomiSpacing.xl,
-                };
+                final width = constraints.maxWidth;
+                // GlassScreen gutters: 16 on phones; 32+ centred on desktop.
+                final hPad = width >= 900
+                    ? math.max(32.0, (width - GlassScreen.maxContentWidth) / 2)
+                    : 16.0;
                 final totalAll = state.allSpools.length;
                 final totalActive = state.allSpools
                     .where((s) => !s.archived)
@@ -536,194 +591,60 @@ class _PrintingInventoryScreenState
 
                 return CustomScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   slivers: [
-                    SliverAppBar(
-                      floating: true,
-                      pinned: true,
-                      // Opaque: the theme app bar is transparent and list rows scroll
-                      // under this pinned bar.
-                      backgroundColor: Theme.of(
-                        context,
-                      ).scaffoldBackgroundColor,
-                      titleSpacing: HoomiSpacing.md,
-                      // While selecting, the bar shows the count instead of
-                      // squeezing the search field next to the bulk actions.
-                      leading: _selecting
-                          ? IconButton(
-                              tooltip: l10n.printingBulkDeleteCancel,
-                              icon: const Icon(Icons.close),
-                              onPressed: _bulkBusy ? null : _exitSelection,
-                            )
-                          : null,
-                      bottom: _bulkBusy
-                          ? const PreferredSize(
-                              preferredSize: Size.fromHeight(3),
-                              child: LinearProgressIndicator(minHeight: 3),
-                            )
-                          : null,
-                      title: _selecting
-                          ? Text(
-                              l10n.printingSelectedCount(_selectedIds.length),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            )
-                          : Row(
-                              children: [
-                                Expanded(
-                                  child: TextField(
-                                    controller: _searchController,
-                                    focusNode: _searchFocusNode,
-                                    onChanged: (value) {
-                                      setState(() {});
-                                      _onSearchChanged(value);
-                                    },
-                                    decoration: InputDecoration(
-                                      hintText:
-                                          l10n.printingInventorySearchHint,
-                                      prefixIcon: const Icon(Icons.search),
-                                      suffixIcon:
-                                          _searchFocusNode.hasFocus ||
-                                              _searchController.text.isNotEmpty
-                                          ? IconButton(
-                                              tooltip: l10n
-                                                  .printingCatalogSearchClear,
-                                              icon: const Icon(Icons.clear),
-                                              onPressed: () {
-                                                if (_searchController
-                                                    .text
-                                                    .isNotEmpty) {
-                                                  _searchController.clear();
-                                                  _onSearchChanged('');
-                                                } else {
-                                                  _searchFocusNode.unfocus();
-                                                }
-                                                setState(() {});
-                                              },
-                                            )
-                                          : null,
-                                      filled: true,
-                                      fillColor: colors.surfaceAlt,
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(
-                                          HoomiSpacing.radiusMd,
-                                        ),
-                                        borderSide: BorderSide.none,
-                                      ),
-                                      contentPadding:
-                                          const EdgeInsets.symmetric(
-                                            horizontal: HoomiSpacing.md,
-                                            vertical: HoomiSpacing.sm,
-                                          ),
-                                    ),
-                                  ),
-                                ),
-                                AnimatedSize(
-                                  duration: const Duration(milliseconds: 300),
-                                  curve: Curves.easeOutCubic,
-                                  child: _searchFocusNode.hasFocus
-                                      ? const SizedBox(width: 0)
-                                      : SingleChildScrollView(
-                                          scrollDirection: Axis.horizontal,
-                                          physics:
-                                              const NeverScrollableScrollPhysics(),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Stack(
-                                                alignment: Alignment.center,
-                                                children: [
-                                                  IconButton(
-                                                    icon: const Icon(
-                                                      Icons.tune_outlined,
-                                                    ),
-                                                    tooltip: l10n.filter,
-                                                    onPressed: () =>
-                                                        _showFilterSheet(
-                                                          context,
-                                                        ),
-                                                  ),
-                                                  if (activeFilterCount > 0)
-                                                    PositionedDirectional(
-                                                      top: 8,
-                                                      end: 8,
-                                                      child: Container(
-                                                        width: 16,
-                                                        height: 16,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                              color:
-                                                                  colors.accent,
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                            ),
-                                                        child: Center(
-                                                          child: Text(
-                                                            '$activeFilterCount',
-                                                            style: TextStyle(
-                                                              fontSize: 10,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700,
-                                                              color: colors
-                                                                  .accentInk,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                ],
-                                              ),
-                                              IconButton(
-                                                icon: const Icon(
-                                                  Icons.swap_vert,
-                                                ),
-                                                tooltip: l10n.sort,
-                                                onPressed: _showSortSheet,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                ),
-                              ],
-                            ),
-                      actions: _selecting
-                          ? [
-                              IconButton(
-                                key: const ValueKey('inventoryBulkDeleteBtn'),
-                                tooltip: l10n.printingBulkDeleteAction(
-                                  _selectedIds.length,
-                                ),
-                                icon: Icon(
-                                  Icons.delete_outline,
-                                  color: colors.danger,
-                                ),
-                                onPressed: (_bulkBusy || _selectedIds.isEmpty)
-                                    ? null
-                                    : _confirmBulkDelete,
+                    if (_bulkBusy)
+                      const SliverToBoxAdapter(
+                        child: LinearProgressIndicator(minHeight: 3),
+                      ),
+                    if (!_selecting)
+                      SliverPadding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          hPad,
+                          4,
+                          hPad,
+                          0,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: _SearchRow(
+                            controller: _searchController,
+                            focusNode: _searchFocusNode,
+                            hint: l10n.printingInventorySearchHint,
+                            clearLabel: l10n.printingCatalogSearchClear,
+                            onChanged: (value) {
+                              setState(() {});
+                              _onSearchChanged(value);
+                            },
+                            onClear: () {
+                              if (_searchController.text.isNotEmpty) {
+                                _searchController.clear();
+                                _onSearchChanged('');
+                              } else {
+                                _searchFocusNode.unfocus();
+                              }
+                              setState(() {});
+                            },
+                            trailing: [
+                              HIconButton(
+                                icon: Icons.tune_rounded,
+                                label: l10n.filter,
+                                size: 48,
+                                badgeCount: activeFilterCount > 0
+                                    ? activeFilterCount
+                                    : null,
+                                onPressed: () => _showFilterSheet(context),
                               ),
-                            ]
-                          : [
-                              if (_anyFilterActive)
-                                IconButton(
-                                  tooltip: l10n.printingInventoryClearFilters,
-                                  icon: const Icon(
-                                    Icons.filter_alt_off_outlined,
-                                  ),
-                                  onPressed: _clearFilters,
-                                ),
-                              if (_viewMode == PrintingViewMode.table)
-                                IconButton(
-                                  tooltip: AppLocalizations.of(
-                                    context,
-                                  )!.columns,
-                                  icon: const Icon(
-                                    Icons.view_column_outlined,
-                                    size: 18,
-                                  ),
-                                  onPressed: _showColumnsSheet,
-                                ),
+                              HIconButton(
+                                icon: Icons.swap_vert_rounded,
+                                label: l10n.sort,
+                                size: 48,
+                                onPressed: _showSortSheet,
+                              ),
                             ],
-                    ),
+                          ),
+                        ),
+                      ),
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.only(top: HoomiSpacing.sm),
@@ -744,10 +665,11 @@ class _PrintingInventoryScreenState
                                 icon: Icons.inventory_2_outlined,
                                 title: l10n.printingEmptyHeading,
                                 subtitle: l10n.printingEmptyBody,
-                                action: FilledButton(
+                                action: HButton(
+                                  icon: Icons.add_rounded,
+                                  label: l10n.printingEmptyCta,
                                   onPressed: () =>
                                       context.push(Routes.printingCreate_),
-                                  child: Text(l10n.printingEmptyCta),
                                 ),
                               ),
                             )
@@ -776,8 +698,8 @@ class _PrintingInventoryScreenState
                                                 ),
                                           ),
                                         ),
-                                      SectionHeader(
-                                        label: l10n.printingActiveSpoolsSection,
+                                      SecTitle(
+                                        title: l10n.printingActiveSpoolsSection,
                                       ),
                                       if (visibleActive.isEmpty)
                                         _InlineNote(
@@ -849,29 +771,100 @@ class _ViewToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return SegmentedButton<PrintingViewMode>(
-      segments: [
-        ButtonSegment(
+    return HoomiViewToggle<PrintingViewMode>(
+      options: [
+        HoomiViewOption(
           value: PrintingViewMode.list,
-          icon: const Icon(Icons.format_list_bulleted),
-          tooltip: l10n.printingCatalogViewList,
+          icon: Icons.format_list_bulleted,
+          label: l10n.printingCatalogViewList,
         ),
-        ButtonSegment(
+        HoomiViewOption(
           value: PrintingViewMode.grid,
-          icon: const Icon(Icons.grid_view_outlined),
-          tooltip: l10n.printingCatalogViewGrid,
+          icon: Icons.grid_view_outlined,
+          label: l10n.printingCatalogViewGrid,
         ),
-        ButtonSegment(
+        HoomiViewOption(
           value: PrintingViewMode.table,
-          icon: const Icon(Icons.table_chart_outlined),
-          tooltip: l10n.printingCatalogViewTable,
+          icon: Icons.table_chart_outlined,
+          label: l10n.printingCatalogViewTable,
         ),
       ],
-      selected: {viewMode},
-      onSelectionChanged: (s) => onChanged(s.first),
-      showSelectedIcon: false,
-      expandedInsets: EdgeInsets.zero,
-      style: const ButtonStyle(visualDensity: VisualDensity.compact),
+      selected: viewMode,
+      showLabels: false,
+      onChanged: onChanged,
+    );
+  }
+}
+
+/// Search pill in the `HField` look; a plain [TextField] so the focus node
+/// and clear button keep working.
+class _SearchRow extends StatelessWidget {
+  const _SearchRow({
+    required this.controller,
+    required this.focusNode,
+    required this.hint,
+    required this.clearLabel,
+    required this.onChanged,
+    required this.onClear,
+    required this.trailing,
+  });
+
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final String hint;
+  final String clearLabel;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onClear;
+  final List<Widget> trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final showClear = focusNode.hasFocus || controller.text.isNotEmpty;
+    return Row(
+      children: [
+        Expanded(
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 52),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 4, 0),
+            decoration: BoxDecoration(
+              color: g.field,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: g.hair),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.search_rounded, size: 22, color: g.inkMuted),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextField(
+                    controller: controller,
+                    focusNode: focusNode,
+                    onChanged: onChanged,
+                    style: hText(context, 16, color: g.ink),
+                    decoration: InputDecoration(
+                      hintText: hint,
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      filled: false,
+                      isDense: true,
+                    ),
+                  ),
+                ),
+                if (showClear)
+                  HIconButton(
+                    icon: Icons.close_rounded,
+                    label: clearLabel,
+                    onPressed: onClear,
+                  ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 6),
+        ...trailing,
+      ],
     );
   }
 }

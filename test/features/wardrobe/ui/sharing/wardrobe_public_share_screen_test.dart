@@ -191,7 +191,7 @@ void main() {
       textScale: 2,
     );
     expect(tester.takeException(), isNull);
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.text('خزانة ملابس مشتركة'), findsOneWidget);
 
     await tester.tap(find.text('Scarf'));
     await tester.pumpAndSettle();

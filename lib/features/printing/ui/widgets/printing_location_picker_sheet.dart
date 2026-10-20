@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../locations/data/taxonomy_controller.dart';
@@ -50,8 +50,7 @@ class _PrintingLocationPickerSheetState
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(taxonomyControllerProvider);
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     if (!_hasExpandedInitial &&
         state.locationsStatus == TaxonomyLoadStatus.loaded &&
@@ -67,64 +66,59 @@ class _PrintingLocationPickerSheetState
       }
     }
 
+    final hasTree =
+        state.locationsStatus == TaxonomyLoadStatus.loaded &&
+        state.locationTree.isNotEmpty;
+    // Hosted in a bounded bottom sheet the list scrolls; hosted in an
+    // unbounded scroll view (glass sheet) it just takes its natural height.
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.printingLocationPickerTitle,
-                    style: textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final list = _buildList(context, l10n, state, g);
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 12, 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.printingLocationPickerTitle,
+                        style: hText(context, 18, weight: FontWeight.w800),
+                      ),
                     ),
-                  ),
+                    HIconButton(
+                      icon: Icons.close_rounded,
+                      label: MaterialLocalizations.of(
+                        context,
+                      ).closeButtonTooltip,
+                      // Closing without picking must keep the current
+                      // location; `pop()` with no value is the "unchanged"
+                      // signal.
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ],
                 ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  // Closing without picking must keep the current location;
-                  // `pop()` with no value is the "unchanged" signal.
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ],
-            ),
-          ),
-          if (state.locationsStatus == TaxonomyLoadStatus.loaded &&
-              state.locationTree.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-              child: TextField(
-                decoration: InputDecoration(
-                  hintText: l10n.search,
-                  prefixIcon: const Icon(Icons.search),
-                  isDense: true,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: HoomiSpacing.sm,
-                    horizontal: HoomiSpacing.md,
-                  ),
-                ),
-                onChanged: (val) => setState(() => _searchQuery = val.trim()),
               ),
-            ),
-          if (state.locationsStatus == TaxonomyLoadStatus.loaded &&
-              state.locationTree.isNotEmpty)
-            const SizedBox(height: HoomiSpacing.md),
-          const Divider(height: 1),
-          Flexible(child: _buildList(context, l10n, state, textTheme, colors)),
-        ],
+              if (hasTree) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: HField(
+                    icon: Icons.search_rounded,
+                    hint: l10n.search,
+                    onChanged: (val) =>
+                        setState(() => _searchQuery = val.trim()),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              Divider(height: 1, color: g.hair),
+              if (box.hasBoundedHeight) Flexible(child: list) else list,
+            ],
+          );
+        },
       ),
     );
   }
@@ -133,19 +127,15 @@ class _PrintingLocationPickerSheetState
     BuildContext context,
     AppLocalizations l10n,
     TaxonomyState state,
-    TextTheme textTheme,
-    HoomiColors colors,
+    HoomiGlass g,
   ) {
     if (state.locationsStatus == TaxonomyLoadStatus.loading) {
-      return const Padding(
-        padding: EdgeInsets.all(HoomiSpacing.lg),
-        child: LoadingView(),
-      );
+      return const Padding(padding: EdgeInsets.all(24), child: LoadingView());
     }
     if (state.locationsStatus == TaxonomyLoadStatus.failure ||
         state.locationTree.isEmpty) {
       return Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        padding: const EdgeInsets.all(24),
         child: EmptyStateView(
           icon: Icons.location_off_outlined,
           title: l10n.printingLocationPickerEmpty,
@@ -190,21 +180,20 @@ class _PrintingLocationPickerSheetState
 
     return ListView(
       shrinkWrap: true,
+      padding: const EdgeInsets.symmetric(vertical: 8),
       children: [
         if (_searchQuery.isEmpty)
           _ClearTile(
             label: l10n.printingLocationPickerClear,
             selected: widget.selectedLocationId == null,
-            colors: colors,
-            textTheme: textTheme,
+            glass: g,
             onTap: () => Navigator.of(context).pop(kPrintingLocationCleared),
           ),
         for (final node in renderList)
           _LocationNodeRow(
             node: node,
             selected: node.location.id == widget.selectedLocationId,
-            colors: colors,
-            textTheme: textTheme,
+            glass: g,
             onTap: () => Navigator.of(context).pop(node.location.id),
             onToggleExpand: () {
               setState(() {
@@ -218,7 +207,7 @@ class _PrintingLocationPickerSheetState
           ),
         if (renderList.isEmpty && _searchQuery.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.lg),
+            padding: const EdgeInsets.all(24),
             child: EmptyStateView(
               icon: Icons.search_off,
               title: l10n.noResults,
@@ -246,49 +235,46 @@ class _RenderNode {
   });
 }
 
-class _ClearTile extends StatelessWidget {
-  const _ClearTile({
-    required this.label,
-    required this.selected,
-    required this.colors,
-    required this.textTheme,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final HoomiColors colors;
-  final TextTheme textTheme;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
+/// Selectable row body shared by the clear tile and location rows.
+Widget _pickRow(
+  HoomiGlass g, {
+  required bool selected,
+  required EdgeInsetsGeometry padding,
+  required List<Widget> leading,
+  required String label,
+  required VoidCallback onTap,
+}) {
+  return Builder(
+    builder: (context) => InkWell(
       onTap: onTap,
       child: Container(
-        color: selected
-            ? colors.primary.withValues(alpha: 0.1)
-            : Colors.transparent,
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.sm,
+        constraints: const BoxConstraints(minHeight: 48),
+        margin: const EdgeInsets.symmetric(horizontal: 8),
+        decoration: BoxDecoration(
+          color: selected ? g.accentSoft : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
         ),
+        padding: padding,
         child: Row(
           children: [
-            const SizedBox(width: _kExpanderWidth + HoomiSpacing.sm),
+            ...leading,
             Icon(
-              selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: selected ? colors.primary : colors.inkMuted,
+              selected
+                  ? Icons.radio_button_checked_rounded
+                  : Icons.radio_button_off_rounded,
+              color: selected ? g.accentText : g.inkMuted,
             ),
-            const SizedBox(width: HoomiSpacing.md),
+            const SizedBox(width: 12),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+                padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
                   label,
-                  style: textTheme.bodyLarge?.copyWith(
-                    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                    color: selected ? colors.primary : colors.ink,
+                  style: hText(
+                    context,
+                    16,
+                    weight: selected ? FontWeight.w800 : FontWeight.w600,
+                    color: selected ? g.accentText : g.ink,
                   ),
                 ),
               ),
@@ -296,80 +282,82 @@ class _ClearTile extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
+
+class _ClearTile extends StatelessWidget {
+  const _ClearTile({
+    required this.label,
+    required this.selected,
+    required this.glass,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final HoomiGlass glass;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => _pickRow(
+    glass,
+    selected: selected,
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    leading: const [SizedBox(width: _kExpanderWidth + 8)],
+    label: label,
+    onTap: onTap,
+  );
 }
 
 class _LocationNodeRow extends StatelessWidget {
   const _LocationNodeRow({
     required this.node,
     required this.selected,
-    required this.colors,
-    required this.textTheme,
+    required this.glass,
     required this.onTap,
     required this.onToggleExpand,
   });
 
   final _RenderNode node;
   final bool selected;
-  final HoomiColors colors;
-  final TextTheme textTheme;
+  final HoomiGlass glass;
   final VoidCallback onTap;
   final VoidCallback onToggleExpand;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        color: selected
-            ? colors.primary.withValues(alpha: 0.1)
-            : Colors.transparent,
-        padding: EdgeInsetsDirectional.only(
-          start: HoomiSpacing.md + (node.depth * 24.0),
-          end: HoomiSpacing.md,
-          top: HoomiSpacing.xs,
-          bottom: HoomiSpacing.xs,
-        ),
-        child: Row(
-          children: [
-            if (node.hasChildren)
-              IconButton(
-                icon: Icon(
-                  // chevron_right mirrors in RTL; keyboard_arrow_right doesn't.
-                  node.isExpanded
-                      ? Icons.keyboard_arrow_down
-                      : Icons.chevron_right,
-                  color: colors.inkMuted,
-                ),
-                tooltip: node.isExpanded
-                    ? MaterialLocalizations.of(context).expandedIconTapHint
-                    : MaterialLocalizations.of(context).collapsedIconTapHint,
-                onPressed: onToggleExpand,
-              )
-            else
-              const SizedBox(width: _kExpanderWidth),
-            const SizedBox(width: HoomiSpacing.sm),
-            Icon(
-              selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: selected ? colors.primary : colors.inkMuted,
-            ),
-            const SizedBox(width: HoomiSpacing.md),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-                child: Text(
-                  node.location.name,
-                  style: textTheme.bodyLarge?.copyWith(
-                    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                    color: selected ? colors.primary : colors.ink,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+    final mat = MaterialLocalizations.of(context);
+    return _pickRow(
+      glass,
+      selected: selected,
+      padding: EdgeInsetsDirectional.only(
+        start: 8 + node.depth * 24.0,
+        end: 8,
+        top: 2,
+        bottom: 2,
       ),
+      leading: [
+        if (node.hasChildren)
+          IconButton(
+            icon: Icon(
+              // chevron_right mirrors in RTL; keyboard_arrow_right doesn't.
+              node.isExpanded
+                  ? Icons.keyboard_arrow_down_rounded
+                  : Icons.chevron_right_rounded,
+              color: glass.inkMuted,
+            ),
+            tooltip: node.isExpanded
+                ? mat.expandedIconTapHint
+                : mat.collapsedIconTapHint,
+            onPressed: onToggleExpand,
+          )
+        else
+          const SizedBox(width: _kExpanderWidth),
+        const SizedBox(width: 8),
+      ],
+      label: node.location.name,
+      onTap: onTap,
     );
   }
 }

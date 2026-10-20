@@ -1,285 +1,55 @@
 // Building blocks of the Wardrobe home screen (`wardrobe_home_screen.dart`):
-// the overview card, the module's quick-action grid (the one place every
-// Wardrobe destination is linked from), the unknown-location banner, and the
-// search/filter/sort toolbar. Split out so the screen file only holds the
-// stateful list/selection logic.
+// the read-only notice, the unknown-location banner, the search/filter/sort
+// toolbar and the Outfits segment. Split out so the screen file only holds
+// the stateful list/selection logic. Glass redesign: `hoomi-screens3.jsx:232`.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/hoomi_card.dart';
-import '../../../../core/widgets/quick_action_card.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../controllers/wardrobe_dashboard_controller.dart';
 import '../../controllers/wardrobe_items_controller.dart';
+import '../../controllers/wardrobe_looks_controller.dart';
 import '../../controllers/wardrobe_unknown_locations_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../items/wardrobe_item_format.dart';
 import '../items/widgets/wardrobe_unknown_locations_sheet.dart';
+import '../home/wardrobe_home_today.dart';
+import '../looks/wardrobe_planning_labels.dart';
 
-/// Overview card: item count (live from the item list once it has loaded,
-/// so it follows creates/deletes) and today's worn count.
-class WardrobeHomeStatusCard extends ConsumerWidget {
-  const WardrobeHomeStatusCard({super.key});
+/// Wardrobe module hue (`HoomiModule.wardrobe`).
+const double _hue = 335;
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final canManage = ref.watch(
-      wardrobeCapabilitiesProvider.select((c) => c.canManageItems),
-    );
-    final dashboard = ref.watch(wardrobeDashboardControllerProvider);
-    final listCount = ref.watch(
-      wardrobeItemsControllerProvider.select(
-        (s) =>
-            s.status == WardrobeItemsStatus.loaded ||
-                s.status == WardrobeItemsStatus.empty
-            ? s.items.length
-            : null,
-      ),
-    );
-    final dashboardLoaded = dashboard.status == WardrobeDashboardStatus.loaded;
-    final itemCount =
-        listCount ?? (dashboardLoaded ? dashboard.itemCount : null);
-
-    final Widget stats;
-    if (itemCount == null &&
-        dashboard.status == WardrobeDashboardStatus.failure) {
-      stats = Text(
-        l10n.wardrobeDashboardLoadError,
-        style: theme.textTheme.bodyMedium?.copyWith(color: colors.danger),
-      );
-    } else if (itemCount == null) {
-      stats = Semantics(
-        label: l10n.wardrobeHomeLoadingItems,
-        child: const SizedBox.square(
-          dimension: 20,
-          child: CircularProgressIndicator(strokeWidth: 2),
-        ),
-      );
-    } else if (itemCount == 0) {
-      // The empty state below already says there are no items.
-      stats = const SizedBox.shrink();
-    } else {
-      stats = Wrap(
-        spacing: HoomiSpacing.sm,
-        runSpacing: HoomiSpacing.xs,
-        children: [
-          _StatPill(
-            icon: Icons.checkroom_outlined,
-            label: l10n.wardrobeHomeItemCount(itemCount),
-          ),
-          if (dashboardLoaded)
-            _StatPill(
-              icon: Icons.today_outlined,
-              label: l10n.wardrobeTodayWornCountLabel(dashboard.todayWornCount),
-            ),
-        ],
-      );
-    }
-
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.checkroom_outlined, color: colors.accent, size: 32),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(
-                child: Text(
-                  l10n.wardrobeHomeStatusHeading,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            l10n.wardrobeHomeSubtitle,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          stats,
-          if (!canManage) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.sm),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.visibility_outlined,
-                      size: 18,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        l10n.wardrobeReadOnlyNotice,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _StatPill extends StatelessWidget {
-  const _StatPill({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
+/// Members see the list read-only.
+class WardrobeReadOnlyNotice extends StatelessWidget {
+  const WardrobeReadOnlyNotice({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.xs,
-        ),
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: GlassCard(
+        padding: const EdgeInsets.all(12),
+        flat: true,
         child: Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: theme.colorScheme.onSurfaceVariant),
-            const SizedBox(width: HoomiSpacing.xs),
-            Flexible(
+            Icon(Icons.visibility_outlined, size: 20, color: g.inkSoft),
+            const SizedBox(width: 10),
+            Expanded(
               child: Text(
-                label,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                AppLocalizations.of(context)!.wardrobeReadOnlyNotice,
+                style: hText(context, 13.5, color: g.inkSoft),
               ),
             ),
           ],
         ),
       ),
-    );
-  }
-}
-
-/// The module's destinations. Adding an item lives on the FAB / empty state;
-/// care search, import/export, shared links and settings live in the app
-/// bar's tools menu.
-class WardrobeHomeQuickActions extends ConsumerWidget {
-  const WardrobeHomeQuickActions({super.key});
-
-  /// Narrowest a quick-action tile gets before the grid drops a column.
-  static const double _minTileWidth = 104;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    // The AI area is owner-only (WR52).
-    final canManageAI = ref.watch(wardrobeCapabilitiesProvider).canManageAI;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final actions = <({IconData icon, String label, Color color, String path})>[
-      (
-        icon: Icons.today_outlined,
-        label: l10n.wardrobeTodayAction,
-        color: colors.info,
-        path: Routes.wardrobeToday_,
-      ),
-      (
-        icon: Icons.style_outlined,
-        label: l10n.wardrobeLooksAction,
-        color: colors.success,
-        path: Routes.wardrobeLooks_,
-      ),
-      (
-        icon: Icons.calendar_month_outlined,
-        label: l10n.wardrobeCalendarAction,
-        color: colors.warning,
-        path: Routes.wardrobeCalendar_,
-      ),
-      (
-        icon: Icons.swap_horiz_outlined,
-        label: l10n.wardrobeLendingAction,
-        color: colors.accent,
-        path: Routes.wardrobeLending_,
-      ),
-      (
-        icon: Icons.luggage_outlined,
-        label: l10n.wardrobeTripsAction,
-        color: colors.primary,
-        path: Routes.wardrobeTrips_,
-      ),
-      (
-        icon: Icons.favorite_border_rounded,
-        label: l10n.wardrobeWishlistAction,
-        color: colors.danger,
-        path: Routes.wardrobeWishlist_,
-      ),
-      (
-        icon: Icons.summarize_outlined,
-        label: l10n.wardrobeReportsAction,
-        color: colors.info,
-        path: Routes.wardrobeReports_,
-      ),
-      if (canManageAI)
-        (
-          icon: Icons.auto_awesome_outlined,
-          label: l10n.wardrobeAiTitle,
-          color: colors.success,
-          path: Routes.wardrobeAi_,
-        ),
-    ];
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const spacing = HoomiSpacing.md;
-        final fit =
-            ((constraints.maxWidth + spacing) / (_minTileWidth + spacing))
-                .floor();
-        final columns = fit.clamp(3, actions.length);
-        final itemWidth =
-            (constraints.maxWidth - spacing * (columns - 1)) / columns;
-
-        return Wrap(
-          spacing: spacing,
-          runSpacing: spacing,
-          children: [
-            for (final action in actions)
-              SizedBox(
-                width: itemWidth,
-                child: QuickActionCard(
-                  icon: action.icon,
-                  label: action.label,
-                  color: action.color,
-                  onTap: () => context.push(action.path),
-                ),
-              ),
-          ],
-        );
-      },
     );
   }
 }
@@ -291,47 +61,30 @@ class WardrobeUnknownLocationBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final count = ref.watch(wardrobeUnknownLocationCountProvider).valueOrNull;
     if (count == null || count <= 0) return const SizedBox.shrink();
 
     return Padding(
-      padding: const EdgeInsets.only(top: HoomiSpacing.lg),
+      padding: const EdgeInsets.only(top: 16),
       child: Semantics(
         button: true,
-        child: HoomiCard(
+        child: GlassCard(
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 10, 4),
           onTap: () => showWardrobeUnknownLocationsSheet(context, ref),
-          child: Row(
-            children: [
-              Icon(Icons.wrong_location_outlined, color: colors.warning),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.wardrobeHomeUnknownCount(count),
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.wardrobeUnknownLocationBannerBody,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
+          child: HRow(
+            leading: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: g.warn.bg,
+                borderRadius: BorderRadius.circular(12),
               ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Icon(
-                Icons.chevron_right,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ],
+              child: Icon(Icons.wrong_location_outlined, color: g.warn.fg),
+            ),
+            title: Text(l10n.wardrobeHomeUnknownCount(count)),
+            subtitle: Text(l10n.wardrobeUnknownLocationBannerBody),
+            trailing: Icon(Icons.chevron_right, color: g.inkMuted),
           ),
         ),
       ),
@@ -373,6 +126,7 @@ class WardrobeItemsToolbar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     final controller = ref.read(wardrobeItemsControllerProvider.notifier);
     final itemsState = ref.watch(wardrobeItemsControllerProvider);
     final appliedViewId = itemsState.appliedSavedViewId;
@@ -386,47 +140,53 @@ class WardrobeItemsToolbar extends ConsumerWidget {
       }
     }
 
+    Widget typeChip(String? type) {
+      final selected = itemsState.typeFilter == type;
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: 8),
+        child: HChip(
+          label: type == null
+              ? l10n.wardrobeFilterAllTypes
+              : wardrobeTypeLabel(l10n, type),
+          selected: selected,
+          onTap: () =>
+              controller.setTypeFilter(type == null || selected ? null : type),
+        ),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
-          controller: searchController,
-          textInputAction: TextInputAction.search,
-          decoration: InputDecoration(
-            labelText: l10n.wardrobeSearchLabel,
-            hintText: l10n.wardrobeHomeSearchHint,
-            prefixIcon: const Icon(Icons.search_outlined),
-            suffixIcon: searchController.text.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: l10n.wardrobeSearchClearTooltip,
-                    icon: const Icon(Icons.clear),
-                    onPressed: () {
-                      searchController.clear();
-                      controller.clearSearch();
-                    },
-                  ),
+        Semantics(
+          textField: true,
+          label: l10n.wardrobeSearchLabel,
+          child: HField(
+            controller: searchController,
+            icon: Icons.search_rounded,
+            hint: l10n.wardrobeHomeSearchHint,
+            onChanged: (q) => q.isEmpty
+                ? controller.clearSearch()
+                : controller.setSearchQuery(q),
           ),
-          onChanged: controller.setSearchQuery,
         ),
         // A pinned view already shows as the active chip in the bar above.
         if (appliedViewId != null && !appliedViewPinned) ...[
-          const SizedBox(height: HoomiSpacing.sm),
+          const SizedBox(height: 10),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: InputChip(
-              avatar: const Icon(Icons.bookmark_outline, size: 18),
-              label: Text(
-                l10n.wardrobeHomeAppliedView(appliedViewName ?? ''),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+            child: Tooltip(
+              message: l10n.wardrobeSavedViewClearTooltip,
+              child: HChip(
+                icon: Icons.close_rounded,
+                label: l10n.wardrobeHomeAppliedView(appliedViewName ?? ''),
+                selected: true,
+                onTap: controller.clearAppliedSavedView,
               ),
-              deleteButtonTooltipMessage: l10n.wardrobeSavedViewClearTooltip,
-              onDeleted: controller.clearAppliedSavedView,
             ),
           ),
         ],
-        const SizedBox(height: HoomiSpacing.sm),
+        const SizedBox(height: 12),
         Row(
           children: [
             Expanded(
@@ -434,29 +194,15 @@ class WardrobeItemsToolbar extends ConsumerWidget {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    ChoiceChip(
-                      label: Text(l10n.wardrobeFilterAllTypes),
-                      selected: itemsState.typeFilter == null,
-                      onSelected: (_) => controller.setTypeFilter(null),
-                    ),
-                    for (final type in kWardrobeTypes) ...[
-                      const SizedBox(width: HoomiSpacing.sm),
-                      ChoiceChip(
-                        label: Text(wardrobeTypeLabel(l10n, type)),
-                        selected: itemsState.typeFilter == type,
-                        onSelected: (_) => controller.setTypeFilter(
-                          itemsState.typeFilter == type ? null : type,
-                        ),
-                      ),
-                    ],
+                    typeChip(null),
+                    for (final type in kWardrobeTypes) typeChip(type),
                   ],
                 ),
               ),
             ),
-            const SizedBox(width: HoomiSpacing.xs),
             PopupMenuButton<WardrobeItemsSort>(
               tooltip: l10n.wardrobeHomeSortTooltip,
-              icon: const Icon(Icons.sort),
+              icon: Icon(Icons.sort_rounded, color: g.ink),
               // Text search is sorted server-side; a saved view keeps the
               // order stored in its own spec.
               enabled: itemsState.appliedSavedViewId == null,
@@ -482,8 +228,9 @@ class WardrobeItemsToolbar extends ConsumerWidget {
                   : l10n.wardrobeViewList,
               icon: Icon(
                 viewMode == WardrobeItemsViewMode.list
-                    ? Icons.grid_view_outlined
+                    ? Icons.grid_view_rounded
                     : Icons.view_agenda_outlined,
+                color: g.ink,
               ),
               onPressed: () => onViewModeChanged(
                 viewMode == WardrobeItemsViewMode.list
@@ -496,4 +243,97 @@ class WardrobeItemsToolbar extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// The Outfits segment: one row per look. The list API carries no item ids
+/// or wear dates per look, so rows show a style tile and the look's occasion
+/// and season instead of the design's piece tiles and "last worn" (D8).
+class WardrobeHomeOutfits extends ConsumerWidget {
+  const WardrobeHomeOutfits({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final state = ref.watch(wardrobeLooksControllerProvider);
+    final controller = ref.read(wardrobeLooksControllerProvider.notifier);
+
+    final Widget body;
+    if (state.looks.isEmpty &&
+        (state.status == WardrobeLooksListStatus.loading ||
+            state.status == WardrobeLooksListStatus.initial)) {
+      body = LoadingView(message: l10n.wardrobeLooksAction);
+    } else if (state.looks.isEmpty &&
+        state.status == WardrobeLooksListStatus.failure) {
+      body = ErrorView(
+        message: l10n.wardrobeLooksLoadError,
+        retryLabel: l10n.retry,
+        onRetry: controller.retry,
+      );
+    } else if (state.looks.isEmpty) {
+      body = EmptyStateView(
+        icon: Icons.style_outlined,
+        title: l10n.wardrobeLooksEmptyTitle,
+        subtitle: l10n.wardrobeLooksEmptyBody,
+        actionLabel: l10n.wardrobeLooksAction,
+        actionIcon: Icons.chevron_right,
+        onAction: () =>
+            pushFromWardrobeHome(context, ref, Routes.wardrobeLooks_),
+      );
+    } else {
+      body = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final look in state.looks)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: GlassCard(
+                padding: const EdgeInsetsDirectional.fromSTEB(12, 2, 10, 2),
+                onTap: look.id.isEmpty
+                    ? null
+                    : () => pushFromWardrobeHome(
+                        context,
+                        ref,
+                        Routes.wardrobeLookDetail_(id: look.id),
+                      ),
+                child: HRow(
+                  leading: const HThumb(icon: Icons.style_rounded, hue: _hue),
+                  title: Text(
+                    look.name?.trim().isNotEmpty == true
+                        ? look.name!
+                        : l10n.wardrobeLookUnnamed,
+                  ),
+                  subtitle: _lookMeta(l10n, look).isEmpty
+                      ? null
+                      : Text(
+                          _lookMeta(l10n, look),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                  trailing: Icon(Icons.chevron_right, color: g.inkMuted),
+                ),
+              ),
+            ),
+        ],
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(
+          title: l10n.wardrobeHomeOutfitsTab,
+          actionLabel: l10n.wardrobeHomeAllOutfits,
+          onAction: () =>
+              pushFromWardrobeHome(context, ref, Routes.wardrobeLooks_),
+        ),
+        body,
+      ],
+    );
+  }
+
+  static String _lookMeta(AppLocalizations l10n, WardrobeLookSummary look) => [
+    if (look.occasion != null) wardrobeOccasionLabel(l10n, look.occasion!),
+    if (look.season != null) wardrobeSeasonLabel(l10n, look.season!),
+  ].join(' · ');
 }

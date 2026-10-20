@@ -190,10 +190,7 @@ void main() {
     expect(tester.takeException(), isNull);
 
     final l10n = await AppLocalizations.delegate.load(const Locale('ar'));
-    final submit = find.widgetWithText(
-      FilledButton,
-      l10n.wardrobeCareSearchSubmitAction,
-    );
+    final submit = find.text(l10n.wardrobeCareSearchSubmitAction);
     await tester.ensureVisible(submit);
     await tester.pumpAndSettle();
     await tester.tap(submit);

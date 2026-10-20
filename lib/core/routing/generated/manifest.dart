@@ -517,6 +517,8 @@ class Routes {
   static const String notificationsPreferences_ = '/notifications/preferences';
   static const maintenance = RouteRef('/maintenance', []);
   static const String maintenance_ = '/maintenance';
+  static const maintenanceDetail = RouteRef('/maintenance/:id', <String>['id']);
+  static String maintenanceDetail_({required String id}) => '/maintenance/$id';
   static const templatesRoot = RouteRef('/templates', []);
   static const String templatesRoot_ = '/templates';
   static const templateDetail = RouteRef('/templates/:id', <String>['id']);
@@ -2770,6 +2772,20 @@ final routeManifest = <RouteSpec>[
     premium: false,
     parent: null,
     params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'maintenanceDetail',
+    path: '/maintenance/:id',
+    module: 'maintenance',
+    screenFactory: (c, s) => screenFactories['maintenanceDetail']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'maintenance',
+    params: <String>['id'],
     redirectTo: null,
   ),
   RouteSpec(

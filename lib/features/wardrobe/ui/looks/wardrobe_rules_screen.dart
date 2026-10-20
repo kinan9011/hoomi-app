@@ -18,14 +18,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_picker_providers.dart';
 import '../../controllers/wardrobe_rules_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
@@ -81,11 +83,12 @@ class WardrobeRulesScreen extends ConsumerWidget {
     WardrobeRule? existing,
   }) async {
     final l10n = AppLocalizations.of(context)!;
-    final request = await showModalBottomSheet<WardrobeRuleWriteRequest>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
+    final request = await showGlassSheet<WardrobeRuleWriteRequest>(
+      context,
+      title: existing == null
+          ? l10n.wardrobeRuleCreateAction
+          : l10n.wardrobeRuleEditAction,
+      tall: true,
       builder: (_) => _RuleFormSheet(existing: existing),
     );
     if (request == null || !context.mounted) return;
@@ -106,7 +109,6 @@ class WardrobeRulesScreen extends ConsumerWidget {
     WardrobeRule rule,
   ) async {
     final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
     await showModalBottomSheet<void>(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -124,17 +126,12 @@ class WardrobeRulesScreen extends ConsumerWidget {
           final ok = await ref
               .read(wardrobeRulesControllerProvider.notifier)
               .deleteRule(rule.id);
-          messenger
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(
-                  ok
-                      ? l10n.wardrobeRuleDeleteSuccess
-                      : l10n.wardrobeRuleDeleteError,
-                ),
-              ),
-            );
+          if (!context.mounted) return;
+          showHToast(
+            context,
+            ok ? l10n.wardrobeRuleDeleteSuccess : l10n.wardrobeRuleDeleteError,
+            icon: ok ? Icons.check_circle_rounded : Icons.error_outline_rounded,
+          );
         },
       ),
     );
@@ -153,11 +150,8 @@ class WardrobeRulesScreen extends ConsumerWidget {
     if (!ok && context.mounted) _snack(context, l10n.wardrobeRuleSaveError);
   }
 
-  static void _snack(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
+  static void _snack(BuildContext context, String message) =>
+      showHToast(context, message);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -168,81 +162,69 @@ class WardrobeRulesScreen extends ConsumerWidget {
     final itemsById = ref.watch(wardrobeItemsByIdProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wardrobeRulesAction)),
+      backgroundColor: Colors.transparent,
       floatingActionButton:
           canManage && state.status == WardrobeRulesListStatus.loaded
-          ? FloatingActionButton.extended(
+          ? HFab(
+              label: l10n.wardrobeRuleCreateAction,
               onPressed: () => _openForm(context, ref),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.wardrobeRuleCreateAction),
             )
           : null,
-      body: RefreshIndicator(
+      body: GlassScreen(
+        top: shellTopBar(context),
         onRefresh: controller.refresh,
-        child: switch (state.status) {
-          WardrobeRulesListStatus.initial ||
-          WardrobeRulesListStatus.loading => LoadingView(
-            message: l10n.wardrobeRulesAction,
-            semanticsLabel: l10n.wardrobeRulesAction,
+        children: [
+          BigTitle(
+            title: l10n.wardrobeRulesAction,
+            subtitle: l10n.wardrobeLookRulesHint,
+            module: HoomiModule.wardrobe,
           ),
-          WardrobeRulesListStatus.failure => ErrorView(
-            message: l10n.wardrobeRulesLoadError,
-            retryLabel: l10n.retry,
-            onRetry: controller.retry,
-          ),
-          WardrobeRulesListStatus.empty => LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: Center(
-                  child: EmptyStateView(
-                    icon: Icons.rule_outlined,
-                    title: l10n.wardrobeRulesEmptyTitle,
-                    subtitle: l10n.wardrobeRulesEmptyBody,
-                    action: canManage
-                        ? FilledButton.icon(
-                            onPressed: () => _openForm(context, ref),
-                            icon: const Icon(Icons.add),
-                            label: Text(l10n.wardrobeRuleCreateAction),
-                          )
-                        : null,
-                  ),
+          ...switch (state.status) {
+            WardrobeRulesListStatus.initial ||
+            WardrobeRulesListStatus.loading => [
+              SizedBox(
+                height: 320,
+                child: LoadingView(
+                  message: l10n.wardrobeRulesAction,
+                  semanticsLabel: l10n.wardrobeRulesAction,
                 ),
               ),
-            ),
-          ),
-          WardrobeRulesListStatus.loaded => Align(
-            alignment: AlignmentDirectional.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 720),
-              child: ListView.separated(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md + 72,
-                ),
-                itemCount: state.rules.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: HoomiSpacing.sm),
-                itemBuilder: (context, index) {
-                  final rule = state.rules[index];
-                  return _RuleCard(
-                    rule: rule,
-                    itemsById: itemsById,
-                    canManage: canManage,
-                    isBusy: state.pendingDeleteIds.contains(rule.id),
-                    onEdit: () => _openForm(context, ref, existing: rule),
-                    onDelete: () => _confirmDelete(context, ref, rule),
-                    onToggle: (value) => _toggle(context, ref, rule, value),
-                  );
-                },
+            ],
+            WardrobeRulesListStatus.failure => [
+              ErrorView(
+                message: l10n.wardrobeRulesLoadError,
+                retryLabel: l10n.retry,
+                onRetry: controller.retry,
               ),
-            ),
-          ),
-        },
+            ],
+            WardrobeRulesListStatus.empty => [
+              EmptyStateView(
+                icon: Icons.rule_rounded,
+                title: l10n.wardrobeRulesEmptyTitle,
+                subtitle: l10n.wardrobeRulesEmptyBody,
+                actionLabel: canManage ? l10n.wardrobeRuleCreateAction : null,
+                actionIcon: Icons.add_rounded,
+                onAction: canManage ? () => _openForm(context, ref) : null,
+              ),
+            ],
+            WardrobeRulesListStatus.loaded => [
+              for (final rule in state.rules) ...[
+                _RuleCard(
+                  rule: rule,
+                  itemsById: itemsById,
+                  canManage: canManage,
+                  isBusy: state.pendingDeleteIds.contains(rule.id),
+                  onEdit: () => _openForm(context, ref, existing: rule),
+                  onDelete: () => _confirmDelete(context, ref, rule),
+                  onToggle: (value) => _toggle(context, ref, rule, value),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+              ],
+              // Keeps the last card clear of the FAB.
+              if (canManage) const SizedBox(height: 72),
+            ],
+          },
+        ],
       ),
     );
   }
@@ -285,8 +267,7 @@ class _RuleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final isBlock = rule.severity == 'block';
     final summary = l10n.wardrobeRuleSummary(
       wardrobeRuleKindTitle(l10n, rule.kind),
@@ -298,8 +279,9 @@ class _RuleCard extends StatelessWidget {
           : _ruleValueLabel(l10n, rule.targetKind, rule.targetValue, itemsById),
     );
     final muted = !rule.enabled;
+    final tone = isBlock ? g.danger : g.warn;
 
-    return HoomiCard(
+    return GlassCard(
       onTap: canManage && !isBusy ? onEdit : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -307,32 +289,39 @@ class _RuleCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: 2),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: muted ? g.field : tone.bg,
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: Icon(
-                  isBlock ? Icons.block_outlined : Icons.info_outline,
-                  color: muted
-                      ? colors.inkSoft
-                      : (isBlock ? colors.danger : colors.warning),
+                  isBlock ? Icons.block_rounded : Icons.info_outline_rounded,
+                  size: 22,
+                  color: muted ? g.inkMuted : tone.fg,
                 ),
               ),
-              const SizedBox(width: HoomiSpacing.md),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       summary,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: muted ? colors.inkSoft : null,
+                      style: hText(
+                        context,
+                        15,
+                        weight: FontWeight.w800,
+                        color: muted ? g.inkSoft : g.ink,
                       ),
                     ),
                     if (rule.reason.isNotEmpty)
-                      Text(
-                        rule.reason,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(
+                          rule.reason,
+                          style: hText(context, 13.5, color: g.inkSoft),
                         ),
                       ),
                   ],
@@ -348,13 +337,13 @@ class _RuleCard extends StatelessWidget {
             alignment: WrapAlignment.spaceBetween,
             spacing: HoomiSpacing.sm,
             children: [
-              Chip(
-                visualDensity: VisualDensity.compact,
-                label: Text(
-                  muted
-                      ? l10n.wardrobeRuleDisabledBadge
-                      : wardrobeRuleSeverityLabel(l10n, rule.severity),
-                ),
+              HPill(
+                tone: muted
+                    ? HTone.info
+                    : (isBlock ? HTone.danger : HTone.warn),
+                label: muted
+                    ? l10n.wardrobeRuleDisabledBadge
+                    : wardrobeRuleSeverityLabel(l10n, rule.severity),
               ),
               if (isBusy)
                 const SizedBox.square(
@@ -370,13 +359,15 @@ class _RuleCard extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Semantics(
-                      label: l10n.wardrobeRuleEnableToggle(rule.reason),
-                      child: Switch(value: rule.enabled, onChanged: onToggle),
+                    HToggle(
+                      value: rule.enabled,
+                      onChanged: onToggle,
+                      semanticLabel: l10n.wardrobeRuleEnableToggle(rule.reason),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.delete_outline),
-                      tooltip: l10n.wardrobeRuleDeleteAction,
+                    const SizedBox(width: 8),
+                    HIconButton(
+                      icon: Icons.delete_outline_rounded,
+                      label: l10n.wardrobeRuleDeleteAction,
                       onPressed: onDelete,
                     ),
                   ],
@@ -553,18 +544,16 @@ class _RuleFormSheetState extends ConsumerState<_RuleFormSheet> {
             filled: false,
           ),
           child: Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
             children: [
               for (final occasion in kWardrobeLookOccasions)
                 if (occasion != 'any')
-                  FilterChip(
-                    label: Text(wardrobeOccasionLabel(l10n, occasion)),
+                  HChip(
+                    label: wardrobeOccasionLabel(l10n, occasion),
                     selected: _occasions.contains(occasion),
-                    onSelected: (selected) => setState(() {
-                      if (selected) {
-                        _occasions.add(occasion);
-                      } else {
+                    onTap: () => setState(() {
+                      if (!_occasions.add(occasion)) {
                         _occasions.remove(occasion);
                       }
                     }),
@@ -650,108 +639,101 @@ class _RuleFormSheetState extends ConsumerState<_RuleFormSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     final help = wardrobeRuleKindHelp(l10n, _kind);
-    return Padding(
-      padding: EdgeInsetsDirectional.only(
-        start: HoomiSpacing.lg,
-        end: HoomiSpacing.lg,
-        bottom: MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.lg,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    // The glass sheet frame supplies the title, scrolling and keyboard room.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _dropdown(
+          label: l10n.wardrobeRuleKindLabel,
+          value: _kind,
+          options: _kindOptions,
+          labelOf: (v) => wardrobeRuleKindTitle(l10n, v),
+          onChanged: _setKind,
+        ),
+        if (help != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: HoomiSpacing.xs),
+            child: Text(help, style: hText(context, 13, color: g.inkSoft)),
+          ),
+        const SizedBox(height: HoomiSpacing.md),
+        _dropdown(
+          label: l10n.wardrobeRuleSubjectKindLabel,
+          value: _subjectKind,
+          options: _subjectOptions,
+          labelOf: (v) => wardrobeRuleDimensionLabel(l10n, v),
+          onChanged: (v) => setState(() => _subjectKind = v),
+        ),
+        _valueField(l10n: l10n, subject: true, kind: _subjectKind),
+        const SizedBox(height: HoomiSpacing.md),
+        _dropdown(
+          label: l10n.wardrobeRuleTargetKindLabel,
+          value: _targetKind,
+          options: _targetOptions,
+          labelOf: (v) => wardrobeRuleDimensionLabel(l10n, v),
+          onChanged: (v) => setState(() => _targetKind = v),
+        ),
+        _valueField(l10n: l10n, subject: false, kind: _targetKind),
+        const SizedBox(height: HoomiSpacing.md),
+        _dropdown(
+          label: l10n.wardrobeRuleSeverityLabel,
+          value: _kSeverities.contains(_severity)
+              ? _severity
+              : _kSeverities.first,
+          options: _kSeverities,
+          labelOf: (v) => wardrobeRuleSeverityLabel(l10n, v),
+          onChanged: (v) => setState(() => _severity = v),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        TextField(
+          controller: _reasonController,
+          minLines: 1,
+          maxLines: 3,
+          textCapitalization: TextCapitalization.sentences,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(labelText: l10n.wardrobeRuleReasonLabel),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        Row(
           children: [
-            Semantics(
-              header: true,
+            Expanded(
               child: Text(
-                _existing == null
-                    ? l10n.wardrobeRuleCreateAction
-                    : l10n.wardrobeRuleEditAction,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                l10n.wardrobeRuleEnabledLabel,
+                style: hText(context, 15, weight: FontWeight.w700),
               ),
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            _dropdown(
-              label: l10n.wardrobeRuleKindLabel,
-              value: _kind,
-              options: _kindOptions,
-              labelOf: (v) => wardrobeRuleKindTitle(l10n, v),
-              onChanged: _setKind,
-            ),
-            if (help != null)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: HoomiSpacing.xs),
-                child: Text(help, style: Theme.of(context).textTheme.bodySmall),
-              ),
-            const SizedBox(height: HoomiSpacing.md),
-            _dropdown(
-              label: l10n.wardrobeRuleSubjectKindLabel,
-              value: _subjectKind,
-              options: _subjectOptions,
-              labelOf: (v) => wardrobeRuleDimensionLabel(l10n, v),
-              onChanged: (v) => setState(() => _subjectKind = v),
-            ),
-            _valueField(l10n: l10n, subject: true, kind: _subjectKind),
-            const SizedBox(height: HoomiSpacing.md),
-            _dropdown(
-              label: l10n.wardrobeRuleTargetKindLabel,
-              value: _targetKind,
-              options: _targetOptions,
-              labelOf: (v) => wardrobeRuleDimensionLabel(l10n, v),
-              onChanged: (v) => setState(() => _targetKind = v),
-            ),
-            _valueField(l10n: l10n, subject: false, kind: _targetKind),
-            const SizedBox(height: HoomiSpacing.md),
-            _dropdown(
-              label: l10n.wardrobeRuleSeverityLabel,
-              value: _kSeverities.contains(_severity)
-                  ? _severity
-                  : _kSeverities.first,
-              options: _kSeverities,
-              labelOf: (v) => wardrobeRuleSeverityLabel(l10n, v),
-              onChanged: (v) => setState(() => _severity = v),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _reasonController,
-              minLines: 1,
-              maxLines: 3,
-              textCapitalization: TextCapitalization.sentences,
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeRuleReasonLabel,
-              ),
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
+            const SizedBox(width: 12),
+            HToggle(
               value: _enabled,
               onChanged: (v) => setState(() => _enabled = v),
-              title: Text(l10n.wardrobeRuleEnabledLabel),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            FilledButton(
-              onPressed: _canSubmit
-                  ? () => Navigator.of(context).pop(
-                      WardrobeRuleWriteRequest(
-                        kind: _kind,
-                        subjectKind: _subjectKind,
-                        subjectValue: _subjectValue!,
-                        targetKind: _targetKind,
-                        targetValue: _targetValue!,
-                        severity: _severity,
-                        reason: _reasonController.text.trim(),
-                        enabled: _enabled,
-                      ),
-                    )
-                  : null,
-              child: Text(l10n.save),
+              semanticLabel: l10n.wardrobeRuleEnabledLabel,
             ),
           ],
         ),
-      ),
+        const SizedBox(height: HoomiSpacing.md),
+        HButton(
+          key: const ValueKey('wardrobeRuleFormSave'),
+          full: true,
+          icon: Icons.check_rounded,
+          label: l10n.save,
+          onPressed: _canSubmit
+              ? () => Navigator.of(context).pop(
+                  WardrobeRuleWriteRequest(
+                    kind: _kind,
+                    subjectKind: _subjectKind,
+                    subjectValue: _subjectValue!,
+                    targetKind: _targetKind,
+                    targetValue: _targetValue!,
+                    severity: _severity,
+                    reason: _reasonController.text.trim(),
+                    enabled: _enabled,
+                  ),
+                )
+              : null,
+        ),
+      ],
     );
   }
 }

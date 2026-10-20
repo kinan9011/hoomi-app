@@ -6,14 +6,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/appearance_notifier.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/printing_printers_controller.dart';
 import '../models/printing_models.dart';
 import 'printer_status_label.dart';
@@ -75,105 +74,78 @@ class _PrintingPrintersListScreenState
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(printingPrintersControllerProvider);
     final notifier = ref.read(printingPrintersControllerProvider.notifier);
-    final density = ref.watch(appearanceNotifierProvider).density;
-
-    if (state.status == PrintingPrintersStatus.loading &&
-        state.printers.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingPrintersTitle)),
-        body: SafeArea(
-          child: LoadingView(message: l10n.printingPrintersLoading),
-        ),
-      );
-    }
-
-    if (state.status == PrintingPrintersStatus.failure &&
-        state.printers.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingPrintersTitle)),
-        body: SafeArea(
-          child: ErrorView(
-            message: l10n.printingPrinterErrorState,
-            retryLabel: l10n.retry,
-            onRetry: notifier.refresh,
-          ),
-        ),
-      );
-    }
+    final printers = state.printers;
+    final loading =
+        state.status == PrintingPrintersStatus.loading && printers.isEmpty;
+    final failed =
+        state.status == PrintingPrintersStatus.failure && printers.isEmpty;
+    // The empty state carries its own create button.
+    final showFab = printers.isNotEmpty;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.printingPrintersTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.add_outlined),
-            tooltip: l10n.printingPrintersAddTooltip,
-            onPressed: () => _openCreateSheet(context),
+      backgroundColor: Colors.transparent,
+      floatingActionButton: showFab
+          ? HFab(
+              label: l10n.printingPrintersAddTooltip,
+              onPressed: () => _openCreateSheet(context),
+            )
+          : null,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: notifier.refresh,
+        children: [
+          BigTitle(
+            title: l10n.printingPrintersTitle,
+            subtitle: printers.isEmpty ? null : _subtitle(l10n, printers),
+            module: HoomiModule.printing,
           ),
+          if (loading)
+            SizedBox(
+              height: 320,
+              child: LoadingView(message: l10n.printingPrintersLoading),
+            )
+          else if (failed)
+            ErrorView(
+              message: l10n.printingPrinterErrorState,
+              retryLabel: l10n.retry,
+              onRetry: notifier.refresh,
+            )
+          else if (printers.isEmpty)
+            EmptyStateView(
+              icon: Icons.print_outlined,
+              title: l10n.printingPrintersEmptyHeading,
+              subtitle: l10n.printingPrintersEmptyBody,
+              actionLabel: l10n.printingPrintersEmptyCta,
+              actionIcon: Icons.add_rounded,
+              onAction: () => _openCreateSheet(context),
+            )
+          else
+            GlassList(
+              children: [
+                for (final printer in printers)
+                  _PrinterRow(
+                    printer: printer,
+                    onToggle: (value) =>
+                        _onToggle(context, ref, l10n, notifier, printer, value),
+                    onTap: () => context.push(
+                      Routes.printingPrinterDetail_(id: printer.id),
+                    ),
+                  ),
+              ],
+            ),
+          // Keeps the last row clear of the FAB.
+          if (showFab) const SizedBox(height: 72),
         ],
       ),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: notifier.refresh,
-          child: state.printers.isEmpty
-              ? _buildEmptyState(context, l10n)
-              : _buildList(
-                  context,
-                  ref,
-                  l10n,
-                  state.printers,
-                  notifier,
-                  density,
-                ),
-        ),
-      ),
     );
   }
 
-  Widget _buildEmptyState(BuildContext context, AppLocalizations l10n) {
-    return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
-        child: Center(
-          child: EmptyStateView(
-            icon: Icons.print_outlined,
-            title: l10n.printingPrintersEmptyHeading,
-            subtitle: l10n.printingPrintersEmptyBody,
-            action: FilledButton(
-              onPressed: () => _openCreateSheet(context),
-              child: Text(l10n.printingPrintersEmptyCta),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildList(
-    BuildContext context,
-    WidgetRef ref,
-    AppLocalizations l10n,
-    List<PrinterOut> printers,
-    PrintingPrintersController notifier,
-    HoomiDensity density,
-  ) {
-    return ListView.separated(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      itemCount: printers.length,
-      separatorBuilder: (context, index) => SizedBox(height: density.gap),
-      itemBuilder: (context, index) {
-        final printer = printers[index];
-        return _PrinterRow(
-          printer: printer,
-          onToggle: (value) =>
-              _onToggle(context, ref, l10n, notifier, printer, value),
-          onTap: () =>
-              context.push(Routes.printingPrinterDetail_(id: printer.id)),
-        );
-      },
-    );
+  String _subtitle(AppLocalizations l10n, List<PrinterOut> printers) {
+    final printing = printers.where((p) => p.status == 'printing').length;
+    final count = l10n.printingPrintersCount(printers.length);
+    return printing == 0
+        ? count
+        : '$count · ${l10n.printingPrintersPrintingCount(printing)}';
   }
 
   Future<void> _onToggle(
@@ -200,11 +172,6 @@ class _PrintingPrintersListScreenState
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
       builder: (_) => const PrintingPrinterFormSheet(),
     );
   }
@@ -232,69 +199,35 @@ class _PrinterRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final statusColor = printerStatusColor(printer.status, colors);
-    final statusLabel = localizedPrinterStatus(printer.status, l10n);
+    // The design's second line is the job on the bed. Finding it takes one
+    // jobs request per printer, so the list names the loaded spool, else the
+    // Moonraker address; the detail shows the running job.
+    final detail = printer.activeSpoolName.isNotEmpty
+        ? l10n.printingPrinterLoadedSpool(printer.activeSpoolName)
+        : (printer.moonrakerUrl.isEmpty ? '—' : printer.moonrakerUrl);
 
-    return HoomiCard(
-      onTap: onTap,
-      child: Row(
+    return HRow(
+      leading: HThumb(
+        icon: Icons.precision_manufacturing_outlined,
+        hue: HoomiModule.printing.hue,
+        size: 48,
+      ),
+      title: Text(printer.name.isEmpty ? '—' : printer.name),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.precision_manufacturing, color: colors.accent, size: 28),
-          const SizedBox(width: HoomiSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  printer.name.isEmpty ? '—' : printer.name,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  printer.moonrakerUrl.isEmpty ? '—' : printer.moonrakerUrl,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.sm,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: statusColor.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-                  ),
-                  child: Text(
-                    statusLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: statusColor,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Semantics(
-            label: l10n.printingPrinterToggleMonitoring,
-            child: Switch(value: printer.enabled, onChanged: onToggle),
-          ),
+          Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis),
+          const SizedBox(height: 6),
+          PrinterStatusPill(status: printer.status),
         ],
       ),
+      trailing: HToggle(
+        value: printer.enabled,
+        onChanged: onToggle,
+        semanticLabel: l10n.printingPrinterToggleMonitoring,
+      ),
+      onTap: onTap,
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_ai_repository.dart';
@@ -106,17 +107,14 @@ void main() {
     await pumpScreen(tester, canManageAI: false);
 
     expect(find.byType(TextField), findsNothing);
-    expect(find.widgetWithText(FilledButton, 'Save'), findsNothing);
-    expect(
-      find.widgetWithText(OutlinedButton, 'Test connection'),
-      findsNothing,
-    );
+    expect(find.widgetWithText(HButton, 'Save'), findsNothing);
+    expect(find.widgetWithText(HButton, 'Test connection'), findsNothing);
   });
 
   testWidgets('an owner sees an enabled Save button', (tester) async {
     await pumpScreen(tester, canManageAI: true);
 
-    expect(find.widgetWithText(FilledButton, 'Save'), findsOneWidget);
+    expect(find.widgetWithText(HButton, 'Save'), findsOneWidget);
   });
 
   testWidgets(
@@ -174,7 +172,7 @@ void main() {
     await tester.tap(find.byTooltip('Clear API key'));
     await tester.pumpAndSettle();
     expect(find.text('Remove the API key?'), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilledButton, 'Remove'));
+    await tester.tap(find.widgetWithText(HButton, 'Remove'));
     await tester.pumpAndSettle();
 
     final sent =
@@ -184,8 +182,11 @@ void main() {
     expect(sent.apiKey, isNull);
     expect(sent.providerEnabled, isFalse);
     expect(find.text('API key removed'), findsOneWidget);
-    final providerSwitch = tester.widget<SwitchListTile>(
-      find.widgetWithText(SwitchListTile, 'Provider enabled'),
+    final providerSwitch = tester.widget<HToggle>(
+      find.descendant(
+        of: find.widgetWithText(HRow, 'Provider enabled'),
+        matching: find.byType(HToggle),
+      ),
     );
     expect(providerSwitch.value, isFalse);
   });
@@ -208,7 +209,7 @@ void main() {
 
     await tester.enterText(fieldLabelled('Model'), '');
     await tester.enterText(fieldLabelled('Provider base URL'), 'ftp://x?y=1');
-    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.tap(find.widgetWithText(HButton, 'Save'));
     await tester.pumpAndSettle();
 
     expect(find.text('Enter a model to turn on the provider'), findsOneWidget);
@@ -227,17 +228,18 @@ void main() {
     ).thenThrow(const ServerException(message: 'boom'));
     await pumpScreen(tester, canManageAI: true);
 
-    await tester.tap(
-      find.widgetWithText(SwitchListTile, 'Suggestions enabled'),
-    );
+    await tester.tap(find.text('Suggestions enabled'));
     await tester.pumpAndSettle();
 
     expect(
       find.text("Couldn't change this setting. Try again."),
       findsOneWidget,
     );
-    final toggle = tester.widget<SwitchListTile>(
-      find.widgetWithText(SwitchListTile, 'Suggestions enabled'),
+    final toggle = tester.widget<HToggle>(
+      find.descendant(
+        of: find.widgetWithText(HRow, 'Suggestions enabled'),
+        matching: find.byType(HToggle),
+      ),
     );
     expect(toggle.value, isTrue);
   });
@@ -278,7 +280,7 @@ void main() {
       );
       await pumpScreen(tester, canManageAI: true);
 
-      await tester.tap(find.widgetWithText(OutlinedButton, 'Test connection'));
+      await tester.tap(find.widgetWithText(HButton, 'Test connection'));
       await tester.pumpAndSettle();
       expect(find.text('Connection ready'), findsOneWidget);
       // A model without display_name falls back to its id.

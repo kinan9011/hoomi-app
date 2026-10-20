@@ -12,13 +12,14 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_reports_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_planning_models.dart';
@@ -36,24 +37,8 @@ class WardrobeReportsScreen extends ConsumerStatefulWidget {
       _WardrobeReportsScreenState();
 }
 
-class _WardrobeReportsScreenState extends ConsumerState<WardrobeReportsScreen>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
-
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(
-      length: kWardrobeReportVerbs.length,
-      vsync: this,
-    );
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
+class _WardrobeReportsScreenState extends ConsumerState<WardrobeReportsScreen> {
+  String _verb = kWardrobeReportVerbs.first;
 
   String _verbLabel(AppLocalizations l10n, String verb) => switch (verb) {
     'keep' => l10n.wardrobeReportVerbKeep,
@@ -70,22 +55,41 @@ class _WardrobeReportsScreenState extends ConsumerState<WardrobeReportsScreen>
     final l10n = AppLocalizations.of(context)!;
     final canManage = ref.watch(wardrobeCapabilitiesProvider).canManageItems;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.wardrobeReportsAction),
-        bottom: TabBar(
-          controller: _tabController,
-          isScrollable: true,
-          tabs: [
-            for (final verb in kWardrobeReportVerbs)
-              Tab(text: _verbLabel(l10n, verb)),
-          ],
-        ),
-      ),
-      body: TabBarView(
-        controller: _tabController,
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: () async {
+          await ref
+              .read(wardrobeReportControllerProvider(_verb).notifier)
+              .refresh();
+          if (canManage) ref.invalidate(wardrobeStyleProfileProvider);
+        },
         children: [
-          for (final verb in kWardrobeReportVerbs)
-            _ReportTab(verb: verb, showStyleProfile: canManage),
+          BigTitle(
+            title: l10n.wardrobeReportsAction,
+            module: HoomiModule.wardrobe,
+          ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final verb in kWardrobeReportVerbs) ...[
+                  HChip(
+                    label: _verbLabel(l10n, verb),
+                    selected: verb == _verb,
+                    onTap: () => setState(() => _verb = verb),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          _ReportTab(
+            key: ValueKey(_verb),
+            verb: _verb,
+            showStyleProfile: canManage,
+          ),
         ],
       ),
     );
@@ -93,7 +97,11 @@ class _WardrobeReportsScreenState extends ConsumerState<WardrobeReportsScreen>
 }
 
 class _ReportTab extends ConsumerWidget {
-  const _ReportTab({required this.verb, required this.showStyleProfile});
+  const _ReportTab({
+    super.key,
+    required this.verb,
+    required this.showStyleProfile,
+  });
 
   final String verb;
 
@@ -103,30 +111,16 @@ class _ReportTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final provider = wardrobeReportControllerProvider(verb);
     final state = ref.watch(provider);
     final controller = ref.read(provider.notifier);
     final report = state.report;
 
-    final header = <Widget>[
-      if (showStyleProfile) ...[
-        const WardrobeStyleProfileCard(),
-        const SizedBox(height: HoomiSpacing.md),
-      ],
-      Text(
-        _verbDescription(l10n, verb),
-        style: theme.textTheme.bodyMedium?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
-      const SizedBox(height: HoomiSpacing.md),
-    ];
-
     final List<Widget> body = switch (state.status) {
       WardrobeReportStatus.initial || WardrobeReportStatus.loading => [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
+        SizedBox(
+          height: 240,
           child: LoadingView(semanticsLabel: l10n.wardrobeReportsAction),
         ),
       ],
@@ -140,7 +134,7 @@ class _ReportTab extends ConsumerWidget {
       WardrobeReportStatus.loaded => [
         if (report != null) ...[
           _CoverageCard(coverage: report.coverage),
-          const SizedBox(height: HoomiSpacing.md),
+          const SizedBox(height: 14),
         ],
         if (report == null || report.candidates.isEmpty)
           EmptyStateView(
@@ -149,38 +143,39 @@ class _ReportTab extends ConsumerWidget {
             subtitle: l10n.wardrobeReportsEmptyBody,
           )
         else
-          for (final candidate in report.candidates) ...[
-            _CandidateCard(
-              candidate: candidate,
-              onTap: isWardrobeReportGapCandidate(candidate)
-                  ? null
-                  : () => context.push(
-                      Routes.wardrobeItemDetail_(id: candidate.itemId),
-                    ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-          ],
+          GlassList(
+            children: [
+              for (final candidate in report.candidates)
+                _CandidateRow(
+                  candidate: candidate,
+                  onTap: isWardrobeReportGapCandidate(candidate)
+                      ? null
+                      : () => context.push(
+                          Routes.wardrobeItemDetail_(id: candidate.itemId),
+                        ),
+                ),
+            ],
+          ),
       ],
     };
 
-    return RefreshIndicator(
-      onRefresh: () async {
-        await controller.refresh();
-        if (showStyleProfile) ref.invalidate(wardrobeStyleProfileProvider);
-      },
-      child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        children: [
-          for (final child in [...header, ...body])
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
-                child: child,
-              ),
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (showStyleProfile) ...[
+          const WardrobeStyleProfileCard(),
+          const SizedBox(height: 14),
         ],
-      ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Text(
+            _verbDescription(l10n, verb),
+            style: hText(context, 14.5, color: g.inkSoft),
+          ),
+        ),
+        const SizedBox(height: 14),
+        ...body,
+      ],
     );
   }
 
@@ -289,18 +284,40 @@ class _CoverageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final number = NumberFormat.decimalPattern(locale);
+    final logged = coverage.loggedFraction.clamp(0, 1).toDouble();
 
-    return HoomiCard(
+    return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Hero figure: how much of the wardrobe has wear data.
+          Text(
+            NumberFormat.percentPattern(locale).format(logged),
+            style: hText(
+              context,
+              36,
+              weight: FontWeight.w800,
+              letterSpacing: -0.8,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            l10n.wardrobeReportsCoverageLoggedFraction,
+            style: hText(context, 13.5, color: g.inkSoft),
+          ),
+          const SizedBox(height: 10),
+          HBar(
+            value: logged,
+            hue: HoomiModule.wardrobe.hue,
+            semanticLabel: l10n.wardrobeReportsCoverageLoggedFraction,
+          ),
+          const SizedBox(height: 16),
           Wrap(
-            spacing: HoomiSpacing.lg,
-            runSpacing: HoomiSpacing.sm,
+            spacing: 24,
+            runSpacing: 12,
             children: [
               _Stat(
                 label: l10n.wardrobeReportsCoverageWornAtLeastOnce,
@@ -314,25 +331,19 @@ class _CoverageCard extends StatelessWidget {
                 label: l10n.wardrobeReportsCoverageWearsLast30Days,
                 value: number.format(coverage.wearsLast30Days),
               ),
-              _Stat(
-                label: l10n.wardrobeReportsCoverageLoggedFraction,
-                value: NumberFormat.percentPattern(
-                  locale,
-                ).format(coverage.loggedFraction.clamp(0, 1)),
-              ),
             ],
           ),
           if (coverage.stale) ...[
-            const SizedBox(height: HoomiSpacing.sm),
+            const SizedBox(height: 14),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.info_outline, size: 18, color: colors.warning),
-                const SizedBox(width: HoomiSpacing.xs),
+                Icon(Icons.info_outline, size: 18, color: g.warn.fg),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     l10n.wardrobeReportsCoverageStale,
-                    style: theme.textTheme.bodySmall,
+                    style: hText(context, 13.5),
                   ),
                 ),
               ],
@@ -352,28 +363,19 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          value,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        Text(
-          label,
-          style: theme.textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-        ),
+        Text(value, style: hText(context, 20, weight: FontWeight.w800)),
+        Text(label, style: hText(context, 13, color: g.inkSoft)),
       ],
     );
   }
 }
 
-class _CandidateCard extends StatelessWidget {
-  const _CandidateCard({required this.candidate, required this.onTap});
+class _CandidateRow extends StatelessWidget {
+  const _CandidateRow({required this.candidate, required this.onTap});
 
   final WardrobeReportCandidate candidate;
   final VoidCallback? onTap;
@@ -381,8 +383,7 @@ class _CandidateCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final isGap = isWardrobeReportGapCandidate(candidate);
     final costPerWear = candidate.costPerWearMinor;
@@ -404,48 +405,28 @@ class _CandidateCard extends StatelessWidget {
       ],
     ];
 
-    return HoomiCard(
+    return HRow(
       onTap: onTap,
-      child: Row(
+      leading: HThumb(
+        icon: isGap ? Icons.add_shopping_cart_rounded : Icons.checkroom_rounded,
+        hue: HoomiModule.wardrobe.hue,
+        size: 44,
+      ),
+      title: Text(wardrobeReportCandidateName(l10n, candidate)),
+      subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            isGap ? Icons.add_shopping_cart_outlined : Icons.checkroom_outlined,
-            color: colors.accent,
-          ),
-          const SizedBox(width: HoomiSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  wardrobeReportCandidateName(l10n, candidate),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  facts.join(' · '),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.inkSoft,
-                  ),
-                ),
-                if (reason.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    reason,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colors.inkSoft,
-                    ),
-                  ),
-                ],
-              ],
+          Text(facts.join(' · ')),
+          if (reason.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(reason),
             ),
-          ),
-          if (onTap != null) Icon(Icons.chevron_right, color: colors.inkMuted),
         ],
       ),
+      trailing: onTap != null
+          ? Icon(Icons.chevron_right, color: g.inkMuted)
+          : null,
     );
   }
 }

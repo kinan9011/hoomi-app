@@ -110,7 +110,7 @@ void main() {
       locale: kMatrixLocaleEn,
     );
 
-    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(kHoomiTapTargetGuideline));
   });
 
   testWidgets('CalendarScreen day cells are labeled for screen readers', (

@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart' show HButton, HToggle;
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_looks_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_picker_providers.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_capabilities_provider.dart';
@@ -159,10 +160,7 @@ void main() {
       final l10n = await _l10n(const Locale('en'));
 
       expect(find.text(l10n.wardrobeLooksEmptyTitle), findsOneWidget);
-      expect(
-        find.widgetWithText(FilledButton, l10n.wardrobeLookCreateAction),
-        findsOneWidget,
-      );
+      expect(find.text(l10n.wardrobeLookCreateAction), findsOneWidget);
     });
 
     testWidgets('320 px, Arabic RTL, 2x text: no overflow', (tester) async {
@@ -246,7 +244,8 @@ void main() {
 
       expect(find.text(l10n.wardrobeLookNotFoundTitle), findsOneWidget);
       expect(find.text(l10n.wardrobeLookBackToLooksAction), findsOneWidget);
-      expect(find.byType(AppBar), findsOneWidget);
+      // The glass top bar (with Back) replaced the Material AppBar.
+      expect(find.byTooltip(l10n.commonBack), findsOneWidget);
     });
 
     testWidgets('320 px, Arabic RTL, 2x text: no overflow', (tester) async {
@@ -362,7 +361,10 @@ void main() {
       final l10n = await _l10n(const Locale('en'));
 
       await tester.enterText(find.byType(TextField).first, 'Gala night');
-      await tester.tap(find.widgetWithText(FilledButton, l10n.save));
+      final save = find.byKey(const ValueKey('wardrobeLookFormSave'));
+      await tester.ensureVisible(save);
+      await tester.pumpAndSettle();
+      await tester.tap(save);
       await tester.pumpAndSettle();
 
       expect(find.text(l10n.wardrobeLookBlockedTitle), findsOneWidget);
@@ -422,7 +424,7 @@ void main() {
       );
       expect(find.text(l10n.wardrobeRuleDisabledBadge), findsOneWidget);
       expect(find.textContaining('item-2'), findsNothing);
-      final toggle = tester.widget<Switch>(find.byType(Switch));
+      final toggle = tester.widget<HToggle>(find.byType(HToggle));
       expect(toggle.value, isFalse);
     });
 
@@ -443,8 +445,8 @@ void main() {
       // Only the reason is free text.
       expect(find.byType(TextField), findsOneWidget);
       // Save stays disabled until both items and a reason are set.
-      final save = tester.widget<FilledButton>(
-        find.widgetWithText(FilledButton, l10n.save),
+      final save = tester.widget<HButton>(
+        find.byKey(const ValueKey('wardrobeRuleFormSave')),
       );
       expect(save.onPressed, isNull);
     });

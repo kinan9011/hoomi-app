@@ -6,21 +6,22 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Shows the sheet and returns `true` only if the user explicitly taps
-/// "Send". Dismissing the sheet (back gesture, tap outside) returns `false`
-/// or `null` — both must be treated as "do not submit".
+/// "Send". Dismissing the sheet (back gesture, tap outside, close) returns
+/// `false` or `null` — both must be treated as "do not submit".
 Future<bool> showWardrobeAiConsentSheet(
   BuildContext context, {
   required String providerLabel,
   required List<String> dataPoints,
 }) async {
-  final result = await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
+  final l10n = AppLocalizations.of(context)!;
+  final result = await showGlassSheet<bool>(
+    context,
+    title: l10n.wardrobeAiConsentTitle,
     builder: (_) => _WardrobeAiConsentSheet(
       providerLabel: providerLabel,
       dataPoints: dataPoints,
@@ -41,63 +42,48 @@ class _WardrobeAiConsentSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md,
-          0,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
+    final g = context.glass;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.wardrobeAiConsentProvider(providerLabel),
+          style: hText(context, 15, color: g.inkSoft),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.wardrobeAiConsentTitle,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              l10n.wardrobeAiConsentProvider(providerLabel),
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            for (final point in dataPoints)
-              Padding(
-                padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Non-directional bullet: reads the same in RTL.
-                    const ExcludeSemantics(
-                      child: Icon(Icons.check_circle_outline, size: 20),
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Expanded(child: Text(point)),
-                  ],
-                ),
-              ),
-            const SizedBox(height: HoomiSpacing.md),
-            OverflowBar(
-              alignment: MainAxisAlignment.end,
-              spacing: HoomiSpacing.sm,
-              overflowSpacing: HoomiSpacing.sm,
-              overflowAlignment: OverflowBarAlignment.end,
+        const SizedBox(height: 16),
+        for (final point in dataPoints)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                OutlinedButton(
-                  onPressed: () => Navigator.of(context).pop(false),
-                  child: Text(l10n.cancel),
+                // Non-directional bullet: reads the same in RTL.
+                ExcludeSemantics(
+                  child: Icon(
+                    Icons.check_circle_outline_rounded,
+                    size: 20,
+                    color: g.accent,
+                  ),
                 ),
-                FilledButton(
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: Text(l10n.wardrobeAiConsentSend),
-                ),
+                const SizedBox(width: 10),
+                Expanded(child: Text(point, style: hText(context, 15))),
               ],
             ),
-          ],
+          ),
+        const SizedBox(height: 8),
+        HButton(
+          full: true,
+          label: l10n.wardrobeAiConsentSend,
+          onPressed: () => Navigator.of(context).pop(true),
         ),
-      ),
+        const SizedBox(height: 10),
+        HButton.glass(
+          full: true,
+          label: l10n.cancel,
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+      ],
     );
   }
 }

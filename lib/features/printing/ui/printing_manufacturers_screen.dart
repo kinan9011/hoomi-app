@@ -7,10 +7,15 @@ import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/printing_manufacturers_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_list_enums.dart';
@@ -30,7 +35,6 @@ class PrintingManufacturersScreen extends ConsumerStatefulWidget {
 class _PrintingManufacturersScreenState
     extends ConsumerState<PrintingManufacturersScreen> {
   PrintingViewMode _viewMode = PrintingViewMode.list;
-  bool _isSearchExpanded = false;
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
   String _searchQuery = '';
@@ -145,229 +149,122 @@ class _PrintingManufacturersScreenState
     final state = ref.watch(printingManufacturersControllerProvider);
     final notifier = ref.read(printingManufacturersControllerProvider.notifier);
     final density = ref.watch(appearanceNotifierProvider).density;
+    final all = state.manufacturers;
+    final loading =
+        state.status == PrintingManufacturersStatus.loading && all.isEmpty;
+    final failed =
+        state.status == PrintingManufacturersStatus.failure && all.isEmpty;
 
-    if (state.status == PrintingManufacturersStatus.loading &&
-        state.manufacturers.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingManufacturersTitle)),
-        body: SafeArea(
-          child: LoadingView(message: l10n.printingManufacturersLoading),
-        ),
-      );
-    }
-
-    if (state.status == PrintingManufacturersStatus.failure &&
-        state.manufacturers.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingManufacturersTitle)),
-        body: SafeArea(
-          child: ErrorView(
-            message: l10n.printingManufacturersLoadError,
-            retryLabel: l10n.retry,
-            onRetry: notifier.load,
-          ),
-        ),
-      );
-    }
-
-    final filteredList = state.manufacturers.where((m) {
+    final filteredList = all.where((m) {
       if (_searchQuery.isEmpty) return true;
       return m.name.toLowerCase().contains(_searchQuery) ||
           m.comment.toLowerCase().contains(_searchQuery);
     }).toList();
 
     return Scaffold(
-      appBar: AppBar(
-        title: LayoutBuilder(
-          builder: (context, constraints) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                if (!_isSearchExpanded)
-                  Expanded(
-                    child: Text(
-                      l10n.printingManufacturersTitle,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 250),
-                  curve: Curves.easeInOut,
-                  child: SizedBox(
-                    width: _isSearchExpanded ? constraints.maxWidth : 0,
-                    height: 40,
-                    child: _isSearchExpanded
-                        ? TextField(
-                            controller: _searchController,
-                            focusNode: _searchFocusNode,
-                            decoration: InputDecoration(
-                              hintText: l10n.printingManufacturersSearchHint,
-                              filled: true,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(
-                                  HoomiSpacing.sm,
-                                ),
-                                borderSide: BorderSide.none,
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: HoomiSpacing.md,
-                              ),
-                            ),
-                          )
-                        : null,
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-        actions: [
-          if (!_isSearchExpanded) ...[
-            IconButton(
-              icon: const Icon(Icons.search),
-              tooltip: l10n.search,
-              onPressed: () {
-                setState(() => _isSearchExpanded = true);
-                _searchFocusNode.requestFocus();
-              },
+      backgroundColor: Colors.transparent,
+      // The empty state carries its own add button.
+      floatingActionButton: all.isEmpty
+          ? null
+          : HFab(
+              label: l10n.printingManufacturersAddTooltip,
+              onPressed: _showCreate,
             ),
-            IconButton(
-              icon: Icon(
-                _viewMode == PrintingViewMode.list
-                    ? Icons.grid_view
-                    : Icons.view_list,
-              ),
-              tooltip: _viewMode == PrintingViewMode.list
-                  ? l10n.printingManufacturersViewGrid
-                  : l10n.printingManufacturersViewList,
-              onPressed: () {
-                _setViewMode(
-                  _viewMode == PrintingViewMode.list
-                      ? PrintingViewMode.grid
-                      : PrintingViewMode.list,
-                );
-              },
-            ),
-          ] else
-            IconButton(
-              icon: const Icon(Icons.close),
-              tooltip: l10n.clearSearch,
-              onPressed: () {
-                _searchController.clear();
-                setState(() => _isSearchExpanded = false);
-              },
-            ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.printingManufacturersAddTooltip,
-        onPressed: _showCreate,
-        child: const Icon(Icons.add),
-      ),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: notifier.load,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1200),
-              child: _buildBody(
-                l10n,
-                filteredList,
-                density,
-                state.manufacturers.isEmpty,
-              ),
-            ),
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: notifier.load,
+        children: [
+          BigTitle(
+            title: l10n.printingManufacturersTitle,
+            subtitle: all.isEmpty
+                ? null
+                : l10n.printingManufacturersCount(all.length),
+            module: HoomiModule.printing,
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBody(
-    AppLocalizations l10n,
-    List<ManufacturerOut> filtered,
-    HoomiDensity density,
-    bool noManufacturers,
-  ) {
-    if (noManufacturers) {
-      return SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
-          child: Center(
-            child: EmptyStateView(
+          if (loading)
+            SizedBox(
+              height: 320,
+              child: LoadingView(message: l10n.printingManufacturersLoading),
+            )
+          else if (failed)
+            ErrorView(
+              message: l10n.printingManufacturersLoadError,
+              retryLabel: l10n.retry,
+              onRetry: notifier.load,
+            )
+          else if (all.isEmpty)
+            EmptyStateView(
               icon: Icons.business_outlined,
               title: l10n.printingManufacturersEmptyStateTitle,
               subtitle: l10n.printingManufacturersEmptyStateSubtitle,
-              action: FilledButton(
-                onPressed: _showCreate,
-                child: Text(l10n.printingManufacturersAddBtn),
+              actionLabel: l10n.printingManufacturersAddBtn,
+              actionIcon: Icons.add_rounded,
+              onAction: _showCreate,
+            )
+          else ...[
+            HField(
+              controller: _searchController,
+              hint: l10n.printingManufacturersSearchHint,
+              icon: Icons.search_rounded,
+            ),
+            const SizedBox(height: 12),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: HoomiViewToggle<PrintingViewMode>(
+                showLabels: false,
+                selected: _viewMode,
+                onChanged: _setViewMode,
+                options: [
+                  HoomiViewOption(
+                    value: PrintingViewMode.list,
+                    icon: Icons.view_list,
+                    label: l10n.printingManufacturersViewList,
+                  ),
+                  HoomiViewOption(
+                    value: PrintingViewMode.grid,
+                    icon: Icons.grid_view,
+                    label: l10n.printingManufacturersViewGrid,
+                  ),
+                ],
               ),
             ),
-          ),
-        ),
-      );
-    }
-
-    if (filtered.isEmpty) {
-      return SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
-          child: Center(
-            child: EmptyStateView(
-              icon: Icons.search_off,
-              title: l10n.printingManufacturersEmptySearchTitle,
-              subtitle: l10n.printingManufacturersEmptySearchSubtitle(
-                _searchQuery,
+            const SizedBox(height: 14),
+            if (filteredList.isEmpty)
+              EmptyStateView(
+                icon: Icons.search_off,
+                title: l10n.printingManufacturersEmptySearchTitle,
+                subtitle: l10n.printingManufacturersEmptySearchSubtitle(
+                  _searchQuery,
+                ),
+              )
+            else if (_viewMode == PrintingViewMode.grid)
+              _buildGrid(filteredList, density)
+            else
+              GlassList(
+                children: [
+                  for (final m in filteredList)
+                    _ManufacturerListRow(
+                      manufacturer: m,
+                      onEdit: () => _showEdit(m),
+                      onDelete: () => _confirmDelete(m),
+                    ),
+                ],
               ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 300),
-      child: () {
-        switch (_viewMode) {
-          case PrintingViewMode.grid:
-            return _buildGrid(filtered, density);
-          case PrintingViewMode.list:
-          default:
-            return _buildList(filtered, density);
-        }
-      }(),
-    );
-  }
-
-  Widget _buildList(List<ManufacturerOut> manufacturers, HoomiDensity density) {
-    return ListView.separated(
-      key: const ValueKey('list'),
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      itemCount: manufacturers.length,
-      separatorBuilder: (context, index) => SizedBox(height: density.gap),
-      itemBuilder: (context, index) {
-        final m = manufacturers[index];
-        return _ManufacturerListRow(
-          manufacturer: m,
-          onEdit: () => _showEdit(m),
-          onDelete: () => _confirmDelete(m),
-        );
-      },
+            // Keeps the last row clear of the FAB.
+            const SizedBox(height: 72),
+          ],
+        ],
+      ),
     );
   }
 
   Widget _buildGrid(List<ManufacturerOut> manufacturers, HoomiDensity density) {
     return LayoutBuilder(
-      key: const ValueKey('grid'),
       builder: (context, constraints) {
-        final isDesktop = constraints.maxWidth > 600;
-        final crossAxisCount = isDesktop ? 4 : 2;
+        final crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
         return GridView.builder(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(HoomiSpacing.md),
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
             crossAxisSpacing: density.gap,
@@ -403,32 +300,22 @@ class _ManufacturerListRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Card(
-      margin: EdgeInsets.zero,
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: colors.accent.withValues(alpha: 0.15),
-          child: Icon(Icons.business_outlined, color: colors.accent),
-        ),
-        title: Text(
-          manufacturer.name.isEmpty ? '—' : manufacturer.name,
-          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        subtitle: manufacturer.comment.isEmpty
-            ? null
-            : Text(
-                manufacturer.comment,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-        trailing: _ManufacturerPopupMenu(onEdit: onEdit, onDelete: onDelete),
-        onTap: onEdit,
+    return HRow(
+      leading: HThumb(
+        icon: Icons.business_outlined,
+        hue: HoomiModule.printing.hue,
+        size: 44,
       ),
+      title: Text(manufacturer.name.isEmpty ? '—' : manufacturer.name),
+      subtitle: manufacturer.comment.isEmpty
+          ? null
+          : Text(
+              manufacturer.comment,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+      trailing: _ManufacturerPopupMenu(onEdit: onEdit, onDelete: onDelete),
+      onTap: onEdit,
     );
   }
 }
@@ -446,54 +333,47 @@ class _ManufacturerGridCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onEdit,
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    final g = context.glass;
+    return GlassCard(
+      onTap: onEdit,
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 4, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CircleAvatar(
-                    backgroundColor: colors.accent.withValues(alpha: 0.15),
-                    child: Icon(Icons.business_outlined, color: colors.accent),
-                  ),
-                  _ManufacturerPopupMenu(onEdit: onEdit, onDelete: onDelete),
-                ],
+              HThumb(
+                icon: Icons.business_outlined,
+                hue: HoomiModule.printing.hue,
+                size: 40,
               ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                manufacturer.name.isEmpty ? '—' : manufacturer.name,
-                style: textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              if (manufacturer.comment.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.xs),
-                Expanded(
-                  child: Text(
-                    manufacturer.comment,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colors.inkMuted,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
+              const Spacer(),
+              _ManufacturerPopupMenu(onEdit: onEdit, onDelete: onDelete),
             ],
           ),
-        ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 10),
+            child: Text(
+              manufacturer.name.isEmpty ? '—' : manufacturer.name,
+              style: hText(context, 16, weight: FontWeight.w700),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          if (manufacturer.comment.isNotEmpty)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(end: 10, top: 2),
+                child: Text(
+                  manufacturer.comment,
+                  style: hText(context, 14, color: g.inkMuted),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/printing/data/printing_extra_field_defs_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/data/printing_settings_controller.dart';
@@ -84,10 +85,7 @@ void main() {
     );
     _tallSurface(tester);
     await tester.pumpWidget(_app(controller, repo));
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile).last).value,
-      isTrue,
-    );
+    expect(tester.widget<HToggle>(find.byType(HToggle).last).value, isTrue);
   });
 
   testWidgets(
@@ -104,7 +102,7 @@ void main() {
       );
       _tallSurface(tester);
       await tester.pumpWidget(_app(controller, repo));
-      await tester.tap(find.byType(SwitchListTile).last);
+      await tester.tap(find.byType(HToggle).last);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
@@ -136,7 +134,7 @@ void main() {
     );
     _tallSurface(tester);
     await tester.pumpWidget(_app(controller, repo));
-    await tester.tap(find.byType(SwitchListTile).last);
+    await tester.tap(find.byType(HToggle).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
@@ -160,15 +158,15 @@ void main() {
       _tallSurface(tester);
       await tester.pumpWidget(_app(controller, repo));
 
-      // Visual state matches the seeded value: first SwitchListTile is
+      // Visual state matches the seeded value: first HToggle is
       // autoArchive, last is externalCatalog.
-      final autoArchiveTile = tester.widget<SwitchListTile>(
-        find.byType(SwitchListTile).first,
+      final autoArchiveTile = tester.widget<HToggle>(
+        find.byType(HToggle).first,
       );
       expect(autoArchiveTile.value, isTrue);
 
       // Toggle off and save — repo should receive the new value via PUT.
-      await tester.tap(find.byType(SwitchListTile).first);
+      await tester.tap(find.byType(HToggle).first);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
@@ -195,7 +193,7 @@ void main() {
       _tallSurface(tester);
       await tester.pumpWidget(_app(controller, repo));
 
-      await tester.tap(find.byType(SwitchListTile).first);
+      await tester.tap(find.byType(HToggle).first);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
@@ -204,9 +202,7 @@ void main() {
       // controller copies it into state, which means the next render reflects
       // the toggled position (no stale cache).
       expect(controller.state.settings?.autoArchiveEmpty, isFalse);
-      final afterSaveTile = tester.widget<SwitchListTile>(
-        find.byType(SwitchListTile).first,
-      );
+      final afterSaveTile = tester.widget<HToggle>(find.byType(HToggle).first);
       expect(afterSaveTile.value, isFalse);
     },
   );
@@ -237,7 +233,7 @@ void main() {
             child: _app(controller, repo, locale: locale),
           ),
         );
-        await tester.tap(find.byType(SwitchListTile).first);
+        await tester.tap(find.byType(HToggle).first);
         await tester.pumpAndSettle();
 
         expect(tester.takeException(), isNull);
@@ -284,10 +280,10 @@ void main() {
     );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(SwitchListTile).first);
+    await tester.tap(find.byType(HToggle).first);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.text('Discard unsaved changes?'), findsOne);
 
@@ -295,7 +291,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PrintingSettingsScreen), findsOne);
 
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(

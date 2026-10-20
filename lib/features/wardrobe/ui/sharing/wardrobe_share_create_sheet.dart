@@ -11,7 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_shares_controller.dart';
 import 'wardrobe_share_link.dart';
@@ -32,10 +33,11 @@ Future<String?> showWardrobeShareCreateSheet(
   required List<String> itemIds,
 }) async {
   String? created;
-  final popped = await showModalBottomSheet<String>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
+  final popped = await showGlassSheet<String>(
+    context,
+    title: AppLocalizations.of(
+      context,
+    )!.wardrobeShareCreateTitle(itemIds.length),
     builder: (_) => WardrobeShareCreateSheet(
       itemIds: itemIds,
       onCreated: (token) => created = token,
@@ -123,45 +125,47 @@ class _WardrobeShareCreateSheetState
       return;
     }
     setState(() => _submitting = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(AppLocalizations.of(context)!.wardrobeShareCreateError),
-      ),
+    showHToast(
+      context,
+      AppLocalizations.of(context)!.wardrobeShareCreateError,
+      icon: Icons.error_outline_rounded,
     );
   }
 
+  /// Content only: [showWardrobeShareCreateSheet] draws the glass frame
+  /// (title "Share N items", close, keyboard inset).
   @override
   Widget build(BuildContext context) {
     final token = _createdToken;
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md,
-          0,
-          HoomiSpacing.md,
-          MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.md,
-        ),
-        child: token == null
-            ? _buildForm(context)
-            : _buildLinkReady(context, token),
-      ),
-    );
+    return token == null
+        ? _buildForm(context)
+        : _buildLinkReady(context, token);
   }
 
   Widget _buildForm(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
+
+    Widget toggle(String label, bool value, ValueChanged<bool> onChanged) =>
+        HRow(
+          divider: true,
+          title: Text(label),
+          onTap: _submitting ? null : () => onChanged(!value),
+          trailing: IgnorePointer(
+            ignoring: _submitting,
+            child: HToggle(
+              value: value,
+              semanticLabel: label,
+              onChanged: onChanged,
+            ),
+          ),
+        );
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.wardrobeShareCreateTitle(widget.itemIds.length),
-          style: theme.textTheme.titleMedium,
-        ),
-        const SizedBox(height: HoomiSpacing.md),
         TextField(
           controller: _labelCtrl,
           autofocus: true,
@@ -175,10 +179,9 @@ class _WardrobeShareCreateSheetState
             hintText: l10n.wardrobeShareRecipientHint,
           ),
         ),
-        const SizedBox(height: HoomiSpacing.xs),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.event_outlined),
+        const SizedBox(height: 8),
+        HRow(
+          leading: Icon(Icons.event_outlined, color: g.inkMuted),
           title: Text(l10n.wardrobeShareExpiryLabel),
           subtitle: Text(
             _expiresOn == null
@@ -188,9 +191,9 @@ class _WardrobeShareCreateSheetState
                   ),
           ),
           trailing: _expiresOn != null
-              ? IconButton(
-                  tooltip: l10n.wardrobeShareClearExpiry,
-                  icon: const Icon(Icons.close),
+              ? HIconButton(
+                  icon: Icons.close_rounded,
+                  label: l10n.wardrobeShareClearExpiry,
                   onPressed: _submitting
                       ? null
                       : () => setState(() => _expiresOn = null),
@@ -198,53 +201,38 @@ class _WardrobeShareCreateSheetState
               : null,
           onTap: _submitting ? null : _pickExpiry,
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          value: _showDateAdded,
-          onChanged: _submitting
-              ? null
-              : (value) => setState(() => _showDateAdded = value),
-          title: Text(l10n.wardrobeShareShowDateAdded),
+        toggle(
+          l10n.wardrobeShareShowDateAdded,
+          _showDateAdded,
+          (value) => setState(() => _showDateAdded = value),
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          value: _showDescription,
-          onChanged: _submitting
-              ? null
-              : (value) => setState(() => _showDescription = value),
-          title: Text(l10n.wardrobeShareShowDescription),
+        toggle(
+          l10n.wardrobeShareShowDescription,
+          _showDescription,
+          (value) => setState(() => _showDescription = value),
         ),
-        const SizedBox(height: HoomiSpacing.xs),
+        const SizedBox(height: 12),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              Icons.visibility_outlined,
-              size: 18,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-            const SizedBox(width: HoomiSpacing.sm),
+            Icon(Icons.visibility_outlined, size: 18, color: g.inkMuted),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
                 l10n.wardrobeShareWhatIsShared,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+                style: hText(context, 13.5, color: g.inkSoft),
               ),
             ),
           ],
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        FilledButton(
+        const SizedBox(height: 16),
+        HButton(
+          full: true,
+          label: l10n.wardrobeShareCreateAction,
+          loading: _submitting,
           onPressed: _labelCtrl.text.trim().isEmpty || _submitting
               ? null
               : _submit,
-          child: _submitting
-              ? const SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(l10n.wardrobeShareCreateAction),
         ),
       ],
     );
@@ -252,54 +240,49 @@ class _WardrobeShareCreateSheetState
 
   Widget _buildLinkReady(BuildContext context, String token) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final link = wardrobeShareLinkFor(ref, token);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.wardrobeShareLinkReadyTitle,
-          style: theme.textTheme.titleMedium,
+        HBanner(
+          tone: HTone.ok,
+          icon: Icons.check_circle_rounded,
+          title: l10n.wardrobeShareLinkReadyTitle,
+          subtitle: l10n.wardrobeShareLinkReadyBody(_labelCtrl.text.trim()),
+          margin: EdgeInsets.zero,
         ),
-        const SizedBox(height: HoomiSpacing.xs),
-        Text(l10n.wardrobeShareLinkReadyBody(_labelCtrl.text.trim())),
-        const SizedBox(height: HoomiSpacing.md),
-        Container(
-          padding: const EdgeInsets.all(HoomiSpacing.sm),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          ),
+        const SizedBox(height: 12),
+        GlassCard(
+          padding: const EdgeInsets.all(12),
           // Links are always LTR, even in an Arabic UI.
           child: Directionality(
             textDirection: TextDirection.ltr,
-            child: SelectableText(link),
+            child: SelectableText(link, style: hText(context, 14)),
           ),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        OverflowBar(
-          alignment: MainAxisAlignment.end,
-          spacing: HoomiSpacing.sm,
-          overflowSpacing: HoomiSpacing.sm,
-          overflowAlignment: OverflowBarAlignment.end,
+        const SizedBox(height: 16),
+        Wrap(
+          alignment: WrapAlignment.end,
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            OutlinedButton.icon(
+            HButton.glass(
+              icon: Icons.copy_outlined,
+              label: l10n.copyLinkTooltip,
               onPressed: () => copyWardrobeShareLink(context, link),
-              icon: const Icon(Icons.copy_outlined),
-              label: Text(l10n.copyLinkTooltip),
             ),
             Builder(
-              builder: (buttonContext) => OutlinedButton.icon(
+              builder: (buttonContext) => HButton.glass(
+                icon: Icons.share_outlined,
+                label: l10n.wardrobeShareShareLinkAction,
                 onPressed: () => shareWardrobeShareLink(buttonContext, link),
-                icon: const Icon(Icons.share_outlined),
-                label: Text(l10n.wardrobeShareShareLinkAction),
               ),
             ),
-            FilledButton(
+            HButton(
+              label: l10n.wardrobeImportSpreadsheetDoneAction,
               onPressed: () => Navigator.of(context).pop(token),
-              child: Text(l10n.wardrobeImportSpreadsheetDoneAction),
             ),
           ],
         ),

@@ -148,12 +148,20 @@ void main() {
       expect(find.byIcon(Icons.chevron_right_rounded), findsOneWidget);
       expect(find.byIcon(Icons.chevron_left_rounded), findsOneWidget);
 
-      // In RTL, "previous month" (semantically backward) renders as the
-      // right-pointing chevron and "next month" as the left-pointing one —
-      // the reverse of LTR. Tapping the RTL "previous" (visually right)
-      // chevron must still move to the PREVIOUS month, not the next.
+      // chevron_left/right are matchTextDirection icons: in RTL the
+      // framework mirrors them, so "previous month" keeps the LTR
+      // chevron_left glyph (rendered pointing right, on the start = right
+      // side). The screen must not swap them a second time. Tapping the
+      // RTL "previous" (visually right) chevron must still move to the
+      // PREVIOUS month, not the next.
+      final previous = find.byIcon(Icons.chevron_left_rounded);
+      final next = find.byIcon(Icons.chevron_right_rounded);
+      expect(
+        tester.getCenter(previous).dx,
+        greaterThan(tester.getCenter(next).dx),
+      );
       final now = DateTime.now();
-      await tester.tap(find.byIcon(Icons.chevron_right_rounded));
+      await tester.tap(previous);
       await tester.pumpAndSettle();
 
       final previousKey = wardrobeMonthKey(DateTime(now.year, now.month - 1));

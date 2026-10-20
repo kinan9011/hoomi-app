@@ -6,7 +6,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/wardrobe_transfer_repository.dart';
@@ -27,11 +29,9 @@ Future<void> showWardrobeImportSitesSheet(
   BuildContext context, {
   String? addDomain,
 }) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
+  return showGlassSheet<void>(
+    context,
+    title: AppLocalizations.of(context)!.wardrobeImportSitesTitle,
     builder: (_) => _SitesSheet(addDomain: addDomain),
   );
 }
@@ -75,65 +75,54 @@ class _SitesSheetState extends ConsumerState<_SitesSheet> {
   }
 
   Future<void> _edit(WardrobeImportSite site) async {
-    final saved = await showDialog<bool>(
-      context: context,
-      builder: (_) => _SiteRulesDialog(site: site, repository: _repository),
+    final saved = await showGlassSheet<bool>(
+      context,
+      title: AppLocalizations.of(context)!.wardrobeImportSiteEditTitle,
+      builder: (_) => _SiteRulesForm(site: site, repository: _repository),
     );
     if (saved == true) await _load();
   }
 
   Future<void> _delete(WardrobeImportSite site) async {
     final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        content: Text(l10n.wardrobeImportSiteDeleteConfirm(site.domain)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.delete),
-          ),
-        ],
-      ),
+    final confirmed = await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.delete_outline_rounded,
+      title: site.label.isEmpty ? site.domain : site.label,
+      description: l10n.wardrobeImportSiteDeleteConfirm(site.domain),
+      destructiveLabel: l10n.delete,
+      keepLabel: l10n.cancel,
     );
-    if (confirmed != true) return;
+    if (!confirmed || !mounted) return;
     try {
       await _repository.deleteSite(site.id);
       await _load();
     } on Object {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.wardrobeImportSiteDeleteError)),
-      );
+      if (mounted) {
+        showHToast(
+          context,
+          l10n.wardrobeImportSiteDeleteError,
+          icon: Icons.error_outline_rounded,
+        );
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final sites = _sites;
     final custom = sites?.where((s) => !s.builtIn).toList() ?? const [];
     final builtIn = sites?.where((s) => s.builtIn).toList() ?? const [];
-
-    Widget header(String text) => Padding(
-      padding: const EdgeInsets.only(
-        top: HoomiSpacing.md,
-        bottom: HoomiSpacing.xs,
-      ),
-      child: Text(text, style: theme.textTheme.titleSmall),
-    );
 
     final Widget content;
     if (_loadFailed) {
       content = Column(
         children: [
           Text(l10n.wardrobeImportSitesLoadError),
-          TextButton(onPressed: _load, child: Text(l10n.retry)),
+          const SizedBox(height: 8),
+          HButton.glass(small: true, label: l10n.retry, onPressed: _load),
         ],
       );
     } else if (sites == null) {
@@ -142,63 +131,73 @@ class _SitesSheetState extends ConsumerState<_SitesSheet> {
       content = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          header(l10n.wardrobeImportSitesCustom),
-          if (custom.isEmpty) Text(l10n.wardrobeImportSitesEmpty),
-          for (final site in custom)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(site.label.isEmpty ? site.domain : site.label),
-              subtitle: site.label.isEmpty ? null : Text(site.domain),
-              onTap: () => _edit(site),
-              trailing: IconButton(
-                tooltip: l10n.delete,
-                icon: const Icon(Icons.delete_outline),
-                onPressed: () => _delete(site),
+          SecTitle(title: l10n.wardrobeImportSitesCustom),
+          if (custom.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(
+                l10n.wardrobeImportSitesEmpty,
+                style: hText(context, 15, color: g.inkMuted),
               ),
+            )
+          else
+            GlassList(
+              children: [
+                for (final site in custom)
+                  HRow(
+                    title: Text(site.label.isEmpty ? site.domain : site.label),
+                    subtitle: site.label.isEmpty ? null : Text(site.domain),
+                    onTap: () => _edit(site),
+                    trailing: HIconButton(
+                      icon: Icons.delete_outline_rounded,
+                      label: l10n.delete,
+                      onPressed: () => _delete(site),
+                    ),
+                  ),
+              ],
             ),
-          if (builtIn.isNotEmpty) header(l10n.wardrobeImportSitesBuiltIn),
-          for (final site in builtIn)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.verified_outlined),
-              title: Text(site.label.isEmpty ? site.domain : site.label),
-              subtitle: Text(site.domain),
-              // A custom copy for the same domain overrides the built-in.
-              trailing: TextButton(
-                onPressed: () => _edit(site.copyWith(id: '', builtIn: false)),
-                child: Text(l10n.wardrobeImportSiteCustomize),
-              ),
+          if (builtIn.isNotEmpty) ...[
+            SecTitle(title: l10n.wardrobeImportSitesBuiltIn),
+            GlassList(
+              children: [
+                for (final site in builtIn)
+                  HRow(
+                    leading: Icon(Icons.verified_outlined, color: g.ok.fg),
+                    title: Text(site.label.isEmpty ? site.domain : site.label),
+                    subtitle: Text(site.domain),
+                    // A custom copy for the same domain overrides the
+                    // built-in.
+                    trailing: HButton.ghost(
+                      small: true,
+                      label: l10n.wardrobeImportSiteCustomize,
+                      onPressed: () =>
+                          _edit(site.copyWith(id: '', builtIn: false)),
+                    ),
+                  ),
+              ],
             ),
+          ],
         ],
       );
     }
 
-    return ListView(
-      shrinkWrap: true,
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        0,
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-      ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.wardrobeImportSitesTitle, style: theme.textTheme.titleLarge),
-        const SizedBox(height: HoomiSpacing.xs),
         Text(
           l10n.wardrobeImportSitesHint,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
+          style: hText(context, 13.5, color: g.inkSoft),
         ),
-        const SizedBox(height: HoomiSpacing.sm),
+        const SizedBox(height: 12),
         Align(
           alignment: AlignmentDirectional.centerStart,
-          child: FilledButton.tonalIcon(
+          child: HButton.tonal(
+            icon: Icons.add_rounded,
+            label: l10n.wardrobeImportSitesAdd,
             onPressed: sites == null
                 ? null
                 : () => _edit(const WardrobeImportSite(domain: '')),
-            icon: const Icon(Icons.add),
-            label: Text(l10n.wardrobeImportSitesAdd),
           ),
         ),
         content,
@@ -207,17 +206,17 @@ class _SitesSheetState extends ConsumerState<_SitesSheet> {
   }
 }
 
-class _SiteRulesDialog extends StatefulWidget {
-  const _SiteRulesDialog({required this.site, required this.repository});
+class _SiteRulesForm extends StatefulWidget {
+  const _SiteRulesForm({required this.site, required this.repository});
 
   final WardrobeImportSite site;
   final WardrobeTransferRepository repository;
 
   @override
-  State<_SiteRulesDialog> createState() => _SiteRulesDialogState();
+  State<_SiteRulesForm> createState() => _SiteRulesFormState();
 }
 
-class _SiteRulesDialogState extends State<_SiteRulesDialog> {
+class _SiteRulesFormState extends State<_SiteRulesForm> {
   final _formKey = GlobalKey<FormState>();
   late final _domain = TextEditingController(text: widget.site.domain);
   late final _label = TextEditingController(text: widget.site.label);
@@ -300,10 +299,10 @@ class _SiteRulesDialogState extends State<_SiteRulesDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
 
     Widget selector(TextEditingController c, String label) => Padding(
-      padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+      padding: const EdgeInsets.only(top: 12),
       child: TextFormField(
         controller: c,
         autocorrect: false,
@@ -312,70 +311,72 @@ class _SiteRulesDialogState extends State<_SiteRulesDialog> {
       ),
     );
 
-    return AlertDialog(
-      title: Text(l10n.wardrobeImportSiteEditTitle),
-      scrollable: true,
-      content: Form(
-        key: _formKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextFormField(
-              controller: _domain,
-              // The domain is the rule's identity; editing it would be a
-              // different shop.
-              enabled: widget.site.id.isEmpty,
-              keyboardType: TextInputType.url,
-              autocorrect: false,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeImportSiteDomain,
-                hintText: l10n.wardrobeImportSiteDomainHint,
-              ),
-              validator: (value) {
-                final domain = wardrobeImportSiteDomain(
-                  'https://${value?.trim() ?? ''}',
-                );
-                return domain != null && _domainPattern.hasMatch(domain)
-                    ? null
-                    : l10n.wardrobeImportSiteDomainInvalid;
-              },
+    return Form(
+      key: _formKey,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextFormField(
+            controller: _domain,
+            // The domain is the rule's identity; editing it would be a
+            // different shop.
+            enabled: widget.site.id.isEmpty,
+            keyboardType: TextInputType.url,
+            autocorrect: false,
+            decoration: InputDecoration(
+              labelText: l10n.wardrobeImportSiteDomain,
+              hintText: l10n.wardrobeImportSiteDomainHint,
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextFormField(
-              controller: _label,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeImportSiteLabel,
-              ),
+            validator: (value) {
+              final domain = wardrobeImportSiteDomain(
+                'https://${value?.trim() ?? ''}',
+              );
+              return domain != null && _domainPattern.hasMatch(domain)
+                  ? null
+                  : l10n.wardrobeImportSiteDomainInvalid;
+            },
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _label,
+            decoration: InputDecoration(
+              labelText: l10n.wardrobeImportSiteLabel,
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              l10n.wardrobeImportSiteSelectorsHint,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            l10n.wardrobeImportSiteSelectorsHint,
+            style: hText(context, 13.5, color: g.inkSoft),
+          ),
+          selector(_name, l10n.wardrobeImportSiteRuleName),
+          selector(_brand, l10n.wardrobeImportSiteRuleBrand),
+          selector(_price, l10n.wardrobeImportSiteRulePrice),
+          selector(_color, l10n.wardrobeImportSiteRuleColor),
+          selector(_description, l10n.wardrobeImportSiteRuleDescription),
+          selector(_images, l10n.wardrobeImportSiteRuleImages),
+          selector(_imageAttr, l10n.wardrobeImportSiteRuleImageAttr),
+          if (_error != null)
+            HBanner(
+              tone: HTone.danger,
+              icon: Icons.error_outline_rounded,
+              title: _error!,
             ),
-            selector(_name, l10n.wardrobeImportSiteRuleName),
-            selector(_brand, l10n.wardrobeImportSiteRuleBrand),
-            selector(_price, l10n.wardrobeImportSiteRulePrice),
-            selector(_color, l10n.wardrobeImportSiteRuleColor),
-            selector(_description, l10n.wardrobeImportSiteRuleDescription),
-            selector(_images, l10n.wardrobeImportSiteRuleImages),
-            selector(_imageAttr, l10n.wardrobeImportSiteRuleImageAttr),
-            if (_error != null) ...[
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
-            ],
-          ],
-        ),
+          const SizedBox(height: 16),
+          HButton(
+            full: true,
+            label: l10n.save,
+            loading: _saving,
+            onPressed: _saving ? null : _save,
+          ),
+          const SizedBox(height: 8),
+          HButton.glass(
+            full: true,
+            label: l10n.cancel,
+            onPressed: _saving ? null : () => Navigator.of(context).pop(false),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(
-          onPressed: _saving ? null : () => Navigator.of(context).pop(false),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.save)),
-      ],
     );
   }
 }

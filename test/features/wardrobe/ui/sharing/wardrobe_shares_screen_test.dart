@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
@@ -168,7 +170,7 @@ void main() {
     await tester.tap(find.text('Revoke'));
     await tester.pumpAndSettle();
     // Confirmation dialog.
-    await tester.tap(find.widgetWithText(FilledButton, 'Revoke'));
+    await tester.tap(find.widgetWithText(HButton, 'Revoke'));
     await tester.pumpAndSettle();
 
     verify(
@@ -210,7 +212,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Revoke'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Revoke'));
+    await tester.tap(find.widgetWithText(HButton, 'Revoke'));
     await tester.pumpAndSettle();
 
     expect(find.text("Couldn't revoke this link. Try again."), findsOneWidget);
@@ -290,6 +292,6 @@ void main() {
       find.text('To share, select items in your wardrobe and tap Share.'),
       findsOneWidget,
     );
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
   });
 }

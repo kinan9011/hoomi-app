@@ -420,3 +420,40 @@ int? parseWardrobeMoneyMinor(String raw, String locale) {
   }
   return (parsedMajor * 100).round();
 }
+
+/// Design `ClothTile` swatch (`hoomi-details2.jsx:8`) for a free-text item
+/// colour: `(lightness, chroma, hue)` in OKLCH, or null when the name isn't
+/// one we know (callers then fall back to the module tone). Matches English
+/// and German colour words anywhere in the text, most specific first, so
+/// "navy blue" is navy and "light blue" is light blue.
+(double, double, double)? wardrobeColorLch(String? raw) {
+  final text = raw?.trim().toLowerCase() ?? '';
+  if (text.isEmpty) return null;
+  for (final (words, lch) in _kWardrobeColorLch) {
+    if (words.any(text.contains)) return lch;
+  }
+  return null;
+}
+
+const List<(List<String>, (double, double, double))> _kWardrobeColorLch = [
+  (['navy', 'marine', 'dunkelblau'], (0.32, 0.09, 265)),
+  (['light blue', 'sky', 'hellblau', 'baby blue'], (0.78, 0.08, 235)),
+  (['burgundy', 'wine', 'maroon', 'bordeaux', 'weinrot'], (0.38, 0.12, 15)),
+  (['olive', 'khaki', 'oliv'], (0.6, 0.08, 110)),
+  (
+    ['beige', 'cream', 'camel', 'tan', 'sand', 'ivory', 'creme'],
+    (0.85, 0.04, 80),
+  ),
+  (['black', 'schwarz'], (0.25, 0.01, 260)),
+  (['white', 'weiß', 'weiss'], (0.96, 0.005, 90)),
+  (['grey', 'gray', 'grau', 'silver', 'silber', 'charcoal'], (0.62, 0.01, 260)),
+  (['blue', 'blau', 'denim', 'indigo'], (0.55, 0.15, 255)),
+  (['red', 'rot'], (0.55, 0.19, 25)),
+  (['pink', 'rosa', 'rose'], (0.78, 0.1, 350)),
+  (['purple', 'violet', 'lilac', 'lila', 'lavender'], (0.5, 0.15, 305)),
+  (['teal', 'turquoise', 'türkis', 'tuerkis', 'petrol'], (0.62, 0.1, 195)),
+  (['green', 'grün', 'gruen', 'mint'], (0.55, 0.13, 145)),
+  (['yellow', 'gelb', 'mustard', 'senf', 'gold'], (0.85, 0.15, 95)),
+  (['orange', 'coral', 'koralle'], (0.7, 0.16, 55)),
+  (['brown', 'braun', 'chocolate', 'cognac'], (0.45, 0.07, 55)),
+];

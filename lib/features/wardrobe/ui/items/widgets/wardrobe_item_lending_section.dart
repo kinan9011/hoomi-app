@@ -11,10 +11,31 @@ import 'package:intl/intl.dart';
 
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../models/wardrobe_lifecycle_models.dart';
 import '../wardrobe_item_format.dart';
 import 'wardrobe_section_card.dart';
+
+/// The "Lend out" dialog, then [onLendOut] and a result snackbar. Shared by
+/// the lending section and the detail hero's "Lend out" quick action.
+Future<void> showWardrobeLendOutFlow(
+  BuildContext context,
+  Future<bool> Function(WardrobeLendOutRequest request) onLendOut,
+) async {
+  final l10n = AppLocalizations.of(context)!;
+  final request = await showDialog<WardrobeLendOutRequest>(
+    context: context,
+    builder: (_) => _LendOutDialog(l10n: l10n),
+  );
+  if (request == null || !context.mounted) return;
+  final ok = await onLendOut(request);
+  if (!context.mounted) return;
+  WardrobeItemLendingSection._snack(
+    context,
+    ok ? l10n.wardrobeLendOutSuccess : l10n.wardrobeLendOutError,
+  );
+}
 
 class WardrobeItemLendingSection extends StatelessWidget {
   const WardrobeItemLendingSection({
@@ -30,20 +51,8 @@ class WardrobeItemLendingSection extends StatelessWidget {
   final Future<bool> Function(WardrobeLendOutRequest request) onLendOut;
   final Future<bool> Function({String? conditionAfter, String? notes}) onReturn;
 
-  Future<void> _openLendOut(BuildContext context) async {
-    final l10n = AppLocalizations.of(context)!;
-    final request = await showDialog<WardrobeLendOutRequest>(
-      context: context,
-      builder: (_) => _LendOutDialog(l10n: l10n),
-    );
-    if (request == null || !context.mounted) return;
-    final ok = await onLendOut(request);
-    if (!context.mounted) return;
-    _snack(
-      context,
-      ok ? l10n.wardrobeLendOutSuccess : l10n.wardrobeLendOutError,
-    );
-  }
+  Future<void> _openLendOut(BuildContext context) =>
+      showWardrobeLendOutFlow(context, onLendOut);
 
   Future<void> _openReturn(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
@@ -87,10 +96,11 @@ class WardrobeItemLendingSection extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
           ),
           if (canManage)
-            OutlinedButton.icon(
+            HButton.tonal(
+              small: true,
               onPressed: () => _openLendOut(context),
-              icon: const Icon(Icons.outbox_outlined, size: 18),
-              label: Text(l10n.wardrobeLendOutAction),
+              icon: Icons.outbox_outlined,
+              label: l10n.wardrobeLendOutAction,
             ),
         ],
       );
@@ -121,17 +131,14 @@ class WardrobeItemLendingSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Chip(
-          avatar: Icon(
-            overdue ? Icons.warning_amber_outlined : Icons.swap_horiz_outlined,
-            size: 18,
-            color: overdue ? colors.danger : colors.accent,
-          ),
-          label: Text(
-            overdue
-                ? l10n.wardrobeLendingOverdueBadge
-                : l10n.wardrobeLendingLentOutBadge,
-          ),
+        HPill(
+          tone: overdue ? HTone.danger : HTone.info,
+          icon: overdue
+              ? Icons.warning_amber_rounded
+              : Icons.swap_horiz_rounded,
+          label: overdue
+              ? l10n.wardrobeLendingOverdueBadge
+              : l10n.wardrobeLendingLentOutBadge,
         ),
         const SizedBox(height: HoomiSpacing.xs),
         WardrobeDetailRows(rows: rows),
@@ -139,9 +146,10 @@ class WardrobeItemLendingSection extends StatelessWidget {
           const SizedBox(height: HoomiSpacing.sm),
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: FilledButton.tonal(
+            child: HButton.tonal(
+              small: true,
               onPressed: () => _openReturn(context),
-              child: Text(l10n.wardrobeLendReturnAction),
+              label: l10n.wardrobeLendReturnAction,
             ),
           ),
         ],

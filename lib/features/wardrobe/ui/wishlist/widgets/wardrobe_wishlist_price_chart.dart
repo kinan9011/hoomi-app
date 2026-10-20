@@ -11,8 +11,12 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 
+import '../../../../../core/theme/hoomi_colors.dart';
+import '../../../../../core/theme/hoomi_glass.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
+import '../../../../_shared/module_definitions.dart';
 import '../../../models/wardrobe_secondary_models.dart';
 
 class WardrobeWishlistPriceChart extends StatelessWidget {
@@ -31,7 +35,10 @@ class WardrobeWishlistPriceChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (priceLog.isEmpty) return const SizedBox.shrink();
-    final theme = Theme.of(context);
+    final g = context.glass;
+    // Charts pattern: module hue for the highlight, hair for the rest.
+    final line = HoomiColors.oklch(0.66, 0.16, HoomiModule.wardrobe.hue);
+    final axis = hText(context, 12, weight: FontWeight.w700, color: g.inkMuted);
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
     final dateFormat = DateFormat.MMMd(locale);
@@ -84,8 +91,8 @@ class WardrobeWishlistPriceChart extends StatelessWidget {
                   LineChartBarData(
                     spots: spots,
                     isCurved: false,
-                    color: theme.colorScheme.primary,
-                    barWidth: 2,
+                    color: line,
+                    barWidth: 2.5,
                     dotData: const FlDotData(show: true),
                     belowBarData: BarAreaData(
                       show: true,
@@ -93,8 +100,8 @@ class WardrobeWishlistPriceChart extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          theme.colorScheme.primary.withValues(alpha: 0.3),
-                          theme.colorScheme.primary.withValues(alpha: 0.0),
+                          line.withValues(alpha: 0.3),
+                          line.withValues(alpha: 0),
                         ],
                       ),
                     ),
@@ -106,7 +113,7 @@ class WardrobeWishlistPriceChart extends StatelessWidget {
                         horizontalLines: [
                           HorizontalLine(
                             y: target,
-                            color: theme.colorScheme.tertiary,
+                            color: g.ok.fg,
                             strokeWidth: 1.5,
                             dashArray: const [6, 4],
                           ),
@@ -124,10 +131,7 @@ class WardrobeWishlistPriceChart extends StatelessWidget {
                         );
                         return SideTitleWidget(
                           meta: meta,
-                          child: Text(
-                            dateFormat.format(date),
-                            style: theme.textTheme.bodySmall,
-                          ),
+                          child: Text(dateFormat.format(date), style: axis),
                         );
                       },
                     ),
@@ -140,7 +144,7 @@ class WardrobeWishlistPriceChart extends StatelessWidget {
                         meta: meta,
                         child: Text(
                           NumberFormat.compact(locale: locale).format(value),
-                          style: theme.textTheme.bodySmall,
+                          style: axis,
                         ),
                       ),
                     ),
@@ -156,10 +160,8 @@ class WardrobeWishlistPriceChart extends StatelessWidget {
                   show: true,
                   drawHorizontalLine: true,
                   drawVerticalLine: false,
-                  getDrawingHorizontalLine: (_) => FlLine(
-                    color: theme.colorScheme.outlineVariant,
-                    strokeWidth: 1,
-                  ),
+                  getDrawingHorizontalLine: (_) =>
+                      FlLine(color: g.hair, strokeWidth: 1),
                 ),
                 borderData: FlBorderData(show: false),
               ),

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,22 +7,26 @@ import 'package:intl/intl.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
-import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../../items/data/items_repository.dart';
 import '../../items/models/item_models.dart';
 import '../../items/ui/widgets/maintenance_form_sheet.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/maintenance_controller.dart';
+import 'widgets/maintenance_actions.dart';
 import 'widgets/maintenance_entry_card.dart';
 
-/// Widest the list grows on tablets / desktop; wider reads as a wall of text.
-const double _maxContentWidth = 760;
-
+/// Maintenance (`hoomi-screens3.jsx:5-34`): BigTitle with this week's count,
+/// Scheduled | Completed switch, search, server date filters, Scheduled
+/// grouped Late / This week / Later, "Add reminder" FAB → item picker → form.
 class MaintenanceScreen extends ConsumerStatefulWidget {
   const MaintenanceScreen({super.key, this.openCreate = false});
 
@@ -35,22 +38,14 @@ class MaintenanceScreen extends ConsumerStatefulWidget {
   ConsumerState<MaintenanceScreen> createState() => _MaintenanceScreenState();
 }
 
-class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
-
-  MaintenanceFilterStatus get _selectedTab =>
-      MaintenanceFilterStatus.values[_tabController.index];
+class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
+  late MaintenanceFilterStatus _tab = ref
+      .read(maintenanceControllerProvider)
+      .activeTab;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(
-      length: MaintenanceFilterStatus.values.length,
-      vsync: this,
-      initialIndex: ref.read(maintenanceControllerProvider).activeTab.index,
-    );
-    _tabController.addListener(_onTabChanged);
     // Refresh on every visit; the controller outlives the screen.
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _ensureLoaded(refresh: true),
@@ -76,9 +71,10 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
     });
   }
 
-  void _onTabChanged() {
-    if (_tabController.indexIsChanging) return;
-    ref.read(maintenanceControllerProvider.notifier).switchTab(_selectedTab);
+  void _selectTab(MaintenanceFilterStatus tab) {
+    if (tab == _tab) return;
+    setState(() => _tab = tab);
+    ref.read(maintenanceControllerProvider.notifier).switchTab(tab);
   }
 
   /// Loads the selected tab when the controller has nothing yet — on first
@@ -88,18 +84,11 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
     if (!mounted) return;
     final notifier = ref.read(maintenanceControllerProvider.notifier);
     final state = ref.read(maintenanceControllerProvider);
-    if (state.activeTab != _selectedTab) {
-      notifier.switchTab(_selectedTab);
+    if (state.activeTab != _tab) {
+      notifier.switchTab(_tab);
     } else if (refresh || state.status == MaintenanceLoadStatus.initial) {
       notifier.load();
     }
-  }
-
-  @override
-  void dispose() {
-    _tabController.removeListener(_onTabChanged);
-    _tabController.dispose();
-    super.dispose();
   }
 
   Future<void> _addEntry() async {
@@ -128,10 +117,16 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
       message = l10n.maintenanceEntryGoneSnackbar;
     } else {
       final failed = error != null;
+      final interval =
+          ref.read(maintenanceLastCompletedProvider)?.recurringIntervalDays ??
+          0;
       message = switch (notice.action) {
         MaintenanceAction.complete =>
           failed
               ? l10n.maintenanceMarkCompleteErrorSnackbar
+              // Recurring: the server already scheduled the next one.
+              : notice.undoable == null && interval > 0
+              ? l10n.maintenanceDoneNextIn(interval)
               : l10n.maintenanceMarkedCompleteSnackbar,
         MaintenanceAction.undoComplete =>
           failed
@@ -153,6 +148,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
       };
     }
     final undoable = notice.undoable;
+    // A SnackBar, not a toast: Undo needs an action (`showHToast` has none).
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -173,9 +169,11 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(maintenanceControllerProvider);
+    final notifier = ref.read(maintenanceControllerProvider.notifier);
 
-    // One listener for the whole screen: each card used to register its own,
-    // so one failure showed a snackbar per visible card.
+    // One listener for the whole screen (the detail page relies on it too),
+    // so one failure shows one snackbar.
     ref.listen<MaintenanceState>(maintenanceControllerProvider, (prev, next) {
       final notice = next.notice;
       if (notice != null && !identical(notice, prev?.notice)) {
@@ -186,185 +184,174 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
       }
     });
 
+    final completedTab = _tab == MaintenanceFilterStatus.completed;
+    final current = state.activeTab == _tab;
+    final now = DateTime.now();
+    final dueThisWeek = state.entries.where((e) {
+      final days = maintenanceDueDays(e, now);
+      return days != null && days <= 7;
+    }).length;
+
     return Scaffold(
-      appBar: AppBar(
-        leading: shellLeading(context),
-        title: Text(
-          l10n.maintenanceModule,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        bottom: TabBar(
-          controller: _tabController,
-          tabs: [
-            Tab(text: l10n.maintenanceTabScheduled),
-            Tab(text: l10n.maintenanceTabCompleted),
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(context),
+      floatingActionButton: HFab(
+        label: l10n.maintenanceAddReminder,
+        onPressed: _addEntry,
+      ),
+      body: NotificationListener<ScrollEndNotification>(
+        onNotification: (notification) {
+          if (notification.metrics.extentAfter < 300) notifier.loadMore();
+          return false;
+        },
+        child: GlassScreen(
+          onRefresh: notifier.refresh,
+          children: [
+            BigTitle(
+              title: l10n.maintenanceModule,
+              subtitle:
+                  !completedTab &&
+                      current &&
+                      state.status == MaintenanceLoadStatus.loaded &&
+                      !state.isFiltered
+                  ? l10n.maintenanceThisWeekCount(dueThisWeek)
+                  : null,
+              module: HoomiModule.maintenance,
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: HoomiViewToggle<MaintenanceFilterStatus>(
+                  showLabels: true,
+                  selected: _tab,
+                  onChanged: _selectTab,
+                  options: [
+                    HoomiViewOption(
+                      value: MaintenanceFilterStatus.scheduled,
+                      icon: Icons.event_rounded,
+                      label: l10n.maintenanceTabScheduled,
+                    ),
+                    HoomiViewOption(
+                      value: MaintenanceFilterStatus.completed,
+                      icon: Icons.task_alt_rounded,
+                      label: l10n.maintenanceTabCompleted,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            const _SearchField(),
+            const SizedBox(height: 12),
+            ..._body(context, l10n, state, notifier, completedTab, current),
+            // Room so the FAB never covers the last row's button.
+            const SizedBox(height: 72),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.maintenanceAddAction,
-        onPressed: _addEntry,
-        child: const Icon(Icons.add),
-      ),
-      body: Column(
-        children: [
-          const _SearchField(),
-          Expanded(
-            child: TabBarView(
-              controller: _tabController,
-              children: const [
-                _MaintenanceTabBody(status: MaintenanceFilterStatus.scheduled),
-                _MaintenanceTabBody(status: MaintenanceFilterStatus.completed),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
-}
 
-class _MaintenanceTabBody extends ConsumerWidget {
-  const _MaintenanceTabBody({required this.status});
-
-  final MaintenanceFilterStatus status;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(maintenanceControllerProvider);
-    final notifier = ref.read(maintenanceControllerProvider.notifier);
-
-    // The controller serves one tab at a time; the other page stays blank
-    // rather than flashing the wrong tab's entries during the swipe.
-    if (state.activeTab != status) return const SizedBox.shrink();
-
+  List<Widget> _body(
+    BuildContext context,
+    AppLocalizations l10n,
+    MaintenanceState state,
+    MaintenanceController notifier,
+    bool completedTab,
+    bool current,
+  ) {
     // While filtered, the chips stay up (with a spinner in the footer) so
     // the user can change or clear the filter.
-    if ((state.status == MaintenanceLoadStatus.initial ||
-            state.status == MaintenanceLoadStatus.loading) &&
-        state.entries.isEmpty &&
-        !state.isFiltered) {
-      return LoadingView(semanticsLabel: l10n.maintenanceModule);
+    if (!current ||
+        ((state.status == MaintenanceLoadStatus.initial ||
+                state.status == MaintenanceLoadStatus.loading) &&
+            state.entries.isEmpty &&
+            !state.isFiltered)) {
+      return [
+        SizedBox(
+          height: 240,
+          child: LoadingView(semanticsLabel: l10n.maintenanceModule),
+        ),
+      ];
     }
 
     if (state.status == MaintenanceLoadStatus.failure &&
         state.entries.isEmpty) {
-      return ErrorView(
-        message: l10n.maintenanceLoadError,
-        retryLabel: l10n.maintenanceReloadAction,
-        onRetry: notifier.load,
-      );
+      return [
+        ErrorView(
+          message: l10n.maintenanceLoadError,
+          retryLabel: l10n.maintenanceReloadAction,
+          onRetry: notifier.load,
+        ),
+      ];
     }
 
-    final completedTab = status == MaintenanceFilterStatus.completed;
-
     if (state.entries.isEmpty && !state.isFiltered) {
-      return RefreshIndicator(
-        onRefresh: notifier.refresh,
-        child: _FillScrollable(
-          child: completedTab
-              ? EmptyStateView(
-                  icon: Icons.check_circle_outline,
-                  title: l10n.maintenanceEmptyCompletedTitle,
-                  subtitle: l10n.maintenanceEmptyCompletedBody,
-                )
-              : EmptyStateView(
-                  icon: Icons.build_outlined,
-                  title: l10n.maintenanceEmptyScheduledTitle,
-                  subtitle: l10n.maintenanceEmptyScheduledBody,
-                ),
-        ),
-      );
+      return [
+        completedTab
+            ? EmptyStateView(
+                icon: Icons.check_circle_outline,
+                title: l10n.maintenanceEmptyCompletedTitle,
+                subtitle: l10n.maintenanceEmptyCompletedBody,
+              )
+            : EmptyStateView(
+                icon: Icons.build_outlined,
+                title: l10n.maintenanceEmptyScheduledTitle,
+                subtitle: l10n.maintenanceEmptyScheduledBody,
+              ),
+      ];
     }
 
     // Filtered on the server (MT4), so every page holds only matches.
-    final visible = state.entries;
-
-    return RefreshIndicator(
-      onRefresh: notifier.refresh,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final gutter = math.max(
-            HoomiSpacing.md,
-            (constraints.maxWidth - _maxContentWidth) / 2,
-          );
-          return NotificationListener<ScrollEndNotification>(
-            onNotification: (notification) {
-              if (notification.metrics.extentAfter < 300) notifier.loadMore();
-              return false;
-            },
-            child: ListView.builder(
-              physics: const AlwaysScrollableScrollPhysics(),
-              // Bottom room so the FAB never covers the last card's button.
-              padding: EdgeInsetsDirectional.fromSTEB(
-                gutter,
-                HoomiSpacing.sm,
-                gutter,
-                88,
-              ),
-              itemCount: visible.length + 2,
-              itemBuilder: (context, index) {
-                if (index == 0) {
-                  return _DateFilterChips(
-                    selected: state.dateFilter,
-                    showOverdue: !completedTab,
-                    onSelected: (f) => notifier.setDateFilter(
-                      f,
-                      firstDayOfWeekIndex: MaterialLocalizations.of(
-                        context,
-                      ).firstDayOfWeekIndex,
-                    ),
-                  );
-                }
-                final entryIndex = index - 1;
-                if (entryIndex == visible.length) {
-                  return _ListFooter(
-                    state: state,
-                    filteredEmpty:
-                        visible.isEmpty &&
-                        state.status == MaintenanceLoadStatus.loaded,
-                    onLoadMore: notifier.loadMore,
-                    onShowAll: notifier.clearFilters,
-                  );
-                }
-                final entry = visible[entryIndex];
-                return Padding(
-                  key: ValueKey(entry.id),
-                  padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                  child: MaintenanceEntryCard(
-                    entry: entry,
-                    busy: state.busyIds.contains(entry.id),
-                  ),
-                );
-              },
-            ),
-          );
-        },
-      ),
+    final entries = state.entries;
+    Widget rows(List<MaintenanceEntrySummary> list) => GlassList(
+      children: [
+        for (final entry in list)
+          MaintenanceEntryCard(
+            key: ValueKey(entry.id),
+            entry: entry,
+            busy: state.busyIds.contains(entry.id),
+          ),
+      ],
     );
-  }
-}
 
-/// A scrollable that fills the viewport, so an empty state can still be
-/// pulled to refresh.
-class _FillScrollable extends StatelessWidget {
-  const _FillScrollable({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: Center(child: child),
+    final now = DateTime.now();
+    return [
+      _DateFilterChips(
+        selected: state.dateFilter,
+        showOverdue: !completedTab,
+        onSelected: (f) => notifier.setDateFilter(
+          f,
+          firstDayOfWeekIndex: MaterialLocalizations.of(
+            context,
+          ).firstDayOfWeekIndex,
         ),
       ),
-    );
+      if (completedTab && entries.isNotEmpty) ...[
+        const SizedBox(height: 14),
+        rows(entries),
+      ] else
+        for (final group in MaintenanceGroup.values)
+          if (entries
+                  .where(
+                    (e) =>
+                        maintenanceGroupFor(maintenanceDueDays(e, now)) ==
+                        group,
+                  )
+                  .toList()
+              case final inGroup when inGroup.isNotEmpty) ...[
+            SecTitle(title: maintenanceGroupTitle(l10n, group)),
+            rows(inGroup),
+          ],
+      _ListFooter(
+        state: state,
+        filteredEmpty:
+            entries.isEmpty && state.status == MaintenanceLoadStatus.loaded,
+        onLoadMore: notifier.loadMore,
+        onShowAll: notifier.clearFilters,
+      ),
+    ];
   }
 }
 
@@ -386,27 +373,28 @@ class _DateFilterChips extends StatelessWidget {
       for (final f in MaintenanceDateFilter.values)
         if (showOverdue || f != MaintenanceDateFilter.overdue) f,
     ];
-    return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      child: Wrap(
-        spacing: HoomiSpacing.xs,
-        runSpacing: HoomiSpacing.xs,
-        children: [
-          for (final f in filters)
-            ChoiceChip(
-              label: Text(switch (f) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final f in filters)
+          // HChip is 40 high; the box pads it to the 44 px tap target.
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: HChip(
+              label: switch (f) {
                 MaintenanceDateFilter.all => l10n.maintenanceFilterAll,
                 MaintenanceDateFilter.overdue => l10n.maintenanceFilterOverdue,
                 MaintenanceDateFilter.thisWeek =>
                   l10n.maintenanceFilterThisWeek,
                 MaintenanceDateFilter.thisMonth =>
                   l10n.maintenanceFilterThisMonth,
-              }),
+              },
               selected: selected == f,
-              onSelected: (_) => onSelected(f),
+              onTap: () => onSelected(f),
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
@@ -430,11 +418,6 @@ class _SearchFieldState extends ConsumerState<_SearchField> {
     super.dispose();
   }
 
-  void _onChanged(String value) {
-    ref.read(maintenanceControllerProvider.notifier).setQuery(value);
-    setState(() {}); // clear button
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -445,42 +428,13 @@ class _SearchFieldState extends ConsumerState<_SearchField> {
     ) {
       if (query.isEmpty && _controller.text.trim().isNotEmpty) {
         _controller.clear();
-        setState(() {});
       }
     });
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            HoomiSpacing.md,
-            HoomiSpacing.sm,
-            HoomiSpacing.md,
-            0,
-          ),
-          child: TextField(
-            controller: _controller,
-            onChanged: _onChanged,
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              hintText: l10n.maintenanceSearchHint,
-              prefixIcon: const Icon(Icons.search),
-              isDense: true,
-              border: const OutlineInputBorder(),
-              suffixIcon: _controller.text.isEmpty
-                  ? null
-                  : IconButton(
-                      tooltip: l10n.clearSearch,
-                      icon: const Icon(Icons.clear),
-                      onPressed: () {
-                        _controller.clear();
-                        _onChanged('');
-                      },
-                    ),
-            ),
-          ),
-        ),
-      ),
+    return HField(
+      controller: _controller,
+      icon: Icons.search_rounded,
+      hint: l10n.maintenanceSearchHint,
+      onChanged: ref.read(maintenanceControllerProvider.notifier).setQuery,
     );
   }
 }
@@ -506,7 +460,7 @@ class _ListFooter extends StatelessWidget {
         if (state.status == MaintenanceLoadStatus.loading &&
             state.entries.isEmpty)
           const Padding(
-            padding: EdgeInsets.all(HoomiSpacing.lg),
+            padding: EdgeInsets.all(24),
             child: CircularProgressIndicator(),
           ),
         if (filteredEmpty)
@@ -514,24 +468,24 @@ class _ListFooter extends StatelessWidget {
             icon: Icons.filter_alt_off_outlined,
             title: l10n.maintenanceFilterEmptyTitle,
             subtitle: l10n.maintenanceFilterEmptyBody,
-            action: OutlinedButton(
+            action: HButton.glass(
+              label: l10n.maintenanceShowAll,
               onPressed: onShowAll,
-              child: Text(l10n.maintenanceShowAll),
             ),
           ),
         // An explicit button as well as scroll-to-load: a filtered list can
         // be too short to scroll, which left the remaining pages unreachable.
         if (state.hasMore)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+            padding: const EdgeInsets.only(top: 12),
             child: state.isLoadingMore
                 ? const SizedBox.square(
                     dimension: 32,
                     child: CircularProgressIndicator(strokeWidth: 3),
                   )
-                : TextButton(
+                : HButton.ghost(
+                    label: l10n.maintenanceLoadMoreAction,
                     onPressed: onLoadMore,
-                    child: Text(l10n.maintenanceLoadMoreAction),
                   ),
           ),
       ],
@@ -608,7 +562,7 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
 
     final Widget body;
     if (_loading) {
@@ -624,18 +578,20 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
         title: l10n.maintenanceNoItemsFound,
       );
     } else {
-      body = ListView.builder(
+      body = ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         itemCount: _items.length,
+        separatorBuilder: (_, _) => Divider(height: 1, color: g.hair),
         itemBuilder: (ctx, i) {
           final item = _items[i];
           final location = item.location?.name;
-          return ListTile(
-            leading: const Icon(Icons.inventory_2_outlined),
-            title: Text(
-              item.name,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+          return HRow(
+            leading: HThumb(
+              icon: Icons.inventory_2_rounded,
+              hue: HoomiModule.maintenance.hue,
+              size: 40,
             ),
+            title: Text(item.name),
             subtitle: location == null || location.isEmpty
                 ? null
                 : Text(location, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -646,48 +602,40 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
     }
 
     return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(g.radius),
+      ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 480, maxHeight: 560),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                HoomiSpacing.lg,
-                HoomiSpacing.lg,
-                HoomiSpacing.lg,
-                HoomiSpacing.sm,
-              ),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 20, 12),
               child: Text(
                 l10n.maintenanceSelectItemTitle,
-                style: textTheme.titleLarge,
+                style: hText(context, 20, weight: FontWeight.w800),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.lg),
-              child: TextField(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: HField(
                 controller: _searchController,
                 autofocus: true,
-                textInputAction: TextInputAction.search,
+                icon: Icons.search_rounded,
+                hint: l10n.maintenanceSelectItemHint,
                 onChanged: _onSearchChanged,
-                decoration: InputDecoration(
-                  hintText: l10n.maintenanceSelectItemHint,
-                  prefixIcon: const Icon(Icons.search),
-                  border: const OutlineInputBorder(),
-                ),
               ),
             ),
-            const SizedBox(height: HoomiSpacing.xs),
+            const SizedBox(height: 8),
             Expanded(child: body),
             Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.sm),
+              padding: const EdgeInsets.all(12),
               child: Align(
                 alignment: AlignmentDirectional.centerEnd,
-                child: TextButton(
+                child: HButton.ghost(
+                  label: MaterialLocalizations.of(context).cancelButtonLabel,
                   onPressed: () => Navigator.of(context).pop(),
-                  child: Text(
-                    MaterialLocalizations.of(context).cancelButtonLabel,
-                  ),
                 ),
               ),
             ),

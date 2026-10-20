@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_ai_repository.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_capabilities_provider.dart';
@@ -162,7 +163,7 @@ void main() {
 
     await pumpScreen(tester);
 
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
     expect(find.byIcon(Icons.history), findsOneWidget);
   });
 

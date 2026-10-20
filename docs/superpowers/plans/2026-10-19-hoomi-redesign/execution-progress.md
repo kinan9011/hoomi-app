@@ -18,8 +18,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | 06 | search-scanner-notifications | done | `58abd354` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5510 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 07 | inventory-core | done | `66ae7a57` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5612 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 08 | food-and-shopping | done | `494778ae` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5882 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 09 | money | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6186 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 10 | home-and-hobbies | pending | | |
+| 09 | money | done | `8cfece0e` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6186 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
+| 10 | home-and-hobbies | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6501 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 11 | settings-account-onboarding | pending | | |
 | 12 | polish-and-hardening | pending | | |
 | final | verification | pending | | |
@@ -427,3 +427,73 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
     - "Spent on" excludes subcategories.
     - The filter sheet's Reset/Apply aren't pinned (`showGlassSheet` scrolls its content). They are reachable, and a test checks it.
     - Explorer results and amount charts show no currency, and the rate titles' `→` doesn't mirror in RTL (both HEAD).
+
+### Wave 10 — home-and-hobbies
+
+- **Decisions:**
+  - **Maintenance:** new route `maintenanceDetail` `/maintenance/:id` (`MaintenanceTaskDetailScreen`, own chrome, child of `maintenance`). The list is grouped Late / This week / Later with a tonal "Done" on each row, and tapping a row opens the detail. The row kebab is gone; Snooze, Edit and Delete are reached by long-press (plus a screen-reader action) and from the detail overflow. A recurring "Done" toasts "Done. Next one in N days", and the next occurrence lands in its group from the PATCH response. One-off tasks keep the SnackBar with Undo; recurring tasks never had Undo. There is no single-entry GET, so a deep-linked detail pages through the list (`status=both`) until it finds the entry, with a bar in the loading, error and not-found states. **D8 omitted:** "Done before" history, "Last done", "Takes about", Reminder, item photo.
+  - **Calendar:**
+    - The custom month grid is kept rather than theming `table_calendar`, for the plan Step 3 decision; it keeps one screen-reader node per day.
+    - Dots and legend use `HoomiColors.oklch(0.65, 0.16, module.hue)`. A cell shows at most 3 dots plus "+N".
+    - Legend chips are the new calendar-local `CalendarFilterChip` (an `HChip` with a dot) and filter client-side. Desktop uses 1.5fr / 1fr columns, and "Go to today" is always shown, disabled on today.
+    - Event rows keep the existing status line, where "Overdue" in danger is the design's "Late", instead of the design's module short name. Maintenance events still open the item.
+  - **Wardrobe** (Clothes | Outfits home, Today's outfit card, colour-swatch tiles, top-bar tools menu with every sub-screen; clothing and outfit detail redesigned; the other 20 screens restyled with the patterns):
+    - New read-only `wardrobeHomeTodayProvider` (`ui/home/wardrobe_home_today.dart`). It is refreshed after a wear from Today, the clothing detail or the outfit detail, and on return from any screen opened from home (`pushFromWardrobeHome`).
+    - There is now one colour table, `wardrobeColorLch` in `wardrobe_item_format.dart`, which the tiles use too. Khaki is now olive and teal was added.
+    - The public share page (`/shared/wardrobe/:token`) has a route-local `_PublicBar`, with no shell search, bell or add button at any width.
+    - Wardrobe reports: the verb `TabBar` became an `HChip` row, tap only.
+    - Shared form bar: `ui/widgets/wardrobe_form_top_bar.dart`.
+    - **D8 omitted:**
+      - "Another idea": there is no re-suggest call.
+      - Tile photos: the list has no cover field.
+      - Outfit-row mini tiles and last worn, and the looks-list collage: summaries carry no item ids.
+      - Clothing "Outfit" action: creating a look needs a name.
+      - "In these outfits" and outfit "Worn" history: no data for either.
+      - Rule sentence builder: nothing in the API supports it.
+    - **Built:** "Wash" (hidden for lent, sold or donated items), cost per wear in the facts, and "Plan it for a day" (`createPlan`; chips stay disabled until the month has loaded).
+  - **Printing:**
+    - The root has 76 px `HRing` spool cards (danger below 20 %), a Printers list and a "Scan a spool label" button. The old config-gated analytics sections are kept below the design part.
+    - The current job comes from the shared `printerJobsProvider` + `currentPrintJob` (`widgets/printing_printer_auto_jobs_section.dart`), which root and printer detail both use. There is one status→tone mapping (disconnected is neutral) and one indeterminate progress bar. Printers have no progress field, so no % is shown.
+    - List rows show a status pill plus "Loaded: spool" only, because a per-row job fetch would be N+1.
+    - Weigh rejects input below the empty weight and NaN/Infinity; remaining is never negative.
+    - Load into printer is built (the printer update accepts an active spool). "Dry it" is omitted (D8).
+    - Settings tabs are an `HChip` row at every width (the desktop rail is gone). The locations kanban is a fixed-height strip.
+  - **Process:**
+    - 10 parallel slices with disjoint ownership (5 opus, 5 sonnet), each with a task review; S3, S7 and S9 needed fix rounds.
+    - Then S11 (route tests + 5 integration fixes), a whole-wave review (4 Important: RTL chevron double-flip at 10 sites, a stale Today card after outfit wear, duplicated printing job/status logic, two colour tables), one fix wave, and a clean scoped re-review.
+    - 97 new ARB keys in en/ar/de.
+- **For later waves:**
+  - `test/helpers/shell_route_harness.dart` pumps a route the way the shell does, and uses a **test copy** of the shell's top-bar rule, because the real shell needs sync/DB/WS. Update it if the chrome rule changes.
+  - `test/features/wardrobe/wardrobe_screens_smoke_test.dart` and `printing_redesign_test.dart` "all printing routes build" walk every manifest route of their module automatically. List screens are only checked in the error state, and printing routes don't check Back.
+  - Material chevron/arrow icons already mirror in RTL (`matchTextDirection`), so never flip them by hand.
+  - **Wave 12:**
+    - Still Material: the maintenance edit form sheet (items feature), the printing filter/sort/weight-adjust/chart widgets, the printing form dialogs, the lending return/borrow sheets, and the wardrobe trip/wishlist/item/look form fields (themed `TextFormField`, not `HField`).
+    - Tap targets: `HChip` / `HButton.small` are 40 px (plan chips, settings tabs, trip finding dismiss), and 320 px calendar day cells are ≈37 px.
+    - The desk `GlassTopBar` still adds search, bell and Add on create/inventory forms.
+    - The calendar `eventsForDay` is called twice per cell.
+    - Calendar rows identify the module only by icon, which is weak for screen readers.
+    - The maintenance "{n} this week" count covers loaded pages only.
+- **Tests:**
+  - New files:
+
+    | File | Tests |
+    |------|-------|
+    | `maintenance/maintenance_redesign_test` | 17 |
+    | `calendar/calendar_redesign_test` | 20 |
+    | `wardrobe/wardrobe_redesign_test` | 20 |
+    | `wardrobe/wardrobe_details_redesign_test` | 31 |
+    | `wardrobe/wardrobe_closet_screens_redesign_test` | 35 |
+    | `wardrobe/wardrobe_lending_trips_wishlist_redesign_test` | 20 |
+    | `wardrobe/wardrobe_import_share_ai_redesign_test` | 25 |
+    | `wardrobe/wardrobe_screens_smoke_test` | 4, table-driven |
+    | `printing/printing_redesign_test` | 17 |
+    | `printing/printing_catalog_printers_redesign_test` | 47 |
+    | `printing/printing_settings_redesign_test` | 22 |
+
+    The counts are `test`/`testWidgets` call sites.
+  - Existing tests got finder-only updates. The a11y matrices for maintenance, calendar, printing root and wardrobe home moved from 48 to 44 px (Wave 07/08 precedent). Three maintenance tests now long-press the row instead of tapping the kebab. The wardrobe calendar RTL test had asserted the double-flip bug and was corrected.
+  - Final full run (JSON reporter, `-j 2`): **+6501, 28 skipped, 0 failed**. Route guard 3/3. Analyze: 155 info, identical per rule and file. `flutter build linux --debug` ok.
+- **Limitations:**
+  - No GUI smoke walk (headless); the smoke script is covered only by widget tests.
+  - Not device-tested: scanning a spool label, photo upload on the clothing hero, and the calendar plan → main calendar round trip.
+  - A usage-limit stop hit all 10 implementers early; they were resumed with no lost work.

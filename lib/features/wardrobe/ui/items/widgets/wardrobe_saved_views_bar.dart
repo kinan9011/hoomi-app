@@ -6,7 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_items_controller.dart';
 
@@ -24,13 +24,13 @@ class WardrobeSavedViewsBar extends ConsumerWidget {
 
     // No fixed height: chips grow with the text scale.
     return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      padding: const EdgeInsets.only(bottom: 10),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
             for (final (index, view) in pinned.indexed) ...[
-              if (index > 0) const SizedBox(width: HoomiSpacing.sm),
+              if (index > 0) const SizedBox(width: 8),
               _PinnedViewChip(
                 label: view.name,
                 active: state.appliedSavedViewId == view.id,
@@ -66,16 +66,15 @@ class _PinnedViewChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChoiceChip(
-      avatar: Icon(active ? Icons.close : Icons.bookmark_outline, size: 18),
-      label: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 220),
-        child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+    final chip = ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 240),
+      child: HChip(
+        icon: active ? Icons.close_rounded : Icons.bookmark_outline_rounded,
+        label: label,
+        selected: active,
+        onTap: onSelected,
       ),
-      selected: active,
-      showCheckmark: false,
-      onSelected: (_) => onSelected(),
-      tooltip: active ? clearTooltip : null,
     );
+    return active ? Tooltip(message: clearTooltip, child: chip) : chip;
   }
 }

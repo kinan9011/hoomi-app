@@ -5,9 +5,11 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../locations/data/taxonomy_controller.dart';
 import '../../locations/models/location_models.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/printing_filaments_controller.dart';
 import '../data/printing_locations_controller.dart';
 import '../data/printing_spools_controller.dart';
@@ -296,12 +298,7 @@ class _PrintingSpoolCreateScreenState
   // ─── Build ────────────────────────────────────────────────────────────────
 
   Widget _buildFieldGroup(List<Widget> children, HoomiColors colors) {
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        border: Border.all(color: colors.hairline),
-      ),
+    return GlassCard(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -368,21 +365,14 @@ class _PrintingSpoolCreateScreenState
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: colors.surfaceAlt,
-      appBar: AppBar(
-        title: Text(
-          isEditMode ? l10n.printingEditSpoolTitle : l10n.printingNewSpoolTitle,
-          style: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-          onPressed: () => context.pop(),
-        ),
-        backgroundColor: colors.surface,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.transparent,
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(
+        context,
+        leading: TopBarLeading.close,
+        title: isEditMode
+            ? l10n.printingEditSpoolTitle
+            : l10n.printingNewSpoolTitle,
+        actions: const [],
       ),
       body: SafeArea(
         child: Form(
@@ -617,59 +607,20 @@ class _PrintingSpoolCreateScreenState
         ),
       ),
       bottomNavigationBar: SafeArea(
-        child: Container(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            boxShadow: [
-              BoxShadow(
-                color: colors.ink.withValues(alpha: 0.05),
-                blurRadius: 10,
-                offset: const Offset(0, -4),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: HButton(
+                full: true,
+                icon: Icons.check_rounded,
+                label: l10n.printingSaveSpoolAction,
+                loading: _submitting,
+                onPressed: _submitting ? null : _doSubmit,
               ),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Flexible(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 600),
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: FilledButton(
-                      onPressed: _submitting ? null : _doSubmit,
-                      style: FilledButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            HoomiSpacing.radiusLg,
-                          ),
-                        ),
-                      ),
-                      child: _submitting
-                          ? SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  colors.surface,
-                                ),
-                              ),
-                            )
-                          : Text(
-                              l10n.printingSaveSpoolAction,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

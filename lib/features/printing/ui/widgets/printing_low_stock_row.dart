@@ -1,63 +1,40 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../models/printing_models.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../models/printing_models.dart';
+import 'printing_spool_card.dart';
 
-/// Display-only warning row for a spool with low remaining filament.
-///
-/// Parent is responsible for handling taps — this widget is display-only.
+/// Low-stock spool row for a `GlassList`: colour ring, name and the
+/// remaining grams. Opens the spool when [onTap] is set.
 class PrintingLowStockRow extends StatelessWidget {
-  const PrintingLowStockRow({super.key, required this.spool});
+  const PrintingLowStockRow({
+    super.key,
+    required this.spool,
+    this.onTap,
+    this.divider = false,
+  });
 
   final SpoolOut spool;
+  final VoidCallback? onTap;
+  final bool divider;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final filamentName =
-        spool.filament?.name ?? l10n.printingSpoolUnknownFilament;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: HoomiSpacing.xs),
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
+    final g = context.glass;
+    return HRow(
+      divider: divider,
+      leading: PrintingSpoolRing(spool: spool, size: 46, discSize: 34),
+      title: Text(spool.filament?.name ?? l10n.printingSpoolUnknownFilament),
+      subtitle: Text(
+        l10n.printingLowStockAmount(spool.weightRemaining.toStringAsFixed(0)),
       ),
-      decoration: BoxDecoration(
-        color: colors.warning.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.warning_amber_outlined, color: colors.warning, size: 18),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            // Ink text on the tinted background: warning-on-warning text
-            // failed contrast; the icon carries the warning color.
-            child: Text(
-              filamentName,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Text(
-            l10n.printingLowStockAmount(
-              spool.weightRemaining.toStringAsFixed(0),
-            ),
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-          ),
-        ],
-      ),
+      trailing: onTap == null
+          ? null
+          : Icon(Icons.chevron_right_rounded, color: g.inkMuted),
+      onTap: onTap,
     );
   }
 }

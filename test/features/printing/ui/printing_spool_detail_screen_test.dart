@@ -117,7 +117,7 @@ void main() {
     await tester.pumpWidget(_wrap(_FailingDetail(spool: _spool)));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byIcon(Icons.more_horiz_rounded));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('spoolArchiveMenu')));
     await tester.pumpAndSettle();

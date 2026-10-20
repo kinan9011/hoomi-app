@@ -1049,6 +1049,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarSwitchToMonthView => 'Switch to month view';
 
   @override
+  String get calendarGlassSubtitle => 'Everything that\'s due, from every app';
+
+  @override
+  String get calendarDayToday => 'Today';
+
+  @override
+  String get calendarDayTomorrow => 'Tomorrow';
+
+  @override
+  String calendarMoreEvents(int count) {
+    return '+$count';
+  }
+
+  @override
   String get cameraPermissionBody =>
       'Hoomi needs camera access to scan codes. Grant permission in Settings.';
 
@@ -9685,6 +9699,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingLabelPresetsCreated => 'Preset created.';
 
   @override
+  String printingLabelPresetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count presets',
+      one: '1 preset',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get printingLabelPresetsDeleted => 'Preset deleted.';
 
   @override
@@ -10230,6 +10255,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingPrintersTitle => 'Printers';
 
   @override
+  String printingPrintersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count printers',
+      one: '1 printer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printingPrintersPrintingCount(int count) {
+    return '$count printing';
+  }
+
+  @override
+  String printingPrinterLoadedSpool(String name) {
+    return 'Loaded: $name';
+  }
+
+  @override
+  String get printingPrinterMoreActions => 'More actions';
+
+  @override
+  String printingMaterialsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count materials',
+      one: '1 material',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printingMaterialsMoreActions => 'More actions';
+
+  @override
+  String printingManufacturersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count manufacturers',
+      one: '1 manufacturer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printingCatalogCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filaments',
+      one: '1 filament',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get printingPrintersTooltip => 'Printers';
 
   @override
@@ -10347,6 +10432,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingSeeAll => 'See all';
+
+  @override
+  String printingHomeSubtitle(int count, int low) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spools',
+      one: '1 spool',
+    );
+    return '$_temp0 · $low running low';
+  }
+
+  @override
+  String get printingHomeRunningLow => 'Running low';
+
+  @override
+  String printingHomePercentLeft(String percent) {
+    return '$percent% left';
+  }
+
+  @override
+  String printingHomeGramsLeft(String brand, String grams) {
+    return '$brand · $grams g left';
+  }
+
+  @override
+  String printingHomeGramsLeftNoBrand(String grams) {
+    return '$grams g left';
+  }
+
+  @override
+  String printingHomeLoaded(String spool) {
+    return 'Loaded: $spool';
+  }
+
+  @override
+  String get printingHomeScanLabel => 'Scan a spool label';
+
+  @override
+  String get printingHomePrintInProgress => 'Print in progress';
+
+  @override
+  String printingSpoolRingOf(String total) {
+    return 'of $total g left';
+  }
+
+  @override
+  String printingSpoolGrams(String grams) {
+    return '$grams g';
+  }
+
+  @override
+  String printingSpoolDiameterValue(String mm) {
+    return '$mm mm';
+  }
+
+  @override
+  String printingSpoolTempRange(String min, String max) {
+    return '$min–$max °C';
+  }
+
+  @override
+  String printingSpoolTemp(String value) {
+    return '$value °C';
+  }
+
+  @override
+  String printingSpoolLowBannerBody(String grams) {
+    return '$grams g of filament left';
+  }
+
+  @override
+  String get printingSpoolBuyMore => 'Buy more';
+
+  @override
+  String get printingSpoolPrintLabel => 'Print label';
+
+  @override
+  String get printingSpoolLoad => 'Load';
+
+  @override
+  String get printingSpoolLoadTitle => 'Load into a printer';
+
+  @override
+  String printingSpoolLoaded(String printer) {
+    return 'Loaded into $printer';
+  }
+
+  @override
+  String get printingSpoolLoadError =>
+      'Could not load this spool. Check your connection and try again.';
+
+  @override
+  String get printingSpoolPrintSettings => 'Print settings';
+
+  @override
+  String get printingSpoolNozzle => 'Nozzle';
+
+  @override
+  String get printingSpoolBed => 'Bed';
+
+  @override
+  String get printingSpoolDiameter => 'Diameter';
+
+  @override
+  String get printingSpoolDetailsSection => 'Details';
+
+  @override
+  String get printingSpoolUsedFor => 'Used for';
+
+  @override
+  String get printingSpoolMoreActions => 'More actions';
+
+  @override
+  String get printingWeighTitle => 'Weigh the spool';
+
+  @override
+  String printingWeighBody(String grams) {
+    return 'Put the spool on a kitchen scale and type what it shows. Hoomi takes off the empty spool weight ($grams g).';
+  }
+
+  @override
+  String get printingWeighBodyNoTare =>
+      'Put the spool on a kitchen scale and type what it shows. No empty spool weight is set, so the whole reading counts as filament.';
+
+  @override
+  String get printingWeighHint => 'e.g. 1070';
+
+  @override
+  String get printingWeighFieldLabel => 'Scale reading in grams';
+
+  @override
+  String printingWeighBelowEmpty(String grams) {
+    return 'That\'s less than the empty spool ($grams g).';
+  }
+
+  @override
+  String get printingWeighInvalid => 'Type the weight in grams.';
 
   @override
   String printingSelectionModeSemantics(int count) {
@@ -19219,6 +19442,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeLookDetailLoadError => 'Couldn\'t load this look';
 
   @override
+  String get wardrobeLookDetailWearToday => 'Wear this today';
+
+  @override
+  String get wardrobeLookDetailPlanSection => 'Plan it for a day';
+
+  @override
+  String wardrobeLookDetailPlannedFor(String day) {
+    return 'Planned for $day';
+  }
+
+  @override
+  String get wardrobeLookDetailPackForTrip => 'Pack for a trip';
+
+  @override
   String get wardrobeLookItemsHeading => 'Items in this look';
 
   @override
@@ -26191,6 +26428,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maintenanceNoDate => 'No date';
 
   @override
+  String maintenanceThisWeekCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things to do this week',
+      one: '1 thing to do this week',
+      zero: 'Nothing to do this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceGroupLate => 'Late';
+
+  @override
+  String get maintenanceGroupLater => 'Later';
+
+  @override
+  String maintenanceDaysLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceDueToday => 'Today';
+
+  @override
+  String get maintenanceDueTomorrow => 'Tomorrow';
+
+  @override
+  String maintenanceDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count days',
+      one: 'In 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceDoneAction => 'Done';
+
+  @override
+  String maintenanceDoneNextIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done. Next one in $count days',
+      one: 'Done. Next one in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceAddReminder => 'Add reminder';
+
+  @override
+  String get maintenanceDetailDueToday => 'Due today';
+
+  @override
+  String maintenanceDetailDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Due in $count days',
+      one: 'Due tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maintenanceNextWeekAction => 'Next week';
+
+  @override
+  String get maintenanceMarkDoneAction => 'Mark as done';
+
+  @override
+  String get maintenanceHowToTitle => 'How to do it';
+
+  @override
+  String get maintenanceDetailsTitle => 'Details';
+
+  @override
+  String get maintenanceRepeatsLabel => 'Repeats';
+
+  @override
+  String get maintenanceRepeatsNever => 'Doesn\'t repeat';
+
+  @override
+  String get maintenanceForItemLabel => 'For';
+
+  @override
   String maintenanceOpenItem(String name) {
     return 'Open item $name';
   }
@@ -26487,10 +26822,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String printingSpoolOpenLocationSemantics(String name) {
     return 'Open location $name';
   }
-
-  @override
-  String get printingSpoolLoadError =>
-      'Could not load this spool. Check your connection and try again.';
 
   @override
   String get printingSpoolDeleteError => 'Could not delete spool. Try again.';
@@ -27345,6 +27676,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeHomeLoadMoreError => 'Couldn\'t load more results';
 
   @override
+  String wardrobeHomePieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pieces',
+      one: '1 piece',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeHomeOutfits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count outfits',
+      one: '1 outfit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeHomeClothesTab => 'Clothes';
+
+  @override
+  String get wardrobeHomeOutfitsTab => 'Outfits';
+
+  @override
+  String get wardrobeHomeTodaysOutfit => 'Today\'s outfit';
+
+  @override
+  String get wardrobeHomeWearThis => 'Wear this';
+
+  @override
+  String get wardrobeHomeWearThisDone => 'Saved as worn today';
+
+  @override
+  String get wardrobeHomeOutfitWornToday => 'Worn today';
+
+  @override
+  String wardrobeHomeWornTimes(int count) {
+    return 'Worn $count×';
+  }
+
+  @override
+  String get wardrobeHomeAddClothing => 'Add clothing';
+
+  @override
+  String get wardrobeHomeAiStylist => 'AI stylist';
+
+  @override
+  String get wardrobeHomeAllOutfits => 'All outfits';
+
+  @override
   String get wardrobeSavedViewUpdateError => 'Couldn\'t update this saved view';
 
   @override
@@ -28062,6 +28447,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wardrobeDetailRuleKindRestrictedTo => 'Restricted to';
+
+  @override
+  String get wardrobeDetailWearingToday => 'I\'m wearing this today';
+
+  @override
+  String wardrobeDetailSizeValue(String size) {
+    return 'Size $size';
+  }
+
+  @override
+  String get wardrobeDetailCleanState => 'Clean';
+
+  @override
+  String get wardrobeDetailNeedsWashState => 'Needs washing';
+
+  @override
+  String get wardrobeDetailWashAction => 'Wash';
+
+  @override
+  String get wardrobeDetailMovedToLaundry => 'Moved to the laundry';
+
+  @override
+  String get wardrobeDetailGiveAwayAction => 'Give away';
+
+  @override
+  String get wardrobeDetailGiveAwayTitle => 'Give this away?';
+
+  @override
+  String get wardrobeDetailGiveAwayBody => 'It will be marked as donated.';
+
+  @override
+  String get wardrobeDetailGaveAway => 'Marked as donated';
+
+  @override
+  String get wardrobeDetailFactsSection => 'Details';
+
+  @override
+  String get wardrobeDetailFactWorn => 'Worn';
+
+  @override
+  String wardrobeDetailFactWornTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeDetailFactLastWorn => 'Last worn';
+
+  @override
+  String get wardrobeDetailFactBought => 'Bought';
 
   @override
   String get wardrobeFormNotSetOption => 'Not set';

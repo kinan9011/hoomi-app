@@ -10,13 +10,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_mutation_status.dart';
 import '../../controllers/wardrobe_picker_providers.dart';
 import '../../controllers/wardrobe_trip_detail_controller.dart';
@@ -28,8 +30,6 @@ import 'wardrobe_trip_form_screen.dart';
 import 'wardrobe_trip_format.dart';
 import 'wardrobe_trips_screen.dart' show confirmAndDeleteTrip;
 
-const double _kMaxContentWidth = 720;
-
 enum _TripMenuAction { edit, delete }
 
 class WardrobeTripDetailScreen extends ConsumerWidget {
@@ -40,6 +40,7 @@ class WardrobeTripDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     final provider = wardrobeTripDetailControllerProvider(tripId);
     final state = ref.watch(provider);
     final controller = ref.read(provider.notifier);
@@ -48,163 +49,147 @@ class WardrobeTripDetailScreen extends ConsumerWidget {
     final evaluating =
         state.evaluateWarningsStatus == WardrobeMutationStatus.submitting;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          trip?.destination ?? l10n.wardrobeTripsTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: [
-          if (canManage && trip != null) ...[
-            IconButton(
-              tooltip: l10n.wardrobeTripEvaluateWarningsAction,
-              onPressed: evaluating
-                  ? null
-                  : () => _evaluateWarnings(context, controller),
-              icon: evaluating
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.fact_check_outlined),
-            ),
-            PopupMenuButton<_TripMenuAction>(
-              tooltip: l10n.wardrobeTripMoreActions,
-              onSelected: (action) async {
-                switch (action) {
-                  case _TripMenuAction.edit:
-                    await Navigator.of(context).push<bool>(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            WardrobeTripFormScreen(initialTrip: trip),
-                      ),
-                    );
-                  case _TripMenuAction.delete:
-                    final deleted = await confirmAndDeleteTrip(
-                      context,
-                      ref,
-                      trip,
-                    );
-                    if (deleted && context.mounted) _leave(context);
-                }
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: _TripMenuAction.edit,
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.edit_outlined),
-                    title: Text(l10n.wardrobeTripEditTitle),
+    final actions = <Widget>[
+      if (canManage && trip != null) ...[
+        evaluating
+            ? const SizedBox.square(
+                dimension: 44,
+                child: Center(
+                  child: SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
                   ),
                 ),
-                PopupMenuItem(
-                  value: _TripMenuAction.delete,
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      Icons.delete_outline,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                    title: Text(l10n.wardrobeTripDeleteAction),
+              )
+            : HIconButton(
+                icon: Icons.fact_check_outlined,
+                label: l10n.wardrobeTripEvaluateWarningsAction,
+                onPressed: () => _evaluateWarnings(context, controller),
+              ),
+        PopupMenuButton<_TripMenuAction>(
+          tooltip: l10n.wardrobeTripMoreActions,
+          icon: Icon(Icons.more_horiz_rounded, color: g.ink),
+          onSelected: (action) async {
+            switch (action) {
+              case _TripMenuAction.edit:
+                await Navigator.of(context).push<bool>(
+                  MaterialPageRoute(
+                    builder: (_) => WardrobeTripFormScreen(initialTrip: trip),
                   ),
-                ),
-              ],
-            ),
-          ],
-        ],
-      ),
-      body: SafeArea(
-        child: switch (state.status) {
-          WardrobeTripDetailStatus.initial ||
-          WardrobeTripDetailStatus.loading => Center(
-            child: LoadingView(semanticsLabel: l10n.wardrobeTripsTitle),
-          ),
-          WardrobeTripDetailStatus.notFound => Center(
-            child: EmptyStateView(
-              icon: Icons.luggage_outlined,
-              title: l10n.wardrobeTripNotFoundTitle,
-              subtitle: l10n.wardrobeTripNotFoundBody,
-              action: OutlinedButton.icon(
-                icon: const Icon(Icons.arrow_back),
-                label: Text(l10n.wardrobeTripBackToTrips),
-                onPressed: () => _leave(context),
+                );
+              case _TripMenuAction.delete:
+                final deleted = await confirmAndDeleteTrip(context, ref, trip);
+                if (deleted && context.mounted) _leave(context);
+            }
+          },
+          itemBuilder: (context) => [
+            PopupMenuItem(
+              value: _TripMenuAction.edit,
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(l10n.wardrobeTripEditTitle),
               ),
             ),
-          ),
-          WardrobeTripDetailStatus.failure => Center(
-            child: ErrorView(
-              message: l10n.wardrobeTripLoadError,
-              retryLabel: l10n.retry,
-              onRetry: controller.retry,
+            PopupMenuItem(
+              value: _TripMenuAction.delete,
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.delete_outline, color: g.danger.fg),
+                title: Text(l10n.wardrobeTripDeleteAction),
+              ),
             ),
+          ],
+        ),
+      ],
+    ];
+
+    final List<Widget> content = switch (state.status) {
+      WardrobeTripDetailStatus.initial || WardrobeTripDetailStatus.loading => [
+        SizedBox(
+          height: 320,
+          child: LoadingView(semanticsLabel: l10n.wardrobeTripsTitle),
+        ),
+      ],
+      WardrobeTripDetailStatus.notFound => [
+        EmptyStateView(
+          icon: Icons.luggage_outlined,
+          title: l10n.wardrobeTripNotFoundTitle,
+          subtitle: l10n.wardrobeTripNotFoundBody,
+          action: HButton.glass(
+            icon: Icons.arrow_back_rounded,
+            label: l10n.wardrobeTripBackToTrips,
+            onPressed: () => _leave(context),
           ),
-          WardrobeTripDetailStatus.loaded =>
-            trip == null
-                ? Center(
-                    child: ErrorView(
-                      message: l10n.wardrobeTripLoadError,
-                      retryLabel: l10n.retry,
-                      onRetry: controller.retry,
+        ),
+      ],
+      WardrobeTripDetailStatus.failure => [_loadError(l10n, controller)],
+      WardrobeTripDetailStatus.loaded =>
+        trip == null
+            ? [_loadError(l10n, controller)]
+            : [
+                DetailLayout(
+                  hero: _TripHero(trip: trip, state: state),
+                  body: [
+                    if (state.activeFindings.isNotEmpty) ...[
+                      SecTitle(title: l10n.wardrobeTripFindingsHeading),
+                      _FindingsSection(
+                        findings: state.activeFindings,
+                        pendingIds: state.pendingDismissFindingIds,
+                        isOwner: canManage,
+                        onDismiss: (id) async {
+                          final ok = await controller.dismissFinding(id);
+                          if (!ok && context.mounted) {
+                            _snack(
+                              context,
+                              l10n.wardrobeTripDismissFindingError,
+                            );
+                          }
+                        },
+                      ),
+                    ],
+                    SecTitle(title: l10n.wardrobeTripPackListHeading),
+                    _PackListSection(
+                      tripId: tripId,
+                      state: state,
+                      isOwner: canManage,
                     ),
-                  )
-                : RefreshIndicator(
-                    onRefresh: () async {
-                      await controller.refresh();
-                      if (ref.read(provider).error != null && context.mounted) {
-                        _snack(context, l10n.wardrobeTripLoadError);
-                      }
-                    },
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.all(HoomiSpacing.md),
-                      children: [
-                        _constrained(_TripHeaderCard(trip: trip)),
-                        const SizedBox(height: HoomiSpacing.md),
-                        if (state.items.isNotEmpty) ...[
-                          _constrained(_PackingProgressCard(state: state)),
-                          const SizedBox(height: HoomiSpacing.md),
-                        ],
-                        if (state.activeFindings.isNotEmpty) ...[
-                          _constrained(
-                            _FindingsSection(
-                              findings: state.activeFindings,
-                              pendingIds: state.pendingDismissFindingIds,
-                              isOwner: canManage,
-                              onDismiss: (id) async {
-                                final ok = await controller.dismissFinding(id);
-                                if (!ok && context.mounted) {
-                                  _snack(
-                                    context,
-                                    l10n.wardrobeTripDismissFindingError,
-                                  );
-                                }
-                              },
-                            ),
-                          ),
-                          const SizedBox(height: HoomiSpacing.md),
-                        ],
-                        _constrained(
-                          _PackListSection(
-                            tripId: tripId,
-                            state: state,
-                            isOwner: canManage,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-        },
+                  ],
+                ),
+              ],
+    };
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        bottomBar: false,
+        top: shellTopBar(
+          context,
+          title: trip?.destination ?? l10n.wardrobeTripsTitle,
+          actions: actions,
+        ),
+        onRefresh: state.status == WardrobeTripDetailStatus.loaded
+            ? () async {
+                await controller.refresh();
+                if (ref.read(provider).error != null && context.mounted) {
+                  _snack(context, l10n.wardrobeTripLoadError);
+                }
+              }
+            : null,
+        children: content,
       ),
     );
   }
 
-  static Widget _constrained(Widget child) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: _kMaxContentWidth),
-      child: child,
-    ),
-  );
+  Widget _loadError(AppLocalizations l10n, WardrobeTripDetailController c) =>
+      ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 320),
+        child: ErrorView(
+          message: l10n.wardrobeTripLoadError,
+          retryLabel: l10n.retry,
+          onRetry: c.retry,
+        ),
+      );
 
   void _leave(BuildContext context) {
     if (context.canPop()) {
@@ -235,16 +220,18 @@ void _snack(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
-class _TripHeaderCard extends StatelessWidget {
-  const _TripHeaderCard({required this.trip});
+/// Hero column: tinted box, destination, dates, chips, notes and packing
+/// progress.
+class _TripHero extends StatelessWidget {
+  const _TripHero({required this.trip, required this.state});
 
   final WardrobeTrip trip;
+  final WardrobeTripDetailState state;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final activities = decodeWardrobeTripActivities(trip.activitiesJson);
     final days =
@@ -252,146 +239,91 @@ class _TripHeaderCard extends StatelessWidget {
           trip.endDate,
         ).difference(wardrobeTripDay(trip.startDate)).inDays +
         1;
-
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                Icons.flight_takeoff_rounded,
-                color: colors.primary,
-                size: 24,
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      trip.destination,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${formatWardrobeTripRange(trip, locale)} · '
-                      '${l10n.wardrobeTripDurationLabel(days)}',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
-            children: [
-              Chip(
-                label: Text(
-                  wardrobeTripTimingLabel(l10n, trip, DateTime.now()),
-                ),
-                visualDensity: VisualDensity.compact,
-              ),
-              Chip(
-                avatar: const Icon(Icons.luggage_outlined, size: 16),
-                label: Text(wardrobeLuggageLabel(l10n, trip.luggageCapacity)),
-                visualDensity: VisualDensity.compact,
-              ),
-              if (trip.laundryAvailable)
-                Chip(
-                  avatar: const Icon(
-                    Icons.local_laundry_service_outlined,
-                    size: 16,
-                  ),
-                  label: Text(l10n.wardrobeTripLaundryLabel),
-                  visualDensity: VisualDensity.compact,
-                ),
-              for (final activity in kWardrobeTripActivities)
-                if (activities.contains(activity))
-                  Chip(
-                    label: Text(wardrobeTripActivityLabel(l10n, activity)),
-                    visualDensity: VisualDensity.compact,
-                  ),
-            ],
-          ),
-          if (trip.notes != null && trip.notes!.trim().isNotEmpty) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(trip.notes!.trim(), style: theme.textTheme.bodyMedium),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _PackingProgressCard extends StatelessWidget {
-  const _PackingProgressCard({required this.state});
-
-  final WardrobeTripDetailState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
     final total = state.items.length;
     final done = state.packedOrDoneCount;
     final missing = state.items
         .where((i) => i.state == WardrobePackState.missing)
         .length;
 
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.wardrobeTripPackedProgress(done, total),
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HeroBox(
+          hue: HoomiModule.wardrobe.hue,
+          icon: Icons.flight_takeoff_rounded,
+          height: 150,
+        ),
+        HeroTitle(
+          title: trip.destination,
+          subtitle:
+              '${formatWardrobeTripRange(trip, locale)} · '
+              '${l10n.wardrobeTripDurationLabel(days)}',
+          chips: [
+            HPill(label: wardrobeTripTimingLabel(l10n, trip, DateTime.now())),
+            HPill(
+              icon: Icons.luggage_outlined,
+              label: wardrobeLuggageLabel(l10n, trip.luggageCapacity),
+            ),
+            if (trip.laundryAvailable)
+              HPill(
+                icon: Icons.local_laundry_service_outlined,
+                label: l10n.wardrobeTripLaundryLabel,
+              ),
+            for (final activity in kWardrobeTripActivities)
+              if (activities.contains(activity))
+                HPill(label: wardrobeTripActivityLabel(l10n, activity)),
+          ],
+        ),
+        if (trip.notes != null && trip.notes!.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 12, 4, 0),
+            child: Text(
+              trip.notes!.trim(),
+              style: hText(context, 15, color: g.inkSoft),
             ),
           ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Semantics(
-            label: l10n.wardrobeTripPackedProgress(done, total),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-              child: LinearProgressIndicator(
-                value: total == 0 ? 0 : done / total,
-                minHeight: 8,
-                backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                color: colors.success,
+        if (total > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: GlassCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.wardrobeTripPackedProgress(done, total),
+                    style: hText(context, 15.5, weight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 10),
+                  HBar(
+                    value: done / total,
+                    hue: HoomiModule.wardrobe.hue,
+                    semanticLabel: l10n.wardrobeTripPackedProgress(done, total),
+                  ),
+                  if (missing > 0) ...[
+                    const SizedBox(height: 10),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.report_gmailerrorred_outlined,
+                          size: 18,
+                          color: g.warn.fg,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l10n.wardrobeTripMissingCount(missing),
+                            style: hText(context, 13.5, color: g.inkSoft),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
               ),
             ),
           ),
-          if (missing > 0) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              children: [
-                Icon(
-                  Icons.report_gmailerrorred_outlined,
-                  size: 18,
-                  color: colors.warning,
-                ),
-                const SizedBox(width: HoomiSpacing.xs),
-                Expanded(
-                  child: Text(
-                    l10n.wardrobeTripMissingCount(missing),
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ],
-      ),
+      ],
     );
   }
 }
@@ -411,39 +343,16 @@ class _FindingsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.tips_and_updates_outlined, color: colors.warning),
-              const SizedBox(width: HoomiSpacing.xs),
-              Expanded(
-                child: Text(
-                  l10n.wardrobeTripFindingsHeading,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
+    return GlassList(
+      children: [
+        for (final finding in findings)
+          _FindingRow(
+            finding: finding,
+            isOwner: isOwner,
+            isPending: pendingIds.contains(finding.id),
+            onDismiss: () => onDismiss(finding.id),
           ),
-          for (final finding in findings) ...[
-            const Divider(height: HoomiSpacing.lg),
-            _FindingRow(
-              finding: finding,
-              isOwner: isOwner,
-              isPending: pendingIds.contains(finding.id),
-              onDismiss: () => onDismiss(finding.id),
-            ),
-          ],
-        ],
-      ),
+      ],
     );
   }
 }
@@ -464,41 +373,52 @@ class _FindingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final text = wardrobePackingFindingText(l10n, finding);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          text.title,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w600,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.tips_and_updates_outlined, size: 20, color: g.warn.fg),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      text.title,
+                      style: hText(context, 15, weight: FontWeight.w700),
+                    ),
+                    if (text.body != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(
+                          text.body!,
+                          style: hText(context, 13.5, color: g.inkSoft),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ),
-        if (text.body != null) ...[
-          const SizedBox(height: 2),
-          Text(
-            text.body!,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+          if (isOwner)
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: HButton.ghost(
+                small: true,
+                label: l10n.wardrobeTripDismissFindingAction,
+                loading: isPending,
+                onPressed: onDismiss,
+              ),
             ),
-          ),
         ],
-        if (isOwner)
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: TextButton(
-              onPressed: isPending ? null : onDismiss,
-              child: isPending
-                  ? const SizedBox.square(
-                      dimension: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l10n.wardrobeTripDismissFindingAction),
-            ),
-          ),
-      ],
+      ),
     );
   }
 }
@@ -520,71 +440,61 @@ class _PackListSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final itemsById = ref.watch(wardrobeItemsByIdProvider);
     final adding =
         state.addItemStatus == WardrobeMutationStatus.submitting ||
         state.addFromLookStatus == WardrobeMutationStatus.submitting;
 
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.wardrobeTripPackListHeading,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          if (isOwner) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            Wrap(
-              spacing: HoomiSpacing.sm,
-              runSpacing: HoomiSpacing.xs,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (isOwner)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: [
-                FilledButton.tonalIcon(
-                  icon: adding
-                      ? const SizedBox.square(
-                          dimension: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.add, size: 18),
-                  label: Text(l10n.wardrobeTripPackItemAddAction),
+                HButton.tonal(
+                  icon: Icons.add_rounded,
+                  label: l10n.wardrobeTripPackItemAddAction,
+                  loading: adding,
                   onPressed: adding ? null : () => _pickItems(context, ref),
                 ),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.style_outlined, size: 18),
-                  label: Text(l10n.wardrobeTripPackFromLookAction),
+                HButton.glass(
+                  icon: Icons.style_outlined,
+                  label: l10n.wardrobeTripPackFromLookAction,
                   onPressed: adding ? null : () => _pickLook(context, ref),
                 ),
               ],
             ),
-          ],
-          const SizedBox(height: HoomiSpacing.sm),
-          if (state.items.isEmpty)
-            EmptyStateView(
-              icon: Icons.luggage_outlined,
-              title: l10n.wardrobeTripPackItemEmpty,
-              subtitle: isOwner ? l10n.wardrobeTripPackItemEmptyBody : null,
-            )
-          else
-            for (final (index, item) in state.items.indexed) ...[
-              if (index > 0) const Divider(height: 1),
-              _PackItemRow(
-                item: item,
-                wardrobeItem: item.itemId == null
-                    ? null
-                    : itemsById[item.itemId],
-                isOwner: isOwner,
-                isPending:
-                    state.pendingItemStateIds.contains(item.id) ||
-                    state.pendingRemoveItemIds.contains(item.id),
-                onChangeState: (next) => _changeState(context, ref, item, next),
-                onRemove: () => _remove(context, ref, item),
-              ),
+          ),
+        if (state.items.isEmpty)
+          EmptyStateView(
+            icon: Icons.luggage_outlined,
+            title: l10n.wardrobeTripPackItemEmpty,
+            subtitle: isOwner ? l10n.wardrobeTripPackItemEmptyBody : null,
+          )
+        else
+          GlassList(
+            children: [
+              for (final item in state.items)
+                _PackItemRow(
+                  item: item,
+                  wardrobeItem: item.itemId == null
+                      ? null
+                      : itemsById[item.itemId],
+                  isOwner: isOwner,
+                  isPending:
+                      state.pendingItemStateIds.contains(item.id) ||
+                      state.pendingRemoveItemIds.contains(item.id),
+                  onChangeState: (next) =>
+                      _changeState(context, ref, item, next),
+                  onRemove: () => _remove(context, ref, item),
+                ),
             ],
-        ],
-      ),
+          ),
+      ],
     );
   }
 
@@ -607,24 +517,15 @@ class _PackListSection extends ConsumerWidget {
     WardrobePackListItem item,
   ) async {
     final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.wardrobeTripPackItemRemoveTitle),
-        content: Text(l10n.wardrobeTripPackItemRemoveBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.wardrobeTripPackItemRemoveAction),
-          ),
-        ],
-      ),
+    final confirmed = await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.remove_circle_outline_rounded,
+      title: l10n.wardrobeTripPackItemRemoveTitle,
+      description: l10n.wardrobeTripPackItemRemoveBody,
+      destructiveLabel: l10n.wardrobeTripPackItemRemoveAction,
+      keepLabel: l10n.cancel,
     );
-    if (confirmed != true || !context.mounted) return;
+    if (!confirmed || !context.mounted) return;
     final ok = await _controller(ref).removePackItem(item.id);
     if (!context.mounted) return;
     _snack(
@@ -694,8 +595,7 @@ class _PackItemRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final name = wardrobeItem?.name ?? l10n.wardrobeTripPackItemUnknown;
     final next = wardrobeNextPackStates(item.state);
     final canPack = isOwner && next.contains(WardrobePackState.packed);
@@ -703,10 +603,10 @@ class _PackItemRow extends StatelessWidget {
         item.state == WardrobePackState.packed ||
         item.state == WardrobePackState.returned;
     final stateColor = switch (item.state) {
-      WardrobePackState.packed => colors.success,
-      WardrobePackState.returned => colors.info,
-      WardrobePackState.missing => colors.warning,
-      _ => theme.colorScheme.onSurfaceVariant,
+      WardrobePackState.packed => g.ok.fg,
+      WardrobePackState.returned => g.info.fg,
+      WardrobePackState.missing => g.warn.fg,
+      _ => g.inkSoft,
     };
     final subtitle = [
       wardrobePackStateLabel(l10n, item.state),
@@ -718,7 +618,7 @@ class _PackItemRow extends StatelessWidget {
     final Widget leading;
     if (isPending) {
       leading = const SizedBox.square(
-        dimension: 48,
+        dimension: 44,
         child: Center(
           child: SizedBox.square(
             dimension: 20,
@@ -727,14 +627,14 @@ class _PackItemRow extends StatelessWidget {
         ),
       );
     } else if (canPack) {
-      leading = IconButton(
-        tooltip: l10n.wardrobeTripMarkPackedAction(name),
-        icon: Icon(Icons.radio_button_unchecked, color: stateColor),
+      leading = HIconButton(
+        label: l10n.wardrobeTripMarkPackedAction(name),
+        icon: Icons.radio_button_unchecked,
         onPressed: () => onChangeState(WardrobePackState.packed),
       );
     } else {
       leading = SizedBox.square(
-        dimension: 48,
+        dimension: 44,
         child: Icon(
           isPacked
               ? Icons.check_circle_rounded
@@ -746,22 +646,22 @@ class _PackItemRow extends StatelessWidget {
       );
     }
 
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
+    return HRow(
       leading: leading,
       title: Text(
         name,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: isPacked
-            ? TextStyle(color: theme.colorScheme.onSurfaceVariant)
-            : null,
+        style: hText(
+          context,
+          16,
+          weight: FontWeight.w700,
+          color: isPacked ? g.inkSoft : g.ink,
+        ),
       ),
       subtitle: Text(
         subtitle,
-        maxLines: 2,
+        maxLines: 3,
         overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.bodySmall?.copyWith(color: stateColor),
+        style: hText(context, 13.5, color: stateColor),
       ),
       onTap: wardrobeItem == null
           ? null
@@ -770,6 +670,7 @@ class _PackItemRow extends StatelessWidget {
       trailing: isOwner && !isPending
           ? PopupMenuButton<String>(
               tooltip: l10n.wardrobeTripPackItemActions(name),
+              icon: Icon(Icons.more_horiz_rounded, color: g.inkSoft),
               onSelected: (value) {
                 if (value == _removeValue) {
                   onRemove();

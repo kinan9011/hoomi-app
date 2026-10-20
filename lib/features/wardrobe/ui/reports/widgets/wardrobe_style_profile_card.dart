@@ -7,11 +7,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../core/theme/hoomi_colors.dart';
-import '../../../../../core/theme/hoomi_spacing.dart';
-import '../../../../../core/widgets/hoomi_card.dart';
+import '../../../../../core/theme/hoomi_glass.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../core/widgets/loading_view.dart';
 import '../../../../../l10n/app_localizations.dart';
+import '../../../../_shared/module_definitions.dart';
 import '../../../data/wardrobe_items_repository.dart';
 import '../../../models/wardrobe_core_models.dart';
 import '../../items/wardrobe_item_format.dart';
@@ -97,34 +97,38 @@ class _WardrobeStyleProfileCardState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final profile = ref.watch(wardrobeStyleProfileProvider);
 
-    return HoomiCard(
+    return GlassCard(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              const Icon(Icons.auto_awesome_outlined, size: 20),
-              const SizedBox(width: HoomiSpacing.xs),
+              HThumb(
+                icon: Icons.auto_awesome_rounded,
+                hue: HoomiModule.wardrobe.hue,
+                size: 40,
+              ),
+              const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  l10n.wardrobeStyleProfileHeading,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.wardrobeStyleProfileHeading,
+                    style: hText(context, 17, weight: FontWeight.w800),
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: HoomiSpacing.sm),
+          const SizedBox(height: 12),
           profile.when(
             skipLoadingOnRefresh: true,
             skipLoadingOnReload: true,
             loading: () => const Padding(
-              padding: EdgeInsets.all(HoomiSpacing.md),
+              padding: EdgeInsets.all(16),
               child: LoadingView(),
             ),
             error: (_, _) => Column(
@@ -132,31 +136,28 @@ class _WardrobeStyleProfileCardState
               children: [
                 Text(
                   l10n.wardrobeStyleProfileLoadError,
-                  style: TextStyle(color: colors.danger),
+                  style: hText(context, 14.5, color: g.danger.fg),
                 ),
-                TextButton.icon(
-                  icon: const Icon(Icons.refresh, size: 18),
-                  label: Text(l10n.retry),
+                const SizedBox(height: 8),
+                HButton.glass(
+                  icon: Icons.refresh_rounded,
+                  label: l10n.retry,
                   onPressed: () => ref.invalidate(wardrobeStyleProfileProvider),
                 ),
               ],
             ),
             data: (data) => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _buildLoaded(context, l10n, colors, data),
-                const SizedBox(height: HoomiSpacing.xs),
+                _buildLoaded(context, l10n, data),
+                const SizedBox(height: 12),
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton.icon(
-                    onPressed: _recomputing ? null : _recompute,
-                    icon: _recomputing
-                        ? const SizedBox.square(
-                            dimension: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.refresh, size: 18),
-                    label: Text(l10n.wardrobeStyleProfileRecomputeAction),
+                  child: HButton.glass(
+                    icon: Icons.refresh_rounded,
+                    label: l10n.wardrobeStyleProfileRecomputeAction,
+                    loading: _recomputing,
+                    onPressed: _recompute,
                   ),
                 ),
               ],
@@ -170,17 +171,44 @@ class _WardrobeStyleProfileCardState
   Widget _buildLoaded(
     BuildContext context,
     AppLocalizations l10n,
-    HoomiColors colors,
     WardrobeStyleProfileResponse profile,
   ) {
     if (profile.empty) {
       return Text(l10n.wardrobeStyleProfileEmpty);
     }
 
-    final theme = Theme.of(context);
+    final g = context.glass;
     final display = profile.display;
     final topCategories = _topN(profile.profile, 'by_category', 3);
     final topColors = _topN(profile.profile, 'by_color', 3);
+
+    Widget group(String label, List<MapEntry<String, num>> entries) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 14, bottom: 8),
+          child: Text(
+            label,
+            style: hText(
+              context,
+              13,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
+            ),
+          ),
+        ),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final entry in entries)
+              HPill(
+                label: '${formatWardrobeEnumValue(entry.key)} (${entry.value})',
+              ),
+          ],
+        ),
+      ],
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,61 +216,28 @@ class _WardrobeStyleProfileCardState
         if (display != null)
           Text(
             l10n.wardrobeStyleProfileTotalItems(display.totalItems),
-            style: theme.textTheme.bodyMedium,
+            style: hText(context, 15, weight: FontWeight.w700),
           ),
-        if (topCategories.isNotEmpty) ...[
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            l10n.wardrobeStyleProfileTopCategoriesLabel,
-            style: theme.textTheme.labelMedium,
+        if (topCategories.isNotEmpty)
+          group(l10n.wardrobeStyleProfileTopCategoriesLabel, topCategories),
+        if (topColors.isNotEmpty)
+          group(l10n.wardrobeStyleProfileTopColorsLabel, topColors),
+        if (display != null && display.unused30d.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Text(
+              l10n.wardrobeStyleProfileUnused30dLabel(display.unused30d.length),
+              style: hText(context, 13.5, color: g.inkSoft),
+            ),
           ),
-          Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
-            children: [
-              for (final entry in topCategories)
-                Chip(
-                  label: Text(
-                    '${formatWardrobeEnumValue(entry.key)} (${entry.value})',
-                  ),
-                  visualDensity: VisualDensity.compact,
-                ),
-            ],
+        if (display != null && display.unused90d.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              l10n.wardrobeStyleProfileUnused90dLabel(display.unused90d.length),
+              style: hText(context, 13.5, color: g.inkSoft),
+            ),
           ),
-        ],
-        if (topColors.isNotEmpty) ...[
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            l10n.wardrobeStyleProfileTopColorsLabel,
-            style: theme.textTheme.labelMedium,
-          ),
-          Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
-            children: [
-              for (final entry in topColors)
-                Chip(
-                  label: Text(
-                    '${formatWardrobeEnumValue(entry.key)} (${entry.value})',
-                  ),
-                  visualDensity: VisualDensity.compact,
-                ),
-            ],
-          ),
-        ],
-        if (display != null && display.unused30d.isNotEmpty) ...[
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            l10n.wardrobeStyleProfileUnused30dLabel(display.unused30d.length),
-            style: theme.textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-          ),
-        ],
-        if (display != null && display.unused90d.isNotEmpty) ...[
-          Text(
-            l10n.wardrobeStyleProfileUnused90dLabel(display.unused90d.length),
-            style: theme.textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-          ),
-        ],
       ],
     );
   }

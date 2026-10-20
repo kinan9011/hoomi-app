@@ -4,21 +4,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
-import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/generated/manifest.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/calendar_controller.dart';
 import '../models/calendar_event.dart';
 import 'widgets/calendar_event_card.dart';
+import 'widgets/calendar_filter_chip.dart';
 import 'widgets/calendar_month_grid.dart';
 
+/// Calendar (`hoomi-screens3.jsx:43-84`): legend/filter chips, month card,
+/// day list (desktop: 1.5fr / 1fr columns) or a month agenda.
 class CalendarScreen extends ConsumerStatefulWidget {
   const CalendarScreen({super.key});
 
@@ -117,12 +121,37 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     }
   }
 
+  void _selectDay(DateTime selected) {
+    final day = DateUtils.dateOnly(selected);
+    setState(() => _selectedDay = day);
+    // A greyed day from the neighbouring month opens that month.
+    if (day.month != _focusedDay.month || day.year != _focusedDay.year) {
+      _showMonth(day);
+    }
+  }
+
+  /// "Today" / "Tomorrow" / "Monday, 19 October".
+  String _dayLabel(DateTime day) {
+    final l10n = AppLocalizations.of(context)!;
+    final today = DateUtils.dateOnly(DateTime.now());
+    if (DateUtils.isSameDay(day, today)) return l10n.calendarDayToday;
+    if (DateUtils.isSameDay(
+      day,
+      DateTime(today.year, today.month, today.day + 1),
+    )) {
+      return l10n.calendarDayTomorrow;
+    }
+    return DateFormat.MMMMEEEEd(
+      Localizations.localeOf(context).toString(),
+    ).format(day);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final calState = ref.watch(calendarControllerProvider);
     final usableModules = ref.watch(usableModulesProvider);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     // A collection switch rebuilds the controller back to `initial`; enabling
     // or disabling a module changes which sources the month needs.
@@ -155,354 +184,256 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         calState.eventsByDay.isEmpty;
     final showMonthError =
         calState.status == CalendarLoadStatus.failure && !showFullError;
+    final onToday =
+        _isCurrentMonth(_focusedDay) &&
+        DateUtils.isSameDay(_selectedDay, DateTime.now());
+    final desk = context.isExpanded;
+    final narrowLarge =
+        MediaQuery.sizeOf(context).width < 400 &&
+        MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
-    return Scaffold(
-      backgroundColor: colors.surface,
-      appBar: AppBar(
-        leading: shellLeading(context),
-        title: Text(l10n.calendarModule),
-        actions: [
-          if (!_isCurrentMonth(_focusedDay) ||
-              !DateUtils.isSameDay(_selectedDay, DateTime.now()))
-            IconButton(
-              tooltip: l10n.calendarGoToToday,
-              icon: const Icon(Icons.today_outlined),
-              onPressed: _goToToday,
-            ),
-          IconButton(
-            tooltip: _isListMode
-                ? l10n.calendarSwitchToMonthView
-                : l10n.calendarSwitchToListView,
-            icon: Icon(
-              _isListMode
-                  ? Icons.calendar_month_outlined
-                  : Icons.view_agenda_outlined,
-            ),
-            onPressed: () => setState(() => _isListMode = !_isListMode),
-          ),
-        ],
-      ),
-      body: RefreshIndicator(
-        onRefresh: _refresh,
-        child: Align(
-          alignment: AlignmentDirectional.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                if (filters.length > 1)
-                  SliverToBoxAdapter(
-                    child: _FilterBar(
-                      filters: filters,
-                      selected: effectiveState.filter,
-                      onSelected: _controller.setFilter,
-                    ),
-                  ),
-                SliverToBoxAdapter(
-                  child: _MonthHeader(
-                    month: _focusedDay,
-                    onPrevious: () => _showMonth(
-                      DateTime(_focusedDay.year, _focusedDay.month - 1),
-                    ),
-                    onNext: () => _showMonth(
-                      DateTime(_focusedDay.year, _focusedDay.month + 1),
-                    ),
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: SizedBox(
-                    height: 2,
-                    child: waiting && !showSpinner
-                        ? LinearProgressIndicator(
-                            minHeight: 2,
-                            color: colors.accent,
-                          )
-                        : null,
-                  ),
-                ),
-                if (showMonthError)
-                  SliverToBoxAdapter(
-                    child: _MonthErrorBanner(
-                      message: l10n.calendarMonthLoadError(
-                        MaterialLocalizations.of(
-                          context,
-                        ).formatMonthYear(_focusedDay),
-                      ),
-                      retryLabel: l10n.calendarRetry,
-                      onRetry: _refresh,
-                    ),
-                  ),
-                if (showSpinner)
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: LoadingView(semanticsLabel: l10n.calendarLoading),
-                  )
-                else if (showFullError)
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: ErrorView(
-                      message: l10n.calendarLoadError,
-                      retryLabel: l10n.calendarRetry,
-                      onRetry: _refresh,
-                    ),
-                  )
-                else if (_isListMode)
-                  ..._buildMonthList(context, effectiveState, monthLoaded)
-                else ...[
-                  SliverToBoxAdapter(
-                    child: _buildCalendar(context, effectiveState, colors),
-                  ),
-                  ..._buildDayList(context, effectiveState, monthLoaded),
-                ],
-                const SliverToBoxAdapter(
-                  child: SizedBox(height: HoomiSpacing.lg),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCalendar(
-    BuildContext context,
-    CalendarState calState,
-    HoomiColors colors,
-  ) {
-    return CalendarMonthGrid(
-      month: _focusedDay,
-      selectedDay: _selectedDay,
-      eventCount: (day) => calState.eventsForDay(day).length,
-      markers: (day) => _markers(calState.eventsForDay(day), colors),
-      onDaySelected: (selected) {
-        final day = DateUtils.dateOnly(selected);
-        setState(() => _selectedDay = day);
-        // A greyed day from the neighbouring month opens that month.
-        if (day.month != _focusedDay.month || day.year != _focusedDay.year) {
-          _showMonth(day);
-        }
-      },
-      onPreviousMonth: () =>
-          _showMonth(DateTime(_focusedDay.year, _focusedDay.month - 1)),
-      onNextMonth: () =>
-          _showMonth(DateTime(_focusedDay.year, _focusedDay.month + 1)),
-    );
-  }
-
-  /// Event dots; the day cell's label already says the count.
-  Widget? _markers(List<CalendarEvent> events, HoomiColors colors) {
-    if (events.isEmpty) return null;
-    final dotColors = <Color>{
-      for (final event in events) calendarEventColor(event, colors),
-    }.take(3);
-    return PositionedDirectional(
-      bottom: 2,
-      start: 0,
-      end: 0,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+    final monthCard = GlassCard(
+      padding: const EdgeInsets.all(14),
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (final color in dotColors)
-            Container(
-              width: 6,
-              height: 6,
-              margin: const EdgeInsets.symmetric(horizontal: 1.5),
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          _MonthHeader(
+            month: _focusedDay,
+            onPrevious: () =>
+                _showMonth(DateTime(_focusedDay.year, _focusedDay.month - 1)),
+            onNext: () =>
+                _showMonth(DateTime(_focusedDay.year, _focusedDay.month + 1)),
+          ),
+          if (!_isListMode) ...[
+            const SizedBox(height: 10),
+            CalendarMonthGrid(
+              month: _focusedDay,
+              selectedDay: _selectedDay,
+              rowHeight: desk ? 64 : 46,
+              eventCount: (day) => effectiveState.eventsForDay(day).length,
+              dotColors: (day) => [
+                for (final e in effectiveState.eventsForDay(day))
+                  calendarModuleDotColor(calendarEventModule(e)),
+              ],
+              onDaySelected: _selectDay,
+              onPreviousMonth: () =>
+                  _showMonth(DateTime(_focusedDay.year, _focusedDay.month - 1)),
+              onNextMonth: () =>
+                  _showMonth(DateTime(_focusedDay.year, _focusedDay.month + 1)),
             ),
+          ],
+        ],
+      ),
+    );
+
+    final List<Widget> content;
+    if (showSpinner) {
+      content = [
+        monthCard,
+        SizedBox(
+          height: 200,
+          child: LoadingView(semanticsLabel: l10n.calendarLoading),
+        ),
+      ];
+    } else if (showFullError) {
+      content = [
+        monthCard,
+        SizedBox(
+          height: 280,
+          child: ErrorView(
+            message: l10n.calendarLoadError,
+            retryLabel: l10n.calendarRetry,
+            onRetry: _refresh,
+          ),
+        ),
+      ];
+    } else if (_isListMode) {
+      content = [monthCard, ..._monthAgenda(effectiveState, monthLoaded)];
+    } else if (desk) {
+      content = [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(flex: 3, child: monthCard),
+            const SizedBox(width: 20),
+            Expanded(
+              flex: 2,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: _dayList(effectiveState, monthLoaded),
+              ),
+            ),
+          ],
+        ),
+      ];
+    } else {
+      content = [monthCard, ..._dayList(effectiveState, monthLoaded)];
+    }
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(
+          context,
+          actions: [
+            // Always here (no shifting bar); disabled while on today.
+            HIconButton(
+              icon: Icons.today_rounded,
+              label: l10n.calendarGoToToday,
+              onPressed: onToday ? null : _goToToday,
+            ),
+            HIconButton(
+              icon: _isListMode
+                  ? Icons.calendar_month_rounded
+                  : Icons.view_agenda_rounded,
+              label: _isListMode
+                  ? l10n.calendarSwitchToMonthView
+                  : l10n.calendarSwitchToListView,
+              onPressed: () => setState(() => _isListMode = !_isListMode),
+            ),
+          ],
+        ),
+        onRefresh: _refresh,
+        children: [
+          // The 30 px title breaks long words at 320 px / 2x text: cap its
+          // scale and drop the icon on narrow phones (Subscriptions precedent).
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.4,
+            child: BigTitle(
+              title: l10n.calendarModule,
+              subtitle: l10n.calendarGlassSubtitle,
+              module: narrowLarge ? null : HoomiModule.calendar,
+            ),
+          ),
+          if (filters.length > 1)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final filter in filters)
+                    CalendarFilterChip(
+                      label: switch (filter) {
+                        CalendarFilter.all => l10n.calendarFilterAll,
+                        CalendarFilter.maintenance =>
+                          l10n.calendarFilterMaintenance,
+                        CalendarFilter.subscriptions =>
+                          l10n.calendarFilterSubscriptions,
+                        CalendarFilter.wardrobe => l10n.calendarFilterWardrobe,
+                      },
+                      dotColor: switch (filter) {
+                        CalendarFilter.all => null,
+                        CalendarFilter.maintenance => calendarModuleDotColor(
+                          HoomiModule.maintenance,
+                        ),
+                        CalendarFilter.subscriptions => calendarModuleDotColor(
+                          HoomiModule.subscriptionTracker,
+                        ),
+                        CalendarFilter.wardrobe => calendarModuleDotColor(
+                          HoomiModule.wardrobe,
+                        ),
+                      },
+                      selected: filter == effectiveState.filter,
+                      onTap: () => _controller.setFilter(filter),
+                    ),
+                ],
+              ),
+            ),
+          if (showMonthError)
+            HBanner(
+              tone: HTone.danger,
+              icon: Icons.error_outline_rounded,
+              title: l10n.calendarMonthLoadError(
+                MaterialLocalizations.of(context).formatMonthYear(_focusedDay),
+              ),
+              actionLabel: l10n.calendarRetry,
+              onAction: _refresh,
+              margin: const EdgeInsets.only(bottom: 16),
+            ),
+          SizedBox(
+            height: 2,
+            child: waiting && !showSpinner
+                ? LinearProgressIndicator(minHeight: 2, color: g.accent)
+                : null,
+          ),
+          const SizedBox(height: 6),
+          ...content,
         ],
       ),
     );
   }
 
-  List<Widget> _buildDayList(
-    BuildContext context,
-    CalendarState calState,
-    bool monthLoaded,
-  ) {
+  /// Selected day's heading and rows (month mode).
+  List<Widget> _dayList(CalendarState calState, bool monthLoaded) {
     final l10n = AppLocalizations.of(context)!;
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final dateLabel = DateFormat.yMMMMEEEEd(
-      Localizations.localeOf(context).toString(),
-    ).format(_selectedDay);
     final events = calState.eventsForDay(_selectedDay);
     final monthEmpty = calState.eventDaysInMonth(_focusedDay).isEmpty;
+    final heading = SecTitle(title: _dayLabel(_selectedDay));
 
-    final Widget body;
-    if (events.isNotEmpty) {
+    if (events.isNotEmpty) return [heading, _rows(events)];
+    if (monthEmpty && monthLoaded) {
       return [
-        _sectionHeader(context, l10n.calendarEventsForDay(dateLabel)),
-        _eventList(events),
+        EmptyStateView(
+          icon: Icons.event_available_outlined,
+          title: l10n.calendarEmptyTitle,
+          subtitle: l10n.calendarEmptyBody,
+        ),
       ];
-    } else if (monthEmpty && monthLoaded) {
-      body = EmptyStateView(
-        icon: Icons.event_available_outlined,
-        title: l10n.calendarEmptyTitle,
-        subtitle: l10n.calendarEmptyBody,
-      );
-    } else if (monthEmpty && !monthLoaded) {
-      // Still loading this month, or it failed (banner above).
-      body = const SizedBox.shrink();
-    } else {
-      body = Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.lg,
-        ),
-        child: Text(
-          l10n.calendarNoDayEvents(dateLabel),
-          textAlign: TextAlign.center,
-          style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
-        ),
-      );
     }
+    // Still loading this month, or it failed (banner above).
+    if (monthEmpty) return const [];
     return [
-      if (!(monthEmpty && monthLoaded))
-        _sectionHeader(context, l10n.calendarEventsForDay(dateLabel)),
-      SliverToBoxAdapter(child: body),
+      heading,
+      GlassCard(
+        child: Text(
+          l10n.calendarNoDayEvents(
+            DateFormat.yMMMMEEEEd(
+              Localizations.localeOf(context).toString(),
+            ).format(_selectedDay),
+          ),
+          textAlign: TextAlign.center,
+          style: hText(context, 15, color: context.glass.inkSoft),
+        ),
+      ),
     ];
   }
 
-  List<Widget> _buildMonthList(
-    BuildContext context,
-    CalendarState calState,
-    bool monthLoaded,
-  ) {
+  /// The whole month grouped by day (list mode).
+  List<Widget> _monthAgenda(CalendarState calState, bool monthLoaded) {
     final l10n = AppLocalizations.of(context)!;
     final days = calState.eventDaysInMonth(_focusedDay);
     if (days.isEmpty) {
       return [
-        SliverToBoxAdapter(
-          child: monthLoaded
-              ? EmptyStateView(
-                  icon: Icons.event_available_outlined,
-                  title: l10n.calendarEmptyTitle,
-                  subtitle: l10n.calendarEmptyBody,
-                )
-              : const SizedBox.shrink(),
-        ),
+        if (monthLoaded)
+          EmptyStateView(
+            icon: Icons.event_available_outlined,
+            title: l10n.calendarEmptyTitle,
+            subtitle: l10n.calendarEmptyBody,
+          ),
       ];
     }
-    final dayFormat = DateFormat.MMMMEEEEd(
-      Localizations.localeOf(context).toString(),
-    );
     return [
       for (final day in days) ...[
-        _sectionHeader(context, dayFormat.format(day)),
-        _eventList(calState.eventsForDay(day)),
+        SecTitle(title: _dayLabel(day)),
+        _rows(calState.eventsForDay(day)),
       ],
     ];
   }
 
-  Widget _sectionHeader(BuildContext context, String text) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.md,
-        HoomiSpacing.md,
-        HoomiSpacing.sm,
-      ),
-      sliver: SliverToBoxAdapter(
-        child: Semantics(
-          header: true,
-          child: Text(
-            text,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              color: colors.inkSoft,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+  Widget _rows(List<CalendarEvent> events) => GlassList(
+    children: [
+      for (final (i, event) in events.indexed)
+        CalendarEventCard(
+          event: event,
+          divider: i > 0,
+          onTap: () => _openEvent(event),
         ),
-      ),
-    );
-  }
-
-  Widget _eventList(List<CalendarEvent> events) {
-    return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-      sliver: SliverList.separated(
-        itemCount: events.length,
-        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-        itemBuilder: (context, index) {
-          final event = events[index];
-          return CalendarEventCard(
-            event: event,
-            onTap: () => _openEvent(event),
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// Filter chips that wrap onto a second line when needed. Each chip sizes to
-/// its label, so long German/Arabic labels never get squeezed into one letter
-/// per line (the old four-way SegmentedButton did exactly that on phones).
-/// The coloured dots match the month-grid markers, so the chips are also the
-/// legend.
-class _FilterBar extends StatelessWidget {
-  const _FilterBar({
-    required this.filters,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final List<CalendarFilter> filters;
-  final CalendarFilter selected;
-  final ValueChanged<CalendarFilter> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.sm,
-        HoomiSpacing.md,
-        0,
-      ),
-      child: Wrap(
-        spacing: HoomiSpacing.sm,
-        runSpacing: HoomiSpacing.xs,
-        children: [
-          for (final filter in filters)
-            ChoiceChip(
-              label: Text(switch (filter) {
-                CalendarFilter.all => l10n.calendarFilterAll,
-                CalendarFilter.maintenance => l10n.calendarFilterMaintenance,
-                CalendarFilter.subscriptions =>
-                  l10n.calendarFilterSubscriptions,
-                CalendarFilter.wardrobe => l10n.calendarFilterWardrobe,
-              }, maxLines: 1),
-              avatar: switch (filter) {
-                CalendarFilter.all => null,
-                CalendarFilter.maintenance => _dot(colors.accent),
-                CalendarFilter.subscriptions => _dot(colors.info),
-                CalendarFilter.wardrobe => _dot(colors.accentDeep),
-              },
-              showCheckmark: false,
-              selected: filter == selected,
-              onSelected: (_) => onSelected(filter),
-            ),
-        ],
-      ),
-    );
-  }
-
-  static Widget _dot(Color color) => Center(
-    child: Container(
-      width: 10,
-      height: 10,
-      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-    ),
+    ],
   );
 }
 
+/// Prev / "October 2026" / next (`hoomi-screens3.jsx:51-55`).
 class _MonthHeader extends StatelessWidget {
   const _MonthHeader({
     required this.month,
@@ -517,91 +448,39 @@ class _MonthHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    // Icons.chevron_left/right are not auto-mirrored, so flip them in RTL.
-    final rtl = Directionality.of(context) == TextDirection.rtl;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xs),
-      child: Row(
-        children: [
-          IconButton(
-            icon: Icon(rtl ? Icons.chevron_right : Icons.chevron_left),
-            tooltip: l10n.calendarPreviousMonth,
-            onPressed: onPrevious,
-          ),
-          Expanded(
-            child: Semantics(
-              header: true,
-              liveRegion: true,
+    // chevron_left/right are matchTextDirection icons: Icon mirrors them in
+    // RTL, so always pass the LTR glyph (no manual swap).
+    return Row(
+      children: [
+        HIconButton(
+          icon: Icons.chevron_left_rounded,
+          label: l10n.calendarPreviousMonth,
+          onPressed: onPrevious,
+        ),
+        Expanded(
+          child: Semantics(
+            header: true,
+            liveRegion: true,
+            // Capped so "Oktober 2026" still fits between the 44 px
+            // buttons at 320 px / 2x text.
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.4,
               child: Text(
                 MaterialLocalizations.of(context).formatMonthYear(month),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                style: hText(context, 17, weight: FontWeight.w800),
               ),
             ),
           ),
-          IconButton(
-            icon: Icon(rtl ? Icons.chevron_left : Icons.chevron_right),
-            tooltip: l10n.calendarNextMonth,
-            onPressed: onNext,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MonthErrorBanner extends StatelessWidget {
-  const _MonthErrorBanner({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.sm,
-        HoomiSpacing.md,
-        0,
-      ),
-      child: Material(
-        color: colors.danger.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            HoomiSpacing.xs,
-            HoomiSpacing.xs,
-            HoomiSpacing.xs,
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.error_outline, color: colors.danger, size: 20),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Text(
-                  message,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: colors.ink),
-                ),
-              ),
-              TextButton(onPressed: onRetry, child: Text(retryLabel)),
-            ],
-          ),
         ),
-      ),
+        HIconButton(
+          icon: Icons.chevron_right_rounded,
+          label: l10n.calendarNextMonth,
+          onPressed: onNext,
+        ),
+      ],
     );
   }
 }

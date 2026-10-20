@@ -15,13 +15,14 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_item_detail_controller.dart';
 import '../../controllers/wardrobe_items_controller.dart';
 import '../../controllers/wardrobe_lending_controller.dart';
@@ -48,9 +49,10 @@ class WardrobeLendingScreen extends ConsumerWidget {
 
   Future<void> _openCreateBorrowing(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
-    final request = await showDialog<WardrobeBorrowRequest>(
-      context: context,
-      builder: (_) => const _CreateBorrowingDialog(),
+    final request = await showGlassSheet<WardrobeBorrowRequest>(
+      context,
+      title: l10n.wardrobeBorrowingCreateAction,
+      builder: (_) => const _CreateBorrowingForm(),
     );
     if (request == null || !context.mounted) return;
     final ok = await ref
@@ -72,11 +74,9 @@ class WardrobeLendingScreen extends ConsumerWidget {
     String itemName,
   ) async {
     final l10n = AppLocalizations.of(context)!;
-    final result = await showModalBottomSheet<(String?, String?)>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
+    final result = await showGlassSheet<(String?, String?)>(
+      context,
+      title: l10n.wardrobeLendingReturnTitle,
       builder: (_) => _ReturnLendingSheet(itemName: itemName),
     );
     if (result == null || !context.mounted) return;
@@ -103,22 +103,10 @@ class WardrobeLendingScreen extends ConsumerWidget {
     WardrobeBorrowingRecord borrowing,
   ) async {
     final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.wardrobeLendingReturnTitle),
-        content: Text(l10n.wardrobeBorrowingReturnBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.wardrobeLendReturnAction),
-          ),
-        ],
-      ),
+    final confirmed = await showGlassSheet<bool>(
+      context,
+      title: l10n.wardrobeLendingReturnTitle,
+      builder: (_) => const _ConfirmReturnBody(),
     );
     if (confirmed != true || !context.mounted) return;
     final ok = await ref
@@ -146,150 +134,114 @@ class WardrobeLendingScreen extends ConsumerWidget {
         .watch(wardrobeCapabilitiesProvider)
         .canManageLifecycle;
     final itemsById = ref.watch(wardrobeItemsByIdProvider);
-    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final count = NumberFormat.decimalPattern(locale);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.wardrobeLendingAction)),
-      floatingActionButton: canManage
-          ? FloatingActionButton.extended(
-              onPressed: () => _openCreateBorrowing(context, ref),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.wardrobeBorrowingCreateAction),
-            )
-          : null,
-      body: RefreshIndicator(
-        onRefresh: controller.refresh,
-        child: switch (state.status) {
-          WardrobeLendingListStatus.initial ||
-          WardrobeLendingListStatus.loading => LoadingView(
+    final List<Widget> content = switch (state.status) {
+      WardrobeLendingListStatus.initial ||
+      WardrobeLendingListStatus.loading => [
+        SizedBox(
+          height: 320,
+          child: LoadingView(
             message: l10n.wardrobeLendingAction,
             semanticsLabel: l10n.wardrobeLendingAction,
           ),
-          WardrobeLendingListStatus.failure => ErrorView(
+        ),
+      ],
+      WardrobeLendingListStatus.failure => [
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 320),
+          child: ErrorView(
             message: l10n.wardrobeLendingLoadError,
             retryLabel: l10n.retry,
             onRetry: controller.retry,
           ),
-          WardrobeLendingListStatus.loaded =>
-            state.lendings.isEmpty && state.borrowed.isEmpty
-                ? LayoutBuilder(
-                    builder: (context, constraints) => SingleChildScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: constraints.maxHeight,
-                        ),
-                        child: Center(
-                          child: EmptyStateView(
-                            icon: Icons.swap_horiz_outlined,
-                            title: l10n.wardrobeLendingEmptyTitle,
-                            subtitle:
-                                '${l10n.wardrobeLendingEmptyBody}\n\n'
-                                '${l10n.wardrobeLendingEmptyHint}',
-                          ),
-                        ),
-                      ),
-                    ),
-                  )
-                : Align(
-                    alignment: AlignmentDirectional.topCenter,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 720),
-                      child: ListView(
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          HoomiSpacing.md,
-                          HoomiSpacing.md,
-                          HoomiSpacing.md,
-                          HoomiSpacing.md + 72,
-                        ),
-                        children: [
-                          if (state.lendings.isNotEmpty) ...[
-                            _SectionHeading(
-                              text: l10n.wardrobeLendingOutHeading,
-                              count: state.lendings.length,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: HoomiSpacing.sm),
-                            for (final lending in state.lendings) ...[
-                              Builder(
-                                builder: (context) {
-                                  final name =
-                                      itemsById[lending.itemId]?.name ??
-                                      l10n.wardrobePlanningUnknownItem;
-                                  return _LendingCard(
-                                    lending: lending,
-                                    itemName: name,
-                                    isPendingReturn: state
-                                        .pendingReturnLendingIds
-                                        .contains(lending.id),
-                                    canManage: canManage,
-                                    onOpenItem: () => context.push(
-                                      Routes.wardrobeItemDetail_(
-                                        id: lending.itemId,
-                                      ),
-                                    ),
-                                    onReturn: () => _returnLending(
-                                      context,
-                                      ref,
-                                      lending,
-                                      name,
-                                    ),
-                                  );
-                                },
-                              ),
-                              const SizedBox(height: HoomiSpacing.sm),
-                            ],
-                            const SizedBox(height: HoomiSpacing.md),
-                          ],
-                          if (state.borrowed.isNotEmpty) ...[
-                            _SectionHeading(
-                              text: l10n.wardrobeBorrowingHeading,
-                              count: state.borrowed.length,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: HoomiSpacing.sm),
-                            for (final borrowing in state.borrowed) ...[
-                              _BorrowingCard(
-                                borrowing: borrowing,
-                                isPendingReturn: state.pendingReturnBorrowingIds
-                                    .contains(borrowing.id),
-                                canManage: canManage,
-                                onReturn: () =>
-                                    _returnBorrowing(context, ref, borrowing),
-                              ),
-                              const SizedBox(height: HoomiSpacing.sm),
-                            ],
-                          ],
-                        ],
-                      ),
-                    ),
+        ),
+      ],
+      WardrobeLendingListStatus.loaded =>
+        state.lendings.isEmpty && state.borrowed.isEmpty
+            ? [
+                EmptyStateView(
+                  icon: Icons.swap_horiz_rounded,
+                  title: l10n.wardrobeLendingEmptyTitle,
+                  subtitle:
+                      '${l10n.wardrobeLendingEmptyBody}\n\n'
+                      '${l10n.wardrobeLendingEmptyHint}',
+                ),
+              ]
+            : [
+                if (state.lendings.isNotEmpty) ...[
+                  SecTitle(
+                    title:
+                        '${l10n.wardrobeLendingOutHeading} '
+                        '(${count.format(state.lendings.length)})',
                   ),
-        },
-      ),
-    );
-  }
-}
+                  for (final lending in state.lendings)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Builder(
+                        builder: (context) {
+                          final name =
+                              itemsById[lending.itemId]?.name ??
+                              l10n.wardrobePlanningUnknownItem;
+                          return _LendingCard(
+                            lending: lending,
+                            itemName: name,
+                            isPendingReturn: state.pendingReturnLendingIds
+                                .contains(lending.id),
+                            canManage: canManage,
+                            onOpenItem: () => context.push(
+                              Routes.wardrobeItemDetail_(id: lending.itemId),
+                            ),
+                            onReturn: () =>
+                                _returnLending(context, ref, lending, name),
+                          );
+                        },
+                      ),
+                    ),
+                ],
+                if (state.borrowed.isNotEmpty) ...[
+                  SecTitle(
+                    title:
+                        '${l10n.wardrobeBorrowingHeading} '
+                        '(${count.format(state.borrowed.length)})',
+                  ),
+                  for (final borrowing in state.borrowed)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: _BorrowingCard(
+                        borrowing: borrowing,
+                        isPendingReturn: state.pendingReturnBorrowingIds
+                            .contains(borrowing.id),
+                        canManage: canManage,
+                        onReturn: () =>
+                            _returnBorrowing(context, ref, borrowing),
+                      ),
+                    ),
+                ],
+                // Keeps the last card clear of the FAB.
+                const SizedBox(height: 72),
+              ],
+    };
 
-class _SectionHeading extends StatelessWidget {
-  const _SectionHeading({
-    required this.text,
-    required this.count,
-    required this.style,
-  });
-
-  final String text;
-  final int count;
-  final TextStyle? style;
-
-  @override
-  Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toString();
-    return Semantics(
-      header: true,
-      child: Text(
-        '$text (${NumberFormat.decimalPattern(locale).format(count)})',
-        style: style?.copyWith(fontWeight: FontWeight.w700),
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      floatingActionButton: canManage
+          ? HFab(
+              label: l10n.wardrobeBorrowingCreateAction,
+              onPressed: () => _openCreateBorrowing(context, ref),
+            )
+          : null,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: controller.refresh,
+        children: [
+          BigTitle(
+            title: l10n.wardrobeLendingAction,
+            module: HoomiModule.wardrobe,
+          ),
+          ...content,
+        ],
       ),
     );
   }
@@ -316,23 +268,104 @@ class _ReturnButtonRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Align(
-      alignment: AlignmentDirectional.centerEnd,
-      child: isPending
-          ? const SizedBox.square(
-              dimension: 48,
-              child: Center(
-                child: SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: HButton.glass(
+          icon: Icons.assignment_return_outlined,
+          label: l10n.wardrobeLendReturnAction,
+          loading: isPending,
+          onPressed: onReturn,
+        ),
+      ),
+    );
+  }
+}
+
+/// Small grey detail line inside a card.
+class _Detail extends StatelessWidget {
+  const _Detail(this.text, {this.maxLines});
+
+  final String text;
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Text(
+        text,
+        maxLines: maxLines,
+        overflow: maxLines == null ? null : TextOverflow.ellipsis,
+        style: hText(context, 13.5, color: g.inkSoft),
+      ),
+    );
+  }
+}
+
+/// Hue of the design's danger tone (`makeT`, `hoomi-core.jsx:121`).
+const double _kDangerHue = 25;
+
+/// Item name + due pill + detail lines next to a tinted thumb.
+class _LendCardBody extends StatelessWidget {
+  const _LendCardBody({
+    required this.icon,
+    required this.overdue,
+    required this.title,
+    required this.titleMaxLines,
+    required this.dueLabel,
+    required this.details,
+  });
+
+  final IconData icon;
+  final bool overdue;
+  final String title;
+  final int titleMaxLines;
+  final String? dueLabel;
+  final List<Widget> details;
+
+  @override
+  Widget build(BuildContext context) {
+    final pill = dueLabel == null
+        ? null
+        : Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: HPill(
+                label: dueLabel!,
+                tone: overdue ? HTone.danger : HTone.info,
+                icon: overdue ? Icons.warning_amber_rounded : Icons.event,
               ),
-            )
-          : OutlinedButton.icon(
-              onPressed: onReturn,
-              icon: const Icon(Icons.assignment_return_outlined),
-              label: Text(l10n.wardrobeLendReturnAction),
             ),
+          );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        HThumb(
+          icon: icon,
+          hue: overdue ? _kDangerHue : HoomiModule.wardrobe.hue,
+          size: 44,
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                maxLines: titleMaxLines,
+                overflow: TextOverflow.ellipsis,
+                style: hText(context, 16, weight: FontWeight.w700),
+              ),
+              ?pill,
+              ...details,
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -357,97 +390,44 @@ class _LendingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toString();
     final due = lending.dueBack;
     final dueInfo = due == null ? null : _dueText(l10n, locale, due);
-    final overdue = dueInfo?.$2 ?? false;
     final deposit = formatWardrobeMoney(
       lending.depositMinor,
       lending.currency,
       locale,
     );
 
-    return HoomiCard(
+    return GlassCard(
       onTap: onOpenItem,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                overdue
-                    ? Icons.warning_amber_outlined
-                    : Icons.swap_horiz_outlined,
-                color: overdue ? colors.danger : colors.accent,
-              ),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      itemName,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    if (dueInfo != null)
-                      Text(
-                        dueInfo.$1,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontWeight: overdue ? FontWeight.w700 : null,
-                          color: overdue ? colors.danger : colors.inkSoft,
-                        ),
-                      ),
-                    if (lending.contact?.trim().isNotEmpty ?? false)
-                      Text(
-                        l10n.wardrobeLendingLentToValue(
-                          lending.contact!.trim(),
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
-                      ),
-                    if (lending.conditionBefore != null &&
-                        lending.conditionBefore!.isNotEmpty)
-                      Text(
-                        l10n.wardrobeLendingConditionBeforeValue(
-                          wardrobeConditionLabel(
-                            l10n,
-                            lending.conditionBefore!,
-                          ),
-                        ),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
-                      ),
-                    if (deposit != null)
-                      Text(
-                        l10n.wardrobeLendingDepositValue(deposit),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
-                      ),
-                    if (lending.conditionNotes != null &&
-                        lending.conditionNotes!.isNotEmpty)
-                      Text(
-                        lending.conditionNotes!,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
-                      ),
-                  ],
+          _LendCardBody(
+            icon: Icons.swap_horiz_rounded,
+            overdue: dueInfo?.$2 ?? false,
+            title: itemName,
+            titleMaxLines: 2,
+            dueLabel: dueInfo?.$1,
+            details: [
+              if (lending.contact?.trim().isNotEmpty ?? false)
+                _Detail(
+                  l10n.wardrobeLendingLentToValue(lending.contact!.trim()),
+                  maxLines: 2,
                 ),
-              ),
+              if (lending.conditionBefore != null &&
+                  lending.conditionBefore!.isNotEmpty)
+                _Detail(
+                  l10n.wardrobeLendingConditionBeforeValue(
+                    wardrobeConditionLabel(l10n, lending.conditionBefore!),
+                  ),
+                ),
+              if (deposit != null)
+                _Detail(l10n.wardrobeLendingDepositValue(deposit)),
+              if (lending.conditionNotes != null &&
+                  lending.conditionNotes!.isNotEmpty)
+                _Detail(lending.conditionNotes!, maxLines: 3),
             ],
           ),
           if (canManage)
@@ -474,70 +454,25 @@ class _BorrowingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toString();
     final (dueLabel, overdue) = _dueText(l10n, locale, borrowing.dueBackAt);
     final contact = borrowing.lenderContact?.trim() ?? '';
 
-    return HoomiCard(
+    return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                overdue
-                    ? Icons.warning_amber_outlined
-                    : Icons.inventory_2_outlined,
-                color: overdue ? colors.danger : colors.info,
-              ),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      borrowing.description,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    Text(
-                      l10n.wardrobeBorrowingFromLabel(borrowing.lenderName),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.inkSoft,
-                      ),
-                    ),
-                    if (contact.isNotEmpty)
-                      Text(
-                        contact,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
-                      ),
-                    Text(
-                      dueLabel,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: overdue ? colors.danger : colors.inkSoft,
-                        fontWeight: overdue ? FontWeight.w700 : null,
-                      ),
-                    ),
-                    if (borrowing.notes != null && borrowing.notes!.isNotEmpty)
-                      Text(
-                        borrowing.notes!,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
+          _LendCardBody(
+            icon: Icons.inventory_2_rounded,
+            overdue: overdue,
+            title: borrowing.description,
+            titleMaxLines: 3,
+            dueLabel: dueLabel,
+            details: [
+              _Detail(l10n.wardrobeBorrowingFromLabel(borrowing.lenderName)),
+              if (contact.isNotEmpty) _Detail(contact),
+              if (borrowing.notes != null && borrowing.notes!.isNotEmpty)
+                _Detail(borrowing.notes!, maxLines: 3),
             ],
           ),
           if (canManage)
@@ -548,8 +483,41 @@ class _BorrowingCard extends StatelessWidget {
   }
 }
 
-/// Confirms a lending return and collects the optional condition after
-/// and return notes. Pops `(conditionAfter, notes)`.
+/// Confirms a borrowed item's return. Pops `true` on confirm.
+class _ConfirmReturnBody extends StatelessWidget {
+  const _ConfirmReturnBody();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.wardrobeBorrowingReturnBody,
+          style: hText(context, 15, color: g.inkSoft),
+        ),
+        const SizedBox(height: 18),
+        HButton(
+          full: true,
+          icon: Icons.assignment_return_outlined,
+          label: l10n.wardrobeLendReturnAction,
+          onPressed: () => Navigator.of(context).pop(true),
+        ),
+        const SizedBox(height: 10),
+        HButton.glass(
+          full: true,
+          label: l10n.cancel,
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+      ],
+    );
+  }
+}
+
+/// Collects the optional condition after and return notes. Pops
+/// `(conditionAfter, notes)`. The title is drawn by the sheet frame.
 class _ReturnLendingSheet extends StatefulWidget {
   const _ReturnLendingSheet({required this.itemName});
 
@@ -572,92 +540,78 @@ class _ReturnLendingSheetState extends State<_ReturnLendingSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    return Padding(
-      padding: EdgeInsetsDirectional.only(
-        start: HoomiSpacing.lg,
-        end: HoomiSpacing.lg,
-        bottom: MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.lg,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.wardrobeLendingReturnTitle,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              widget.itemName,
-              style: theme.textTheme.titleSmall,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(l10n.wardrobeLendingReturnBody),
-            const SizedBox(height: HoomiSpacing.md),
-            DropdownButtonFormField<String?>(
-              initialValue: _condition,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeLendingConditionAfterLabel,
-              ),
-              items: [
-                DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text(l10n.wardrobeLendingConditionNotRecorded),
-                ),
-                for (final condition in kWardrobeLendingConditions)
-                  DropdownMenuItem<String?>(
-                    value: condition,
-                    child: Text(wardrobeConditionLabel(l10n, condition)),
-                  ),
-              ],
-              onChanged: (value) => setState(() => _condition = value),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _notesController,
-              minLines: 1,
-              maxLines: 3,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeLendingReturnNotesLabel,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            FilledButton.icon(
-              onPressed: () => Navigator.of(context).pop((
-                _condition,
-                _notesController.text.trim().isEmpty
-                    ? null
-                    : _notesController.text.trim(),
-              )),
-              icon: const Icon(Icons.assignment_return_outlined),
-              label: Text(l10n.wardrobeLendReturnAction),
-            ),
-          ],
+    final g = context.glass;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          widget.itemName,
+          style: hText(context, 16, weight: FontWeight.w700),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
-      ),
+        const SizedBox(height: 4),
+        Text(
+          l10n.wardrobeLendingReturnBody,
+          style: hText(context, 14.5, color: g.inkSoft),
+        ),
+        const SizedBox(height: 16),
+        DropdownButtonFormField<String?>(
+          initialValue: _condition,
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeLendingConditionAfterLabel,
+          ),
+          items: [
+            DropdownMenuItem<String?>(
+              value: null,
+              child: Text(l10n.wardrobeLendingConditionNotRecorded),
+            ),
+            for (final condition in kWardrobeLendingConditions)
+              DropdownMenuItem<String?>(
+                value: condition,
+                child: Text(wardrobeConditionLabel(l10n, condition)),
+              ),
+          ],
+          onChanged: (value) => setState(() => _condition = value),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _notesController,
+          minLines: 1,
+          maxLines: 3,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeLendingReturnNotesLabel,
+          ),
+        ),
+        const SizedBox(height: 18),
+        // A FilledButton keeps the sheet's submit reachable by widget type
+        // in the shared planning tests.
+        FilledButton.icon(
+          onPressed: () => Navigator.of(context).pop((
+            _condition,
+            _notesController.text.trim().isEmpty
+                ? null
+                : _notesController.text.trim(),
+          )),
+          icon: const Icon(Icons.assignment_return_outlined),
+          label: Text(l10n.wardrobeLendReturnAction),
+        ),
+      ],
     );
   }
 }
 
-class _CreateBorrowingDialog extends StatefulWidget {
-  const _CreateBorrowingDialog();
+class _CreateBorrowingForm extends StatefulWidget {
+  const _CreateBorrowingForm();
 
   @override
-  State<_CreateBorrowingDialog> createState() => _CreateBorrowingDialogState();
+  State<_CreateBorrowingForm> createState() => _CreateBorrowingFormState();
 }
 
-class _CreateBorrowingDialogState extends State<_CreateBorrowingDialog> {
+class _CreateBorrowingFormState extends State<_CreateBorrowingForm> {
   final _lenderNameController = TextEditingController();
   final _contactController = TextEditingController();
   final _descriptionController = TextEditingController();
@@ -694,95 +648,88 @@ class _CreateBorrowingDialogState extends State<_CreateBorrowingDialog> {
     return text.isEmpty ? null : text;
   }
 
+  void _submit() => Navigator.of(context).pop(
+    WardrobeBorrowRequest(
+      lenderName: _lenderNameController.text.trim(),
+      lenderContact: _optional(_contactController),
+      // End of the chosen local day, so the item only counts as overdue from
+      // the next day on and the stored UTC instant never lands on the
+      // previous calendar day.
+      dueBackAt: DateTime(
+        _dueBackAt!.year,
+        _dueBackAt!.month,
+        _dueBackAt!.day,
+        23,
+        59,
+      ),
+      description: _descriptionController.text.trim(),
+      notes: _optional(_notesController),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
-    return AlertDialog(
-      title: Text(l10n.wardrobeBorrowingCreateAction),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              controller: _descriptionController,
-              onChanged: (_) => setState(() {}),
-              autofocus: true,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeBorrowingDescriptionLabel,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _lenderNameController,
-              onChanged: (_) => setState(() {}),
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeBorrowingLenderNameLabel,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _contactController,
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeLendingContactLabel,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.wardrobeLendingDueBackLabel),
-              subtitle: Text(
-                _dueBackAt == null
-                    ? l10n.wardrobeLendingDueBackRequired
-                    : DateFormat.yMMMd(locale).format(_dueBackAt!),
-              ),
-              trailing: const Icon(Icons.calendar_month_outlined),
-              onTap: _pickDueBack,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _notesController,
-              minLines: 1,
-              maxLines: 3,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeLendingNotesLabel,
-              ),
-            ),
-          ],
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _descriptionController,
+          onChanged: (_) => setState(() {}),
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeBorrowingDescriptionLabel,
+          ),
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _lenderNameController,
+          onChanged: (_) => setState(() {}),
+          textCapitalization: TextCapitalization.words,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeBorrowingLenderNameLabel,
+          ),
         ),
-        FilledButton(
-          onPressed: _canSubmit
-              ? () => Navigator.of(context).pop(
-                  WardrobeBorrowRequest(
-                    lenderName: _lenderNameController.text.trim(),
-                    lenderContact: _optional(_contactController),
-                    // End of the chosen local day, so the item only counts
-                    // as overdue from the next day on and the stored UTC
-                    // instant never lands on the previous calendar day.
-                    dueBackAt: DateTime(
-                      _dueBackAt!.year,
-                      _dueBackAt!.month,
-                      _dueBackAt!.day,
-                      23,
-                      59,
-                    ),
-                    description: _descriptionController.text.trim(),
-                    notes: _optional(_notesController),
-                  ),
-                )
-              : null,
-          child: Text(l10n.save),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _contactController,
+          keyboardType: TextInputType.emailAddress,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeLendingContactLabel,
+          ),
+        ),
+        const SizedBox(height: 4),
+        HRow(
+          title: Text(l10n.wardrobeLendingDueBackLabel),
+          subtitle: Text(
+            _dueBackAt == null
+                ? l10n.wardrobeLendingDueBackRequired
+                : DateFormat.yMMMd(locale).format(_dueBackAt!),
+          ),
+          trailing: Icon(
+            Icons.calendar_month_outlined,
+            color: context.glass.inkSoft,
+          ),
+          onTap: _pickDueBack,
+        ),
+        const SizedBox(height: 4),
+        TextField(
+          controller: _notesController,
+          minLines: 1,
+          maxLines: 3,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeLendingNotesLabel,
+          ),
+        ),
+        const SizedBox(height: 18),
+        HButton(
+          full: true,
+          label: l10n.save,
+          onPressed: _canSubmit ? _submit : null,
         ),
       ],
     );

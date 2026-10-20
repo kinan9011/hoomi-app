@@ -9,6 +9,7 @@ import '../../../../../core/api/app_exception.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/empty_state_view.dart';
 import '../../../../../core/widgets/loading_view.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_items_controller.dart';
 import '../../../data/wardrobe_capabilities_provider.dart';
@@ -107,9 +108,10 @@ class WardrobeSavedViewsSheet extends ConsumerWidget {
                       ),
               ),
               if (canManage)
-                FilledButton.icon(
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.wardrobeSavedViewSaveCurrentAction),
+                HButton(
+                  icon: Icons.add_rounded,
+                  label: l10n.wardrobeSavedViewSaveCurrentAction,
+                  full: true,
                   onPressed: () => _promptSaveCurrent(context, ref),
                 ),
             ],

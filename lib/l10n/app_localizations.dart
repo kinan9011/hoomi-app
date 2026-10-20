@@ -2014,6 +2014,30 @@ abstract class AppLocalizations {
   /// **'Switch to month view'**
   String get calendarSwitchToMonthView;
 
+  /// No description provided for @calendarGlassSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything that\'s due, from every app'**
+  String get calendarGlassSubtitle;
+
+  /// No description provided for @calendarDayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarDayToday;
+
+  /// No description provided for @calendarDayTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get calendarDayTomorrow;
+
+  /// Shown in a month-grid day cell when it has more events than dots.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String calendarMoreEvents(int count);
+
   /// No description provided for @cameraPermissionBody.
   ///
   /// In en, this message translates to:
@@ -17227,6 +17251,12 @@ abstract class AppLocalizations {
   /// **'Preset created.'**
   String get printingLabelPresetsCreated;
 
+  /// Subtitle under the label presets title: how many presets exist
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 preset} other{{count} presets}}'**
+  String printingLabelPresetsCount(int count);
+
   /// Snackbar message after a successful preset delete
   ///
   /// In en, this message translates to:
@@ -18187,6 +18217,54 @@ abstract class AppLocalizations {
   /// **'Printers'**
   String get printingPrintersTitle;
 
+  /// Subtitle under the Printers title
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 printer} other{{count} printers}}'**
+  String printingPrintersCount(int count);
+
+  /// Part of the Printers subtitle: how many printers are printing right now
+  ///
+  /// In en, this message translates to:
+  /// **'{count} printing'**
+  String printingPrintersPrintingCount(int count);
+
+  /// Printer row line naming the spool loaded in the printer
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded: {name}'**
+  String printingPrinterLoadedSpool(String name);
+
+  /// No description provided for @printingPrinterMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get printingPrinterMoreActions;
+
+  /// Subtitle under the Materials title
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 material} other{{count} materials}}'**
+  String printingMaterialsCount(int count);
+
+  /// No description provided for @printingMaterialsMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get printingMaterialsMoreActions;
+
+  /// Subtitle under the Manufacturers title
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 manufacturer} other{{count} manufacturers}}'**
+  String printingManufacturersCount(int count);
+
+  /// Subtitle under the External catalog title: how many catalog entries match
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 filament} other{{count} filaments}}'**
+  String printingCatalogCount(int count);
+
   /// Tooltip for Printers icon button on the Printing Dashboard AppBar
   ///
   /// In en, this message translates to:
@@ -18402,6 +18480,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See all'**
   String get printingSeeAll;
+
+  /// 3D printing root subtitle under the big title
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spool} other{{count} spools}} · {low} running low'**
+  String printingHomeSubtitle(int count, int low);
+
+  /// No description provided for @printingHomeRunningLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low'**
+  String get printingHomeRunningLow;
+
+  /// No description provided for @printingHomePercentLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% left'**
+  String printingHomePercentLeft(String percent);
+
+  /// No description provided for @printingHomeGramsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{brand} · {grams} g left'**
+  String printingHomeGramsLeft(String brand, String grams);
+
+  /// No description provided for @printingHomeGramsLeftNoBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g left'**
+  String printingHomeGramsLeftNoBrand(String grams);
+
+  /// No description provided for @printingHomeLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded: {spool}'**
+  String printingHomeLoaded(String spool);
+
+  /// No description provided for @printingHomeScanLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a spool label'**
+  String get printingHomeScanLabel;
+
+  /// No description provided for @printingHomePrintInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Print in progress'**
+  String get printingHomePrintInProgress;
+
+  /// No description provided for @printingSpoolRingOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {total} g left'**
+  String printingSpoolRingOf(String total);
+
+  /// No description provided for @printingSpoolGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g'**
+  String printingSpoolGrams(String grams);
+
+  /// No description provided for @printingSpoolDiameterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{mm} mm'**
+  String printingSpoolDiameterValue(String mm);
+
+  /// No description provided for @printingSpoolTempRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}–{max} °C'**
+  String printingSpoolTempRange(String min, String max);
+
+  /// No description provided for @printingSpoolTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} °C'**
+  String printingSpoolTemp(String value);
+
+  /// No description provided for @printingSpoolLowBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g of filament left'**
+  String printingSpoolLowBannerBody(String grams);
+
+  /// No description provided for @printingSpoolBuyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy more'**
+  String get printingSpoolBuyMore;
+
+  /// No description provided for @printingSpoolPrintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Print label'**
+  String get printingSpoolPrintLabel;
+
+  /// No description provided for @printingSpoolLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get printingSpoolLoad;
+
+  /// No description provided for @printingSpoolLoadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Load into a printer'**
+  String get printingSpoolLoadTitle;
+
+  /// No description provided for @printingSpoolLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded into {printer}'**
+  String printingSpoolLoaded(String printer);
+
+  /// Error shown when the spool detail fails to load (not a 404)
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this spool. Check your connection and try again.'**
+  String get printingSpoolLoadError;
+
+  /// No description provided for @printingSpoolPrintSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Print settings'**
+  String get printingSpoolPrintSettings;
+
+  /// No description provided for @printingSpoolNozzle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nozzle'**
+  String get printingSpoolNozzle;
+
+  /// No description provided for @printingSpoolBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed'**
+  String get printingSpoolBed;
+
+  /// No description provided for @printingSpoolDiameter.
+  ///
+  /// In en, this message translates to:
+  /// **'Diameter'**
+  String get printingSpoolDiameter;
+
+  /// No description provided for @printingSpoolDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get printingSpoolDetailsSection;
+
+  /// No description provided for @printingSpoolUsedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for'**
+  String get printingSpoolUsedFor;
+
+  /// No description provided for @printingSpoolMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get printingSpoolMoreActions;
+
+  /// No description provided for @printingWeighTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weigh the spool'**
+  String get printingWeighTitle;
+
+  /// No description provided for @printingWeighBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the spool on a kitchen scale and type what it shows. Hoomi takes off the empty spool weight ({grams} g).'**
+  String printingWeighBody(String grams);
+
+  /// No description provided for @printingWeighBodyNoTare.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the spool on a kitchen scale and type what it shows. No empty spool weight is set, so the whole reading counts as filament.'**
+  String get printingWeighBodyNoTare;
+
+  /// No description provided for @printingWeighHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1070'**
+  String get printingWeighHint;
+
+  /// No description provided for @printingWeighFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale reading in grams'**
+  String get printingWeighFieldLabel;
+
+  /// No description provided for @printingWeighBelowEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s less than the empty spool ({grams} g).'**
+  String printingWeighBelowEmpty(String grams);
+
+  /// No description provided for @printingWeighInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the weight in grams.'**
+  String get printingWeighInvalid;
 
   /// Screen-reader label for printing spool multi-selection mode.
   ///
@@ -33866,6 +34148,30 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load this look'**
   String get wardrobeLookDetailLoadError;
 
+  /// No description provided for @wardrobeLookDetailWearToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear this today'**
+  String get wardrobeLookDetailWearToday;
+
+  /// No description provided for @wardrobeLookDetailPlanSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan it for a day'**
+  String get wardrobeLookDetailPlanSection;
+
+  /// No description provided for @wardrobeLookDetailPlannedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for {day}'**
+  String wardrobeLookDetailPlannedFor(String day);
+
+  /// No description provided for @wardrobeLookDetailPackForTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack for a trip'**
+  String get wardrobeLookDetailPackForTrip;
+
   /// No description provided for @wardrobeLookItemsHeading.
   ///
   /// In en, this message translates to:
@@ -45268,6 +45574,120 @@ abstract class AppLocalizations {
   /// **'No date'**
   String get maintenanceNoDate;
 
+  /// No description provided for @maintenanceThisWeekCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to do this week} =1{1 thing to do this week} other{{count} things to do this week}}'**
+  String maintenanceThisWeekCount(int count);
+
+  /// No description provided for @maintenanceGroupLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get maintenanceGroupLate;
+
+  /// No description provided for @maintenanceGroupLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get maintenanceGroupLater;
+
+  /// No description provided for @maintenanceDaysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day late} other{{count} days late}}'**
+  String maintenanceDaysLate(int count);
+
+  /// No description provided for @maintenanceDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get maintenanceDueToday;
+
+  /// No description provided for @maintenanceDueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get maintenanceDueTomorrow;
+
+  /// No description provided for @maintenanceDueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{In 1 day} other{In {count} days}}'**
+  String maintenanceDueInDays(int count);
+
+  /// No description provided for @maintenanceDoneAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get maintenanceDoneAction;
+
+  /// No description provided for @maintenanceDoneNextIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Done. Next one in 1 day} other{Done. Next one in {count} days}}'**
+  String maintenanceDoneNextIn(int count);
+
+  /// No description provided for @maintenanceAddReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get maintenanceAddReminder;
+
+  /// No description provided for @maintenanceDetailDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get maintenanceDetailDueToday;
+
+  /// No description provided for @maintenanceDetailDueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Due tomorrow} other{Due in {count} days}}'**
+  String maintenanceDetailDueInDays(int count);
+
+  /// No description provided for @maintenanceNextWeekAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get maintenanceNextWeekAction;
+
+  /// No description provided for @maintenanceMarkDoneAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get maintenanceMarkDoneAction;
+
+  /// No description provided for @maintenanceHowToTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to do it'**
+  String get maintenanceHowToTitle;
+
+  /// No description provided for @maintenanceDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get maintenanceDetailsTitle;
+
+  /// No description provided for @maintenanceRepeatsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get maintenanceRepeatsLabel;
+
+  /// No description provided for @maintenanceRepeatsNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn\'t repeat'**
+  String get maintenanceRepeatsNever;
+
+  /// No description provided for @maintenanceForItemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get maintenanceForItemLabel;
+
   /// No description provided for @maintenanceOpenItem.
   ///
   /// In en, this message translates to:
@@ -45789,12 +46209,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open location {name}'**
   String printingSpoolOpenLocationSemantics(String name);
-
-  /// Error shown when the spool detail fails to load (not a 404)
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load this spool. Check your connection and try again.'**
-  String get printingSpoolLoadError;
 
   /// Snackbar when deleting a spool fails
   ///
@@ -47133,6 +47547,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load more results'**
   String get wardrobeHomeLoadMoreError;
+
+  /// No description provided for @wardrobeHomePieces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 piece} other{{count} pieces}}'**
+  String wardrobeHomePieces(int count);
+
+  /// No description provided for @wardrobeHomeOutfits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 outfit} other{{count} outfits}}'**
+  String wardrobeHomeOutfits(int count);
+
+  /// No description provided for @wardrobeHomeClothesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes'**
+  String get wardrobeHomeClothesTab;
+
+  /// No description provided for @wardrobeHomeOutfitsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfits'**
+  String get wardrobeHomeOutfitsTab;
+
+  /// No description provided for @wardrobeHomeTodaysOutfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s outfit'**
+  String get wardrobeHomeTodaysOutfit;
+
+  /// No description provided for @wardrobeHomeWearThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear this'**
+  String get wardrobeHomeWearThis;
+
+  /// No description provided for @wardrobeHomeWearThisDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as worn today'**
+  String get wardrobeHomeWearThisDone;
+
+  /// No description provided for @wardrobeHomeOutfitWornToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn today'**
+  String get wardrobeHomeOutfitWornToday;
+
+  /// No description provided for @wardrobeHomeWornTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn {count}×'**
+  String wardrobeHomeWornTimes(int count);
+
+  /// No description provided for @wardrobeHomeAddClothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add clothing'**
+  String get wardrobeHomeAddClothing;
+
+  /// No description provided for @wardrobeHomeAiStylist.
+  ///
+  /// In en, this message translates to:
+  /// **'AI stylist'**
+  String get wardrobeHomeAiStylist;
+
+  /// No description provided for @wardrobeHomeAllOutfits.
+  ///
+  /// In en, this message translates to:
+  /// **'All outfits'**
+  String get wardrobeHomeAllOutfits;
 
   /// No description provided for @wardrobeSavedViewUpdateError.
   ///
@@ -48501,6 +48987,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restricted to'**
   String get wardrobeDetailRuleKindRestrictedTo;
+
+  /// No description provided for @wardrobeDetailWearingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m wearing this today'**
+  String get wardrobeDetailWearingToday;
+
+  /// No description provided for @wardrobeDetailSizeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Size {size}'**
+  String wardrobeDetailSizeValue(String size);
+
+  /// No description provided for @wardrobeDetailCleanState.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean'**
+  String get wardrobeDetailCleanState;
+
+  /// No description provided for @wardrobeDetailNeedsWashState.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs washing'**
+  String get wardrobeDetailNeedsWashState;
+
+  /// No description provided for @wardrobeDetailWashAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Wash'**
+  String get wardrobeDetailWashAction;
+
+  /// No description provided for @wardrobeDetailMovedToLaundry.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to the laundry'**
+  String get wardrobeDetailMovedToLaundry;
+
+  /// No description provided for @wardrobeDetailGiveAwayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Give away'**
+  String get wardrobeDetailGiveAwayAction;
+
+  /// No description provided for @wardrobeDetailGiveAwayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this away?'**
+  String get wardrobeDetailGiveAwayTitle;
+
+  /// No description provided for @wardrobeDetailGiveAwayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be marked as donated.'**
+  String get wardrobeDetailGiveAwayBody;
+
+  /// No description provided for @wardrobeDetailGaveAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as donated'**
+  String get wardrobeDetailGaveAway;
+
+  /// No description provided for @wardrobeDetailFactsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get wardrobeDetailFactsSection;
+
+  /// No description provided for @wardrobeDetailFactWorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn'**
+  String get wardrobeDetailFactWorn;
+
+  /// No description provided for @wardrobeDetailFactWornTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 time} other {{count} times}}'**
+  String wardrobeDetailFactWornTimes(int count);
+
+  /// No description provided for @wardrobeDetailFactLastWorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last worn'**
+  String get wardrobeDetailFactLastWorn;
+
+  /// No description provided for @wardrobeDetailFactBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought'**
+  String get wardrobeDetailFactBought;
 
   /// No description provided for @wardrobeFormNotSetOption.
   ///

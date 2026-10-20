@@ -6,7 +6,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../../core/theme/hoomi_glass.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../wardrobe_planning_labels.dart';
 
@@ -190,24 +192,27 @@ class WardrobeLookMetaForm extends StatelessWidget {
             children: [
               Text(
                 l10n.wardrobeLookRatingLabel,
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: hText(
+                  context,
+                  14.5,
+                  weight: FontWeight.w800,
+                  color: context.glass.ink,
+                ),
               ),
+              const SizedBox(height: 8),
               Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   for (var star = 1; star <= 5; star++)
-                    IconButton(
-                      tooltip: l10n.wardrobeLookRatingStars(star),
-                      isSelected: star <= value,
+                    HIconButton(
+                      label: l10n.wardrobeLookRatingStars(star),
+                      accent: star <= value,
                       onPressed: () =>
                           controller.rating.value = value == star ? 0 : star,
-                      icon: Icon(
-                        star <= value
-                            ? Icons.star_rounded
-                            : Icons.star_border_rounded,
-                        color: star <= value
-                            ? Theme.of(context).colorScheme.primary
-                            : null,
-                      ),
+                      icon: star <= value
+                          ? Icons.star_rounded
+                          : Icons.star_border_rounded,
                     ),
                 ],
               ),

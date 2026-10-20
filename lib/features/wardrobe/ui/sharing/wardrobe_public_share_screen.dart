@@ -2,7 +2,13 @@
 // wardrobe share viewer. Reached via the web share link or the
 // `hoomi://wardrobe/shares/:token` deep link. Never touches WardrobeItem —
 // only the redacted DTO (see shares.md). Every state (loading, expired or
-// revoked, unknown token, error, empty, content) keeps the AppBar.
+// revoked, unknown token, error, empty, content) keeps the top bar.
+//
+// Public and chrome-free: no shell, no drawer. The glass backdrop is the
+// app-level `GlassBackground` (`HoomiApp`'s builder), so it is not doubled
+// here.
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,9 +16,10 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/api/server_config_provider.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/wardrobe_public_share_repository.dart';
@@ -50,17 +57,29 @@ class WardrobePublicShareScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final async = ref.watch(wardrobePublicShareViewProvider(token));
 
+    // The shell is not around: a route-local bar (GlassTopBar always adds
+    // the shell's search / bell / Add, which are authenticated features).
+    final top = _PublicBar(title: l10n.wardrobeSharedViewerTitle);
+
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wardrobeSharedViewerTitle)),
-      body: SafeArea(
-        child: async.when(
-          loading: () => const LoadingView(),
-          error: (error, _) => _buildError(ref, l10n, error),
-          data: (view) => RefreshIndicator(
-            onRefresh: () =>
-                ref.refresh(wardrobePublicShareViewProvider(token).future),
-            child: _buildContent(context, l10n, view),
-          ),
+      backgroundColor: Colors.transparent,
+      body: BackdropGroup(
+        child: Column(
+          children: [
+            top,
+            Expanded(
+              child: async.when(
+                loading: () => const LoadingView(),
+                error: (error, _) => _buildError(ref, l10n, error),
+                data: (view) => RefreshIndicator(
+                  onRefresh: () => ref.refresh(
+                    wardrobePublicShareViewProvider(token).future,
+                  ),
+                  child: _buildContent(context, l10n, view),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -92,19 +111,37 @@ class WardrobePublicShareScreen extends ConsumerWidget {
     AppLocalizations l10n,
     WardrobePublicShareView view,
   ) {
-    final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
     final expiresAt = view.share.expiresAt;
     final until = expiresAt == null ? null : _formatDate(expiresAt, locale);
+    final bottom = 40 + MediaQuery.paddingOf(context).bottom;
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        final side = math.max(
+          constraints.maxWidth >= 900 ? 32.0 : 16.0,
+          (constraints.maxWidth - GlassScreen.maxContentWidth) / 2,
+        );
+        final hero = SliverPadding(
+          padding: EdgeInsetsDirectional.fromSTEB(side, 0, side, 12),
+          sliver: SliverToBoxAdapter(
+            child: HeroTitle(
+              title: l10n.wardrobeSharedViewerSharedWith(
+                view.share.recipientLabel,
+              ),
+              subtitle: until == null
+                  ? null
+                  : l10n.wardrobeSharedViewerAvailableUntil(until),
+            ),
+          ),
+        );
         if (view.items.isEmpty) {
-          return ListView(
+          return CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            children: [
-              SizedBox(
-                height: constraints.maxHeight,
+            slivers: [
+              hero,
+              SliverFillRemaining(
+                hasScrollBody: false,
                 child: EmptyStateView(
                   icon: Icons.checkroom_outlined,
                   title: l10n.wardrobeSharedViewerEmpty,
@@ -113,46 +150,17 @@ class WardrobePublicShareScreen extends ConsumerWidget {
             ],
           );
         }
-        final width = constraints.maxWidth;
-        final side = width > 1232 ? (width - 1200) / 2 : HoomiSpacing.md;
         return CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
+            hero,
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(
-                side,
-                HoomiSpacing.md,
-                side,
-                HoomiSpacing.sm,
-              ),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.wardrobeSharedViewerSharedWith(
-                        view.share.recipientLabel,
-                      ),
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    if (until != null)
-                      Text(
-                        l10n.wardrobeSharedViewerAvailableUntil(until),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(side, 0, side, HoomiSpacing.md),
+              padding: EdgeInsetsDirectional.fromSTEB(side, 0, side, bottom),
               sliver: SliverGrid.builder(
                 gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: 220,
-                  mainAxisSpacing: HoomiSpacing.sm,
-                  crossAxisSpacing: HoomiSpacing.sm,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
                   childAspectRatio: 0.72,
                 ),
                 itemCount: view.items.length,
@@ -167,6 +175,61 @@ class WardrobePublicShareScreen extends ConsumerWidget {
   }
 }
 
+/// Back (only when something is below to pop to) + title, nothing else.
+class _PublicBar extends StatelessWidget {
+  const _PublicBar({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final mq = MediaQuery.of(context);
+    final desk = mq.size.width >= 900;
+    final canPop = ModalRoute.of(context)?.canPop ?? false;
+    final back = canPop
+        ? (desk
+              ? HButton.glass(
+                  small: true,
+                  icon: Icons.arrow_back_rounded,
+                  label: l10n.commonBack,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                )
+              : HIconButton(
+                  icon: Icons.arrow_back_rounded,
+                  label: l10n.commonBack,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ))
+        : null;
+    final text = Semantics(
+      header: true,
+      child: Text(
+        title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        textAlign: desk ? TextAlign.start : TextAlign.center,
+        style: hText(context, 16, weight: FontWeight.w700),
+      ),
+    );
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        desk ? 32 : 16,
+        mq.padding.top + (desk ? 22 : 10),
+        desk ? 32 : 16,
+        desk ? 14 : 10,
+      ),
+      child: Row(
+        children: [
+          if (back != null) ...[back, const SizedBox(width: 10)],
+          Expanded(child: text),
+          // Keeps the title centred on phones.
+          if (back != null && !desk) const SizedBox(width: 54),
+        ],
+      ),
+    );
+  }
+}
+
 class _PhotoPlaceholder extends StatelessWidget {
   const _PhotoPlaceholder({this.broken = false});
 
@@ -174,13 +237,13 @@ class _PhotoPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final g = context.glass;
     return ColoredBox(
-      color: scheme.surfaceContainerHighest,
+      color: g.field,
       child: Center(
         child: Icon(
           broken ? Icons.broken_image_outlined : Icons.checkroom_outlined,
-          color: scheme.onSurfaceVariant,
+          color: g.inkMuted,
         ),
       ),
     );
@@ -214,15 +277,15 @@ class _RedactedItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final photo = item.photos.isEmpty ? null : item.photos.first;
     final category = _categoryLabel(item);
 
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => _showDetails(context, item),
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      onTap: () => _showDetails(context, item),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(g.radius),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -237,7 +300,7 @@ class _RedactedItemCard extends StatelessWidget {
                     ),
             ),
             Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.sm),
+              padding: const EdgeInsets.all(12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -245,16 +308,14 @@ class _RedactedItemCard extends StatelessWidget {
                     item.name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium,
+                    style: hText(context, 15, weight: FontWeight.w700),
                   ),
                   if (category != null)
                     Text(
                       category,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
+                      style: hText(context, 13, color: g.inkMuted),
                     ),
                 ],
               ),
@@ -266,10 +327,9 @@ class _RedactedItemCard extends StatelessWidget {
   }
 
   void _showDetails(BuildContext context, WardrobeRedactedItem item) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
+    showGlassSheet<void>(
+      context,
+      title: item.name,
       builder: (_) => _RedactedItemDetails(item: item),
     );
   }
@@ -290,7 +350,7 @@ class _RedactedItemDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final added = item.createdAt.isEmpty
         ? null
@@ -312,92 +372,91 @@ class _RedactedItemDetails extends StatelessWidget {
         '(${item.sizeSystem!.trim().toUpperCase()})',
     ].where((s) => s.isNotEmpty).join(' ');
 
-    final rows = <(String, String?)>[
-      (l10n.wardrobeFormCategoryLabel, _categoryLabel(item)),
+    final rows = <(String, IconData, String?)>[
+      (
+        l10n.wardrobeFormCategoryLabel,
+        Icons.category_outlined,
+        _categoryLabel(item),
+      ),
       (
         l10n.wardrobeSharedViewerColors,
+        Icons.palette_outlined,
         join([item.primaryColor, ...item.secondaryColors]),
       ),
-      (l10n.wardrobeFormPatternLabel, join([item.pattern])),
-      (l10n.wardrobeSharedViewerMaterials, join(item.materials)),
-      (l10n.wardrobeFormSizeLabelLabel, size.isEmpty ? null : size),
-      (l10n.wardrobeFormFitLabel, join([item.fit])),
-      (l10n.wardrobeSharedViewerSeasons, join(item.seasons)),
-      (l10n.wardrobeSharedViewerOccasions, join(item.occasions)),
-      (l10n.wardrobeSharedViewerStyle, join(item.styleTags)),
+      (
+        l10n.wardrobeFormPatternLabel,
+        Icons.texture_rounded,
+        join([item.pattern]),
+      ),
+      (
+        l10n.wardrobeSharedViewerMaterials,
+        Icons.layers_outlined,
+        join(item.materials),
+      ),
+      (
+        l10n.wardrobeFormSizeLabelLabel,
+        Icons.straighten_rounded,
+        size.isEmpty ? null : size,
+      ),
+      (l10n.wardrobeFormFitLabel, Icons.checkroom_outlined, join([item.fit])),
+      (
+        l10n.wardrobeSharedViewerSeasons,
+        Icons.wb_sunny_outlined,
+        join(item.seasons),
+      ),
+      (
+        l10n.wardrobeSharedViewerOccasions,
+        Icons.event_outlined,
+        join(item.occasions),
+      ),
+      (
+        l10n.wardrobeSharedViewerStyle,
+        Icons.auto_awesome_outlined,
+        join(item.styleTags),
+      ),
+    ];
+    final facts = [
+      for (final (label, icon, value) in rows)
+        if (value != null) HFact(label: label, value: value, icon: icon),
     ];
 
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md,
-          0,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (item.photos.isNotEmpty) ...[
-              SizedBox(
-                height: 240,
-                child: PageView(
-                  children: [
-                    for (final photo in item.photos)
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusLg,
-                        ),
-                        child: _RedactedPhoto(
-                          photo: photo,
-                          semanticLabel: l10n.wardrobeSharedViewerPhotoLabel(
-                            item.name,
-                          ),
-                        ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (item.photos.isNotEmpty) ...[
+          SizedBox(
+            height: 240,
+            child: PageView(
+              children: [
+                for (final photo in item.photos)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(g.radius),
+                    child: _RedactedPhoto(
+                      photo: photo,
+                      semanticLabel: l10n.wardrobeSharedViewerPhotoLabel(
+                        item.name,
                       ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-            ],
-            Text(item.name, style: theme.textTheme.titleLarge),
-            if (item.description?.trim().isNotEmpty ?? false) ...[
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(item.description!.trim()),
-            ],
-            const SizedBox(height: HoomiSpacing.sm),
-            for (final (label, value) in rows)
-              if (value != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: HoomiSpacing.sm),
-                  child: MergeSemantics(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          label,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        Text(value, style: theme.textTheme.bodyLarge),
-                      ],
                     ),
                   ),
-                ),
-            if (added != null) ...[
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.wardrobeSharedViewerAddedOn(added),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+        if (item.description?.trim().isNotEmpty ?? false) ...[
+          Text(item.description!.trim(), style: hText(context, 15)),
+          const SizedBox(height: 12),
+        ],
+        if (facts.isNotEmpty) HFacts(facts: facts),
+        if (added != null) ...[
+          const SizedBox(height: 16),
+          Text(
+            l10n.wardrobeSharedViewerAddedOn(added),
+            style: hText(context, 13, color: g.inkMuted),
+          ),
+        ],
+      ],
     );
   }
 }

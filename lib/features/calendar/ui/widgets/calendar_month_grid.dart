@@ -1,16 +1,21 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 
-/// Month grid whose day cells are one screen-reader node each: "Monday,
-/// 13 October 2026, today, 2 events", a button, with selected state.
-/// (table_calendar wraps every cell in its own date-only label with
-/// `excludeSemantics`, so today/selected/event count could not be read.)
+/// Month grid (`hoomi-screens3.jsx:51-67`) whose day cells are one
+/// screen-reader node each: "Monday, 13 October 2026, today, 2 events", a
+/// button, with selected state. (table_calendar wraps every cell in its own
+/// date-only label with `excludeSemantics`, so today/selected/event count
+/// could not be read.)
 ///
-/// Days of the neighbouring months are shown muted and are selectable; a
-/// horizontal swipe calls [onPreviousMonth] / [onNextMonth].
+/// Selected day = accent fill, today = accent ring, up to 3 event dots plus
+/// "+N". Days of the neighbouring months are shown muted and are
+/// selectable; a horizontal swipe calls [onPreviousMonth] / [onNextMonth].
 class CalendarMonthGrid extends StatelessWidget {
   const CalendarMonthGrid({
     super.key,
@@ -20,8 +25,8 @@ class CalendarMonthGrid extends StatelessWidget {
     required this.onDaySelected,
     required this.onPreviousMonth,
     required this.onNextMonth,
-    this.markers,
-    this.rowHeight = 48,
+    this.dotColors,
+    this.rowHeight = 46,
   });
 
   /// Any day of the month to show.
@@ -32,9 +37,11 @@ class CalendarMonthGrid extends StatelessWidget {
   final VoidCallback onPreviousMonth;
   final VoidCallback onNextMonth;
 
-  /// Decoration under the day number (event dots); not read aloud.
-  final Widget? Function(DateTime day)? markers;
+  /// One colour per event of the day, in order; the first 3 are drawn.
+  final List<Color> Function(DateTime day)? dotColors;
   final double rowHeight;
+
+  static const maxDots = 3;
 
   /// Days of the previous month before the 1st.
   static int leadingDays(DateTime month, int firstDayOfWeekIndex) {
@@ -54,8 +61,6 @@ class CalendarMonthGrid extends StatelessWidget {
     final weeks =
         (lead + DateUtils.getDaysInMonth(month.year, month.month) + 6) ~/ 7;
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
@@ -66,79 +71,87 @@ class CalendarMonthGrid extends StatelessWidget {
         final next = rtl ? v > 0 : v < 0;
         next ? onNextMonth() : onPreviousMonth();
       },
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Weekday initials: each cell already says its weekday.
-          ExcludeSemantics(
-            child: SizedBox(
-              height: 28,
-              child: Row(
-                children: [
-                  for (var i = 0; i < 7; i++)
-                    Expanded(
-                      child: Center(
+      // Fixed-height cells: day numbers stop growing at 1.3x text.
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.3,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Weekday initials: each cell already says its weekday.
+            ExcludeSemantics(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < 7; i++)
+                      Expanded(
                         child: Text(
                           DateFormat.E(locale).format(dayAt(i)),
-                          style: textTheme.labelSmall!.copyWith(
-                            color: _isWeekend(dayAt(i))
-                                ? colors.inkMuted
-                                : colors.inkSoft,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.clip,
+                          style: hText(
+                            context,
+                            12.5,
+                            weight: FontWeight.w700,
+                            color: context.glass.inkMuted,
                           ),
                         ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-          for (var w = 0; w < weeks; w++)
-            SizedBox(
-              height: rowHeight,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var d = 0; d < 7; d++)
-                    Expanded(
-                      child: _DayCell(
-                        day: dayAt(w * 7 + d),
-                        month: month,
-                        selected: DateUtils.isSameDay(
-                          selectedDay,
-                          dayAt(w * 7 + d),
+            for (var w = 0; w < weeks; w++)
+              SizedBox(
+                height: rowHeight,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var d = 0; d < 7; d++)
+                      Expanded(
+                        child: _DayCell(
+                          key: ValueKey(_cellKey(dayAt(w * 7 + d))),
+                          day: dayAt(w * 7 + d),
+                          month: month,
+                          selected: DateUtils.isSameDay(
+                            selectedDay,
+                            dayAt(w * 7 + d),
+                          ),
+                          count: eventCount(dayAt(w * 7 + d)),
+                          dots: dotColors?.call(dayAt(w * 7 + d)) ?? const [],
+                          onTap: onDaySelected,
                         ),
-                        eventCount: eventCount,
-                        markers: markers,
-                        onTap: onDaySelected,
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
-}
 
-bool _isWeekend(DateTime day) =>
-    day.weekday == DateTime.saturday || day.weekday == DateTime.sunday;
+  static String _cellKey(DateTime d) =>
+      'calendarDay-${d.year}-${d.month}-${d.day}';
+}
 
 class _DayCell extends StatelessWidget {
   const _DayCell({
+    super.key,
     required this.day,
     required this.month,
     required this.selected,
-    required this.eventCount,
-    required this.markers,
+    required this.count,
+    required this.dots,
     required this.onTap,
   });
 
   final DateTime day;
   final DateTime month;
   final bool selected;
-  final int Function(DateTime day) eventCount;
-  final Widget? Function(DateTime day)? markers;
+  final int count;
+  final List<Color> dots;
   final ValueChanged<DateTime> onTap;
 
   @override
@@ -146,11 +159,10 @@ class _DayCell extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final material = MaterialLocalizations.of(context);
     final locale = Localizations.localeOf(context).toString();
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final today = DateUtils.isSameDay(day, DateTime.now());
     final outside = day.month != month.month || day.year != month.year;
-    final count = eventCount(day);
+    final radius = BorderRadius.circular(math.min(g.radius * 0.6, 14));
 
     final label = [
       '${DateFormat.EEEE(locale).format(day)}, '
@@ -159,33 +171,16 @@ class _DayCell extends StatelessWidget {
       if (count > 0) l10n.calendarEventCount(count),
     ].join(', ');
 
-    final base = textTheme.bodyMedium!;
-    final TextStyle style;
-    final BoxDecoration? decoration;
-    if (selected) {
-      style = base.copyWith(
-        color: colors.accentInk,
-        fontWeight: FontWeight.w700,
-      );
-      decoration = BoxDecoration(color: colors.accent, shape: BoxShape.circle);
-    } else if (today) {
-      style = base.copyWith(color: colors.accent, fontWeight: FontWeight.w700);
-      // A ring, so today and the selection stay distinct.
-      decoration = BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: colors.accent, width: 1.5),
-      );
-    } else {
-      style = base.copyWith(
-        color: outside
-            ? colors.inkMuted.withValues(alpha: 0.6)
-            : _isWeekend(day)
-            ? colors.inkSoft
-            : colors.ink,
-      );
-      decoration = null;
-    }
+    final fg = selected
+        ? g.accentInk
+        : outside
+        ? g.inkMuted.withValues(alpha: 0.6)
+        : g.ink;
+    final shown = dots.take(CalendarMonthGrid.maxDots).toList();
+    final extra = count - shown.length;
 
+    // The whole cell is the hit area (≥ 44 on phones); the drawn day sits
+    // 2 px inside it so neighbours don't touch.
     return Semantics(
       container: true,
       button: true,
@@ -193,21 +188,69 @@ class _DayCell extends StatelessWidget {
       label: label,
       onTap: () => onTap(day),
       excludeSemantics: true,
-      child: InkResponse(
+      child: InkWell(
         onTap: () => onTap(day),
-        radius: 22,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              alignment: Alignment.center,
-              decoration: decoration,
-              child: Text('${day.day}', style: style),
+        borderRadius: radius,
+        child: Padding(
+          padding: const EdgeInsets.all(2),
+          child: Container(
+            decoration: BoxDecoration(
+              color: selected ? g.accent : null,
+              borderRadius: radius,
+              border: today && !selected
+                  ? Border.all(color: g.accent, width: 2)
+                  : null,
             ),
-            ?markers?.call(day),
-          ],
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  '${day.day}',
+                  maxLines: 1,
+                  style: hText(
+                    context,
+                    15,
+                    weight: FontWeight.w700,
+                    color: fg,
+                    height: 1.1,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                SizedBox(
+                  height: 9,
+                  child: FittedBox(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final (i, color) in shown.indexed) ...[
+                          if (i > 0) const SizedBox(width: 3),
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: selected ? g.accentInk : color,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const SizedBox.square(dimension: 6),
+                          ),
+                        ],
+                        if (extra > 0) ...[
+                          const SizedBox(width: 2),
+                          Text(
+                            l10n.calendarMoreEvents(extra),
+                            style: TextStyle(
+                              fontSize: 9,
+                              height: 1,
+                              fontWeight: FontWeight.w800,
+                              color: selected ? g.accentInk : g.inkSoft,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

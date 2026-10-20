@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../core/widgets/inline_error_banner.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_dedup_controller.dart';
@@ -108,9 +109,9 @@ class _WardrobeDedupSectionState extends ConsumerState<WardrobeDedupSection> {
       title: l10n.wardrobeDedupHeading,
       icon: Icons.copy_all_outlined,
       trailing: widget.isOwner
-          ? IconButton(
-              tooltip: l10n.wardrobeDedupSettingsHeading,
-              icon: const Icon(Icons.tune_outlined),
+          ? HIconButton(
+              label: l10n.wardrobeDedupSettingsHeading,
+              icon: Icons.tune_rounded,
               onPressed: _openSettings,
             )
           : null,
@@ -257,23 +258,22 @@ class _MatchTile extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     if (match.signalKind == WardrobeDedupSignalKind.exact)
-                      Chip(
-                        label: Text(l10n.wardrobeDedupExactBadge),
-                        visualDensity: VisualDensity.compact,
+                      HPill(
+                        tone: HTone.warn,
+                        label: l10n.wardrobeDedupExactBadge,
                       ),
                     if (match.isDismissed)
-                      Chip(
-                        label: Text(l10n.wardrobeDedupDismissedBadge),
-                        visualDensity: VisualDensity.compact,
-                      )
+                      HPill(label: l10n.wardrobeDedupDismissedBadge)
                     else if (isOwner)
-                      TextButton(
+                      HButton.ghost(
+                        small: true,
                         onPressed: onDismiss,
-                        child: Text(l10n.wardrobeDedupDismissAction),
+                        label: l10n.wardrobeDedupDismissAction,
                       ),
-                    TextButton(
+                    HButton.ghost(
+                      small: true,
                       onPressed: onOpen,
-                      child: Text(l10n.wardrobeDedupOpenItem),
+                      label: l10n.wardrobeDedupOpenItem,
                     ),
                   ],
                 ),

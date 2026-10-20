@@ -11,10 +11,12 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../core/routing/app_router.dart';
-import '../../../../../core/theme/hoomi_colors.dart';
+import '../../../../../core/theme/hoomi_glass.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
+import '../../../../_shared/module_definitions.dart';
 import '../../../controllers/wardrobe_calendar_controller.dart';
 import '../../../controllers/wardrobe_looks_controller.dart';
 import '../../../controllers/wardrobe_mutation_status.dart';
@@ -27,11 +29,16 @@ class WardrobeCalendarDaySheet extends ConsumerWidget {
     super.key,
     required this.date,
     required this.monthKey,
+    this.framed = false,
   });
 
   /// Local calendar date (time part ignored).
   final DateTime date;
   final String monthKey;
+
+  /// Shown inside a glass sheet frame: the frame already carries the date
+  /// title, scrolling and padding, so the sheet draws only its content.
+  final bool framed;
 
   static WardrobeCalendarDay? dayFor(
     WardrobeCalendarState state,
@@ -162,7 +169,6 @@ class WardrobeCalendarDaySheet extends ConsumerWidget {
     WardrobePlanEntry plan,
   ) async {
     final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
     final controller = _controller(ref);
     await showModalBottomSheet<void>(
       context: context,
@@ -179,33 +185,26 @@ class WardrobeCalendarDaySheet extends ConsumerWidget {
         keepLabel: l10n.cancel,
         onConfirm: () async {
           final ok = await controller.deletePlan(plan.id);
-          messenger
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(
-                  ok
-                      ? l10n.wardrobeCalendarPlanDeleteSuccess
-                      : l10n.wardrobeCalendarPlanDeleteError,
-                ),
-              ),
-            );
+          if (!context.mounted) return;
+          showHToast(
+            context,
+            ok
+                ? l10n.wardrobeCalendarPlanDeleteSuccess
+                : l10n.wardrobeCalendarPlanDeleteError,
+            icon: ok ? Icons.check_circle_rounded : Icons.error_outline_rounded,
+          );
         },
       ),
     );
   }
 
-  static void _snack(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
+  static void _snack(BuildContext context, String message) =>
+      showHToast(context, message);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final state = ref.watch(wardrobeCalendarControllerProvider(monthKey));
     final canManage = ref.watch(wardrobeCapabilitiesProvider).canManagePlanning;
@@ -218,7 +217,109 @@ class WardrobeCalendarDaySheet extends ConsumerWidget {
     final busy =
         state.planMutationStatus == WardrobeMutationStatus.submitting ||
         state.status == WardrobeCalendarLoadStatus.loading;
-
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!framed)
+          Semantics(
+            header: true,
+            child: Text(
+              DateFormat.yMMMMEEEEd(locale).format(date),
+              style: hText(context, 21, weight: FontWeight.w800),
+            ),
+          ),
+        if (busy)
+          const Padding(
+            padding: EdgeInsets.only(bottom: HoomiSpacing.sm),
+            child: LinearProgressIndicator(minHeight: 2),
+          ),
+        if (!framed) const SizedBox(height: HoomiSpacing.md),
+        // Wrap, not Row: at 320 px / 2x text the heading and the button each
+        // keep a readable width.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: HoomiSpacing.sm,
+          children: [
+            Text(
+              l10n.wardrobeCalendarPlansHeading,
+              style: hText(context, 16, weight: FontWeight.w800),
+            ),
+            if (canManage)
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: HButton.tonal(
+                  small: true,
+                  icon: Icons.add_rounded,
+                  label: l10n.wardrobeCalendarAddPlanAction,
+                  onPressed: busy ? null : () => _openCreate(context, ref),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: HoomiSpacing.xs),
+        if (plans.isEmpty)
+          Text(
+            l10n.wardrobeCalendarNoPlans,
+            style: hText(context, 14, color: g.inkSoft),
+          )
+        else
+          for (final plan in plans)
+            _PlanTile(
+              plan: plan,
+              state: _stateFor(day, plan.id),
+              canManage: canManage && !busy,
+              onOpenLook: plan.lookId == null
+                  ? null
+                  : () {
+                      final router = GoRouter.of(context);
+                      Navigator.of(context).pop();
+                      router.push(Routes.wardrobeLookDetail_(id: plan.lookId!));
+                    },
+              onEdit: () => _openEdit(context, ref, plan),
+              onDelete: () => _confirmDelete(context, ref, plan),
+            ),
+        const SizedBox(height: HoomiSpacing.lg),
+        Text(
+          l10n.wardrobeCalendarActualsHeading,
+          style: hText(context, 16, weight: FontWeight.w800),
+        ),
+        const SizedBox(height: HoomiSpacing.xs),
+        if (actuals.isEmpty)
+          Text(
+            l10n.wardrobeCalendarNoActuals,
+            style: hText(context, 14, color: g.inkSoft),
+          )
+        else
+          for (final (i, actual) in actuals.indexed)
+            HRow(
+              divider: i > 0,
+              leading: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: g.ok.bg,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(Icons.checkroom_rounded, size: 22, color: g.ok.fg),
+              ),
+              title: Text(
+                actual.itemName?.isNotEmpty == true
+                    ? actual.itemName!
+                    : l10n.wardrobePlanningUnknownItem,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              onTap: () {
+                final router = GoRouter.of(context);
+                Navigator.of(context).pop();
+                router.push(Routes.wardrobeItemDetail_(id: actual.itemId));
+              },
+            ),
+      ],
+    );
+    if (framed) return content;
     return SafeArea(
       child: Padding(
         padding: EdgeInsetsDirectional.only(
@@ -227,109 +328,7 @@ class WardrobeCalendarDaySheet extends ConsumerWidget {
           top: HoomiSpacing.lg,
           bottom: MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.lg,
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  DateFormat.yMMMMEEEEd(locale).format(date),
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              if (busy)
-                const Padding(
-                  padding: EdgeInsets.only(top: HoomiSpacing.sm),
-                  child: LinearProgressIndicator(minHeight: 2),
-                ),
-              const SizedBox(height: HoomiSpacing.md),
-              // Wrap, not Row: at 320 px / 2x text the heading and the
-              // button each keep a readable width.
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: HoomiSpacing.sm,
-                children: [
-                  Text(
-                    l10n.wardrobeCalendarPlansHeading,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  if (canManage)
-                    TextButton.icon(
-                      onPressed: busy ? null : () => _openCreate(context, ref),
-                      icon: const Icon(Icons.add),
-                      label: Text(l10n.wardrobeCalendarAddPlanAction),
-                    ),
-                ],
-              ),
-              if (plans.isEmpty)
-                Text(
-                  l10n.wardrobeCalendarNoPlans,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colors.inkSoft,
-                  ),
-                )
-              else
-                for (final plan in plans)
-                  _PlanTile(
-                    plan: plan,
-                    state: _stateFor(day, plan.id),
-                    canManage: canManage && !busy,
-                    onOpenLook: plan.lookId == null
-                        ? null
-                        : () {
-                            final router = GoRouter.of(context);
-                            Navigator.of(context).pop();
-                            router.push(
-                              Routes.wardrobeLookDetail_(id: plan.lookId!),
-                            );
-                          },
-                    onEdit: () => _openEdit(context, ref, plan),
-                    onDelete: () => _confirmDelete(context, ref, plan),
-                  ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.wardrobeCalendarActualsHeading,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (actuals.isEmpty)
-                Text(
-                  l10n.wardrobeCalendarNoActuals,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colors.inkSoft,
-                  ),
-                )
-              else
-                for (final actual in actuals)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.checkroom_outlined),
-                    title: Text(
-                      actual.itemName?.isNotEmpty == true
-                          ? actual.itemName!
-                          : l10n.wardrobePlanningUnknownItem,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    onTap: () {
-                      final router = GoRouter.of(context);
-                      Navigator.of(context).pop();
-                      router.push(
-                        Routes.wardrobeItemDetail_(id: actual.itemId),
-                      );
-                    },
-                  ),
-            ],
-          ),
-        ),
+        child: SingleChildScrollView(child: content),
       ),
     );
   }
@@ -355,80 +354,92 @@ class _PlanTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
+    final tone = g.modTone(HoomiModule.wardrobe.hue);
     final name = plan.lookName?.isNotEmpty == true
         ? plan.lookName!
         : l10n.wardrobeLookUnnamed;
 
-    return InkWell(
-      onTap: onOpenLook,
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsetsDirectional.only(
-                top: 2,
-                end: HoomiSpacing.sm,
-              ),
-              child: Icon(Icons.style_outlined, color: colors.accent),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+    return Padding(
+      padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+      child: Material(
+        color: g.field,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onOpenLook,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 4, 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: tone.bg,
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  if (plan.note != null && plan.note!.isNotEmpty)
-                    Text(
-                      plan.note!,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.inkSoft,
+                  child: Icon(Icons.style_rounded, size: 22, color: tone.fg),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: hText(context, 15, weight: FontWeight.w800),
                       ),
-                    ),
-                  _PlanStateChip(state: state ?? ''),
-                ],
-              ),
-            ),
-            if (canManage)
-              PopupMenuButton<String>(
-                tooltip: l10n.wardrobePlanningActionsFor(name),
-                onSelected: (value) {
-                  if (value == 'edit') onEdit();
-                  if (value == 'delete') onDelete();
-                },
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                    value: 'edit',
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.edit_outlined),
-                      title: Text(l10n.wardrobeCalendarPlanEditAction),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: 'delete',
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: Icon(
-                        Icons.event_busy_outlined,
-                        color: colors.danger,
+                      if (plan.note != null && plan.note!.isNotEmpty)
+                        Text(
+                          plan.note!,
+                          style: hText(context, 13.5, color: g.inkSoft),
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.only(top: HoomiSpacing.xs),
+                        child: _PlanStateChip(state: state ?? ''),
                       ),
-                      title: Text(l10n.wardrobeCalendarPlanDeleteAction),
-                    ),
+                    ],
                   ),
-                ],
-              ),
-          ],
+                ),
+                if (canManage)
+                  PopupMenuButton<String>(
+                    tooltip: l10n.wardrobePlanningActionsFor(name),
+                    icon: Icon(Icons.more_horiz_rounded, color: g.inkMuted),
+                    onSelected: (value) {
+                      if (value == 'edit') onEdit();
+                      if (value == 'delete') onDelete();
+                    },
+                    itemBuilder: (context) => [
+                      PopupMenuItem(
+                        value: 'edit',
+                        child: ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.edit_outlined),
+                          title: Text(l10n.wardrobeCalendarPlanEditAction),
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: 'delete',
+                        child: ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: Icon(
+                            Icons.event_busy_outlined,
+                            color: g.danger.fg,
+                          ),
+                          title: Text(l10n.wardrobeCalendarPlanDeleteAction),
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  const SizedBox(width: 8),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -445,39 +456,31 @@ class _PlanStateChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final (label, color, icon) = switch (state) {
+    final (label, tone, icon) = switch (state) {
       'matched' => (
         l10n.wardrobeCalendarPlanStateMatched,
-        colors.success,
-        Icons.check_circle_outline,
+        HTone.ok,
+        Icons.check_circle_outline_rounded,
       ),
       'different' => (
         l10n.wardrobeCalendarPlanStateDifferent,
-        colors.warning,
+        HTone.warn,
         Icons.change_circle_outlined,
       ),
       'not_logged' => (
         l10n.wardrobeCalendarPlanStateNotLogged,
-        colors.inkSoft,
-        Icons.help_outline,
+        HTone.info,
+        Icons.help_outline_rounded,
       ),
       _ => (
         l10n.wardrobeCalendarPlanStatePlanned,
-        colors.accent,
-        Icons.schedule_outlined,
+        HTone.info,
+        Icons.schedule_rounded,
       ),
     };
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(top: HoomiSpacing.xs),
-      child: Chip(
-        avatar: Icon(icon, size: 16, color: color),
-        label: Text(label),
-        labelStyle: Theme.of(
-          context,
-        ).textTheme.labelSmall?.copyWith(color: color),
-        visualDensity: VisualDensity.compact,
-      ),
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: HPill(label: label, tone: tone, icon: icon),
     );
   }
 }

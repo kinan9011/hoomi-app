@@ -8,11 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../data/wardrobe_ai_audit_provider.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_ai_models.dart';
@@ -25,13 +28,24 @@ class WardrobeAiAuditScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final top = shellTopBar(context);
+    final title = BigTitle(
+      title: l10n.wardrobeAiAuditTitle,
+      module: HoomiModule.wardrobe,
+    );
     // WR52: the suggestion audit is owner-only (403 for members).
     if (!ref.watch(wardrobeCapabilitiesProvider).canManageAI) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.wardrobeAiAuditTitle)),
-        body: EmptyStateView(
-          icon: Icons.lock_outline,
-          title: l10n.wardrobeOwnerOnlyTitle,
+        backgroundColor: Colors.transparent,
+        body: GlassScreen(
+          top: top,
+          children: [
+            title,
+            EmptyStateView(
+              icon: Icons.lock_outline,
+              title: l10n.wardrobeOwnerOnlyTitle,
+            ),
+          ],
         ),
       );
     }
@@ -40,55 +54,52 @@ class WardrobeAiAuditScreen extends ConsumerWidget {
     Future<void> refresh() => ref.refresh(wardrobeAiAuditProvider.future);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wardrobeAiAuditTitle)),
-      body: SafeArea(
-        child: data.when(
-          loading: () => const LoadingView(),
-          error: (_, _) => ErrorView(
-            message: l10n.wardrobeAiAuditLoadError,
-            onRetry: () => ref.invalidate(wardrobeAiAuditProvider),
-          ),
-          data: (audit) {
-            return RefreshIndicator(
-              onRefresh: refresh,
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  if (audit.audit.isEmpty && audit.batches.isEmpty) {
-                    return ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      children: [
-                        SizedBox(
-                          height: constraints.maxHeight,
-                          child: EmptyStateView(
-                            icon: Icons.history,
-                            title: l10n.wardrobeAiAuditEmpty,
-                          ),
-                        ),
-                      ],
-                    );
-                  }
-                  return ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: wardrobeAiListPadding(constraints.maxWidth),
-                    children: [
-                      if (audit.audit.isNotEmpty) ...[
-                        _SectionHeader(l10n.wardrobeAiAuditSuggestionsHeader),
-                        for (final entry in audit.audit)
-                          _AuditEntryTile(entry: entry),
-                        const SizedBox(height: HoomiSpacing.md),
-                      ],
-                      if (audit.batches.isNotEmpty) ...[
-                        _SectionHeader(l10n.wardrobeAiAuditPerceptionHeader),
-                        for (final batch in audit.batches)
-                          _BatchTile(batch: batch),
-                      ],
-                    ],
-                  );
-                },
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: top,
+        onRefresh: refresh,
+        children: [
+          title,
+          ...data.when(
+            loading: () => [const SizedBox(height: 320, child: LoadingView())],
+            error: (_, _) => [
+              ErrorView(
+                message: l10n.wardrobeAiAuditLoadError,
+                onRetry: () => ref.invalidate(wardrobeAiAuditProvider),
               ),
-            );
-          },
-        ),
+            ],
+            data: (audit) {
+              if (audit.audit.isEmpty && audit.batches.isEmpty) {
+                return [
+                  EmptyStateView(
+                    icon: Icons.history,
+                    title: l10n.wardrobeAiAuditEmpty,
+                  ),
+                ];
+              }
+              return [
+                if (audit.audit.isNotEmpty) ...[
+                  SecTitle(title: l10n.wardrobeAiAuditSuggestionsHeader),
+                  GlassList(
+                    children: [
+                      for (final entry in audit.audit)
+                        _AuditEntryTile(entry: entry),
+                    ],
+                  ),
+                ],
+                if (audit.batches.isNotEmpty) ...[
+                  SecTitle(title: l10n.wardrobeAiAuditPerceptionHeader),
+                  GlassList(
+                    children: [
+                      for (final batch in audit.batches)
+                        _BatchTile(batch: batch),
+                    ],
+                  ),
+                ],
+              ];
+            },
+          ),
+        ],
       ),
     );
   }
@@ -99,42 +110,48 @@ String _formatTimestamp(BuildContext context, DateTime value) {
   return DateFormat.yMMMd(locale).add_jm().format(value.toLocal());
 }
 
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
-      child: Semantics(
-        header: true,
-        child: Text(title, style: Theme.of(context).textTheme.titleSmall),
-      ),
-    );
-  }
-}
-
-/// Title row shared by both tile kinds: the label takes the remaining
-/// width and wraps; the status pill never squeezes it to one letter a line.
-class _TitleRow extends StatelessWidget {
-  const _TitleRow({required this.title, required this.status});
+/// One audit row: label + status pill (the label takes the remaining width
+/// and wraps), a muted detail line and an optional danger error line.
+class _AuditRow extends StatelessWidget {
+  const _AuditRow({
+    required this.title,
+    required this.status,
+    required this.detail,
+    this.error = '',
+  });
 
   final String title;
   final String status;
+  final String detail;
+  final String error;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Text(title, style: Theme.of(context).textTheme.bodyLarge),
+    final g = context.glass;
+    return MergeSemantics(
+      child: HRow(
+        title: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: Text(title)),
+            const SizedBox(width: 8),
+            Flexible(child: WardrobeAiStatusChip(status: status)),
+          ],
         ),
-        const SizedBox(width: HoomiSpacing.sm),
-        Flexible(child: WardrobeAiStatusChip(status: status)),
-      ],
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(detail),
+            if (error.isNotEmpty)
+              Text(
+                error,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: hText(context, 13, color: g.danger.fg),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -147,7 +164,6 @@ class _AuditEntryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
     final duration = l10n.wardrobeAiAuditDurationMs(
       NumberFormat.decimalPattern(locale).format(entry.durationMs),
@@ -156,40 +172,15 @@ class _AuditEntryTile extends StatelessWidget {
       entry.provider,
       entry.modelVersion,
     ].where((s) => s.isNotEmpty).join(' / ');
-    final error = entry.error?.trim() ?? '';
-    return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _TitleRow(
-              title: wardrobeAiSuggestionKindLabel(l10n, entry.kind),
-              status: entry.status,
-            ),
-            const SizedBox(height: 2),
-            Text(
-              [
-                _formatTimestamp(context, entry.occurredAt),
-                duration,
-                if (provider.isNotEmpty) provider,
-              ].join(' · '),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            if (error.isNotEmpty)
-              Text(
-                error,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
-              ),
-          ],
-        ),
-      ),
+    return _AuditRow(
+      title: wardrobeAiSuggestionKindLabel(l10n, entry.kind),
+      status: entry.status,
+      detail: [
+        _formatTimestamp(context, entry.occurredAt),
+        duration,
+        if (provider.isNotEmpty) provider,
+      ].join(' · '),
+      error: entry.error?.trim() ?? '',
     );
   }
 }
@@ -202,49 +193,21 @@ class _BatchTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
     final number = NumberFormat.decimalPattern(locale);
-    final error = batch.error?.trim() ?? '';
-    return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _TitleRow(
-              title: wardrobeAiBatchKindLabel(l10n, batch.kind),
-              status: batch.status,
-            ),
-            const SizedBox(height: 2),
-            Text(
-              [
-                _formatTimestamp(context, batch.startedAt),
-                l10n.wardrobeAiAuditBatchSummary(
-                  number.format(batch.proposalsAccepted),
-                  number.format(batch.proposalsTotal),
-                ),
-                if (batch.durationMs != null)
-                  l10n.wardrobeAiAuditDurationMs(
-                    number.format(batch.durationMs),
-                  ),
-              ].join(' · '),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            if (error.isNotEmpty)
-              Text(
-                error,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
-              ),
-          ],
+    return _AuditRow(
+      title: wardrobeAiBatchKindLabel(l10n, batch.kind),
+      status: batch.status,
+      detail: [
+        _formatTimestamp(context, batch.startedAt),
+        l10n.wardrobeAiAuditBatchSummary(
+          number.format(batch.proposalsAccepted),
+          number.format(batch.proposalsTotal),
         ),
-      ),
+        if (batch.durationMs != null)
+          l10n.wardrobeAiAuditDurationMs(number.format(batch.durationMs)),
+      ].join(' · '),
+      error: batch.error?.trim() ?? '',
     );
   }
 }

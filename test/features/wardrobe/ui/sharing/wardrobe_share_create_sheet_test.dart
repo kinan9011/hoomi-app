@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_transfer_repository.dart';
@@ -42,6 +43,12 @@ void main() {
     double textScale = 1,
   }) async {
     String? result;
+    // Tall enough for the sheet's buttons (unless a test set its own size).
+    if (tester.view.physicalSize.width >= 2000) {
+      tester.view.physicalSize = const Size(800, 1800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+    }
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -101,13 +108,13 @@ void main() {
   ) async {
     await pumpAndOpen(tester);
 
-    final button = tester.widget<FilledButton>(find.byType(FilledButton));
+    final button = tester.widget<HButton>(find.byType(HButton));
     expect(button.onPressed, isNull);
 
     await tester.enterText(find.byType(TextField), 'Mom');
     await tester.pump();
 
-    final buttonAfter = tester.widget<FilledButton>(find.byType(FilledButton));
+    final buttonAfter = tester.widget<HButton>(find.byType(HButton));
     expect(buttonAfter.onPressed, isNotNull);
   });
 
@@ -120,7 +127,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField), '  Mom  ');
     await tester.pump();
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byType(HButton));
     await tester.pumpAndSettle();
 
     final captured =
@@ -159,7 +166,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'Mom');
     await tester.pump();
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byType(HButton));
     await tester.pumpAndSettle();
     expect(find.text('Link ready'), findsOneWidget);
 
@@ -179,7 +186,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Show description'));
     await tester.pump();
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byType(HButton));
     await tester.pumpAndSettle();
 
     final captured =
@@ -205,7 +212,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'Mom');
     await tester.pump();
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byType(HButton));
     await tester.pumpAndSettle();
 
     expect(find.text("Couldn't create the link. Try again."), findsOneWidget);

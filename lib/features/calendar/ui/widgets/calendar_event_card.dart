@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/utils/calendar_days.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
 import '../../../subscription_tracker/ui/widgets/billing_cycle_badge.dart';
 import '../../models/calendar_event.dart';
 
-/// Colour shared by an event's card dot, its month-grid marker and the
-/// matching filter chip, so the chips double as the legend.
-Color calendarEventColor(CalendarEvent event, HoomiColors colors) {
-  return switch (event) {
-    CalendarEventMaintenance(:final entry) when entry.completedDate != null =>
-      colors.success,
-    final CalendarEventMaintenance e when _isOverdue(e) => colors.danger,
-    CalendarEventMaintenance() => colors.accent,
-    CalendarEventSubscription() => colors.info,
-    CalendarEventWardrobePlan() => colors.accentDeep,
-  };
-}
+/// The app an event comes from.
+HoomiModule calendarEventModule(CalendarEvent event) => switch (event) {
+  CalendarEventMaintenance() => HoomiModule.maintenance,
+  CalendarEventSubscription() => HoomiModule.subscriptionTracker,
+  CalendarEventWardrobePlan() => HoomiModule.wardrobe,
+};
+
+/// Dot colour of [module] on the month grid and its legend chip.
+Color calendarModuleDotColor(HoomiModule module) =>
+    HoomiColors.oklch(0.65, 0.16, module.hue);
 
 /// An open maintenance occurrence whose day is before today.
 bool _isOverdue(CalendarEventMaintenance event) {
@@ -28,118 +28,102 @@ bool _isOverdue(CalendarEventMaintenance event) {
   return calendarDate(day).isBefore(localToday(DateTime.now()));
 }
 
+/// Day-list row (`hoomi-screens3.jsx:73`): module tile, title, status
+/// ("Overdue" in danger), details, chevron. Sits in a [GlassList].
 class CalendarEventCard extends StatelessWidget {
-  const CalendarEventCard({super.key, required this.event, this.onTap});
+  const CalendarEventCard({
+    super.key,
+    required this.event,
+    this.onTap,
+    this.divider = false,
+  });
 
   final CalendarEvent event;
   final VoidCallback? onTap;
+  final bool divider;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
-    final accent = calendarEventColor(event, colors);
 
     final (
       String title,
-      IconData icon,
-      String subtitle,
+      String details,
       String status,
+      Color statusColor,
     ) = switch (event) {
-      CalendarEventMaintenance(:final entry) => (
-        entry.name,
-        Icons.build_outlined,
+      final CalendarEventMaintenance e => (
+        e.entry.name,
         [
-          entry.itemName ?? '',
-          if (entry.completedDate == null && entry.recurringIntervalDays > 0)
-            l10n.calendarRepeatsEveryDays(entry.recurringIntervalDays),
+          e.entry.itemName ?? '',
+          if (e.entry.completedDate == null &&
+              e.entry.recurringIntervalDays > 0)
+            l10n.calendarRepeatsEveryDays(e.entry.recurringIntervalDays),
         ].where((s) => s.isNotEmpty).join(' · '),
-        entry.completedDate != null
+        e.entry.completedDate != null
             ? l10n.calendarEventCompleted
-            : _isOverdue(event as CalendarEventMaintenance)
+            : _isOverdue(e)
             ? l10n.calendarEventOverdue
             : l10n.calendarEventScheduled,
+        e.entry.completedDate != null
+            ? g.ok.fg
+            : _isOverdue(e)
+            ? g.danger.fg
+            : g.inkSoft,
       ),
       CalendarEventSubscription(:final subscription) => (
         subscription.name,
-        Icons.autorenew,
         NumberFormat.simpleCurrency(
           name: subscription.currency,
           locale: locale,
         ).format(subscription.amount),
         subscriptionCycleLabel(l10n, subscription.billingCycle),
+        g.inkSoft,
       ),
       CalendarEventWardrobePlan(:final plan) => (
         _firstNonBlank([plan.lookName, plan.note]) ??
             l10n.calendarWardrobePlanUntitled,
-        Icons.checkroom_outlined,
         // The look name is the title; a note adds context under it.
         _firstNonBlank([plan.lookName]) != null
             ? (_firstNonBlank([plan.note]) ?? '')
             : '',
         l10n.calendarEventPlanned,
+        g.inkSoft,
       ),
     };
 
     return Semantics(
       label: l10n.semanticsOpenCalendarEvent,
       button: true,
-      child: Material(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: accent.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(icon, size: 20, color: accent),
-                ),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colors.ink,
-                        ),
-                      ),
-                      if (subtitle.isNotEmpty) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          subtitle,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.bodySmall?.copyWith(
-                            color: colors.inkMuted,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: HoomiSpacing.xs),
-                      _StatusPill(label: status, color: accent),
-                    ],
-                  ),
-                ),
-              ],
+      child: HRow(
+        divider: divider,
+        onTap: onTap,
+        leading: ModIcon.module(calendarEventModule(event), size: 42),
+        title: Text(title),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              status,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: hText(
+                context,
+                14,
+                weight: statusColor == g.inkSoft
+                    ? FontWeight.w500
+                    : FontWeight.w700,
+                color: statusColor,
+              ),
             ),
-          ),
+            if (details.isNotEmpty)
+              Text(details, maxLines: 2, overflow: TextOverflow.ellipsis),
+          ],
         ),
+        trailing: Icon(Icons.chevron_right_rounded, color: g.inkMuted),
       ),
     );
   }
@@ -149,38 +133,5 @@ class CalendarEventCard extends StatelessWidget {
       if (value != null && value.trim().isNotEmpty) return value.trim();
     }
     return null;
-  }
-}
-
-class _StatusPill extends StatelessWidget {
-  const _StatusPill({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: HoomiSpacing.xs),
-        Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(
-              context,
-            ).textTheme.labelMedium?.copyWith(color: colors.inkSoft),
-          ),
-        ),
-      ],
-    );
   }
 }

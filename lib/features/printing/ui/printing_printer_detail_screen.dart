@@ -4,12 +4,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/printing_printer_detail_controller.dart';
 import '../data/printing_printers_controller.dart';
 import '../models/printing_models.dart';
@@ -28,268 +30,205 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final state = ref.watch(printingPrinterDetailControllerProvider(printerId));
     final notifier = ref.read(
       printingPrinterDetailControllerProvider(printerId).notifier,
     );
+    final printer = state.printer;
 
-    if (state.status == PrintingPrinterDetailStatus.loading &&
-        state.printer == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          child: LoadingView(message: l10n.printingPrinterLoading),
-        ),
-      );
-    }
-
-    if (state.status == PrintingPrinterDetailStatus.notFound) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          child: Center(
-            child: ErrorView(
-              message: l10n.printingPrinterNotFound,
-              retryLabel: l10n.printingPrinterNotFoundAction,
-              onRetry: () => Navigator.of(context).maybePop(),
-            ),
-          ),
-        ),
-      );
-    }
-
-    if (state.status == PrintingPrinterDetailStatus.failure &&
-        state.printer == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          child: Center(
-            child: ErrorView(
-              message: l10n.printingPrinterErrorState,
-              retryLabel: l10n.retry,
-              onRetry: notifier.refresh,
-            ),
-          ),
-        ),
-      );
-    }
-
-    final printer = state.printer!;
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          printer.name.isEmpty
-              ? l10n.printingPrinterDetailFallbackTitle
-              : printer.name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.edit_outlined),
-            tooltip: l10n.printingPrinterEditTooltip,
-            onPressed: () => _openEditSheet(context, printer),
-          ),
-          IconButton(
-            icon: const Icon(Icons.wifi_tethering),
-            tooltip: l10n.printingPrinterTestTooltip,
-            onPressed: () => _runConnectionTest(context, ref, l10n, notifier),
-          ),
+    // One bar for every state, so the user is never stuck.
+    final top = shellTopBar(
+      context,
+      actions: [
+        if (printer != null)
           PopupMenuButton<_DetailAction>(
+            tooltip: l10n.printingPrinterMoreActions,
+            icon: const Icon(Icons.more_horiz_rounded),
+            style: IconButton.styleFrom(
+              backgroundColor: g.bar.color,
+              side: BorderSide(color: g.rim),
+              fixedSize: const Size.square(44),
+            ),
             itemBuilder: (_) => [
               PopupMenuItem(
+                value: _DetailAction.edit,
+                child: Text(l10n.printingPrinterEditTooltip),
+              ),
+              PopupMenuItem(
                 value: _DetailAction.delete,
-                child: ListTile(
-                  leading: Icon(Icons.delete_outline, color: colors.danger),
-                  title: Text(
-                    l10n.printingPrinterDeleteTooltip,
-                    style: TextStyle(color: colors.danger),
-                  ),
-                  dense: true,
+                child: Text(
+                  l10n.printingPrinterDeleteTooltip,
+                  style: TextStyle(color: g.danger.fg),
                 ),
               ),
             ],
             onSelected: (a) {
-              if (a == _DetailAction.delete) {
-                _confirmDelete(context, ref, l10n, notifier);
+              switch (a) {
+                case _DetailAction.edit:
+                  _openEditSheet(context, printer);
+                case _DetailAction.delete:
+                  _confirmDelete(context, ref, l10n, notifier);
               }
             },
           ),
-        ],
-      ),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: notifier.refresh,
-          child: CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    HoomiSpacing.md,
-                    HoomiSpacing.md,
-                    HoomiSpacing.md,
-                    0,
-                  ),
-                  child: PrintingPrinterCard(printer: printer),
-                ),
-              ),
+      ],
+    );
 
-              // Connection section
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SectionHeader(
-                        label: l10n.printingPrinterSectionConnection,
-                      ),
-                      _DetailRow(
-                        label: l10n.printingPrinterFieldUrl,
-                        value: printer.moonrakerUrl,
-                      ),
-                      _DetailRow(
-                        label: l10n.printingPrinterFieldApiKey,
-                        value: printer.hasApiKey
-                            ? l10n.printingPrinterApiKeyStored
-                            : l10n.printingPrinterApiKeyNotSet,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+    Widget scaffold(
+      List<Widget> children, {
+      Future<void> Function()? onRefresh,
+    }) {
+      return Scaffold(
+        backgroundColor: Colors.transparent,
+        body: GlassScreen(top: top, onRefresh: onRefresh, children: children),
+      );
+    }
 
-              // Active spool section
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SectionHeader(
-                        label: l10n.printingPrinterSectionActiveSpool,
-                      ),
-                      if (printer.activeSpoolId != null &&
-                          printer.activeSpoolId!.isNotEmpty)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: const Icon(Icons.inbox_outlined),
-                          title: Text(
-                            printer.activeSpoolName.isEmpty
-                                ? printer.activeSpoolId!
-                                : printer.activeSpoolName,
-                          ),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => context.push(
-                            Routes.printingSpoolDetail_(
-                              id: printer.activeSpoolId!,
-                            ),
-                          ),
-                        )
-                      else
-                        Text(
-                          l10n.printingPrinterNoActiveSpool,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: colors.inkMuted),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
+    if (state.status == PrintingPrinterDetailStatus.loading &&
+        printer == null) {
+      return scaffold([
+        SizedBox(
+          height: 320,
+          child: LoadingView(message: l10n.printingPrinterLoading),
+        ),
+      ]);
+    }
 
-              // Monitoring section (toggle uses /toggle, divergence #7+#19)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SectionHeader(
-                        label: l10n.printingPrinterSectionMonitoring,
-                      ),
-                      SwitchListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(l10n.printingPrinterToggleMonitoring),
-                        value: printer.enabled,
-                        onChanged: (v) =>
-                            _onToggle(context, ref, l10n, notifier, v),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+    if (state.status == PrintingPrinterDetailStatus.notFound) {
+      return scaffold([
+        ErrorView(
+          message: l10n.printingPrinterNotFound,
+          retryLabel: l10n.printingPrinterNotFoundAction,
+          onRetry: () => Navigator.of(context).maybePop(),
+        ),
+      ]);
+    }
 
-              // Auto-tracked jobs section (Phase 98) — fetches jobs for
-              // printer.activeSpoolId and filters by printerId/printerName.
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SectionHeader(label: l10n.printingPrinterAutoJobsTitle),
-                      PrintingPrinterAutoJobsSection(printer: printer),
-                    ],
-                  ),
-                ),
-              ),
+    if (state.status == PrintingPrinterDetailStatus.failure &&
+        printer == null) {
+      return scaffold([
+        ErrorView(
+          message: l10n.printingPrinterErrorState,
+          retryLabel: l10n.retry,
+          onRetry: notifier.refresh,
+        ),
+      ]);
+    }
 
-              // Actions section
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                    vertical: HoomiSpacing.sm,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SectionHeader(label: l10n.printingPrinterSectionActions),
-                      OutlinedButton.icon(
-                        icon: const Icon(Icons.wifi_tethering),
-                        label: Text(l10n.printingPrinterTestConnectionButton),
-                        onPressed: () =>
-                            _runConnectionTest(context, ref, l10n, notifier),
-                      ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      OutlinedButton.icon(
-                        icon: const Icon(Icons.edit_outlined),
-                        label: Text(l10n.printingPrinterEditTooltip),
-                        onPressed: () => _openEditSheet(context, printer),
-                      ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      OutlinedButton.icon(
-                        icon: Icon(Icons.delete_outline, color: colors.danger),
-                        label: Text(
-                          l10n.printingPrinterDeleteTooltip,
-                          style: TextStyle(color: colors.danger),
-                        ),
-                        onPressed: () =>
-                            _confirmDelete(context, ref, l10n, notifier),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+    final p = printer!;
+    final hasSpool = p.activeSpoolId != null && p.activeSpoolId!.isNotEmpty;
 
-              const SliverToBoxAdapter(
-                child: SizedBox(height: HoomiSpacing.xl2),
+    return scaffold(onRefresh: notifier.refresh, [
+      DetailLayout(
+        hero: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            PrintingPrinterCard(
+              printer: p,
+              // Same provider instance as the auto-tracked jobs list below,
+              // so this costs no extra request.
+              job: currentPrintJob(
+                p,
+                ref.watch(printerJobsProvider(printerJobsKey(p))).valueOrNull ??
+                    const [],
+              ),
+            ),
+            const SizedBox(height: 16),
+            HActions(
+              actions: [
+                HAction(
+                  label: l10n.printingPrinterTestConnectionButton,
+                  icon: Icons.wifi_tethering,
+                  onTap: () => _runConnectionTest(context, ref, l10n, notifier),
+                ),
+                HAction(
+                  label: l10n.printingPrinterEditTooltip,
+                  icon: Icons.edit_outlined,
+                  onTap: () => _openEditSheet(context, p),
+                ),
+              ],
+            ),
+          ],
+        ),
+        body: [
+          SecTitle(title: l10n.printingPrinterSectionConnection),
+          HFacts(
+            facts: [
+              HFact(
+                label: l10n.printingPrinterFieldUrl,
+                value: p.moonrakerUrl.isEmpty ? '—' : p.moonrakerUrl,
+                icon: Icons.link_rounded,
+              ),
+              HFact(
+                label: l10n.printingPrinterFieldApiKey,
+                value: p.hasApiKey
+                    ? l10n.printingPrinterApiKeyStored
+                    : l10n.printingPrinterApiKeyNotSet,
+                icon: Icons.key_rounded,
               ),
             ],
           ),
-        ),
+          SecTitle(title: l10n.printingPrinterSectionActiveSpool),
+          if (hasSpool)
+            GlassList(
+              children: [
+                HRow(
+                  leading: HThumb(
+                    icon: Icons.inbox_outlined,
+                    hue: HoomiModule.printing.hue,
+                    size: 44,
+                  ),
+                  title: Text(
+                    p.activeSpoolName.isEmpty
+                        ? p.activeSpoolId!
+                        : p.activeSpoolName,
+                  ),
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: g.inkMuted,
+                  ),
+                  onTap: () => context.push(
+                    Routes.printingSpoolDetail_(id: p.activeSpoolId!),
+                  ),
+                ),
+              ],
+            )
+          else
+            Padding(
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 4),
+              child: Text(
+                l10n.printingPrinterNoActiveSpool,
+                style: hText(context, 14, color: g.inkMuted),
+              ),
+            ),
+          SecTitle(title: l10n.printingPrinterSectionMonitoring),
+          GlassList(
+            children: [
+              HRow(
+                title: Text(l10n.printingPrinterToggleMonitoring),
+                trailing: HToggle(
+                  value: p.enabled,
+                  onChanged: (v) => _onToggle(context, ref, l10n, notifier, v),
+                  semanticLabel: l10n.printingPrinterToggleMonitoring,
+                ),
+              ),
+            ],
+          ),
+          // Auto-tracked jobs (Phase 98) — fetches jobs for
+          // printer.activeSpoolId and filters by printerId/printerName.
+          SecTitle(title: l10n.printingPrinterAutoJobsTitle),
+          PrintingPrinterAutoJobsSection(printer: p),
+          const SizedBox(height: HoomiSpacing.lg),
+          HButton.danger(
+            full: true,
+            icon: Icons.delete_outline,
+            label: l10n.printingPrinterDeleteTooltip,
+            onPressed: () => _confirmDelete(context, ref, l10n, notifier),
+          ),
+        ],
       ),
-    );
+    ]);
   }
 
   Future<void> _runConnectionTest(
@@ -416,11 +355,6 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
       builder: (_) => PrintingPrinterFormSheet(existing: printer),
     );
   }
@@ -435,40 +369,4 @@ String _errorMessage(AppLocalizations l10n, Object? error) {
 
 // ─── Private helpers ──────────────────────────────────────────────────────────
 
-enum _DetailAction { delete }
-
-class _DetailRow extends StatelessWidget {
-  const _DetailRow({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              label,
-              style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-            ),
-          ),
-          Flexible(
-            child: Text(
-              value.isEmpty ? '—' : value,
-              style: textTheme.bodySmall,
-              textAlign: TextAlign.end,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+enum _DetailAction { edit, delete }

@@ -1,26 +1,24 @@
-// Log-wear + today count + cost-per-wear (task 8). Rebuild/admin
+// Log-wear + today count (task 8). Cost per wear moved to the detail
+// screen's Details facts. Rebuild/admin
 // (`POST /wear/rebuild`) is deliberately not exposed here — it stays
 // owner-gated and out of normal quick actions per the plan.
 
 import 'package:flutter/material.dart';
 
-import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../models/wardrobe_core_models.dart';
-import '../wardrobe_item_format.dart';
 
 class WardrobeWearSection extends StatelessWidget {
   const WardrobeWearSection({
     super.key,
     required this.todayWornCount,
-    required this.costPerWearRow,
     required this.canManage,
     required this.onLogWear,
   });
 
   final int? todayWornCount;
-  final WardrobeCostPerWearRow? costPerWearRow;
   final bool canManage;
   final Future<bool> Function(WardrobeWearRequest request) onLogWear;
 
@@ -51,9 +49,6 @@ class WardrobeWearSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final locale = Localizations.localeOf(context).toString();
-    final row = costPerWearRow;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,34 +69,14 @@ class WardrobeWearSection extends StatelessWidget {
             ),
             // Logging a wear is owner-only server-side (wear.md).
             if (canManage)
-              FilledButton.icon(
+              HButton.tonal(
+                small: true,
                 onPressed: () => _openLogWearDialog(context),
-                icon: const Icon(Icons.checkroom_outlined),
-                label: Text(l10n.wardrobeDetailLogWearAction),
+                icon: Icons.checkroom_outlined,
+                label: l10n.wardrobeDetailLogWearAction,
               ),
           ],
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        Text(
-          l10n.wardrobeDetailCostPerWearSection,
-          style: theme.textTheme.titleSmall?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: HoomiSpacing.xs),
-        if (row == null || row.costPerWearMinor == null)
-          Text(
-            l10n.wardrobeDetailCostPerWearUnavailable,
-            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-          )
-        else
-          Text(
-            formatWardrobeMoney(row.costPerWearMinor, row.currency, locale) ??
-                l10n.wardrobeDetailCostPerWearUnavailable,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
       ],
     );
   }

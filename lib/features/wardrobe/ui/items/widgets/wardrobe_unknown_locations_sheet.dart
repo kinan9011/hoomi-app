@@ -9,6 +9,7 @@ import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/empty_state_view.dart';
 import '../../../../../core/widgets/error_view.dart';
 import '../../../../../core/widgets/loading_view.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_unknown_locations_controller.dart';
 import '../../../data/wardrobe_items_repository.dart';
@@ -145,11 +146,10 @@ class _WardrobeUnknownLocationsSheetState
                           overflow: TextOverflow.ellipsis,
                         ),
                         trailing: widget.canManage
-                            ? FilledButton(
+                            ? HButton.tonal(
+                                small: true,
+                                label: l10n.wardrobeDetailLocationPlaceAction,
                                 onPressed: () => _place(item),
-                                child: Text(
-                                  l10n.wardrobeDetailLocationPlaceAction,
-                                ),
                               )
                             : null,
                       );

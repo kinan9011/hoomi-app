@@ -8,10 +8,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/utils/calendar_days.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../_shared/currencies/currency_picker_field.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../../settings/controllers/active_group_notifier.dart';
 import '../../controllers/wardrobe_wishlist_controller.dart';
 import '../../controllers/wardrobe_wishlist_detail_controller.dart';
@@ -146,239 +149,260 @@ class _WardrobeWishlistFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _isEdit
-              ? l10n.wardrobeWishlistEditTitle
-              : l10n.wardrobeWishlistNewTitle,
+    Widget card(List<Widget> children) => Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: GlassCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
         ),
       ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
+    );
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(
+          context,
+          title: _isEdit
+              ? l10n.wardrobeWishlistEditTitle
+              : l10n.wardrobeWishlistNewTitle,
+          leading: TopBarLeading.close,
+          actions: const [],
+        ),
+        children: [
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
               child: Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    TextFormField(
-                      controller: _productController,
-                      textCapitalization: TextCapitalization.sentences,
-                      textInputAction: TextInputAction.next,
-                      maxLength: 200,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeWishlistProductLabel,
-                        hintText: l10n.wardrobeWishlistProductHint,
-                        prefixIcon: const Icon(Icons.shopping_bag_outlined),
-                        counterText: '',
-                      ),
-                      validator: (val) => val == null || val.trim().isEmpty
-                          ? l10n.requiredFieldError
-                          : null,
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    TextFormField(
-                      controller: _urlController,
-                      keyboardType: TextInputType.url,
-                      textInputAction: TextInputAction.next,
-                      autocorrect: false,
-                      textDirection: TextDirection.ltr,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeWishlistUrlLabel,
-                        hintText: 'https://',
-                        prefixIcon: const Icon(Icons.link_outlined),
-                      ),
-                      validator: (val) {
-                        final value = val?.trim() ?? '';
-                        if (value.isEmpty || _urlPattern.hasMatch(value)) {
-                          return null;
-                        }
-                        return l10n.wardrobeWishlistUrlInvalid;
-                      },
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    _pair(
+                    card([
                       TextFormField(
-                        controller: _sizeController,
+                        controller: _productController,
+                        textCapitalization: TextCapitalization.sentences,
                         textInputAction: TextInputAction.next,
+                        maxLength: 200,
                         decoration: InputDecoration(
-                          labelText: l10n.wardrobeWishlistSizeLabel,
-                          hintText: l10n.wardrobeWishlistSizeHint,
+                          labelText: l10n.wardrobeWishlistProductLabel,
+                          hintText: l10n.wardrobeWishlistProductHint,
+                          prefixIcon: const Icon(Icons.shopping_bag_outlined),
+                          counterText: '',
                         ),
-                      ),
-                      TextFormField(
-                        controller: _colourController,
-                        textInputAction: TextInputAction.next,
-                        decoration: InputDecoration(
-                          labelText: l10n.wardrobeWishlistColourLabel,
-                          hintText: l10n.wardrobeWishlistColourHint,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    _pair(
-                      TextFormField(
-                        controller: _priceController,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        textInputAction: TextInputAction.next,
-                        decoration: InputDecoration(
-                          labelText: l10n.wardrobeWishlistTargetPriceLabel,
-                          hintText: formatWardrobeMoneyInput(12000, locale),
-                          prefixIcon: const Icon(Icons.sell_outlined),
-                        ),
-                        validator: (val) {
-                          final value = val?.trim() ?? '';
-                          if (value.isEmpty) return null;
-                          final minor = parseWardrobeWishlistMoney(value);
-                          return minor == null
-                              ? l10n.wardrobeWishlistPriceInvalid
-                              : null;
-                        },
-                      ),
-                      CurrencyPickerField(
-                        value: _currency,
-                        decoration: InputDecoration(
-                          labelText: l10n.wardrobeWishlistCurrencyLabel,
-                        ),
-                        onChanged: (code) {
-                          if (code != null && code.isNotEmpty) {
-                            setState(() => _currency = code.toUpperCase());
-                          }
-                        },
-                      ),
-                      firstFlex: 2,
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    Text(
-                      l10n.wardrobeWishlistPriorityLabel,
-                      style: theme.textTheme.titleSmall,
-                    ),
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Wrap(
-                      spacing: HoomiSpacing.xs,
-                      runSpacing: HoomiSpacing.xs,
-                      children: [
-                        for (final priority in WardrobeWishlistPriority.values)
-                          ChoiceChip(
-                            label: Text(
-                              wardrobeWishlistPriorityLabel(l10n, priority),
-                            ),
-                            selected: _priority == priority,
-                            onSelected: (_) =>
-                                setState(() => _priority = priority),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    DropdownButtonFormField<String>(
-                      initialValue: _availability,
-                      isExpanded: true,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeWishlistAvailabilityLabel,
-                      ),
-                      items: [
-                        for (final value in WardrobeWishlistAvailability.values)
-                          DropdownMenuItem(
-                            value: value,
-                            child: Text(
-                              wardrobeWishlistAvailabilityLabel(l10n, value),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                      ],
-                      onChanged: (val) {
-                        if (val != null) setState(() => _availability = val);
-                      },
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    _pair(
-                      _DeadlineField(
-                        label: l10n.wardrobeWishlistDeadlineLabel,
-                        value: _deadline == null
-                            ? null
-                            : formatWardrobeWishlistDate(_deadline!, locale),
-                        emptyText: l10n.wardrobeWishlistDeadlineNone,
-                        clearTooltip: l10n.wardrobeWishlistDeadlineClear,
-                        // PUT sends `purchase_deadline: null`, which clears
-                        // a saved deadline (WR40).
-                        onClear: _deadline != null
-                            ? () => setState(() => _deadline = null)
+                        validator: (val) => val == null || val.trim().isEmpty
+                            ? l10n.requiredFieldError
                             : null,
-                        onTap: _pickDeadline,
                       ),
+                      const SizedBox(height: HoomiSpacing.md),
                       TextFormField(
-                        controller: _outfitsController,
-                        keyboardType: TextInputType.number,
+                        controller: _urlController,
+                        keyboardType: TextInputType.url,
+                        textInputAction: TextInputAction.next,
+                        autocorrect: false,
+                        textDirection: TextDirection.ltr,
                         decoration: InputDecoration(
-                          labelText: l10n.wardrobeWishlistExpectedOutfitsLabel,
-                          helperText: l10n.wardrobeWishlistExpectedOutfitsHelp,
-                          helperMaxLines: 3,
+                          labelText: l10n.wardrobeWishlistUrlLabel,
+                          hintText: 'https://',
+                          prefixIcon: const Icon(Icons.link_outlined),
                         ),
                         validator: (val) {
                           final value = val?.trim() ?? '';
-                          if (value.isEmpty) return null;
-                          final parsed = int.tryParse(value);
-                          return parsed == null || parsed < 0
-                              ? l10n.wardrobeWishlistCountInvalid
-                              : null;
+                          if (value.isEmpty || _urlPattern.hasMatch(value)) {
+                            return null;
+                          }
+                          return l10n.wardrobeWishlistUrlInvalid;
                         },
                       ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    TextFormField(
-                      controller: _fabricController,
-                      textInputAction: TextInputAction.next,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeWishlistFabricLabel,
-                        hintText: l10n.wardrobeWishlistFabricHint,
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    TextFormField(
-                      controller: _reasonController,
-                      minLines: 2,
-                      maxLines: 4,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeWishlistReasonLabel,
-                        alignLabelWithHint: true,
-                      ),
-                    ),
-                    if (_errorText != null) ...[
                       const SizedBox(height: HoomiSpacing.md),
-                      Text(
-                        _errorText!,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.error,
+                      _pair(
+                        TextFormField(
+                          controller: _sizeController,
+                          textInputAction: TextInputAction.next,
+                          decoration: InputDecoration(
+                            labelText: l10n.wardrobeWishlistSizeLabel,
+                            hintText: l10n.wardrobeWishlistSizeHint,
+                          ),
+                        ),
+                        TextFormField(
+                          controller: _colourController,
+                          textInputAction: TextInputAction.next,
+                          decoration: InputDecoration(
+                            labelText: l10n.wardrobeWishlistColourLabel,
+                            hintText: l10n.wardrobeWishlistColourHint,
+                          ),
                         ),
                       ),
-                    ],
-                    const SizedBox(height: HoomiSpacing.lg),
-                    FilledButton.icon(
-                      onPressed: _isSubmitting ? null : _submit,
-                      icon: _isSubmitting
-                          ? const SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.check),
-                      label: Text(l10n.save),
+                      const SizedBox(height: HoomiSpacing.md),
+                      TextFormField(
+                        controller: _fabricController,
+                        textInputAction: TextInputAction.next,
+                        decoration: InputDecoration(
+                          labelText: l10n.wardrobeWishlistFabricLabel,
+                          hintText: l10n.wardrobeWishlistFabricHint,
+                        ),
+                      ),
+                    ]),
+                    card([
+                      _pair(
+                        TextFormField(
+                          controller: _priceController,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          textInputAction: TextInputAction.next,
+                          decoration: InputDecoration(
+                            labelText: l10n.wardrobeWishlistTargetPriceLabel,
+                            hintText: formatWardrobeMoneyInput(12000, locale),
+                            prefixIcon: const Icon(Icons.sell_outlined),
+                          ),
+                          validator: (val) {
+                            final value = val?.trim() ?? '';
+                            if (value.isEmpty) return null;
+                            final minor = parseWardrobeWishlistMoney(value);
+                            return minor == null
+                                ? l10n.wardrobeWishlistPriceInvalid
+                                : null;
+                          },
+                        ),
+                        CurrencyPickerField(
+                          value: _currency,
+                          decoration: InputDecoration(
+                            labelText: l10n.wardrobeWishlistCurrencyLabel,
+                          ),
+                          onChanged: (code) {
+                            if (code != null && code.isNotEmpty) {
+                              setState(() => _currency = code.toUpperCase());
+                            }
+                          },
+                        ),
+                        firstFlex: 2,
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _Question(l10n.wardrobeWishlistPriorityLabel),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final priority
+                              in WardrobeWishlistPriority.values)
+                            HChip(
+                              label: wardrobeWishlistPriorityLabel(
+                                l10n,
+                                priority,
+                              ),
+                              selected: _priority == priority,
+                              onTap: () => setState(() => _priority = priority),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _Question(l10n.wardrobeWishlistAvailabilityLabel),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final value
+                              in WardrobeWishlistAvailability.values)
+                            HChip(
+                              label: wardrobeWishlistAvailabilityLabel(
+                                l10n,
+                                value,
+                              ),
+                              selected: _availability == value,
+                              onTap: () =>
+                                  setState(() => _availability = value),
+                            ),
+                        ],
+                      ),
+                    ]),
+                    card([
+                      _pair(
+                        _DeadlineField(
+                          label: l10n.wardrobeWishlistDeadlineLabel,
+                          value: _deadline == null
+                              ? null
+                              : formatWardrobeWishlistDate(_deadline!, locale),
+                          emptyText: l10n.wardrobeWishlistDeadlineNone,
+                          clearTooltip: l10n.wardrobeWishlistDeadlineClear,
+                          // PUT sends `purchase_deadline: null`, which clears
+                          // a saved deadline (WR40).
+                          onClear: _deadline != null
+                              ? () => setState(() => _deadline = null)
+                              : null,
+                          onTap: _pickDeadline,
+                        ),
+                        TextFormField(
+                          controller: _outfitsController,
+                          keyboardType: TextInputType.number,
+                          decoration: InputDecoration(
+                            labelText:
+                                l10n.wardrobeWishlistExpectedOutfitsLabel,
+                            helperText:
+                                l10n.wardrobeWishlistExpectedOutfitsHelp,
+                            helperMaxLines: 3,
+                          ),
+                          validator: (val) {
+                            final value = val?.trim() ?? '';
+                            if (value.isEmpty) return null;
+                            final parsed = int.tryParse(value);
+                            return parsed == null || parsed < 0
+                                ? l10n.wardrobeWishlistCountInvalid
+                                : null;
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      TextFormField(
+                        controller: _reasonController,
+                        minLines: 2,
+                        maxLines: 4,
+                        textCapitalization: TextCapitalization.sentences,
+                        decoration: InputDecoration(
+                          labelText: l10n.wardrobeWishlistReasonLabel,
+                          alignLabelWithHint: true,
+                        ),
+                      ),
+                    ]),
+                    if (_errorText != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.error_rounded,
+                              size: 20,
+                              color: g.danger.fg,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                _errorText!,
+                                style: hText(context, 14, color: g.danger.fg),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    const SizedBox(height: 6),
+                    HButton(
+                      full: true,
+                      icon: Icons.check_rounded,
+                      label: l10n.save,
+                      loading: _isSubmitting,
+                      onPressed: _submit,
                     ),
                   ],
                 ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -424,7 +448,7 @@ class _WardrobeWishlistFormScreenState
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_isSubmitting || !_formKey.currentState!.validate()) return;
     final l10n = AppLocalizations.of(context)!;
     setState(() {
       _isSubmitting = true;
@@ -457,6 +481,19 @@ class _WardrobeWishlistFormScreenState
     );
     Navigator.of(context).pop(true);
   }
+}
+
+/// Question-style label (14.5 / 800) above a chip group.
+class _Question extends StatelessWidget {
+  const _Question(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Text(text, style: hText(context, 14.5, weight: FontWeight.w800)),
+  );
 }
 
 class _DeadlineField extends StatelessWidget {

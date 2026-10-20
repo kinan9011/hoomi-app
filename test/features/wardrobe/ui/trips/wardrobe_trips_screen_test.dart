@@ -72,7 +72,7 @@ void main() {
     await pumpScreen(tester);
 
     expect(find.text('No trips planned'), findsOneWidget);
-    expect(find.byIcon(Icons.add), findsWidgets);
+    expect(find.byIcon(Icons.add_rounded), findsWidgets);
   });
 
   testWidgets('renders list of trips when available', (tester) async {
@@ -172,7 +172,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Delete trip'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Delete trip'));
+    await tester.tap(find.text('Delete trip').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Trip deleted'), findsOneWidget);

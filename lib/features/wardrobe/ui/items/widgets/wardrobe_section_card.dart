@@ -1,12 +1,16 @@
-// Shared titled card wrapper for item detail sections (attributes,
+// Shared titled glass card for item detail sections (attributes,
 // purchase, location, photos, timeline, wear, care, lending, resale,
-// duplicates) plus the label/value row list most of those sections render.
+// duplicates), the label/value row list most of those sections render, and
+// the design's colour-swatch clothing tile.
 
 import 'package:flutter/material.dart';
 
 import '../../../../../core/theme/hoomi_colors.dart';
+import '../../../../../core/theme/hoomi_glass.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
-import '../../../../../core/widgets/hoomi_card.dart';
+import '../../../../../core/widgets/glass/glass.dart';
+import '../../../../_shared/module_definitions.dart';
+import '../wardrobe_item_format.dart';
 
 class WardrobeSectionCard extends StatelessWidget {
   const WardrobeSectionCard({
@@ -28,15 +32,15 @@ class WardrobeSectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return HoomiCard(
+    final g = context.glass;
+    return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 20, color: theme.colorScheme.onSurfaceVariant),
+                Icon(icon, size: 20, color: g.inkSoft),
                 const SizedBox(width: HoomiSpacing.xs),
               ],
               Expanded(
@@ -44,9 +48,7 @@ class WardrobeSectionCard extends StatelessWidget {
                   header: true,
                   child: Text(
                     title,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: hText(context, 17, weight: FontWeight.w800),
                   ),
                 ),
               ),
@@ -64,6 +66,70 @@ class WardrobeSectionCard extends StatelessWidget {
   }
 }
 
+/// Design `ClothTile` (`hoomi-details2.jsx:8`): a rounded gradient swatch in
+/// the item's [color] (the free-text primary colour), or the wardrobe tone
+/// with [icon] when the colour isn't known. [child] (a photo) is drawn on
+/// top, clipped to the tile.
+class WardrobeClothSwatch extends StatelessWidget {
+  const WardrobeClothSwatch({
+    super.key,
+    required this.height,
+    this.color,
+    this.icon = Icons.checkroom_rounded,
+    this.child,
+    this.radius,
+  });
+
+  final double height;
+  final String? color;
+  final IconData icon;
+  final Widget? child;
+  final double? radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final lch = wardrobeColorLch(color);
+    final tone = g.modTone(HoomiModule.wardrobe.hue);
+    return Container(
+      height: height,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(
+          radius ?? (g.radius - 8).clamp(6, 40).toDouble(),
+        ),
+        border: Border.all(color: g.hair),
+        color: lch == null ? tone.bg : null,
+        gradient: lch == null
+            ? null
+            : LinearGradient(
+                begin: const Alignment(-0.34, -0.94),
+                end: const Alignment(0.34, 0.94),
+                colors: [
+                  HoomiColors.oklch(lch.$1, lch.$2, lch.$3),
+                  HoomiColors.oklch(
+                    (lch.$1 - 0.12).clamp(0.15, 1).toDouble(),
+                    lch.$2,
+                    lch.$3,
+                  ),
+                ],
+              ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child:
+          child ??
+          (lch == null
+              ? Center(
+                  child: Icon(
+                    icon,
+                    size: (height * 0.4).clamp(16, 96).toDouble(),
+                    color: tone.fg,
+                  ),
+                )
+              : null),
+    );
+  }
+}
+
 /// A label/value list. Side by side (label column up to 40% of the width)
 /// when there is room; the label stacks above the value on narrow widths
 /// or large text scales so neither column is squeezed into one letter per
@@ -75,12 +141,14 @@ class WardrobeDetailRows extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final labelStyle = theme.textTheme.bodySmall?.copyWith(
-      color: colors.inkSoft,
+    final g = context.glass;
+    final labelStyle = hText(
+      context,
+      13,
+      weight: FontWeight.w700,
+      color: g.inkSoft,
     );
-    final valueStyle = theme.textTheme.bodyMedium;
+    final valueStyle = hText(context, 15);
     final textScale = MediaQuery.textScalerOf(context).scale(1);
 
     return LayoutBuilder(

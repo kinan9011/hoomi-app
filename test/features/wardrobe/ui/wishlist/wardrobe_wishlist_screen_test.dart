@@ -65,7 +65,7 @@ void main() {
     await pumpScreen(tester);
 
     expect(find.text('Wishlist is empty'), findsOneWidget);
-    expect(find.byIcon(Icons.add), findsWidgets);
+    expect(find.byIcon(Icons.add_rounded), findsWidgets);
   });
 
   testWidgets('renders wishlist cards with priority and target price', (

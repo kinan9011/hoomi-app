@@ -1231,21 +1231,5 @@
   "1229": "MeterContractOut",
   "1230": "MeterContractUpdate",
   "1231": "MeterCreate",
-  "1232": "MeterDeviceCreate",
-  "1233": "MeterDeviceOut",
-  "1234": "MeterDeviceUpdate",
-  "1235": "MeterPaymentOut",
-  "1236": "MeterReadingCreate",
-  "1237": "MeterReadingOut",
-  "1238": "MeterUpdate",
-  "1239": "PrepaymentAdjustmentOut",
-  "1240": "Projection",
-  "1241": "TimeSeriesBucket",
-  "1242": "final-fix-brief.md",
-  "1243": "pkg.sh",
-  "1244": "task-8.1-brief.md",
-  "1245": "task-8.2-brief.md",
-  "1246": "task-8.3-brief.md",
-  "1247": "task-8.4-brief.md",
-  "1248": "rereview-instructions.md"
+  "1238": "MeterUpdate"
 }

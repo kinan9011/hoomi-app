@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_extra_field_defs_controller.dart';
 import '../../models/printing_models.dart';
@@ -209,11 +210,8 @@ class _PrintingExtraFieldDefFormDialogState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     return AlertDialog(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusXl)),
-      ),
       title: Text(
         _isEditing
             ? l10n.printingExtraFieldEditTitle
@@ -229,7 +227,7 @@ class _PrintingExtraFieldDefFormDialogState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _entityBadge(l10n),
-                const SizedBox(height: HoomiSpacing.md),
+                const SizedBox(height: 16),
                 TextFormField(
                   key: const ValueKey('extraFieldName'),
                   controller: _nameCtrl,
@@ -242,7 +240,7 @@ class _PrintingExtraFieldDefFormDialogState
                       ? l10n.printingExtraFieldNameRequired
                       : null,
                 ),
-                const SizedBox(height: HoomiSpacing.sm),
+                const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   key: const ValueKey('extraFieldType'),
                   initialValue: _fieldType,
@@ -281,7 +279,7 @@ class _PrintingExtraFieldDefFormDialogState
                         },
                 ),
                 if (_isNumeric) ...[
-                  const SizedBox(height: HoomiSpacing.sm),
+                  const SizedBox(height: 8),
                   TextFormField(
                     controller: _unitCtrl,
                     decoration: InputDecoration(
@@ -291,7 +289,7 @@ class _PrintingExtraFieldDefFormDialogState
                   ),
                 ],
                 if (_hasChoices) ...[
-                  const SizedBox(height: HoomiSpacing.sm),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(
@@ -305,29 +303,29 @@ class _PrintingExtraFieldDefFormDialogState
                           onFieldSubmitted: (_) => _addChoice(),
                         ),
                       ),
-                      const SizedBox(width: HoomiSpacing.xs),
-                      IconButton(
+                      const SizedBox(width: 4),
+                      HIconButton(
                         key: const ValueKey('extraFieldAddChoiceBtn'),
                         onPressed: _addChoice,
-                        icon: const Icon(Icons.add),
-                        tooltip: l10n.printingExtraFieldAddChoice,
+                        icon: Icons.add_rounded,
+                        label: l10n.printingExtraFieldAddChoice,
                       ),
                     ],
                   ),
-                  const SizedBox(height: HoomiSpacing.xs),
+                  const SizedBox(height: 4),
                   if (_choices.isEmpty)
                     Text(
                       l10n.printingExtraFieldChoicesRequired,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: _showChoicesError
-                            ? theme.colorScheme.error
-                            : null,
+                      style: hText(
+                        context,
+                        13,
+                        color: _showChoicesError ? g.danger.fg : g.inkSoft,
                       ),
                     )
                   else
                     Wrap(
-                      spacing: HoomiSpacing.xs,
-                      runSpacing: HoomiSpacing.xs,
+                      spacing: 4,
+                      runSpacing: 4,
                       children: [
                         for (final c in _choices)
                           InputChip(
@@ -337,7 +335,7 @@ class _PrintingExtraFieldDefFormDialogState
                       ],
                     ),
                 ],
-                const SizedBox(height: HoomiSpacing.sm),
+                const SizedBox(height: 8),
                 TextFormField(
                   key: const ValueKey('extraFieldDefault'),
                   controller: _defaultCtrl,
@@ -358,7 +356,7 @@ class _PrintingExtraFieldDefFormDialogState
                       : null,
                   validator: (v) => _validateDefault(v, l10n),
                 ),
-                const SizedBox(height: HoomiSpacing.sm),
+                const SizedBox(height: 8),
                 TextFormField(
                   key: const ValueKey('extraFieldSortOrder'),
                   controller: _sortCtrl,
@@ -381,43 +379,27 @@ class _PrintingExtraFieldDefFormDialogState
         ),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.cancel,
           onPressed: _submitting ? null : () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(
+        HButton(
           key: const ValueKey('extraFieldSubmitBtn'),
+          label: _isEditing ? l10n.save : l10n.printingExtraFieldCreateAction,
+          loading: _submitting,
           onPressed: _submitting ? null : _submit,
-          child: _submitting
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(
-                  _isEditing ? l10n.save : l10n.printingExtraFieldCreateAction,
-                ),
         ),
       ],
     );
   }
 
   Widget _entityBadge(AppLocalizations l10n) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: 2,
-      ),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-      ),
-      child: Text(
-        l10n.printingExtraFieldAppliesTo(
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: HPill(
+        label: l10n.printingExtraFieldAppliesTo(
           localizedExtraFieldEntity(widget.entityType, l10n),
         ),
-        style: theme.textTheme.labelSmall,
       ),
     );
   }

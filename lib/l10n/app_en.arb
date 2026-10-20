@@ -467,6 +467,18 @@
   },
   "calendarRetry": "Try again",
   "calendarSwitchToMonthView": "Switch to month view",
+  "calendarGlassSubtitle": "Everything that's due, from every app",
+  "calendarDayToday": "Today",
+  "calendarDayTomorrow": "Tomorrow",
+  "calendarMoreEvents": "+{count}",
+  "@calendarMoreEvents": {
+    "description": "Shown in a month-grid day cell when it has more events than dots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "cameraPermissionBody": "Hoomi needs camera access to scan codes. Grant permission in Settings.",
   "cameraPermissionCta": "Open Settings",
   "cameraPermissionTitle": "Camera Access Required",
@@ -6550,6 +6562,15 @@
   "@printingLabelPresetsCreated": {
     "description": "Snackbar message after a successful preset creation"
   },
+  "printingLabelPresetsCount": "{count, plural, =1{1 preset} other{{count} presets}}",
+  "@printingLabelPresetsCount": {
+    "description": "Subtitle under the label presets title: how many presets exist",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "printingLabelPresetsDeleted": "Preset deleted.",
   "@printingLabelPresetsDeleted": {
     "description": "Snackbar message after a successful preset delete"
@@ -7160,6 +7181,62 @@
     "description": "Status chip label when printer status is ready"
   },
   "printingPrintersTitle": "Printers",
+  "printingPrintersCount": "{count, plural, =1{1 printer} other{{count} printers}}",
+  "@printingPrintersCount": {
+    "description": "Subtitle under the Printers title",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingPrintersPrintingCount": "{count} printing",
+  "@printingPrintersPrintingCount": {
+    "description": "Part of the Printers subtitle: how many printers are printing right now",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingPrinterLoadedSpool": "Loaded: {name}",
+  "@printingPrinterLoadedSpool": {
+    "description": "Printer row line naming the spool loaded in the printer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingPrinterMoreActions": "More actions",
+  "printingMaterialsCount": "{count, plural, =1{1 material} other{{count} materials}}",
+  "@printingMaterialsCount": {
+    "description": "Subtitle under the Materials title",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingMaterialsMoreActions": "More actions",
+  "printingManufacturersCount": "{count, plural, =1{1 manufacturer} other{{count} manufacturers}}",
+  "@printingManufacturersCount": {
+    "description": "Subtitle under the Manufacturers title",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingCatalogCount": "{count, plural, =1{1 filament} other{{count} filaments}}",
+  "@printingCatalogCount": {
+    "description": "Subtitle under the External catalog title: how many catalog entries match",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "@printingPrintersTitle": {
     "description": "AppBar title for the Printers list screen"
   },
@@ -7305,6 +7382,114 @@
   "@printingSeeAll": {
     "description": "See all action label in Active Spools section"
   },
+  "printingHomeSubtitle": "{count, plural, =1{1 spool} other{{count} spools}} · {low} running low",
+  "@printingHomeSubtitle": {
+    "description": "3D printing root subtitle under the big title",
+    "placeholders": {
+      "count": {"type": "int"},
+      "low": {"type": "int"}
+    }
+  },
+  "printingHomeRunningLow": "Running low",
+  "printingHomePercentLeft": "{percent}% left",
+  "@printingHomePercentLeft": {
+    "placeholders": {
+      "percent": {"type": "String"}
+    }
+  },
+  "printingHomeGramsLeft": "{brand} · {grams} g left",
+  "@printingHomeGramsLeft": {
+    "placeholders": {
+      "brand": {"type": "String"},
+      "grams": {"type": "String"}
+    }
+  },
+  "printingHomeGramsLeftNoBrand": "{grams} g left",
+  "@printingHomeGramsLeftNoBrand": {
+    "placeholders": {
+      "grams": {"type": "String"}
+    }
+  },
+  "printingHomeLoaded": "Loaded: {spool}",
+  "@printingHomeLoaded": {
+    "placeholders": {
+      "spool": {"type": "String"}
+    }
+  },
+  "printingHomeScanLabel": "Scan a spool label",
+  "printingHomePrintInProgress": "Print in progress",
+  "printingSpoolRingOf": "of {total} g left",
+  "@printingSpoolRingOf": {
+    "placeholders": {
+      "total": {"type": "String"}
+    }
+  },
+  "printingSpoolGrams": "{grams} g",
+  "@printingSpoolGrams": {
+    "placeholders": {
+      "grams": {"type": "String"}
+    }
+  },
+  "printingSpoolDiameterValue": "{mm} mm",
+  "@printingSpoolDiameterValue": {
+    "placeholders": {
+      "mm": {"type": "String"}
+    }
+  },
+  "printingSpoolTempRange": "{min}–{max} °C",
+  "@printingSpoolTempRange": {
+    "placeholders": {
+      "min": {"type": "String"},
+      "max": {"type": "String"}
+    }
+  },
+  "printingSpoolTemp": "{value} °C",
+  "@printingSpoolTemp": {
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  },
+  "printingSpoolLowBannerBody": "{grams} g of filament left",
+  "@printingSpoolLowBannerBody": {
+    "placeholders": {
+      "grams": {"type": "String"}
+    }
+  },
+  "printingSpoolBuyMore": "Buy more",
+  "printingSpoolPrintLabel": "Print label",
+  "printingSpoolLoad": "Load",
+  "printingSpoolLoadTitle": "Load into a printer",
+  "printingSpoolLoaded": "Loaded into {printer}",
+  "@printingSpoolLoaded": {
+    "placeholders": {
+      "printer": {"type": "String"}
+    }
+  },
+  "printingSpoolLoadError": "Could not load the spool. Try again.",
+  "printingSpoolPrintSettings": "Print settings",
+  "printingSpoolNozzle": "Nozzle",
+  "printingSpoolBed": "Bed",
+  "printingSpoolDiameter": "Diameter",
+  "printingSpoolDetailsSection": "Details",
+  "printingSpoolUsedFor": "Used for",
+  "printingSpoolMoreActions": "More actions",
+  "printingWeighTitle": "Weigh the spool",
+  "printingWeighBody": "Put the spool on a kitchen scale and type what it shows. Hoomi takes off the empty spool weight ({grams} g).",
+  "@printingWeighBody": {
+    "placeholders": {
+      "grams": {"type": "String"}
+    }
+  },
+  "printingWeighBodyNoTare": "Put the spool on a kitchen scale and type what it shows. No empty spool weight is set, so the whole reading counts as filament.",
+  "printingWeighHint": "e.g. 1070",
+  "printingWeighFieldLabel": "Scale reading in grams",
+  "printingWeighBelowEmpty": "That's less than the empty spool ({grams} g).",
+  "@printingWeighBelowEmpty": {
+    "placeholders": {
+      "grams": {"type": "String"}
+    }
+  },
+  "printingWeighInvalid": "Type the weight in grams.",
   "printingSelectionModeSemantics": "{count, plural, =1{Selection mode. 1 spool selected.} other{Selection mode. {count} spools selected.}}",
   "@printingSelectionModeSemantics": {
     "description": "Screen-reader label for printing spool multi-selection mode.",
@@ -13318,6 +13503,17 @@
   "wardrobeLookUnnamed": "Unnamed look",
   "wardrobeRulesAction": "Rules",
   "wardrobeLookDetailLoadError": "Couldn't load this look",
+  "wardrobeLookDetailWearToday": "Wear this today",
+  "wardrobeLookDetailPlanSection": "Plan it for a day",
+  "wardrobeLookDetailPlannedFor": "Planned for {day}",
+  "@wardrobeLookDetailPlannedFor": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "wardrobeLookDetailPackForTrip": "Pack for a trip",
   "wardrobeLookItemsHeading": "Items in this look",
   "wardrobeLookItemsEmptyTitle": "No items yet",
   "wardrobeLookItemsEmptyBody": "Add an item you own to this look.",
@@ -17422,6 +17618,60 @@
     }
   },
   "maintenanceNoDate": "No date",
+  "maintenanceThisWeekCount": "{count, plural, =0{Nothing to do this week} =1{1 thing to do this week} other{{count} things to do this week}}",
+  "@maintenanceThisWeekCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maintenanceGroupLate": "Late",
+  "maintenanceGroupLater": "Later",
+  "maintenanceDaysLate": "{count, plural, =1{1 day late} other{{count} days late}}",
+  "@maintenanceDaysLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maintenanceDueToday": "Today",
+  "maintenanceDueTomorrow": "Tomorrow",
+  "maintenanceDueInDays": "{count, plural, =1{In 1 day} other{In {count} days}}",
+  "@maintenanceDueInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maintenanceDoneAction": "Done",
+  "maintenanceDoneNextIn": "{count, plural, =1{Done. Next one in 1 day} other{Done. Next one in {count} days}}",
+  "@maintenanceDoneNextIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maintenanceAddReminder": "Add reminder",
+  "maintenanceDetailDueToday": "Due today",
+  "maintenanceDetailDueInDays": "{count, plural, =1{Due tomorrow} other{Due in {count} days}}",
+  "@maintenanceDetailDueInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maintenanceNextWeekAction": "Next week",
+  "maintenanceMarkDoneAction": "Mark as done",
+  "maintenanceHowToTitle": "How to do it",
+  "maintenanceDetailsTitle": "Details",
+  "maintenanceRepeatsLabel": "Repeats",
+  "maintenanceRepeatsNever": "Doesn't repeat",
+  "maintenanceForItemLabel": "For",
   "maintenanceOpenItem": "Open item {name}",
   "@maintenanceOpenItem": {
     "placeholders": {
@@ -18196,6 +18446,21 @@
   "wardrobeHomeUnknownAllPlacedTitle": "Every item has a place",
   "wardrobeHomeUnknownAllPlacedBody": "Nothing is waiting for a location right now.",
   "wardrobeHomeLoadMoreError": "Couldn't load more results",
+  "wardrobeHomePieces": "{count, plural, =1{1 piece} other{{count} pieces}}",
+  "@wardrobeHomePieces": {"placeholders": {"count": {"type": "int"}}},
+  "wardrobeHomeOutfits": "{count, plural, =1{1 outfit} other{{count} outfits}}",
+  "@wardrobeHomeOutfits": {"placeholders": {"count": {"type": "int"}}},
+  "wardrobeHomeClothesTab": "Clothes",
+  "wardrobeHomeOutfitsTab": "Outfits",
+  "wardrobeHomeTodaysOutfit": "Today's outfit",
+  "wardrobeHomeWearThis": "Wear this",
+  "wardrobeHomeWearThisDone": "Saved as worn today",
+  "wardrobeHomeOutfitWornToday": "Worn today",
+  "wardrobeHomeWornTimes": "Worn {count}×",
+  "@wardrobeHomeWornTimes": {"placeholders": {"count": {"type": "int"}}},
+  "wardrobeHomeAddClothing": "Add clothing",
+  "wardrobeHomeAiStylist": "AI stylist",
+  "wardrobeHomeAllOutfits": "All outfits",
   "wardrobeSavedViewUpdateError": "Couldn't update this saved view",
   "wardrobeSavedViewPinError": "Couldn't change the pin",
   "wardrobeSavedViewPinLimitError": "You can pin up to 4 views. Unpin one first.",
@@ -18429,6 +18694,35 @@
   "wardrobeDetailRuleKindRequires": "Requires",
   "wardrobeDetailRuleKindClashesWith": "Clashes with",
   "wardrobeDetailRuleKindRestrictedTo": "Restricted to",
+  "wardrobeDetailWearingToday": "I'm wearing this today",
+  "wardrobeDetailSizeValue": "Size {size}",
+  "@wardrobeDetailSizeValue": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "wardrobeDetailCleanState": "Clean",
+  "wardrobeDetailNeedsWashState": "Needs washing",
+  "wardrobeDetailWashAction": "Wash",
+  "wardrobeDetailMovedToLaundry": "Moved to the laundry",
+  "wardrobeDetailGiveAwayAction": "Give away",
+  "wardrobeDetailGiveAwayTitle": "Give this away?",
+  "wardrobeDetailGiveAwayBody": "It will be marked as donated.",
+  "wardrobeDetailGaveAway": "Marked as donated",
+  "wardrobeDetailFactsSection": "Details",
+  "wardrobeDetailFactWorn": "Worn",
+  "wardrobeDetailFactWornTimes": "{count, plural, =1 {1 time} other {{count} times}}",
+  "@wardrobeDetailFactWornTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wardrobeDetailFactLastWorn": "Last worn",
+  "wardrobeDetailFactBought": "Bought",
   "wardrobeFormNotSetOption": "Not set",
   "wardrobeFormOtherSpecifyLabel": "Please specify",
   "wardrobeFormOtherSpecifyRequired": "Describe this option",

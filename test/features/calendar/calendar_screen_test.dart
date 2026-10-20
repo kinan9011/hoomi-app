@@ -14,7 +14,8 @@ import 'package:hoomi_app/features/subscription_tracker/models/subscription_trac
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_planning_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:table_calendar/table_calendar.dart';
+import 'package:hoomi_app/features/calendar/ui/widgets/calendar_filter_chip.dart';
+import 'package:hoomi_app/features/calendar/ui/widgets/calendar_month_grid.dart';
 
 // Fixed so the screen never watches subscriptionStatusNotifierProvider (a
 // real network call — leaves a pending timer flutter_test flags at teardown).
@@ -246,7 +247,7 @@ void main() {
         }),
       );
 
-      expect(find.textContaining('Events for'), findsOneWidget);
+      expect(find.text('Today'), findsOneWidget);
       expect(find.text('Maintenance e1'), findsOneWidget);
       expect(find.text('Scheduled'), findsOneWidget);
     });
@@ -316,7 +317,9 @@ void main() {
       expect(find.text('Maintenance e1'), findsOneWidget);
       expect(find.text('Streaming'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Subscriptions'));
+      await tester.tap(
+        find.widgetWithText(CalendarFilterChip, 'Subscriptions'),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Maintenance e1'), findsNothing);
@@ -329,8 +332,8 @@ void main() {
         calendarState: _loaded({}),
         usableModules: const {'maintenance', 'subscriptionTracker'},
       );
-      expect(find.widgetWithText(ChoiceChip, 'All'), findsOneWidget);
-      expect(find.widgetWithText(ChoiceChip, 'Wardrobe'), findsNothing);
+      expect(find.widgetWithText(CalendarFilterChip, 'All'), findsOneWidget);
+      expect(find.widgetWithText(CalendarFilterChip, 'Wardrobe'), findsNothing);
     });
 
     testWidgets('a single source hides the filter bar', (tester) async {
@@ -339,7 +342,7 @@ void main() {
         calendarState: _loaded({}),
         usableModules: const {'maintenance'},
       );
-      expect(find.byType(ChoiceChip), findsNothing);
+      expect(find.byType(CalendarFilterChip), findsNothing);
     });
 
     testWidgets('filter labels stay on one line in German at 320dp', (
@@ -428,7 +431,7 @@ void main() {
       await tester.tap(find.byTooltip('Switch to list view'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(TableCalendar<CalendarEvent>), findsNothing);
+      expect(find.byType(CalendarMonthGrid), findsNothing);
       expect(find.text('Maintenance e1'), findsOneWidget);
       expect(find.text('Maintenance e2'), findsOneWidget);
       expect(find.byTooltip('Switch to month view'), findsOneWidget);
@@ -453,6 +456,9 @@ void main() {
 
       // push, not go: Back returns to the calendar.
       GoRouter.of(tester.element(find.text('item page item-e1'))).pop();
+      await tester.pumpAndSettle();
+      // The glass layout puts the second row below the 844 px fold.
+      await tester.ensureVisible(find.text('Streaming'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Streaming'));
       await tester.pumpAndSettle();

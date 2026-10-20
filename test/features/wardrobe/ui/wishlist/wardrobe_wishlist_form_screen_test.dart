@@ -16,6 +16,7 @@ import 'package:hoomi_app/features/wardrobe/data/wardrobe_wishlist_repository.da
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_secondary_models.dart';
 import 'package:hoomi_app/features/wardrobe/ui/wishlist/wardrobe_wishlist_form_screen.dart';
 import 'package:hoomi_app/features/wardrobe/ui/wishlist/wardrobe_wishlist_format.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -137,8 +138,8 @@ void main() {
   Finder field(String label) => find.widgetWithText(TextFormField, label).first;
 
   Future<void> save(WidgetTester tester) async {
-    await tester.ensureVisible(find.byType(FilledButton));
-    await tester.tap(find.byType(FilledButton));
+    await tester.ensureVisible(find.byType(HButton));
+    await tester.tap(find.byType(HButton));
     await tester.pumpAndSettle();
   }
 

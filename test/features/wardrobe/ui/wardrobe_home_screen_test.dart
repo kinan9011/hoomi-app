@@ -5,14 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
-import 'package:hoomi_app/core/widgets/quick_action_card.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_dashboard_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_items_controller.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_looks_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_mutation_status.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_capabilities_provider.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_planning_repository.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_transfer_repository.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
+import 'package:hoomi_app/features/wardrobe/ui/home/wardrobe_home_today.dart';
 import 'package:hoomi_app/features/wardrobe/ui/items/widgets/wardrobe_item_card.dart';
 import 'package:hoomi_app/features/wardrobe/ui/wardrobe_home_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -137,6 +140,34 @@ class _ScreenDashboardController extends WardrobeDashboardController {
   Future<void> retry() async {}
 }
 
+/// Wave 10: the Outfits segment / "{m} outfits" count read the looks list.
+class _ScreenLooksController extends WardrobeLooksController {
+  _ScreenLooksController()
+    : super(
+        repository: WardrobePlanningRepository(Dio()),
+        cancelToken: CancelToken(),
+      ) {
+    state = const WardrobeLooksState.initial().copyWith(
+      status: WardrobeLooksListStatus.empty,
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+/// Wave 10: today's outfit + "worn today" come from `GET /wear/today`. The
+/// piece is not in the item list, so item-name finders stay unique.
+const _todayResponse = WardrobeTodayResponse(
+  items: [
+    WardrobeTodayItem(profileId: 'p9', itemId: 'item-9', name: 'Grey scarf'),
+  ],
+  wornToday: 0,
+);
+
 const _blazer = WardrobeItem(
   id: 'item-1',
   groupId: 'g',
@@ -202,6 +233,10 @@ void main() {
           wardrobeDashboardControllerProvider.overrideWith(
             (ref) => dashboardController,
           ),
+          wardrobeLooksControllerProvider.overrideWith(
+            (ref) => _ScreenLooksController(),
+          ),
+          wardrobeHomeTodayProvider.overrideWith((ref) async => _todayResponse),
           wardrobeCapabilitiesProvider.overrideWithValue(capabilities),
           wardrobeItemsRepositoryProvider.overrideWithValue(
             _FakeWardrobeItemsRepository(onRebuildStats: onRebuildStats),
@@ -354,7 +389,7 @@ void main() {
       ),
     );
 
-    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(find.byType(HFab), findsNothing);
     expect(find.byIcon(Icons.delete_outline), findsNothing);
     expect(
       find.text(
@@ -386,7 +421,10 @@ void main() {
       ),
     );
 
-    expect(find.byType(FloatingActionButton), findsOneWidget);
+    expect(find.byType(HFab), findsOneWidget);
+    // Wave 10: per-item delete lives on the list rows (grid tiles have none).
+    await tester.tap(find.byTooltip('List'));
+    await tester.pumpAndSettle();
     expect(find.byIcon(Icons.delete_outline), findsOneWidget);
   });
 
@@ -455,7 +493,7 @@ void main() {
       itemsState: loadedItemsState().copyWith(savedViews: [pinnedView]),
     );
 
-    expect(find.widgetWithText(ChoiceChip, 'Weekend picks'), findsOneWidget);
+    expect(find.widgetWithText(HChip, 'Weekend picks'), findsOneWidget);
   });
 
   testWidgets('the applied saved view chip shows as selected/active', (
@@ -469,8 +507,8 @@ void main() {
       ),
     );
 
-    final chip = tester.widget<ChoiceChip>(
-      find.widgetWithText(ChoiceChip, 'Weekend picks'),
+    final chip = tester.widget<HChip>(
+      find.widgetWithText(HChip, 'Weekend picks'),
     );
     expect(chip.selected, isTrue);
   });
@@ -528,8 +566,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('1 item selected'), findsOneWidget);
-    expect(find.byIcon(Icons.close), findsOneWidget);
-    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+    expect(find.byType(HFab), findsNothing);
   });
 
   testWidgets('selection mode has no Share icon without canManageSharing '
@@ -584,8 +622,8 @@ void main() {
     // A genuine long-press with no onLongPress wired would fall through to
     // the tap (navigate) gesture, which needs a real GoRouter — assert on
     // the wiring directly instead of firing the gesture.
-    final card = tester.widget<WardrobeItemCard>(
-      find.byType(WardrobeItemCard).first,
+    final card = tester.widget<WardrobeItemGridCard>(
+      find.byType(WardrobeItemGridCard).first,
     );
     expect(card.onLongPress, isNull);
   });
@@ -603,7 +641,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('1 item selected'), findsNothing);
-    expect(find.byType(FloatingActionButton), findsOneWidget);
+    expect(find.byType(HFab), findsOneWidget);
   });
 
   testWidgets(
@@ -722,13 +760,8 @@ void main() {
       findsNothing,
       reason: 'WR52: the share list is owner-only',
     );
-    await tester.tapAt(const Offset(5, 5));
-    await tester.pumpAndSettle();
     expect(
-      find.descendant(
-        of: find.byType(QuickActionCard),
-        matching: find.text('AI'),
-      ),
+      find.text('AI stylist'),
       findsNothing,
       reason: 'WR52: the AI area is owner-only',
     );
@@ -769,25 +802,26 @@ void main() {
       ),
     );
 
+    // Wave 10: the quick-action grid moved into the tools menu; Looks is
+    // the Outfits segment's "All outfits" link.
+    await tester.tap(find.byTooltip('Wardrobe tools'));
+    await tester.pumpAndSettle();
     for (final label in [
       'Today',
-      'Looks',
       'Calendar',
       'Lending',
       'Trips',
       'Wishlist',
       'Reports',
-      'AI',
+      'AI stylist',
     ]) {
-      expect(
-        find.descendant(
-          of: find.byType(QuickActionCard),
-          matching: find.text(label),
-        ),
-        findsOneWidget,
-        reason: label,
-      );
+      expect(find.text(label), findsOneWidget, reason: label);
     }
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Outfits').first);
+    await tester.pumpAndSettle();
+    expect(find.text('All outfits'), findsOneWidget, reason: 'Looks');
     // The old duplicated "Browse Wardrobe" list is gone.
     expect(find.text('Browse Wardrobe'), findsNothing);
   });
@@ -808,7 +842,7 @@ void main() {
       itemsState: loadedItemsState().copyWith(items: const [_blazer, shoes]),
     );
 
-    expect(find.text('2 items'), findsOneWidget);
+    expect(find.text('2 pieces · 0 outfits'), findsOneWidget);
     expect(find.text('0 worn today'), findsOneWidget);
   });
 
@@ -824,6 +858,9 @@ void main() {
       itemsState: loadedItemsState().copyWith(items: const [_blazer, alpine]),
     );
 
+    // Wave 10: grid is the default; compare rows in the list view.
+    await tester.tap(find.byTooltip('List'));
+    await tester.pumpAndSettle();
     double top(String name) => tester.getTopLeft(find.text(name)).dy;
     expect(top('Alpine coat'), lessThan(top('Navy blazer')));
 
@@ -886,12 +923,7 @@ void main() {
       textScale: 2,
     );
 
-    // Switch to the grid (tooltip is localized).
-    final l10n = await AppLocalizations.delegate.load(const Locale('ar'));
-    await tester.ensureVisible(find.byTooltip(l10n.wardrobeViewGrid));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip(l10n.wardrobeViewGrid));
-    await tester.pumpAndSettle();
+    // Wave 10: the grid is the default view.
     expect(find.byType(WardrobeItemGridCard), findsWidgets);
 
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -6000));

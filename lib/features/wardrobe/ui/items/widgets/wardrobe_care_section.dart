@@ -16,6 +16,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../models/wardrobe_lifecycle_models.dart';
 import '../wardrobe_item_format.dart';
@@ -136,13 +137,12 @@ class WardrobeCareSection extends StatelessWidget {
         _SubsectionHeader(
           title: l10n.wardrobeCareInstructionsHeading,
           action: canManage
-              ? TextButton(
+              ? HButton.ghost(
+                  small: true,
                   onPressed: () => _openEditCare(context),
-                  child: Text(
-                    hasCareRow
-                        ? l10n.wardrobeCareEditAction
-                        : l10n.wardrobeCareSetUpAction,
-                  ),
+                  label: hasCareRow
+                      ? l10n.wardrobeCareEditAction
+                      : l10n.wardrobeCareSetUpAction,
                 )
               : null,
         ),
@@ -160,9 +160,10 @@ class WardrobeCareSection extends StatelessWidget {
         _SubsectionHeader(
           title: l10n.wardrobeWashHistoryHeading,
           action: canManage
-              ? TextButton(
+              ? HButton.ghost(
+                  small: true,
                   onPressed: hasCareRow ? () => _openLogWash(context) : null,
-                  child: Text(l10n.wardrobeWashLogAction),
+                  label: l10n.wardrobeWashLogAction,
                 )
               : null,
         ),
@@ -217,9 +218,10 @@ class WardrobeCareSection extends StatelessWidget {
         _SubsectionHeader(
           title: l10n.wardrobeDamageNotesHeading,
           action: canManage
-              ? TextButton(
+              ? HButton.ghost(
+                  small: true,
                   onPressed: () => _openLogDamage(context),
-                  child: Text(l10n.wardrobeDamageLogAction),
+                  label: l10n.wardrobeDamageLogAction,
                 )
               : null,
         ),
@@ -345,12 +347,7 @@ class _SubsectionHeader extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: HoomiSpacing.sm,
       children: [
-        Text(
-          title,
-          style: Theme.of(
-            context,
-          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-        ),
+        Text(title, style: hText(context, 15, weight: FontWeight.w800)),
         ?action,
       ],
     );

@@ -720,8 +720,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/generated/manifest.dart": {
-    "mtime": 1792487029.9260828,
-    "ast_hash": "e27e2ca80144fefaa67cdd6c38424dcd",
+    "mtime": 1792521088.9192028,
+    "ast_hash": "6e7fae69ed42472aa7e3d9b8d3811cad",
     "semantic_hash": ""
   },
   "lib/core/routing/module_drawer.dart": {
@@ -730,8 +730,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/screen_factories.dart": {
-    "mtime": 1792505949.3985782,
-    "ast_hash": "0fc6068f6d7cebe3386f68ae57178f0e",
+    "mtime": 1792520645.5055647,
+    "ast_hash": "96b4291182461f51ed690916f9fa7e80",
     "semantic_hash": ""
   },
   "lib/core/routing/shell_factory.dart": {
@@ -1340,13 +1340,13 @@
     "semantic_hash": ""
   },
   "lib/features/calendar/ui/calendar_screen.dart": {
-    "mtime": 1791913098.516269,
-    "ast_hash": "b93988cccff5e4c8512b9e3761f29fd7",
+    "mtime": 1792525351.7366426,
+    "ast_hash": "0a37c4ec5cae8cc10cd29e623fedd800",
     "semantic_hash": ""
   },
   "lib/features/calendar/ui/widgets/calendar_event_card.dart": {
-    "mtime": 1791859315.2462656,
-    "ast_hash": "3c49bb213cc03b92ecf9e03d2f46ca9b",
+    "mtime": 1792525351.7369604,
+    "ast_hash": "c743225d52cb8a51c70c24e9f8b8bc28",
     "semantic_hash": ""
   },
   "lib/features/dashboard/data/analytics_controller.dart": {
@@ -2865,13 +2865,13 @@
     "semantic_hash": ""
   },
   "lib/features/maintenance/ui/maintenance_screen.dart": {
-    "mtime": 1792461348.5457158,
-    "ast_hash": "c570c6d3cfbb9a12697fe9e76a0e2ac7",
+    "mtime": 1792521354.0323665,
+    "ast_hash": "9b820500dd0a896609b885ac77b83a58",
     "semantic_hash": ""
   },
   "lib/features/maintenance/ui/widgets/maintenance_entry_card.dart": {
-    "mtime": 1791841190.6864574,
-    "ast_hash": "4461ed970ebc97e6b6a77855e5a83da6",
+    "mtime": 1792521390.318389,
+    "ast_hash": "1879cbfb32c1790a273447fa8d1d355f",
     "semantic_hash": ""
   },
   "lib/features/notifications/controllers/notification_preferences_controller.dart": {
@@ -3225,73 +3225,73 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printer_status_label.dart": {
-    "mtime": 1791843396.7932813,
-    "ast_hash": "399795231a68fe085e2b2728bece0fbf",
+    "mtime": 1792525559.797941,
+    "ast_hash": "f76dca0d53f25f762daa67f54543185e",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_catalog_screen.dart": {
-    "mtime": 1792450567.3155463,
-    "ast_hash": "c28b09e3856000bd02cd8c220a7d5825",
+    "mtime": 1792521256.8823066,
+    "ast_hash": "dff5eb12765ea6db4c46c8a2d39df665",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_dashboard_screen.dart": {
-    "mtime": 1792450567.319277,
-    "ast_hash": "0449470289bd2ee70a9fc52ccf241b7d",
+    "mtime": 1792525579.429615,
+    "ast_hash": "2d3e2efd02791e5461db69c019d5099b",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_inventory_screen.dart": {
-    "mtime": 1792450574.133551,
-    "ast_hash": "ec36765e5f56181cab5afbb828e026de",
+    "mtime": 1792521207.9682062,
+    "ast_hash": "91e8d7435cec02a68e0a763cd9268673",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_label_presets_screen.dart": {
-    "mtime": 1791912427.9826558,
-    "ast_hash": "31028a9dae3ace2962e939701eec29f4",
+    "mtime": 1792520711.7052276,
+    "ast_hash": "a6994b9c069abcecf598e7ca8b816725",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_locations_screen.dart": {
-    "mtime": 1792449901.347388,
-    "ast_hash": "e64e7c0a3e994a6a8a8f263f75f01133",
+    "mtime": 1792521070.6867454,
+    "ast_hash": "14afedf25c0c49643c80fc5d208830f6",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_manufacturers_screen.dart": {
-    "mtime": 1791843736.0329795,
-    "ast_hash": "f799ce070f4d31d794561af67c58f088",
+    "mtime": 1792520999.1521475,
+    "ast_hash": "055e69d32f6cc336dc9a2499f8f142e6",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_materials_screen.dart": {
-    "mtime": 1791883861.4745288,
-    "ast_hash": "5f68601e664e991859a98cac37032b83",
+    "mtime": 1792521133.3672304,
+    "ast_hash": "a59cef0c0121a7fe2db1ea11ffa73b76",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_printer_detail_screen.dart": {
-    "mtime": 1791843434.1903262,
-    "ast_hash": "02cdd1399e6818cb192646fd1d360f75",
+    "mtime": 1792523510.897648,
+    "ast_hash": "7c50da362ae2386d0341fcf23c252b9d",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_printers_list_screen.dart": {
-    "mtime": 1791883921.2442434,
-    "ast_hash": "ed8abf7c72b85985b83728918debe4c2",
+    "mtime": 1792523144.4348996,
+    "ast_hash": "4abf6bac9aaa243b311ee4ec1c272f25",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_settings_screen.dart": {
-    "mtime": 1792421085.5348868,
-    "ast_hash": "a3e637b96c73ce5560c78ccba429b9aa",
+    "mtime": 1792521252.5405157,
+    "ast_hash": "3559c29c8145f2a6d02d58a78205d7e1",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_spool_create_screen.dart": {
-    "mtime": 1792450557.615235,
-    "ast_hash": "d330316ad55dac3e94c311d775ef3d54",
+    "mtime": 1792521274.7173176,
+    "ast_hash": "295bdae0a875ae3b9ee772f8caf4b921",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_spool_detail_screen.dart": {
-    "mtime": 1791844719.553316,
-    "ast_hash": "66ef114dad42017d0f8503d232fbc193",
+    "mtime": 1792524375.0430832,
+    "ast_hash": "762e08b0544cedc7f87ed2ceabcbef4b",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_weight_history_screen.dart": {
-    "mtime": 1791843968.3734393,
-    "ast_hash": "419b7f96a3f2871d76336a4cad2ccc68",
+    "mtime": 1792521125.4739597,
+    "ast_hash": "5c42466cc5654eb01a01eff5e41940d8",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_batch_spool_form_sheet.dart": {
@@ -3305,18 +3305,18 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_catalog_filter_sheet.dart": {
-    "mtime": 1791844836.5091512,
-    "ast_hash": "9b6282d22c05099207a80b23878b2976",
+    "mtime": 1792521375.9648247,
+    "ast_hash": "07fb64e873b5c4dd002ff5da24c88b19",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_catalog_import_sheet.dart": {
-    "mtime": 1791844836.5083709,
-    "ast_hash": "de652401c96eb88ba854aac1604374c4",
+    "mtime": 1792521419.6252446,
+    "ast_hash": "4f1dd02a18ea7ba009f575075c5e8cb7",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_catalog_json_preview_sheet.dart": {
-    "mtime": 1791843766.2541456,
-    "ast_hash": "6ea3f4cfa990d944257bed010e76ce7f",
+    "mtime": 1792521419.623974,
+    "ast_hash": "399ad6dbe8b04924d7068747e525f3b3",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_columns_sheet.dart": {
@@ -3335,13 +3335,13 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_extra_field_def_form_dialog.dart": {
-    "mtime": 1791843559.4558668,
-    "ast_hash": "54e5bfe8f36fb9e11c8f856e65376ef1",
+    "mtime": 1792520815.007091,
+    "ast_hash": "4258b069e9f1656a94b558a024d91e2f",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_filament_card.dart": {
-    "mtime": 1791844807.02671,
-    "ast_hash": "f6c00a04cca633dbfccb77fcd0c2e543",
+    "mtime": 1792521075.4999232,
+    "ast_hash": "f9eb1b855063febe1ab91cfb0ed920f1",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_filament_form_dialog.dart": {
@@ -3365,13 +3365,13 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_job_tile.dart": {
-    "mtime": 1791843818.3547714,
-    "ast_hash": "0a9e0d73335cad711e913b8c7124a5a1",
+    "mtime": 1792521295.373543,
+    "ast_hash": "49dd6aa9a1870a9a1510a9886e938b2f",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_label_preset_form_dialog.dart": {
-    "mtime": 1791843624.0311146,
-    "ast_hash": "b60a71df1ed9cd98290c0123bfeb5f61",
+    "mtime": 1792520769.7545846,
+    "ast_hash": "ed07fb8998b30211b4dd03903a36e881",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_label_sheet.dart": {
@@ -3385,13 +3385,13 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_location_picker_sheet.dart": {
-    "mtime": 1791843678.6876805,
-    "ast_hash": "e1ce809c03ed15f59b3cd2efa799c498",
+    "mtime": 1792520871.0042763,
+    "ast_hash": "9ab673da11defcd19ce8cb97fb4e2880",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_low_stock_row.dart": {
-    "mtime": 1791843921.8975096,
-    "ast_hash": "d16960bf9c3cc2ff4edac2ee1f297e0d",
+    "mtime": 1792525351.7380245,
+    "ast_hash": "fb3ce2b576ec3c36b8f63669170b84dc",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_manufacturer_form_dialog.dart": {
@@ -3405,13 +3405,13 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_printer_auto_jobs_section.dart": {
-    "mtime": 1791843447.4988804,
-    "ast_hash": "351f8d948d43bbd6ce459c17edb2e6e3",
+    "mtime": 1792523144.5255017,
+    "ast_hash": "d419f821571245c690d4fa58ff8be67f",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_printer_card.dart": {
-    "mtime": 1791843421.3782327,
-    "ast_hash": "b2423749ce9539d101d2b8d8f165f0b4",
+    "mtime": 1792525579.4318326,
+    "ast_hash": "738d33d06c0928f14f190181b8e399b0",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_printer_form_sheet.dart": {
@@ -3435,8 +3435,8 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_spool_card.dart": {
-    "mtime": 1791843921.8973753,
-    "ast_hash": "3b9c328ecba713bbccaff5423ee0ac43",
+    "mtime": 1792520755.831502,
+    "ast_hash": "635740efb185d55d31985e56d9c65c58",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/widgets/printing_spools_widget.dart": {
@@ -5335,63 +5335,63 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/ai/wardrobe_ai_audit_screen.dart": {
-    "mtime": 1791884374.7127056,
-    "ast_hash": "bb318eb62b2f1109ad19da20db28da5b",
+    "mtime": 1792520736.996442,
+    "ast_hash": "8f3bfe4072aaf5b41515d4fa57c73874",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/ai/wardrobe_ai_consent_sheet.dart": {
-    "mtime": 1791850786.544349,
-    "ast_hash": "ee39ff1677d6e2e676a62ab6f2c4deb7",
+    "mtime": 1792520716.8939748,
+    "ast_hash": "aee06f2d78b9830b366db1938439ebc0",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/ai/wardrobe_ai_screen.dart": {
-    "mtime": 1791884366.6828928,
-    "ast_hash": "a842e319dba4f9c4c0dfd70adad4f98b",
+    "mtime": 1792522568.3402991,
+    "ast_hash": "fd72921a19bfa87f9dbc53d509935b7b",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/ai/wardrobe_ai_settings_screen.dart": {
-    "mtime": 1791884397.770716,
-    "ast_hash": "41722a37705b582662b70284af8c28e9",
+    "mtime": 1792520853.423858,
+    "ast_hash": "63728ae53bd61468ebd432cf0fc448f8",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/calendar/wardrobe_calendar_screen.dart": {
-    "mtime": 1791850959.3964481,
-    "ast_hash": "d459ae730c4a19901f4d19c8c6a73711",
+    "mtime": 1792525351.7401094,
+    "ast_hash": "5287b1d7e981de5c07f993fde58e881f",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/calendar/widgets/wardrobe_calendar_day_sheet.dart": {
-    "mtime": 1791883965.5163963,
-    "ast_hash": "9d327820c0a5c4ecbe6005c9fdf8afe9",
+    "mtime": 1792521202.8204954,
+    "ast_hash": "bcf6d9a0df1c3df98a2fae2f3d9190b2",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/wardrobe_care_search_screen.dart": {
-    "mtime": 1791850948.7154458,
-    "ast_hash": "745b49ee30ad1fb47e3f8c8c5c540fc4",
+    "mtime": 1792520823.0486066,
+    "ast_hash": "9c9455075325ec3c756ce2d2fc548434",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/wardrobe_item_detail_screen.dart": {
-    "mtime": 1792421152.4393191,
-    "ast_hash": "5891acb1184cb86db44b0a072251bc68",
+    "mtime": 1792524204.6557615,
+    "ast_hash": "52fe753ec1bb1bbde6947f97ea56424c",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/wardrobe_item_form_screen.dart": {
-    "mtime": 1792421128.7671657,
-    "ast_hash": "bd0e65636e558bd69eac386a6fb99229",
+    "mtime": 1792520744.6737566,
+    "ast_hash": "bf13006dc101a2ad70530bce8f9d0fec",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/wardrobe_item_format.dart": {
-    "mtime": 1791851398.7355993,
-    "ast_hash": "5ce3194fbb730acab8ec89a926463f7a",
+    "mtime": 1792525731.7099345,
+    "ast_hash": "ca83b940c8f92363aa864dc84cbc4a78",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/wardrobe_today_screen.dart": {
-    "mtime": 1791883787.2478049,
-    "ast_hash": "ef3305298f42f185435801426ac92ae3",
+    "mtime": 1792522484.6382568,
+    "ast_hash": "2d51c3bd3dc85b64340ad76577570bae",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_care_section.dart": {
-    "mtime": 1791850885.6364324,
-    "ast_hash": "2d252a147dba16df9be177b490bf0bc4",
+    "mtime": 1792521082.9321992,
+    "ast_hash": "b8e946ec1fb1ec7a999a8ba6a9f181d2",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_dedup_precision_math.dart": {
@@ -5400,8 +5400,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_dedup_section.dart": {
-    "mtime": 1791883809.0804787,
-    "ast_hash": "2ce1846a616d0279ce476c1518c22c38",
+    "mtime": 1792521053.950635,
+    "ast_hash": "399cb8eedf967b3f0f697d9c3ae708e4",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_dedup_settings_sheet.dart": {
@@ -5410,18 +5410,18 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_item_card.dart": {
-    "mtime": 1792449901.3482554,
-    "ast_hash": "687f3caf6be2f2e9559e5d95a365a78a",
+    "mtime": 1792525731.6822088,
+    "ast_hash": "1dbc35267f91635baf82b034f555baad",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_item_lending_section.dart": {
-    "mtime": 1791884053.6852987,
-    "ast_hash": "a4167868cdcd00e6a3a78816af03e1db",
+    "mtime": 1792520981.7265198,
+    "ast_hash": "cddbba124ae0c2949edfc5811e27e4a9",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_item_rules_row.dart": {
-    "mtime": 1791850909.808611,
-    "ast_hash": "4baaf603a983684ca00f64f8a383b265",
+    "mtime": 1792521074.560194,
+    "ast_hash": "bda18da32b34add38cefe96ebaf46fda",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_move_location_sheet.dart": {
@@ -5430,63 +5430,63 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_photo_section.dart": {
-    "mtime": 1791883954.8510523,
-    "ast_hash": "e29a2b50d5cb138f6fcabbf465d11af6",
+    "mtime": 1792521002.4081798,
+    "ast_hash": "1953e606ce0981c316694c1b95174a05",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_saved_views_bar.dart": {
-    "mtime": 1791850810.0044165,
-    "ast_hash": "b0e4ad7581d3497e67d6559a3df17889",
+    "mtime": 1792521035.9070926,
+    "ast_hash": "87db868397395383e5f38a328f269ee6",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_saved_views_sheet.dart": {
-    "mtime": 1791883963.876434,
-    "ast_hash": "f464d6c86564cc4b1354307a11aa48bc",
+    "mtime": 1792521469.4484377,
+    "ast_hash": "590e0b3db05c6e4115eeb1cb1cbe7504",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_section_card.dart": {
-    "mtime": 1791850536.6624684,
-    "ast_hash": "45e800fd56b2531cc2e244f7674c990a",
+    "mtime": 1792520920.266099,
+    "ast_hash": "d05b11024354806ca466a514b01c91f6",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_status_timeline_section.dart": {
-    "mtime": 1791850843.9473693,
-    "ast_hash": "2986e24bbbb6b18f51453730cbfe0322",
+    "mtime": 1792521053.952252,
+    "ast_hash": "c96ba2823c57d1e85fa50ff9ff61879a",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_unknown_locations_sheet.dart": {
-    "mtime": 1791883749.7455373,
-    "ast_hash": "4379879b954c22ec94d52ee630670249",
+    "mtime": 1792521469.451185,
+    "ast_hash": "e7a6573eb2948bf6c49b1e73593e72b9",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_wear_section.dart": {
-    "mtime": 1791850857.4707906,
-    "ast_hash": "cb5741e0fd1e6b3804a012a66423cf0d",
+    "mtime": 1792521139.7732344,
+    "ast_hash": "254363ec45a69f85ed2c35f3a7af111c",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/lifecycle/wardrobe_lending_screen.dart": {
-    "mtime": 1791884047.9757957,
-    "ast_hash": "9b7167253ebc96779e647999aeb8995b",
+    "mtime": 1792520779.2740126,
+    "ast_hash": "867f6e55840bd9700b144facbfb16191",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/wardrobe_look_detail_screen.dart": {
-    "mtime": 1791850719.4583974,
-    "ast_hash": "ef16b696bc664cf844c2f5b17fde6e34",
+    "mtime": 1792525521.3294036,
+    "ast_hash": "670320ffa9b6ce48b236b753dfc83edd",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/wardrobe_look_form_screen.dart": {
-    "mtime": 1791883992.0125432,
-    "ast_hash": "42161bd536d33264d98f7e617905f301",
+    "mtime": 1792520933.3397794,
+    "ast_hash": "cc64d858ab7ebf1d623226d9ec24c4c2",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/wardrobe_looks_screen.dart": {
-    "mtime": 1791850618.4821138,
-    "ast_hash": "ca0dab1bf072edbd893973ebd67cf751",
+    "mtime": 1792525351.7388372,
+    "ast_hash": "f2ffbd86d711a0280e0b7ec4135183cf",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/wardrobe_rules_screen.dart": {
-    "mtime": 1792450557.6220133,
-    "ast_hash": "15af8718eb169904ab07d0533ee518e3",
+    "mtime": 1792520987.1530924,
+    "ast_hash": "2006fea20fd09f01d69edb484924aa3a",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/widgets/wardrobe_look_item_picker_sheet.dart": {
@@ -5495,63 +5495,63 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/widgets/wardrobe_look_meta_form.dart": {
-    "mtime": 1791850719.5043974,
-    "ast_hash": "5f2aa859da38a362d7cd07602fb5cd74",
+    "mtime": 1792520894.9562047,
+    "ast_hash": "aca574e31c01e000ea4cda03a3288c79",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/reports/wardrobe_reports_screen.dart": {
-    "mtime": 1791908025.1247747,
-    "ast_hash": "0cd256009cff98ec41ee83033cdcdcc8",
+    "mtime": 1792521266.1785421,
+    "ast_hash": "73d2c0ebc87a3ef7a181be27590094de",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/reports/widgets/wardrobe_style_profile_card.dart": {
-    "mtime": 1791850933.2731097,
-    "ast_hash": "d65198cacf401cb0636813dc453aa256",
+    "mtime": 1792521208.3052766,
+    "ast_hash": "50e3f7019cbb1b182c6ade9ed536a1f4",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/resale/widgets/wardrobe_resale_section.dart": {
-    "mtime": 1791884404.8842216,
-    "ast_hash": "f51a514dc5e7d6c4b934f36fc94a2fe6",
+    "mtime": 1792521053.9491813,
+    "ast_hash": "988504a859c330bdb4e526a6e503cdae",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/sharing/wardrobe_public_share_screen.dart": {
-    "mtime": 1791851510.9455514,
-    "ast_hash": "61ea8af74786cd8481f2f6fc4fe94c3c",
+    "mtime": 1792522568.3381474,
+    "ast_hash": "b86f7caa35dc038d0d410b450b719eb9",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/sharing/wardrobe_share_create_sheet.dart": {
-    "mtime": 1791884458.2148879,
-    "ast_hash": "b3e36b73fca05c89f540d6e5f3496d87",
+    "mtime": 1792522568.3391323,
+    "ast_hash": "244f8a3ce1c58e139c263468ab28babd",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/sharing/wardrobe_shares_screen.dart": {
-    "mtime": 1791884423.6140473,
-    "ast_hash": "ca6892f9fcc61a275e5006c7caf8ed42",
+    "mtime": 1792520903.8780887,
+    "ast_hash": "dad5523453f64302db591f281a82a4fa",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/transfer/wardrobe_import_screen.dart": {
-    "mtime": 1792426533.5658097,
-    "ast_hash": "02455d9024a049e2949708bf08f998f7",
+    "mtime": 1792525351.7396502,
+    "ast_hash": "ff907bd84c06ff947842f04a6e789585",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/trips/wardrobe_trip_detail_screen.dart": {
-    "mtime": 1791884049.0678806,
-    "ast_hash": "c16afca2728cec8bddacd7f620f6d259",
+    "mtime": 1792520904.154089,
+    "ast_hash": "9846539ff9db1ef745efa9ebd2ce106c",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/trips/wardrobe_trip_form_screen.dart": {
-    "mtime": 1791850594.2693918,
-    "ast_hash": "11e4367091d06c6361e11e828defec9d",
+    "mtime": 1792520955.949121,
+    "ast_hash": "96316306994ab0906e1c9be303750ca2",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/trips/wardrobe_trips_screen.dart": {
-    "mtime": 1791883880.3754308,
-    "ast_hash": "4f43e11c53d1c7887c0e495517023fc9",
+    "mtime": 1792520823.089081,
+    "ast_hash": "9fec39a135c71d6be3640711f7761398",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/wardrobe_home_screen.dart": {
-    "mtime": 1791884465.0783508,
-    "ast_hash": "35292b1612edb24b043104bf91b1597a",
+    "mtime": 1792522509.7668061,
+    "ast_hash": "d0cd8b4e3fc408c6a9ea0fbce1630aa3",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/widgets/wardrobe_dashboard_card.dart": {
@@ -5560,23 +5560,23 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/wishlist/wardrobe_wishlist_detail_screen.dart": {
-    "mtime": 1791884017.9026668,
-    "ast_hash": "98f48d483bb1fc34f8b28d12940af00e",
+    "mtime": 1792521066.485189,
+    "ast_hash": "7c69384f89214889be2d47983f3265f2",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/wishlist/wardrobe_wishlist_form_screen.dart": {
-    "mtime": 1791883803.8824768,
-    "ast_hash": "02ae498f5b5aaa60af53eb43099587ea",
+    "mtime": 1792521109.8622158,
+    "ast_hash": "ddf64936fa004433699c56664cca0726",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/wishlist/wardrobe_wishlist_screen.dart": {
-    "mtime": 1791883896.2035093,
-    "ast_hash": "75938163a5d7b7254460b2b57c2152db",
+    "mtime": 1792520998.8621473,
+    "ast_hash": "a394467e2d0effacc92da1ad62ed1f6a",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/wishlist/widgets/wardrobe_wishlist_price_chart.dart": {
-    "mtime": 1791851076.6149733,
-    "ast_hash": "5a286f5bceb998aba7ca9ecc02c52207",
+    "mtime": 1792521140.0372345,
+    "ast_hash": "f6366b90dc6308355368d10edc0eabb2",
     "semantic_hash": ""
   },
   "lib/generated/assets.dart": {
@@ -5585,23 +5585,23 @@
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations.dart": {
-    "mtime": 1792508415.7476344,
-    "ast_hash": "65cafcf6ade7fb56e711518f7714c9e5",
+    "mtime": 1792527264.2447686,
+    "ast_hash": "64aaf6a0ea55934641b4520959c1ba47",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_ar.dart": {
-    "mtime": 1792508415.093634,
-    "ast_hash": "3bd80a28c7a2ac46c33614a4ae0abbb6",
+    "mtime": 1792527263.6567683,
+    "ast_hash": "937437b7b7193ef6858713acb20c272c",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_de.dart": {
-    "mtime": 1792508415.317634,
-    "ast_hash": "29ebdfc299dcab0c76a20ac71e1acedd",
+    "mtime": 1792527263.8607683,
+    "ast_hash": "8fd502c15c7b483a6fec0628e75886b6",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_en.dart": {
-    "mtime": 1792508415.5306342,
-    "ast_hash": "0f778002dc674a6d3ace773fc958a60a",
+    "mtime": 1792527264.0507684,
+    "ast_hash": "af10c4c04fceebcdf6ff8ed5cbbc12bf",
     "semantic_hash": ""
   },
   "lib/main.dart": {
@@ -5835,8 +5835,8 @@
     "semantic_hash": ""
   },
   "test/a11y/calendar_screen_root_matrix_test.dart": {
-    "mtime": 1792448257.5525346,
-    "ast_hash": "928eebe151a3780220b0b4e590c8b744",
+    "mtime": 1792520859.033077,
+    "ast_hash": "be0acfcc092c9f55d1f522867a7b9d6a",
     "semantic_hash": ""
   },
   "test/a11y/dashboard_root_matrix_test.dart": {
@@ -5860,8 +5860,8 @@
     "semantic_hash": ""
   },
   "test/a11y/maintenance_screen_root_matrix_test.dart": {
-    "mtime": 1791841583.4652586,
-    "ast_hash": "38fadaa33e86bfa54970db3a9539a8c3",
+    "mtime": 1792521838.5936654,
+    "ast_hash": "11267435b167ec36c58a11adeaca5083",
     "semantic_hash": ""
   },
   "test/a11y/more_menu_root_matrix_test.dart": {
@@ -5875,8 +5875,8 @@
     "semantic_hash": ""
   },
   "test/a11y/printing_dashboard_screen_root_matrix_test.dart": {
-    "mtime": 1791720968.472815,
-    "ast_hash": "355aa9f0dfe24ab98ac155229de2be13",
+    "mtime": 1792522557.9181256,
+    "ast_hash": "69c12a64fdebb154df8bbd263af82822",
     "semantic_hash": ""
   },
   "test/a11y/recipes_root_matrix_test.dart": {
@@ -5920,8 +5920,8 @@
     "semantic_hash": ""
   },
   "test/a11y/wardrobe_home_root_matrix_test.dart": {
-    "mtime": 1791851282.1046093,
-    "ast_hash": "eec1aa9144de1bf33494d4f766b9bdf5",
+    "mtime": 1792521417.3684056,
+    "ast_hash": "fb5bc39dacde5b44c5bed8974dfa4060",
     "semantic_hash": ""
   },
   "test/app_smoke_test.dart": {
@@ -6575,8 +6575,8 @@
     "semantic_hash": ""
   },
   "test/features/calendar/calendar_screen_test.dart": {
-    "mtime": 1792450034.32918,
-    "ast_hash": "18a5243dbdb3b9654803f0814ab18bad",
+    "mtime": 1792521710.6855865,
+    "ast_hash": "ba7e4e4f89d62d848eece781364bcf52",
     "semantic_hash": ""
   },
   "test/features/calendar/recurrence_expander_test.dart": {
@@ -7340,8 +7340,8 @@
     "semantic_hash": ""
   },
   "test/features/maintenance/maintenance_screen_test.dart": {
-    "mtime": 1792461406.611544,
-    "ast_hash": "5c07cc4b7ad5243280be32292ea2f994",
+    "mtime": 1792521838.521953,
+    "ast_hash": "1c59a6fa9423243d0c7a076593d1f73a",
     "semantic_hash": ""
   },
   "test/features/notifications/notification_route_test.dart": {
@@ -7690,8 +7690,8 @@
     "semantic_hash": ""
   },
   "test/features/printing/ui/printing_manufacturers_screen_test.dart": {
-    "mtime": 1791844248.435171,
-    "ast_hash": "21b5d896b9b9a5b1c165db17cac30736",
+    "mtime": 1792522523.6249561,
+    "ast_hash": "6f1c16b7453c2b4d34e2066e8a96d0fa",
     "semantic_hash": ""
   },
   "test/features/printing/ui/printing_printer_auto_jobs_section_test.dart": {
@@ -7710,8 +7710,8 @@
     "semantic_hash": ""
   },
   "test/features/printing/ui/printing_settings_screen_test.dart": {
-    "mtime": 1791844242.6101687,
-    "ast_hash": "c30b1a49d4b21169b13d32358371d14e",
+    "mtime": 1792522135.3738549,
+    "ast_hash": "77be5501e22f45233133c17bec3bc0ed",
     "semantic_hash": ""
   },
   "test/features/printing/ui/printing_spool_create_screen_location_test.dart": {
@@ -7725,8 +7725,8 @@
     "semantic_hash": ""
   },
   "test/features/printing/ui/printing_spool_detail_location_test.dart": {
-    "mtime": 1791720968.5086994,
-    "ast_hash": "b0d11f03218a1598cfaf6ae54edbe93f",
+    "mtime": 1792522509.684095,
+    "ast_hash": "53d83cc41071b1d453481883ed142b1d",
     "semantic_hash": ""
   },
   "test/features/printing/ui/printing_weight_adjust_sheet_test.dart": {
@@ -8490,18 +8490,18 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/ai/wardrobe_ai_screen_test.dart": {
-    "mtime": 1791908025.4727747,
-    "ast_hash": "2454d225855279263cf6b4a108590d11",
+    "mtime": 1792521769.0046225,
+    "ast_hash": "afe355ca96c5286f3f03b047bfce648c",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/ai/wardrobe_ai_settings_screen_test.dart": {
-    "mtime": 1791884511.1362698,
-    "ast_hash": "d7d22d4914bb154299cb6d8e0d09fffe",
+    "mtime": 1792521769.0072107,
+    "ast_hash": "0f9e0b99f597628f91c174a633539bcc",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/items/wardrobe_care_search_screen_test.dart": {
-    "mtime": 1791851272.294334,
-    "ast_hash": "e6ece46168b3c622c3dc80444cee8750",
+    "mtime": 1792522289.2939863,
+    "ast_hash": "594eeebccaadff5f5ca40eb11ba07ee9",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/items/wardrobe_dedup_precision_math_test.dart": {
@@ -8535,38 +8535,38 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/sharing/wardrobe_public_share_screen_test.dart": {
-    "mtime": 1791851986.9748375,
-    "ast_hash": "4f0c4a31390b7f19e3d0de63b737ae43",
+    "mtime": 1792522774.6952646,
+    "ast_hash": "70ce985674b739646d22b5dbd84406d4",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/sharing/wardrobe_share_create_sheet_test.dart": {
-    "mtime": 1791884532.0567772,
-    "ast_hash": "29819e96457f9ae4dcaadee48e50b608",
+    "mtime": 1792521769.0166225,
+    "ast_hash": "5d74c7107c558b95215ca0566fb31973",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/sharing/wardrobe_shares_screen_test.dart": {
-    "mtime": 1791908025.5607748,
-    "ast_hash": "dfd361b4e4e24302381be74fcba3be35",
+    "mtime": 1792521573.657079,
+    "ast_hash": "aaa0fc210b7a92aeabd772fa70279ba3",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/transfer/wardrobe_import_screen_test.dart": {
-    "mtime": 1792421587.8574083,
-    "ast_hash": "e6621c09abab63ce9ec796f9eb7637e0",
+    "mtime": 1792522005.5888999,
+    "ast_hash": "397311f7359066c2d55e96a3b3c7c5d7",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/trips/wardrobe_trips_screen_test.dart": {
-    "mtime": 1791851656.68666,
-    "ast_hash": "ac30210888b34665b1b0f58740f8d41f",
+    "mtime": 1792521543.6561348,
+    "ast_hash": "d2e58c187d0c3fbec3c854fcab6228ee",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/wardrobe_calendar_screen_test.dart": {
-    "mtime": 1788169858.4453864,
-    "ast_hash": "b361a3903acc15766072715df1ef64d0",
+    "mtime": 1792525380.1067297,
+    "ast_hash": "547378f7a19e2ca7f6c5722fcefc6919",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/wardrobe_home_screen_test.dart": {
-    "mtime": 1791884557.0991168,
-    "ast_hash": "38903d1849654341611a9057af2bdf16",
+    "mtime": 1792522509.7671294,
+    "ast_hash": "76659751212d1124bb37a20cc2da0190",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/wardrobe_item_detail_screen_test.dart": {
@@ -8585,8 +8585,8 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/wishlist/wardrobe_wishlist_screen_test.dart": {
-    "mtime": 1791851282.2635605,
-    "ast_hash": "d3469461e55cfae7c4dbcd9244174512",
+    "mtime": 1792521543.6571684,
+    "ast_hash": "ab83a50f39b7dde49d969e4813472a83",
     "semantic_hash": ""
   },
   "test/helpers/fake_network_image_http.dart": {
@@ -9950,8 +9950,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/generated/manifest.yaml": {
-    "mtime": 1792486874.0491998,
-    "ast_hash": "2a7a06c8e4134e5c179794265abfc895",
+    "mtime": 1792520642.1579294,
+    "ast_hash": "c8ff0ada41d3f24abbe2c9d7c1a42c81",
     "semantic_hash": ""
   },
   "linux/CMakeLists.txt": {
@@ -10935,8 +10935,8 @@
     "semantic_hash": ""
   },
   "test/features/printing/ui/printing_spool_detail_screen_test.dart": {
-    "mtime": 1791844422.7680311,
-    "ast_hash": "2ff7b3c23acdccce6d3593467942ef4f",
+    "mtime": 1792522509.5720947,
+    "ast_hash": "20d3374a04a0dc1d1354dd21207ad6bf",
     "semantic_hash": ""
   },
   "test/features/printing/ui/widgets/printing_job_tile_test.dart": {
@@ -11050,8 +11050,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/ai/wardrobe_ai_status_chip.dart": {
-    "mtime": 1791850564.8213737,
-    "ast_hash": "7997958fe0121dbf9b97f544f1c7d4f0",
+    "mtime": 1792520716.8899746,
+    "ast_hash": "8d55937cdeb9113826fbc1f1e29c016a",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/wardrobe_planning_labels.dart": {
@@ -11065,8 +11065,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/sharing/wardrobe_share_link.dart": {
-    "mtime": 1791851215.6141648,
-    "ast_hash": "43fca0341bb03ce0b4bd3715fb00e938",
+    "mtime": 1792520932.958126,
+    "ast_hash": "46ecf2f907a47c200020ff6b8055cb6e",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/transfer/wardrobe_export_action.dart": {
@@ -11085,13 +11085,13 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/widgets/wardrobe_home_sections.dart": {
-    "mtime": 1791884472.8457503,
-    "ast_hash": "5e7bbfe87ebaccde02e7525feac75215",
+    "mtime": 1792525425.5726078,
+    "ast_hash": "a112df445b42c9737ff36cecae0fc1e7",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/widgets/wardrobe_picker_sheet.dart": {
-    "mtime": 1791850345.2795978,
-    "ast_hash": "13f17e68925671a787ef8ed10eb715f9",
+    "mtime": 1792521030.0341666,
+    "ast_hash": "20a8ac95cfcc56835a4639e862e6081c",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/wishlist/wardrobe_wishlist_format.dart": {
@@ -11105,13 +11105,13 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/ai/wardrobe_ai_audit_screen_test.dart": {
-    "mtime": 1791908025.4677749,
-    "ast_hash": "a509c1bbd81595164d363e264eaa1de7",
+    "mtime": 1792521573.5075018,
+    "ast_hash": "a425fab819501d31c4a1b99bf143fb35",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/items/wardrobe_item_form_screen_test.dart": {
-    "mtime": 1791908025.5057747,
-    "ast_hash": "e489ac3637927f599951c0cd8ea215f1",
+    "mtime": 1792522289.3029597,
+    "ast_hash": "81689d69115de69514dc05d0d0c46b41",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/items/wardrobe_move_location_sheet_test.dart": {
@@ -11120,8 +11120,8 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/looks/wardrobe_planning_screens_test.dart": {
-    "mtime": 1791907472.386112,
-    "ast_hash": "a71f5cacffff95fbda5aabbe4ec5536b",
+    "mtime": 1792522373.1650074,
+    "ast_hash": "315c433df26830b451b758f954063cb3",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/reports/wardrobe_reports_screen_test.dart": {
@@ -11135,8 +11135,8 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/trips/wardrobe_trip_detail_screen_test.dart": {
-    "mtime": 1792450036.3181813,
-    "ast_hash": "e62cb16a3ad225881c9f17406d28f628",
+    "mtime": 1792521543.6704834,
+    "ast_hash": "30988e789062ad3198a66a08021bbdce",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/trips/wardrobe_trip_form_screen_test.dart": {
@@ -11145,13 +11145,13 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/wishlist/wardrobe_wishlist_detail_flows_test.dart": {
-    "mtime": 1792450036.3701813,
-    "ast_hash": "cd0c1406489128708771c66bf8d3ce31",
+    "mtime": 1792521543.675899,
+    "ast_hash": "46e982a696631845bc0f333bc5a4a7f4",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/wishlist/wardrobe_wishlist_form_screen_test.dart": {
-    "mtime": 1791907542.7346346,
-    "ast_hash": "60a8541ca62b4ee7923a12c025981522",
+    "mtime": 1792521543.6808908,
+    "ast_hash": "b34fd60be8dc61616e068c31c5f1e6fb",
     "semantic_hash": ""
   },
   "docs/queue-reports/07-templates.md": {
@@ -11325,8 +11325,8 @@
     "semantic_hash": ""
   },
   "lib/features/calendar/ui/widgets/calendar_month_grid.dart": {
-    "mtime": 1791913139.4564598,
-    "ast_hash": "d9215d975fd34de0e8bcef4b7d58214b",
+    "mtime": 1792520737.4402056,
+    "ast_hash": "4b36c3481d6947706caf15d9d0553016",
     "semantic_hash": ""
   },
   "test/features/_shared/permitted_modules_test.dart": {
@@ -11385,8 +11385,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/transfer/wardrobe_import_sites_sheet.dart": {
-    "mtime": 1792426533.5718098,
-    "ast_hash": "1f9d5942f76752fbe12ca17479cc1cd4",
+    "mtime": 1792521167.091076,
+    "ast_hash": "2e729b2d22762d666dc0e6792933a348",
     "semantic_hash": ""
   },
   "lib/features/utilities/data/meter_reading_ocr.dart": {
@@ -11480,8 +11480,8 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/execution-progress.md": {
-    "mtime": 1792509516.950562,
-    "ast_hash": "954ea8922a8a16fe71acfea1c2e7fe1e",
+    "mtime": 1792509653.4527984,
+    "ast_hash": "29cd3f161076fff04e654d1dcd15569e",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/wave-00-baseline.md": {
@@ -11710,12 +11710,12 @@
     "semantic_hash": ""
   },
   "lib/features/shell/models/shell_layout.freezed.dart": {
-    "mtime": 1792487029.4870825,
+    "mtime": 1792521087.412202,
     "ast_hash": "f5a3e59c93e05cfa84b83c4cc5ce24eb",
     "semantic_hash": ""
   },
   "lib/features/shell/models/shell_layout.g.dart": {
-    "mtime": 1792487029.5810826,
+    "mtime": 1792521087.9462023,
     "ast_hash": "f5ba3b48d9f112d2cb1ac031f476af5e",
     "semantic_hash": ""
   },
@@ -12467,6 +12467,1281 @@
   ".superpowers/sdd/wave-09-money/progress.md": {
     "mtime": 1792508487.2566721,
     "ast_hash": "1fa6df314aad480907af1d6032c5e176",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/delta.sh": {
+    "mtime": 1792522469.403069,
+    "ast_hash": "46ceeb14d49617cd3ab7cd73e8c07ac5",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/fulltest.json": {
+    "mtime": 1792526018.8000329,
+    "ast_hash": "cbcff59ef89eef8708a89e505e760159",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/fulltest2.json": {
+    "mtime": 1792527241.50776,
+    "ast_hash": "f21db5c8d905d3a3297d5aff5207f535",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/parse.py": {
+    "mtime": 1792526024.9790306,
+    "ast_hash": "840552a005f1f319aeba219e6db9efcc",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/pkg.sh": {
+    "mtime": 1792509760.2907784,
+    "ast_hash": "63c9d3981a813e2851e559298961a910",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/core/routing/generated/manifest.dart": {
+    "mtime": 1792525288.0055244,
+    "ast_hash": "6e7fae69ed42472aa7e3d9b8d3811cad",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/core/routing/screen_factories.dart": {
+    "mtime": 1792525288.0056715,
+    "ast_hash": "96b4291182461f51ed690916f9fa7e80",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/calendar/ui/calendar_screen.dart": {
+    "mtime": 1792525288.0057878,
+    "ast_hash": "03ae3e67c4612c592cf596a5d3c49ed2",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/calendar/ui/widgets/calendar_event_card.dart": {
+    "mtime": 1792525288.0058644,
+    "ast_hash": "7a180580150d04c4b8ca2bd9696caa08",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/calendar/ui/widgets/calendar_filter_chip.dart": {
+    "mtime": 1792525288.0126998,
+    "ast_hash": "0293940d7510ae8451accd8e3411846c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/calendar/ui/widgets/calendar_month_grid.dart": {
+    "mtime": 1792525288.0058956,
+    "ast_hash": "4b36c3481d6947706caf15d9d0553016",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/maintenance/ui/maintenance_screen.dart": {
+    "mtime": 1792525288.0059755,
+    "ast_hash": "9b820500dd0a896609b885ac77b83a58",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/maintenance/ui/maintenance_task_detail_screen.dart": {
+    "mtime": 1792525288.0127518,
+    "ast_hash": "8fc065f45dd8abad8111b6eaf486bee1",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/maintenance/ui/widgets/maintenance_actions.dart": {
+    "mtime": 1792525288.0128021,
+    "ast_hash": "191f8f0e3d1489343f5e1d32fd26327f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/maintenance/ui/widgets/maintenance_entry_card.dart": {
+    "mtime": 1792525288.0060349,
+    "ast_hash": "1879cbfb32c1790a273447fa8d1d355f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printer_status_label.dart": {
+    "mtime": 1792525288.0061128,
+    "ast_hash": "a60fb76708ab6108b80e7d47ee2a3af4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_catalog_screen.dart": {
+    "mtime": 1792525288.0065732,
+    "ast_hash": "dff5eb12765ea6db4c46c8a2d39df665",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_dashboard_screen.dart": {
+    "mtime": 1792525288.0066452,
+    "ast_hash": "15c362a61443f913b10f7aba45924dd4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_inventory_screen.dart": {
+    "mtime": 1792525288.0066857,
+    "ast_hash": "91e8d7435cec02a68e0a763cd9268673",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_label_presets_screen.dart": {
+    "mtime": 1792525288.0067306,
+    "ast_hash": "a6994b9c069abcecf598e7ca8b816725",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_locations_screen.dart": {
+    "mtime": 1792525288.0067632,
+    "ast_hash": "14afedf25c0c49643c80fc5d208830f6",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_manufacturers_screen.dart": {
+    "mtime": 1792525288.006813,
+    "ast_hash": "055e69d32f6cc336dc9a2499f8f142e6",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_materials_screen.dart": {
+    "mtime": 1792525288.006851,
+    "ast_hash": "a59cef0c0121a7fe2db1ea11ffa73b76",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_printer_detail_screen.dart": {
+    "mtime": 1792525288.0068986,
+    "ast_hash": "7c50da362ae2386d0341fcf23c252b9d",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_printers_list_screen.dart": {
+    "mtime": 1792525288.0069416,
+    "ast_hash": "4abf6bac9aaa243b311ee4ec1c272f25",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_settings_screen.dart": {
+    "mtime": 1792525288.006977,
+    "ast_hash": "3559c29c8145f2a6d02d58a78205d7e1",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_spool_create_screen.dart": {
+    "mtime": 1792525288.007029,
+    "ast_hash": "295bdae0a875ae3b9ee772f8caf4b921",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_spool_detail_screen.dart": {
+    "mtime": 1792525288.0070662,
+    "ast_hash": "762e08b0544cedc7f87ed2ceabcbef4b",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/printing_weight_history_screen.dart": {
+    "mtime": 1792525288.0071197,
+    "ast_hash": "5c42466cc5654eb01a01eff5e41940d8",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_catalog_filter_sheet.dart": {
+    "mtime": 1792525288.007191,
+    "ast_hash": "07fb64e873b5c4dd002ff5da24c88b19",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_catalog_import_sheet.dart": {
+    "mtime": 1792525288.0072272,
+    "ast_hash": "4f1dd02a18ea7ba009f575075c5e8cb7",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_catalog_json_preview_sheet.dart": {
+    "mtime": 1792525288.0072653,
+    "ast_hash": "399ad6dbe8b04924d7068747e525f3b3",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_extra_field_def_form_dialog.dart": {
+    "mtime": 1792525288.007302,
+    "ast_hash": "4258b069e9f1656a94b558a024d91e2f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_filament_card.dart": {
+    "mtime": 1792525288.00736,
+    "ast_hash": "f9eb1b855063febe1ab91cfb0ed920f1",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_job_tile.dart": {
+    "mtime": 1792525288.0073915,
+    "ast_hash": "49dd6aa9a1870a9a1510a9886e938b2f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_label_preset_form_dialog.dart": {
+    "mtime": 1792525288.007422,
+    "ast_hash": "ed07fb8998b30211b4dd03903a36e881",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_location_picker_sheet.dart": {
+    "mtime": 1792525288.007457,
+    "ast_hash": "9ab673da11defcd19ce8cb97fb4e2880",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_low_stock_row.dart": {
+    "mtime": 1792525288.007489,
+    "ast_hash": "b2b8d7e83ae584b234a960e63515eb79",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_printer_auto_jobs_section.dart": {
+    "mtime": 1792525288.007514,
+    "ast_hash": "d419f821571245c690d4fa58ff8be67f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_printer_card.dart": {
+    "mtime": 1792525288.0075405,
+    "ast_hash": "789a8396790cb314b8f7ad40143ae12e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/printing/ui/widgets/printing_spool_card.dart": {
+    "mtime": 1792525288.007566,
+    "ast_hash": "635740efb185d55d31985e56d9c65c58",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/ai/wardrobe_ai_audit_screen.dart": {
+    "mtime": 1792525288.0076828,
+    "ast_hash": "8f3bfe4072aaf5b41515d4fa57c73874",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/ai/wardrobe_ai_consent_sheet.dart": {
+    "mtime": 1792525288.0077145,
+    "ast_hash": "aee06f2d78b9830b366db1938439ebc0",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/ai/wardrobe_ai_screen.dart": {
+    "mtime": 1792525288.0077436,
+    "ast_hash": "fd72921a19bfa87f9dbc53d509935b7b",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/ai/wardrobe_ai_settings_screen.dart": {
+    "mtime": 1792525288.007779,
+    "ast_hash": "63728ae53bd61468ebd432cf0fc448f8",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/ai/wardrobe_ai_status_chip.dart": {
+    "mtime": 1792525288.0078115,
+    "ast_hash": "8d55937cdeb9113826fbc1f1e29c016a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/calendar/wardrobe_calendar_screen.dart": {
+    "mtime": 1792525288.007866,
+    "ast_hash": "76693f8c0e1774e7f051ef7437311ab7",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/calendar/widgets/wardrobe_calendar_day_sheet.dart": {
+    "mtime": 1792525288.007928,
+    "ast_hash": "bcf6d9a0df1c3df98a2fae2f3d9190b2",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/home/wardrobe_home_today.dart": {
+    "mtime": 1792525292.1009889,
+    "ast_hash": "c1a9047418d85c878cbab8972710c1cf",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/wardrobe_care_search_screen.dart": {
+    "mtime": 1792525288.0079956,
+    "ast_hash": "9c9455075325ec3c756ce2d2fc548434",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/wardrobe_item_detail_screen.dart": {
+    "mtime": 1792525288.0080245,
+    "ast_hash": "52fe753ec1bb1bbde6947f97ea56424c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/wardrobe_item_form_screen.dart": {
+    "mtime": 1792525288.008065,
+    "ast_hash": "bf13006dc101a2ad70530bce8f9d0fec",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/wardrobe_item_format.dart": {
+    "mtime": 1792525288.0081055,
+    "ast_hash": "b19ba542a2ddd80cb654ae746528677e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/wardrobe_today_screen.dart": {
+    "mtime": 1792525288.008142,
+    "ast_hash": "2d51c3bd3dc85b64340ad76577570bae",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_care_section.dart": {
+    "mtime": 1792525288.0082114,
+    "ast_hash": "b8e946ec1fb1ec7a999a8ba6a9f181d2",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_dedup_section.dart": {
+    "mtime": 1792525288.008243,
+    "ast_hash": "399cb8eedf967b3f0f697d9c3ae708e4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_item_card.dart": {
+    "mtime": 1792525288.0082762,
+    "ast_hash": "6afe722829d2297b55a4c3569d104242",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_item_lending_section.dart": {
+    "mtime": 1792525288.0083303,
+    "ast_hash": "cddbba124ae0c2949edfc5811e27e4a9",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_item_rules_row.dart": {
+    "mtime": 1792525288.0083716,
+    "ast_hash": "bda18da32b34add38cefe96ebaf46fda",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_photo_section.dart": {
+    "mtime": 1792525288.0083954,
+    "ast_hash": "1953e606ce0981c316694c1b95174a05",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_saved_views_bar.dart": {
+    "mtime": 1792525288.0084274,
+    "ast_hash": "87db868397395383e5f38a328f269ee6",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_saved_views_sheet.dart": {
+    "mtime": 1792525288.0084496,
+    "ast_hash": "590e0b3db05c6e4115eeb1cb1cbe7504",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_section_card.dart": {
+    "mtime": 1792525288.008485,
+    "ast_hash": "d05b11024354806ca466a514b01c91f6",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_status_timeline_section.dart": {
+    "mtime": 1792525288.008511,
+    "ast_hash": "c96ba2823c57d1e85fa50ff9ff61879a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_unknown_locations_sheet.dart": {
+    "mtime": 1792525288.0085423,
+    "ast_hash": "e7a6573eb2948bf6c49b1e73593e72b9",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/items/widgets/wardrobe_wear_section.dart": {
+    "mtime": 1792525288.0085733,
+    "ast_hash": "254363ec45a69f85ed2c35f3a7af111c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/lifecycle/wardrobe_lending_screen.dart": {
+    "mtime": 1792525288.0086234,
+    "ast_hash": "867f6e55840bd9700b144facbfb16191",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/looks/wardrobe_look_detail_screen.dart": {
+    "mtime": 1792525288.00868,
+    "ast_hash": "146653dd3ae2c683e8643970fe51c9df",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/looks/wardrobe_look_form_screen.dart": {
+    "mtime": 1792525288.0087223,
+    "ast_hash": "cc64d858ab7ebf1d623226d9ec24c4c2",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/looks/wardrobe_looks_screen.dart": {
+    "mtime": 1792525288.0087554,
+    "ast_hash": "1f7c7383b4c073969605b93971479404",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/looks/wardrobe_rules_screen.dart": {
+    "mtime": 1792525288.0087857,
+    "ast_hash": "2006fea20fd09f01d69edb484924aa3a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/looks/widgets/wardrobe_look_meta_form.dart": {
+    "mtime": 1792525288.008852,
+    "ast_hash": "aca574e31c01e000ea4cda03a3288c79",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/reports/wardrobe_reports_screen.dart": {
+    "mtime": 1792525288.008908,
+    "ast_hash": "73d2c0ebc87a3ef7a181be27590094de",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/reports/widgets/wardrobe_style_profile_card.dart": {
+    "mtime": 1792525288.0089755,
+    "ast_hash": "50e3f7019cbb1b182c6ade9ed536a1f4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/resale/widgets/wardrobe_resale_section.dart": {
+    "mtime": 1792525288.0090454,
+    "ast_hash": "988504a859c330bdb4e526a6e503cdae",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/sharing/wardrobe_public_share_screen.dart": {
+    "mtime": 1792525288.0091107,
+    "ast_hash": "b86f7caa35dc038d0d410b450b719eb9",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/sharing/wardrobe_share_create_sheet.dart": {
+    "mtime": 1792525288.00914,
+    "ast_hash": "244f8a3ce1c58e139c263468ab28babd",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/sharing/wardrobe_share_link.dart": {
+    "mtime": 1792525288.0091856,
+    "ast_hash": "46ecf2f907a47c200020ff6b8055cb6e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/sharing/wardrobe_shares_screen.dart": {
+    "mtime": 1792525288.0092142,
+    "ast_hash": "dad5523453f64302db591f281a82a4fa",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/transfer/wardrobe_import_screen.dart": {
+    "mtime": 1792525288.0092812,
+    "ast_hash": "53c8627f1ef43bd0439cc8d7f8ad2077",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/transfer/wardrobe_import_sites_sheet.dart": {
+    "mtime": 1792525288.00933,
+    "ast_hash": "2e729b2d22762d666dc0e6792933a348",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/trips/wardrobe_trip_detail_screen.dart": {
+    "mtime": 1792525288.0093865,
+    "ast_hash": "9846539ff9db1ef745efa9ebd2ce106c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/trips/wardrobe_trip_form_screen.dart": {
+    "mtime": 1792525288.0094233,
+    "ast_hash": "96316306994ab0906e1c9be303750ca2",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/trips/wardrobe_trips_screen.dart": {
+    "mtime": 1792525288.0094547,
+    "ast_hash": "9fec39a135c71d6be3640711f7761398",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/wardrobe_home_screen.dart": {
+    "mtime": 1792525288.009491,
+    "ast_hash": "d0cd8b4e3fc408c6a9ea0fbce1630aa3",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/widgets/wardrobe_form_top_bar.dart": {
+    "mtime": 1792525288.0128524,
+    "ast_hash": "642e2728f558ef6b8cc02f1928667aff",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/widgets/wardrobe_home_sections.dart": {
+    "mtime": 1792525288.009547,
+    "ast_hash": "be342b2d6454270eda0211ffe0abfb67",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/widgets/wardrobe_picker_sheet.dart": {
+    "mtime": 1792525288.0095737,
+    "ast_hash": "20a8ac95cfcc56835a4639e862e6081c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/wishlist/wardrobe_wishlist_detail_screen.dart": {
+    "mtime": 1792525288.0096247,
+    "ast_hash": "7c69384f89214889be2d47983f3265f2",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/wishlist/wardrobe_wishlist_form_screen.dart": {
+    "mtime": 1792525288.009664,
+    "ast_hash": "ddf64936fa004433699c56664cca0726",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/wishlist/wardrobe_wishlist_screen.dart": {
+    "mtime": 1792525288.0097096,
+    "ast_hash": "a394467e2d0effacc92da1ad62ed1f6a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/features/wardrobe/ui/wishlist/widgets/wardrobe_wishlist_price_chart.dart": {
+    "mtime": 1792525288.0097837,
+    "ast_hash": "f6366b90dc6308355368d10edc0eabb2",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/a11y/calendar_screen_root_matrix_test.dart": {
+    "mtime": 1792525288.01102,
+    "ast_hash": "be0acfcc092c9f55d1f522867a7b9d6a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/a11y/maintenance_screen_root_matrix_test.dart": {
+    "mtime": 1792525288.0110643,
+    "ast_hash": "11267435b167ec36c58a11adeaca5083",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/a11y/printing_dashboard_screen_root_matrix_test.dart": {
+    "mtime": 1792525288.011105,
+    "ast_hash": "69c12a64fdebb154df8bbd263af82822",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/a11y/wardrobe_home_root_matrix_test.dart": {
+    "mtime": 1792525288.0111492,
+    "ast_hash": "fb5bc39dacde5b44c5bed8974dfa4060",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/calendar/calendar_redesign_test.dart": {
+    "mtime": 1792525288.0129004,
+    "ast_hash": "71179c5abbf3f1e731e83ceebd865d79",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/calendar/calendar_screen_test.dart": {
+    "mtime": 1792525288.0112538,
+    "ast_hash": "ba7e4e4f89d62d848eece781364bcf52",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/maintenance/maintenance_redesign_test.dart": {
+    "mtime": 1792525288.012952,
+    "ast_hash": "6fbfbf4f3e3bced01fc384fa0ad46830",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/maintenance/maintenance_screen_test.dart": {
+    "mtime": 1792525288.0113301,
+    "ast_hash": "1c59a6fa9423243d0c7a076593d1f73a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/printing/printing_catalog_printers_redesign_test.dart": {
+    "mtime": 1792525288.0130064,
+    "ast_hash": "9b175fd5f09cae5a1a0e0d5dbf85362c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/printing/printing_redesign_test.dart": {
+    "mtime": 1792525288.0130672,
+    "ast_hash": "cfb79f7666158690e896a6a69b2cda83",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/printing/printing_settings_redesign_test.dart": {
+    "mtime": 1792525288.013124,
+    "ast_hash": "b043956041c68f638dccf77267bc1362",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/printing/ui/printing_manufacturers_screen_test.dart": {
+    "mtime": 1792525288.0114632,
+    "ast_hash": "6f1c16b7453c2b4d34e2066e8a96d0fa",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/printing/ui/printing_settings_screen_test.dart": {
+    "mtime": 1792525288.011516,
+    "ast_hash": "77be5501e22f45233133c17bec3bc0ed",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/printing/ui/printing_spool_detail_location_test.dart": {
+    "mtime": 1792525288.0115645,
+    "ast_hash": "53d83cc41071b1d453481883ed142b1d",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/printing/ui/printing_spool_detail_screen_test.dart": {
+    "mtime": 1792525288.0116122,
+    "ast_hash": "20d3374a04a0dc1d1354dd21207ad6bf",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/ai/wardrobe_ai_audit_screen_test.dart": {
+    "mtime": 1792525288.0117269,
+    "ast_hash": "a425fab819501d31c4a1b99bf143fb35",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/ai/wardrobe_ai_screen_test.dart": {
+    "mtime": 1792525288.011769,
+    "ast_hash": "afe355ca96c5286f3f03b047bfce648c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/ai/wardrobe_ai_settings_screen_test.dart": {
+    "mtime": 1792525288.0118153,
+    "ast_hash": "0f9e0b99f597628f91c174a633539bcc",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/items/wardrobe_care_search_screen_test.dart": {
+    "mtime": 1792525288.0118837,
+    "ast_hash": "594eeebccaadff5f5ca40eb11ba07ee9",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/items/wardrobe_item_form_screen_test.dart": {
+    "mtime": 1792525288.0119286,
+    "ast_hash": "81689d69115de69514dc05d0d0c46b41",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/looks/wardrobe_planning_screens_test.dart": {
+    "mtime": 1792525288.012012,
+    "ast_hash": "315c433df26830b451b758f954063cb3",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/sharing/wardrobe_public_share_screen_test.dart": {
+    "mtime": 1792525288.0121017,
+    "ast_hash": "70ce985674b739646d22b5dbd84406d4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/sharing/wardrobe_share_create_sheet_test.dart": {
+    "mtime": 1792525288.012145,
+    "ast_hash": "5d74c7107c558b95215ca0566fb31973",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/sharing/wardrobe_shares_screen_test.dart": {
+    "mtime": 1792525288.0121906,
+    "ast_hash": "aaa0fc210b7a92aeabd772fa70279ba3",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/transfer/wardrobe_import_screen_test.dart": {
+    "mtime": 1792525288.0122662,
+    "ast_hash": "397311f7359066c2d55e96a3b3c7c5d7",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/trips/wardrobe_trip_detail_screen_test.dart": {
+    "mtime": 1792525288.0123608,
+    "ast_hash": "30988e789062ad3198a66a08021bbdce",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/trips/wardrobe_trips_screen_test.dart": {
+    "mtime": 1792525288.0124097,
+    "ast_hash": "d2e58c187d0c3fbec3c854fcab6228ee",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/wardrobe_home_screen_test.dart": {
+    "mtime": 1792525288.0124695,
+    "ast_hash": "76659751212d1124bb37a20cc2da0190",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/wishlist/wardrobe_wishlist_detail_flows_test.dart": {
+    "mtime": 1792525288.012551,
+    "ast_hash": "46e982a696631845bc0f333bc5a4a7f4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/wishlist/wardrobe_wishlist_form_screen_test.dart": {
+    "mtime": 1792525288.012597,
+    "ast_hash": "b34fd60be8dc61616e068c31c5f1e6fb",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/ui/wishlist/wardrobe_wishlist_screen_test.dart": {
+    "mtime": 1792525288.0126421,
+    "ast_hash": "ab83a50f39b7dde49d969e4813472a83",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/wardrobe_closet_screens_redesign_test.dart": {
+    "mtime": 1792525288.0131838,
+    "ast_hash": "28a0bbb5ad462d1b5b42a3b8ac675f03",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/wardrobe_details_redesign_test.dart": {
+    "mtime": 1792525288.0132504,
+    "ast_hash": "a7642370b80d5430b419e9573f99b242",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/wardrobe_import_share_ai_redesign_test.dart": {
+    "mtime": 1792525288.0133173,
+    "ast_hash": "5c9e89c41c806b20614026710c286e8a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/wardrobe_lending_trips_wishlist_redesign_test.dart": {
+    "mtime": 1792525288.013378,
+    "ast_hash": "f883d464b61dbcee39f76db89b6d92f8",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/wardrobe_redesign_test.dart": {
+    "mtime": 1792525288.013443,
+    "ast_hash": "fe3f27d4d052fefb7b4210a91c5d280c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/features/wardrobe/wardrobe_screens_smoke_test.dart": {
+    "mtime": 1792525288.013507,
+    "ast_hash": "d1978e545f448d4722d69506df9f05e9",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/test/helpers/shell_route_harness.dart": {
+    "mtime": 1792525288.0135796,
+    "ast_hash": "ea7d95d979a4d782c3a6a4abf33c9066",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/lib/features/wardrobe/ui/home/wardrobe_home_today.dart": {
+    "mtime": 1792522459.9388192,
+    "ast_hash": "ef529af6b8a36b2bebf48a44614cf938",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/lib/features/wardrobe/ui/items/wardrobe_today_screen.dart": {
+    "mtime": 1792522459.938974,
+    "ast_hash": "33f17600b97dc3b4a5157d48f284a51a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/lib/features/wardrobe/ui/items/widgets/wardrobe_item_card.dart": {
+    "mtime": 1792522459.9390552,
+    "ast_hash": "6afe722829d2297b55a4c3569d104242",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/lib/features/wardrobe/ui/items/widgets/wardrobe_saved_views_bar.dart": {
+    "mtime": 1792522459.9390976,
+    "ast_hash": "87db868397395383e5f38a328f269ee6",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/lib/features/wardrobe/ui/items/widgets/wardrobe_saved_views_sheet.dart": {
+    "mtime": 1792522459.9391322,
+    "ast_hash": "590e0b3db05c6e4115eeb1cb1cbe7504",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/lib/features/wardrobe/ui/items/widgets/wardrobe_unknown_locations_sheet.dart": {
+    "mtime": 1792522459.9391713,
+    "ast_hash": "e7a6573eb2948bf6c49b1e73593e72b9",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/lib/features/wardrobe/ui/wardrobe_home_screen.dart": {
+    "mtime": 1792522459.9386964,
+    "ast_hash": "f6a923eb10644931fefd060af6ec75fd",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/lib/features/wardrobe/ui/widgets/wardrobe_home_sections.dart": {
+    "mtime": 1792522459.9389012,
+    "ast_hash": "be342b2d6454270eda0211ffe0abfb67",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/test/a11y/wardrobe_home_root_matrix_test.dart": {
+    "mtime": 1792522459.9397297,
+    "ast_hash": "fb5bc39dacde5b44c5bed8974dfa4060",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/test/features/wardrobe/ui/items/wardrobe_today_screen_test.dart": {
+    "mtime": 1792522459.9394479,
+    "ast_hash": "06ee26b8737474c3130cd27bb8a4ab70",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/test/features/wardrobe/ui/wardrobe_home_screen_test.dart": {
+    "mtime": 1792522459.9393768,
+    "ast_hash": "481ad6032efd3c08081d3ef9cf07f214",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S3/test/features/wardrobe/wardrobe_redesign_test.dart": {
+    "mtime": 1792522459.9392745,
+    "ast_hash": "0f878283fcccdd3382385bbb56b19c85",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/ai/wardrobe_ai_audit_screen.dart": {
+    "mtime": 1792522540.1474483,
+    "ast_hash": "8f3bfe4072aaf5b41515d4fa57c73874",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/ai/wardrobe_ai_consent_sheet.dart": {
+    "mtime": 1792522540.1474843,
+    "ast_hash": "aee06f2d78b9830b366db1938439ebc0",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/ai/wardrobe_ai_labels.dart": {
+    "mtime": 1792522540.1474073,
+    "ast_hash": "3e5c9be02855b86e05feff066d96b7af",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/ai/wardrobe_ai_screen.dart": {
+    "mtime": 1792522540.147288,
+    "ast_hash": "6299e76983f0fe1544a2c09e84aced1a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/ai/wardrobe_ai_settings_screen.dart": {
+    "mtime": 1792522540.1473618,
+    "ast_hash": "63728ae53bd61468ebd432cf0fc448f8",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/ai/wardrobe_ai_status_chip.dart": {
+    "mtime": 1792522540.147517,
+    "ast_hash": "8d55937cdeb9113826fbc1f1e29c016a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/sharing/wardrobe_public_share_screen.dart": {
+    "mtime": 1792522540.1471837,
+    "ast_hash": "3262281805f2c884187c421f42ab9709",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/sharing/wardrobe_share_create_sheet.dart": {
+    "mtime": 1792522540.147056,
+    "ast_hash": "3a20ad86bae93c465bea4c54dd90fffc",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/sharing/wardrobe_share_link.dart": {
+    "mtime": 1792522540.147151,
+    "ast_hash": "46ecf2f907a47c200020ff6b8055cb6e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/sharing/wardrobe_shares_screen.dart": {
+    "mtime": 1792522540.1471112,
+    "ast_hash": "dad5523453f64302db591f281a82a4fa",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/transfer/wardrobe_export_action.dart": {
+    "mtime": 1792522540.1468518,
+    "ast_hash": "2b6c3349657d1fa0d1c47933242df001",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/transfer/wardrobe_field_labels.dart": {
+    "mtime": 1792522540.1468923,
+    "ast_hash": "7e9f12b3ba6492d7626979efc3ab02f6",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/transfer/wardrobe_import_screen.dart": {
+    "mtime": 1792522540.1467419,
+    "ast_hash": "53c8627f1ef43bd0439cc8d7f8ad2077",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/lib/features/wardrobe/ui/transfer/wardrobe_import_sites_sheet.dart": {
+    "mtime": 1792522540.146928,
+    "ast_hash": "2e729b2d22762d666dc0e6792933a348",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/core/routing/wardrobe_public_share_route_test.dart": {
+    "mtime": 1792522540.1482897,
+    "ast_hash": "0df6cc96412c9d469bf7b512253ff26d",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/features/wardrobe/ui/ai/wardrobe_ai_audit_screen_test.dart": {
+    "mtime": 1792522540.1478736,
+    "ast_hash": "a425fab819501d31c4a1b99bf143fb35",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/features/wardrobe/ui/ai/wardrobe_ai_screen_test.dart": {
+    "mtime": 1792522540.1477783,
+    "ast_hash": "afe355ca96c5286f3f03b047bfce648c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/features/wardrobe/ui/ai/wardrobe_ai_settings_screen_test.dart": {
+    "mtime": 1792522540.1478336,
+    "ast_hash": "0f9e0b99f597628f91c174a633539bcc",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/features/wardrobe/ui/sharing/wardrobe_public_share_screen_test.dart": {
+    "mtime": 1792522540.1479614,
+    "ast_hash": "84f940d261fb9a453dd259bea178f3ad",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/features/wardrobe/ui/sharing/wardrobe_share_create_sheet_test.dart": {
+    "mtime": 1792522540.1480496,
+    "ast_hash": "5d74c7107c558b95215ca0566fb31973",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/features/wardrobe/ui/sharing/wardrobe_shares_screen_test.dart": {
+    "mtime": 1792522540.1480114,
+    "ast_hash": "aaa0fc210b7a92aeabd772fa70279ba3",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/features/wardrobe/ui/transfer/wardrobe_export_action_test.dart": {
+    "mtime": 1792522540.148193,
+    "ast_hash": "4eefe89bba3accb3470a42ec7560060f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/features/wardrobe/ui/transfer/wardrobe_import_screen_test.dart": {
+    "mtime": 1792522540.1481392,
+    "ast_hash": "397311f7359066c2d55e96a3b3c7c5d7",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S7/test/features/wardrobe/wardrobe_import_share_ai_redesign_test.dart": {
+    "mtime": 1792522540.1476393,
+    "ast_hash": "36bdc851096d8d194b603407346ef407",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9-r0/lib/features/printing/ui/printing_printer_detail_screen.dart": {
+    "mtime": 1792523102.0458994,
+    "ast_hash": "2a6de3c18969b39b202b5fc585b5ae81",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9-r0/lib/features/printing/ui/printing_printers_list_screen.dart": {
+    "mtime": 1792523102.0458577,
+    "ast_hash": "19910122fc804872ba0899be3705af61",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9-r0/lib/features/printing/ui/widgets/printing_printer_auto_jobs_section.dart": {
+    "mtime": 1792523102.0459757,
+    "ast_hash": "49c50779bc17a941213dfcaf7dc1c4a6",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9-r0/lib/features/printing/ui/widgets/printing_printer_card.dart": {
+    "mtime": 1792523102.045948,
+    "ast_hash": "73d86a536722f6847e434570894190fc",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9-r0/test/features/printing/printing_catalog_printers_redesign_test.dart": {
+    "mtime": 1792523102.046057,
+    "ast_hash": "22c5d2b0c5cc57f8abf362e90d68fc7c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9/lib/features/printing/ui/printing_printer_detail_screen.dart": {
+    "mtime": 1792523488.3699646,
+    "ast_hash": "2a6de3c18969b39b202b5fc585b5ae81",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9/lib/features/printing/ui/printing_printers_list_screen.dart": {
+    "mtime": 1792523488.369929,
+    "ast_hash": "4abf6bac9aaa243b311ee4ec1c272f25",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9/lib/features/printing/ui/widgets/printing_printer_auto_jobs_section.dart": {
+    "mtime": 1792523488.3700438,
+    "ast_hash": "d419f821571245c690d4fa58ff8be67f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9/lib/features/printing/ui/widgets/printing_printer_card.dart": {
+    "mtime": 1792523488.370018,
+    "ast_hash": "789a8396790cb314b8f7ad40143ae12e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/S9/test/features/printing/printing_catalog_printers_redesign_test.dart": {
+    "mtime": 1792523488.369788,
+    "ast_hash": "fd26fad29502d67d1b7d6d8f6b9c2fbd",
+    "semantic_hash": ""
+  },
+  "lib/features/calendar/ui/widgets/calendar_filter_chip.dart": {
+    "mtime": 1792520609.0219095,
+    "ast_hash": "0293940d7510ae8451accd8e3411846c",
+    "semantic_hash": ""
+  },
+  "lib/features/maintenance/ui/maintenance_task_detail_screen.dart": {
+    "mtime": 1792525351.7375047,
+    "ast_hash": "0b6d95b5c4e57ab368a9add694240be9",
+    "semantic_hash": ""
+  },
+  "lib/features/maintenance/ui/widgets/maintenance_actions.dart": {
+    "mtime": 1792524012.7875488,
+    "ast_hash": "191f8f0e3d1489343f5e1d32fd26327f",
+    "semantic_hash": ""
+  },
+  "lib/features/wardrobe/ui/home/wardrobe_home_today.dart": {
+    "mtime": 1792522730.8272364,
+    "ast_hash": "c1a9047418d85c878cbab8972710c1cf",
+    "semantic_hash": ""
+  },
+  "lib/features/wardrobe/ui/widgets/wardrobe_form_top_bar.dart": {
+    "mtime": 1792520773.2866178,
+    "ast_hash": "642e2728f558ef6b8cc02f1928667aff",
+    "semantic_hash": ""
+  },
+  "test/features/calendar/calendar_redesign_test.dart": {
+    "mtime": 1792525615.164851,
+    "ast_hash": "2e7c2c2013987b865714fe93c0b106b3",
+    "semantic_hash": ""
+  },
+  "test/features/maintenance/maintenance_redesign_test.dart": {
+    "mtime": 1792525970.0567715,
+    "ast_hash": "759987c78858501f3011a3417688d0bc",
+    "semantic_hash": ""
+  },
+  "test/features/printing/printing_catalog_printers_redesign_test.dart": {
+    "mtime": 1792523500.5567338,
+    "ast_hash": "9b175fd5f09cae5a1a0e0d5dbf85362c",
+    "semantic_hash": ""
+  },
+  "test/features/printing/printing_redesign_test.dart": {
+    "mtime": 1792525614.9714506,
+    "ast_hash": "6dfa4c2bf1a2515aaa11098b51c8cbb2",
+    "semantic_hash": ""
+  },
+  "test/features/printing/printing_settings_redesign_test.dart": {
+    "mtime": 1792525814.943954,
+    "ast_hash": "a0b2526c47ecab0d05c5825cb7fb8b1b",
+    "semantic_hash": ""
+  },
+  "test/features/wardrobe/wardrobe_closet_screens_redesign_test.dart": {
+    "mtime": 1792522511.163258,
+    "ast_hash": "28a0bbb5ad462d1b5b42a3b8ac675f03",
+    "semantic_hash": ""
+  },
+  "test/features/wardrobe/wardrobe_details_redesign_test.dart": {
+    "mtime": 1792525453.4341857,
+    "ast_hash": "291ffb7b95088e342997d1d0d9650e80",
+    "semantic_hash": ""
+  },
+  "test/features/wardrobe/wardrobe_import_share_ai_redesign_test.dart": {
+    "mtime": 1792522855.4972353,
+    "ast_hash": "5c9e89c41c806b20614026710c286e8a",
+    "semantic_hash": ""
+  },
+  "test/features/wardrobe/wardrobe_lending_trips_wishlist_redesign_test.dart": {
+    "mtime": 1792521745.0436077,
+    "ast_hash": "f883d464b61dbcee39f76db89b6d92f8",
+    "semantic_hash": ""
+  },
+  "test/features/wardrobe/wardrobe_redesign_test.dart": {
+    "mtime": 1792525756.4910176,
+    "ast_hash": "5948780518255928ceffa4e6b15a493d",
+    "semantic_hash": ""
+  },
+  "test/features/wardrobe/wardrobe_screens_smoke_test.dart": {
+    "mtime": 1792523839.6249688,
+    "ast_hash": "d1978e545f448d4722d69506df9f05e9",
+    "semantic_hash": ""
+  },
+  "test/helpers/shell_route_harness.dart": {
+    "mtime": 1792523828.6779401,
+    "ast_hash": "ea7d95d979a4d782c3a6a4abf33c9066",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/FINAL-fix-report.md": {
+    "mtime": 1792526255.05995,
+    "ast_hash": "8d90efca17783ce106685fe24ac6df1a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/FINAL-pkg.md": {
+    "mtime": 1792524819.357026,
+    "ast_hash": "fd0fea8633d6d478fe4274aeddc8d3bf",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/FINAL-rereview.md": {
+    "mtime": 1792526336.784167,
+    "ast_hash": "e8add6ccc3b78df1040269a84bf7e751",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/FINAL-review.md": {
+    "mtime": 1792525270.7416732,
+    "ast_hash": "acc65ae0c4085be634fee1961d72ea48",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S1-brief.md": {
+    "mtime": 1792509867.2814007,
+    "ast_hash": "56fd3011eb3449637105d5034441ba37",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S1-pkg.md": {
+    "mtime": 1792522302.9729624,
+    "ast_hash": "91ef95f3630db36606395c47f088fa5b",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S1-report.md": {
+    "mtime": 1792522285.8749514,
+    "ast_hash": "cbca4178aa35743958316bf0580b2805",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S1-review.md": {
+    "mtime": 1792522490.6110826,
+    "ast_hash": "803db1dced32cf000ec799476bcb639a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S10-brief.md": {
+    "mtime": 1792509983.9544623,
+    "ast_hash": "c5e35e6a94a53d8f34a4b4bc74a8b161",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S10-pkg.md": {
+    "mtime": 1792522253.942931,
+    "ast_hash": "eccb9e42cc17147236f238651578d2e9",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S10-report.md": {
+    "mtime": 1792522239.853922,
+    "ast_hash": "4ad54dd6ecfddec69929a67a824aa21f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S10-review.md": {
+    "mtime": 1792522477.000074,
+    "ast_hash": "0bb16aecf9e8d6e57da8e341f69d262a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S11-brief.md": {
+    "mtime": 1792523451.599142,
+    "ast_hash": "c2e21a768969fe7d49abb9c9e20678c7",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S11-report.md": {
+    "mtime": 1792524715.1633925,
+    "ast_hash": "a8db4058d81fd36f56cc7c5ab657797b",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S2-brief.md": {
+    "mtime": 1792509867.2854006,
+    "ast_hash": "889f4352901122254303bfbbc76aa262",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S2-pkg.md": {
+    "mtime": 1792522132.127853,
+    "ast_hash": "3ae2dea42839d7bfa9de7858354d7cdb",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S2-report.md": {
+    "mtime": 1792522109.9448388,
+    "ast_hash": "6ae5914b2b687d3ba34b1759256ee72f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S2-review.md": {
+    "mtime": 1792522253.6139307,
+    "ast_hash": "ff4b185337052e97ab114f97d9492852",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S3-brief.md": {
+    "mtime": 1792509939.0144386,
+    "ast_hash": "6e2544c6f740f7a3de16989f469b6f08",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S3-pkg.md": {
+    "mtime": 1792522267.2669394,
+    "ast_hash": "f57fb910fb49e82e6e0ca69f54fd0523",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S3-report.md": {
+    "mtime": 1792522866.1093233,
+    "ast_hash": "28c6ead219f7dc1549438405dccda134",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S3-rereview1.md": {
+    "mtime": 1792522935.5313678,
+    "ast_hash": "8f621d701cd85b6ebd63761ed40578f8",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S3-review.md": {
+    "mtime": 1792522429.1570432,
+    "ast_hash": "d6bc20520191862eb50c83860885f7a8",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S4-brief.md": {
+    "mtime": 1792509939.0194385,
+    "ast_hash": "3e870a8dc9c175ecae6a9549c96eb771",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S4-pkg.md": {
+    "mtime": 1792522370.4340055,
+    "ast_hash": "e210bac3f37f4dc4be8e9e015c8513fc",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S4-report.md": {
+    "mtime": 1792522343.9479885,
+    "ast_hash": "03fbad5193fb85d7f54909cff57461ed",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S4-review.md": {
+    "mtime": 1792522497.8900874,
+    "ast_hash": "ad1f6338ea6414bbbe0e7bc901daa839",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S5-brief.md": {
+    "mtime": 1792509939.0244386,
+    "ast_hash": "9fec0e13a5ed47658a9f3fc20a38e3b3",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S5-livetest.txt": {
+    "mtime": 1792522884.3183348,
+    "ast_hash": "a2f8de46d916fc85b212860ab980e152",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S5-pkg.md": {
+    "mtime": 1792522846.3703105,
+    "ast_hash": "bbec1a0bc28cfca7a648001673fd0b2a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S5-report.md": {
+    "mtime": 1792522831.3533008,
+    "ast_hash": "3c26dce7349e56bc9d1d29bd6864ae21",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S5-review.md": {
+    "mtime": 1792522992.3884041,
+    "ast_hash": "7d0cc40c8606c7f77731e3d66144adc5",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S6-brief.md": {
+    "mtime": 1792509983.9364624,
+    "ast_hash": "e39caa8d5e1e511bd562ed99b2aca31a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S6-pkg.md": {
+    "mtime": 1792522192.9028919,
+    "ast_hash": "9e637fc77c1131a96e8199320275c261",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S6-report.md": {
+    "mtime": 1792522177.2588818,
+    "ast_hash": "296d9cf61077ab45d89f595a348e75c8",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S6-review.md": {
+    "mtime": 1792522416.9170353,
+    "ast_hash": "47fb6c99263affe2b928e009aab2f267",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S7-brief.md": {
+    "mtime": 1792509983.9414623,
+    "ast_hash": "a6d3682237469d2a0d685086567f4a04",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S7-pkg.md": {
+    "mtime": 1792522312.3939683,
+    "ast_hash": "889046cb343982103249473d1001c069",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S7-report.md": {
+    "mtime": 1792522932.714366,
+    "ast_hash": "739149d6eb8fe904887ad64c9e305825",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S7-rereview1.md": {
+    "mtime": 1792522980.8153968,
+    "ast_hash": "eabb9fc7591528eb072ee0a0ca0d166b",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S7-review.md": {
+    "mtime": 1792522530.037108,
+    "ast_hash": "9e2fea1c5e2eb88e7c6a67932e21783b",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S8-brief.md": {
+    "mtime": 1792509983.9464624,
+    "ast_hash": "b6c1beabf4f681d6fdbe608f589a96c4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S8-pkg.md": {
+    "mtime": 1792522914.315354,
+    "ast_hash": "6545dfc61863f51adde0603d99b11771",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S8-report.md": {
+    "mtime": 1792522878.5173311,
+    "ast_hash": "ec0ce1175fce1793626b9bf721b1b13e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S8-review.md": {
+    "mtime": 1792523028.138427,
+    "ast_hash": "e543a6d94e38a9bc01dd674f7cd53cb1",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S9-brief.md": {
+    "mtime": 1792509983.9504623,
+    "ast_hash": "2d1e344171f8b7c6fdfe6fd12be68a10",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S9-pkg.md": {
+    "mtime": 1792522995.327406,
+    "ast_hash": "b89a6c4943e7084f7e3fe5f85ad5e3fe",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S9-report.md": {
+    "mtime": 1792523573.9467769,
+    "ast_hash": "7d9fba97bf9d53b2659901693f560f8f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S9-rereview1.md": {
+    "mtime": 1792523475.645714,
+    "ast_hash": "92a814a71d442acafa814d221c51c3d1",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S9-rereview2.md": {
+    "mtime": 1792523603.4718199,
+    "ast_hash": "a4e6794471c1f6d3d4a6b7bd2578b1b6",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/S9-review.md": {
+    "mtime": 1792523092.7994685,
+    "ast_hash": "fbfa9f4bd4149781c3f9d605b5db8d02",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/analyze-base.txt": {
+    "mtime": 1792524810.6054394,
+    "ast_hash": "3ed2ee743ac8b913876e11b28a82650e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/analyze-now.txt": {
+    "mtime": 1792524810.6004395,
+    "ast_hash": "3ed2ee743ac8b913876e11b28a82650e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/analyze-now2.txt": {
+    "mtime": 1792526325.8899252,
+    "ast_hash": "3ed2ee743ac8b913876e11b28a82650e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/analyze2-raw.txt": {
+    "mtime": 1792526325.6799254,
+    "ast_hash": "859bdabdf78e98b91baa7a274884b31d",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/common-context.md": {
+    "mtime": 1792509999.2747989,
+    "ast_hash": "c8e3d31de8647328cabc2f7f360a1611",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/progress.md": {
+    "mtime": 1792526343.4509192,
+    "ast_hash": "77f154a01e64970e5091d6d8a75be2fa",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/rereview-instructions.md": {
+    "mtime": 1792510070.7799187,
+    "ast_hash": "b9ee489659dca24c8b13e5cfd44eadf5",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/reviewer-instructions.md": {
+    "mtime": 1792510057.9385014,
+    "ast_hash": "cc8afb4287c935080b60f01e86d587bf",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/snap/FINAL/lib/core/routing/generated/manifest.yaml": {
+    "mtime": 1792525288.005622,
+    "ast_hash": "c8ff0ada41d3f24abbe2c9d7c1a42c81",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/wave-files.txt": {
+    "mtime": 1792524818.9954436,
+    "ast_hash": "686f846d77fa65e772e9c21d69ae83f8",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-10-home-and-hobbies/wave-files2.txt": {
+    "mtime": 1792526269.559945,
+    "ast_hash": "32f7bcf6fb249b8ca1cf167600f404c5",
     "semantic_hash": ""
   }
 }

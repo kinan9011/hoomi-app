@@ -140,7 +140,7 @@ void main() {
     // ── CREATE ───────────────────────────────────────────────────────
     // Open via the AppBar add icon (action index 0; the action icons live
     // in the app bar — there is also a FAB).
-    await tester.tap(find.byIcon(Icons.add).first);
+    await tester.tap(find.byIcon(Icons.add_rounded).first);
     await tester.pumpAndSettle();
 
     // Form dialog visible
@@ -180,7 +180,12 @@ void main() {
 
     // ── DELETE via popup menu ────────────────────────────────────────
     // Scroll the first row into view, then tap its trailing menu icon.
-    await tester.scrollUntilVisible(find.text('Polymaker2'), 100);
+    await tester.scrollUntilVisible(
+      find.text('Polymaker2'),
+      100,
+      // The search field has its own Scrollable.
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     final menuFinder = find.byIcon(Icons.more_vert).first;
     expect(menuFinder, findsOneWidget);
@@ -214,7 +219,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Open add dialog.
-    await tester.tap(find.byIcon(Icons.add).first);
+    await tester.tap(find.byIcon(Icons.add_rounded).first);
     await tester.pumpAndSettle();
 
     expect(find.text('External ID'), findsOneWidget);
@@ -272,7 +277,7 @@ void main() {
     await tester.pumpWidget(_wrap(controller: controller));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.add).first);
+    await tester.tap(find.byIcon(Icons.add_rounded).first);
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const ValueKey('manufacturerName')),

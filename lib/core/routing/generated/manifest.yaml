@@ -1274,6 +1274,16 @@ routes:
     show_in_drawer: true
     show_drawer: false
     show_back_button: false
+  - id: maintenanceDetail
+    path: /maintenance/:id
+    module: maintenance
+    parent: maintenance
+    screen: MaintenanceTaskDetailScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
   - id: templatesRoot
     path: /templates
     module: templates

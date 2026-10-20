@@ -5,7 +5,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../../../core/theme/hoomi_colors.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../models/wardrobe_planning_models.dart';
 import '../wardrobe_item_format.dart';
@@ -19,7 +19,6 @@ class WardrobeItemRulesRow extends StatelessWidget {
   Widget build(BuildContext context) {
     if (rules.isEmpty) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Wrap(
       spacing: 6,
@@ -28,22 +27,13 @@ class WardrobeItemRulesRow extends StatelessWidget {
         for (final rule in rules)
           Tooltip(
             message: rule.reason,
-            child: Chip(
-              avatar: Icon(
-                rule.severity == 'block'
-                    ? Icons.block_outlined
-                    : Icons.info_outline,
-                size: 16,
-                color: rule.severity == 'block'
-                    ? colors.danger
-                    : colors.warning,
-              ),
-              label: Text(
-                l10n.wardrobeItemRuleChipLabel(
-                  wardrobeRuleKindLabel(l10n, rule.kind),
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+            child: HPill(
+              tone: rule.severity == 'block' ? HTone.danger : HTone.warn,
+              icon: rule.severity == 'block'
+                  ? Icons.block_rounded
+                  : Icons.info_outline_rounded,
+              label: l10n.wardrobeItemRuleChipLabel(
+                wardrobeRuleKindLabel(l10n, rule.kind),
               ),
             ),
           ),

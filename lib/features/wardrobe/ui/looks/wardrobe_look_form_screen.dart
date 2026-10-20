@@ -10,12 +10,14 @@ import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_calendar_controller.dart';
 import '../../controllers/wardrobe_look_detail_controller.dart';
 import '../../controllers/wardrobe_looks_controller.dart';
 import '../../models/wardrobe_planning_models.dart';
+import '../widgets/wardrobe_form_top_bar.dart';
 import 'widgets/wardrobe_look_findings.dart';
 import 'widgets/wardrobe_look_meta_form.dart';
 
@@ -78,17 +80,13 @@ class _WardrobeLookFormScreenState
       context.pop();
     }
     final warnings = wardrobeLookWarningsMessage(l10n, state.lastWarnings);
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            ok
-                ? (warnings ?? l10n.wardrobeLookSaveSuccess)
-                : l10n.wardrobeLookSaveError,
-          ),
-        ),
-      );
+    showHToast(
+      context,
+      ok
+          ? (warnings ?? l10n.wardrobeLookSaveSuccess)
+          : l10n.wardrobeLookSaveError,
+      icon: ok ? Icons.check_circle_rounded : Icons.error_outline_rounded,
+    );
   }
 
   @override
@@ -100,14 +98,13 @@ class _WardrobeLookFormScreenState
 
     if (state.status == WardrobeLookDetailStatus.notFound) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.wardrobeLookEditTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: WardrobeFormTopBar(title: l10n.wardrobeLookEditTitle),
         body: EmptyStateView(
           icon: Icons.style_outlined,
           title: l10n.wardrobeLookNotFoundTitle,
-          action: FilledButton(
-            onPressed: () => context.go(Routes.wardrobeLooks_),
-            child: Text(l10n.wardrobeLookBackToLooksAction),
-          ),
+          actionLabel: l10n.wardrobeLookBackToLooksAction,
+          onAction: () => context.go(Routes.wardrobeLooks_),
         ),
       );
     }
@@ -116,7 +113,8 @@ class _WardrobeLookFormScreenState
         (state.status == WardrobeLookDetailStatus.loading ||
             state.status == WardrobeLookDetailStatus.initial)) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.wardrobeLookEditTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: WardrobeFormTopBar(title: l10n.wardrobeLookEditTitle),
         body: LoadingView(
           message: l10n.wardrobeLookEditTitle,
           semanticsLabel: l10n.wardrobeLookEditTitle,
@@ -127,7 +125,8 @@ class _WardrobeLookFormScreenState
     if (state.status == WardrobeLookDetailStatus.failure &&
         state.meta == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.wardrobeLookEditTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: WardrobeFormTopBar(title: l10n.wardrobeLookEditTitle),
         body: ErrorView(
           message: l10n.wardrobeLookDetailLoadError,
           retryLabel: l10n.retry,
@@ -151,7 +150,12 @@ class _WardrobeLookFormScreenState
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wardrobeLookEditTitle)),
+      backgroundColor: Colors.transparent,
+      appBar: WardrobeFormTopBar(
+        title: l10n.wardrobeLookEditTitle,
+        showSave: true,
+        onSave: _submitting ? null : _submit,
+      ),
       body: SafeArea(
         child: Align(
           alignment: AlignmentDirectional.topCenter,
@@ -162,16 +166,17 @@ class _WardrobeLookFormScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  WardrobeLookMetaForm(controller: _formController!),
+                  GlassCard(
+                    child: WardrobeLookMetaForm(controller: _formController!),
+                  ),
                   const SizedBox(height: HoomiSpacing.lg),
-                  FilledButton(
+                  HButton(
+                    key: const ValueKey('wardrobeLookFormSave'),
+                    full: true,
+                    icon: Icons.check_rounded,
+                    label: l10n.save,
+                    loading: _submitting,
                     onPressed: _submitting ? null : _submit,
-                    child: _submitting
-                        ? const SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(l10n.save),
                   ),
                 ],
               ),

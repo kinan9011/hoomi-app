@@ -2,103 +2,81 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_repository.dart';
 import '../../models/printing_models.dart';
 
+/// Jobs attributable to a printer: `printerId == id`, else `printerName ==
+/// name` (covers both auto-tracked Moonraker jobs and older manual entries).
+/// Read from the printer's active spool (1-spool-per-printer typical case —
+/// see phase 98 plan). One fetch feeds the detail's current-job card and the
+/// auto-tracked jobs list.
+typedef PrinterJobsKey = ({String id, String name, String? spoolId});
+
+final printerJobsProvider = FutureProvider.autoDispose
+    .family<List<PrintJobOut>, PrinterJobsKey>((ref, p) async {
+      final spoolId = p.spoolId;
+      if (spoolId == null || spoolId.isEmpty) return const <PrintJobOut>[];
+      final all = await ref
+          .read(printingRepositoryProvider)
+          .fetchSpoolJobs(spoolId, limit: 50);
+      return all
+          .where(
+            (j) =>
+                j.printerId == p.id ||
+                (p.name.isNotEmpty && j.printerName == p.name),
+          )
+          .toList(growable: false);
+    });
+
+/// [printerJobsProvider] key of [printer].
+PrinterJobsKey printerJobsKey(PrinterOut printer) =>
+    (id: printer.id, name: printer.name, spoolId: printer.activeSpoolId);
+
+/// The running job of a printing [printer], from [jobs]. Null when none.
+PrintJobOut? currentPrintJob(PrinterOut printer, List<PrintJobOut> jobs) {
+  if (printer.status != 'printing') return null;
+  return jobs.where((j) => j.status == 'in_progress').firstOrNull;
+}
+
 /// Lightweight auto-loaded widget that shows recent print jobs attributable
-/// to [printer]. Filter priority: `printerId == printer.id` then
-/// `printerName == printer.name` (covers both auto-tracked Moonraker jobs
-/// and older manual entries).
-///
-/// Source of jobs: `fetchSpoolJobs(spoolId)` for the printer's active spool
-/// (1-spool-per-printer typical case — see phase 98 plan).
-class PrintingPrinterAutoJobsSection extends ConsumerStatefulWidget {
+/// to [printer] (see [printerJobsProvider]).
+class PrintingPrinterAutoJobsSection extends ConsumerWidget {
   const PrintingPrinterAutoJobsSection({super.key, required this.printer});
 
   final PrinterOut printer;
 
   @override
-  ConsumerState<PrintingPrinterAutoJobsSection> createState() =>
-      _PrintingPrinterAutoJobsSectionState();
-}
-
-class _PrintingPrinterAutoJobsSectionState
-    extends ConsumerState<PrintingPrinterAutoJobsSection> {
-  late Future<List<PrintJobOut>> _future;
-
-  @override
-  void initState() {
-    super.initState();
-    _future = _loadJobs();
-  }
-
-  @override
-  void didUpdateWidget(covariant PrintingPrinterAutoJobsSection oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.printer.activeSpoolId != widget.printer.activeSpoolId) {
-      setState(() => _future = _loadJobs());
-    }
-  }
-
-  Future<List<PrintJobOut>> _loadJobs() async {
-    final repo = ref.read(printingRepositoryProvider);
-    final activeSpoolId = widget.printer.activeSpoolId;
-    if (activeSpoolId == null || activeSpoolId.isEmpty) {
-      return const <PrintJobOut>[];
-    }
-    final all = await repo.fetchSpoolJobs(activeSpoolId, limit: 50);
-    final printerId = widget.printer.id;
-    final printerName = widget.printer.name;
-    return all
-        .where(
-          (j) =>
-              j.printerId == printerId ||
-              (printerName.isNotEmpty && j.printerName == printerName),
-        )
-        .toList(growable: false);
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final muted = Theme.of(context).textTheme.bodySmall?.copyWith(
-      color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
-    );
-    return FutureBuilder<List<PrintJobOut>>(
-      future: _future,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Padding(
+    final muted = hText(context, 14, color: context.glass.inkMuted);
+    final key = printerJobsKey(printer);
+    return ref
+        .watch(printerJobsProvider(key))
+        .when(
+          skipError: true,
+          loading: () => const Padding(
             padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
             child: LinearProgressIndicator(),
-          );
-        }
-        if (snapshot.hasError) {
-          return Row(
+          ),
+          error: (_, _) => Row(
             children: [
               Expanded(
                 child: Text(l10n.printingPrinterAutoJobsError, style: muted),
               ),
               TextButton(
-                onPressed: () => setState(() => _future = _loadJobs()),
+                onPressed: () => ref.invalidate(printerJobsProvider(key)),
                 child: Text(l10n.retry),
               ),
             ],
-          );
-        }
-        final jobs = snapshot.data ?? const <PrintJobOut>[];
-        if (jobs.isEmpty) {
-          return Text(l10n.printingPrinterAutoJobsEmpty, style: muted);
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: jobs.take(8).map(_JobTile.new).toList(),
+          ),
+          data: (jobs) => jobs.isEmpty
+              ? Text(l10n.printingPrinterAutoJobsEmpty, style: muted)
+              : GlassList(children: jobs.take(8).map(_JobTile.new).toList()),
         );
-      },
-    );
   }
 }
 
@@ -109,7 +87,7 @@ class _JobTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
     final printedAt = job.printedAt != null
@@ -125,37 +103,15 @@ class _JobTile extends StatelessWidget {
       'in_progress' => l10n.printingJobStatusInProgress,
       _ => job.status,
     };
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-      child: Row(
-        children: [
-          Icon(
-            job.source == 'moonraker' ? Icons.auto_awesome : Icons.history,
-            size: 18,
-            color: job.source == 'moonraker' ? colors.accent : colors.inkMuted,
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  job.name.isEmpty ? l10n.printingJobUntitled : job.name,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Text(
-                  '$printedAt · $weight g · $status',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-                ),
-              ],
-            ),
-          ),
-        ],
+    final auto = job.source == 'moonraker';
+    return HRow(
+      leading: Icon(
+        auto ? Icons.auto_awesome : Icons.history,
+        size: 22,
+        color: auto ? g.accent : g.inkMuted,
       ),
+      title: Text(job.name.isEmpty ? l10n.printingJobUntitled : job.name),
+      subtitle: Text('$printedAt · $weight g · $status'),
     );
   }
 }

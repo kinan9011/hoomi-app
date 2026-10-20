@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../models/wardrobe_core_models.dart';
 import '../wardrobe_item_format.dart';
@@ -71,21 +72,16 @@ class WardrobeStatusTimelineSection extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (currentStatus != null)
-                Chip(
-                  avatar: Icon(
-                    Icons.radio_button_checked,
-                    size: 16,
-                    color: colors.accent,
-                  ),
-                  label: Text(
-                    wardrobeLifecycleStatusLabel(l10n, currentStatus),
-                  ),
+                HPill(
+                  icon: Icons.radio_button_checked_rounded,
+                  label: wardrobeLifecycleStatusLabel(l10n, currentStatus),
                 ),
               if (canChange)
-                TextButton.icon(
+                HButton.ghost(
+                  small: true,
                   onPressed: () => _openChangeStatusDialog(context),
-                  icon: const Icon(Icons.sync_alt_outlined),
-                  label: Text(l10n.wardrobeDetailChangeStatusAction),
+                  icon: Icons.sync_alt_rounded,
+                  label: l10n.wardrobeDetailChangeStatusAction,
                 ),
             ],
           ),

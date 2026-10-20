@@ -17,6 +17,7 @@ import '../../../../../core/api/server_config_provider.dart';
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../../core/widgets/image_viewer/image_viewer_entry.dart';
 import '../../../../../core/widgets/image_viewer/viewer_image.dart';
@@ -39,6 +40,100 @@ DioMediaType _mediaTypeFor(String filename) {
 }
 
 enum _PhotoAction { setCover, settings, saveCutout, discardCutout, delete }
+
+Future<ImageSource?> _chooseWardrobePhotoSource(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
+  return showModalBottomSheet<ImageSource>(
+    context: context,
+    constraints: const BoxConstraints(maxWidth: 560),
+    builder: (sheetContext) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            leading: const Icon(Icons.camera_alt_outlined),
+            title: Text(l10n.wardrobeDetailPhotoSourceCamera),
+            onTap: () => Navigator.pop(sheetContext, ImageSource.camera),
+          ),
+          ListTile(
+            leading: const Icon(Icons.photo_library_outlined),
+            title: Text(l10n.wardrobeDetailPhotoSourceGallery),
+            onTap: () => Navigator.pop(sheetContext, ImageSource.gallery),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Future<MultipartFile?> _pickWardrobePhotoFile(BuildContext context) async {
+  final source = await _chooseWardrobePhotoSource(context);
+  if (source == null || !context.mounted) return null;
+  final file = await ImagePicker().pickImage(
+    source: source,
+    imageQuality: 85,
+    maxWidth: 2400,
+  );
+  if (file == null || !context.mounted) return null;
+  final bytes = await file.readAsBytes();
+  return MultipartFile.fromBytes(
+    bytes,
+    filename: file.name,
+    contentType: _mediaTypeFor(file.name),
+  );
+}
+
+/// Add-photo flow (camera/gallery sheet, picker, upload, snackbar), shared by
+/// the photo section and the detail hero's "Add photo" pill. The first photo
+/// becomes the cover. [onUploading] is true once a file is picked and false
+/// when the upload ends.
+Future<void> addWardrobePhoto(
+  BuildContext context,
+  WidgetRef ref, {
+  required String itemId,
+  required bool isFirst,
+  ValueChanged<bool>? onUploading,
+}) async {
+  final l10n = AppLocalizations.of(context)!;
+  final provider = wardrobeItemDetailControllerProvider(itemId);
+  void snack(String message) {
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  var started = false;
+  try {
+    final file = await _pickWardrobePhotoFile(context);
+    if (file == null || !context.mounted) return;
+    started = true;
+    onUploading?.call(true);
+    final ok = await ref
+        .read(provider.notifier)
+        .uploadPhoto(
+          FormData.fromMap({
+            'file': file,
+            'photo_type': isFirst ? 'front' : 'detail',
+            if (isFirst) 'is_cover': 'true',
+          }),
+        );
+    if (ok) {
+      snack(l10n.wardrobeDetailPhotoUploadSuccess);
+    } else {
+      final error = ref.read(provider).photoError;
+      snack(
+        error == null
+            ? l10n.wardrobeDetailPhotoUploadError
+            : userErrorMessage(error, l10n.wardrobeDetailPhotoUploadError),
+      );
+    }
+  } catch (_) {
+    snack(l10n.wardrobeDetailPhotoUploadError);
+  } finally {
+    if (started) onUploading?.call(false);
+  }
+}
 
 class WardrobePhotoSection extends ConsumerStatefulWidget {
   const WardrobePhotoSection({
@@ -77,78 +172,20 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Future<ImageSource?> _chooseSource() {
-    final l10n = AppLocalizations.of(context)!;
-    return showModalBottomSheet<ImageSource>(
-      context: context,
-      constraints: const BoxConstraints(maxWidth: 560),
-      builder: (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.camera_alt_outlined),
-              title: Text(l10n.wardrobeDetailPhotoSourceCamera),
-              onTap: () => Navigator.pop(sheetContext, ImageSource.camera),
-            ),
-            ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
-              title: Text(l10n.wardrobeDetailPhotoSourceGallery),
-              onTap: () => Navigator.pop(sheetContext, ImageSource.gallery),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Future<MultipartFile?> _pickFile() async {
-    final source = await _chooseSource();
-    if (source == null || !mounted) return null;
-    final file = await ImagePicker().pickImage(
-      source: source,
-      imageQuality: 85,
-      maxWidth: 2400,
-    );
-    if (file == null || !mounted) return null;
-    final bytes = await file.readAsBytes();
-    return MultipartFile.fromBytes(
-      bytes,
-      filename: file.name,
-      contentType: _mediaTypeFor(file.name),
-    );
-  }
-
-  Future<void> _upload() async {
-    final l10n = AppLocalizations.of(context)!;
-    try {
-      final file = await _pickFile();
-      if (file == null || !mounted) return;
-      setState(() => _busy = true);
-      final isFirst = widget.photos.isEmpty;
-      final ok = await _controller.uploadPhoto(
-        FormData.fromMap({
-          'file': file,
-          'photo_type': isFirst ? 'front' : 'detail',
-          if (isFirst) 'is_cover': 'true',
-        }),
-      );
-      _snack(
-        ok
-            ? l10n.wardrobeDetailPhotoUploadSuccess
-            : _errorText(l10n.wardrobeDetailPhotoUploadError),
-      );
-    } catch (_) {
-      _snack(l10n.wardrobeDetailPhotoUploadError);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
+  Future<void> _upload() => addWardrobePhoto(
+    context,
+    ref,
+    itemId: widget.itemId,
+    isFirst: widget.photos.isEmpty,
+    onUploading: (busy) {
+      if (mounted) setState(() => _busy = busy);
+    },
+  );
 
   Future<void> _saveCutout(WardrobePhoto photo) async {
     final l10n = AppLocalizations.of(context)!;
     try {
-      final file = await _pickFile();
+      final file = await _pickWardrobePhotoFile(context);
       if (file == null || !mounted) return;
       setState(() => _busy = true);
       final ok = await _controller.saveCutout(
@@ -377,15 +414,12 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
           const SizedBox(height: HoomiSpacing.sm),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton.icon(
-              onPressed: _busy ? null : _upload,
-              icon: _busy
-                  ? const SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.add_a_photo_outlined),
-              label: Text(l10n.wardrobeDetailPhotosAddAction),
+            child: HButton.tonal(
+              small: true,
+              loading: _busy,
+              onPressed: _upload,
+              icon: Icons.add_a_photo_outlined,
+              label: l10n.wardrobeDetailPhotosAddAction,
             ),
           ),
         ],

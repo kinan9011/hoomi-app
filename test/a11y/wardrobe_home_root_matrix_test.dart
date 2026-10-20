@@ -6,11 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_dashboard_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_items_controller.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_looks_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_mutation_status.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_capabilities_provider.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_planning_repository.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_transfer_repository.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
+import 'package:hoomi_app/features/wardrobe/ui/home/wardrobe_home_today.dart';
 import 'package:hoomi_app/features/wardrobe/ui/wardrobe_home_screen.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:share_plus_platform_interface/share_plus_platform_interface.dart';
@@ -105,6 +108,25 @@ class _ScreenDashboardController extends WardrobeDashboardController {
   Future<void> retry() async {}
 }
 
+/// Wave 10: the "{m} outfits" count and Outfits segment read the looks list.
+class _ScreenLooksController extends WardrobeLooksController {
+  _ScreenLooksController()
+    : super(
+        repository: WardrobePlanningRepository(Dio()),
+        cancelToken: CancelToken(),
+      ) {
+    state = const WardrobeLooksState.initial().copyWith(
+      status: WardrobeLooksListStatus.empty,
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
 const _blazer = WardrobeItem(
   id: 'item-1',
   groupId: 'g',
@@ -166,6 +188,21 @@ void main() {
         ),
       ),
     ),
+    wardrobeLooksControllerProvider.overrideWith(
+      (ref) => _ScreenLooksController(),
+    ),
+    // Today's outfit card with one piece (Wave 10).
+    wardrobeHomeTodayProvider.overrideWith(
+      (ref) async => const WardrobeTodayResponse(
+        items: [
+          WardrobeTodayItem(
+            profileId: 'p1',
+            itemId: 'item-1',
+            name: 'Navy blazer',
+          ),
+        ],
+      ),
+    ),
     wardrobeCapabilitiesProvider.overrideWithValue(_capabilities),
     wardrobeItemsRepositoryProvider.overrideWithValue(
       _FakeWardrobeItemsRepository(),
@@ -197,7 +234,7 @@ void main() {
         locale: kMatrixLocaleEn,
       );
 
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(kHoomiTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     },
   );

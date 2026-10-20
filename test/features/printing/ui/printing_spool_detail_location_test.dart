@@ -181,7 +181,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Tap the location cell (it's a button with a key).
+      // Tap the location cell (it's a button with a key). The details sit
+      // below the redesigned hero, so scroll to them first.
+      await tester.ensureVisible(
+        find.byKey(const Key('spoolDetailLocationCell')),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('spoolDetailLocationCell')));
       await tester.pumpAndSettle();
 

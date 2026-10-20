@@ -1,24 +1,40 @@
-// Wardrobe item detail screen. Sections: attributes, purchase, location,
-// photos, timeline/status, wear/cost-per-wear, care, lending, rules,
-// resale and duplicate check. Every mutation is owner-gated by
+// Wardrobe item detail (`ClothDetail`, `hoomi-details2.jsx:13-38`): tall
+// photo hero with "Add photo", name with "{brand} · Size {s}" and category /
+// clean-state pills, "I'm wearing this today", quick actions (Lend out /
+// Wash / Give away), Details facts (worn, last worn, bought, cost per wear),
+// then every existing section as a glass card: attributes, purchase, photos,
+// location, timeline/status, wear, care, lending, rules, resale and the
+// duplicate check. Every mutation is owner-gated by
 // `wardrobeCapabilitiesProvider`; the backend's own 403 remains the final
 // authority regardless of what this screen shows.
+//
+// Not built (D8): the design's "Outfit" quick action (no flow starts a look
+// from one item — a look needs a name from the looks form) and "In these
+// outfits" (`GET /looks` rows carry no items; see wardrobe_looks_controller).
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
+import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
 import '../../../locations/data/locations_repository.dart';
 import '../../../locations/models/location_models.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_dashboard_controller.dart';
 import '../../controllers/wardrobe_item_detail_controller.dart';
 import '../../controllers/wardrobe_items_controller.dart';
@@ -27,6 +43,7 @@ import '../../controllers/wardrobe_mutation_status.dart';
 import '../../controllers/wardrobe_unknown_locations_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_core_models.dart';
+import '../home/wardrobe_home_today.dart';
 import '../resale/widgets/wardrobe_resale_section.dart';
 import 'wardrobe_item_format.dart';
 import 'widgets/wardrobe_care_section.dart';
@@ -61,6 +78,19 @@ void refreshWardrobeListSources(WidgetRef ref) {
   ref.invalidate(wardrobeDashboardControllerProvider);
   ref.invalidate(wardrobeUnknownLocationCountProvider);
 }
+
+/// After a wear: the lists plus the Wardrobe home's Today card, which a
+/// deep-linked detail (not opened from the home) would otherwise leave stale.
+void _refreshAfterWear(WidgetRef ref) {
+  refreshWardrobeListSources(ref);
+  ref.invalidate(wardrobeHomeTodayProvider);
+}
+
+/// Statuses the clean-state pill reads as "needs washing".
+const _kNeedsWashStatuses = {'in_laundry'};
+
+/// Statuses the clean-state pill reads as "clean" (an item in normal use).
+const _kCleanStatuses = {'owned', 'in_use'};
 
 class WardrobeItemDetailScreen extends ConsumerWidget {
   const WardrobeItemDetailScreen({super.key, required this.itemId});
@@ -138,138 +168,296 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
     final item = state.item;
 
     if (item == null) {
+      final Widget body;
       if (state.status == WardrobeItemDetailStatus.notFound) {
-        return Scaffold(
-          appBar: AppBar(),
-          body: EmptyStateView(
-            icon: Icons.search_off_outlined,
-            title: l10n.wardrobeDetailNotFoundTitle,
-            subtitle: l10n.wardrobeDetailNotFoundBody,
-            action: FilledButton(
-              onPressed: () => _leave(context),
-              child: Text(l10n.wardrobeDetailGoBack),
-            ),
-          ),
+        body = EmptyStateView(
+          icon: Icons.search_off_outlined,
+          title: l10n.wardrobeDetailNotFoundTitle,
+          subtitle: l10n.wardrobeDetailNotFoundBody,
+          actionLabel: l10n.wardrobeDetailGoBack,
+          onAction: () => _leave(context),
         );
-      }
-      if (state.status == WardrobeItemDetailStatus.forbidden) {
-        return Scaffold(
-          appBar: AppBar(),
-          body: EmptyStateView(
-            icon: Icons.lock_outline,
-            title: l10n.wardrobeDetailForbiddenTitle,
-            subtitle: l10n.wardrobeDetailForbiddenBody,
-            action: FilledButton(
-              onPressed: () => _leave(context),
-              child: Text(l10n.wardrobeDetailGoBack),
-            ),
-          ),
+      } else if (state.status == WardrobeItemDetailStatus.forbidden) {
+        body = EmptyStateView(
+          icon: Icons.lock_outline,
+          title: l10n.wardrobeDetailForbiddenTitle,
+          subtitle: l10n.wardrobeDetailForbiddenBody,
+          actionLabel: l10n.wardrobeDetailGoBack,
+          onAction: () => _leave(context),
         );
-      }
-      if (state.status == WardrobeItemDetailStatus.failure) {
-        return Scaffold(
-          appBar: AppBar(),
-          body: ErrorView(
-            message: l10n.wardrobeDetailErrorTitle,
-            retryLabel: l10n.retry,
-            onRetry: controller.retry,
-          ),
+      } else if (state.status == WardrobeItemDetailStatus.failure) {
+        body = ErrorView(
+          message: l10n.wardrobeDetailErrorTitle,
+          retryLabel: l10n.retry,
+          onRetry: controller.retry,
+        );
+      } else {
+        body = LoadingView(
+          message: l10n.wardrobeDetailLoading,
+          semanticsLabel: l10n.wardrobeDetailLoading,
         );
       }
       return Scaffold(
-        appBar: AppBar(),
-        body: LoadingView(
-          message: l10n.wardrobeDetailLoading,
-          semanticsLabel: l10n.wardrobeDetailLoading,
+        backgroundColor: Colors.transparent,
+        body: Column(
+          children: [
+            const GlassTopBar(leading: TopBarLeading.back, actions: []),
+            Expanded(child: SafeArea(top: false, child: body)),
+          ],
         ),
       );
     }
 
     final canManage = capabilities.canManageItems;
+    final canManageLifecycle = capabilities.canManageLifecycle;
     final deleting = state.deleteStatus == WardrobeMutationStatus.submitting;
+    final busy =
+        state.wearStatus == WardrobeMutationStatus.submitting ||
+        state.moveStatus == WardrobeMutationStatus.submitting ||
+        state.statusChangeStatus == WardrobeMutationStatus.submitting;
+    final validNext = state.timeline?.validNextStatuses ?? const <String>[];
+    final inLaundry =
+        state.location?.pseudoLocation == 'laundry_basket' ||
+        _kNeedsWashStatuses.contains(state.timeline?.currentStatus);
+    final inUse =
+        state.timeline == null ||
+        _kCleanStatuses.contains(state.timeline!.currentStatus);
+
+    final actions = <HAction>[
+      if (canManageLifecycle && lifecycleState.activeLending == null)
+        HAction(
+          label: l10n.wardrobeLendOutAction,
+          icon: Icons.handshake_rounded,
+          onTap: () =>
+              showWardrobeLendOutFlow(context, lifecycleController.lendOut),
+        ),
+      // Only an item in normal use (or of unknown status) can go in the
+      // wash: not one that is lent, sold, donated, at the tailor…
+      if (canManage && !inLaundry && inUse)
+        HAction(
+          label: l10n.wardrobeDetailWashAction,
+          icon: Icons.local_laundry_service_rounded,
+          onTap: () => _wash(context, ref, controller),
+        ),
+      if (canManage && validNext.contains('donated'))
+        HAction(
+          label: l10n.wardrobeDetailGiveAwayAction,
+          icon: Icons.volunteer_activism_rounded,
+          onTap: () => _giveAway(context, ref, controller),
+        ),
+    ];
+
+    final hero = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _ItemHero(
+          itemId: itemId,
+          name: item.name,
+          color: item.attributes.primaryColor,
+          photos: state.photos,
+          canManage: canManage,
+        ),
+        HeroTitle(
+          title: item.name,
+          subtitle: _heroSubtitle(l10n, item),
+          chips: [
+            HPill(
+              icon: Icons.checkroom_rounded,
+              label: _categoryLabel(l10n, item.attributes),
+            ),
+            if (inLaundry)
+              HPill(
+                tone: HTone.warn,
+                icon: Icons.local_laundry_service_rounded,
+                label: l10n.wardrobeDetailNeedsWashState,
+              )
+            else if (inUse)
+              HPill(
+                tone: HTone.ok,
+                icon: Icons.local_laundry_service_rounded,
+                label: l10n.wardrobeDetailCleanState,
+              ),
+          ],
+        ),
+        // Logging a wear is owner-only server-side (wear.md).
+        if (canManage)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: HButton(
+              full: true,
+              icon: Icons.check_rounded,
+              label: l10n.wardrobeDetailWearingToday,
+              loading: state.wearStatus == WardrobeMutationStatus.submitting,
+              onPressed: () => _wearToday(context, ref, controller),
+            ),
+          ),
+        if (actions.isNotEmpty) _ActionRows(actions: actions, busy: busy),
+      ],
+    );
+
+    final body = <Widget>[
+      SecTitle(title: l10n.wardrobeDetailFactsSection),
+      _ItemFacts(item: item, row: state.costPerWearRow),
+      const SizedBox(height: HoomiSpacing.md),
+      for (final section in _sections(
+        context: context,
+        ref: ref,
+        state: state,
+        item: item,
+        controller: controller,
+        lifecycleState: lifecycleState,
+        lifecycleController: lifecycleController,
+        canManage: canManage,
+        canManageLifecycle: canManageLifecycle,
+      )) ...[
+        Semantics(container: true, child: section),
+        const SizedBox(height: HoomiSpacing.md),
+      ],
+    ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: canManage
-            ? [
-                IconButton(
-                  tooltip: l10n.wardrobeDetailEditTooltip,
-                  icon: const Icon(Icons.edit_outlined),
-                  onPressed: deleting
-                      ? null
-                      : () async {
-                          await context.push(
-                            Routes.wardrobeItemEdit_(id: itemId),
-                          );
-                          if (context.mounted) controller.refresh();
-                        },
-                ),
-                IconButton(
-                  tooltip: l10n.wardrobeDetailDeleteTooltip,
-                  icon: Icon(
-                    Icons.delete_outline,
-                    color: deleting
-                        ? null
-                        : Theme.of(context).extension<HoomiColors>()!.danger,
-                  ),
-                  onPressed: deleting
-                      ? null
-                      : () => _confirmDelete(context, controller),
-                ),
-              ]
-            : null,
-        bottom: (state.isRefreshing || deleting)
-            ? const PreferredSize(
-                preferredSize: Size.fromHeight(2),
-                child: LinearProgressIndicator(minHeight: 2),
-              )
-            : null,
-      ),
-      body: RefreshIndicator(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        bottomBar: false,
         onRefresh: controller.refresh,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final sections = _sections(
-              context: context,
-              ref: ref,
-              state: state,
-              item: item,
-              controller: controller,
-              lifecycleState: lifecycleState,
-              lifecycleController: lifecycleController,
-              canManage: canManage,
-              canManageLifecycle: capabilities.canManageLifecycle,
-            );
-            final wide = constraints.maxWidth >= 900;
-            return SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                HoomiSpacing.md,
-                HoomiSpacing.md,
-                HoomiSpacing.xl,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1200),
-                  child: wide
-                      ? _TwoColumn(sections: sections)
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (final section in sections) ...[
-                              section,
-                              const SizedBox(height: HoomiSpacing.md),
-                            ],
-                          ],
-                        ),
-                ),
-              ),
-            );
-          },
+        top: GlassTopBar(
+          leading: TopBarLeading.back,
+          actions: canManage
+              ? [
+                  HIconButton(
+                    label: l10n.wardrobeDetailEditTooltip,
+                    icon: Icons.edit_outlined,
+                    onPressed: deleting
+                        ? null
+                        : () async {
+                            await context.push(
+                              Routes.wardrobeItemEdit_(id: itemId),
+                            );
+                            if (context.mounted) controller.refresh();
+                          },
+                  ),
+                  HIconButton(
+                    label: l10n.wardrobeDetailDeleteTooltip,
+                    icon: Icons.delete_outline,
+                    onPressed: deleting
+                        ? null
+                        : () => _confirmDelete(context, controller),
+                  ),
+                ]
+              : const [],
         ),
+        children: [
+          if (state.isRefreshing || deleting)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: LinearProgressIndicator(minHeight: 2),
+            ),
+          DetailLayout(
+            hero: Semantics(container: true, child: hero),
+            body: body,
+          ),
+        ],
       ),
+    );
+  }
+
+  /// Design "{brand} · Size {s}"; either half may be missing.
+  static String? _heroSubtitle(AppLocalizations l10n, WardrobeItem item) {
+    final brand = item.brand?.trim() ?? '';
+    final size = item.attributes.sizeLabel?.trim() ?? '';
+    final parts = [
+      if (brand.isNotEmpty) brand,
+      if (size.isNotEmpty) l10n.wardrobeDetailSizeValue(size),
+    ];
+    return parts.isEmpty ? null : parts.join(' · ');
+  }
+
+  /// The category (with its "other" text), else the item type.
+  static String _categoryLabel(
+    AppLocalizations l10n,
+    WardrobeItemAttributes attrs,
+  ) {
+    final category = attrs.category;
+    if (category == null) return wardrobeTypeLabel(l10n, attrs.wardrobeType);
+    final label = wardrobeCategoryLabel(l10n, category);
+    final other = attrs.categoryOther?.trim() ?? '';
+    return category == 'other' && other.isNotEmpty ? '$label: $other' : label;
+  }
+
+  Future<void> _wearToday(
+    BuildContext context,
+    WidgetRef ref,
+    WardrobeItemDetailController controller,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await controller.logWear(const WardrobeWearRequest());
+    if (ok) _refreshAfterWear(ref);
+    if (!context.mounted) return;
+    final idempotent =
+        ref
+            .read(wardrobeItemDetailControllerProvider(itemId))
+            .lastWearResult
+            ?.idempotent ??
+        false;
+    showHToast(
+      context,
+      !ok
+          ? l10n.wardrobeDetailWearLogError
+          : idempotent
+          ? l10n.wardrobeDetailWearLogIdempotent
+          : l10n.wardrobeDetailWearLogSuccess,
+      icon: ok ? Icons.check_circle_rounded : Icons.error_rounded,
+    );
+  }
+
+  /// Design "Wash": the existing move to the laundry basket (which also
+  /// sets the `in_laundry` status server-side).
+  Future<void> _wash(
+    BuildContext context,
+    WidgetRef ref,
+    WardrobeItemDetailController controller,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await controller.move(
+      const WardrobeMoveRequest(pseudoLocation: 'laundry_basket'),
+    );
+    if (ok) {
+      refreshWardrobeListSources(ref);
+      // The move changes the status server-side: reload the timeline.
+      controller.refresh();
+    }
+    if (!context.mounted) return;
+    showHToast(
+      context,
+      ok ? l10n.wardrobeDetailMovedToLaundry : l10n.wardrobeDetailMoveError,
+      icon: ok ? Icons.local_laundry_service_rounded : Icons.error_rounded,
+    );
+  }
+
+  /// Design "Give away": the existing status change to `donated`, offered
+  /// only when the backend lists it as a valid next status.
+  Future<void> _giveAway(
+    BuildContext context,
+    WidgetRef ref,
+    WardrobeItemDetailController controller,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.volunteer_activism_rounded,
+      title: l10n.wardrobeDetailGiveAwayTitle,
+      description: l10n.wardrobeDetailGiveAwayBody,
+      destructiveLabel: l10n.wardrobeDetailGiveAwayAction,
+      keepLabel: l10n.cancel,
+    );
+    if (!confirmed || !context.mounted) return;
+    final ok = await controller.changeStatus('donated');
+    if (ok) refreshWardrobeListSources(ref);
+    if (!context.mounted) return;
+    showHToast(
+      context,
+      ok ? l10n.wardrobeDetailGaveAway : l10n.wardrobeDetailStatusChangeError,
+      icon: ok ? Icons.volunteer_activism_rounded : Icons.error_rounded,
     );
   }
 
@@ -326,11 +514,10 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
         title: l10n.wardrobeDetailWearSection,
         child: WardrobeWearSection(
           todayWornCount: state.todayWornCount,
-          costPerWearRow: state.costPerWearRow,
           canManage: canManage,
           onLogWear: (request) async {
             final ok = await controller.logWear(request);
-            if (ok) refreshWardrobeListSources(ref);
+            if (ok) _refreshAfterWear(ref);
             return ok;
           },
         ),
@@ -448,40 +635,207 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
   }
 }
 
-/// Desktop/tablet layout: two independent columns (alternating sections)
-/// so tall sections don't leave large gaps beside short ones.
-class _TwoColumn extends StatelessWidget {
-  const _TwoColumn({required this.sections});
+/// Design 260 px photo hero: the cover photo (private ones only for
+/// owners), else the item's colour swatch, with the "Add photo" pill for
+/// owners (the photo section's upload flow).
+class _ItemHero extends ConsumerStatefulWidget {
+  const _ItemHero({
+    required this.itemId,
+    required this.name,
+    required this.color,
+    required this.photos,
+    required this.canManage,
+  });
 
-  final List<Widget> sections;
+  final String itemId;
+  final String name;
+  final String? color;
+  final List<WardrobePhoto> photos;
+  final bool canManage;
+
+  @override
+  ConsumerState<_ItemHero> createState() => _ItemHeroState();
+}
+
+class _ItemHeroState extends ConsumerState<_ItemHero> {
+  /// True while an "Add photo" upload runs: the pill is disabled so a double
+  /// tap can't start a second upload.
+  bool _uploading = false;
 
   @override
   Widget build(BuildContext context) {
-    final left = <Widget>[];
-    final right = <Widget>[];
-    for (var i = 0; i < sections.length; i++) {
-      (i.isEven ? left : right).addAll([
-        sections[i],
-        const SizedBox(height: HoomiSpacing.md),
-      ]);
+    final l10n = AppLocalizations.of(context)!;
+    final itemId = widget.itemId;
+    final photos = widget.photos;
+    final canManage = widget.canManage;
+    final visible = [
+      for (final photo in photos)
+        if (!photo.private || canManage) photo,
+    ];
+    final cover = visible.isEmpty
+        ? null
+        : visible.firstWhere((p) => p.isCover, orElse: () => visible.first);
+    final swatch = WardrobeClothSwatch(
+      height: 260,
+      color: widget.color,
+      radius: 0,
+    );
+    return Semantics(
+      container: true,
+      image: true,
+      label: widget.name,
+      child: HeroBox(
+        hue: HoomiModule.wardrobe.hue,
+        height: 260,
+        photoLabel: canManage ? l10n.wardrobeDetailPhotosAddAction : null,
+        onPhoto: canManage && !_uploading
+            ? () => addWardrobePhoto(
+                context,
+                ref,
+                itemId: itemId,
+                isFirst: photos.isEmpty,
+                onUploading: (busy) {
+                  if (mounted) setState(() => _uploading = busy);
+                },
+              )
+            : null,
+        child: cover == null
+            ? swatch
+            : HoomiNetworkImage(
+                url: wardrobePhotoUrl(
+                  ref.watch(currentBaseUrlProvider),
+                  itemId,
+                  cover,
+                ),
+                thumbWidth: 800,
+                errorWidget: swatch,
+              ),
+      ),
+    );
+  }
+}
+
+/// Design Details facts: Worn, Last worn (cost-per-wear row), Bought
+/// (purchase date) and Cost per wear (server-computed price / wears).
+class _ItemFacts extends StatelessWidget {
+  const _ItemFacts({required this.item, required this.row});
+
+  final WardrobeItem item;
+  final WardrobeCostPerWearRow? row;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
+    final row = this.row;
+    final bought = item.purchase?.purchaseDate;
+    final lastWorn = row?.lastWorn;
+    final facts = [
+      HFact(
+        label: l10n.wardrobeDetailFactWorn,
+        value: row == null
+            ? null
+            : l10n.wardrobeDetailFactWornTimes(row.timesWorn),
+        icon: Icons.repeat_rounded,
+      ),
+      HFact(
+        label: l10n.wardrobeDetailFactLastWorn,
+        value: lastWorn == null
+            ? null
+            : DateFormat.yMMMd(locale).format(lastWorn.toLocal()),
+        icon: Icons.event_rounded,
+      ),
+      HFact(
+        label: l10n.wardrobeDetailFactBought,
+        value: bought == null ? null : DateFormat.yMMM(locale).format(bought),
+        icon: Icons.shopping_bag_rounded,
+      ),
+      HFact(
+        label: l10n.wardrobeDetailCostPerWearSection,
+        value:
+            formatWardrobeMoney(row?.costPerWearMinor, row?.currency, locale) ??
+            l10n.wardrobeDetailCostPerWearUnavailable,
+        icon: Icons.sell_rounded,
+      ),
+    ];
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if ((constraints.maxWidth - 10) / 2 >= 120 * scale) {
+          return HFacts(facts: facts);
+        }
+        // One full-width row per fact when two columns would squeeze them.
+        final g = context.glass;
+        return GlassCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+          child: Column(
+            children: [
+              for (final (i, fact) in facts.indexed)
+                HRow(
+                  divider: i > 0,
+                  leading: Icon(fact.icon, color: g.inkSoft),
+                  title: Text(fact.label),
+                  subtitle: Text(fact.value ?? '—'),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// [HActions] in rows that fit: as many per row as the widest single word of
+/// the labels allows, so a label wraps between words but never inside one.
+/// [busy] dims and locks them while a quick action runs.
+class _ActionRows extends StatelessWidget {
+  const _ActionRows({required this.actions, required this.busy});
+
+  final List<HAction> actions;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = hText(context, 13, weight: FontWeight.w700);
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    var widest = 54.0; // the round icon
+    for (final action in actions) {
+      for (final word in action.label.split(RegExp(r'\s+'))) {
+        final painter = TextPainter(
+          text: TextSpan(text: word, style: style),
+          textDirection: direction,
+          textScaler: scaler,
+          maxLines: 1,
+        )..layout();
+        widest = math.max(widest, painter.width);
+        painter.dispose();
+      }
     }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: left,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // HActions puts 6 px between its Expanded slots.
+        final fit = ((constraints.maxWidth + 6) / (widest + 6)).floor();
+        final perRow = math.max(1, math.min(fit, actions.length));
+        return IgnorePointer(
+          ignoring: busy,
+          child: Opacity(
+            opacity: busy ? 0.45 : 1,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < actions.length; i += perRow)
+                  HActions(
+                    actions: actions.sublist(
+                      i,
+                      math.min(i + perRow, actions.length),
+                    ),
+                  ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(width: HoomiSpacing.md),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: right,
-          ),
-        ),
-      ],
+        );
+      },
     );
   }
 }
@@ -510,15 +864,7 @@ class _AttributesSection extends StatelessWidget {
       // Read-only: the host item's manufacturer, set by import (WR57).
       if (item.brand?.trim().isNotEmpty ?? false)
         (l10n.wardrobeImportFieldBrand, item.brand!.trim()),
-      if (attrs.category != null)
-        (
-          l10n.wardrobeFormCategoryLabel,
-          withOther(
-            wardrobeCategoryLabel(l10n, attrs.category!),
-            attrs.category!,
-            attrs.categoryOther,
-          ),
-        ),
+      // The category is the hero's first pill.
       if (attrs.primaryColor != null)
         (
           l10n.wardrobeFormPrimaryColorLabel,
@@ -766,14 +1112,13 @@ class _LocationSection extends ConsumerWidget {
           ],
         ),
         if (canManage)
-          OutlinedButton.icon(
+          HButton.tonal(
+            small: true,
             onPressed: onMove,
-            icon: const Icon(Icons.place_outlined, size: 18),
-            label: Text(
-              placed
-                  ? l10n.wardrobeDetailLocationMoveAction
-                  : l10n.wardrobeDetailLocationPlaceAction,
-            ),
+            icon: Icons.place_outlined,
+            label: placed
+                ? l10n.wardrobeDetailLocationMoveAction
+                : l10n.wardrobeDetailLocationPlaceAction,
           ),
       ],
     );

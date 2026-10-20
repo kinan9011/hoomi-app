@@ -21,15 +21,18 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/routing/app_router.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_item_detail_controller.dart';
 import '../../controllers/wardrobe_items_controller.dart';
 import '../../models/wardrobe_core_models.dart';
+import '../widgets/wardrobe_form_top_bar.dart';
 import 'wardrobe_item_detail_screen.dart' show refreshWardrobeListSources;
 import 'wardrobe_item_format.dart';
 
@@ -232,7 +235,8 @@ class _WardrobeItemFormScreenState
           _ => const LoadingView(),
         };
         return Scaffold(
-          appBar: AppBar(title: Text(l10n.wardrobeEditItemTitle)),
+          backgroundColor: Colors.transparent,
+          appBar: WardrobeFormTopBar(title: l10n.wardrobeEditItemTitle),
           body: body,
         );
       }
@@ -249,12 +253,13 @@ class _WardrobeItemFormScreenState
         if (context.mounted) Navigator.of(context).pop();
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            widget.isEditMode
-                ? l10n.wardrobeEditItemTitle
-                : l10n.wardrobeCreateTitle,
-          ),
+        backgroundColor: Colors.transparent,
+        appBar: WardrobeFormTopBar(
+          title: widget.isEditMode
+              ? l10n.wardrobeEditItemTitle
+              : l10n.wardrobeCreateTitle,
+          showSave: true,
+          onSave: _submitting ? null : _submit,
         ),
         body: Form(
           key: _formKey,
@@ -641,18 +646,20 @@ class _WardrobeItemFormScreenState
           if (_removePurchase)
             Text(
               l10n.wardrobeFormPurchaseRemovedNote,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+              style: hText(context, 13, color: context.glass.inkSoft),
             )
           else
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: const ValueKey('wardrobeFormRemovePurchase'),
-                icon: const Icon(Icons.delete_outline, size: 18),
-                label: Text(l10n.wardrobeFormRemovePurchase),
-                onPressed: _clearPurchaseFields,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: HButton.danger(
+                  key: const ValueKey('wardrobeFormRemovePurchase'),
+                  small: true,
+                  icon: Icons.delete_outline_rounded,
+                  label: l10n.wardrobeFormRemovePurchase,
+                  onPressed: _clearPurchaseFields,
+                ),
               ),
             ),
         ],
@@ -864,11 +871,12 @@ class _WardrobeItemFormScreenState
     FocusManager.instance.primaryFocus?.unfocus();
     final formState = _formKey.currentState;
     final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
     if (formState == null || !formState.validate()) {
-      messenger
-        ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.wardrobeFormFixErrors)));
+      showHToast(
+        context,
+        l10n.wardrobeFormFixErrors,
+        icon: Icons.error_outline_rounded,
+      );
       return;
     }
 
@@ -886,13 +894,11 @@ class _WardrobeItemFormScreenState
       if (!mounted) return;
       setState(() => _submitting = false);
       if (!ok) {
-        _handleWriteError(ref.read(provider).updateError, messenger, l10n);
+        _handleWriteError(ref.read(provider).updateError, l10n);
         return;
       }
       refreshWardrobeListSources(ref);
-      messenger
-        ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.wardrobeUpdateSuccess)));
+      showHToast(context, l10n.wardrobeUpdateSuccess);
       if (context.canPop()) {
         context.pop();
       } else {
@@ -907,24 +913,18 @@ class _WardrobeItemFormScreenState
     setState(() => _submitting = false);
     if (created == null) {
       final error = ref.read(wardrobeItemsControllerProvider).createError;
-      _handleWriteError(error, messenger, l10n);
+      _handleWriteError(error, l10n);
       return;
     }
     controller.clearCreateFeedback();
     ref.invalidate(wardrobeItemsControllerProvider);
-    messenger
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(l10n.wardrobeCreateSuccess)));
+    showHToast(context, l10n.wardrobeCreateSuccess);
     // Land on the new item so photos, location and care can be added
     // straight away.
     context.pushReplacement(Routes.wardrobeItemDetail_(id: created.id));
   }
 
-  void _handleWriteError(
-    Object? error,
-    ScaffoldMessengerState messenger,
-    AppLocalizations l10n,
-  ) {
+  void _handleWriteError(Object? error, AppLocalizations l10n) {
     final fallback = widget.isEditMode
         ? l10n.wardrobeUpdateError
         : l10n.wardrobeCreateError;
@@ -938,10 +938,6 @@ class _WardrobeItemFormScreenState
     } else {
       message = error == null ? fallback : userErrorMessage(error, fallback);
     }
-    messenger
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
-      );
+    showHToast(context, message, icon: Icons.error_outline_rounded);
   }
 }

@@ -21,13 +21,15 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/loading_view.dart';
-import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_import_controller.dart';
 import '../../data/wardrobe_spreadsheet_mapping.dart';
 import 'wardrobe_field_labels.dart';
@@ -98,12 +100,10 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
           previous?.stage != WardrobeImportStage.done) {
         final itemId = next.createdItemId;
         if (next.failedImageCount > 0) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                l10n.wardrobeImportPhotosFailed(next.failedImageCount),
-              ),
-            ),
+          showHToast(
+            context,
+            l10n.wardrobeImportPhotosFailed(next.failedImageCount),
+            icon: Icons.error_outline_rounded,
           );
         }
         if (itemId != null) {
@@ -113,47 +113,37 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
     });
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wardrobeImportTitle)),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            // Centered, at most 720 px wide on tablets/desktop.
-            final side = constraints.maxWidth > 752
-                ? (constraints.maxWidth - 720) / 2
-                : HoomiSpacing.md;
-            return Padding(
-              padding: EdgeInsets.fromLTRB(
-                side,
-                HoomiSpacing.md,
-                side,
-                HoomiSpacing.md,
-              ),
-              child: _buildBody(context, l10n, state),
-            );
-          },
-        ),
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        children: [
+          BigTitle(
+            title: l10n.wardrobeImportTitle,
+            module: HoomiModule.wardrobe,
+          ),
+          ..._buildBody(context, l10n, state),
+        ],
       ),
     );
   }
 
-  Widget _buildBody(
+  static const Widget _loading = SizedBox(height: 320, child: LoadingView());
+
+  List<Widget> _buildBody(
     BuildContext context,
     AppLocalizations l10n,
     WardrobeImportState state,
   ) {
     if (state.capabilities == null && state.error != null) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          HoomiInlineErrorBanner(
-            message: _errorMessage(state.error, l10n),
-            retryLabel: l10n.retry,
-            onRetry: () => ref
-                .read(wardrobeImportControllerProvider.notifier)
-                .loadCapabilities(),
-          ),
-        ],
-      );
+      return [
+        HoomiInlineErrorBanner(
+          message: _errorMessage(state.error, l10n),
+          retryLabel: l10n.retry,
+          onRetry: () => ref
+              .read(wardrobeImportControllerProvider.notifier)
+              .loadCapabilities(),
+        ),
+      ];
     }
 
     switch (state.stage) {
@@ -164,7 +154,7 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
       case WardrobeImportStage.staging:
       case WardrobeImportStage.done:
       case WardrobeImportStage.spreadsheetUploading:
-        return const LoadingView();
+        return [_loading];
       case WardrobeImportStage.preview:
       case WardrobeImportStage.applying:
         return _buildPreview(l10n, state);
@@ -175,11 +165,14 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
     }
   }
 
-  Widget _buildSourcePicker(AppLocalizations l10n, WardrobeImportState state) {
+  List<Widget> _buildSourcePicker(
+    AppLocalizations l10n,
+    WardrobeImportState state,
+  ) {
     final caps = state.capabilities;
-    if (caps == null || _pickingFile) {
-      return const LoadingView();
-    }
+    if (caps == null || _pickingFile) return [_loading];
+    final g = context.glass;
+    final chevron = Icon(Icons.chevron_right_rounded, color: g.inkMuted);
 
     Widget source({
       required IconData icon,
@@ -187,60 +180,56 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
       required String description,
       required VoidCallback onTap,
     }) {
-      return Card(
-        margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-        clipBehavior: Clip.antiAlias,
-        child: ListTile(
-          leading: Icon(icon),
-          title: Text(title),
-          subtitle: Text(description),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: onTap,
-        ),
+      return HRow(
+        leading: ModIcon(hue: HoomiModule.wardrobe.hue, icon: icon, size: 40),
+        title: Text(title),
+        subtitle: Text(description),
+        trailing: chevron,
+        onTap: onTap,
       );
     }
 
-    final sources = <Widget>[
-      if (caps.paste)
-        source(
-          icon: Icons.content_paste_outlined,
-          title: l10n.wardrobeImportSourcePaste,
-          description: l10n.wardrobeImportSourcePasteDesc,
-          onTap: () => _selectSource(WardrobeImportSource.paste),
+    return [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(4, 0, 4, 16),
+        child: Text(
+          l10n.wardrobeImportSourcePickerHint,
+          style: hText(context, 15, color: g.inkSoft),
         ),
-      if (caps.barcode)
-        source(
-          icon: Icons.qr_code_scanner_outlined,
-          title: l10n.wardrobeImportSourceBarcode,
-          description: l10n.wardrobeImportSourceBarcodeDesc,
-          onTap: () => _selectSource(WardrobeImportSource.barcode),
-        ),
-      if (caps.url)
-        source(
-          icon: Icons.link_outlined,
-          title: l10n.wardrobeImportSourceUrl,
-          description: l10n.wardrobeImportSourceUrlDesc,
-          onTap: () => _selectSource(WardrobeImportSource.url),
-        ),
-      // No capability flag — the route is always mounted (import.md).
-      source(
-        icon: Icons.table_chart_outlined,
-        title: l10n.wardrobeImportSourceSpreadsheet,
-        description: l10n.wardrobeImportSourceSpreadsheetDesc,
-        onTap: _pickSpreadsheet,
+      ),
+      GlassList(
+        children: [
+          if (caps.paste)
+            source(
+              icon: Icons.content_paste_outlined,
+              title: l10n.wardrobeImportSourcePaste,
+              description: l10n.wardrobeImportSourcePasteDesc,
+              onTap: () => _selectSource(WardrobeImportSource.paste),
+            ),
+          if (caps.barcode)
+            source(
+              icon: Icons.qr_code_scanner_outlined,
+              title: l10n.wardrobeImportSourceBarcode,
+              description: l10n.wardrobeImportSourceBarcodeDesc,
+              onTap: () => _selectSource(WardrobeImportSource.barcode),
+            ),
+          if (caps.url)
+            source(
+              icon: Icons.link_outlined,
+              title: l10n.wardrobeImportSourceUrl,
+              description: l10n.wardrobeImportSourceUrlDesc,
+              onTap: () => _selectSource(WardrobeImportSource.url),
+            ),
+          // No capability flag — the route is always mounted (import.md).
+          source(
+            icon: Icons.table_chart_outlined,
+            title: l10n.wardrobeImportSourceSpreadsheet,
+            description: l10n.wardrobeImportSourceSpreadsheetDesc,
+            onTap: _pickSpreadsheet,
+          ),
+        ],
       ),
     ];
-
-    return ListView(
-      children: [
-        Text(
-          l10n.wardrobeImportSourcePickerHint,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-        ...sources,
-      ],
-    );
   }
 
   void _selectSource(WardrobeImportSource source) {
@@ -288,7 +277,7 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
     }
   }
 
-  Widget _buildInput(AppLocalizations l10n, WardrobeImportState state) {
+  List<Widget> _buildInput(AppLocalizations l10n, WardrobeImportState state) {
     final notifier = ref.read(wardrobeImportControllerProvider.notifier);
     final error = _showInputErrors ? _inputError(l10n, state.source) : null;
     Widget field;
@@ -343,39 +332,39 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
         field = const SizedBox.shrink();
     }
 
-    return ListView(
-      children: [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: TextButton.icon(
-            onPressed: notifier.backToSourcePicker,
-            icon: const BackButtonIcon(),
-            label: Text(l10n.wardrobeImportChangeSource),
-          ),
+    return [
+      _changeSourceButton(l10n, notifier.backToSourcePicker),
+      const SizedBox(height: 12),
+      if (state.error != null) _Notice(_errorMessage(state.error, l10n)),
+      GlassCard(child: field),
+      const SizedBox(height: 16),
+      HButton(
+        full: true,
+        label: l10n.wardrobeImportStageAction,
+        onPressed: _inputHasValue(state.source) ? () => _stage(state) : null,
+      ),
+      if (state.source == WardrobeImportSource.url &&
+          (state.capabilities?.siteRules ?? false)) ...[
+        const SizedBox(height: 8),
+        HButton.ghost(
+          full: true,
+          icon: Icons.storefront_outlined,
+          label: l10n.wardrobeImportSitesAction,
+          onPressed: () => showWardrobeImportSitesSheet(context),
         ),
-        const SizedBox(height: HoomiSpacing.sm),
-        if (state.error != null) ...[
-          _Notice(_errorMessage(state.error, l10n)),
-          const SizedBox(height: HoomiSpacing.sm),
-        ],
-        field,
-        const SizedBox(height: HoomiSpacing.md),
-        FilledButton(
-          onPressed: _inputHasValue(state.source) ? () => _stage(state) : null,
-          child: Text(l10n.wardrobeImportStageAction),
-        ),
-        if (state.source == WardrobeImportSource.url &&
-            (state.capabilities?.siteRules ?? false)) ...[
-          const SizedBox(height: HoomiSpacing.sm),
-          TextButton.icon(
-            onPressed: () => showWardrobeImportSitesSheet(context),
-            icon: const Icon(Icons.storefront_outlined),
-            label: Text(l10n.wardrobeImportSitesAction),
-          ),
-        ],
       ],
-    );
+    ];
   }
+
+  Widget _changeSourceButton(AppLocalizations l10n, VoidCallback onPressed) =>
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: HButton.ghost(
+          icon: Icons.arrow_back_rounded,
+          label: l10n.wardrobeImportChangeSource,
+          onPressed: onPressed,
+        ),
+      );
 
   /// "Add rules for this shop" — offered when a URL import came back
   /// empty or sparse and the host supports custom shop rules.
@@ -391,10 +380,15 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
       state.preview?.urlDiagnostics?.finalUrl ?? _urlCtrl.text,
     );
     if (domain == null) return null;
-    return TextButton.icon(
-      onPressed: () => showWardrobeImportSitesSheet(context, addDomain: domain),
-      icon: const Icon(Icons.tune),
-      label: Text(l10n.wardrobeImportSiteAddForUrl(domain)),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: HButton.glass(
+        full: true,
+        icon: Icons.tune_rounded,
+        label: l10n.wardrobeImportSiteAddForUrl(domain),
+        onPressed: () =>
+            showWardrobeImportSitesSheet(context, addDomain: domain),
+      ),
     );
   }
 
@@ -414,7 +408,8 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
 
   Future<void> _pickSpreadsheet() async {
     final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
+    void fail(String message) =>
+        showHToast(context, message, icon: Icons.error_outline_rounded);
     setState(() => _pickingFile = true);
     try {
       final result = await FilePicker.platform.pickFiles(
@@ -426,9 +421,7 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
       final picked = result.files.single;
 
       if (picked.size > _maxSpreadsheetBytes) {
-        messenger.showSnackBar(
-          SnackBar(content: Text(l10n.wardrobeImportSpreadsheetTooLarge)),
-        );
+        fail(l10n.wardrobeImportSpreadsheetTooLarge);
         return;
       }
 
@@ -442,106 +435,89 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
           ref
               .read(wardrobeImportControllerProvider.notifier)
               .pickSpreadsheet(bytes: bytes, filename: picked.name);
-      if (!ok) {
-        messenger.showSnackBar(
-          SnackBar(content: Text(l10n.wardrobeImportSpreadsheetReadError)),
-        );
-      }
+      if (!ok) fail(l10n.wardrobeImportSpreadsheetReadError);
     } on Object {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.wardrobeImportSpreadsheetReadError)),
-      );
+      if (mounted) fail(l10n.wardrobeImportSpreadsheetReadError);
     } finally {
       if (mounted) setState(() => _pickingFile = false);
     }
   }
 
-  Widget _buildSpreadsheetMapping(
+  List<Widget> _buildSpreadsheetMapping(
     AppLocalizations l10n,
     WardrobeImportState state,
   ) {
     final notifier = ref.read(wardrobeImportControllerProvider.notifier);
     final preview = state.spreadsheetPreview;
-    if (preview == null) return const SizedBox.shrink();
-    final theme = Theme.of(context);
+    if (preview == null) return const [];
+    final g = context.glass;
     final rows = state.spreadsheetDataRows;
     final tooMany = rows > wardrobeSpreadsheetMaxRows;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: ListView(
-            children: [
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  onPressed: notifier.resetSpreadsheet,
-                  icon: const BackButtonIcon(),
-                  label: Text(l10n.wardrobeImportChangeSource),
-                ),
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.description_outlined),
-                title: Text(
-                  state.spreadsheetFilename ?? '',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                subtitle: Text(l10n.wardrobeImportSpreadsheetRows(rows)),
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                value: state.spreadsheetHasHeader,
-                onChanged: notifier.setSpreadsheetHasHeader,
-                title: Text(l10n.wardrobeImportSpreadsheetHasHeader),
-              ),
-              Text(
-                l10n.wardrobeImportSpreadsheetMappingHint,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              if (state.error != null) ...[
-                _Notice(_errorMessage(state.error, l10n)),
-                const SizedBox(height: HoomiSpacing.sm),
-              ],
-              if (tooMany) ...[
-                _Notice(l10n.wardrobeImportSpreadsheetTooManyRows),
-                const SizedBox(height: HoomiSpacing.sm),
-              ] else if (rows == 0) ...[
-                _Notice(l10n.wardrobeImportSpreadsheetReadError),
-                const SizedBox(height: HoomiSpacing.sm),
-              ] else if (!state.spreadsheetHasNameColumn) ...[
-                _Notice(l10n.wardrobeImportSpreadsheetNameRequired),
-                const SizedBox(height: HoomiSpacing.sm),
-              ],
-              for (var i = 0; i < preview.columnCount; i++)
-                _SpreadsheetColumnTile(
-                  index: i,
-                  title: state.spreadsheetHasHeader
-                      ? _headerTitle(l10n, preview.firstRow[i], i)
-                      : l10n.wardrobeImportSpreadsheetColumnLetter(
-                          spreadsheetColumnLetter(i),
-                        ),
-                  sample: _sampleFor(state, i),
-                  value: state.spreadsheetMapping[i] ?? '',
-                  onChanged: (value) =>
-                      notifier.setSpreadsheetColumnMapping(i, value),
-                ),
-            ],
+    return [
+      _changeSourceButton(l10n, notifier.resetSpreadsheet),
+      const SizedBox(height: 12),
+      GlassList(
+        children: [
+          HRow(
+            leading: ModIcon(
+              hue: HoomiModule.wardrobe.hue,
+              icon: Icons.description_outlined,
+              size: 40,
+            ),
+            title: Text(
+              state.spreadsheetFilename ?? '',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: Text(l10n.wardrobeImportSpreadsheetRows(rows)),
           ),
+          HRow(
+            title: Text(l10n.wardrobeImportSpreadsheetHasHeader),
+            onTap: () =>
+                notifier.setSpreadsheetHasHeader(!state.spreadsheetHasHeader),
+            trailing: HToggle(
+              value: state.spreadsheetHasHeader,
+              semanticLabel: l10n.wardrobeImportSpreadsheetHasHeader,
+              onChanged: notifier.setSpreadsheetHasHeader,
+            ),
+          ),
+        ],
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(4, 12, 4, 12),
+        child: Text(
+          l10n.wardrobeImportSpreadsheetMappingHint,
+          style: hText(context, 13.5, color: g.inkSoft),
         ),
-        const SizedBox(height: HoomiSpacing.sm),
-        FilledButton.icon(
-          onPressed: state.spreadsheetReady ? notifier.uploadSpreadsheet : null,
-          icon: const Icon(Icons.upload_file_outlined),
-          label: Text(l10n.wardrobeImportSpreadsheetImportAction),
+      ),
+      if (state.error != null) _Notice(_errorMessage(state.error, l10n)),
+      if (tooMany)
+        _Notice(l10n.wardrobeImportSpreadsheetTooManyRows)
+      else if (rows == 0)
+        _Notice(l10n.wardrobeImportSpreadsheetReadError)
+      else if (!state.spreadsheetHasNameColumn)
+        _Notice(l10n.wardrobeImportSpreadsheetNameRequired),
+      for (var i = 0; i < preview.columnCount; i++)
+        _SpreadsheetColumnTile(
+          index: i,
+          title: state.spreadsheetHasHeader
+              ? _headerTitle(l10n, preview.firstRow[i], i)
+              : l10n.wardrobeImportSpreadsheetColumnLetter(
+                  spreadsheetColumnLetter(i),
+                ),
+          sample: _sampleFor(state, i),
+          value: state.spreadsheetMapping[i] ?? '',
+          onChanged: (value) => notifier.setSpreadsheetColumnMapping(i, value),
         ),
-      ],
-    );
+      const SizedBox(height: 4),
+      HButton(
+        full: true,
+        icon: Icons.upload_file_outlined,
+        label: l10n.wardrobeImportSpreadsheetImportAction,
+        onPressed: state.spreadsheetReady ? notifier.uploadSpreadsheet : null,
+      ),
+    ];
   }
 
   String _headerTitle(AppLocalizations l10n, String raw, int index) {
@@ -563,96 +539,90 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
     return value.isEmpty ? null : value;
   }
 
-  Widget _buildSpreadsheetResult(
+  List<Widget> _buildSpreadsheetResult(
     AppLocalizations l10n,
     WardrobeImportState state,
   ) {
     final notifier = ref.read(wardrobeImportControllerProvider.notifier);
     final result = state.spreadsheetResult;
-    if (result == null) return const SizedBox.shrink();
-    final theme = Theme.of(context);
+    if (result == null) return const [];
+    final g = context.glass;
+    final chevron = Icon(Icons.chevron_right_rounded, color: g.inkMuted);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: ListView(
-            children: [
-              Text(
-                l10n.wardrobeImportSpreadsheetResultCount(result.items.length),
-                style: theme.textTheme.titleMedium,
-              ),
-              if (result.skippedRows.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  l10n.wardrobeImportSpreadsheetSkippedRows(
-                    result.skippedRows.length,
-                  ),
-                  style: theme.textTheme.bodyMedium,
-                ),
-              ],
-              if (result.errors.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                _Notice(
-                  l10n.wardrobeImportSpreadsheetResultErrors(
-                    result.errors.length,
-                  ),
-                ),
-                for (final rowError in result.errors)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      Icons.error_outline,
-                      color: theme.colorScheme.error,
-                    ),
-                    title: Text(
-                      l10n.wardrobeImportSpreadsheetRowError(
-                        rowError.row,
-                        _columnName(l10n, rowError.column),
-                      ),
-                    ),
-                    // Free-text reason from the server (not localizable).
-                    subtitle: Text(rowError.reason),
-                  ),
-              ],
-              const SizedBox(height: HoomiSpacing.sm),
-              for (final item in result.items)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.check_circle_outline),
-                  title: Text(
-                    item.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () =>
-                      context.push(Routes.wardrobeItemDetail_(id: item.itemId)),
-                ),
-            ],
+    return [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+        child: Text(
+          l10n.wardrobeImportSpreadsheetResultCount(result.items.length),
+          style: hText(context, 20, weight: FontWeight.w800),
+        ),
+      ),
+      if (result.skippedRows.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+          child: Text(
+            l10n.wardrobeImportSpreadsheetSkippedRows(
+              result.skippedRows.length,
+            ),
+            style: hText(context, 15, color: g.inkSoft),
           ),
         ),
-        const SizedBox(height: HoomiSpacing.sm),
-        OverflowBar(
-          alignment: MainAxisAlignment.end,
-          spacing: HoomiSpacing.sm,
-          overflowSpacing: HoomiSpacing.sm,
-          overflowAlignment: OverflowBarAlignment.end,
+      if (result.errors.isNotEmpty) ...[
+        _Notice(
+          l10n.wardrobeImportSpreadsheetResultErrors(result.errors.length),
+        ),
+        GlassList(
           children: [
-            OutlinedButton(
-              onPressed: notifier.resetSpreadsheet,
-              child: Text(l10n.wardrobeImportImportMore),
-            ),
-            FilledButton(
-              onPressed: () => context.canPop()
-                  ? context.pop()
-                  : context.go(Routes.wardrobeRoot_),
-              child: Text(l10n.wardrobeImportSpreadsheetDoneAction),
-            ),
+            for (final rowError in result.errors)
+              HRow(
+                leading: Icon(Icons.error_outline_rounded, color: g.danger.fg),
+                title: Text(
+                  l10n.wardrobeImportSpreadsheetRowError(
+                    rowError.row,
+                    _columnName(l10n, rowError.column),
+                  ),
+                ),
+                // Free-text reason from the server (not localizable).
+                subtitle: Text(rowError.reason),
+              ),
           ],
         ),
+        const SizedBox(height: 12),
       ],
-    );
+      if (result.items.isNotEmpty)
+        GlassList(
+          children: [
+            for (final item in result.items)
+              HRow(
+                leading: Icon(
+                  Icons.check_circle_outline_rounded,
+                  color: g.ok.fg,
+                ),
+                title: Text(
+                  item.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: chevron,
+                onTap: () =>
+                    context.push(Routes.wardrobeItemDetail_(id: item.itemId)),
+              ),
+          ],
+        ),
+      const SizedBox(height: 16),
+      HButton(
+        full: true,
+        label: l10n.wardrobeImportSpreadsheetDoneAction,
+        onPressed: () =>
+            context.canPop() ? context.pop() : context.go(Routes.wardrobeRoot_),
+      ),
+      const SizedBox(height: 8),
+      HButton.glass(
+        full: true,
+        label: l10n.wardrobeImportImportMore,
+        onPressed: notifier.resetSpreadsheet,
+      ),
+    ];
   }
 
   /// The server reports a field key (or header) — show its label.
@@ -662,9 +632,9 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
       : column;
 
   Future<void> _scanBarcode() async {
-    final code = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
+    final code = await showGlassSheet<String>(
+      context,
+      title: AppLocalizations.of(context)!.wardrobeImportScanBarcode,
       builder: (_) => const _BarcodeScanSheet(),
     );
     if (code != null && mounted) {
@@ -672,102 +642,93 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
     }
   }
 
-  Widget _buildPreview(AppLocalizations l10n, WardrobeImportState state) {
+  List<Widget> _buildPreview(AppLocalizations l10n, WardrobeImportState state) {
     final preview = state.preview;
     final notifier = ref.read(wardrobeImportControllerProvider.notifier);
     final applying = state.stage == WardrobeImportStage.applying;
-    final theme = Theme.of(context);
+    final g = context.glass;
 
-    if (preview == null) return const SizedBox.shrink();
+    if (preview == null) return const [];
     final addSiteRules = _addSiteRulesButton(l10n, state);
 
     if (!preview.hasSource) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: ErrorView(
-              message: preview.unavailable
-                  ? l10n.wardrobeImportSourceUnavailable
-                  : _urlOutcomeMessage(l10n, preview.urlDiagnostics?.outcome),
-            ),
-          ),
-          ?addSiteRules,
-          OutlinedButton(
-            onPressed: notifier.discard,
-            child: Text(l10n.wardrobeImportTryAgain),
-          ),
-        ],
-      );
+      return [
+        ErrorView(
+          message: preview.unavailable
+              ? l10n.wardrobeImportSourceUnavailable
+              : _urlOutcomeMessage(l10n, preview.urlDiagnostics?.outcome),
+        ),
+        ?addSiteRules,
+        HButton.glass(
+          full: true,
+          label: l10n.wardrobeImportTryAgain,
+          onPressed: notifier.discard,
+        ),
+      ];
     }
 
     final nothingSelected =
         preview.fields.isNotEmpty && state.acceptedCount == 0;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (state.error != null) ...[
-          _Notice(_errorMessage(state.error, l10n)),
-          const SizedBox(height: HoomiSpacing.sm),
-        ],
-        if (preview.urlDiagnostics?.sparse ?? false) ...[
-          _Notice(l10n.wardrobeImportUrlSparseWarning),
-          ?addSiteRules,
-          const SizedBox(height: HoomiSpacing.sm),
-        ],
-        if (preview.images.isNotEmpty)
-          _ImagePicker(
-            images: preview.images,
-            selected: state.selectedImages,
-            onToggle: applying ? null : notifier.toggleImage,
-          ),
-        if (preview.fields.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-            child: Text(
-              nothingSelected
-                  ? l10n.wardrobeImportSelectAtLeastOne
-                  : l10n.wardrobeImportPreviewHint,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: nothingSelected
-                    ? theme.colorScheme.error
-                    : theme.colorScheme.onSurfaceVariant,
-              ),
+    return [
+      if (state.error != null) _Notice(_errorMessage(state.error, l10n)),
+      if (preview.urlDiagnostics?.sparse ?? false) ...[
+        _Notice(l10n.wardrobeImportUrlSparseWarning, tone: HTone.warn),
+        ?addSiteRules,
+      ],
+      if (preview.images.isNotEmpty)
+        _ImagePicker(
+          images: preview.images,
+          selected: state.selectedImages,
+          onToggle: applying ? null : notifier.toggleImage,
+        ),
+      if (preview.fields.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+          child: Text(
+            nothingSelected
+                ? l10n.wardrobeImportSelectAtLeastOne
+                : l10n.wardrobeImportPreviewHint,
+            style: hText(
+              context,
+              13.5,
+              color: nothingSelected ? g.danger.fg : g.inkSoft,
             ),
           ),
-        Expanded(
-          child: preview.fields.isEmpty
-              ? EmptyStateView(
-                  icon: Icons.inbox_outlined,
-                  title: l10n.wardrobeImportNothingStaged,
-                )
-              : ListView.builder(
-                  itemCount: preview.fields.length,
-                  itemBuilder: (context, index) {
-                    final field = preview.fields[index];
-                    final accepted = state.accepted[field.fieldKey] ?? true;
-                    return CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      value: accepted,
-                      onChanged: applying
-                          ? null
-                          : (_) => notifier.toggleField(field.fieldKey),
-                      title: Text(wardrobeFieldKeyLabel(l10n, field.fieldKey)),
-                      subtitle: Text(field.value),
-                    );
-                  },
-                ),
         ),
-        HoomiOneUiSubmitBar(
-          isSubmitting: applying,
-          submitLabel: l10n.wardrobeImportApplyAction,
-          cancelLabel: l10n.wardrobeImportDiscardAction,
-          onCancel: applying ? null : notifier.discard,
-          onSubmit: applying || nothingSelected ? null : notifier.apply,
+      if (preview.fields.isEmpty)
+        EmptyStateView(
+          icon: Icons.inbox_outlined,
+          title: l10n.wardrobeImportNothingStaged,
+        )
+      else
+        GlassList(
+          children: [
+            for (final field in preview.fields)
+              _FieldRow(
+                label: wardrobeFieldKeyLabel(l10n, field.fieldKey),
+                value: field.value,
+                accepted: state.accepted[field.fieldKey] ?? true,
+                onToggle: applying
+                    ? null
+                    : () => notifier.toggleField(field.fieldKey),
+              ),
+          ],
         ),
-      ],
-    );
+      const SizedBox(height: 16),
+      HButton(
+        full: true,
+        label: l10n.wardrobeImportApplyAction,
+        loading: applying,
+        onPressed: applying || nothingSelected ? null : notifier.apply,
+      ),
+      const SizedBox(height: 8),
+      HButton.glass(
+        full: true,
+        label: l10n.wardrobeImportDiscardAction,
+        onPressed: applying ? null : notifier.discard,
+      ),
+    ];
   }
 
   String _urlOutcomeMessage(AppLocalizations l10n, String? outcome) {
@@ -827,47 +788,82 @@ class _SpreadsheetColumnTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     // The dropdown sits under the column name (not beside it) so neither is
     // squeezed on phones or at large text sizes.
     return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(title, style: theme.textTheme.titleSmall),
-          if (sample != null)
-            Text(
-              l10n.wardrobeImportSpreadsheetColumnSample(sample!),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+      padding: const EdgeInsets.only(bottom: 12),
+      child: GlassCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(title, style: hText(context, 15, weight: FontWeight.w800)),
+            if (sample != null)
+              Text(
+                l10n.wardrobeImportSpreadsheetColumnSample(sample!),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: hText(context, 13, color: g.inkMuted),
               ),
-            ),
-          const SizedBox(height: HoomiSpacing.xs),
-          DropdownButtonFormField<String>(
-            key: ValueKey('spreadsheet-column-$index'),
-            initialValue: value,
-            isExpanded: true,
-            decoration: const InputDecoration(isDense: true),
-            items: [
-              DropdownMenuItem(
-                value: '',
-                child: Text(l10n.wardrobeImportSpreadsheetSkipColumn),
-              ),
-              for (final key in wardrobeImportFieldKeys)
+            const SizedBox(height: 8),
+            DropdownButtonFormField<String>(
+              key: ValueKey('spreadsheet-column-$index'),
+              initialValue: value,
+              isExpanded: true,
+              decoration: const InputDecoration(isDense: true),
+              items: [
                 DropdownMenuItem(
-                  value: key,
-                  child: Text(
-                    wardrobeFieldKeyLabel(l10n, key),
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  value: '',
+                  child: Text(l10n.wardrobeImportSpreadsheetSkipColumn),
                 ),
-            ],
-            onChanged: (v) => onChanged(v ?? ''),
+                for (final key in wardrobeImportFieldKeys)
+                  DropdownMenuItem(
+                    value: key,
+                    child: Text(
+                      wardrobeFieldKeyLabel(l10n, key),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+              onChanged: (v) => onChanged(v ?? ''),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One preview field: label + found value with an accept/reject toggle.
+class _FieldRow extends StatelessWidget {
+  const _FieldRow({
+    required this.label,
+    required this.value,
+    required this.accepted,
+    required this.onToggle,
+  });
+
+  final String label;
+  final String value;
+  final bool accepted;
+  final VoidCallback? onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    return HRow(
+      title: Text(label),
+      subtitle: Text(value),
+      onTap: onToggle,
+      trailing: IgnorePointer(
+        ignoring: onToggle == null,
+        child: Opacity(
+          opacity: onToggle == null ? 0.5 : 1,
+          child: HToggle(
+            value: accepted,
+            semanticLabel: label,
+            onChanged: (_) => onToggle?.call(),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -890,31 +886,27 @@ class _ImagePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+    final g = context.glass;
+    final radius = BorderRadius.circular(14);
     return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      padding: const EdgeInsets.only(bottom: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.wardrobeImportPhotosTitle,
-            style: theme.textTheme.titleSmall,
-          ),
-          Text(
-            l10n.wardrobeImportPhotosHint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: scheme.onSurfaceVariant,
+          SecTitle(title: l10n.wardrobeImportPhotosTitle),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+            child: Text(
+              l10n.wardrobeImportPhotosHint,
+              style: hText(context, 13.5, color: g.inkSoft),
             ),
           ),
-          const SizedBox(height: HoomiSpacing.xs),
           SizedBox(
             height: _size,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: images.length,
-              separatorBuilder: (_, _) =>
-                  const SizedBox(width: HoomiSpacing.xs),
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final url = images[index];
                 final isSelected = selected.contains(url);
@@ -922,19 +914,17 @@ class _ImagePicker extends StatelessWidget {
                   label: l10n.wardrobeImportPhotoLabel(index + 1),
                   checked: isSelected,
                   button: true,
-                  child: InkWell(
+                  child: Pressable(
                     onTap: onToggle == null ? null : () => onToggle!(url),
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    borderRadius: radius,
                     child: Container(
                       width: _size,
                       clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
-                        color: scheme.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusMd,
-                        ),
+                        color: g.field,
+                        borderRadius: radius,
                         border: Border.all(
-                          color: isSelected ? scheme.primary : scheme.outline,
+                          color: isSelected ? g.accent : g.hair,
                           width: isSelected ? 3 : 1,
                         ),
                       ),
@@ -956,8 +946,8 @@ class _ImagePicker extends StatelessWidget {
                               top: 4,
                               end: 4,
                               child: Icon(
-                                Icons.check_circle,
-                                color: scheme.primary,
+                                Icons.check_circle_rounded,
+                                color: g.accent,
                               ),
                             ),
                         ],
@@ -978,26 +968,20 @@ class _ImagePicker extends StatelessWidget {
 /// resolve by editing the input and pressing Stage/Apply again, distinct
 /// from [HoomiInlineErrorBanner]'s mandatory retry action.
 class _Notice extends StatelessWidget {
-  const _Notice(this.message);
+  const _Notice(this.message, {this.tone = HTone.danger});
 
   final String message;
+  final HTone tone;
 
   @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
-      decoration: BoxDecoration(
-        color: colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Text(
-        message,
-        style: TextStyle(color: colorScheme.onErrorContainer),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => HBanner(
+    tone: tone,
+    icon: tone == HTone.danger
+        ? Icons.error_outline_rounded
+        : Icons.warning_amber_rounded,
+    title: message,
+    margin: const EdgeInsets.only(bottom: 12),
+  );
 }
 
 /// A minimal, self-contained barcode scan sheet — pops the first detected
@@ -1037,9 +1021,12 @@ class _BarcodeScanSheetState extends State<_BarcodeScanSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 360,
-      child: MobileScanner(controller: _controller, onDetect: _onDetect),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(context.glass.radius),
+      child: SizedBox(
+        height: 360,
+        child: MobileScanner(controller: _controller, onDetect: _onDetect),
+      ),
     );
   }
 }

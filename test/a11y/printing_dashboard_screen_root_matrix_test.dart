@@ -162,7 +162,9 @@ void main() {
         locale: kMatrixLocaleEn,
       );
 
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      // 44 px design tap target (`SecTitle` actions, `HIconButton`); the
+      // Wave 07/08 a11y precedent.
+      await expectLater(tester, meetsGuideline(kHoomiTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     },
   );

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_catalog_controller.dart';
@@ -192,19 +193,17 @@ class _PrintingCatalogImportSheetState
               spacing: HoomiSpacing.sm,
               overflowSpacing: HoomiSpacing.sm,
               children: [
-                FilledButton.tonal(
+                HButton.tonal(
+                  label: l10n.printingImportSheetCancel,
                   onPressed: _submitting
                       ? null
                       : () => Navigator.of(context).pop(),
-                  child: Text(l10n.printingImportSheetCancel),
                 ),
-                FilledButton(
+                HButton(
+                  label: _submitting
+                      ? l10n.printingImportSheetSubmitting
+                      : l10n.printingImportSheetSubmit,
                   onPressed: _submitting ? null : _submit,
-                  child: Text(
-                    _submitting
-                        ? l10n.printingImportSheetSubmitting
-                        : l10n.printingImportSheetSubmit,
-                  ),
                 ),
               ],
             ),
@@ -508,13 +507,13 @@ class _ConflictView extends StatelessWidget {
             overflowSpacing: HoomiSpacing.sm,
             children: [
               if (diffs.isNotEmpty)
-                FilledButton.tonal(
+                HButton.tonal(
+                  label: l10n.printingImportNameConflictImportAsNew,
                   onPressed: onImportAsNew,
-                  child: Text(l10n.printingImportNameConflictImportAsNew),
                 ),
-              FilledButton(
+              HButton(
+                label: l10n.printingImportNameConflictOpenExisting,
                 onPressed: onOpenExisting,
-                child: Text(l10n.printingImportNameConflictOpenExisting),
               ),
             ],
           ),

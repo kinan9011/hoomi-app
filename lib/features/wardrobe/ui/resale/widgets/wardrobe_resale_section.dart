@@ -17,6 +17,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../../core/api/app_exception.dart';
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../core/widgets/inline_error_banner.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_resale_controller.dart';
@@ -114,9 +115,10 @@ class WardrobeResaleSection extends ConsumerWidget {
           ),
           if (isOwner) ...[
             const SizedBox(height: HoomiSpacing.sm),
-            FilledButton.tonalIcon(
-              icon: const Icon(Icons.add, size: 18),
-              label: Text(l10n.wardrobeResaleCreateAction),
+            HButton.tonal(
+              small: true,
+              icon: Icons.add_rounded,
+              label: l10n.wardrobeResaleCreateAction,
               onPressed: () => _create(context, ref),
             ),
           ],
@@ -140,10 +142,7 @@ class WardrobeResaleSection extends ConsumerWidget {
       icon: Icons.sell_outlined,
       trailing: listing == null
           ? null
-          : Chip(
-              label: Text(wardrobeResaleStatusLabel(l10n, listing.status)),
-              visualDensity: VisualDensity.compact,
-            ),
+          : HPill(label: wardrobeResaleStatusLabel(l10n, listing.status)),
       child: body,
     );
   }
@@ -472,36 +471,38 @@ class _ResaleActionsState extends ConsumerState<_ResaleActions> {
           runSpacing: HoomiSpacing.xs,
           children: [
             if (!isSold) ...[
-              OutlinedButton.icon(
-                icon: const Icon(Icons.trending_down, size: 18),
-                label: Text(l10n.wardrobeResaleReducePriceAction),
+              HButton.glass(
+                small: true,
+                icon: Icons.trending_down,
+                label: l10n.wardrobeResaleReducePriceAction,
                 onPressed: enabled ? _reducePrice : null,
               ),
-              FilledButton.tonalIcon(
-                icon: const Icon(Icons.check_circle_outline, size: 18),
-                label: Text(l10n.wardrobeResaleMarkSoldAction),
+              HButton.tonal(
+                small: true,
+                icon: Icons.check_circle_outline,
+                label: l10n.wardrobeResaleMarkSoldAction,
                 onPressed: enabled ? _markSold : null,
               ),
               if (isDelisted || isDraft)
-                OutlinedButton.icon(
+                HButton.glass(
                   key: const ValueKey('wardrobeResaleRelist'),
-                  icon: const Icon(Icons.storefront_outlined, size: 18),
-                  label: Text(l10n.wardrobeResaleRelistAction),
+                  small: true,
+                  icon: Icons.storefront_outlined,
+                  label: l10n.wardrobeResaleRelistAction,
                   onPressed: enabled ? _relist : null,
                 ),
               if (!isDelisted)
-                OutlinedButton.icon(
-                  icon: const Icon(
-                    Icons.remove_shopping_cart_outlined,
-                    size: 18,
-                  ),
-                  label: Text(l10n.wardrobeResaleDelistAction),
+                HButton.glass(
+                  small: true,
+                  icon: Icons.remove_shopping_cart_outlined,
+                  label: l10n.wardrobeResaleDelistAction,
                   onPressed: enabled ? _delist : null,
                 ),
             ] else
-              OutlinedButton.icon(
-                icon: const Icon(Icons.undo, size: 18),
-                label: Text(l10n.wardrobeResaleUnmarkSoldAction),
+              HButton.glass(
+                small: true,
+                icon: Icons.undo,
+                label: l10n.wardrobeResaleUnmarkSoldAction,
                 onPressed: enabled ? _unmark : null,
               ),
           ],
@@ -521,14 +522,16 @@ class _ResaleActionsState extends ConsumerState<_ResaleActions> {
           spacing: HoomiSpacing.xs,
           runSpacing: HoomiSpacing.xs,
           children: [
-            OutlinedButton.icon(
-              icon: const Icon(Icons.copy, size: 18),
-              label: Text(l10n.wardrobeResaleCopyDescriptionAction),
+            HButton.glass(
+              small: true,
+              icon: Icons.copy,
+              label: l10n.wardrobeResaleCopyDescriptionAction,
               onPressed: enabled ? _copyDescription : null,
             ),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.ios_share, size: 18),
-              label: Text(l10n.wardrobeResaleExportAction),
+            HButton.glass(
+              small: true,
+              icon: Icons.ios_share,
+              label: l10n.wardrobeResaleExportAction,
               onPressed: enabled ? _showExportSheet : null,
             ),
           ],

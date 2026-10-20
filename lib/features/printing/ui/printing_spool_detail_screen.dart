@@ -1,30 +1,47 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/logging/logs.dart';
+import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
+import '../../shell/widgets/glass_top_bar.dart';
+import '../../shopping/ui/widgets/add_to_shopping_list_sheet.dart';
 import '../data/printing_locations_controller.dart';
+import '../data/printing_printers_controller.dart';
+import '../data/printing_repository.dart';
 import '../data/printing_spool_detail_controller.dart';
 import '../data/printing_spools_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_job_form_sheet.dart';
 import 'widgets/printing_job_tile.dart';
 import 'widgets/printing_label_sheet.dart';
+import 'widgets/printing_number_input.dart';
+import 'widgets/printing_spool_card.dart';
 import 'widgets/printing_weight_adjust_sheet.dart';
-import 'widgets/printing_weight_gauge.dart';
 
-/// Displays full details for a single filament spool including weight gauge
-/// and print job list. Supports adjust weight, add/edit/delete jobs,
-/// and delete spool.
+/// Empty spool weight used to tare a scale reading: the spool's own, else
+/// the material's, else its manufacturer's. Null when none is known.
+double? printingSpoolTare(SpoolOut spool) =>
+    spool.emptySpoolWeight ??
+    spool.filament?.spoolWeight ??
+    spool.filament?.manufacturer?.emptySpoolWeight;
+
+/// Spool detail (`SpoolDetail`, `hoomi-details2.jsx:10-49`): remaining ring,
+/// low banner, actions, "Weigh the spool", print settings, used-for (print
+/// jobs + weight history) and the spool's details.
 class PrintingSpoolDetailScreen extends ConsumerWidget {
   const PrintingSpoolDetailScreen({super.key, required this.spoolId});
 
@@ -33,34 +50,36 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(printingSpoolDetailControllerProvider(spoolId));
+    final notifier = ref.read(
+      printingSpoolDetailControllerProvider(spoolId).notifier,
+    );
 
-    // ── State guards ─────────────────────────────────────────────────────────
+    // ── State guards (each keeps a bar with Back) ──────────────────────────
+
+    Widget plain(Widget child) => Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(context, actions: const []),
+      body: SafeArea(child: child),
+    );
 
     if (state.status == PrintingSpoolDetailStatus.loading &&
         state.spool == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          child: LoadingView(
-            message: l10n.printingLoadingSpool,
-            semanticsLabel: l10n.printingLoadingSpool,
-          ),
+      return plain(
+        LoadingView(
+          message: l10n.printingLoadingSpool,
+          semanticsLabel: l10n.printingLoadingSpool,
         ),
       );
     }
 
     if (state.status == PrintingSpoolDetailStatus.notFound) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          child: Center(
-            child: ErrorView(
-              message: l10n.printingSpoolNotFound,
-              retryLabel: l10n.printingSpoolNotFoundAction,
-              onRetry: () => Navigator.of(context).maybePop(),
-            ),
+      return plain(
+        Center(
+          child: ErrorView(
+            message: l10n.printingSpoolNotFound,
+            retryLabel: l10n.printingSpoolNotFoundAction,
+            onRetry: () => Navigator.of(context).maybePop(),
           ),
         ),
       );
@@ -68,216 +87,386 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
 
     if (state.status == PrintingSpoolDetailStatus.failure &&
         state.spool == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          child: ErrorView(
-            message: l10n.printingSpoolLoadError,
-            retryLabel: l10n.retry,
-            onRetry: ref
-                .read(printingSpoolDetailControllerProvider(spoolId).notifier)
-                .refresh,
-          ),
+      return plain(
+        ErrorView(
+          message: l10n.printingSpoolLoadError,
+          retryLabel: l10n.retry,
+          onRetry: notifier.refresh,
         ),
       );
     }
 
     final spool = state.spool!;
     final jobs = state.jobs;
+    final g = context.glass;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final name = spool.filament?.name ?? l10n.printingSpoolDetailFallbackTitle;
+    final low = printingSpoolIsLow(spool);
+    final diameter = spool.filament?.diameter;
+    final sub = [
+      spool.filament?.manufacturer?.name,
+      spool.filament?.material,
+      if (diameter != null)
+        l10n.printingSpoolDiameterValue(_num(context, diameter)),
+    ].whereType<String>().where((s) => s.isNotEmpty).join(' · ');
+
+    final hero = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GlassCard(
+          padding: const EdgeInsets.all(20),
+          child: Center(
+            child: HRing(
+              value: printingSpoolFraction(spool),
+              color: low ? g.danger.fg : g.accent,
+              // Scales down inside the fixed circle at large text sizes.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      margin: const EdgeInsets.only(bottom: 6),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: printingSpoolColor(spool, g.accentSoft),
+                        border: Border.all(color: g.hair),
+                      ),
+                    ),
+                    FitLongWordsText(
+                      l10n.printingSpoolGrams(
+                        spool.weightRemaining.toStringAsFixed(0),
+                      ),
+                      maxLines: 1,
+                      style: hText(
+                        context,
+                        24,
+                        weight: FontWeight.w800,
+                        color: g.ink,
+                      ),
+                    ),
+                    Text(
+                      l10n.printingSpoolRingOf(
+                        spool.weightTotal.toStringAsFixed(0),
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: hText(context, 12.5, color: g.inkSoft),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        HeroTitle(
+          title: name,
+          subtitle: sub.isEmpty ? null : sub,
+          chips: [
+            if (spool.archived || spool.autoArchived)
+              HPill(
+                tone: HTone.info,
+                icon: Icons.archive_outlined,
+                label: spool.autoArchived && !spool.archived
+                    ? l10n.printingSpoolCardAutoArchived
+                    : l10n.printingSpoolCardUserArchived,
+              ),
+          ],
+        ),
+        if (low) _LowBanner(spool: spool, name: name),
+        HActions(
+          actions: [
+            HAction(
+              label: l10n.printingSpoolPrintLabel,
+              icon: Icons.qr_code_2_rounded,
+              onTap: () => showPrintingLabelSheet(context, ref, spoolId),
+            ),
+            HAction(
+              label: l10n.printingSpoolLoad,
+              icon: Icons.input_rounded,
+              onTap: () => _loadIntoPrinter(context, ref, spool),
+            ),
+            HAction(
+              label: spool.archived
+                  ? l10n.printingBulkActionUnarchive
+                  : l10n.printingBulkActionArchive,
+              icon: spool.archived
+                  ? Icons.unarchive_outlined
+                  : Icons.archive_outlined,
+              onTap: () =>
+                  _onArchiveToggle(context, ref, l10n, !spool.archived),
+            ),
+          ],
+        ),
+      ],
+    );
+
+    final facts = _printFacts(context, l10n, spool.filament);
 
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      appBar: AppBar(
-        title: Text(
-          spool.filament?.name ?? l10n.printingSpoolDetailFallbackTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        bottomBar: false,
+        onRefresh: notifier.refresh,
+        top: shellTopBar(
+          context,
+          actions: [
+            // Weight history entry (Phase 91)
+            HIconButton(
+              icon: Icons.history_rounded,
+              label: l10n.printingWeightHistoryTooltip,
+              onPressed: () =>
+                  context.push(Routes.printingSpoolWeightHistory_(id: spoolId)),
+            ),
+            const SizedBox(width: 8),
+            HIconButton(
+              icon: Icons.scale_outlined,
+              label: l10n.printingAdjustWeightTooltip,
+              onPressed: () => _showWeightAdjustSheet(context, spool),
+            ),
+            const SizedBox(width: 4),
+            PopupMenuButton<String>(
+              icon: const Icon(Icons.more_horiz_rounded),
+              tooltip: l10n.printingSpoolMoreActions,
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: 'edit',
+                  child: ListTile(
+                    leading: const Icon(Icons.edit_outlined),
+                    title: Text(l10n.printingSpoolEditMenu),
+                    dense: true,
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'label',
+                  child: ListTile(
+                    leading: const Icon(Icons.qr_code_2),
+                    title: Text(l10n.printingSpoolLabelMenu),
+                    dense: true,
+                  ),
+                ),
+                PopupMenuItem(
+                  key: const ValueKey('spoolArchiveMenu'),
+                  value: spool.archived ? 'unarchive' : 'archive',
+                  child: ListTile(
+                    leading: Icon(
+                      spool.archived
+                          ? Icons.unarchive_outlined
+                          : Icons.archive_outlined,
+                    ),
+                    title: Text(
+                      spool.archived
+                          ? l10n.printingBulkActionUnarchive
+                          : l10n.printingBulkActionArchive,
+                    ),
+                    dense: true,
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'delete',
+                  child: ListTile(
+                    leading: Icon(Icons.delete_outline, color: colors.danger),
+                    title: Text(
+                      l10n.printingDeleteSpoolMenu,
+                      style: TextStyle(color: colors.danger),
+                    ),
+                    dense: true,
+                  ),
+                ),
+              ],
+              onSelected: (v) async {
+                if (v == 'edit') {
+                  context.push(Routes.printingSpoolEdit_(id: spoolId));
+                } else if (v == 'label') {
+                  showPrintingLabelSheet(context, ref, spoolId);
+                } else if (v == 'delete') {
+                  _showDeleteConfirm(context, ref, l10n);
+                } else if (v == 'archive' || v == 'unarchive') {
+                  await _onArchiveToggle(context, ref, l10n, v == 'archive');
+                }
+              },
+            ),
+          ],
         ),
-        actions: [
-          // Weight history entry (Phase 91)
-          IconButton(
-            icon: const Icon(Icons.history),
-            tooltip: l10n.printingWeightHistoryTooltip,
-            onPressed: () =>
-                context.push(Routes.printingSpoolWeightHistory_(id: spoolId)),
-          ),
-          // Adjust weight icon
-          IconButton(
-            icon: const Icon(Icons.scale_outlined),
-            tooltip: l10n.printingAdjustWeightTooltip,
-            onPressed: () => _showWeightAdjustSheet(context, spool),
-          ),
-          // Popup delete menu
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert),
-            tooltip: MaterialLocalizations.of(context).showMenuTooltip,
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: 'edit',
-                child: ListTile(
-                  leading: const Icon(Icons.edit_outlined),
-                  title: Text(l10n.printingSpoolEditMenu),
-                  dense: true,
+        children: [
+          DetailLayout(
+            hero: hero,
+            body: [
+              SecTitle(title: l10n.printingWeighTitle),
+              _WeighCard(spool: spool),
+              if (facts.isNotEmpty) ...[
+                SecTitle(title: l10n.printingSpoolPrintSettings),
+                HFacts(facts: facts),
+              ],
+              SecTitle(
+                title: l10n.printingSpoolUsedFor,
+                actionLabel: l10n.printingWeightHistoryTitle,
+                onAction: () => context.push(
+                  Routes.printingSpoolWeightHistory_(id: spoolId),
                 ),
               ),
-              PopupMenuItem(
-                value: 'label',
-                child: ListTile(
-                  leading: const Icon(Icons.qr_code_2),
-                  title: Text(l10n.printingSpoolLabelMenu),
-                  dense: true,
+              GlassCard(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (jobs.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(HoomiSpacing.lg),
+                        child: Text(
+                          l10n.printingEmptyJobs,
+                          textAlign: TextAlign.center,
+                          style: hText(context, 14, color: g.inkMuted),
+                        ),
+                      ),
+                    for (final job in jobs)
+                      PrintingJobTile(
+                        job: job,
+                        onEdit: () => _showEditJobSheet(context, job),
+                        onDelete: () =>
+                            _showDeleteJobConfirm(context, ref, l10n, job.id),
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
+                      child: HButton.tonal(
+                        small: true,
+                        icon: Icons.add_rounded,
+                        label: l10n.printingAddJob,
+                        onPressed: () => _showAddJobSheet(context),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              PopupMenuItem(
-                key: const ValueKey('spoolArchiveMenu'),
-                value: spool.archived ? 'unarchive' : 'archive',
-                child: ListTile(
-                  leading: Icon(
-                    spool.archived
-                        ? Icons.unarchive_outlined
-                        : Icons.archive_outlined,
-                  ),
-                  title: Text(
-                    spool.archived
-                        ? l10n.printingBulkActionUnarchive
-                        : l10n.printingBulkActionArchive,
-                  ),
-                  dense: true,
-                ),
-              ),
-              PopupMenuItem(
-                value: 'delete',
-                child: ListTile(
-                  leading: Icon(Icons.delete_outline, color: colors.danger),
-                  title: Text(
-                    l10n.printingDeleteSpoolMenu,
-                    style: TextStyle(color: colors.danger),
-                  ),
-                  dense: true,
-                ),
-              ),
+              SecTitle(title: l10n.printingSpoolDetailsSection),
+              _DetailGrid(spool: spool),
             ],
-            onSelected: (v) async {
-              if (v == 'edit') {
-                context.push(Routes.printingSpoolEdit_(id: spoolId));
-              } else if (v == 'label') {
-                showPrintingLabelSheet(context, ref, spoolId);
-              } else if (v == 'delete') {
-                _showDeleteConfirm(context, ref, l10n);
-              } else if (v == 'archive' || v == 'unarchive') {
-                await _onArchiveToggle(context, ref, l10n, v == 'archive');
-              }
-            },
           ),
         ],
       ),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: ref
-              .read(printingSpoolDetailControllerProvider(spoolId).notifier)
-              .refresh,
-          child: CustomScrollView(
-            slivers: [
-              // Spool header with color swatch, weight gauge, detail grid
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                    vertical: HoomiSpacing.md,
-                  ),
-                  child: _SpoolHeaderSection(spool: spool),
-                ),
-              ),
+    );
+  }
 
-              // Print jobs section header with add button
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    HoomiSpacing.md,
-                    HoomiSpacing.md,
-                    HoomiSpacing.md,
-                    HoomiSpacing.sm,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: SectionHeader(
-                          label: l10n.printingPrintJobsSection,
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      FilledButton.icon(
-                        icon: const Icon(Icons.add, size: 20),
-                        label: Text(
-                          l10n.printingAddJob,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        style: FilledButton.styleFrom(
-                          visualDensity: VisualDensity.compact,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
-                            ),
-                          ),
-                        ),
-                        onPressed: () => _showAddJobSheet(context),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+  static String _num(BuildContext context, num v) =>
+      NumberFormat.decimalPattern(
+        Localizations.localeOf(context).toString(),
+      ).format(v);
 
-              // Empty state
-              if (jobs.isEmpty)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: HoomiSpacing.md,
-                      vertical: HoomiSpacing.xl,
-                    ),
-                    child: Center(
-                      child: Column(
-                        children: [
-                          Icon(
-                            Icons.print_disabled,
-                            size: 48,
-                            color: colors.inkMuted.withValues(alpha: 0.5),
-                          ),
-                          const SizedBox(height: HoomiSpacing.md),
-                          Text(
-                            l10n.printingEmptyJobs,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(color: colors.inkMuted),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+  /// "Print settings" from the material (filament) data; only facts that
+  /// have a value. "Good for" is design-only (no field, D8).
+  List<HFact> _printFacts(
+    BuildContext context,
+    AppLocalizations l10n,
+    FilamentOut? f,
+  ) {
+    if (f == null) return const [];
+    String? range(int? min, int? max) {
+      if (min == null && max == null) return null;
+      if (min == null || max == null || min == max) {
+        return l10n.printingSpoolTemp('${min ?? max}');
+      }
+      return l10n.printingSpoolTempRange('$min', '$max');
+    }
 
-              // Jobs list
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (ctx, i) => PrintingJobTile(
-                    job: jobs[i],
-                    onEdit: () => _showEditJobSheet(context, jobs[i]),
-                    onDelete: () =>
-                        _showDeleteJobConfirm(context, ref, l10n, jobs[i].id),
-                  ),
-                  childCount: jobs.length,
-                ),
-              ),
-
-              const SliverToBoxAdapter(
-                child: SizedBox(height: HoomiSpacing.xl2),
-              ),
-            ],
-          ),
+    final nozzle = range(f.printTempMin, f.printTempMax);
+    final bed = range(f.bedTempMin, f.bedTempMax);
+    return [
+      if (nozzle != null)
+        HFact(
+          label: l10n.printingSpoolNozzle,
+          value: nozzle,
+          icon: Icons.device_thermostat_rounded,
         ),
+      if (bed != null)
+        HFact(label: l10n.printingSpoolBed, value: bed, icon: Icons.heat_pump),
+      if (f.diameter != null)
+        HFact(
+          label: l10n.printingSpoolDiameter,
+          value: l10n.printingSpoolDiameterValue(_num(context, f.diameter!)),
+          icon: Icons.straighten_rounded,
+        ),
+    ];
+  }
+
+  /// "Load" (design `input` action): sets this spool as a printer's active
+  /// spool through the existing printer update (`PUT /printers/{id}`).
+  Future<void> _loadIntoPrinter(
+    BuildContext context,
+    WidgetRef ref,
+    SpoolOut spool,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final repo = ref.read(printingRepositoryProvider);
+    List<PrinterOut> printers;
+    try {
+      printers = await repo.fetchPrinters();
+    } catch (_) {
+      if (context.mounted) {
+        showHToast(context, l10n.printingSpoolLoadError, icon: Icons.error);
+      }
+      return;
+    }
+    if (!context.mounted) return;
+    if (printers.isEmpty) {
+      showHToast(
+        context,
+        l10n.printingPrintersEmptyHeading,
+        icon: Icons.print_disabled_outlined,
+      );
+      return;
+    }
+    final picked = await showGlassSheet<PrinterOut>(
+      context,
+      title: l10n.printingSpoolLoadTitle,
+      builder: (ctx) => GlassList(
+        children: [
+          for (var i = 0; i < printers.length; i++)
+            HRow(
+              divider: i > 0,
+              leading: HThumb(
+                icon: Icons.print_rounded,
+                hue: HoomiModule.printing.hue,
+                size: 40,
+              ),
+              title: Text(printers[i].name),
+              subtitle: Text(
+                printers[i].activeSpoolName.isNotEmpty
+                    ? l10n.printingHomeLoaded(printers[i].activeSpoolName)
+                    : l10n.printingPrinterNoActiveSpool,
+              ),
+              trailing: printers[i].activeSpoolId == spool.id
+                  ? Icon(Icons.check_rounded, color: ctx.glass.accent)
+                  : null,
+              onTap: () => Navigator.of(ctx).pop(printers[i]),
+            ),
+        ],
       ),
     );
+    if (picked == null || !context.mounted) return;
+    // Captured before the PUT: [ref] is unusable once the user has left.
+    final container = ProviderScope.containerOf(context, listen: false);
+    try {
+      await repo.updatePrinter(
+        picked.id,
+        PrinterUpdate(
+          name: picked.name,
+          moonrakerUrl: picked.moonrakerUrl,
+          activeSpoolId: spool.id,
+          enabled: picked.enabled,
+        ),
+      );
+      container.invalidate(printingPrintersControllerProvider);
+      if (context.mounted) {
+        showHToast(context, l10n.printingSpoolLoaded(picked.name));
+      }
+    } catch (_) {
+      if (context.mounted) {
+        showHToast(context, l10n.printingSpoolLoadError, icon: Icons.error);
+      }
+    }
   }
 
   // ── Sheet helpers ──────────────────────────────────────────────────────────
@@ -471,147 +660,199 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
   }
 }
 
-// ─── Spool Header Section ─────────────────────────────────────────────────────
+// ─── Low banner ───────────────────────────────────────────────────────────────
 
-class _SpoolHeaderSection extends StatelessWidget {
-  const _SpoolHeaderSection({required this.spool});
+/// "Running low" banner; "Buy more" opens the shared add-to-shopping sheet
+/// (list picker, never a silent write) only when Shopping is usable.
+class _LowBanner extends ConsumerWidget {
+  const _LowBanner({required this.spool, required this.name});
+
+  final SpoolOut spool;
+  final String name;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final canShop = ref
+        .watch(usableModulesProvider)
+        .contains(HoomiModule.shopping.id);
+    return HBanner(
+      tone: HTone.danger,
+      icon: Icons.warning_rounded,
+      title: l10n.printingHomeRunningLow,
+      subtitle: l10n.printingSpoolLowBannerBody(
+        spool.weightRemaining.toStringAsFixed(0),
+      ),
+      actionLabel: canShop ? l10n.printingSpoolBuyMore : null,
+      onAction: canShop
+          ? () => showModalBottomSheet<bool>(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              showDragHandle: true,
+              builder: (_) => AddToShoppingListSheet(
+                name: name,
+                unit: PantryUnit.piece.toJson(),
+              ),
+            )
+          : null,
+    );
+  }
+}
+
+// ─── Weigh the spool ──────────────────────────────────────────────────────────
+
+/// "Weigh the spool" (`hoomi-details2.jsx:36-40`): a scale reading minus the
+/// empty spool weight becomes the remaining weight (capped at the total),
+/// saved through the existing weight entry (`adjustWeight`). A reading below
+/// the empty spool is rejected, so remaining never goes negative.
+class _WeighCard extends ConsumerStatefulWidget {
+  const _WeighCard({required this.spool});
 
   final SpoolOut spool;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+  ConsumerState<_WeighCard> createState() => _WeighCardState();
+}
 
-    // WR-01: Robust hex color parsing
-    Color swatchColor = colors.info;
-    final colorsList = spool.filament?.colors ?? const <String>[];
-    final colorHex = colorsList.isNotEmpty ? colorsList.first : null;
-    if (colorHex != null && colorHex.isNotEmpty) {
-      final h = colorHex.trim().startsWith('#')
-          ? colorHex.trim().substring(1)
-          : colorHex.trim();
-      if (h.length == 6 || h.length == 8) {
-        try {
-          swatchColor = Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
-        } catch (e) {
-          printLog('[PrintingSpoolDetailScreen] color parse failed: $e');
-        }
-      }
+class _WeighCardState extends ConsumerState<_WeighCard> {
+  final _controller = TextEditingController();
+  String? _error;
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final l10n = AppLocalizations.of(context)!;
+    final spool = widget.spool;
+    final tare = printingSpoolTare(spool) ?? 0;
+    final value = parsePrintingDecimal(_controller.text.trim());
+    // `double.tryParse` also accepts "NaN" and "Infinity".
+    if (value == null || !value.isFinite || value <= 0) {
+      setState(() => _error = l10n.printingWeighInvalid);
+      return;
     }
-
-    final filamentName = spool.filament?.name ?? '—';
-    final materialType = spool.filament?.material ?? '—';
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // Top visual card
-        Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-            border: Border.all(color: colors.outline.withValues(alpha: 0.1)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 8,
-                offset: const Offset(0, 4),
-              ),
-            ],
+    if (value < tare) {
+      setState(
+        () => _error = l10n.printingWeighBelowEmpty(tare.toStringAsFixed(0)),
+      );
+      return;
+    }
+    final remaining = math.min(value - tare, spool.weightTotal);
+    setState(() {
+      _error = null;
+      _saving = true;
+    });
+    final provider = printingSpoolDetailControllerProvider(spool.id);
+    await ref
+        .read(provider.notifier)
+        .adjustWeight(
+          WeightAdjustment(
+            weightUsed: math.max(0, spool.weightTotal - remaining),
           ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              // Gradient header line based on filament color
-              Container(
-                height: 8,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [swatchColor.withValues(alpha: 0.7), swatchColor],
-                    begin: AlignmentDirectional.centerStart,
-                    end: AlignmentDirectional.centerEnd,
+        );
+    if (!mounted) return;
+    setState(() => _saving = false);
+    final failed =
+        ref.read(provider).mutationStatus == PrintingMutationStatus.failure;
+    if (!failed) _controller.clear();
+    showHToast(
+      context,
+      failed
+          ? l10n.printingWeightAdjustError
+          : l10n.printingWeightAdjustSuccess,
+      icon: failed ? Icons.error_rounded : Icons.check_circle_rounded,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final tare = printingSpoolTare(widget.spool);
+    return GlassCard(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            tare == null
+                ? l10n.printingWeighBodyNoTare
+                : l10n.printingWeighBody(tare.toStringAsFixed(0)),
+            style: hText(context, 14.5, color: g.inkSoft, height: 1.4),
+          ),
+          const SizedBox(height: 10),
+          LayoutBuilder(
+            builder: (context, c) {
+              final field = Semantics(
+                label: l10n.printingWeighFieldLabel,
+                child: HField(
+                  controller: _controller,
+                  hint: l10n.printingWeighHint,
+                  icon: Icons.scale_outlined,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
                   ),
+                  onSubmitted: (_) => _save(),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.lg),
-                child: Column(
+              );
+              HButton save({bool full = false}) => HButton(
+                label: l10n.commonSave,
+                loading: _saving,
+                full: full,
+                onPressed: _save,
+              );
+              // Side by side (design) unless large text would squeeze the
+              // field; then Save goes full width below it.
+              if (c.maxWidth < MediaQuery.textScalerOf(context).scale(300)) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 64,
-                          height: 64,
-                          decoration: BoxDecoration(
-                            color: swatchColor,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Theme.of(context).scaffoldBackgroundColor,
-                              width: 3,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: swatchColor.withValues(alpha: 0.3),
-                                blurRadius: 8,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
+                    field,
+                    const SizedBox(height: 8),
+                    save(full: true),
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  Expanded(child: field),
+                  const SizedBox(width: 8),
+                  save(),
+                ],
+              );
+            },
+          ),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(top: 8, start: 4),
+              child: Semantics(
+                liveRegion: true,
+                child: Row(
+                  children: [
+                    Icon(Icons.error_rounded, size: 18, color: g.danger.fg),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        _error!,
+                        style: hText(
+                          context,
+                          13.5,
+                          weight: FontWeight.w600,
+                          color: g.danger.fg,
                         ),
-                        const SizedBox(width: HoomiSpacing.lg),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                filamentName,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: colors.surfaceAlt,
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Text(
-                                  materialType,
-                                  style: textTheme.labelMedium?.copyWith(
-                                    color: colors.inkSoft,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: HoomiSpacing.xl),
-                    PrintingWeightGauge(
-                      remaining: spool.weightRemaining,
-                      initial: spool.weightTotal,
+                      ),
                     ),
                   ],
                 ),
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: HoomiSpacing.xl),
-
-        // Detail list
-        _DetailGrid(spool: spool),
-      ],
+            ),
+        ],
+      ),
     );
   }
 }
@@ -689,12 +930,8 @@ class _DetailGrid extends ConsumerWidget {
       ),
     ];
 
-    return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        border: Border.all(color: colors.outline.withValues(alpha: 0.1)),
-      ),
+    return GlassCard(
+      padding: EdgeInsets.zero,
       child: Column(
         children: [
           for (var i = 0; i < rows.length; i++) ...[

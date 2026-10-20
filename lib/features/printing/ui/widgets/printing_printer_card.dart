@@ -1,101 +1,70 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/printing_models.dart';
 import '../printer_status_label.dart';
 
-/// Compact representation of a single printer — used by the detail screen
-/// header. Status chip is colored via the same mapping the list screen uses.
+/// Header of the printer detail screen (`HeroTitle`): name, Moonraker URL,
+/// status and monitoring pills, the last error as a danger banner, and, while
+/// the printer is printing, the running job with an activity bar.
 class PrintingPrinterCard extends StatelessWidget {
-  const PrintingPrinterCard({super.key, required this.printer, this.onTap});
+  const PrintingPrinterCard({super.key, required this.printer, this.job});
 
   final PrinterOut printer;
-  final VoidCallback? onTap;
+
+  /// The `in_progress` job on this printer, when one is known.
+  final PrintJobOut? job;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
-    final statusColor = printerStatusColor(printer.status, colors);
-    final statusLabel = localizedPrinterStatus(printer.status, l10n);
-
-    return HoomiCard(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.precision_manufacturing, color: colors.accent),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Text(
-                  printer.name.isEmpty ? '—' : printer.name,
-                  style: textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: colors.ink,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+    final printing = printer.status == 'printing';
+    final loaded = printer.activeSpoolName.isNotEmpty
+        ? l10n.printingPrinterLoadedSpool(printer.activeSpoolName)
+        : l10n.printingPrinterNoActiveSpool;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HeroTitle(
+          title: printer.name.isEmpty ? '—' : printer.name,
+          subtitle: printer.moonrakerUrl.isEmpty ? '—' : printer.moonrakerUrl,
+          chips: [
+            PrinterStatusPill(status: printer.status),
+            if (printer.enabled)
+              HPill(
+                label: l10n.printingPrinterToggleMonitoring,
+                tone: HTone.ok,
+                icon: Icons.visibility_outlined,
               ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            printer.moonrakerUrl.isEmpty ? '—' : printer.moonrakerUrl,
-            style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Row(
-            children: [
-              Flexible(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.sm,
-                    vertical: HoomiSpacing.xs - 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: statusColor.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-                  ),
-                  child: Text(
-                    statusLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: textTheme.labelSmall?.copyWith(
-                      color: statusColor,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Icon(
-                printer.enabled
-                    ? Icons.toggle_on_outlined
-                    : Icons.toggle_off_outlined,
-                size: 18,
-                color: printer.enabled ? colors.success : colors.inkMuted,
-                semanticLabel: printer.enabled
-                    ? l10n.printingPrinterToggleMonitoring
-                    : null,
-              ),
-            ],
-          ),
-          if (printer.lastError.isNotEmpty) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              printer.lastError,
-              style: textTheme.bodySmall?.copyWith(color: colors.danger),
-            ),
           ],
-        ],
-      ),
+        ),
+        if (printing)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: GlassCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    job == null || job!.name.isEmpty ? loaded : job!.name,
+                    style: hText(context, 16, weight: FontWeight.w700),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 10),
+                  const PrintProgressBar(),
+                ],
+              ),
+            ),
+          ),
+        if (printer.lastError.isNotEmpty)
+          HBanner(
+            tone: HTone.danger,
+            icon: Icons.error_outline_rounded,
+            title: printer.lastError,
+          ),
+      ],
     );
   }
 }

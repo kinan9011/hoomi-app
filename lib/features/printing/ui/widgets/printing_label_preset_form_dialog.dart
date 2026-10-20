@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/app_exception.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_label_presets_controller.dart';
 import '../../data/printing_repository.dart';
@@ -218,7 +218,6 @@ class _PrintingLabelPresetFormDialogState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     return AlertDialog(
       title: Text(
         _isEditing
@@ -234,18 +233,11 @@ class _PrintingLabelPresetFormDialogState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (_errorMessage != null) ...[
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.errorContainer,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      _errorMessage!,
-                      style: TextStyle(
-                        color: theme.colorScheme.onErrorContainer,
-                      ),
-                    ),
+                  HBanner(
+                    tone: HTone.danger,
+                    icon: Icons.error_outline_rounded,
+                    title: _errorMessage!,
+                    margin: EdgeInsets.zero,
                   ),
                   const SizedBox(height: 12),
                 ],
@@ -262,12 +254,12 @@ class _PrintingLabelPresetFormDialogState
                 const SizedBox(height: 12),
                 Text(
                   l10n.printingLabelPresetPaperSizeLabel,
-                  style: theme.textTheme.labelMedium,
+                  style: hText(context, 14, weight: FontWeight.w800),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
-                  spacing: HoomiSpacing.sm,
-                  runSpacing: HoomiSpacing.xs,
+                  spacing: 8,
+                  runSpacing: 4,
                   children: [
                     for (final (value, label) in <(PaperSize, String)>[
                       (PaperSize.a4, l10n.printingLabelPresetPaperSizeA4),
@@ -281,12 +273,12 @@ class _PrintingLabelPresetFormDialogState
                         l10n.printingLabelPresetPaperSizeCustom,
                       ),
                     ])
-                      ChoiceChip(
-                        label: Text(label),
+                      HChip(
+                        label: label,
                         selected: _paperSize == value,
-                        onSelected: _submitting
+                        onTap: _submitting
                             ? null
-                            : (_) => setState(() => _paperSize = value),
+                            : () => setState(() => _paperSize = value),
                       ),
                   ],
                 ),
@@ -431,12 +423,12 @@ class _PrintingLabelPresetFormDialogState
                 const SizedBox(height: 12),
                 Text(
                   l10n.printingLabelPresetQrModeLabel,
-                  style: theme.textTheme.labelMedium,
+                  style: hText(context, 14, weight: FontWeight.w800),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
-                  spacing: HoomiSpacing.sm,
-                  runSpacing: HoomiSpacing.xs,
+                  spacing: 8,
+                  runSpacing: 4,
                   children: [
                     for (final (value, label) in <(QRDisplayMode, String)>[
                       (QRDisplayMode.url, l10n.printingLabelPresetQrModeUrl),
@@ -447,12 +439,12 @@ class _PrintingLabelPresetFormDialogState
                       (QRDisplayMode.both, l10n.printingLabelPresetQrModeBoth),
                       (QRDisplayMode.none, l10n.printingLabelPresetQrModeNone),
                     ])
-                      ChoiceChip(
-                        label: Text(label),
+                      HChip(
+                        label: label,
                         selected: _qrMode == value,
-                        onSelected: _submitting
+                        onTap: _submitting
                             ? null
-                            : (_) => setState(() => _qrMode = value),
+                            : () => setState(() => _qrMode = value),
                       ),
                   ],
                 ),
@@ -462,21 +454,16 @@ class _PrintingLabelPresetFormDialogState
         ),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.cancel,
           onPressed: _submitting
               ? null
               : () => Navigator.of(context).pop(false),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(
+        HButton(
+          label: l10n.save,
+          loading: _submitting,
           onPressed: _submitting ? null : _submit,
-          child: _submitting
-              ? const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(l10n.save),
         ),
       ],
     );

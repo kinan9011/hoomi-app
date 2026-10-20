@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_ai_repository.dart';
@@ -149,14 +150,14 @@ void main() {
 
       expect(find.text("AI isn't set up yet"), findsOneWidget);
       expect(find.byType(TabBar), findsNothing);
-      expect(find.byType(FloatingActionButton), findsNothing);
+      expect(find.byType(HFab), findsNothing);
     },
   );
 
   testWidgets('a member never sees the new-suggestion FAB', (tester) async {
     await pumpScreen(tester, canManageAI: false);
 
-    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(find.byType(HFab), findsNothing);
   });
 
   testWidgets(
@@ -165,7 +166,7 @@ void main() {
     (tester) async {
       await pumpScreen(tester, canManageAI: true);
 
-      expect(find.byType(FloatingActionButton), findsOneWidget);
+      expect(find.byType(HFab), findsOneWidget);
     },
   );
 
@@ -175,15 +176,16 @@ void main() {
     (tester) async {
       await pumpScreen(tester, canManageAI: true);
 
-      await tester.tap(find.byType(FloatingActionButton));
+      await tester.tap(find.byType(HFab));
       await tester.pumpAndSettle();
-      expect(find.text('New suggestion'), findsOneWidget);
+      // The FAB label behind the sheet plus the sheet title.
+      expect(find.text('New suggestion'), findsNWidgets(2));
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
+      await tester.tap(find.widgetWithText(HButton, 'Continue'));
       await tester.pumpAndSettle();
       expect(find.text('Send to AI provider?'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(OutlinedButton, 'Cancel'));
+      await tester.tap(find.widgetWithText(HButton, 'Cancel'));
       await tester.pumpAndSettle();
 
       verifyNever(() => repository.createSuggestion(any()));
@@ -203,11 +205,11 @@ void main() {
     );
     await pumpScreen(tester, canManageAI: true);
 
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byType(HFab));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
+    await tester.tap(find.widgetWithText(HButton, 'Continue'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Send'));
+    await tester.tap(find.widgetWithText(HButton, 'Send'));
     await tester.pumpAndSettle();
 
     verify(() => repository.createSuggestion(any())).called(1);
@@ -277,7 +279,7 @@ void main() {
     ).thenThrow(const ValidationException(message: 'item did not resolve'));
     await pumpScreen(tester, canManageAI: true, suggestions: [_suggestion()]);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Accept'));
+    await tester.tap(find.widgetWithText(HButton, 'Accept'));
     await tester.pumpAndSettle();
 
     expect(
@@ -307,7 +309,7 @@ void main() {
     expect(find.text('Capsule wardrobe'), findsNothing);
     expect(find.byTooltip('AI settings'), findsNothing);
     expect(find.byTooltip('Audit log'), findsNothing);
-    expect(find.widgetWithText(FilledButton, 'Accept'), findsNothing);
+    expect(find.widgetWithText(HButton, 'Accept'), findsNothing);
   });
 
   testWidgets('Arabic RTL at 2x text on a 320 px phone: cards and decision '
@@ -325,6 +327,6 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(FilledButton), findsWidgets);
+    expect(find.byType(HButton), findsWidgets);
   });
 }

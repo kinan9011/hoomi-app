@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Outcome of an URL validation attempt.
@@ -168,15 +169,11 @@ class _PrintingCatalogJsonPreviewSheetState
             ),
           ],
           const SizedBox(height: HoomiSpacing.md),
-          FilledButton(
+          HButton(
+            full: true,
+            label: l10n.printingCatalogJsonPreviewSubmit,
+            loading: widget.isSubmitting,
             onPressed: widget.isSubmitting ? null : _submit,
-            child: widget.isSubmitting
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(l10n.printingCatalogJsonPreviewSubmit),
           ),
         ],
       ),

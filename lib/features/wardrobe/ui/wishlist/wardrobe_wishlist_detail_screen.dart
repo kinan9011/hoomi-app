@@ -11,13 +11,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_mutation_status.dart';
 import '../../controllers/wardrobe_wishlist_detail_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
@@ -27,8 +28,6 @@ import 'wardrobe_wishlist_form_screen.dart';
 import 'wardrobe_wishlist_format.dart';
 import 'wardrobe_wishlist_screen.dart' show confirmWishlistDelete;
 import 'widgets/wardrobe_wishlist_price_chart.dart';
-
-const double _kMaxContentWidth = 720;
 
 enum _WishlistMenuAction { delete }
 
@@ -40,6 +39,7 @@ class WardrobeWishlistDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     final provider = wardrobeWishlistDetailControllerProvider(wishlistItemId);
     final state = ref.watch(provider);
     final controller = ref.read(provider.notifier);
@@ -47,125 +47,117 @@ class WardrobeWishlistDetailScreen extends ConsumerWidget {
     final item = state.item;
     final isFulfilled = item?.fulfilledAt != null;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          item?.product ?? l10n.wardrobeWishlistTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: [
-          if (canManage && item != null) ...[
-            // A fulfilled item cannot be edited (the backend answers 409).
-            if (!isFulfilled)
-              IconButton(
-                tooltip: l10n.wardrobeWishlistEditTitle,
-                icon: const Icon(Icons.edit_outlined),
-                onPressed: () => Navigator.of(context).push<bool>(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        WardrobeWishlistFormScreen(initialItem: item),
-                  ),
-                ),
+    final actions = <Widget>[
+      if (canManage && item != null) ...[
+        // A fulfilled item cannot be edited (the backend answers 409).
+        if (!isFulfilled)
+          HIconButton(
+            icon: Icons.edit_outlined,
+            label: l10n.wardrobeWishlistEditTitle,
+            onPressed: () => Navigator.of(context).push<bool>(
+              MaterialPageRoute(
+                builder: (_) => WardrobeWishlistFormScreen(initialItem: item),
               ),
-            PopupMenuButton<_WishlistMenuAction>(
-              tooltip: l10n.wardrobeWishlistMoreActions,
-              onSelected: (_) => _delete(context, controller),
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: _WishlistMenuAction.delete,
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      Icons.delete_outline,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                    title: Text(l10n.wardrobeWishlistDeleteAction),
-                  ),
-                ),
-              ],
+            ),
+          ),
+        PopupMenuButton<_WishlistMenuAction>(
+          tooltip: l10n.wardrobeWishlistMoreActions,
+          icon: Icon(Icons.more_horiz_rounded, color: g.ink),
+          onSelected: (_) => _delete(context, controller),
+          itemBuilder: (context) => [
+            PopupMenuItem(
+              value: _WishlistMenuAction.delete,
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.delete_outline, color: g.danger.fg),
+                title: Text(l10n.wardrobeWishlistDeleteAction),
+              ),
             ),
           ],
-        ],
-      ),
-      body: SafeArea(
-        child: switch (state.status) {
-          WardrobeWishlistDetailStatus.initial ||
-          WardrobeWishlistDetailStatus.loading => Center(
-            child: LoadingView(semanticsLabel: l10n.wardrobeWishlistTitle),
+        ),
+      ],
+    ];
+
+    final List<Widget> content = switch (state.status) {
+      WardrobeWishlistDetailStatus.initial ||
+      WardrobeWishlistDetailStatus.loading => [
+        SizedBox(
+          height: 320,
+          child: LoadingView(semanticsLabel: l10n.wardrobeWishlistTitle),
+        ),
+      ],
+      WardrobeWishlistDetailStatus.notFound => [
+        EmptyStateView(
+          icon: Icons.favorite_border_rounded,
+          title: l10n.wardrobeWishlistNotFoundTitle,
+          subtitle: l10n.wardrobeWishlistNotFoundBody,
+          action: HButton.glass(
+            icon: Icons.arrow_back_rounded,
+            label: l10n.wardrobeWishlistBackToList,
+            onPressed: () => _leave(context),
           ),
-          WardrobeWishlistDetailStatus.notFound => Center(
-            child: EmptyStateView(
-              icon: Icons.favorite_border_rounded,
-              title: l10n.wardrobeWishlistNotFoundTitle,
-              subtitle: l10n.wardrobeWishlistNotFoundBody,
-              action: OutlinedButton.icon(
-                icon: const Icon(Icons.arrow_back),
-                label: Text(l10n.wardrobeWishlistBackToList),
-                onPressed: () => _leave(context),
-              ),
-            ),
-          ),
-          WardrobeWishlistDetailStatus.failure => Center(
-            child: ErrorView(
-              message: l10n.wardrobeWishlistItemLoadError,
-              retryLabel: l10n.retry,
-              onRetry: controller.retry,
-            ),
-          ),
-          WardrobeWishlistDetailStatus.loaded =>
-            item == null
-                ? Center(
-                    child: ErrorView(
-                      message: l10n.wardrobeWishlistItemLoadError,
-                      retryLabel: l10n.retry,
-                      onRetry: controller.retry,
-                    ),
-                  )
-                : RefreshIndicator(
-                    onRefresh: () async {
-                      await controller.refresh();
-                      if (ref.read(provider).error != null && context.mounted) {
-                        _snack(context, l10n.wardrobeWishlistItemLoadError);
-                      }
-                    },
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.all(HoomiSpacing.md),
-                      children: [
-                        _constrained(
-                          _WishlistHeaderCard(
-                            item: item,
-                            isOwner: canManage,
-                            isFulfilling:
-                                state.fulfillStatus ==
-                                WardrobeMutationStatus.submitting,
-                            onFulfill: () => _fulfill(context, ref, item),
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        _constrained(_AdviceSection(advice: state.advice)),
-                        const SizedBox(height: HoomiSpacing.md),
-                        _constrained(
-                          _PriceHistorySection(
-                            item: item,
-                            priceLog: state.priceEvents,
-                            canLog: canManage && !isFulfilled,
-                            onAddPriceEvent: controller.addPriceEvent,
-                          ),
-                        ),
-                      ],
-                    ),
+        ),
+      ],
+      WardrobeWishlistDetailStatus.failure => [_loadError(l10n, controller)],
+      WardrobeWishlistDetailStatus.loaded =>
+        item == null
+            ? [_loadError(l10n, controller)]
+            : [
+                DetailLayout(
+                  hero: _WishlistHero(
+                    item: item,
+                    isOwner: canManage,
+                    isFulfilling:
+                        state.fulfillStatus ==
+                        WardrobeMutationStatus.submitting,
+                    onFulfill: () => _fulfill(context, ref, item),
                   ),
-        },
+                  body: [
+                    SecTitle(title: l10n.wardrobeWishlistAdviceHeading),
+                    _AdviceSection(advice: state.advice),
+                    SecTitle(title: l10n.wardrobeWishlistPriceHistoryHeading),
+                    _PriceHistorySection(
+                      item: item,
+                      priceLog: state.priceEvents,
+                      canLog: canManage && !isFulfilled,
+                      onAddPriceEvent: controller.addPriceEvent,
+                    ),
+                  ],
+                ),
+              ],
+    };
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        bottomBar: false,
+        top: shellTopBar(
+          context,
+          title: item?.product ?? l10n.wardrobeWishlistTitle,
+          actions: actions,
+        ),
+        onRefresh: state.status == WardrobeWishlistDetailStatus.loaded
+            ? () async {
+                await controller.refresh();
+                if (ref.read(provider).error != null && context.mounted) {
+                  _snack(context, l10n.wardrobeWishlistItemLoadError);
+                }
+              }
+            : null,
+        children: content,
       ),
     );
   }
 
-  static Widget _constrained(Widget child) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: _kMaxContentWidth),
-      child: child,
+  Widget _loadError(
+    AppLocalizations l10n,
+    WardrobeWishlistDetailController controller,
+  ) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 320),
+    child: ErrorView(
+      message: l10n.wardrobeWishlistItemLoadError,
+      retryLabel: l10n.retry,
+      onRetry: controller.retry,
     ),
   );
 
@@ -244,8 +236,10 @@ void _snack(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
-class _WishlistHeaderCard extends StatelessWidget {
-  const _WishlistHeaderCard({
+/// Hero column: tinted box, product, price / priority chips, detail rows and
+/// the "Mark Fulfilled" action (or the bought-on line).
+class _WishlistHero extends StatelessWidget {
+  const _WishlistHero({
     required this.item,
     required this.isOwner,
     required this.isFulfilling,
@@ -260,129 +254,134 @@ class _WishlistHeaderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final isFulfilled = item.fulfilledAt != null;
     final url = item.url?.trim() ?? '';
 
-    final details = <(String, String)>[
+    final details = <(String, String, IconData)>[
       if (item.desiredSize?.trim().isNotEmpty ?? false)
-        (l10n.wardrobeWishlistSizeLabel, item.desiredSize!.trim()),
+        (
+          l10n.wardrobeWishlistSizeLabel,
+          item.desiredSize!.trim(),
+          Icons.straighten_rounded,
+        ),
       if (item.desiredColour?.trim().isNotEmpty ?? false)
-        (l10n.wardrobeWishlistColourLabel, item.desiredColour!.trim()),
+        (
+          l10n.wardrobeWishlistColourLabel,
+          item.desiredColour!.trim(),
+          Icons.palette_outlined,
+        ),
       if (item.fabricNote?.trim().isNotEmpty ?? false)
-        (l10n.wardrobeWishlistFabricLabel, item.fabricNote!.trim()),
+        (
+          l10n.wardrobeWishlistFabricLabel,
+          item.fabricNote!.trim(),
+          Icons.texture_rounded,
+        ),
       (
         l10n.wardrobeWishlistAvailabilityLabel,
         wardrobeWishlistAvailabilityLabel(l10n, item.availability),
+        Icons.inventory_2_outlined,
       ),
       if (item.purchaseDeadline != null)
         (
           l10n.wardrobeWishlistDeadlineLabel,
           formatWardrobeWishlistDate(item.purchaseDeadline!, locale),
+          Icons.event_outlined,
         ),
       if (item.expectedOutfitCount > 0)
         (
           l10n.wardrobeWishlistExpectedOutfitsLabel,
           '${item.expectedOutfitCount}',
+          Icons.checkroom_outlined,
         ),
       if (item.reason?.trim().isNotEmpty ?? false)
-        (l10n.wardrobeWishlistReasonLabel, item.reason!.trim()),
+        (
+          l10n.wardrobeWishlistReasonLabel,
+          item.reason!.trim(),
+          Icons.lightbulb_outline_rounded,
+        ),
     ];
 
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: 4),
-                child: Icon(
-                  isFulfilled
-                      ? Icons.check_circle_rounded
-                      : Icons.favorite_border_rounded,
-                  color: isFulfilled ? colors.success : colors.accent,
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Text(
-                  item.product,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HeroBox(
+          hue: isFulfilled ? 150 : HoomiModule.wardrobe.hue,
+          icon: isFulfilled
+              ? Icons.check_circle_rounded
+              : Icons.favorite_rounded,
+          height: 140,
+        ),
+        HeroTitle(
+          title: item.product,
+          chips: [
+            if (item.targetPriceMinor > 0)
+              HPill(
+                icon: Icons.sell_outlined,
+                label: l10n.wardrobeWishlistTargetPriceChip(
+                  formatWardrobeWishlistMoney(
+                    item.targetPriceMinor,
+                    item.currency,
+                    locale,
                   ),
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
-            children: [
-              if (item.targetPriceMinor > 0)
-                Chip(
-                  avatar: const Icon(Icons.sell_outlined, size: 16),
-                  label: Text(
-                    l10n.wardrobeWishlistTargetPriceChip(
-                      formatWardrobeWishlistMoney(
-                        item.targetPriceMinor,
-                        item.currency,
-                        locale,
-                      ),
-                    ),
-                  ),
-                  visualDensity: VisualDensity.compact,
-                ),
-              Chip(
-                avatar: const Icon(Icons.flag_outlined, size: 16),
-                label: Text(
-                  l10n.wardrobeWishlistPriorityChip(
-                    wardrobeWishlistPriorityLabel(l10n, item.priority),
-                  ),
-                ),
-                visualDensity: VisualDensity.compact,
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          for (final (label, value) in details) _DetailRow(label, value),
-          if (url.isNotEmpty) ...[
-            const SizedBox(height: HoomiSpacing.xs),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                icon: const Icon(Icons.open_in_new, size: 18),
-                label: Text(l10n.wardrobeWishlistOpenLink),
-                onPressed: () => _openUrl(context, url),
+            HPill(
+              icon: Icons.flag_outlined,
+              tone: item.priority == WardrobeWishlistPriority.high
+                  ? HTone.danger
+                  : HTone.info,
+              label: l10n.wardrobeWishlistPriorityChip(
+                wardrobeWishlistPriorityLabel(l10n, item.priority),
               ),
             ),
           ],
-          if (isFulfilled) ...[
-            const Divider(height: HoomiSpacing.lg),
-            Row(
-              children: [
-                Icon(Icons.check, color: colors.success, size: 18),
-                const SizedBox(width: HoomiSpacing.xs),
-                Expanded(
-                  child: Text(
-                    l10n.wardrobeWishlistFulfilledOn(
-                      formatWardrobeWishlistDate(item.fulfilledAt!, locale),
-                    ),
-                    style: theme.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 16),
+        GlassList(
+          children: [
+            for (final (label, value, icon) in details)
+              MergeSemantics(
+                child: HRow(
+                  leading: SizedBox(
+                    width: 28,
+                    child: Icon(icon, color: g.inkSoft),
                   ),
+                  title: Text(value, maxLines: 8),
+                  subtitle: Text(label),
                 ),
-              ],
+              ),
+          ],
+        ),
+        if (url.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: HButton.glass(
+                icon: Icons.open_in_new_rounded,
+                label: l10n.wardrobeWishlistOpenLink,
+                onPressed: () => _openUrl(context, url),
+              ),
             ),
-            if (item.sourceFulfillmentItemId != null)
-              Align(
+          ),
+        if (isFulfilled) ...[
+          HBanner(
+            tone: HTone.ok,
+            icon: Icons.check_rounded,
+            title: l10n.wardrobeWishlistFulfilledOn(
+              formatWardrobeWishlistDate(item.fulfilledAt!, locale),
+            ),
+          ),
+          if (item.sourceFulfillmentItemId != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  icon: const Icon(Icons.checkroom_outlined, size: 18),
-                  label: Text(l10n.wardrobeWishlistViewBoughtItem),
+                child: HButton.glass(
+                  icon: Icons.checkroom_outlined,
+                  label: l10n.wardrobeWishlistViewBoughtItem,
                   onPressed: () => context.push(
                     Routes.wardrobeItemDetail_(
                       id: item.sourceFulfillmentItemId!,
@@ -390,28 +389,25 @@ class _WishlistHeaderCard extends StatelessWidget {
                   ),
                 ),
               ),
-          ] else if (isOwner) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            FilledButton.icon(
-              icon: isFulfilling
-                  ? const SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.shopping_bag_outlined),
-              label: Text(l10n.wardrobeWishlistFulfillAction),
-              onPressed: isFulfilling ? null : onFulfill,
             ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
+        ] else if (isOwner) ...[
+          const SizedBox(height: 16),
+          HButton(
+            full: true,
+            icon: Icons.shopping_bag_outlined,
+            label: l10n.wardrobeWishlistFulfillAction,
+            loading: isFulfilling,
+            onPressed: onFulfill,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 8, left: 4, right: 4),
+            child: Text(
               l10n.wardrobeWishlistFulfillBody,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+              style: hText(context, 13, color: g.inkSoft),
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 
@@ -432,35 +428,6 @@ class _WishlistHeaderCard extends StatelessWidget {
   }
 }
 
-class _DetailRow extends StatelessWidget {
-  const _DetailRow(this.label, this.value);
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              label,
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            Text(value, style: theme.textTheme.bodyMedium),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _AdviceSection extends StatelessWidget {
   const _AdviceSection({required this.advice});
 
@@ -469,39 +436,20 @@ class _AdviceSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
 
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.lightbulb_outline, color: colors.warning),
-              const SizedBox(width: HoomiSpacing.xs),
-              Expanded(
-                child: Text(
-                  l10n.wardrobeWishlistAdviceHeading,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          if (advice.isEmpty)
-            Text(
+    return GlassCard(
+      child: advice.isEmpty
+          ? Text(
               l10n.wardrobeWishlistNoAdvice,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+              style: hText(context, 14.5, color: g.inkSoft),
             )
-          else
-            for (final finding in advice) _AdviceRow(finding: finding),
-        ],
-      ),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final finding in advice) _AdviceRow(finding: finding),
+              ],
+            ),
     );
   }
 }
@@ -514,41 +462,34 @@ class _AdviceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final text = wardrobeWishlistAdviceText(l10n, finding);
     final isBlock = finding.severity == 'block';
     final icon = isBlock
         ? Icons.error_outline
         : (text.positive ? Icons.thumb_up_alt_outlined : Icons.info_outline);
-    final color = isBlock
-        ? colors.danger
-        : (text.positive ? colors.success : colors.warning);
+    final color = isBlock ? g.danger.fg : (text.positive ? g.ok.fg : g.warn.fg);
 
     return MergeSemantics(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+        padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(icon, color: color, size: 20),
-            const SizedBox(width: HoomiSpacing.sm),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     text.title,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: hText(context, 15, weight: FontWeight.w700),
                   ),
                   if (text.body != null)
                     Text(
                       text.body!,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
+                      style: hText(context, 13.5, color: g.inkSoft),
                     ),
                 ],
               ),
@@ -579,8 +520,7 @@ class _PriceHistorySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final newestFirst = priceLog.reversed.toList(growable: false);
     final latest = newestFirst.isEmpty ? null : newestFirst.first;
@@ -590,41 +530,33 @@ class _PriceHistorySection extends StatelessWidget {
         latest.currency.toUpperCase() == item.currency.toUpperCase() &&
         latest.priceMinor <= item.targetPriceMinor;
 
-    return HoomiCard(
+    return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.wardrobeWishlistPriceHistoryHeading,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          if (canLog) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.add, size: 18),
-                label: Text(l10n.wardrobeWishlistAddPriceEventAction),
-                onPressed: () => _logPrice(context),
+          if (canLog)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: HButton.tonal(
+                  icon: Icons.add_rounded,
+                  label: l10n.wardrobeWishlistAddPriceEventAction,
+                  onPressed: () => _logPrice(context),
+                ),
               ),
             ),
-          ],
-          const SizedBox(height: HoomiSpacing.sm),
           if (atOrBelowTarget)
             Padding(
-              padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+              padding: const EdgeInsets.only(bottom: 12),
               child: Row(
                 children: [
-                  Icon(Icons.trending_down, color: colors.success, size: 18),
-                  const SizedBox(width: HoomiSpacing.xs),
+                  Icon(Icons.trending_down, color: g.ok.fg, size: 18),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       l10n.wardrobeWishlistAtTargetPrice,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.success,
-                      ),
+                      style: hText(context, 14.5, color: g.ok.fg),
                     ),
                   ),
                 ],
@@ -636,21 +568,15 @@ class _PriceHistorySection extends StatelessWidget {
               targetPriceMinor: item.targetPriceMinor,
             ),
           if (priceLog.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-              child: Text(
-                l10n.wardrobeWishlistPriceHistoryEmpty,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
+            Text(
+              l10n.wardrobeWishlistPriceHistoryEmpty,
+              style: hText(context, 14.5, color: g.inkSoft),
             )
           else
-            for (final (index, event) in newestFirst.indexed) ...[
-              if (index > 0) const Divider(height: 1),
+            for (final (index, event) in newestFirst.indexed)
               MergeSemantics(
-                child: ListTile(
-                  contentPadding: EdgeInsets.zero,
+                child: HRow(
+                  divider: index > 0,
                   title: Text(
                     formatWardrobeWishlistMoney(
                       event.priceMinor,
@@ -666,7 +592,6 @@ class _PriceHistorySection extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
         ],
       ),
     );
@@ -674,9 +599,10 @@ class _PriceHistorySection extends StatelessWidget {
 
   Future<void> _logPrice(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    final request = await showDialog<WardrobeAddPriceEventRequest>(
-      context: context,
-      builder: (_) => _LogPriceDialog(currency: item.currency),
+    final request = await showGlassSheet<WardrobeAddPriceEventRequest>(
+      context,
+      title: l10n.wardrobeWishlistAddPriceEventAction,
+      builder: (_) => _LogPriceForm(currency: item.currency),
     );
     if (request == null || !context.mounted) return;
     final ok = await onAddPriceEvent(request);
@@ -690,16 +616,16 @@ class _PriceHistorySection extends StatelessWidget {
   }
 }
 
-class _LogPriceDialog extends StatefulWidget {
-  const _LogPriceDialog({required this.currency});
+class _LogPriceForm extends StatefulWidget {
+  const _LogPriceForm({required this.currency});
 
   final String currency;
 
   @override
-  State<_LogPriceDialog> createState() => _LogPriceDialogState();
+  State<_LogPriceForm> createState() => _LogPriceFormState();
 }
 
-class _LogPriceDialogState extends State<_LogPriceDialog> {
+class _LogPriceFormState extends State<_LogPriceForm> {
   final _formKey = GlobalKey<FormState>();
   final _priceController = TextEditingController();
   final _sourceController = TextEditingController();
@@ -730,53 +656,42 @@ class _LogPriceDialogState extends State<_LogPriceDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
-    return AlertDialog(
-      title: Text(l10n.wardrobeWishlistAddPriceEventAction),
-      content: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextFormField(
-                controller: _priceController,
-                autofocus: true,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeWishlistPriceEventPriceLabel,
-                  hintText: formatWardrobeMoneyInput(11999, locale),
-                  suffixText: widget.currency.toUpperCase(),
-                ),
-                validator: (val) {
-                  final minor = parseWardrobeWishlistMoney(val ?? '');
-                  if (minor == null || minor <= 0) {
-                    return l10n.wardrobeWishlistPriceInvalid;
-                  }
-                  return null;
-                },
-                onFieldSubmitted: (_) => _submit(),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextFormField(
-                controller: _sourceController,
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeWishlistPriceEventSourceLabel,
-                  hintText: l10n.wardrobeWishlistPriceEventSourceHint,
-                ),
-              ),
-            ],
+    return Form(
+      key: _formKey,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextFormField(
+            controller: _priceController,
+            autofocus: true,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: l10n.wardrobeWishlistPriceEventPriceLabel,
+              hintText: formatWardrobeMoneyInput(11999, locale),
+              suffixText: widget.currency.toUpperCase(),
+            ),
+            validator: (val) {
+              final minor = parseWardrobeWishlistMoney(val ?? '');
+              if (minor == null || minor <= 0) {
+                return l10n.wardrobeWishlistPriceInvalid;
+              }
+              return null;
+            },
+            onFieldSubmitted: (_) => _submit(),
           ),
-        ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _sourceController,
+            decoration: InputDecoration(
+              labelText: l10n.wardrobeWishlistPriceEventSourceLabel,
+              hintText: l10n.wardrobeWishlistPriceEventSourceHint,
+            ),
+          ),
+          const SizedBox(height: 18),
+          HButton(full: true, label: l10n.save, onPressed: _submit),
+        ],
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(onPressed: _submit, child: Text(l10n.save)),
-      ],
     );
   }
 }

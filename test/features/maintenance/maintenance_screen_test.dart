@@ -9,6 +9,7 @@ import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
 import 'package:hoomi_app/core/websocket/websocket_provider.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/maintenance/data/maintenance_controller.dart';
@@ -162,9 +163,9 @@ void main() {
     await tester.pumpWidget(_app(overrides: overrides()));
     await tester.pump();
 
-    expect(find.widgetWithText(AppBar, 'Maintenance'), findsOneWidget);
-    expect(find.widgetWithText(Tab, 'Scheduled'), findsOneWidget);
-    expect(find.widgetWithText(Tab, 'Completed'), findsOneWidget);
+    expect(find.text('Maintenance'), findsOneWidget);
+    expect(find.text('Scheduled'), findsOneWidget);
+    expect(find.text('Completed'), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     gate.complete(const MaintenancePage());
     await tester.pumpAndSettle();
@@ -239,13 +240,15 @@ void main() {
 
     expect(find.text('Engine Check'), findsOneWidget);
     expect(find.text('Scheduled'), findsWidgets);
-    expect(find.textContaining('Due '), findsNWidgets(2));
+    // Due wording replaced the "Due {date}" chip (design).
+    expect(find.text('In 3 days'), findsOneWidget);
+    expect(find.text('40 days late'), findsOneWidget);
     expect(find.text('\$49.99'), findsOneWidget);
-    expect(find.text('Every 90 days'), findsOneWidget);
+    expect(find.textContaining('Every 90 days'), findsOneWidget);
     expect(find.text('Synthetic oil'), findsOneWidget);
-    expect(find.text('My Car'), findsOneWidget);
+    expect(find.textContaining('My Car'), findsOneWidget);
     expect(find.text('Overdue'), findsWidgets);
-    expect(find.text('Mark as Completed'), findsNWidgets(2));
+    expect(find.text('Done'), findsNWidgets(2));
   });
 
   testWidgets('mark complete PATCHes the completion date and confirms', (
@@ -258,11 +261,12 @@ void main() {
     await tester.pumpWidget(_app(overrides: overrides()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Mark as Completed'));
+    await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
 
     expect(capturedPatch('maint-1'), {'completedDate': apiDateOnly(_today())});
-    expect(find.text('Marked as complete'), findsOneWidget);
+    // Recurring: "Done. Next one in …" (design copy).
+    expect(find.text('Done. Next one in 90 days'), findsOneWidget);
     // Recurring: the server already scheduled the next one, so no undo.
     expect(find.widgetWithText(SnackBarAction, 'Undo'), findsNothing);
   });
@@ -278,7 +282,7 @@ void main() {
     await tester.pumpWidget(_app(overrides: overrides()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Mark as Completed'));
+    await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(SnackBarAction, 'Undo'));
     await tester.pumpAndSettle();
@@ -303,7 +307,7 @@ void main() {
     await tester.pumpWidget(_app(overrides: overrides()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Mark as Completed').first);
+    await tester.tap(find.text('Done').first);
     await tester.pump();
     await tester.pump();
 
@@ -324,7 +328,7 @@ void main() {
     await tester.pumpWidget(_app(overrides: overrides()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('More actions'));
+    await tester.longPress(find.text('Engine Check'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Snooze'));
     await tester.pumpAndSettle();
@@ -359,7 +363,7 @@ void main() {
     await tester.pumpWidget(_app(overrides: overrides()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('More actions'));
+    await tester.longPress(find.text('Engine Check'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete Maintenance'));
     await tester.pumpAndSettle();
@@ -383,7 +387,7 @@ void main() {
     await tester.pumpWidget(_app(overrides: overrides()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Overdue'));
+    await tester.tap(find.widgetWithText(HChip, 'Overdue'));
     await tester.pumpAndSettle();
     // Filtered by the server, not over the loaded page.
     verify(
@@ -398,13 +402,13 @@ void main() {
     expect(find.text('Smoke alarm battery'), findsOneWidget);
     expect(find.text('Engine Check'), findsNothing);
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'This week'));
+    await tester.tap(find.widgetWithText(HChip, 'This week'));
     await tester.pumpAndSettle();
     // Neither a 40-day-old task nor (maybe) one 3 days out is guaranteed in
     // this calendar week, so only check the overdue one is gone.
     expect(find.text('Smoke alarm battery'), findsNothing);
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
+    await tester.tap(find.widgetWithText(HChip, 'All'));
     await tester.pumpAndSettle();
     expect(find.byType(MaintenanceEntryCard), findsNWidgets(2));
   });
@@ -419,16 +423,16 @@ void main() {
     await tester.pumpWidget(_app(overrides: overrides()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(Tab, 'Completed'));
+    await tester.tap(find.text('Completed'));
     await tester.pumpAndSettle();
 
     expect(find.text('Tyre rotation'), findsOneWidget);
     expect(find.text('Engine Check'), findsNothing);
-    expect(find.text('Mark as Completed'), findsNothing);
-    expect(find.widgetWithText(ChoiceChip, 'Overdue'), findsNothing);
+    expect(find.text('Done'), findsNothing);
+    expect(find.widgetWithText(HChip, 'Overdue'), findsNothing);
     expect(find.textContaining('Completed '), findsWidgets);
 
-    await tester.tap(find.byTooltip('More actions'));
+    await tester.longPress(find.text('Tyre rotation'));
     await tester.pumpAndSettle();
     expect(find.text('Snooze'), findsNothing);
   });
@@ -506,6 +510,11 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(tester.takeException(), isNull);
+        await tester.dragUntilVisible(
+          find.text('Replace the dishwasher water filter cartridge'),
+          find.byType(ListView).first,
+          const Offset(0, -200),
+        );
         final title = tester.getSize(
           find.text('Replace the dishwasher water filter cartridge'),
         );

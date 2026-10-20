@@ -8,12 +8,16 @@ import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
-import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/printing_filaments_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_filament_card.dart';
@@ -33,7 +37,6 @@ class PrintingMaterialsScreen extends ConsumerStatefulWidget {
 class _PrintingMaterialsScreenState
     extends ConsumerState<PrintingMaterialsScreen> {
   PrintingViewMode _viewMode = PrintingViewMode.list;
-  bool _isSearchExpanded = false;
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
   String _searchQuery = '';
@@ -95,7 +98,6 @@ class _PrintingMaterialsScreenState
       _selectedManufacturerId = null;
       _searchController.clear();
       _searchQuery = '';
-      _isSearchExpanded = false;
     });
   }
 
@@ -175,11 +177,6 @@ class _PrintingMaterialsScreenState
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
       builder: (_) => _MaterialsFilterSheet(
         uniqueMaterials: uniqueMaterials,
         uniqueManufacturers: uniqueManufacturers,
@@ -203,33 +200,12 @@ class _PrintingMaterialsScreenState
     final state = ref.watch(printingFilamentsControllerProvider);
     final notifier = ref.read(printingFilamentsControllerProvider.notifier);
     final density = ref.watch(appearanceNotifierProvider).density;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    // Loading guard — show full-screen spinner when no data yet
-    if (state.status == PrintingFilamentsStatus.loading &&
-        state.filaments.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingMaterialsTitle)),
-        body: SafeArea(
-          child: LoadingView(message: l10n.printingLoadingMaterials),
-        ),
-      );
-    }
-
-    // Failure guard — show error + retry when no cached data
-    if (state.status == PrintingFilamentsStatus.failure &&
-        state.filaments.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingMaterialsTitle)),
-        body: SafeArea(
-          child: ErrorView(
-            message: l10n.printingMaterialsErrorState,
-            retryLabel: l10n.retry,
-            onRetry: notifier.refresh,
-          ),
-        ),
-      );
-    }
+    final loading =
+        state.status == PrintingFilamentsStatus.loading &&
+        state.filaments.isEmpty;
+    final failed =
+        state.status == PrintingFilamentsStatus.failure &&
+        state.filaments.isEmpty;
 
     // Extract unique materials & manufacturers for filters
     final uniqueMaterials =
@@ -284,201 +260,168 @@ class _PrintingMaterialsScreenState
       return true;
     }).toList();
 
-    final isDesktop = MediaQuery.of(context).size.width > 800;
+    final hasData = state.filaments.isNotEmpty;
 
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: HoomiSpacing.md,
-        title: LayoutBuilder(
-          builder: (context, constraints) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                if (!_isSearchExpanded)
-                  Expanded(
-                    child: Text(
-                      l10n.printingMaterialsTitle,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 250),
-                  curve: Curves.easeInOut,
-                  child: SizedBox(
-                    width: _isSearchExpanded ? constraints.maxWidth - 48 : 0,
-                    height: 40,
-                    child: _isSearchExpanded
-                        ? TextField(
-                            controller: _searchController,
-                            focusNode: _searchFocusNode,
-                            decoration: InputDecoration(
-                              hintText: l10n.printingMaterialsSearchHint,
-                              filled: true,
-                              fillColor: colors.surfaceAlt,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(
-                                  HoomiSpacing.sm,
-                                ),
-                                borderSide: BorderSide.none,
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: HoomiSpacing.md,
-                              ),
-                            ),
-                          )
-                        : null,
-                  ),
+      backgroundColor: Colors.transparent,
+      // The empty state carries its own add button.
+      floatingActionButton: hasData
+          ? HFab(
+              label: l10n.printingAddMaterialFabTooltip,
+              onPressed: () => _showCreateDialog(context),
+            )
+          : null,
+      body: GlassScreen(
+        top: shellTopBar(
+          context,
+          actions: [
+            if (hasData)
+              HIconButton(
+                icon: Icons.tune_rounded,
+                label: l10n.printingMaterialsFilterTitle,
+                badgeCount: _activeFilterCount,
+                onPressed: () => _showFilterSheet(
+                  context,
+                  uniqueMaterials,
+                  uniqueManufacturers,
                 ),
-              ],
-            );
-          },
+              ),
+            _buildMoreMenu(context, l10n),
+          ],
         ),
-        actions: [
-          if (!_isSearchExpanded) ...[
-            IconButton(
-              icon: const Icon(Icons.search),
-              tooltip: l10n.search,
-              onPressed: () {
-                setState(() => _isSearchExpanded = true);
-                _searchFocusNode.requestFocus();
-              },
+        onRefresh: notifier.refresh,
+        children: [
+          BigTitle(
+            title: l10n.printingMaterialsTitle,
+            subtitle: hasData
+                ? l10n.printingMaterialsCount(state.filaments.length)
+                : null,
+            module: HoomiModule.printing,
+          ),
+          if (loading)
+            SizedBox(
+              height: 320,
+              child: LoadingView(message: l10n.printingLoadingMaterials),
+            )
+          else if (failed)
+            ErrorView(
+              message: l10n.printingMaterialsErrorState,
+              retryLabel: l10n.retry,
+              onRetry: notifier.refresh,
+            )
+          else if (!hasData)
+            EmptyStateView(
+              icon: Icons.science_outlined,
+              title: l10n.printingMaterialsEmptyHeading,
+              subtitle: l10n.printingMaterialsEmptyBody,
+              actionLabel: l10n.printingMaterialsEmptyCta,
+              actionIcon: Icons.add_rounded,
+              onAction: () => _showCreateDialog(context),
+            )
+          else ...[
+            HField(
+              controller: _searchController,
+              hint: l10n.printingMaterialsSearchHint,
+              icon: Icons.search_rounded,
             ),
-            IconButton(
-              icon: Badge(
-                isLabelVisible: _activeFilterCount > 0,
-                label: Text('$_activeFilterCount'),
-                backgroundColor: colors.accent,
-                textColor: colors.accentInk,
-                child: const Icon(Icons.tune_outlined),
-              ),
-              tooltip: l10n.printingMaterialsFilterTitle,
-              onPressed: () => _showFilterSheet(
-                context,
-                uniqueMaterials,
-                uniqueManufacturers,
-              ),
-            ),
-            IconButton(
-              icon: Icon(
-                _viewMode == PrintingViewMode.list
-                    ? Icons.grid_view
-                    : Icons.view_list,
-              ),
-              tooltip: _viewMode == PrintingViewMode.list
-                  ? l10n.printingMaterialsViewGrid
-                  : l10n.printingMaterialsViewList,
-              onPressed: () {
-                _setViewMode(
-                  _viewMode == PrintingViewMode.list
-                      ? PrintingViewMode.grid
-                      : PrintingViewMode.list,
-                );
-              },
-            ),
-            if (isDesktop) ...[
-              IconButton(
-                icon: const Icon(Icons.inventory_2_outlined),
-                tooltip: l10n.printingCatalogBrowseSemantic,
-                onPressed: () => context.push(Routes.printingCatalog_),
-              ),
-              IconButton(
-                icon: const Icon(Icons.business_outlined),
-                tooltip: l10n.printingMaterialsManufacturersTooltip,
-                onPressed: () => context.push(Routes.printingManufacturers_),
-              ),
-              IconButton(
-                icon: const Icon(Icons.add),
-                tooltip: l10n.printingAddMaterialTooltip,
-                onPressed: () => _showCreateDialog(context),
-              ),
-            ] else ...[
-              PopupMenuButton<String>(
-                icon: const Icon(Icons.more_vert),
-                onSelected: (val) {
-                  if (val == 'catalog') {
-                    context.push(Routes.printingCatalog_);
-                  } else if (val == 'manufacturers') {
-                    context.push(Routes.printingManufacturers_);
-                  } else if (val == 'add') {
-                    _showCreateDialog(context);
-                  }
-                },
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: 'catalog',
-                    child: Row(
-                      children: [
-                        const Icon(Icons.inventory_2_outlined),
-                        const SizedBox(width: HoomiSpacing.sm),
-                        Text(l10n.printingCatalogBrowseSemantic),
-                      ],
-                    ),
+            const SizedBox(height: 12),
+            _buildActiveFiltersChips(uniqueManufacturers),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: HoomiViewToggle<PrintingViewMode>(
+                showLabels: false,
+                selected: _viewMode,
+                onChanged: _setViewMode,
+                options: [
+                  HoomiViewOption(
+                    value: PrintingViewMode.list,
+                    icon: Icons.view_list,
+                    label: l10n.printingMaterialsViewList,
                   ),
-                  PopupMenuItem(
-                    value: 'manufacturers',
-                    child: Row(
-                      children: [
-                        const Icon(Icons.business_outlined),
-                        const SizedBox(width: HoomiSpacing.sm),
-                        Text(l10n.printingMaterialsManufacturersTooltip),
-                      ],
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: 'add',
-                    child: Row(
-                      children: [
-                        const Icon(Icons.add),
-                        const SizedBox(width: HoomiSpacing.sm),
-                        Text(l10n.printingAddMaterialTooltip),
-                      ],
-                    ),
+                  HoomiViewOption(
+                    value: PrintingViewMode.grid,
+                    icon: Icons.grid_view,
+                    label: l10n.printingMaterialsViewGrid,
                   ),
                 ],
               ),
-            ],
-          ] else
-            IconButton(
-              icon: const Icon(Icons.close),
-              tooltip: l10n.clearSearch,
-              onPressed: () {
-                _searchController.clear();
-                setState(() => _isSearchExpanded = false);
-              },
             ),
+            const SizedBox(height: 14),
+            if (filteredFilaments.isEmpty)
+              EmptyStateView(
+                icon: Icons.search_off_outlined,
+                title: l10n.printingMaterialsEmptySearchTitle,
+                subtitle: l10n.printingMaterialsEmptySearchSubtitle(
+                  _searchQuery.isNotEmpty ? _searchQuery : '',
+                ),
+                actionLabel: l10n.printingMaterialsFilterClear,
+                onAction: _clearFilters,
+              )
+            else if (_viewMode == PrintingViewMode.list)
+              _buildList(filteredFilaments, density)
+            else
+              _buildGrid(filteredFilaments, density),
+            // Keeps the last card clear of the FAB.
+            const SizedBox(height: 72),
+          ],
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.printingAddMaterialFabTooltip,
-        onPressed: () => _showCreateDialog(context),
-        child: const Icon(Icons.add),
+    );
+  }
+
+  /// Catalog, manufacturers and add: the design's top bar has room for one
+  /// round button more, so the rest lives in an overflow menu.
+  Widget _buildMoreMenu(BuildContext context, AppLocalizations l10n) {
+    final g = context.glass;
+    return PopupMenuButton<String>(
+      tooltip: l10n.printingMaterialsMoreActions,
+      icon: const Icon(Icons.more_horiz_rounded),
+      style: IconButton.styleFrom(
+        backgroundColor: g.bar.color,
+        side: BorderSide(color: g.rim),
+        fixedSize: const Size.square(44),
       ),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: notifier.refresh,
-          child: Column(
+      onSelected: (val) {
+        if (val == 'catalog') {
+          context.push(Routes.printingCatalog_);
+        } else if (val == 'manufacturers') {
+          context.push(Routes.printingManufacturers_);
+        } else if (val == 'add') {
+          _showCreateDialog(context);
+        }
+      },
+      itemBuilder: (_) => [
+        PopupMenuItem(
+          value: 'catalog',
+          child: Row(
             children: [
-              _buildActiveFiltersChips(uniqueManufacturers),
-              Expanded(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1200),
-                    child: state.filaments.isEmpty
-                        ? _buildEmptyState(context, l10n)
-                        : _buildListOrGrid(
-                            context,
-                            l10n,
-                            filteredFilaments,
-                            notifier,
-                            density,
-                          ),
-                  ),
-                ),
-              ),
+              const Icon(Icons.inventory_2_outlined),
+              const SizedBox(width: HoomiSpacing.sm),
+              Flexible(child: Text(l10n.printingCatalogBrowseSemantic)),
             ],
           ),
         ),
-      ),
+        PopupMenuItem(
+          value: 'manufacturers',
+          child: Row(
+            children: [
+              const Icon(Icons.business_outlined),
+              const SizedBox(width: HoomiSpacing.sm),
+              Flexible(child: Text(l10n.printingMaterialsManufacturersTooltip)),
+            ],
+          ),
+        ),
+        PopupMenuItem(
+          value: 'add',
+          child: Row(
+            children: [
+              const Icon(Icons.add),
+              const SizedBox(width: HoomiSpacing.sm),
+              Flexible(child: Text(l10n.printingAddMaterialTooltip)),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -490,24 +433,24 @@ class _PrintingMaterialsScreenState
 
     if (_selectedType != null) {
       chips.add(
-        Chip(
-          label: Text(
-            '${l10n.printingMaterialsFilterType}: ${filamentTypeLabel(context, _selectedType!)}',
-          ),
-          deleteIcon: const Icon(Icons.close, size: 16),
-          onDeleted: () => setState(() => _selectedType = null),
+        HChip(
+          label:
+              '${l10n.printingMaterialsFilterType}: ${filamentTypeLabel(context, _selectedType!)}',
+          icon: Icons.close_rounded,
+          selected: true,
+          onTap: () => setState(() => _selectedType = null),
         ),
       );
     }
 
     if (_selectedMaterial != null) {
       chips.add(
-        Chip(
-          label: Text(
-            '${l10n.printingMaterialsFilterMaterial}: ${_selectedMaterial!.toUpperCase()}',
-          ),
-          deleteIcon: const Icon(Icons.close, size: 16),
-          onDeleted: () => setState(() => _selectedMaterial = null),
+        HChip(
+          label:
+              '${l10n.printingMaterialsFilterMaterial}: ${_selectedMaterial!.toUpperCase()}',
+          icon: Icons.close_rounded,
+          selected: true,
+          onTap: () => setState(() => _selectedMaterial = null),
         ),
       );
     }
@@ -518,126 +461,42 @@ class _PrintingMaterialsScreenState
         orElse: () => ManufacturerOut(id: _selectedManufacturerId!, name: '—'),
       );
       chips.add(
-        Chip(
-          label: Text(
-            '${l10n.printingMaterialsFilterManufacturer}: ${mfg.name}',
-          ),
-          deleteIcon: const Icon(Icons.close, size: 16),
-          onDeleted: () => setState(() => _selectedManufacturerId = null),
+        HChip(
+          label: '${l10n.printingMaterialsFilterManufacturer}: ${mfg.name}',
+          icon: Icons.close_rounded,
+          selected: true,
+          onTap: () => setState(() => _selectedManufacturerId = null),
         ),
       );
     }
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.xs,
-      ),
-      child: Row(
-        children: chips
-            .map(
-              (c) => Padding(
-                padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.xs),
-                child: c,
-              ),
-            )
-            .toList(),
-      ),
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: 12),
+      child: Wrap(spacing: 8, runSpacing: 8, children: chips),
     );
   }
 
-  Widget _buildEmptyState(BuildContext context, AppLocalizations l10n) {
-    return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
-        child: Center(
-          child: EmptyStateView(
-            icon: Icons.science_outlined,
-            title: l10n.printingMaterialsEmptyHeading,
-            subtitle: l10n.printingMaterialsEmptyBody,
-            action: FilledButton(
-              onPressed: () => _showCreateDialog(context),
-              child: Text(l10n.printingMaterialsEmptyCta),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildListOrGrid(
-    BuildContext context,
-    AppLocalizations l10n,
-    List<FilamentOut> filaments,
-    PrintingFilamentsController notifier,
-    HoomiDensity density,
-  ) {
-    if (filaments.isEmpty) {
-      return SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl2),
-          child: Center(
-            child: EmptyStateView(
-              icon: Icons.search_off_outlined,
-              title: l10n.printingMaterialsEmptySearchTitle,
-              subtitle: l10n.printingMaterialsEmptySearchSubtitle(
-                _searchQuery.isNotEmpty ? _searchQuery : '',
-              ),
-              action: FilledButton(
-                onPressed: _clearFilters,
-                child: Text(l10n.printingMaterialsFilterClear),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 300),
-      child: _viewMode == PrintingViewMode.list
-          ? _buildList(context, l10n, filaments, notifier, density)
-          : _buildGrid(context, l10n, filaments, notifier, density),
-    );
-  }
-
-  Widget _buildList(
-    BuildContext context,
-    AppLocalizations l10n,
-    List<FilamentOut> filaments,
-    PrintingFilamentsController notifier,
-    HoomiDensity density,
-  ) {
-    return ListView.separated(
+  Widget _buildList(List<FilamentOut> filaments, HoomiDensity density) {
+    return Column(
       key: const ValueKey('materials_list'),
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      itemCount: filaments.length,
-      separatorBuilder: (context, index) => SizedBox(height: density.gap),
-      itemBuilder: (context, index) {
-        final filament = filaments[index];
-        return PrintingFilamentCard(
-          filament: filament,
-          onTap: () => _showEditDialog(context, filament),
-          trailing: _FilamentActionsMenu(
-            onEdit: () => _showEditDialog(context, filament),
-            onDelete: () => _showDeleteConfirm(filament),
+      children: [
+        for (final filament in filaments)
+          Padding(
+            padding: EdgeInsetsDirectional.only(bottom: density.gap),
+            child: PrintingFilamentCard(
+              filament: filament,
+              onTap: () => _showEditDialog(context, filament),
+              trailing: _FilamentActionsMenu(
+                onEdit: () => _showEditDialog(context, filament),
+                onDelete: () => _showDeleteConfirm(filament),
+              ),
+            ),
           ),
-        );
-      },
+      ],
     );
   }
 
-  Widget _buildGrid(
-    BuildContext context,
-    AppLocalizations l10n,
-    List<FilamentOut> filaments,
-    PrintingFilamentsController notifier,
-    HoomiDensity density,
-  ) {
+  Widget _buildGrid(List<FilamentOut> filaments, HoomiDensity density) {
     return LayoutBuilder(
       key: const ValueKey('materials_grid'),
       builder: (context, constraints) {
@@ -645,8 +504,8 @@ class _PrintingMaterialsScreenState
             ? 4
             : (constraints.maxWidth > 550 ? 3 : 2);
         return GridView.builder(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(HoomiSpacing.md),
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
             crossAxisSpacing: density.gap,
@@ -735,21 +594,15 @@ class _FilamentGridCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
     final manufacturerName = filament.manufacturer?.name ?? '';
-    final specPills = filamentSpecBadges(context, filament, colors);
+    final specPills = filamentSpecBadges(context, filament);
 
     return Semantics(
       label: '${filament.name}, ${filamentTypeLabel(context, filament.type)}',
-      child: HoomiCard(
+      child: GlassCard(
         onTap: onEdit,
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md,
-          HoomiSpacing.xs,
-          HoomiSpacing.xs,
-          HoomiSpacing.sm,
-        ),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 4, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -757,8 +610,8 @@ class _FilamentGridCard extends StatelessWidget {
               children: [
                 FilamentColorSwatch(
                   colors: filament.colors,
-                  infoColor: colors.info,
-                  borderColor: colors.hairline,
+                  infoColor: g.info.fg,
+                  borderColor: g.hair,
                   size: 32.0,
                 ),
                 const Spacer(),
@@ -770,22 +623,20 @@ class _FilamentGridCard extends StatelessWidget {
             Expanded(
               child: SingleChildScrollView(
                 physics: const NeverScrollableScrollPhysics(),
-                padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.sm),
+                padding: const EdgeInsetsDirectional.only(end: 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       filament.name,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: hText(context, 16, weight: FontWeight.w700),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: HoomiSpacing.xs),
+                    const SizedBox(height: 4),
                     Wrap(
-                      spacing: HoomiSpacing.xs,
-                      runSpacing: HoomiSpacing.xs,
+                      spacing: 6,
+                      runSpacing: 4,
                       children: [
                         FilamentTypeBadge(type: filament.type),
                         if (filament.material.isNotEmpty)
@@ -793,21 +644,17 @@ class _FilamentGridCard extends StatelessWidget {
                       ],
                     ),
                     if (manufacturerName.isNotEmpty) ...[
-                      const SizedBox(height: HoomiSpacing.xs),
+                      const SizedBox(height: 4),
                       Text(
                         manufacturerName,
-                        style: TextStyle(fontSize: 12, color: colors.inkMuted),
+                        style: hText(context, 13, color: g.inkMuted),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
                     if (specPills.isNotEmpty) ...[
-                      const SizedBox(height: HoomiSpacing.sm),
-                      Wrap(
-                        spacing: HoomiSpacing.xs,
-                        runSpacing: HoomiSpacing.xs,
-                        children: specPills,
-                      ),
+                      const SizedBox(height: 6),
+                      Wrap(spacing: 6, runSpacing: 6, children: specPills),
                     ],
                   ],
                 ),
@@ -1025,7 +872,9 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
             const SizedBox(height: HoomiSpacing.md),
           ],
 
-          ElevatedButton(
+          HButton(
+            full: true,
+            label: l10n.apply,
             onPressed: () {
               widget.onApply(
                 _selectedType,
@@ -1034,12 +883,6 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
               );
               Navigator.of(context).pop();
             },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colors.accent,
-              foregroundColor: colors.accentInk,
-              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-            ),
-            child: Text(l10n.apply),
           ),
         ],
       ),

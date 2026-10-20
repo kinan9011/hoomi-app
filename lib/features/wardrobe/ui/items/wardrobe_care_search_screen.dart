@@ -7,11 +7,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_items_controller.dart';
 import '../../data/wardrobe_lifecycle_repository.dart';
 import '../../models/wardrobe_core_models.dart';
@@ -152,72 +156,63 @@ class _WardrobeCareSearchScreenState
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wardrobeCareSearchTitle)),
-      body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 840),
-            // One scroll view for filters + results: six dropdowns would
-            // otherwise leave no room for results on a phone (or overflow
-            // at large text sizes).
-            child: CustomScrollView(
-              slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  sliver: SliverToBoxAdapter(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        // Two columns of dropdowns when there is room.
-                        final twoColumns = constraints.maxWidth >= 560;
-                        final fieldWidth = twoColumns
-                            ? (constraints.maxWidth - HoomiSpacing.md) / 2
-                            : constraints.maxWidth;
-                        return Column(
-                          key: ValueKey(_formGeneration),
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Wrap(
-                              spacing: HoomiSpacing.md,
-                              runSpacing: HoomiSpacing.sm,
-                              children: [
-                                for (final field in filters)
-                                  SizedBox(width: fieldWidth, child: field),
-                              ],
-                            ),
-                            const SizedBox(height: HoomiSpacing.md),
-                            Wrap(
-                              alignment: WrapAlignment.end,
-                              spacing: HoomiSpacing.sm,
-                              runSpacing: HoomiSpacing.sm,
-                              children: [
-                                if (_hasFilters)
-                                  TextButton(
-                                    onPressed: loading ? null : _clearFilters,
-                                    child: Text(
-                                      l10n.wardrobeCareSearchClearAction,
-                                    ),
-                                  ),
-                                FilledButton.icon(
-                                  onPressed: loading ? null : _search,
-                                  icon: const Icon(Icons.search),
-                                  label: Text(
-                                    l10n.wardrobeCareSearchSubmitAction,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        );
-                      },
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        children: [
+          BigTitle(
+            title: l10n.wardrobeCareSearchTitle,
+            module: HoomiModule.wardrobe,
+          ),
+          // One scroll view for filters + results: six dropdowns would
+          // otherwise leave no room for results on a phone (or overflow at
+          // large text sizes).
+          GlassCard(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // Two columns of dropdowns when there is room.
+                final twoColumns = constraints.maxWidth >= 560;
+                final fieldWidth = twoColumns
+                    ? (constraints.maxWidth - HoomiSpacing.md) / 2
+                    : constraints.maxWidth;
+                return Column(
+                  key: ValueKey(_formGeneration),
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Wrap(
+                      spacing: HoomiSpacing.md,
+                      runSpacing: HoomiSpacing.md,
+                      children: [
+                        for (final field in filters)
+                          SizedBox(width: fieldWidth, child: field),
+                      ],
                     ),
-                  ),
-                ),
-                ..._buildResults(context, l10n, resolved, loading),
-              ],
+                    const SizedBox(height: HoomiSpacing.md),
+                    Wrap(
+                      alignment: WrapAlignment.end,
+                      spacing: HoomiSpacing.sm,
+                      runSpacing: HoomiSpacing.sm,
+                      children: [
+                        if (_hasFilters)
+                          HButton.ghost(
+                            label: l10n.wardrobeCareSearchClearAction,
+                            onPressed: loading ? null : _clearFilters,
+                          ),
+                        HButton(
+                          icon: Icons.search_rounded,
+                          label: l10n.wardrobeCareSearchSubmitAction,
+                          onPressed: loading ? null : _search,
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+              },
             ),
           ),
-        ),
+          const SizedBox(height: HoomiSpacing.md),
+          ..._buildResults(context, l10n, resolved, loading),
+        ],
       ),
     );
   }
@@ -230,81 +225,58 @@ class _WardrobeCareSearchScreenState
   ) {
     if (loading) {
       return [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.xl),
-            child: LoadingView(message: l10n.wardrobeCareSearchTitle),
-          ),
+        Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.xl),
+          child: LoadingView(message: l10n.wardrobeCareSearchTitle),
         ),
       ];
     }
     switch (_status) {
       case _CareSearchStatus.idle:
         return [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-              child: Text(
-                l10n.wardrobeCareSearchIdleHint,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+            child: Text(
+              l10n.wardrobeCareSearchIdleHint,
+              textAlign: TextAlign.center,
+              style: hText(context, 14.5, color: context.glass.inkSoft),
             ),
           ),
         ];
       case _CareSearchStatus.failure:
         return [
-          SliverToBoxAdapter(
-            child: ErrorView(
-              message: l10n.wardrobeCareSearchLoadError,
-              retryLabel: l10n.retry,
-              onRetry: _search,
-            ),
+          ErrorView(
+            message: l10n.wardrobeCareSearchLoadError,
+            retryLabel: l10n.retry,
+            onRetry: _search,
           ),
         ];
       case _CareSearchStatus.loading:
       case _CareSearchStatus.loaded:
         if (resolved.isEmpty) {
           return [
-            SliverToBoxAdapter(
-              child: EmptyStateView(
-                icon: Icons.search_off_outlined,
-                title: l10n.wardrobeSearchNoResultsTitle,
-                subtitle: l10n.wardrobeSearchNoResultsBody,
-              ),
+            EmptyStateView(
+              icon: Icons.search_off_outlined,
+              title: l10n.wardrobeSearchNoResultsTitle,
+              subtitle: l10n.wardrobeSearchNoResultsBody,
             ),
           ];
         }
         return [
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(
-              HoomiSpacing.md,
-              0,
-              HoomiSpacing.md,
-              HoomiSpacing.xl,
+          for (final item in resolved) ...[
+            WardrobeItemCard(
+              data: WardrobeItemCardData(
+                id: item.id,
+                name: item.name,
+                wardrobeType: item.attributes.wardrobeType,
+                category: item.attributes.category,
+                primaryColor: item.attributes.primaryColor,
+              ),
+              onTap: () =>
+                  context.push(Routes.wardrobeItemDetail_(id: item.id)),
             ),
-            sliver: SliverList.separated(
-              itemCount: resolved.length,
-              separatorBuilder: (_, _) =>
-                  const SizedBox(height: HoomiSpacing.sm),
-              itemBuilder: (context, index) {
-                final item = resolved[index];
-                return WardrobeItemCard(
-                  data: WardrobeItemCardData(
-                    id: item.id,
-                    name: item.name,
-                    wardrobeType: item.attributes.wardrobeType,
-                    category: item.attributes.category,
-                    primaryColor: item.attributes.primaryColor,
-                  ),
-                  onTap: () =>
-                      context.push(Routes.wardrobeItemDetail_(id: item.id)),
-                );
-              },
-            ),
-          ),
+            const SizedBox(height: HoomiSpacing.sm),
+          ],
         ];
     }
   }

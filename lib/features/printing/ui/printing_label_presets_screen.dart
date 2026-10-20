@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/printing_label_presets_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_label_preset_form_dialog.dart';
 
-/// Flat list of label presets for the current group. CRUD via the
+/// List of label presets for the current group (List pattern). CRUD via the
 /// [PrintingLabelPresetFormDialog] (create on FAB, edit on row tap, delete
 /// via the trailing popup menu). Total count is small (~tens), so no search
 /// or filter; pull-to-refresh re-runs `controller.refresh()`.
@@ -22,66 +25,68 @@ class PrintingLabelPresetsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(printingLabelPresetsControllerProvider);
     final notifier = ref.read(printingLabelPresetsControllerProvider.notifier);
+    final hasList =
+        state.status == PrintingLabelPresetsStatus.refreshing ||
+        state.status == PrintingLabelPresetsStatus.loaded;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.printingLabelPresetsTitle)),
-      floatingActionButton: FloatingActionButton.extended(
+      backgroundColor: Colors.transparent,
+      floatingActionButton: HFab(
         key: const ValueKey('labelPresetFab'),
+        label: l10n.printingLabelPresetsNew,
         onPressed: () => _openCreateDialog(context),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.printingLabelPresetsNew),
       ),
-      body: SafeArea(
-        child: switch (state.status) {
-          PrintingLabelPresetsStatus.initial ||
-          PrintingLabelPresetsStatus.loading => LoadingView(
-            message: l10n.printingSettingsLoading,
-          ),
-          PrintingLabelPresetsStatus.failure => ErrorView(
-            message: l10n.printingLabelPresetsListError,
-            retryLabel: l10n.retry,
-            onRetry: notifier.refresh,
-          ),
-          PrintingLabelPresetsStatus.empty => _emptyState(context, l10n),
-          PrintingLabelPresetsStatus.refreshing ||
-          PrintingLabelPresetsStatus.loaded => RefreshIndicator(
-            onRefresh: notifier.refresh,
-            child: ListView.separated(
-              physics: const AlwaysScrollableScrollPhysics(),
-              itemCount: state.presets.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, i) {
-                final p = state.presets[i];
-                return _PresetRow(
-                  preset: p,
-                  onTap: () => _openEditDialog(context, p),
-                  onDelete: () => _confirmDelete(context, ref, p),
-                );
-              },
-            ),
-          ),
-        },
-      ),
-    );
-  }
-
-  Widget _emptyState(BuildContext context, AppLocalizations l10n) {
-    return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
-        child: Center(
-          child: EmptyStateView(
-            icon: Icons.label_outline,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: notifier.refresh,
+        children: [
+          BigTitle(
             title: l10n.printingLabelPresetsTitle,
-            subtitle: l10n.printingLabelPresetsListEmpty,
-            action: FilledButton.icon(
-              icon: const Icon(Icons.add),
-              label: Text(l10n.printingLabelPresetsNew),
-              onPressed: () => _openCreateDialog(context),
-            ),
+            subtitle: hasList
+                ? l10n.printingLabelPresetsCount(state.presets.length)
+                : null,
+            module: HoomiModule.printing,
           ),
-        ),
+          switch (state.status) {
+            PrintingLabelPresetsStatus.initial ||
+            PrintingLabelPresetsStatus.loading => SizedBox(
+              height: 320,
+              child: LoadingView(message: l10n.printingSettingsLoading),
+            ),
+            PrintingLabelPresetsStatus.failure => SizedBox(
+              height: 320,
+              child: ErrorView(
+                message: l10n.printingLabelPresetsListError,
+                retryLabel: l10n.retry,
+                onRetry: notifier.refresh,
+              ),
+            ),
+            PrintingLabelPresetsStatus.empty => EmptyStateView(
+              icon: Icons.label_outline,
+              title: l10n.printingLabelPresetsTitle,
+              subtitle: l10n.printingLabelPresetsListEmpty,
+              action: HButton(
+                icon: Icons.add_rounded,
+                label: l10n.printingLabelPresetsNew,
+                onPressed: () => _openCreateDialog(context),
+              ),
+            ),
+            PrintingLabelPresetsStatus.refreshing ||
+            PrintingLabelPresetsStatus.loaded => GlassList(
+              children: [
+                for (final (i, p) in state.presets.indexed)
+                  _PresetRow(
+                    preset: p,
+                    divider: i > 0,
+                    onTap: () => _openEditDialog(context, p),
+                    onDelete: () => _confirmDelete(context, ref, p),
+                  ),
+              ],
+            ),
+          },
+          // Keeps the last row clear of the FAB.
+          const SizedBox(height: 72),
+        ],
       ),
     );
   }
@@ -142,28 +147,36 @@ class PrintingLabelPresetsScreen extends ConsumerWidget {
 class _PresetRow extends StatelessWidget {
   const _PresetRow({
     required this.preset,
+    required this.divider,
     required this.onTap,
     required this.onDelete,
   });
 
   final LabelPreset preset;
+  final bool divider;
   final VoidCallback onTap;
   final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return ListTile(
+    final g = context.glass;
+    return HRow(
+      divider: divider,
       onTap: onTap,
-      leading: const Icon(Icons.label_outline),
-      title: Text(preset.name, style: theme.textTheme.titleSmall),
-      subtitle: Text(
-        '${_paperSizeLabel(preset, l10n)} · ${preset.template}',
-        style: theme.textTheme.bodySmall,
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: g.accentSoft,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(Icons.label_outline, size: 20, color: g.accentText),
       ),
+      title: Text(preset.name),
+      subtitle: Text('${_paperSizeLabel(preset, l10n)} · ${preset.template}'),
       trailing: PopupMenuButton<String>(
+        icon: Icon(Icons.more_vert_rounded, color: g.inkMuted),
         onSelected: (v) {
           if (v == 'delete') onDelete();
         },
@@ -172,7 +185,7 @@ class _PresetRow extends StatelessWidget {
             value: 'delete',
             child: Text(
               l10n.printingLabelPresetDeleteCta,
-              style: TextStyle(color: colors.error),
+              style: TextStyle(color: g.danger.fg),
             ),
           ),
         ],
