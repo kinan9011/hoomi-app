@@ -9,8 +9,8 @@ import '../offline/outbox_controller_provider.dart';
 import '../offline/sync_engine.dart';
 import '../offline/sync_engine_provider.dart';
 import '../../l10n/app_localizations.dart';
-import '../theme/hoomi_colors.dart';
-import '../theme/hoomi_spacing.dart';
+import '../theme/hoomi_glass.dart';
+import '../widgets/glass/glass.dart';
 import 'connectivity_service.dart';
 import 'force_offline_provider.dart';
 
@@ -343,10 +343,16 @@ class _NetworkBannerState extends ConsumerState<NetworkBanner> {
         // A visible banner already sits under the status bar; don't let the
         // page pad for it a second time.
         Expanded(
-          child: MediaQuery.removePadding(
-            context: context,
-            removeTop: snapshot.state != null,
-            child: widget.child,
+          // Own semantics boundary: the route's modal barrier blocks the
+          // semantics of everything painted before it up to the nearest
+          // boundary, which dropped the banner's live region from the tree.
+          child: Semantics(
+            container: true,
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: snapshot.state != null,
+              child: widget.child,
+            ),
           ),
         ),
       ],
@@ -386,6 +392,8 @@ class _BannerTransition extends StatelessWidget {
   }
 }
 
+/// Compact glass strip under the status bar (the `HBanner` look, sized for
+/// a top strip): info tone while offline / syncing, danger on sync errors.
 class _BannerContent extends StatelessWidget {
   const _BannerContent({
     super.key,
@@ -404,114 +412,165 @@ class _BannerContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-    final (icon, label, tone, actionable) = switch (state) {
+    final (icon, label, toneKind, actionable) = switch (state) {
       OfflineViewingCacheState() => (
-        Icons.cloud_off_outlined,
+        Icons.cloud_off_rounded,
         l10n.syncBannerOffline,
-        colors.inkSoft,
+        HTone.info,
         false,
       ),
       OfflinePendingChangesState(:final count) => (
-        Icons.cloud_upload_outlined,
+        Icons.cloud_upload_rounded,
         l10n.syncBannerOfflinePending(count),
-        colors.warning,
+        HTone.info,
         true,
       ),
       SyncingState(:final completed, :final total) => (
-        Icons.sync,
+        Icons.sync_rounded,
         l10n.syncBannerSyncing(completed, total),
-        colors.accent,
+        HTone.info,
         false,
       ),
       SyncErrorState() => (
-        Icons.sync_problem_outlined,
+        Icons.sync_problem_rounded,
         l10n.syncBannerError,
-        colors.danger,
+        HTone.danger,
         true,
       ),
     };
+    final tone = g.tone(toneKind);
     final total = snapshot.knownTotalWork;
-    final progress = total > 0
+    final progress = state is SyncingState && total > 0
         ? (snapshot.completedWork / total).clamp(0.0, 1.0)
         : null;
+    final radius = BorderRadius.circular(g.radius.clamp(10.0, 16.0).toDouble());
 
-    final banner = Semantics(
+    final row = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 44),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 2, 4, 2),
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: tone.fg),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: hText(context, 13.5, weight: FontWeight.w700),
+              ),
+            ),
+            if (actionable && onOpenDiagnostics != null)
+              ConstrainedBox(
+                // HButton.small is 40 high; keep the 44 dp tap target.
+                constraints: const BoxConstraints(minHeight: 44),
+                child: HButton.ghost(
+                  small: true,
+                  label: l10n.syncBannerReview,
+                  onPressed: onOpenDiagnostics,
+                ),
+              ),
+            if (state is SyncErrorState)
+              SizedBox.square(
+                dimension: 44,
+                child: retryRunning
+                    ? Center(
+                        child: SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: tone.fg,
+                          ),
+                        ),
+                      )
+                    : _RetryButton(
+                        label: l10n.syncBannerRetry,
+                        color: tone.fg,
+                        onPressed: onRetry,
+                      ),
+              ),
+          ],
+        ),
+      ),
+    );
+
+    final strip = DecoratedBox(
+      decoration: BoxDecoration(color: tone.bg, borderRadius: radius),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            row,
+            if (progress != null)
+              SizedBox(
+                height: 3,
+                child: LinearProgressIndicator(
+                  value: progress,
+                  color: tone.fg,
+                  backgroundColor: Colors.transparent,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+
+    return Semantics(
       container: true,
       liveRegion: true,
       label: label,
       button: actionable && onOpenDiagnostics != null,
       onTap: actionable ? onOpenDiagnostics : null,
+      // The banner sits above the Navigator, so there is no Material
+      // ancestor for the ink of its buttons.
       child: Material(
-        color: tone.withValues(alpha: 0.12),
+        type: MaterialType.transparency,
         child: SafeArea(
           bottom: false,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 28),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-              child: Row(
-                children: [
-                  Icon(icon, size: 16, color: tone),
-                  const SizedBox(width: HoomiSpacing.xs),
-                  Expanded(
-                    child: Text(
-                      label,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: tone,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                  if (actionable && onOpenDiagnostics != null)
-                    TextButton(
-                      onPressed: onOpenDiagnostics,
-                      child: Text(l10n.syncBannerReview),
-                    ),
-                  if (state is SyncErrorState)
-                    SizedBox.square(
-                      dimension: 48,
-                      child: retryRunning
-                          ? const Center(
-                              child: SizedBox.square(
-                                dimension: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              ),
-                            )
-                          // No tooltip: the banner sits above the Navigator's
-                          // Overlay, which tooltips need.
-                          : IconButton(
-                              onPressed: onRetry,
-                              icon: Icon(
-                                Icons.refresh,
-                                semanticLabel: l10n.syncBannerRetry,
-                              ),
-                            ),
-                    ),
-                ],
-              ),
-            ),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 2),
+            child: strip,
           ),
         ),
       ),
     );
+  }
+}
 
-    if (progress == null || state is! SyncingState) return banner;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        banner,
-        SizedBox(
-          height: HoomiSpacing.xs,
-          child: LinearProgressIndicator(value: progress, color: tone),
+/// Round icon-only retry button. No tooltip: the banner sits above the
+/// Navigator's Overlay, which tooltips need; the label goes to semantics.
+class _RetryButton extends StatelessWidget {
+  const _RetryButton({
+    required this.label,
+    required this.color,
+    required this.onPressed,
+  });
+
+  final String label;
+  final Color color;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final circle = BorderRadius.circular(999);
+    return Semantics(
+      container: true,
+      button: true,
+      label: label,
+      onTap: onPressed,
+      excludeSemantics: true,
+      child: Pressable(
+        onTap: onPressed,
+        borderRadius: circle,
+        child: Center(
+          child: Icon(Icons.refresh_rounded, size: 22, color: color),
         ),
-      ],
+      ),
     );
   }
 }

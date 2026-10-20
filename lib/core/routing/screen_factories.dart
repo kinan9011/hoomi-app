@@ -445,7 +445,8 @@ final Map<String, ScreenFactory> screenFactories = {
   // api-keys + profile + appearance + billing (Task 9).
   'notifications': (c, s) => const NotificationsScreen(),
   'notificationsPreferences': (c, s) => const NotificationPreferencesScreen(),
-  'maintenance': (c, s) => const MaintenanceScreen(),
+  'maintenance': (c, s) =>
+      MaintenanceScreen(openCreate: s.uri.queryParameters['create'] == '1'),
   'templatesRoot': (c, s) => const TemplatesScreen(),
   'templateDetail': (c, s) =>
       TemplateDetailScreen(templateId: s.pathParameters['id']!),

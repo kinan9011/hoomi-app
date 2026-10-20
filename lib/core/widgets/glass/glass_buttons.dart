@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/glass_options.dart';
 import '../../theme/hoomi_colors.dart';
 import '../../theme/hoomi_glass.dart';
 import 'glass_card.dart';
@@ -265,9 +264,10 @@ class HIconButton extends StatelessWidget {
 }
 
 /// Floating add button (`Fab`, `hoomi-screens1.jsx:8`): a 54 high primary
-/// pill with an accent shadow. Use as `Scaffold.floatingActionButton`; it
-/// lifts itself over the bottom bar on phones (104 floating / 112 docked)
-/// and sits 32 from the bottom, 40 from the edge on desktop.
+/// pill with an accent shadow. Use as `Scaffold.floatingActionButton`. On
+/// phones the shell's bottom bar takes its own space, so Scaffold's 16 px
+/// margin above it gives the design's ~104 px; on desktop it sits 32 from
+/// the bottom, 40 from the edge.
 class HFab extends StatelessWidget {
   const HFab({
     super.key,
@@ -286,12 +286,9 @@ class HFab extends StatelessWidget {
     final desk = MediaQuery.sizeOf(context).width >= 900;
     // Scaffold already keeps kFloatingActionButtonMargin (16) to the edges.
     const m = kFloatingActionButtonMargin;
-    final bottom = desk
-        ? 32.0
-        : (g.barStyle == HoomiBarStyle.floating ? 104.0 : 112.0);
     return Padding(
       padding: EdgeInsetsDirectional.only(
-        bottom: bottom - m,
+        bottom: desk ? 32 - m : 0,
         end: desk ? 40 - m : 0,
       ),
       child: Semantics(

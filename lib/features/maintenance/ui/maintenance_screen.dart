@@ -3,11 +3,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/routing/adaptive_shell.dart';
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -23,7 +25,11 @@ import 'widgets/maintenance_entry_card.dart';
 const double _maxContentWidth = 760;
 
 class MaintenanceScreen extends ConsumerStatefulWidget {
-  const MaintenanceScreen({super.key});
+  const MaintenanceScreen({super.key, this.openCreate = false});
+
+  /// Opens the add-entry flow (item picker) on first frame (quick add
+  /// entry, `/maintenance?create=1`).
+  final bool openCreate;
 
   @override
   ConsumerState<MaintenanceScreen> createState() => _MaintenanceScreenState();
@@ -49,6 +55,25 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _ensureLoaded(refresh: true),
     );
+    if (widget.openCreate) _openCreateFromLink();
+  }
+
+  @override
+  void didUpdateWidget(covariant MaintenanceScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The shell keeps this branch alive, so a later `?create=1` arrives as a
+    // widget update rather than a fresh initState.
+    if (widget.openCreate && !oldWidget.openCreate) _openCreateFromLink();
+  }
+
+  void _openCreateFromLink() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await _addEntry();
+      if (!mounted || !widget.openCreate) return;
+      // Drop `?create=1` so the next quick add link opens the flow again.
+      GoRouter.maybeOf(context)?.go(Routes.maintenance_);
+    });
   }
 
   void _onTabChanged() {

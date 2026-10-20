@@ -2,13 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../dashboard/ui/widgets/no_home_sheets.dart';
 import '../../settings/controllers/active_group_notifier.dart';
 import '../../settings/data/settings_repository.dart';
 import '../../settings/models/settings_models.dart';
 
+/// Opens the collection switcher in a glass sheet (a centred dialog from
+/// 900 px). The frame draws the title, handle and close button.
+Future<void> showGroupSwitcher(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
+  return showGlassSheet<void>(
+    context,
+    title: l10n.groupSwitcherTitle,
+    builder: (_) => const GroupSwitcherSheet(),
+  );
+}
+
+/// Body of the collection switcher: the user's collections (active one
+/// checked) plus "create" and "join" rows. Open it with [showGroupSwitcher];
+/// the sheet frame scrolls it, so it is a plain [Column].
 class GroupSwitcherSheet extends ConsumerStatefulWidget {
   const GroupSwitcherSheet({super.key});
 
@@ -58,14 +73,15 @@ class _GroupSwitcherSheetState extends ConsumerState<GroupSwitcherSheet> {
       navigator.pop();
       return;
     }
-    // Grab the messenger before pop: this sheet's context goes away with it.
-    final messenger = ScaffoldMessenger.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    // This sheet's context goes away with the pop; the navigator's context
+    // outlives it and still reaches the ScaffoldMessenger and theme.
+    final toastContext = navigator.context;
+    final message = AppLocalizations.of(
+      context,
+    )!.groupSwitchedSuccess(group.name);
     ref.read(activeGroupNotifierProvider.notifier).setGroup(group);
     navigator.pop();
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.groupSwitchedSuccess(group.name))),
-    );
+    if (toastContext.mounted) showHToast(toastContext, message);
   }
 
   /// Closes this sheet and opens [open] on the navigator, whose context
@@ -79,103 +95,135 @@ class _GroupSwitcherSheetState extends ConsumerState<GroupSwitcherSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final activeGroupId = ref.watch(activeGroupIdProvider);
     final groups = _groups ?? const <GroupInfo>[];
 
     final Widget body;
     if (_loading) {
       body = const Padding(
-        padding: EdgeInsets.all(HoomiSpacing.lg),
+        padding: EdgeInsets.all(24),
         child: Center(child: CircularProgressIndicator.adaptive()),
       );
     } else if (_failed) {
       body = Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+        padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(l10n.groupLoadError, textAlign: TextAlign.center),
-            const SizedBox(height: HoomiSpacing.sm),
-            OutlinedButton.icon(
+            Text(
+              l10n.groupLoadError,
+              textAlign: TextAlign.center,
+              style: hText(context, 15, color: g.inkSoft),
+            ),
+            const SizedBox(height: 12),
+            HButton.glass(
               key: const Key('groupSwitcher.retry'),
+              icon: Icons.refresh_rounded,
+              label: l10n.commonRetry,
               onPressed: _loadGroups,
-              icon: const Icon(Icons.refresh),
-              label: Text(l10n.commonRetry),
             ),
           ],
         ),
       );
     } else if (groups.isEmpty) {
       body = Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Text(l10n.groupNoOthers, textAlign: TextAlign.center),
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Text(
+          l10n.groupNoOthers,
+          textAlign: TextAlign.center,
+          style: hText(context, 15, color: g.inkSoft),
+        ),
       );
     } else {
-      // Flexible + shrinkWrap: short lists hug their content, long ones
-      // scroll instead of overflowing the sheet.
-      body = Flexible(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            for (final group in groups)
-              ListTile(
-                selected: group.id == activeGroupId,
-                leading: const Icon(Icons.home_work_outlined),
-                title: Text(
-                  group.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                trailing: group.id == activeGroupId
-                    ? Icon(Icons.check, color: theme.colorScheme.primary)
-                    : null,
-                onTap: () => _select(group, activeGroupId),
-              ),
-          ],
-        ),
+      body = GlassList(
+        children: [
+          for (final group in groups)
+            _GroupRow(
+              group: group,
+              active: group.id == activeGroupId,
+              onTap: () => _select(group, activeGroupId),
+            ),
+        ],
       );
     }
 
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        body,
+        const SizedBox(height: 14),
+        GlassList(
           children: [
-            const SizedBox(height: HoomiSpacing.sm),
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.outlineVariant,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(l10n.groupSwitcherTitle, style: theme.textTheme.titleMedium),
-            const SizedBox(height: HoomiSpacing.sm),
-            body,
-            const Divider(height: HoomiSpacing.md),
-            ListTile(
+            HRow(
               key: const Key('groupSwitcher.create'),
-              leading: const Icon(Icons.add_home_outlined),
+              leading: const _RowGlyph(icon: Icons.add_home_rounded),
               title: Text(l10n.dashboardNoHomeCreateAction),
               onTap: () => _openFollowUp(
                 (ctx) => showCreateHomeSheet(ctx, onDone: () {}),
               ),
             ),
-            ListTile(
+            HRow(
               key: const Key('groupSwitcher.join'),
-              leading: const Icon(Icons.group_add_outlined),
+              leading: const _RowGlyph(icon: Icons.group_add_rounded),
               title: Text(l10n.dashboardNoHomeJoinAction),
               onTap: () =>
                   _openFollowUp((ctx) => showJoinHomeSheet(ctx, onDone: () {})),
             ),
           ],
         ),
+      ],
+    );
+  }
+}
+
+class _GroupRow extends StatelessWidget {
+  const _GroupRow({
+    required this.group,
+    required this.active,
+    required this.onTap,
+  });
+
+  final GroupInfo group;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Semantics(
+      selected: active,
+      inMutuallyExclusiveGroup: true,
+      child: HRow(
+        leading: const _RowGlyph(icon: Icons.home_work_rounded),
+        title: Text(group.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+        trailing: active
+            ? Icon(Icons.check_rounded, color: g.accentText)
+            : null,
+        onTap: onTap,
       ),
+    );
+  }
+}
+
+/// Small accent-soft square holding a row's icon (Hub row pattern).
+class _RowGlyph extends StatelessWidget {
+  const _RowGlyph({required this.icon});
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        color: g.accentSoft,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Icon(icon, size: 22, color: g.accentText),
     );
   }
 }

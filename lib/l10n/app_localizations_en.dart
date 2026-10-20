@@ -28659,4 +28659,184 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayBlockDesc => 'Things that need your attention';
+
+  @override
+  String get shellOpenMenu => 'Open menu';
+
+  @override
+  String get shellSearchAnything => 'Search anything';
+
+  @override
+  String get shellAdd => 'Add';
+
+  @override
+  String get shellAddSomething => 'Add something';
+
+  @override
+  String get shellScanCode => 'Scan a code';
+
+  @override
+  String get shellYourApps => 'Your apps';
+
+  @override
+  String get shellFavourites => 'Favourites';
+
+  @override
+  String get shellAllApps => 'All apps';
+
+  @override
+  String get shellAddRemoveApps => 'Add or remove apps';
+
+  @override
+  String get shellLookAndFeel => 'Look & feel';
+
+  @override
+  String get shellEditMenu => 'Edit menu';
+
+  @override
+  String get shellSwitch => 'Switch';
+
+  @override
+  String get shellNavOverview => 'Overview';
+
+  @override
+  String get shellEditorHint => 'Drag to reorder. Pinned apps show first.';
+
+  @override
+  String shellPinApp(String name) {
+    return 'Pin $name';
+  }
+
+  @override
+  String shellUnpinApp(String name) {
+    return 'Unpin $name';
+  }
+
+  @override
+  String shellHideApp(String name) {
+    return 'Hide $name';
+  }
+
+  @override
+  String shellShowApp(String name) {
+    return 'Show $name';
+  }
+
+  @override
+  String get shellReset => 'Reset';
+
+  @override
+  String get shellPinBarIdle => 'Choose up to 3 shortcuts for the bottom bar.';
+
+  @override
+  String shellPinBarActive(int count) {
+    return 'Tap to add or remove. $count of 3 used.';
+  }
+
+  @override
+  String get shellChoose => 'Choose';
+
+  @override
+  String get shellDone => 'Done';
+
+  @override
+  String get shellNotTurnedOn => 'Not turned on';
+
+  @override
+  String shellTurnedOn(String name) {
+    return '$name turned on';
+  }
+
+  @override
+  String get shellManageApps => 'Manage apps';
+
+  @override
+  String get shellBarFull => 'The bar holds 3 shortcuts. Remove one first.';
+
+  @override
+  String get shellPinnedToBar => 'On the bottom bar';
+
+  @override
+  String get quickAddTitle => 'What do you want to add?';
+
+  @override
+  String get quickAddScanInstead => 'Scan a barcode instead';
+
+  @override
+  String get quickAddItemTitle => 'Something I own';
+
+  @override
+  String get quickAddItemSub => 'A thing with a photo and a place';
+
+  @override
+  String get quickAddFoodTitle => 'Food';
+
+  @override
+  String get quickAddFoodSub => 'With an expiry date';
+
+  @override
+  String get quickAddShoppingTitle => 'To shopping list';
+
+  @override
+  String get quickAddShoppingSub => 'Weekly groceries';
+
+  @override
+  String get quickAddExpenseTitle => 'An expense';
+
+  @override
+  String get quickAddExpenseSub => 'What you paid';
+
+  @override
+  String get quickAddLocationTitle => 'A room or shelf';
+
+  @override
+  String get quickAddLocationSub => 'Where things live';
+
+  @override
+  String get quickAddReminderTitle => 'A reminder';
+
+  @override
+  String get quickAddReminderSub => 'Clean, service, repair';
+
+  @override
+  String get quickAddMeterTitle => 'Meter reading';
+
+  @override
+  String get quickAddMeterSub => 'Power, water or gas';
+
+  @override
+  String get quickAddSubscriptionTitle => 'A subscription';
+
+  @override
+  String get quickAddSubscriptionSub => 'Something you pay regularly';
+
+  @override
+  String get quickAddTagTitle => 'A tag';
+
+  @override
+  String get quickAddTagSub => 'Group things across rooms';
+
+  @override
+  String get quickAddSupplyTitle => 'A household supply';
+
+  @override
+  String get quickAddSupplySub => 'Things you use up and restock';
+
+  @override
+  String get quickAddRecipeTitle => 'A recipe';
+
+  @override
+  String get quickAddRecipeSub => 'Ingredients and steps';
+
+  @override
+  String get quickAddClothingTitle => 'A piece of clothing';
+
+  @override
+  String get quickAddClothingSub => 'For your wardrobe';
+
+  @override
+  String get quickAddSpoolTitle => 'A filament spool';
+
+  @override
+  String get quickAddSpoolSub => 'For 3D printing';
 }

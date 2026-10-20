@@ -154,10 +154,20 @@ class ShellLayoutController extends StateNotifier<ShellLayout> {
 
   /// Adds or removes a bar shortcut. Returns false (state unchanged) when
   /// adding to a full bar; the UI says "The bar holds 3 shortcuts. Remove
-  /// one first."
-  bool toggleBarSlot(String moduleId) {
+  /// one first." With [usable], stored shortcuts the user can't open here
+  /// (module off in this collection) don't count and make way for the new
+  /// one, since the user can neither see nor unpin them.
+  bool toggleBarSlot(String moduleId, {Set<String>? usable}) {
+    List<String> live(List<String> s) => usable == null
+        ? s
+        : [
+            for (final x in s)
+              if (usable.contains(x)) x,
+          ];
     final slots = state.barSlots;
-    if (loaded && !slots.contains(moduleId) && slots.length >= kMaxBarSlots) {
+    if (loaded &&
+        !slots.contains(moduleId) &&
+        live(slots).length >= kMaxBarSlots) {
       return false;
     }
     _edit((s) {
@@ -165,8 +175,9 @@ class ShellLayoutController extends StateNotifier<ShellLayout> {
       if (slots.contains(moduleId)) {
         return s.copyWith(barSlots: [...slots]..remove(moduleId));
       }
-      if (slots.length >= kMaxBarSlots) return s;
-      return s.copyWith(barSlots: [...slots, moduleId]);
+      final kept = slots.length < kMaxBarSlots ? slots : live(slots);
+      if (kept.length >= kMaxBarSlots) return s;
+      return s.copyWith(barSlots: [...kept, moduleId]);
     });
     return true;
   }

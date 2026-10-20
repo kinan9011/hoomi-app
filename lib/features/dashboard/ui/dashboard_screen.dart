@@ -25,7 +25,6 @@ import '../../printing/ui/widgets/printing_spools_widget.dart';
 import '../../settings/controllers/collection_controller.dart';
 import '../../shopping/data/shopping_list_preview_provider.dart';
 import '../../shopping/data/shopping_lists_controller.dart';
-import '../../shell/widgets/quick_create_fab.dart';
 import '../../subscription_tracker/data/subscription_tracker_stats_provider.dart';
 import '../../subscription_tracker/ui/widgets/subscription_tracker_widget.dart';
 import '../../wardrobe/data/wardrobe_dashboard_summary_provider.dart';
@@ -117,7 +116,6 @@ class DashboardScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      floatingActionButton: const QuickCreateFab(),
       body: SafeArea(
         child: RefreshIndicator(
           semanticsLabel: l10n.dashboardRefreshing,

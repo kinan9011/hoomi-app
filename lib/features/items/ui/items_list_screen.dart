@@ -16,6 +16,7 @@ import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart' show HFab;
 import '../../../core/widgets/loading_view.dart';
 import '../../locations/data/taxonomy_controller.dart';
 import '../../../l10n/app_localizations.dart';
@@ -32,7 +33,7 @@ import 'widgets/items_search_field.dart';
 import 'widgets/items_search_tips_sheet.dart';
 import 'widgets/items_table_view.dart';
 import 'conflict_review_sheet.dart';
-import '../../shell/widgets/quick_create_fab.dart';
+import '../../shell/widgets/quick_add_sheet.dart';
 
 enum _AppBarAction { importCsv, exportCsv, trash }
 
@@ -229,12 +230,19 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
           excludeFromSemantics: true,
           child: Scaffold(
             // Smoothly hide FAB when in Selection Mode to avoid UI clutter
-            floatingActionButton: AnimatedScale(
-              scale: state.isSelectionMode ? 0.0 : 1.0,
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOutCubic,
-              child: const QuickCreateFab(),
-            ),
+            // ponytail: temporary quick add FAB; Wave 7 replaces it with the
+            // items screen's own HFab.
+            floatingActionButton: quickAddEntries(ref, l10n).isEmpty
+                ? null
+                : AnimatedScale(
+                    scale: state.isSelectionMode ? 0.0 : 1.0,
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOutCubic,
+                    child: HFab(
+                      label: l10n.shellAdd,
+                      onPressed: () => showQuickAdd(context),
+                    ),
+                  ),
             body: SafeArea(
               child: RefreshIndicator(
                 onRefresh: controller.refresh,

@@ -1,63 +1,63 @@
 import 'package:flutter/material.dart';
 
+import '../../features/_shared/module_definitions.dart';
 import '../../l10n/app_localizations.dart';
 import 'generated/manifest.dart';
 
-/// UI metadata for the 4 bottom-nav tabs. Order MUST match the
-/// StatefulShellBranch indices produced by [buildShell] — the shell
-/// factory assigns primary routes to branches in manifest order, and
-/// the bottom-nav's `selectedIndex` indexes directly into that array.
+/// One bottom-bar tab (D2). Tabs navigate by [route] (`context.go`), not by
+/// branch index, so the user's shortcuts can be any module root.
 class BottomNavDestination {
   const BottomNavDestination({
     required this.route,
     required this.icon,
+    required this.activeIcon,
     required this.label,
   });
 
   final String route;
   final IconData icon;
+  final IconData activeIcon;
   final String Function(AppLocalizations l10n) label;
 }
 
-const _bottomNavIds = <String>{'dashboard', 'items', 'locations', 'more'};
-
-final List<BottomNavDestination> bottomNavDestinations = routeManifest
-    .where((r) => r.primary && _bottomNavIds.contains(r.id))
-    .map(
-      (r) => BottomNavDestination(
-        route: r.path,
-        icon: _iconFor(r.id),
-        label: _labelFor(r.id),
+/// Home, then the user's [visibleSlots] (module ids, already filtered to the
+/// usable ones), then More (`hoomi-core.jsx:354`). Unknown ids are skipped.
+List<BottomNavDestination> bottomNavFor(List<String> visibleSlots) => [
+  BottomNavDestination(
+    route: Routes.dashboard_,
+    icon: Icons.home_outlined,
+    activeIcon: Icons.home_rounded,
+    label: (l) => l.home,
+  ),
+  for (final id in visibleSlots)
+    if (HoomiModule.fromId(id) case final m?)
+      BottomNavDestination(
+        route: m.rootRoute,
+        icon: m.icon,
+        activeIcon: m.glyph,
+        label: m.shortLabel,
       ),
-    )
-    .toList(growable: false);
+  BottomNavDestination(
+    route: Routes.more_,
+    icon: Icons.more_horiz_rounded,
+    activeIcon: Icons.more_horiz_rounded,
+    label: (l) => l.more,
+  ),
+];
 
-IconData _iconFor(String id) {
-  switch (id) {
-    case 'dashboard':
-      return Icons.home_outlined;
-    case 'items':
-      return Icons.inventory_2_outlined;
-    case 'locations':
-      return Icons.account_tree_outlined;
-    case 'more':
-      return Icons.more_horiz_outlined;
-    default:
-      return Icons.circle_outlined;
+/// The destination owning [currentRoute]: the longest route that is
+/// [currentRoute] or one of its ancestors (`/pantry/food/42` → Pantry).
+BottomNavDestination? activeDestination(
+  List<BottomNavDestination> destinations,
+  String currentRoute,
+) {
+  BottomNavDestination? best;
+  for (final d in destinations) {
+    final under =
+        currentRoute == d.route || currentRoute.startsWith('${d.route}/');
+    if (under && (best == null || d.route.length > best.route.length)) {
+      best = d;
+    }
   }
-}
-
-String Function(AppLocalizations) _labelFor(String id) {
-  switch (id) {
-    case 'dashboard':
-      return (l) => l.home;
-    case 'items':
-      return (l) => l.moduleShortItems;
-    case 'locations':
-      return (l) => l.moduleShortRooms;
-    case 'more':
-      return (l) => l.more;
-    default:
-      return (l) => id;
-  }
+  return best;
 }

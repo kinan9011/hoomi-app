@@ -49599,6 +49599,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Things that need your attention'**
   String get todayBlockDesc;
+
+  /// No description provided for @shellOpenMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Open menu'**
+  String get shellOpenMenu;
+
+  /// No description provided for @shellSearchAnything.
+  ///
+  /// In en, this message translates to:
+  /// **'Search anything'**
+  String get shellSearchAnything;
+
+  /// No description provided for @shellAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get shellAdd;
+
+  /// No description provided for @shellAddSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something'**
+  String get shellAddSomething;
+
+  /// No description provided for @shellScanCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a code'**
+  String get shellScanCode;
+
+  /// No description provided for @shellYourApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Your apps'**
+  String get shellYourApps;
+
+  /// No description provided for @shellFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get shellFavourites;
+
+  /// No description provided for @shellAllApps.
+  ///
+  /// In en, this message translates to:
+  /// **'All apps'**
+  String get shellAllApps;
+
+  /// No description provided for @shellAddRemoveApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or remove apps'**
+  String get shellAddRemoveApps;
+
+  /// No description provided for @shellLookAndFeel.
+  ///
+  /// In en, this message translates to:
+  /// **'Look & feel'**
+  String get shellLookAndFeel;
+
+  /// No description provided for @shellEditMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit menu'**
+  String get shellEditMenu;
+
+  /// No description provided for @shellSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get shellSwitch;
+
+  /// No description provided for @shellNavOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get shellNavOverview;
+
+  /// No description provided for @shellEditorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder. Pinned apps show first.'**
+  String get shellEditorHint;
+
+  /// No description provided for @shellPinApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin {name}'**
+  String shellPinApp(String name);
+
+  /// No description provided for @shellUnpinApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin {name}'**
+  String shellUnpinApp(String name);
+
+  /// No description provided for @shellHideApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide {name}'**
+  String shellHideApp(String name);
+
+  /// No description provided for @shellShowApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name}'**
+  String shellShowApp(String name);
+
+  /// No description provided for @shellReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get shellReset;
+
+  /// No description provided for @shellPinBarIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to 3 shortcuts for the bottom bar.'**
+  String get shellPinBarIdle;
+
+  /// No description provided for @shellPinBarActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add or remove. {count} of 3 used.'**
+  String shellPinBarActive(int count);
+
+  /// No description provided for @shellChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get shellChoose;
+
+  /// No description provided for @shellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get shellDone;
+
+  /// No description provided for @shellNotTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not turned on'**
+  String get shellNotTurnedOn;
+
+  /// No description provided for @shellTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} turned on'**
+  String shellTurnedOn(String name);
+
+  /// No description provided for @shellManageApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage apps'**
+  String get shellManageApps;
+
+  /// No description provided for @shellBarFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The bar holds 3 shortcuts. Remove one first.'**
+  String get shellBarFull;
+
+  /// No description provided for @shellPinnedToBar.
+  ///
+  /// In en, this message translates to:
+  /// **'On the bottom bar'**
+  String get shellPinnedToBar;
+
+  /// No description provided for @quickAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to add?'**
+  String get quickAddTitle;
+
+  /// No description provided for @quickAddScanInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a barcode instead'**
+  String get quickAddScanInstead;
+
+  /// No description provided for @quickAddItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something I own'**
+  String get quickAddItemTitle;
+
+  /// No description provided for @quickAddItemSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A thing with a photo and a place'**
+  String get quickAddItemSub;
+
+  /// No description provided for @quickAddFoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get quickAddFoodTitle;
+
+  /// No description provided for @quickAddFoodSub.
+  ///
+  /// In en, this message translates to:
+  /// **'With an expiry date'**
+  String get quickAddFoodSub;
+
+  /// No description provided for @quickAddShoppingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To shopping list'**
+  String get quickAddShoppingTitle;
+
+  /// No description provided for @quickAddShoppingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly groceries'**
+  String get quickAddShoppingSub;
+
+  /// No description provided for @quickAddExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An expense'**
+  String get quickAddExpenseTitle;
+
+  /// No description provided for @quickAddExpenseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What you paid'**
+  String get quickAddExpenseSub;
+
+  /// No description provided for @quickAddLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A room or shelf'**
+  String get quickAddLocationTitle;
+
+  /// No description provided for @quickAddLocationSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Where things live'**
+  String get quickAddLocationSub;
+
+  /// No description provided for @quickAddReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder'**
+  String get quickAddReminderTitle;
+
+  /// No description provided for @quickAddReminderSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean, service, repair'**
+  String get quickAddReminderSub;
+
+  /// No description provided for @quickAddMeterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter reading'**
+  String get quickAddMeterTitle;
+
+  /// No description provided for @quickAddMeterSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Power, water or gas'**
+  String get quickAddMeterSub;
+
+  /// No description provided for @quickAddSubscriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A subscription'**
+  String get quickAddSubscriptionTitle;
+
+  /// No description provided for @quickAddSubscriptionSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Something you pay regularly'**
+  String get quickAddSubscriptionSub;
+
+  /// No description provided for @quickAddTagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag'**
+  String get quickAddTagTitle;
+
+  /// No description provided for @quickAddTagSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Group things across rooms'**
+  String get quickAddTagSub;
+
+  /// No description provided for @quickAddSupplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A household supply'**
+  String get quickAddSupplyTitle;
+
+  /// No description provided for @quickAddSupplySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Things you use up and restock'**
+  String get quickAddSupplySub;
+
+  /// No description provided for @quickAddRecipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A recipe'**
+  String get quickAddRecipeTitle;
+
+  /// No description provided for @quickAddRecipeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients and steps'**
+  String get quickAddRecipeSub;
+
+  /// No description provided for @quickAddClothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A piece of clothing'**
+  String get quickAddClothingTitle;
+
+  /// No description provided for @quickAddClothingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'For your wardrobe'**
+  String get quickAddClothingSub;
+
+  /// No description provided for @quickAddSpoolTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A filament spool'**
+  String get quickAddSpoolTitle;
+
+  /// No description provided for @quickAddSpoolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'For 3D printing'**
+  String get quickAddSpoolSub;
 }
 
 class _AppLocalizationsDelegate

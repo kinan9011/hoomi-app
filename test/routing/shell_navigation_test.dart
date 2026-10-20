@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/routing/adaptive_shell.dart';
+import 'package:hoomi_app/core/routing/bottom_nav_destinations.dart';
 import 'package:hoomi_app/core/routing/generated/manifest.dart';
 import 'package:hoomi_app/core/routing/module_drawer.dart';
 import 'package:hoomi_app/core/routing/shell_factory.dart';
 import 'package:hoomi_app/core/routing/standalone_routes.dart';
+import 'package:hoomi_app/features/_shared/module_definitions.dart';
 
 String _concrete(String path) =>
     path.split('/').map((s) => s.startsWith(':') ? 'abc-123' : s).join('/');
@@ -125,10 +127,10 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(harness());
-      expect(find.byIcon(Icons.menu), findsOneWidget);
+      expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
       expect(find.byType(BackButton), findsNothing);
 
-      await tester.tap(find.byIcon(Icons.menu));
+      await tester.tap(find.byIcon(Icons.menu_rounded));
       await tester.pumpAndSettle();
       expect(find.text('module drawer'), findsOneWidget);
     });
@@ -139,7 +141,52 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(BackButton), findsOneWidget);
-      expect(find.byIcon(Icons.menu), findsNothing);
+      expect(find.byIcon(Icons.menu_rounded), findsNothing);
+    });
+  });
+
+  group('bottom bar tab set (D2)', () {
+    test('Home, the user slots in order, then More', () {
+      final routes = bottomNavFor(const [
+        'locations',
+        'food',
+        'shopping',
+      ]).map((d) => d.route).toList();
+      expect(routes, [
+        Routes.dashboard_,
+        Routes.locations_,
+        Routes.pantryFood_,
+        Routes.shoppingRoot_,
+        Routes.more_,
+      ]);
+    });
+
+    test('unknown slot ids are skipped', () {
+      expect(bottomNavFor(const ['nope']).map((d) => d.route), [
+        Routes.dashboard_,
+        Routes.more_,
+      ]);
+    });
+
+    test('every tab route is a tab root (bar, drawer swipe, back → Home)', () {
+      final all = bottomNavFor([
+        for (final m in HoomiModule.values)
+          if (m.group != null) m.id,
+      ]).map((d) => d.route);
+      for (final r in all) {
+        expect(isTabRoot(r), isTrue, reason: r);
+      }
+      // Pantry and Supplies nest under /pantry in the manifest.
+      expect(isBranchRoot(Routes.pantryFood_), isFalse);
+      expect(isTabRoot(Routes.pantryFood_), isTrue);
+      expect(isTabRoot(Routes.expensesCategories_), isFalse);
+    });
+
+    test('active tab is the longest route prefix', () {
+      final tabs = bottomNavFor(const ['food']);
+      expect(activeDestination(tabs, '/pantry/food/42')?.route, '/pantry/food');
+      expect(activeDestination(tabs, Routes.dashboard_)?.route, '/dashboard');
+      expect(activeDestination(tabs, '/settings'), isNull);
     });
   });
 }

@@ -29115,4 +29115,187 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get todayBlockDesc => 'Dinge, die deine Aufmerksamkeit brauchen';
+
+  @override
+  String get shellOpenMenu => 'Menü öffnen';
+
+  @override
+  String get shellSearchAnything => 'Alles durchsuchen';
+
+  @override
+  String get shellAdd => 'Hinzufügen';
+
+  @override
+  String get shellAddSomething => 'Etwas hinzufügen';
+
+  @override
+  String get shellScanCode => 'Code scannen';
+
+  @override
+  String get shellYourApps => 'Deine Apps';
+
+  @override
+  String get shellFavourites => 'Favoriten';
+
+  @override
+  String get shellAllApps => 'Alle Apps';
+
+  @override
+  String get shellAddRemoveApps => 'Apps hinzufügen oder entfernen';
+
+  @override
+  String get shellLookAndFeel => 'Aussehen';
+
+  @override
+  String get shellEditMenu => 'Menü bearbeiten';
+
+  @override
+  String get shellSwitch => 'Wechseln';
+
+  @override
+  String get shellNavOverview => 'Übersicht';
+
+  @override
+  String get shellEditorHint =>
+      'Zum Sortieren ziehen. Angeheftete Apps stehen oben.';
+
+  @override
+  String shellPinApp(String name) {
+    return '$name anheften';
+  }
+
+  @override
+  String shellUnpinApp(String name) {
+    return '$name lösen';
+  }
+
+  @override
+  String shellHideApp(String name) {
+    return '$name ausblenden';
+  }
+
+  @override
+  String shellShowApp(String name) {
+    return '$name einblenden';
+  }
+
+  @override
+  String get shellReset => 'Zurücksetzen';
+
+  @override
+  String get shellPinBarIdle =>
+      'Wähle bis zu 3 Verknüpfungen für die untere Leiste.';
+
+  @override
+  String shellPinBarActive(int count) {
+    return 'Tippen zum Hinzufügen oder Entfernen. $count von 3 belegt.';
+  }
+
+  @override
+  String get shellChoose => 'Auswählen';
+
+  @override
+  String get shellDone => 'Fertig';
+
+  @override
+  String get shellNotTurnedOn => 'Nicht eingeschaltet';
+
+  @override
+  String shellTurnedOn(String name) {
+    return '$name eingeschaltet';
+  }
+
+  @override
+  String get shellManageApps => 'Apps verwalten';
+
+  @override
+  String get shellBarFull =>
+      'Die Leiste fasst 3 Verknüpfungen. Entferne zuerst eine.';
+
+  @override
+  String get shellPinnedToBar => 'In der unteren Leiste';
+
+  @override
+  String get quickAddTitle => 'Was möchtest du hinzufügen?';
+
+  @override
+  String get quickAddScanInstead => 'Stattdessen Barcode scannen';
+
+  @override
+  String get quickAddItemTitle => 'Etwas, das ich besitze';
+
+  @override
+  String get quickAddItemSub => 'Ein Ding mit Foto und Platz';
+
+  @override
+  String get quickAddFoodTitle => 'Lebensmittel';
+
+  @override
+  String get quickAddFoodSub => 'Mit Ablaufdatum';
+
+  @override
+  String get quickAddShoppingTitle => 'Auf die Einkaufsliste';
+
+  @override
+  String get quickAddShoppingSub => 'Wocheneinkauf';
+
+  @override
+  String get quickAddExpenseTitle => 'Eine Ausgabe';
+
+  @override
+  String get quickAddExpenseSub => 'Was du bezahlt hast';
+
+  @override
+  String get quickAddLocationTitle => 'Ein Raum oder Regal';
+
+  @override
+  String get quickAddLocationSub => 'Wo Dinge wohnen';
+
+  @override
+  String get quickAddReminderTitle => 'Eine Erinnerung';
+
+  @override
+  String get quickAddReminderSub => 'Putzen, warten, reparieren';
+
+  @override
+  String get quickAddMeterTitle => 'Zählerstand';
+
+  @override
+  String get quickAddMeterSub => 'Strom, Wasser oder Gas';
+
+  @override
+  String get quickAddSubscriptionTitle => 'Ein Abo';
+
+  @override
+  String get quickAddSubscriptionSub => 'Etwas, das du regelmäßig zahlst';
+
+  @override
+  String get quickAddTagTitle => 'Ein Schlagwort';
+
+  @override
+  String get quickAddTagSub => 'Dinge raumübergreifend gruppieren';
+
+  @override
+  String get quickAddSupplyTitle => 'Ein Haushaltsvorrat';
+
+  @override
+  String get quickAddSupplySub => 'Was du verbrauchst und nachkaufst';
+
+  @override
+  String get quickAddRecipeTitle => 'Ein Rezept';
+
+  @override
+  String get quickAddRecipeSub => 'Zutaten und Schritte';
+
+  @override
+  String get quickAddClothingTitle => 'Ein Kleidungsstück';
+
+  @override
+  String get quickAddClothingSub => 'Für deinen Kleiderschrank';
+
+  @override
+  String get quickAddSpoolTitle => 'Eine Filamentspule';
+
+  @override
+  String get quickAddSpoolSub => 'Für den 3D-Druck';
 }

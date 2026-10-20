@@ -103,6 +103,10 @@ void main() {
       now: () => ++clock,
       mirrorDelay: _delay,
     );
+    // A pending mirror timer must not fire into the next test's list.
+    addTearDown(() {
+      if (c.mounted) c.dispose();
+    });
     await c.load();
     return c;
   }
@@ -123,6 +127,19 @@ void main() {
         expect(store.writes, 0);
       },
     );
+
+    test('a slot the user cannot open here makes way for a new one', () async {
+      final c = await make();
+      // Shopping is off in this collection: the bar shows 2 shortcuts.
+      const usable = {'locations', 'food', 'expenses'};
+      expect(c.toggleBarSlot('expenses', usable: usable), isTrue);
+      expect(c.state.barSlots, ['locations', 'food', 'expenses']);
+      // A full bar of usable slots still refuses.
+      expect(
+        c.toggleBarSlot('calendar', usable: {...usable, 'calendar'}),
+        isFalse,
+      );
+    });
 
     test('toggleBarSlot removes an existing slot', () async {
       final c = await make();
@@ -406,6 +423,9 @@ void main() {
         now: () => ++clock,
         mirrorDelay: _delay,
       );
+      addTearDown(() {
+        if (c.mounted) c.dispose();
+      });
       await c.load();
       expect(c.state.home.first.id, 'food');
       expect(c.state.updatedAt, 0);
@@ -425,6 +445,9 @@ void main() {
         now: () => ++clock,
         mirrorDelay: _delay,
       );
+      addTearDown(() {
+        if (c.mounted) c.dispose();
+      });
       await c.load();
       c.onServerPrefs(const {});
       await _settle();

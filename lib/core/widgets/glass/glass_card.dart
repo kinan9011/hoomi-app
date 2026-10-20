@@ -179,7 +179,7 @@ class GlassList extends StatelessWidget {
 }
 
 /// Scrolling screen body (`Screen`, `hoomi-core.jsx:342`): phone padding
-/// 0/16/(130 with the bottom bar, else 40); desktop (≥ 900) 0/32/56 with
+/// 0/16/40 (the shell keeps the bottom bar out of the body); desktop (≥ 900) 0/32/56 with
 /// content centred at max 1120. All glass on the screen shares one
 /// [BackdropGroup]. Not a [Scaffold]; put it in one with a transparent
 /// background.
@@ -197,8 +197,9 @@ class GlassScreen extends StatelessWidget {
   final PreferredSizeWidget? top;
   final List<Widget> children;
 
-  /// Whether the floating bottom bar overlays this screen (extra bottom
-  /// padding so the last row clears it).
+  /// Whether the bottom bar sits over this screen. The Wave 4 shell
+  /// reserves the bar's own space (no `extendBody`), so phones pad 40 either
+  /// way; the design's 130 comes back if the bar is made to overlay.
   final bool bottomBar;
   final ScrollController? controller;
   final Future<void> Function()? onRefresh;
@@ -223,7 +224,7 @@ class GlassScreen extends StatelessWidget {
             side,
             top == null ? mq.padding.top : 0,
             side,
-            (desk ? 56 : (bottomBar ? 130 : 40)) + mq.padding.bottom,
+            (desk ? 56 : 40) + mq.padding.bottom,
           ),
           children: children,
         );

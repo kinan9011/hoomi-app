@@ -6,25 +6,27 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/_shared/module_definitions.dart';
 import '../../features/notifications/controllers/notifications_controller.dart';
 import '../../features/preferences/data/preferences_controller.dart';
 import '../../features/printing/data/printing_spool_event_listener.dart';
 import '../../features/search/ui/global_search_overlay.dart';
+import '../../features/shell/data/shell_layout_controller.dart';
 import '../../features/shell/widgets/collection_switcher.dart';
-import '../../features/shell/widgets/hoomi_bottom_bar.dart';
+import '../../features/shell/widgets/desk_sidebar.dart';
+import '../../features/shell/widgets/glass_bottom_bar.dart';
+import '../../features/shell/widgets/glass_drawer.dart';
+import '../../features/shell/widgets/glass_top_bar.dart';
 import '../../features/shell/widgets/keyboard_shortcuts_dialog.dart';
 import '../../features/shell/widgets/notification_bell.dart';
-import '../../features/shell/widgets/quick_create_fab.dart';
+import '../../features/shell/widgets/quick_add_sheet.dart';
 import '../../l10n/app_localizations.dart';
 import '../network/connectivity_service.dart';
 import '../offline/sync_engine_provider.dart';
-import '../theme/appearance_notifier.dart';
 import '../theme/breakpoints.dart';
-import '../theme/hoomi_colors.dart';
-import '../theme/hoomi_spacing.dart';
+import '../widgets/glass/glass.dart';
 import 'app_router.dart';
 import '../websocket/websocket_service.dart';
-import 'bottom_nav_destinations.dart';
 import 'module_drawer.dart';
 
 class AdaptiveShell extends ConsumerStatefulWidget {
@@ -109,17 +111,7 @@ void openModuleRoute(BuildContext context, String route) {
 /// never a dead end.
 Widget? shellLeading(BuildContext context) {
   if (ModalRoute.of(context)?.canPop ?? false) return null;
-  var scaffold = Scaffold.maybeOf(context);
-  while (scaffold != null && !scaffold.hasDrawer) {
-    scaffold = scaffold.context.findAncestorStateOfType<ScaffoldState>();
-  }
-  if (scaffold == null) return null;
-  final drawerScaffold = scaffold;
-  return IconButton(
-    icon: const Icon(Icons.menu),
-    tooltip: AppLocalizations.of(context)?.openModuleDrawer,
-    onPressed: drawerScaffold.openDrawer,
-  );
+  return shellMenuButton(context);
 }
 
 /// Back action for the shell's own AppBar.
@@ -138,12 +130,11 @@ void shellBack(BuildContext context, StatefulNavigationShell shell) {
   }
 }
 
-/// Title for the shell's own AppBar: the collection switcher on the bottom-nav
-/// home tabs, otherwise the nearest drawer/module label (e.g. "Expenses").
-Widget _shellTitle(String path, AppLocalizations l10n) {
-  if (bottomNavDestinations.any((d) => d.route == path)) {
-    return const CollectionSwitcherTitle();
-  }
+/// Title for the shell's own top bar: none on Home (the design's Home bar
+/// has only actions), otherwise the nearest menu/module label (e.g. "Money");
+/// unknown routes show the collection switcher.
+Widget? _shellTitle(String path, AppLocalizations l10n) {
+  if (path == Routes.dashboard_) return null;
   RouteSpec? spec = _bestMatch(path);
   while (spec != null && !spec.showInDrawer && !spec.primary) {
     final parentId = spec.parent;
@@ -152,8 +143,16 @@ Widget _shellTitle(String path, AppLocalizations l10n) {
         : routeManifest.where((r) => r.id == parentId).firstOrNull;
   }
   if (spec == null) return const CollectionSwitcherTitle();
-  return Text(drawerLabel(spec.id, l10n), overflow: TextOverflow.ellipsis);
+  return Text(drawerLabel(spec.id, l10n));
 }
+
+/// True at a shell branch root or a module's own root route — the pages the
+/// bottom bar, drawer and sidebar open.
+bool isTabRoot(String path) =>
+    isBranchRoot(path) || HoomiModule.values.any((m) => m.rootRoute == path);
+
+/// Routes that never show the bottom bar (design: Scan, Notifications).
+const _noBarRoutes = {Routes.scan_, Routes.notifications_};
 
 /// Returns the chrome configuration for [path] from the manifest.
 /// Falls back to "drawer + no back button" for unknown routes.
@@ -178,6 +177,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   /// online but the server was unreachable" — a mutation queued then would
   /// otherwise wait for the next network change.
   Timer? _syncTimer;
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -220,142 +220,144 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     // Keep the non-autoDispose SyncEngine alive for the shell's lifetime,
     // the same way the printing listener above is kept alive.
     ref.watch(syncEngineProvider);
+    // The layout controller only sees module toggles while something
+    // listens; listen (not watch) so layout edits don't rebuild the shell.
+    ref.listen(shellLayoutControllerProvider, (_, _) {});
 
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;
-    final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
     final currentRoute = GoRouterState.of(context).uri.path;
     final isDesktop =
         !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.macOS ||
             defaultTargetPlatform == TargetPlatform.linux ||
             defaultTargetPlatform == TargetPlatform.windows);
-    final isOnPrimaryDestination = bottomNavDestinations.any(
-      (d) => d.route == currentRoute,
-    );
     final variant = chromeVariantFor(currentRoute);
-    final atBranchRoot = isBranchRoot(currentRoute);
+    // A module's own root (e.g. `/pantry/food`) is a bottom-bar tab even
+    // when the manifest nests it under another branch root.
+    final atBranchRoot = isTabRoot(currentRoute);
+    final compact = breakpoint == LayoutBreakpoint.compact;
 
-    // The shell draws an AppBar only for screens that don't build their own
+    // The shell draws a top bar only for screens that don't build their own
     // (manifest show_drawer / show_back_button); everything else owns its
-    // chrome and uses [shellLeading] to reach the drawer.
-    final appBar = switch (variant) {
-      ChromeVariant.moduleBar => AppBar(
-        leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
-        title: _shellTitle(currentRoute, l10n),
-        automaticallyImplyLeading: false,
-        actions: [
-          _SearchButton(isDesktop: isDesktop),
-          const NotificationBell(),
-        ],
+    // chrome and uses [shellLeading] / [shellTopBar] to reach the drawer.
+    final title = _shellTitle(currentRoute, l10n);
+    final PreferredSizeWidget? topBar = switch (variant) {
+      ChromeVariant.moduleBar => GlassTopBar(
+        // Medium: the rail carries the menu button.
+        leading: compact ? TopBarLeading.menu : TopBarLeading.none,
+        title: title,
+        // Desktop already carries the search pill, bell and Add.
+        actions:
+            currentRoute == Routes.dashboard_ &&
+                breakpoint != LayoutBreakpoint.expanded
+            ? const [ShellSearchButton(), NotificationBell(), ShellAddButton()]
+            : null,
       ),
-      ChromeVariant.backButton => AppBar(
-        leading: BackButton(
-          onPressed: () => shellBack(context, widget.navigationShell),
-        ),
-        title: _shellTitle(currentRoute, l10n),
+      ChromeVariant.backButton when atBranchRoot => GlassTopBar(
+        leading: compact ? TopBarLeading.menu : TopBarLeading.none,
+        title: title,
+      ),
+      ChromeVariant.backButton => GlassTopBar(
+        leading: TopBarLeading.back,
+        title: title,
+        onLeading: () => shellBack(context, widget.navigationShell),
       ),
       ChromeVariant.none => null,
     };
-    // Always attached on compact/medium so every screen can open it; the edge
-    // swipe is limited to branch roots so it never fights back-swipe.
-    final drawer = ModuleDrawer(
-      selectedRoute: currentRoute,
-      onNavigate: (route) => _navigateFromDrawer(context, route),
+    final content = Column(
+      children: [
+        const _WsReconnectionBanner(),
+        Expanded(child: widget.navigationShell),
+      ],
+    );
+    // Beside a sidebar the top bar heads the content column, not the window.
+    Widget main() => Column(
+      children: [
+        ?topBar,
+        Expanded(
+          child: MediaQuery.removePadding(
+            context: context,
+            removeTop: topBar != null,
+            child: content,
+          ),
+        ),
+      ],
     );
 
-    // System back at a module root returns Home instead of closing the app.
+    // System back at a module root returns Home instead of closing the app;
+    // an open drawer closes first (PopScope is asked before the drawer).
     return PopScope(
       canPop: !atBranchRoot || currentRoute == Routes.dashboard_,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) context.go(Routes.dashboard_);
+        if (didPop) return;
+        final scaffold = _scaffoldKey.currentState;
+        if (scaffold?.isDrawerOpen ?? false) {
+          scaffold!.closeDrawer();
+        } else {
+          context.go(Routes.dashboard_);
+        }
       },
       child: _wrapWithShortcuts(context, isDesktop, switch (breakpoint) {
+        // The drawer is attached on compact/medium so every screen can open
+        // it; the edge swipe is limited to branch roots so it never fights
+        // back-swipe.
         LayoutBreakpoint.compact => Scaffold(
-          appBar: appBar,
-          drawer: drawer,
+          key: _scaffoldKey,
+          backgroundColor: Colors.transparent,
+          appBar: topBar,
+          drawer: GlassDrawer(currentRoute: currentRoute),
           drawerEnableOpenDragGesture: atBranchRoot,
-          body: Column(
-            children: [
-              const _WsReconnectionBanner(),
-              Expanded(child: widget.navigationShell),
-            ],
-          ),
-          bottomNavigationBar: isOnPrimaryDestination
-              ? HoomiBottomBar(
-                  selectedIndex: widget.navigationShell.currentIndex,
-                  onBranchSelected: _goToBranch,
-                  hoomiColors: hoomiColors,
-                  l10n: l10n,
-                  style: ref.watch(appearanceNotifierProvider).barStyle,
-                )
+          body: content,
+          // ponytail: the bar takes its own space instead of floating over
+          // the body (`extendBody`), so screens not yet rebuilt on
+          // GlassScreen keep their last rows and FABs clear of it. Flip to
+          // extendBody once every branch root uses GlassScreen (Wave 12).
+          bottomNavigationBar:
+              atBranchRoot && !_noBarRoutes.contains(currentRoute)
+              ? GlassBottomBar(currentRoute: currentRoute)
               : null,
         ),
         LayoutBreakpoint.medium => Scaffold(
-          appBar: appBar,
-          drawer: drawer,
+          key: _scaffoldKey,
+          backgroundColor: Colors.transparent,
+          drawer: GlassDrawer(currentRoute: currentRoute),
           drawerEnableOpenDragGesture: atBranchRoot,
-          body: SafeArea(
-            top: false,
-            child: Row(
-              children: [
-                NavigationRail(
-                  // Landscape phones land here with ~300dp of height.
-                  scrollable: true,
-                  selectedIndex: isOnPrimaryDestination
-                      ? widget.navigationShell.currentIndex
-                      : null,
-                  labelType: NavigationRailLabelType.all,
-                  destinations: _primaryRailDestinations(l10n),
-                  onDestinationSelected: _goToBranch,
-                  trailing: const _ScanButton(),
-                ),
-                const VerticalDivider(width: 1),
-                Expanded(
-                  child: Column(
-                    children: [
-                      const _WsReconnectionBanner(),
-                      Expanded(child: widget.navigationShell),
-                    ],
-                  ),
-                ),
-              ],
+          body: _withSidebar(
+            DeskSidebar(
+              currentRoute: currentRoute,
+              collapsed: true,
+              showActions: topBar == null,
             ),
+            main(),
           ),
         ),
         LayoutBreakpoint.expanded => Scaffold(
-          body: SafeArea(
-            top: false,
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 304,
-                  child: SafeArea(
-                    child: _DesktopSidebar(
-                      currentRoute: currentRoute,
-                      selectedIndex: widget.navigationShell.currentIndex,
-                      onPrimarySelected: _goToBranch,
-                      onNavigate: (route) => openModuleRoute(context, route),
-                      isDesktop: isDesktop,
-                    ),
-                  ),
-                ),
-                const VerticalDivider(width: 1),
-                Expanded(
-                  child: Column(
-                    children: [
-                      const _WsReconnectionBanner(),
-                      Expanded(child: widget.navigationShell),
-                    ],
-                  ),
-                ),
-              ],
+          key: _scaffoldKey,
+          backgroundColor: Colors.transparent,
+          body: _withSidebar(
+            DeskSidebar(
+              currentRoute: currentRoute,
+              showActions: topBar == null,
             ),
+            main(),
           ),
         ),
       }),
     );
   }
+
+  /// Side insets (notches) apply to the whole row, so RTL puts them on the
+  /// right side; the sidebar alone also keeps clear of the status bar.
+  static Widget _withSidebar(Widget sidebar, Widget main) => SafeArea(
+    top: false,
+    child: Row(
+      children: [
+        SafeArea(left: false, right: false, bottom: false, child: sidebar),
+        Expanded(child: main),
+      ],
+    ),
+  );
 
   Widget _wrapWithShortcuts(
     BuildContext context,
@@ -383,7 +385,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         actions: {
           _QuickCreateIntent: CallbackAction<_QuickCreateIntent>(
             onInvoke: (_) {
-              QuickCreateFab.show(context, ref);
+              showQuickAdd(context);
               return null;
             },
           ),
@@ -404,127 +406,6 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
       ),
     );
   }
-
-  void _goToBranch(int index) {
-    widget.navigationShell.goBranch(
-      index,
-      initialLocation: index == widget.navigationShell.currentIndex,
-    );
-  }
-
-  void _navigateFromDrawer(BuildContext context, String route) {
-    Navigator.of(context).pop();
-    openModuleRoute(context, route);
-  }
-
-  List<NavigationRailDestination> _primaryRailDestinations(
-    AppLocalizations l10n,
-  ) {
-    return bottomNavDestinations
-        .map(
-          (destination) => NavigationRailDestination(
-            icon: Icon(destination.icon),
-            label: Text(destination.label(l10n)),
-          ),
-        )
-        .toList(growable: false);
-  }
-}
-
-class _DesktopSidebar extends StatelessWidget {
-  const _DesktopSidebar({
-    required this.currentRoute,
-    required this.selectedIndex,
-    required this.onPrimarySelected,
-    required this.onNavigate,
-    required this.isDesktop,
-  });
-
-  final String currentRoute;
-  final int selectedIndex;
-  final ValueChanged<int> onPrimarySelected;
-  final ValueChanged<String> onNavigate;
-  final bool isDesktop;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    const tilePadding = EdgeInsets.symmetric(horizontal: HoomiSpacing.sm);
-    final tileShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-    );
-
-    // One scroll view for everything: short landscape windows scroll instead
-    // of overflowing the fixed header.
-    return ModuleNavigationTree(
-      selectedRoute: currentRoute,
-      onNavigate: onNavigate,
-      showHeader: false,
-      skipRoutes: {for (final d in bottomNavDestinations) d.route},
-      leading: [
-        const ListTile(
-          leading: Icon(Icons.home_work_outlined),
-          title: CollectionSwitcherTitle(),
-          contentPadding: tilePadding,
-        ),
-        Padding(
-          padding: tilePadding,
-          child: Row(
-            children: [
-              _SearchButton(isDesktop: isDesktop),
-              const _ScanButton(),
-              const Spacer(),
-              const NotificationBell(),
-            ],
-          ),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-        for (final (index, destination) in bottomNavDestinations.indexed)
-          ListTile(
-            contentPadding: tilePadding,
-            shape: tileShape,
-            leading: Icon(destination.icon),
-            title: Text(destination.label(l10n)),
-            selected: selectedIndex == index,
-            onTap: () => onPrimarySelected(index),
-          ),
-        const Divider(height: HoomiSpacing.lg),
-      ],
-    );
-  }
-}
-
-class _ScanButton extends StatelessWidget {
-  const _ScanButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return IconButton(
-      icon: const Icon(Icons.qr_code_scanner_outlined),
-      tooltip: AppLocalizations.of(context)!.scanTitle,
-      onPressed: () => context.push(Routes.scan_),
-    );
-  }
-}
-
-class _SearchButton extends StatelessWidget {
-  const _SearchButton({required this.isDesktop});
-
-  final bool isDesktop;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final tooltip = isDesktop
-        ? '${l10n.globalSearchTooltip}  ${defaultTargetPlatform == TargetPlatform.macOS ? '⌘K' : 'Ctrl+K'}'
-        : l10n.globalSearchTooltip;
-
-    return IconButton(
-      icon: const Icon(Icons.search),
-      tooltip: tooltip,
-      onPressed: () => GlobalSearchOverlay.show(context),
-    );
-  }
 }
 
 class _WsReconnectionBanner extends ConsumerWidget {
@@ -539,84 +420,36 @@ class _WsReconnectionBanner extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
 
     return ValueListenableBuilder<WsConnectionState>(
       valueListenable: service.connectionState,
       builder: (context, state, _) {
+        const margin = EdgeInsetsDirectional.fromSTEB(16, 8, 16, 4);
+        final banner = switch (state) {
+          WsConnectionState.reconnecting => HBanner(
+            icon: Icons.cloud_sync_rounded,
+            title: l10n.wsReconnecting,
+            margin: margin,
+          ),
+          WsConnectionState.disconnected => HBanner(
+            tone: HTone.danger,
+            icon: Icons.cloud_off_rounded,
+            title: l10n.wsDisconnected,
+            actionLabel: l10n.wsRetry,
+            onAction: service.manualReconnect,
+            margin: margin,
+          ),
+          WsConnectionState.connected ||
+          WsConnectionState.connecting => const SizedBox.shrink(),
+        };
+        // AnimatedSize asserts with a zero duration; skip it under
+        // reduce-motion.
+        if (MediaQuery.disableAnimationsOf(context)) return banner;
         return AnimatedSize(
           duration: const Duration(milliseconds: 300),
-          child: switch (state) {
-            WsConnectionState.reconnecting => Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(HoomiSpacing.sm),
-              color: colorScheme.surfaceContainerHighest,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.cloud_off,
-                    size: 20,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Text(l10n.wsReconnecting, style: textTheme.bodySmall),
-                ],
-              ),
-            ),
-            WsConnectionState.disconnected => Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(HoomiSpacing.sm),
-              color: colorScheme.errorContainer,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.cloud_off,
-                    size: 20,
-                    color: colorScheme.onErrorContainer,
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Flexible(
-                    child: Text(
-                      l10n.wsDisconnected,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onErrorContainer,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  TextButton(
-                    onPressed: () => service.manualReconnect(),
-                    child: Text(l10n.wsRetry),
-                  ),
-                ],
-              ),
-            ),
-            WsConnectionState.connected ||
-            WsConnectionState.connecting => const SizedBox.shrink(),
-          },
+          child: banner,
         );
       },
-    );
-  }
-}
-
-class _DrawerButton extends StatelessWidget {
-  const _DrawerButton({required this.tooltip});
-
-  final String tooltip;
-
-  @override
-  Widget build(BuildContext context) {
-    return Builder(
-      builder: (context) => IconButton(
-        tooltip: tooltip,
-        onPressed: () => Scaffold.of(context).openDrawer(),
-        icon: const Icon(Icons.menu),
-      ),
     );
   }
 }

@@ -356,6 +356,10 @@ void main() {
       ),
     );
 
+    // Items is a fixed drawer row (D2: the bar holds the user's shortcuts,
+    // Rooms / Pantry / Shopping by default).
+    await tester.tap(find.byTooltip('Open menu'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Items'));
     await tester.pumpAndSettle();
 

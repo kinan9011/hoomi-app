@@ -9,6 +9,8 @@ import '../../helpers/test_database.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/app.dart';
+import 'package:flutter/services.dart';
+import 'package:hoomi_app/core/env.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/core/websocket/websocket_service.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
@@ -24,6 +26,7 @@ import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
+import 'package:hoomi_app/features/search/ui/global_search_overlay.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -288,7 +291,7 @@ void main() {
     ) async {
       await pumpShellApp(tester, width: 390);
 
-      expect(find.byIcon(Icons.search), findsOneWidget);
+      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
     });
 
     testWidgets('KB-01: search icon is rendered in medium app bar', (
@@ -296,7 +299,7 @@ void main() {
     ) async {
       await pumpShellApp(tester, width: 700);
 
-      expect(find.byIcon(Icons.search), findsOneWidget);
+      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
     });
 
     testWidgets('KB-01: search icon is rendered in expanded sidebar', (
@@ -304,33 +307,86 @@ void main() {
     ) async {
       await pumpShellApp(tester, width: 1200);
 
-      expect(find.byIcon(Icons.search), findsOneWidget);
+      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
     });
   });
 
   group('AdaptiveShell keyboard shortcut tooltips', () {
-    testWidgets('KB-03: tooltip includes Ctrl+K hint on Linux desktop', (
+    testWidgets('KB-03: search pill shows the Ctrl K hint on Linux desktop', (
       tester,
     ) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.linux;
 
       await pumpShellApp(tester, width: 1200);
 
-      // On Linux desktop, tooltip should include "Ctrl+K"
-      expect(find.byTooltip('Search  Ctrl+K'), findsOneWidget);
+      // On Linux desktop the search pill shows the "Ctrl K" hint.
+      expect(find.text('Ctrl K'), findsOneWidget);
+      expect(find.text('Search anything'), findsOneWidget);
 
       debugDefaultTargetPlatformOverride = null;
     });
 
-    testWidgets('KB-04: tooltip uses Cmd symbol on macOS desktop', (
+    testWidgets('KB-04: search pill uses the ⌘K hint on macOS desktop', (
       tester,
     ) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
 
       await pumpShellApp(tester, width: 1200);
 
-      expect(find.byTooltip('Search  ⌘K'), findsOneWidget);
+      expect(find.text('⌘K'), findsOneWidget);
 
+      debugDefaultTargetPlatformOverride = null;
+    });
+  });
+
+  group('AdaptiveShell desktop keyboard shortcuts', () {
+    Future<void> press(WidgetTester tester, LogicalKeyboardKey key) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(key);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Ctrl+N opens quick add on desktop', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      // Quick add needs at least one entry; Pantry gives "Food".
+      SharedPreferences.setMockInitialValues({
+        'onboarding_complete': true,
+        Env.keyEnabledModules: <String>['food'],
+      });
+
+      await pumpShellApp(tester, width: 1200);
+      await press(tester, LogicalKeyboardKey.keyN);
+
+      expect(find.text('What do you want to add?'), findsOneWidget);
+      expect(find.text('Food'), findsWidgets);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('Ctrl+K and Ctrl+F open search', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+      await pumpShellApp(tester, width: 1200);
+      for (final key in [LogicalKeyboardKey.keyK, LogicalKeyboardKey.keyF]) {
+        await press(tester, key);
+        expect(find.byType(GlobalSearchOverlay), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(find.byType(GlobalSearchOverlay), findsNothing);
+      }
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('Ctrl+/ opens the shortcuts help', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+      await pumpShellApp(tester, width: 1200);
+      await press(tester, LogicalKeyboardKey.slash);
+
+      expect(find.text('Keyboard Shortcuts'), findsOneWidget);
       debugDefaultTargetPlatformOverride = null;
     });
   });

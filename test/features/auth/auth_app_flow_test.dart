@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/shell/widgets/desk_sidebar.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
@@ -384,21 +385,31 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));
 
-    // The authenticated shell is up (bottom navigation is visible).
+    // The authenticated shell is up (the desktop sidebar is visible).
     expect(find.text('Items'), findsWidgets);
 
-    // Sign Out lives in the More tab and asks for confirmation.
-    await tester.tap(find.text('More').last);
+    // Sign Out lives in More (the sidebar's "Settings" row) and asks for
+    // confirmation.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(DeskSidebar),
+        matching: find.text('Settings'),
+      ),
+    );
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));
 
     // Scroll the tile clear of the bottom navigation bar before tapping.
+    // The More list, not the sidebar's.
+    final moreList = find
+        .ancestor(of: find.text('Members'), matching: find.byType(Scrollable))
+        .first;
     await tester.scrollUntilVisible(
       find.text('Sign Out'),
       200,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: moreList,
     );
-    await tester.drag(find.byType(Scrollable).last, const Offset(0, -300));
+    await tester.drag(moreList, const Offset(0, -300));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Sign Out'));
     await tester.pump(const Duration(milliseconds: 500));

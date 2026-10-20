@@ -29,6 +29,8 @@ import 'package:hoomi_app/features/preferences/data/preferences_api.dart';
 import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
+import 'package:hoomi_app/features/shell/widgets/desk_sidebar.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_bottom_bar.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import '../../helpers/still_background.dart';
@@ -238,6 +240,7 @@ void main() {
     required double width,
     double height = 2400,
     String initialLocation = Routes.dashboard_,
+    bool settle = true,
   }) async {
     tester.view.physicalSize = Size(width, height);
     tester.view.devicePixelRatio = 1;
@@ -286,7 +289,13 @@ void main() {
         child: const HoomiApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      // Screens that keep loading never settle; lay out the chrome only.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+    }
   }
 
   String routerLocation(WidgetTester tester) {
@@ -306,17 +315,23 @@ void main() {
   ) async {
     await pumpShellApp(tester, width: 390);
 
-    expect(find.byType(InkWell), findsWidgets);
-    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
+    expect(find.byType(GlassBottomBar), findsOneWidget);
+    expect(find.byTooltip('Open menu'), findsOneWidget);
   });
 
-  testWidgets('700 width renders NavigationRail and module drawer button', (
+  testWidgets('700 width renders the icon rail and module drawer button', (
     tester,
   ) async {
     await pumpShellApp(tester, width: 700);
 
-    expect(find.byType(NavigationRail), findsOneWidget);
-    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
+    final rail = tester.widget<DeskSidebar>(find.byType(DeskSidebar));
+    expect(rail.collapsed, isTrue);
+    expect(find.byType(GlassBottomBar), findsNothing);
+    // The rail's menu row opens the full drawer (module sub-pages).
+    expect(find.byTooltip('Open menu'), findsOneWidget);
+    await tester.tap(find.byTooltip('Open menu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your apps'), findsOneWidget);
   });
 
   testWidgets(
@@ -324,7 +339,7 @@ void main() {
     (tester) async {
       await pumpShellApp(tester, width: 700, initialLocation: Routes.settings_);
 
-      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(find.byType(DeskSidebar), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -334,16 +349,20 @@ void main() {
   ) async {
     await pumpShellApp(tester, width: 1200);
 
-    // Primary destinations once (the drawer's own Dashboard entry is not
-    // repeated), then the module tree, plus the scan action the bottom bar
-    // would otherwise carry.
+    // Fixed rows once (no separate Dashboard entry), the module rows, the
+    // scan action the bottom bar would otherwise carry, and the footer's
+    // Settings (→ /more).
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Dashboard'), findsNothing);
     expect(find.text('Items'), findsOneWidget);
-    expect(find.text('More'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Money'), findsOneWidget);
-    expect(find.byTooltip('Scan'), findsOneWidget);
-    expect(find.byTooltip('Open Module Drawer'), findsNothing);
+    expect(find.text('Scan a code'), findsOneWidget);
+    expect(find.byTooltip('Open menu'), findsNothing);
+    // Desktop top bar: search pill, bell, Add.
+    expect(find.text('Search anything'), findsOneWidget);
+    expect(find.text('Add'), findsOneWidget);
+    expect(find.byType(GlassBottomBar), findsNothing);
   });
 
   testWidgets('landscape phone (800x360) rail scrolls instead of overflowing', (
@@ -352,8 +371,8 @@ void main() {
     await pumpShellApp(tester, width: 800, height: 360);
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(NavigationRail), findsOneWidget);
-    expect(find.byTooltip('Scan'), findsOneWidget);
+    expect(find.byType(DeskSidebar), findsOneWidget);
+    expect(find.byTooltip('Scan a code'), findsOneWidget);
   });
 
   testWidgets('short desktop window (1000x420) sidebar scrolls', (
@@ -374,13 +393,20 @@ void main() {
     tester,
   ) async {
     await pumpShellApp(tester, width: 390);
+    Finder tab(String label) => find.descendant(
+      of: find.byType(GlassBottomBar),
+      matching: find.text(label),
+    );
 
-    await tester.tap(find.text('Items'));
-    await tester.pumpAndSettle();
+    // Default shortcuts: Rooms, Pantry (on), Shopping (off → hidden).
+    expect(tab('Shopping'), findsNothing);
+    await tester.tap(tab('Rooms'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
-    expect(routerLocation(tester), Routes.items_);
+    expect(routerLocation(tester), Routes.locations_);
 
-    await tester.tap(find.text('More'));
+    await tester.tap(tab('More'));
     await tester.pumpAndSettle();
 
     expect(routerLocation(tester), Routes.more_);
@@ -391,8 +417,12 @@ void main() {
   ) async {
     await pumpShellApp(tester, width: 390);
 
-    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
-    expect(find.text('Scan'), findsOneWidget);
+    expect(find.byTooltip('Open menu'), findsOneWidget);
+    expect(find.byTooltip('Scan a code'), findsOneWidget);
+    // Home top bar: search, bell, accent add (`hoomi-home.jsx:75`).
+    expect(find.byTooltip('Search'), findsOneWidget);
+    expect(find.byTooltip('Notifications'), findsOneWidget);
+    expect(find.byTooltip('Add something'), findsOneWidget);
   });
 
   testWidgets('compact /items shows drawer button + keeps bottom bar', (
@@ -402,19 +432,117 @@ void main() {
 
     // Phase 140 fix: /items has fullscreen:true, showDrawer:true — drawer
     // button must render so the screen's own AppBar can call openDrawer().
-    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
-    expect(find.text('Scan'), findsOneWidget);
+    expect(find.byTooltip('Open menu'), findsOneWidget);
+    expect(find.byTooltip('Scan a code'), findsOneWidget);
     expect(routerLocation(tester), Routes.items_);
   });
 
-  testWidgets('compact /settings shows drawer button (no bottom bar)', (
+  testWidgets('compact /settings shows drawer button and the bottom bar', (
     tester,
   ) async {
     await pumpShellApp(tester, width: 390, initialLocation: Routes.settings_);
 
     // Phase 140 fix: /settings has fullscreen:true, showDrawer:true.
-    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
-    expect(find.text('Scan'), findsNothing);
+    expect(find.byTooltip('Open menu'), findsOneWidget);
+    // D2: every branch root shows the bar (was: only the 4 fixed tabs).
+    expect(find.byTooltip('Scan a code'), findsOneWidget);
+  });
+
+  testWidgets('bar hidden on /notifications', (tester) async {
+    await pumpShellApp(
+      tester,
+      width: 390,
+      initialLocation: Routes.notifications_,
+      settle: false,
+    );
+
+    expect(find.byType(GlassBottomBar), findsNothing);
+  });
+
+  testWidgets('bar hidden below a branch root (pushed sub-page)', (
+    tester,
+  ) async {
+    await pumpShellApp(
+      tester,
+      width: 390,
+      initialLocation: Routes.expensesCategories_,
+      settle: false,
+    );
+
+    expect(routerLocation(tester), Routes.expensesCategories_);
+    expect(find.byType(GlassBottomBar), findsNothing);
+  });
+
+  testWidgets('Pantry tab (/pantry/food) keeps the bar and the menu', (
+    tester,
+  ) async {
+    await pumpShellApp(
+      tester,
+      width: 390,
+      initialLocation: Routes.pantryFood_,
+      settle: false,
+    );
+
+    expect(routerLocation(tester), Routes.pantryFood_);
+    expect(find.byType(GlassBottomBar), findsOneWidget);
+    expect(find.byTooltip('Open menu'), findsOneWidget);
+    expect(find.byTooltip('Back'), findsNothing);
+  });
+
+  testWidgets('Android back at a non-Home branch root goes Home', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 390, initialLocation: Routes.more_);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(routerLocation(tester), Routes.dashboard_);
+  });
+
+  testWidgets('Android back with the drawer open only closes it', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 390, initialLocation: Routes.more_);
+    await tester.tap(find.byTooltip('Open menu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your apps'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Your apps'), findsNothing);
+    expect(routerLocation(tester), Routes.more_);
+  });
+
+  testWidgets('Android back at Home leaves the app (no navigation)', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 390);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(routerLocation(tester), Routes.dashboard_);
+    expect(find.byType(GlassBottomBar), findsOneWidget);
+  });
+
+  testWidgets('desktop sidebar offers search and the bell on own-bar screens', (
+    tester,
+  ) async {
+    await pumpShellApp(
+      tester,
+      width: 1200,
+      initialLocation: Routes.locations_,
+      settle: false,
+    );
+
+    final sidebar = find.byType(DeskSidebar);
+    expect(
+      find.descendant(of: sidebar, matching: find.text('Search')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: sidebar, matching: find.byTooltip('Notifications')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('compact /profile hides shell AppBar and bottom bar', (
@@ -426,8 +554,8 @@ void main() {
       initialLocation: Routes.profileRoot_,
     );
 
-    expect(find.byTooltip('Open Module Drawer'), findsNothing);
-    expect(find.text('Scan'), findsNothing);
+    expect(find.byTooltip('Open menu'), findsNothing);
+    expect(find.byTooltip('Scan a code'), findsNothing);
   });
 
   testWidgets('compact /locations hides shell AppBar but keeps bottom bar', (
@@ -481,8 +609,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 16));
 
     // Phase 140 fix: /locations has fullscreen:true, showDrawer:true.
-    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
-    expect(find.text('Scan'), findsOneWidget);
+    expect(find.byTooltip('Open menu'), findsOneWidget);
+    expect(find.byTooltip('Scan a code'), findsOneWidget);
   });
 }
 

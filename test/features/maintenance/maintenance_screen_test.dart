@@ -9,6 +9,7 @@ import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
 import 'package:hoomi_app/core/websocket/websocket_provider.dart';
+import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/maintenance/data/maintenance_controller.dart';
 import 'package:hoomi_app/features/maintenance/data/maintenance_repository.dart';
@@ -20,6 +21,8 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockMaintenanceRepository extends Mock
     implements MaintenanceRepository {}
+
+class _MockItemsRepository extends Mock implements ItemsRepository {}
 
 DateTime _today() {
   final now = DateTime.now();
@@ -35,6 +38,7 @@ Widget _app({
   required List<Override> overrides,
   Locale locale = const Locale('en'),
   double textScale = 1,
+  bool openCreate = false,
 }) {
   return ProviderScope(
     overrides: overrides,
@@ -49,7 +53,7 @@ Widget _app({
         ).copyWith(textScaler: TextScaler.linear(textScale)),
         child: child!,
       ),
-      home: const MaintenanceScreen(),
+      home: MaintenanceScreen(openCreate: openCreate),
     ),
   );
 }
@@ -59,6 +63,7 @@ void main() {
     registerFallbackValue(CancelToken());
     registerFallbackValue(const MaintenanceEntryUpdate(name: ''));
     registerFallbackValue(<String, Object?>{});
+    registerFallbackValue(const ItemsQuery());
   });
 
   late _MockMaintenanceRepository repo;
@@ -163,6 +168,29 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     gate.complete(const MaintenancePage());
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('openCreate opens the item picker (quick add reminder)', (
+    tester,
+  ) async {
+    stubFetch({});
+    final items = _MockItemsRepository();
+    when(
+      () => items.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const ItemsPage());
+    await tester.pumpWidget(
+      _app(
+        overrides: [
+          ...overrides(),
+          itemsRepositoryProvider.overrideWithValue(items),
+        ],
+        openCreate: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Choose an item'), findsOneWidget);
+    expect(find.text('No items found'), findsOneWidget);
   });
 
   testWidgets('empty Scheduled tab points to the add button', (tester) async {

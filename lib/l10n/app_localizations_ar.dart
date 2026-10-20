@@ -28890,4 +28890,185 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get todayBlockDesc => 'أشياء تحتاج إلى انتباهك';
+
+  @override
+  String get shellOpenMenu => 'فتح القائمة';
+
+  @override
+  String get shellSearchAnything => 'ابحث عن أي شيء';
+
+  @override
+  String get shellAdd => 'إضافة';
+
+  @override
+  String get shellAddSomething => 'أضف شيئًا';
+
+  @override
+  String get shellScanCode => 'مسح رمز';
+
+  @override
+  String get shellYourApps => 'تطبيقاتك';
+
+  @override
+  String get shellFavourites => 'المفضلة';
+
+  @override
+  String get shellAllApps => 'كل التطبيقات';
+
+  @override
+  String get shellAddRemoveApps => 'إضافة التطبيقات أو إزالتها';
+
+  @override
+  String get shellLookAndFeel => 'المظهر';
+
+  @override
+  String get shellEditMenu => 'تعديل القائمة';
+
+  @override
+  String get shellSwitch => 'تبديل';
+
+  @override
+  String get shellNavOverview => 'نظرة عامة';
+
+  @override
+  String get shellEditorHint =>
+      'اسحب لإعادة الترتيب. تظهر التطبيقات المثبتة أولًا.';
+
+  @override
+  String shellPinApp(String name) {
+    return 'تثبيت $name';
+  }
+
+  @override
+  String shellUnpinApp(String name) {
+    return 'إلغاء تثبيت $name';
+  }
+
+  @override
+  String shellHideApp(String name) {
+    return 'إخفاء $name';
+  }
+
+  @override
+  String shellShowApp(String name) {
+    return 'إظهار $name';
+  }
+
+  @override
+  String get shellReset => 'إعادة تعيين';
+
+  @override
+  String get shellPinBarIdle => 'اختر حتى 3 اختصارات للشريط السفلي.';
+
+  @override
+  String shellPinBarActive(int count) {
+    return 'اضغط للإضافة أو الإزالة. تم استخدام $count من 3.';
+  }
+
+  @override
+  String get shellChoose => 'اختيار';
+
+  @override
+  String get shellDone => 'تم';
+
+  @override
+  String get shellNotTurnedOn => 'غير مفعّلة';
+
+  @override
+  String shellTurnedOn(String name) {
+    return 'تم تشغيل $name';
+  }
+
+  @override
+  String get shellManageApps => 'إدارة التطبيقات';
+
+  @override
+  String get shellBarFull => 'يتسع الشريط لـ 3 اختصارات. أزل واحدًا أولًا.';
+
+  @override
+  String get shellPinnedToBar => 'في الشريط السفلي';
+
+  @override
+  String get quickAddTitle => 'ماذا تريد أن تضيف؟';
+
+  @override
+  String get quickAddScanInstead => 'امسح رمزًا شريطيًا بدلًا من ذلك';
+
+  @override
+  String get quickAddItemTitle => 'شيء أملكه';
+
+  @override
+  String get quickAddItemSub => 'غرض مع صورة ومكان';
+
+  @override
+  String get quickAddFoodTitle => 'طعام';
+
+  @override
+  String get quickAddFoodSub => 'مع تاريخ انتهاء';
+
+  @override
+  String get quickAddShoppingTitle => 'إلى قائمة التسوق';
+
+  @override
+  String get quickAddShoppingSub => 'مشتريات الأسبوع';
+
+  @override
+  String get quickAddExpenseTitle => 'مصروف';
+
+  @override
+  String get quickAddExpenseSub => 'ما دفعته';
+
+  @override
+  String get quickAddLocationTitle => 'غرفة أو رف';
+
+  @override
+  String get quickAddLocationSub => 'حيث توجد الأشياء';
+
+  @override
+  String get quickAddReminderTitle => 'تذكير';
+
+  @override
+  String get quickAddReminderSub => 'تنظيف، صيانة، إصلاح';
+
+  @override
+  String get quickAddMeterTitle => 'قراءة العداد';
+
+  @override
+  String get quickAddMeterSub => 'كهرباء أو ماء أو غاز';
+
+  @override
+  String get quickAddSubscriptionTitle => 'اشتراك';
+
+  @override
+  String get quickAddSubscriptionSub => 'شيء تدفعه بانتظام';
+
+  @override
+  String get quickAddTagTitle => 'وسم';
+
+  @override
+  String get quickAddTagSub => 'جمّع الأشياء عبر الغرف';
+
+  @override
+  String get quickAddSupplyTitle => 'مستلزم منزلي';
+
+  @override
+  String get quickAddSupplySub => 'أشياء تستهلكها وتعيد شراءها';
+
+  @override
+  String get quickAddRecipeTitle => 'وصفة';
+
+  @override
+  String get quickAddRecipeSub => 'المكونات والخطوات';
+
+  @override
+  String get quickAddClothingTitle => 'قطعة ملابس';
+
+  @override
+  String get quickAddClothingSub => 'لخزانة ملابسك';
+
+  @override
+  String get quickAddSpoolTitle => 'بكرة خيوط';
+
+  @override
+  String get quickAddSpoolSub => 'للطباعة ثلاثية الأبعاد';
 }
