@@ -79,7 +79,7 @@ class DiscoverModulesCard extends ConsumerWidget {
                 chip(
                   avatar: Icon(module.icon, size: 18),
                   label: Text(
-                    module.label(l10n),
+                    module.shortLabel(l10n),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

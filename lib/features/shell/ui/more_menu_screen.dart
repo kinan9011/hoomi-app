@@ -88,7 +88,7 @@ class MoreMenuScreen extends ConsumerWidget {
                 for (final m in optionalModules)
                   SettingsTile(
                     icon: m.icon,
-                    title: m.label(l10n),
+                    title: m.shortLabel(l10n),
                     onTap: () => openModuleRoute(context, m.rootRoute),
                   ),
               ],

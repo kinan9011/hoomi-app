@@ -1,0 +1,73 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'shell_layout.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_$HomeBlockImpl _$$HomeBlockImplFromJson(Map<String, dynamic> json) =>
+    _$HomeBlockImpl(
+      id: json['id'] as String,
+      kind: $enumDecode(_$HomeBlockKindEnumMap, json['kind']),
+      size: $enumDecodeNullable(
+        _$HomeBlockSizeEnumMap,
+        json['size'],
+        unknownValue: JsonKey.nullForUndefinedEnumValue,
+      ),
+    );
+
+Map<String, dynamic> _$$HomeBlockImplToJson(_$HomeBlockImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'kind': _$HomeBlockKindEnumMap[instance.kind]!,
+      'size': _$HomeBlockSizeEnumMap[instance.size],
+    };
+
+const _$HomeBlockKindEnumMap = {
+  HomeBlockKind.icon: 'icon',
+  HomeBlockKind.widget: 'widget',
+};
+
+const _$HomeBlockSizeEnumMap = {
+  HomeBlockSize.small: 'small',
+  HomeBlockSize.wide: 'wide',
+};
+
+_$ShellLayoutImpl _$$ShellLayoutImplFromJson(Map<String, dynamic> json) =>
+    _$ShellLayoutImpl(
+      barSlots:
+          (json['barSlots'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      home: json['home'] == null
+          ? const <HomeBlock>[]
+          : _homeFromJson(json['home']),
+      sidebarPins:
+          (json['sidebarPins'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      sidebarOrder:
+          (json['sidebarOrder'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      sidebarHidden:
+          (json['sidebarHidden'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      updatedAt: (json['updatedAt'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$$ShellLayoutImplToJson(_$ShellLayoutImpl instance) =>
+    <String, dynamic>{
+      'barSlots': instance.barSlots,
+      'home': instance.home.map((e) => e.toJson()).toList(),
+      'sidebarPins': instance.sidebarPins,
+      'sidebarOrder': instance.sidebarOrder,
+      'sidebarHidden': instance.sidebarHidden,
+      'updatedAt': instance.updatedAt,
+    };

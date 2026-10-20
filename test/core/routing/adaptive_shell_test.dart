@@ -341,7 +341,7 @@ void main() {
     expect(find.text('Dashboard'), findsNothing);
     expect(find.text('Items'), findsOneWidget);
     expect(find.text('More'), findsOneWidget);
-    expect(find.text('Expenses'), findsOneWidget);
+    expect(find.text('Money'), findsOneWidget);
     expect(find.byTooltip('Scan'), findsOneWidget);
     expect(find.byTooltip('Open Module Drawer'), findsNothing);
   });
@@ -363,11 +363,11 @@ void main() {
 
     expect(tester.takeException(), isNull);
     await tester.scrollUntilVisible(
-      find.text('Expenses'),
+      find.text('Money'),
       100,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('Expenses'), findsOneWidget);
+    expect(find.text('Money'), findsOneWidget);
   });
 
   testWidgets('tapping primary destinations switches route content', (

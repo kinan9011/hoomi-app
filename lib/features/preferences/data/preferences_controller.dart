@@ -27,6 +27,10 @@ class PreferencesController extends StateNotifier<UserPreferences> {
   // the auth transition fires load() and the onboarding patch() concurrently.
   int _writes = 0;
 
+  /// True once the server copy was fetched or saved. Until then [state] is a
+  /// blank placeholder that must not be PATCHed back.
+  bool loaded = false;
+
   /// Fetches server prefs. Never throws: the provider fires this before auth
   /// (401) and offline; on failure the previous state is kept.
   Future<void> load() async {
@@ -34,6 +38,7 @@ class PreferencesController extends StateNotifier<UserPreferences> {
     try {
       final prefs = await _repo.get();
       if (!mounted || writesAtStart != _writes) return;
+      loaded = true;
       state = prefs;
     } catch (e, st) {
       printError(e, st, '[PreferencesController] load failed');
@@ -45,7 +50,28 @@ class PreferencesController extends StateNotifier<UserPreferences> {
   Future<void> patch(UserPreferences prefs) async {
     final saved = await _repo.patch(prefs);
     _writes++;
+    loaded = true;
     if (mounted) state = saved;
+  }
+
+  /// PATCHes only `dashboard_layout` (the shell layout mirror), so a stale
+  /// cached copy can't overwrite modules, locale or currency. Throws.
+  Future<void> patchDashboardLayout(Map<String, dynamic> layout) async {
+    final saved = await _repo.patchDashboardLayout(layout);
+    _writes++;
+    if (mounted) state = saved;
+  }
+
+  /// Logout: forget the previous account's copy; an in-flight [load] for it
+  /// is dropped.
+  void clear() {
+    _writes++;
+    loaded = false;
+    state = const UserPreferences(
+      locale: '',
+      currency: '',
+      enabledModules: <String>[],
+    );
   }
 }
 

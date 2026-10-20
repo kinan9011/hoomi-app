@@ -113,10 +113,10 @@ void main() {
     expect(find.text('Pantry'), findsOneWidget);
     expect(find.text('Shopping'), findsOneWidget);
     expect(find.text('Recipes'), findsOneWidget);
-    expect(find.text('3D Printing'), findsOneWidget);
+    expect(find.text('3D printing'), findsOneWidget);
     expect(find.text('Utilities'), findsOneWidget);
     expect(find.text('Subscriptions'), findsOneWidget);
-    expect(find.text('Expenses'), findsOneWidget);
+    expect(find.text('Money'), findsOneWidget);
 
     // Children render under their parent's ExpansionTile. Expand Shopping and
     // 3D Printing and Expenses to reveal their children.
@@ -124,11 +124,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Stores'), findsOneWidget);
 
-    await tester.tap(find.text('3D Printing'));
+    await tester.tap(find.text('3D printing'));
     await tester.pumpAndSettle();
     expect(find.text('Printers'), findsOneWidget);
 
-    await tester.tap(find.text('Expenses'));
+    await tester.tap(find.text('Money'));
     await tester.pumpAndSettle();
     expect(find.text('Accounts'), findsOneWidget);
     expect(find.text('Transactions'), findsOneWidget);
@@ -179,7 +179,7 @@ void main() {
 
     // Regression: the Expenses header used to only expand, leaving the
     // Expenses overview (/expenses) unreachable from the drawer.
-    await tester.tap(find.text('Expenses'));
+    await tester.tap(find.text('Money'));
     await tester.pumpAndSettle();
     expect(navigated, ['/expenses']);
     expect(find.text('Accounts'), findsOneWidget);

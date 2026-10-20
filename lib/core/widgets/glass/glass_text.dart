@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../features/_shared/module_definitions.dart';
 import '../../theme/hoomi_glass.dart';
+import 'glass_rows.dart';
 
 /// Text style at design size [size] (scaled by the user's text size like the
 /// prototype's `T.f`), on top of the theme's body font.
@@ -92,11 +94,24 @@ class SecTitle extends StatelessWidget {
 /// Screen title (`BigTitle`, `hoomi-core.jsx:273`). [leading] is the 48 px
 /// module icon; Wave 3 adds a typed module parameter.
 class BigTitle extends StatelessWidget {
-  const BigTitle({super.key, required this.title, this.subtitle, this.leading});
+  const BigTitle({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.leading,
+    this.module,
+  });
 
   final String title;
   final String? subtitle;
   final Widget? leading;
+
+  /// Shows the module's 48 px [ModIcon] before the title (design `mod`).
+  /// Ignored when [leading] is set.
+  final HoomiModule? module;
+
+  Widget? get _moduleIcon =>
+      module == null ? null : ModIcon.module(module!, size: 48);
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +120,10 @@ class BigTitle extends StatelessWidget {
       padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 4, 18),
       child: Row(
         children: [
-          if (leading != null) ...[leading!, const SizedBox(width: 14)],
+          if (leading ?? _moduleIcon case final lead?) ...[
+            lead,
+            const SizedBox(width: 14),
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

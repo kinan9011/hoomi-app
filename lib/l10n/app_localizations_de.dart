@@ -28995,4 +28995,124 @@ class AppLocalizationsDe extends AppLocalizations {
   String wardrobeImportSiteAddForUrl(String domain) {
     return 'Import-Regeln für $domain hinzufügen';
   }
+
+  @override
+  String get moduleShortItems => 'Artikel';
+
+  @override
+  String get moduleShortRooms => 'Räume';
+
+  @override
+  String get moduleShortTags => 'Tags';
+
+  @override
+  String get moduleShortMaintenance => 'Wartung';
+
+  @override
+  String get moduleShortCalendar => 'Kalender';
+
+  @override
+  String get moduleShortPantry => 'Speisekammer';
+
+  @override
+  String get moduleShortShopping => 'Einkaufen';
+
+  @override
+  String get moduleShortRecipes => 'Rezepte';
+
+  @override
+  String get moduleShortSupplies => 'Vorräte';
+
+  @override
+  String get moduleShortMoney => 'Finanzen';
+
+  @override
+  String get moduleShortSubscriptions => 'Abos';
+
+  @override
+  String get moduleShortUtilities => 'Nebenkosten';
+
+  @override
+  String get moduleShortReports => 'Berichte';
+
+  @override
+  String get moduleShortWardrobe => 'Kleiderschrank';
+
+  @override
+  String get moduleShortPrinting => '3D-Druck';
+
+  @override
+  String get moduleShortTemplates => 'Vorlagen';
+
+  @override
+  String get moduleDescItems => 'Alles, was du besitzt, mit Fotos und Standort';
+
+  @override
+  String get moduleDescRooms => 'Räume, Regale und Kisten in deinem Zuhause';
+
+  @override
+  String get moduleDescTags => 'Labels, um Dinge nach deiner Art zu gruppieren';
+
+  @override
+  String get moduleDescMaintenance =>
+      'Erinnerungen zum Reinigen, Warten und Reparieren';
+
+  @override
+  String get moduleDescCalendar => 'Alle Fälligkeiten an einem Ort';
+
+  @override
+  String get moduleDescPantry =>
+      'Lebensmittel, die du hast, und wann sie ablaufen';
+
+  @override
+  String get moduleDescShopping => 'Gemeinsame Einkaufslisten';
+
+  @override
+  String get moduleDescRecipes =>
+      'Deine Rezepte und was du jetzt kochen kannst';
+
+  @override
+  String get moduleDescSupplies => 'Seife, Batterien, Küchenrollen und mehr';
+
+  @override
+  String get moduleDescMoney => 'Ausgaben, Konten und Monatsbudgets';
+
+  @override
+  String get moduleDescSubscriptions =>
+      'Streaming, Versicherungen und andere regelmäßige Zahlungen';
+
+  @override
+  String get moduleDescUtilities =>
+      'Zählerstände und Rechnungen für Strom, Wasser, Gas';
+
+  @override
+  String get moduleDescReports => 'Übersichten und druckbare Listen';
+
+  @override
+  String get moduleDescWardrobe => 'Kleidung, Outfits und Packlisten';
+
+  @override
+  String get moduleDescPrinting => 'Filamentspulen und Drucker';
+
+  @override
+  String get moduleDescTemplates =>
+      'Wiederverwendbare Vorlagen für neue Artikel';
+
+  @override
+  String get moduleGroupHome => 'Zuhause';
+
+  @override
+  String get moduleGroupFoodShopping => 'Essen & Einkaufen';
+
+  @override
+  String get moduleGroupMoney => 'Finanzen';
+
+  @override
+  String get moduleGroupHobbies => 'Hobbys';
+
+  @override
+  String get todayBlockTitle => 'Heute-Liste';
+
+  @override
+  String get todayBlockDesc => 'Dinge, die deine Aufmerksamkeit brauchen';
 }

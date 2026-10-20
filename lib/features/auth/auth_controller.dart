@@ -697,6 +697,14 @@ class AuthController extends StateNotifier<AuthState> {
     } catch (e) {
       printLog('[AuthController] _clearSession group reset failed: $e');
     }
+    // Server prefs and the shell layout (Home, bar, sidebar) are per user.
+    try {
+      read(preferencesControllerProvider.notifier).clear();
+      final sp = await SharedPreferences.getInstance();
+      await sp.remove(Env.keyShellLayout);
+    } catch (e) {
+      printLog('[AuthController] _clearSession prefs/layout reset: $e');
+    }
     // Global-search history is per user (RecentSearchesStore writes it via
     // SharedPreferencesAsync, a different store from the legacy API above).
     try {

@@ -86,7 +86,7 @@ class _DashboardPromptStepState extends ConsumerState<DashboardPromptStep> {
                 for (final module in chosenOptional)
                   Chip(
                     avatar: Icon(module.icon, size: 18),
-                    label: Text(module.label(l)),
+                    label: Text(module.shortLabel(l)),
                   ),
               ],
             ),

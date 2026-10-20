@@ -31,6 +31,10 @@ class _RecordingRepo implements PreferencesRepository {
     lastPatched = prefs;
     return prefs;
   }
+
+  @override
+  Future<UserPreferences> patchDashboardLayout(Map<String, dynamic> l) =>
+      throw UnimplementedError();
 }
 
 Widget _wrap(Widget child) => MaterialApp(

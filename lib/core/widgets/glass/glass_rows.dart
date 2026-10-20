@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/hoomi_colors.dart';
 import '../../theme/hoomi_glass.dart';
+import '../../../features/_shared/module_definitions.dart';
 import 'glass_text.dart';
 
 /// List row (`Row`, `hoomi-core.jsx:286`): min 56 high, 14 gap, title 16/700
@@ -85,8 +86,7 @@ class HRow extends StatelessWidget {
   }
 }
 
-/// Gradient app tile (`ModIcon`, `hoomi-core.jsx:219`). Wave 3 adds
-/// `ModIcon.module`.
+/// Gradient app tile (`ModIcon`, `hoomi-core.jsx:219`).
 class ModIcon extends StatelessWidget {
   const ModIcon({
     super.key,
@@ -94,6 +94,11 @@ class ModIcon extends StatelessWidget {
     required this.icon,
     this.size = 52,
   });
+
+  /// Tile in [module]'s design hue and glyph.
+  ModIcon.module(HoomiModule module, {super.key, this.size = 52})
+    : hue = module.hue,
+      icon = module.glyph;
 
   final double hue;
   final IconData icon;

@@ -79,7 +79,7 @@ class ModuleCard extends StatelessWidget {
             ),
             const SizedBox(height: HoomiSpacing.xs),
             Text(
-              module.label(l10n),
+              module.shortLabel(l10n),
               style: TextStyle(
                 color: colors.ink,
                 fontSize: 13,

@@ -209,14 +209,14 @@ void main() {
 
     expect(repo.queries, ['lam']);
     for (final text in [
-      'Inventory',
+      'Items',
       'Desk lamp',
       'Office',
-      'Locations',
+      'Rooms',
       'Lamp shelf',
       'Tags',
       'Lamps',
-      'Food',
+      'Pantry',
       'Lamb chops',
     ]) {
       expect(find.text(text), findsOneWidget, reason: text);
@@ -382,7 +382,7 @@ void main() {
 
     expect(repo.queries, ['lamp', 'lamp']);
     expect(find.textContaining("You're offline"), findsNothing);
-    expect(find.text('Inventory'), findsOneWidget); // section header
+    expect(find.text('Items'), findsOneWidget); // section header
     expect(find.text('Desk lamp'), findsOneWidget);
   });
 
@@ -542,7 +542,7 @@ void main() {
     final title = find.textContaining('قابل للتعديل', findRichText: true);
     expect(title, findsOneWidget);
     expect(tester.getSize(title).width, greaterThan(100));
-    expect(find.text('المخزون'), findsOneWidget); // "Inventory" header
+    expect(find.text('العناصر'), findsOneWidget); // "Items" header
   });
 
   group('SearchRepository', () {

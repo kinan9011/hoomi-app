@@ -49371,6 +49371,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add import rules for {domain}'**
   String wardrobeImportSiteAddForUrl(String domain);
+
+  /// No description provided for @moduleShortItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get moduleShortItems;
+
+  /// No description provided for @moduleShortRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get moduleShortRooms;
+
+  /// No description provided for @moduleShortTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get moduleShortTags;
+
+  /// No description provided for @moduleShortMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get moduleShortMaintenance;
+
+  /// No description provided for @moduleShortCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get moduleShortCalendar;
+
+  /// No description provided for @moduleShortPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry'**
+  String get moduleShortPantry;
+
+  /// No description provided for @moduleShortShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get moduleShortShopping;
+
+  /// No description provided for @moduleShortRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get moduleShortRecipes;
+
+  /// No description provided for @moduleShortSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies'**
+  String get moduleShortSupplies;
+
+  /// No description provided for @moduleShortMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get moduleShortMoney;
+
+  /// No description provided for @moduleShortSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get moduleShortSubscriptions;
+
+  /// No description provided for @moduleShortUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get moduleShortUtilities;
+
+  /// No description provided for @moduleShortReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get moduleShortReports;
+
+  /// No description provided for @moduleShortWardrobe.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe'**
+  String get moduleShortWardrobe;
+
+  /// No description provided for @moduleShortPrinting.
+  ///
+  /// In en, this message translates to:
+  /// **'3D printing'**
+  String get moduleShortPrinting;
+
+  /// No description provided for @moduleShortTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get moduleShortTemplates;
+
+  /// No description provided for @moduleDescItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you own, with photos and where it is'**
+  String get moduleDescItems;
+
+  /// No description provided for @moduleDescRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms, shelves and boxes in your home'**
+  String get moduleDescRooms;
+
+  /// No description provided for @moduleDescTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels to group things your way'**
+  String get moduleDescTags;
+
+  /// No description provided for @moduleDescMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders to clean, service and repair'**
+  String get moduleDescMaintenance;
+
+  /// No description provided for @moduleDescCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'All due dates in one place'**
+  String get moduleDescCalendar;
+
+  /// No description provided for @moduleDescPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Food you have and when it expires'**
+  String get moduleDescPantry;
+
+  /// No description provided for @moduleDescShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared lists for the store'**
+  String get moduleDescShopping;
+
+  /// No description provided for @moduleDescRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recipes, and what you can cook now'**
+  String get moduleDescRecipes;
+
+  /// No description provided for @moduleDescSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Soap, batteries, paper towels and more'**
+  String get moduleDescSupplies;
+
+  /// No description provided for @moduleDescMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending, wallets and monthly budgets'**
+  String get moduleDescMoney;
+
+  /// No description provided for @moduleDescSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming, insurance and other regular payments'**
+  String get moduleDescSubscriptions;
+
+  /// No description provided for @moduleDescUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter readings and bills for power, water, gas'**
+  String get moduleDescUtilities;
+
+  /// No description provided for @moduleDescReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Summaries and printable lists'**
+  String get moduleDescReports;
+
+  /// No description provided for @moduleDescWardrobe.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes, outfits and packing lists'**
+  String get moduleDescWardrobe;
+
+  /// No description provided for @moduleDescPrinting.
+  ///
+  /// In en, this message translates to:
+  /// **'Filament spools and printers'**
+  String get moduleDescPrinting;
+
+  /// No description provided for @moduleDescTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Reusable starting points for new items'**
+  String get moduleDescTemplates;
+
+  /// No description provided for @moduleGroupHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get moduleGroupHome;
+
+  /// No description provided for @moduleGroupFoodShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Food & shopping'**
+  String get moduleGroupFoodShopping;
+
+  /// No description provided for @moduleGroupMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get moduleGroupMoney;
+
+  /// No description provided for @moduleGroupHobbies.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies'**
+  String get moduleGroupHobbies;
+
+  /// No description provided for @todayBlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today list'**
+  String get todayBlockTitle;
+
+  /// No description provided for @todayBlockDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Things that need your attention'**
+  String get todayBlockDesc;
 }
 
 class _AppLocalizationsDelegate

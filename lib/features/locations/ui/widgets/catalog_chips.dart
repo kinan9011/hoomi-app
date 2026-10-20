@@ -197,7 +197,7 @@ String catalogModuleLabel(
   String fallback,
 ) {
   for (final module in HoomiModule.values) {
-    if (module.id == moduleId) return module.label(l10n);
+    if (module.id == moduleId) return module.shortLabel(l10n);
   }
   return fallback.isNotEmpty ? fallback : moduleId;
 }

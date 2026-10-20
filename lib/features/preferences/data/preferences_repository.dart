@@ -29,6 +29,12 @@ class PreferencesRepository {
     }
   }
 
+  Future<UserPreferences> patchDashboardLayout(
+    Map<String, dynamic> layout,
+  ) async => UserPreferences.fromJson(
+    _unwrap(await _api.patch({'dashboard_layout': layout})),
+  );
+
   static String? _errorCode(DioException e) => switch (e.error) {
     final AppException mapped => mapped.code,
     _ => ApiErrorMapper.map(e).code,

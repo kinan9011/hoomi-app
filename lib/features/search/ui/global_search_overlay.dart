@@ -114,25 +114,25 @@ class _KindSpec {
 final Map<String, _KindSpec> _kinds = {
   'item': _KindSpec(
     section: 'item',
-    label: (l) => l.inventoryModule,
+    label: (l) => l.moduleShortItems,
     icon: Icons.inventory_2_outlined,
     route: (id) => Routes.itemsDetail_(id: id),
   ),
   'location': _KindSpec(
     section: 'location',
-    label: (l) => l.locationsModule,
+    label: (l) => l.moduleShortRooms,
     icon: Icons.location_on_outlined,
     route: (id) => Routes.locationDetail_(id: id),
   ),
   'tag': _KindSpec(
     section: 'tag',
-    label: (l) => l.navTags,
+    label: (l) => l.moduleShortTags,
     icon: Icons.label_outlined,
     route: (id) => Routes.tagDetail_(id: id),
   ),
   'maintenance': _KindSpec(
     section: 'maintenance',
-    label: (l) => l.maintenanceModule,
+    label: (l) => l.moduleShortMaintenance,
     icon: Icons.build_outlined,
     route: null,
     parentRoute: (itemId) => Routes.itemsDetail_(id: itemId),
@@ -140,21 +140,21 @@ final Map<String, _KindSpec> _kinds = {
   ),
   'pantry.food': _KindSpec(
     section: 'food',
-    label: (l) => l.foodModule,
+    label: (l) => l.moduleShortPantry,
     icon: Icons.set_meal_outlined,
     route: (id) => Routes.pantryFoodDetail_(id: id),
     module: HoomiModule.food,
   ),
   'pantry.supplies': _KindSpec(
     section: 'supplies',
-    label: (l) => l.suppliesModule,
+    label: (l) => l.moduleShortSupplies,
     icon: Icons.cleaning_services_outlined,
     route: (id) => Routes.pantrySuppliesDetail_(id: id),
     module: HoomiModule.supplies,
   ),
   'pantry.recipe': _KindSpec(
     section: 'recipe',
-    label: (l) => l.recipesModule,
+    label: (l) => l.moduleShortRecipes,
     icon: Icons.menu_book_outlined,
     route: (id) => Routes.recipesDetail_(id: id),
     module: HoomiModule.recipes,
@@ -176,14 +176,14 @@ final Map<String, _KindSpec> _kinds = {
   ),
   'wardrobe.item': _KindSpec(
     section: 'wardrobe',
-    label: (l) => l.wardrobeModule,
+    label: (l) => l.moduleShortWardrobe,
     icon: Icons.checkroom_outlined,
     route: (id) => Routes.wardrobeItemDetail_(id: id),
     module: HoomiModule.wardrobe,
   ),
   'expenses.transaction': _KindSpec(
     section: 'transaction',
-    label: (l) => l.expensesModule,
+    label: (l) => l.moduleShortMoney,
     icon: Icons.receipt_long_outlined,
     route: (id) => Routes.expensesTransactionDetail_(txId: id),
     module: HoomiModule.expenses,
@@ -197,14 +197,14 @@ final Map<String, _KindSpec> _kinds = {
   ),
   'subscriptions.subscription': _KindSpec(
     section: 'subscription',
-    label: (l) => l.subTrackerModule,
+    label: (l) => l.moduleShortSubscriptions,
     icon: Icons.subscriptions_outlined,
     route: (id) => Routes.subscriptionTrackerDetail_(id: id),
     module: HoomiModule.subscriptionTracker,
   ),
   'printing.spool': _KindSpec(
     section: 'spool',
-    label: (l) => l.threeDPrintingModule,
+    label: (l) => l.moduleShortPrinting,
     icon: Icons.print_outlined,
     route: (id) => Routes.printingSpoolDetail_(id: id),
     module: HoomiModule.printing,
@@ -219,7 +219,7 @@ final Map<String, _KindSpec> _kinds = {
   ),
   'utilities.meter': _KindSpec(
     section: 'utilities',
-    label: (l) => l.utilities,
+    label: (l) => l.moduleShortUtilities,
     icon: Icons.speed_outlined,
     route: (id) => Routes.meterDetail_(id: id),
     module: HoomiModule.utilities,
@@ -228,7 +228,7 @@ final Map<String, _KindSpec> _kinds = {
   // A contract hit opens its meter; without a parentId, the utilities home.
   'utilities.contract': _KindSpec(
     section: 'utilities',
-    label: (l) => l.utilities,
+    label: (l) => l.moduleShortUtilities,
     icon: Icons.description_outlined,
     route: (_) => Routes.utilitiesRoot_,
     parentRoute: (meterId) => Routes.meterDetail_(id: meterId),

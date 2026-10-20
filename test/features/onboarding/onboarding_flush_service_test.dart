@@ -48,6 +48,10 @@ class _FakeRepo implements PreferencesRepository {
     patched = prefs;
     return prefs;
   }
+
+  @override
+  Future<UserPreferences> patchDashboardLayout(Map<String, dynamic> l) =>
+      throw UnimplementedError();
 }
 
 ProviderContainer _container(_FakeStore store, _FakeRepo repo) {

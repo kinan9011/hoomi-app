@@ -28772,4 +28772,122 @@ class AppLocalizationsAr extends AppLocalizations {
   String wardrobeImportSiteAddForUrl(String domain) {
     return 'إضافة قواعد استيراد لـ $domain';
   }
+
+  @override
+  String get moduleShortItems => 'العناصر';
+
+  @override
+  String get moduleShortRooms => 'الغرف';
+
+  @override
+  String get moduleShortTags => 'العلامات';
+
+  @override
+  String get moduleShortMaintenance => 'الصيانة';
+
+  @override
+  String get moduleShortCalendar => 'التقويم';
+
+  @override
+  String get moduleShortPantry => 'المؤن';
+
+  @override
+  String get moduleShortShopping => 'التسوق';
+
+  @override
+  String get moduleShortRecipes => 'الوصفات';
+
+  @override
+  String get moduleShortSupplies => 'المستلزمات';
+
+  @override
+  String get moduleShortMoney => 'المال';
+
+  @override
+  String get moduleShortSubscriptions => 'الاشتراكات';
+
+  @override
+  String get moduleShortUtilities => 'المرافق';
+
+  @override
+  String get moduleShortReports => 'التقارير';
+
+  @override
+  String get moduleShortWardrobe => 'خزانة الملابس';
+
+  @override
+  String get moduleShortPrinting => 'الطباعة ثلاثية الأبعاد';
+
+  @override
+  String get moduleShortTemplates => 'القوالب';
+
+  @override
+  String get moduleDescItems => 'كل ما تملكه، مع الصور ومكان وجوده';
+
+  @override
+  String get moduleDescRooms => 'الغرف والرفوف والصناديق في منزلك';
+
+  @override
+  String get moduleDescTags => 'علامات لتجميع الأشياء على طريقتك';
+
+  @override
+  String get moduleDescMaintenance => 'تذكيرات للتنظيف والصيانة والإصلاح';
+
+  @override
+  String get moduleDescCalendar => 'كل المواعيد المستحقة في مكان واحد';
+
+  @override
+  String get moduleDescPantry => 'الطعام الذي لديك ومتى تنتهي صلاحيته';
+
+  @override
+  String get moduleDescShopping => 'قوائم مشتركة للتسوق';
+
+  @override
+  String get moduleDescRecipes => 'وصفاتك، وما يمكنك طهيه الآن';
+
+  @override
+  String get moduleDescSupplies =>
+      'الصابون والبطاريات والمناشف الورقية والمزيد';
+
+  @override
+  String get moduleDescMoney => 'المصروفات والمحافظ والميزانيات الشهرية';
+
+  @override
+  String get moduleDescSubscriptions =>
+      'البث والتأمين وغيرها من المدفوعات الدورية';
+
+  @override
+  String get moduleDescUtilities =>
+      'قراءات العدادات وفواتير الكهرباء والماء والغاز';
+
+  @override
+  String get moduleDescReports => 'ملخصات وقوائم قابلة للطباعة';
+
+  @override
+  String get moduleDescWardrobe => 'الملابس والإطلالات وقوائم التعبئة';
+
+  @override
+  String get moduleDescPrinting => 'بكرات الخيوط والطابعات';
+
+  @override
+  String get moduleDescTemplates =>
+      'نقاط بداية قابلة لإعادة الاستخدام لعناصر جديدة';
+
+  @override
+  String get moduleGroupHome => 'المنزل';
+
+  @override
+  String get moduleGroupFoodShopping => 'الطعام والتسوق';
+
+  @override
+  String get moduleGroupMoney => 'المال';
+
+  @override
+  String get moduleGroupHobbies => 'الهوايات';
+
+  @override
+  String get todayBlockTitle => 'قائمة اليوم';
+
+  @override
+  String get todayBlockDesc => 'أشياء تحتاج إلى انتباهك';
 }

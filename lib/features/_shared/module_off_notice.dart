@@ -37,7 +37,7 @@ class _ModuleOffNoticeState extends State<ModuleOffNotice> {
       final router = GoRouter.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l10n.moduleOffNotice(module.label(l10n))),
+          content: Text(l10n.moduleOffNotice(module.shortLabel(l10n))),
           action: SnackBarAction(
             label: l10n.moduleOffTurnOn,
             onPressed: () => router.push(Routes.settingsModules_),

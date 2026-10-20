@@ -650,7 +650,7 @@ void main() {
     expect(find.text('Discover more modules'), findsOneWidget);
     for (final header in const [
       'Maintenance Alerts',
-      'Subscription Tracker',
+      'Subscriptions',
       '3D Printing',
     ]) {
       expect(find.text(header), findsNothing);

@@ -52,9 +52,9 @@ String Function(AppLocalizations) _labelFor(String id) {
     case 'dashboard':
       return (l) => l.home;
     case 'items':
-      return (l) => l.items;
+      return (l) => l.moduleShortItems;
     case 'locations':
-      return (l) => l.locationsModule;
+      return (l) => l.moduleShortRooms;
     case 'more':
       return (l) => l.more;
     default:

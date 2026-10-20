@@ -28542,4 +28542,121 @@ class AppLocalizationsEn extends AppLocalizations {
   String wardrobeImportSiteAddForUrl(String domain) {
     return 'Add import rules for $domain';
   }
+
+  @override
+  String get moduleShortItems => 'Items';
+
+  @override
+  String get moduleShortRooms => 'Rooms';
+
+  @override
+  String get moduleShortTags => 'Tags';
+
+  @override
+  String get moduleShortMaintenance => 'Maintenance';
+
+  @override
+  String get moduleShortCalendar => 'Calendar';
+
+  @override
+  String get moduleShortPantry => 'Pantry';
+
+  @override
+  String get moduleShortShopping => 'Shopping';
+
+  @override
+  String get moduleShortRecipes => 'Recipes';
+
+  @override
+  String get moduleShortSupplies => 'Supplies';
+
+  @override
+  String get moduleShortMoney => 'Money';
+
+  @override
+  String get moduleShortSubscriptions => 'Subscriptions';
+
+  @override
+  String get moduleShortUtilities => 'Utilities';
+
+  @override
+  String get moduleShortReports => 'Reports';
+
+  @override
+  String get moduleShortWardrobe => 'Wardrobe';
+
+  @override
+  String get moduleShortPrinting => '3D printing';
+
+  @override
+  String get moduleShortTemplates => 'Templates';
+
+  @override
+  String get moduleDescItems =>
+      'Everything you own, with photos and where it is';
+
+  @override
+  String get moduleDescRooms => 'Rooms, shelves and boxes in your home';
+
+  @override
+  String get moduleDescTags => 'Labels to group things your way';
+
+  @override
+  String get moduleDescMaintenance => 'Reminders to clean, service and repair';
+
+  @override
+  String get moduleDescCalendar => 'All due dates in one place';
+
+  @override
+  String get moduleDescPantry => 'Food you have and when it expires';
+
+  @override
+  String get moduleDescShopping => 'Shared lists for the store';
+
+  @override
+  String get moduleDescRecipes => 'Your recipes, and what you can cook now';
+
+  @override
+  String get moduleDescSupplies => 'Soap, batteries, paper towels and more';
+
+  @override
+  String get moduleDescMoney => 'Spending, wallets and monthly budgets';
+
+  @override
+  String get moduleDescSubscriptions =>
+      'Streaming, insurance and other regular payments';
+
+  @override
+  String get moduleDescUtilities =>
+      'Meter readings and bills for power, water, gas';
+
+  @override
+  String get moduleDescReports => 'Summaries and printable lists';
+
+  @override
+  String get moduleDescWardrobe => 'Clothes, outfits and packing lists';
+
+  @override
+  String get moduleDescPrinting => 'Filament spools and printers';
+
+  @override
+  String get moduleDescTemplates => 'Reusable starting points for new items';
+
+  @override
+  String get moduleGroupHome => 'Home';
+
+  @override
+  String get moduleGroupFoodShopping => 'Food & shopping';
+
+  @override
+  String get moduleGroupMoney => 'Money';
+
+  @override
+  String get moduleGroupHobbies => 'Hobbies';
+
+  @override
+  String get todayBlockTitle => 'Today list';
+
+  @override
+  String get todayBlockDesc => 'Things that need your attention';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/_shared/module_definitions.dart';
 import '../../features/_shared/providers.dart';
 import '../../features/payments/models/subscription_models.dart';
 import '../../features/payments/ui/widgets/subscription_guard.dart';
@@ -458,19 +459,19 @@ String drawerLabel(String id, AppLocalizations l10n) {
     case 'dashboard':
       return l10n.dashboardTitle;
     case 'pantryRoot':
-      return l10n.pantryModule;
+      return HoomiModule.food.shortLabel(l10n);
     case 'pantryFood':
       return l10n.foodModule;
     case 'pantrySupplies':
-      return l10n.pantrySuppliesTitle;
+      return HoomiModule.supplies.shortLabel(l10n);
     case 'shoppingRoot':
-      return l10n.shoppingModule;
+      return HoomiModule.shopping.shortLabel(l10n);
     case 'shoppingStores':
       return l10n.shoppingStoresTitle;
     case 'recipesRoot':
-      return l10n.recipesModule;
+      return HoomiModule.recipes.shortLabel(l10n);
     case 'printingRoot':
-      return l10n.threeDPrintingModule;
+      return HoomiModule.printing.shortLabel(l10n);
     case 'printingPrinters':
       return l10n.drawerSubPrinters;
     case 'printingSettings':
@@ -478,11 +479,11 @@ String drawerLabel(String id, AppLocalizations l10n) {
     case 'printingInventory':
       return l10n.printingInventoryTitle;
     case 'utilitiesRoot':
-      return l10n.utilities;
+      return HoomiModule.utilities.shortLabel(l10n);
     case 'subscriptionTrackerRoot':
-      return l10n.subscriptionsModule;
+      return HoomiModule.subscriptionTracker.shortLabel(l10n);
     case 'expensesRoot':
-      return l10n.expensesModule;
+      return HoomiModule.expenses.shortLabel(l10n);
     case 'expensesWallets':
       return l10n.drawerSubAccounts;
     case 'expensesTransactionsList':
@@ -510,17 +511,17 @@ String drawerLabel(String id, AppLocalizations l10n) {
     case 'expensesMcp':
       return l10n.expensesMcpTitle;
     case 'wardrobeRoot':
-      return l10n.wardrobeModule;
+      return HoomiModule.wardrobe.shortLabel(l10n);
     case 'tags':
-      return l10n.navTags;
+      return HoomiModule.tags.shortLabel(l10n);
     case 'maintenance':
-      return l10n.maintenanceModule;
+      return HoomiModule.maintenance.shortLabel(l10n);
     case 'calendar':
-      return l10n.calendarModule;
+      return HoomiModule.calendar.shortLabel(l10n);
     case 'reports':
-      return l10n.reportsModule;
+      return HoomiModule.reports.shortLabel(l10n);
     case 'templatesRoot':
-      return l10n.templatesModule;
+      return HoomiModule.templates.shortLabel(l10n);
     case 'settings':
       return l10n.settingsTitle;
     default:

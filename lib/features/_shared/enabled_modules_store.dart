@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -63,6 +65,27 @@ class EnabledModulesController extends StateNotifier<Set<String>> {
   bool loaded = false;
   Future<void>? _loading;
 
+  final _toggles = StreamController<({String id, bool enabled})>.broadcast();
+
+  /// Modules the user turned on or off ([toggle] / [setAll]); not emitted
+  /// for [load] or the server backfill. The shell layout listens to this.
+  Stream<({String id, bool enabled})> get userToggles => _toggles.stream;
+
+  void _emitChanges(Set<String> before, Set<String> after) {
+    for (final id in after.difference(before)) {
+      _toggles.add((id: id, enabled: true));
+    }
+    for (final id in before.difference(after)) {
+      _toggles.add((id: id, enabled: false));
+    }
+  }
+
+  @override
+  void dispose() {
+    _toggles.close();
+    super.dispose();
+  }
+
   Future<void> load() => _loading ??= _load();
 
   Future<void> _load() async {
@@ -102,6 +125,7 @@ class EnabledModulesController extends StateNotifier<Set<String>> {
     if (coreModules.any((m) => m.id == id)) return;
     final next = <String>{...state};
     next.contains(id) ? next.remove(id) : next.add(id);
+    _emitChanges(state, next);
     state = next;
     _hasLocalState = true;
     await _store.write(_optional(next));
@@ -110,6 +134,7 @@ class EnabledModulesController extends StateNotifier<Set<String>> {
   Future<void> setAll(Iterable<String> ids) async {
     await load();
     final next = <String>{for (final m in coreModules) m.id, ...ids};
+    _emitChanges(state, next);
     state = next;
     _hasLocalState = true;
     await _store.write(_optional(next));

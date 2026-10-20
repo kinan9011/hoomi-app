@@ -64,13 +64,12 @@ extension DashboardSectionIdX on DashboardSectionId {
   String label(AppLocalizations l10n) => switch (this) {
     DashboardSectionId.upcoming => l10n.dashboardUpcomingTitle,
     DashboardSectionId.inventory => l10n.dashboardInventorySnapshot,
-    DashboardSectionId.expenses => HoomiModule.expenses.label(l10n),
-    DashboardSectionId.wardrobe => HoomiModule.wardrobe.label(l10n),
+    DashboardSectionId.expenses => HoomiModule.expenses.shortLabel(l10n),
+    DashboardSectionId.wardrobe => HoomiModule.wardrobe.shortLabel(l10n),
     DashboardSectionId.pantry => l10n.dashboardPantrySnapshot,
     DashboardSectionId.printing => l10n.dashboard3dPrinting,
-    DashboardSectionId.subscriptions => HoomiModule.subscriptionTracker.label(
-      l10n,
-    ),
+    DashboardSectionId.subscriptions =>
+      HoomiModule.subscriptionTracker.shortLabel(l10n),
     DashboardSectionId.utilities => l10n.utilitiesWidgetSectionHeader,
     DashboardSectionId.maintenance => l10n.dashboardMaintenanceTitle,
   };

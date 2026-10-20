@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/notifications/controllers/notifications_controller.dart';
+import '../../features/preferences/data/preferences_controller.dart';
 import '../../features/printing/data/printing_spool_event_listener.dart';
 import '../../features/search/ui/global_search_overlay.dart';
 import '../../features/shell/widgets/collection_switcher.dart';
@@ -199,6 +200,8 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       ref.read(notificationsControllerProvider.notifier).fetchUnreadCount();
+      // Picks up a newer server shell layout (D5); load() never throws.
+      unawaited(ref.read(preferencesControllerProvider.notifier).load());
       _flushOutboxIfOnline();
     }
   }
