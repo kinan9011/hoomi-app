@@ -55,7 +55,11 @@ class ScannerController {
               payload.value,
               cancelToken: _cancelToken,
             );
-            return ScanResult.hoomiMatch(item.id);
+            return ScanResult.hoomiMatch(
+              item.id,
+              itemName: item.name,
+              locationName: item.location?.name,
+            );
           },
         );
         return result.type == ScanResultType.unavailable ? elsewhere() : result;
@@ -76,7 +80,12 @@ class ScannerController {
               cancelToken: _cancelToken,
             );
             if (page.items.isEmpty) return ScanResult.unavailable(raw);
-            return ScanResult.hoomiMatch(page.items.first.id);
+            final item = page.items.first;
+            return ScanResult.hoomiMatch(
+              item.id,
+              itemName: item.name,
+              locationName: item.location?.name,
+            );
           },
         );
         return result.type == ScanResultType.unavailable ? elsewhere() : result;
@@ -90,7 +99,12 @@ class ScannerController {
           for (final item in page.items) {
             final barcode = item.barcode;
             if (barcode != null && _normalizeBarcode(barcode) == code) {
-              return ScanResult.barcodeMatch(item.id, raw);
+              return ScanResult.barcodeMatch(
+                item.id,
+                raw,
+                itemName: item.name,
+                locationName: item.location?.name,
+              );
             }
           }
           return ScanResult.notFound(raw);

@@ -13009,6 +13009,24 @@ abstract class AppLocalizations {
   /// **'Notifications'**
   String get notifScreenTitle;
 
+  /// No description provided for @notifNewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing new} =1{1 new} other{{count} new}}'**
+  String notifNewCount(int count);
+
+  /// No description provided for @notifNothingToOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to open for this notification'**
+  String get notifNothingToOpen;
+
+  /// No description provided for @notifPrefOtherGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get notifPrefOtherGroup;
+
   /// No description provided for @nullFieldPlaceholder.
   ///
   /// In en, this message translates to:
@@ -49054,6 +49072,174 @@ abstract class AppLocalizations {
   /// **'Couldn\'t switch collections. Try again.'**
   String get scannerOtherCollectionSwitchFailed;
 
+  /// No description provided for @scanModeThings.
+  ///
+  /// In en, this message translates to:
+  /// **'Things'**
+  String get scanModeThings;
+
+  /// No description provided for @scanModeFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get scanModeFood;
+
+  /// No description provided for @scanLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get scanLight;
+
+  /// No description provided for @scanHintThings.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a Hoomi label or barcode'**
+  String get scanHintThings;
+
+  /// No description provided for @scanHintFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the barcode on the package'**
+  String get scanHintFood;
+
+  /// No description provided for @scanHintAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'It scans by itself. No button needed.'**
+  String get scanHintAuto;
+
+  /// No description provided for @scanTypeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the code instead'**
+  String get scanTypeInstead;
+
+  /// No description provided for @scanTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the code'**
+  String get scanTypeTitle;
+
+  /// No description provided for @scanTypeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The numbers under the barcode, or the code on a Hoomi label.'**
+  String get scanTypeBody;
+
+  /// No description provided for @scanTypePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 4006381333931'**
+  String get scanTypePlaceholder;
+
+  /// No description provided for @scanBackToCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to camera'**
+  String get scanBackToCamera;
+
+  /// No description provided for @scanFoundIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Found it'**
+  String get scanFoundIt;
+
+  /// No description provided for @scanOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get scanOpen;
+
+  /// No description provided for @scanProductRecognised.
+  ///
+  /// In en, this message translates to:
+  /// **'Product recognised'**
+  String get scanProductRecognised;
+
+  /// No description provided for @scanProductUnknownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product not recognised'**
+  String get scanProductUnknownTitle;
+
+  /// No description provided for @scanAddToPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to pantry'**
+  String get scanAddToPantry;
+
+  /// No description provided for @scanNewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'New code'**
+  String get scanNewCode;
+
+  /// No description provided for @scanNotInHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t in your home yet'**
+  String get scanNotInHomeTitle;
+
+  /// No description provided for @scanNotInHomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code}. Add it now and it will be found next time.'**
+  String scanNotInHomeBody(String code);
+
+  /// No description provided for @scanTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get scanTryAgain;
+
+  /// No description provided for @scanAddAsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add as new'**
+  String get scanAddAsNew;
+
+  /// No description provided for @scanCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code}'**
+  String scanCodeLabel(String code);
+
+  /// No description provided for @scanDeskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or look up a code'**
+  String get scanDeskTitle;
+
+  /// No description provided for @scanDeskSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cameras work best on your phone. On a computer, type the code.'**
+  String get scanDeskSubtitle;
+
+  /// No description provided for @scanPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with your phone'**
+  String get scanPhoneTitle;
+
+  /// No description provided for @scanPhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Point your phone camera at this code to open the scanner there.'**
+  String get scanPhoneBody;
+
+  /// No description provided for @scanPhoneQrSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code that opens the Hoomi scanner'**
+  String get scanPhoneQrSemantic;
+
+  /// No description provided for @scanUseThisCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this computer\'s camera'**
+  String get scanUseThisCamera;
+
   /// No description provided for @utilitiesContractOverlapError.
   ///
   /// In en, this message translates to:
@@ -50475,6 +50661,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get homeTodayTitle;
+
+  /// No description provided for @searchFieldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items, food, rooms…'**
+  String get searchFieldHint;
+
+  /// No description provided for @searchChipApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps'**
+  String get searchChipApps;
+
+  /// No description provided for @searchChipFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get searchChipFood;
+
+  /// No description provided for @searchOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app'**
+  String get searchOpenApp;
+
+  /// No description provided for @searchIdleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find anything in your home'**
+  String get searchIdleTitle;
+
+  /// No description provided for @searchIdleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a name, a room or an app.'**
+  String get searchIdleBody;
+
+  /// No description provided for @searchNothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found for “{query}”'**
+  String searchNothingFound(String query);
+
+  /// No description provided for @searchNothingFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spelling or try another word.'**
+  String get searchNothingFoundBody;
+
+  /// No description provided for @searchEsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Esc'**
+  String get searchEsc;
 }
 
 class _AppLocalizationsDelegate

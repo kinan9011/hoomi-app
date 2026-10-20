@@ -9,12 +9,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/logging/logs.dart';
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'camera_permission_view.dart';
 import 'desktop_scanner_fallback.dart';
 import 'scan_overlay.dart';
-import 'torch_button.dart';
+import 'scan_result_view.dart';
+import 'scan_type_code_sheet.dart';
 
 /// Whether this platform scans with the camera. Desktop and web fall back to
 /// manual entry. Uses [defaultTargetPlatform] (not `dart:io`'s `Platform`,
@@ -24,40 +24,60 @@ bool scannerCameraSupported() =>
     (defaultTargetPlatform == TargetPlatform.android ||
         defaultTargetPlatform == TargetPlatform.iOS);
 
+/// Leaves a scanner route: pops, or goes Home when it was deep-linked with
+/// nothing beneath.
+void closeScanner(BuildContext context) {
+  final navigator = Navigator.of(context);
+  if (navigator.canPop()) {
+    navigator.pop();
+  } else {
+    GoRouter.maybeOf(context)?.go(Routes.dashboard_);
+  }
+}
+
+/// Resolves a scanned or typed [code] (in [mode]). Returns the result card
+/// to show, or `null` when it already acted (navigated and the user is back,
+/// showed a sheet or a toast).
+typedef ScanCodeHandler =
+    Future<ScanResultView?> Function(String code, ScanMode mode);
+
 /// Shared full-screen scanner used by the item scanner and the printing spool
 /// scanner.
 ///
 /// Owns everything that is not screen specific:
 /// * camera lifecycle — the camera runs only while the app is resumed, the
-///   route is the current (visible) route and no code is being processed, so
-///   it stops under pushed routes and bottom sheets and when backgrounded;
+///   route is the current (visible) route, no code is being processed and no
+///   result card is up, so it stops under pushed routes and sheets and when
+///   backgrounded;
 /// * camera start/stop serialisation (overlapping calls make the plugin
 ///   report `controllerAlreadyInitialized`);
 /// * single-flight processing plus a cooldown for the same camera code, so a
-///   label that stays in frame is not handled again right after returning;
-/// * permission-denied / camera-error states with a top bar, retry, settings
+///   label that stays in frame is not handled again right after the user is
+///   back on the scanner;
+/// * the result card and its actions, the Things/Food mode, torch, switch
+///   camera and the "Type the code" sheet;
+/// * permission-denied / camera-error explainer with retry, settings
 ///   shortcut and manual entry — the user is never stuck;
 /// * desktop / web manual-entry fallback.
-///
-/// [onCode] resolves the value and navigates; it should complete when the
-/// user is back on the scanner (await pushes / sheets). The camera is paused
-/// for its whole duration.
 class ScannerCameraView extends StatefulWidget {
   const ScannerCameraView({
     super.key,
     required this.title,
-    required this.instruction,
     required this.onCode,
+    this.instruction,
     this.manualHint,
     this.manualSubmitLabel,
     this.closeSemanticLabel,
     this.formats = const <BarcodeFormat>[],
     this.controllerFactory,
+    this.showModes = false,
   });
 
   final String title;
-  final String instruction;
-  final Future<void> Function(String code) onCode;
+
+  /// Replaces the mode hint over the camera.
+  final String? instruction;
+  final ScanCodeHandler onCode;
   final String? manualHint;
   final String? manualSubmitLabel;
   final String? closeSemanticLabel;
@@ -66,7 +86,11 @@ class ScannerCameraView extends StatefulWidget {
   /// Test seam: supplies the camera controller.
   final MobileScannerController Function()? controllerFactory;
 
-  /// Ignore the same camera code for this long after it was handled.
+  /// Shows the Things/Food pill.
+  final bool showModes;
+
+  /// Ignore the same camera code for this long after the user is back on the
+  /// scanner.
   static const Duration repeatCooldown = Duration(seconds: 3);
 
   @override
@@ -94,6 +118,12 @@ class _ScannerCameraViewState extends State<ScannerCameraView>
 
   String? _lastCameraCode;
   DateTime? _lastCameraCodeAt;
+
+  ScanMode _mode = ScanMode.things;
+  ScanResultView? _result;
+  String? _resultCode;
+  bool _resultFromCamera = false;
+  bool _acting = false;
 
   @override
   void initState() {
@@ -145,7 +175,8 @@ class _ScannerCameraViewState extends State<ScannerCameraView>
     super.dispose();
   }
 
-  bool get _shouldRun => _appActive && _routeVisible && !_busy && !_blocked;
+  bool get _shouldRun =>
+      _appActive && _routeVisible && !_busy && !_blocked && _result == null;
 
   Future<void> _syncCamera() {
     final controller = _controller;
@@ -212,18 +243,10 @@ class _ScannerCameraViewState extends State<ScannerCameraView>
     if (!opened) _returningFromSettings = false;
   }
 
-  void _close() {
-    final navigator = Navigator.of(context);
-    if (navigator.canPop()) {
-      navigator.pop();
-    } else {
-      // Deep-linked straight into the scanner: there is nothing to pop.
-      GoRouter.maybeOf(context)?.go(Routes.dashboard_);
-    }
-  }
+  void _close() => closeScanner(context);
 
   void _onDetect(BarcodeCapture capture) {
-    if (_busy || !_routeVisible) return;
+    if (_busy || !_routeVisible || _result != null) return;
     String? code;
     for (final barcode in capture.barcodes) {
       final value = barcode.rawValue?.trim();
@@ -246,43 +269,93 @@ class _ScannerCameraViewState extends State<ScannerCameraView>
 
   Future<void> _handleManual(String value) => _handle(value, fromCamera: false);
 
+  Future<void> _openTypeSheet() async {
+    final code = await showScanTypeCodeSheet(
+      context,
+      hint: widget.manualHint,
+      submitLabel: widget.manualSubmitLabel,
+    );
+    if (code == null || !mounted) return;
+    // A result card can still be up (the permission explainer keeps "Type
+    // the code instead" reachable under it); a new code replaces it rather
+    // than being dropped by [_handle].
+    _dismissResult();
+    await _handleManual(code);
+  }
+
   Future<void> _handle(String code, {required bool fromCamera}) async {
-    if (_busy) return;
+    if (_busy || _result != null) return;
     setState(() => _busy = true);
     unawaited(_syncCamera()); // pause the camera while resolving
+    ScanResultView? result;
     try {
-      await widget.onCode(code);
+      result = await widget.onCode(code, _mode);
     } catch (e, st) {
       printError(e, st, '[Scanner] handling scanned code failed');
     } finally {
-      if (fromCamera) {
+      if (fromCamera && result == null) {
         // Measured from when the user is back on the scanner.
-        _lastCameraCode = code;
-        _lastCameraCodeAt = DateTime.now();
+        _rememberCameraCode(code);
       }
       if (mounted) {
-        setState(() => _busy = false);
+        setState(() {
+          _busy = false;
+          _result = result;
+          _resultCode = code;
+          _resultFromCamera = fromCamera;
+        });
         unawaited(_syncCamera());
       }
     }
+  }
+
+  void _rememberCameraCode(String code) {
+    _lastCameraCode = code;
+    _lastCameraCodeAt = DateTime.now();
+  }
+
+  Future<void> _runAction(ScanResultAction action) async {
+    if (_acting) return;
+    _acting = true;
+    try {
+      await action.run?.call();
+    } catch (e, st) {
+      printError(e, st, '[Scanner] result action failed');
+    } finally {
+      _acting = false;
+      if (mounted) _dismissResult();
+    }
+  }
+
+  void _dismissResult() {
+    if (_result == null) return;
+    final code = _resultCode;
+    if (_resultFromCamera && code != null) _rememberCameraCode(code);
+    setState(() => _result = null);
+    unawaited(_syncCamera());
+  }
+
+  void _setMode(ScanMode mode) {
+    if (mode == _mode) return;
+    setState(() => _mode = mode);
+    _dismissResult();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final controller = _controller;
+    final closeLabel = widget.closeSemanticLabel ?? l10n.closeScannerSemantic;
 
     if (controller == null) {
-      return Scaffold(
-        appBar: _plainAppBar(context),
-        body: SafeArea(
-          child: DesktopScannerFallback(
-            onLookup: _handleManual,
-            hintText: widget.manualHint,
-            submitLabel: widget.manualSubmitLabel,
-            busy: _busy,
-          ),
-        ),
+      return DesktopScannerFallback(
+        title: widget.title,
+        closeTooltip: closeLabel,
+        onClose: _close,
+        onLookup: _handleManual,
+        hintText: widget.manualHint,
+        submitLabel: widget.manualSubmitLabel,
+        busy: _busy,
       );
     }
 
@@ -294,123 +367,79 @@ class _ScannerCameraViewState extends State<ScannerCameraView>
           final permissionDenied =
               error?.errorCode == MobileScannerErrorCode.permissionDenied;
           final canOpenSettings = defaultTargetPlatform == TargetPlatform.iOS;
-          return Scaffold(
-            appBar: _plainAppBar(context),
-            body: SafeArea(
-              child: DesktopScannerFallback(
-                onLookup: _handleManual,
-                hintText: widget.manualHint,
-                submitLabel: widget.manualSubmitLabel,
-                busy: _busy,
-                header: permissionDenied
-                    ? CameraPermissionView(
-                        onRetry: _retryCamera,
-                        onOpenSettings: canOpenSettings ? _openSettings : null,
-                      )
-                    : CameraPermissionView.error(onRetry: _retryCamera),
-              ),
-            ),
+          // A result typed from here shows on the camera view once retried;
+          // until then keep it visible on its own.
+          final result = _result;
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              permissionDenied
+                  ? CameraPermissionView(
+                      onRetry: _retryCamera,
+                      onType: _openTypeSheet,
+                      onClose: _close,
+                      closeTooltip: closeLabel,
+                      onOpenSettings: canOpenSettings ? _openSettings : null,
+                    )
+                  : CameraPermissionView.error(
+                      onRetry: _retryCamera,
+                      onType: _openTypeSheet,
+                      onClose: _close,
+                      closeTooltip: closeLabel,
+                    ),
+              if (result != null)
+                PositionedDirectional(
+                  start: 10,
+                  end: 10,
+                  bottom: 26 + MediaQuery.paddingOf(context).bottom,
+                  child: result.withHandler(_runAction),
+                ),
+              if (_busy) _BusyIndicator(l10n.scannerLookingUp),
+            ],
           );
         }
 
+        final torchOn = state.torchState == TorchState.on;
+        final torchAvailable =
+            state.isRunning && state.torchState != TorchState.unavailable;
+        final canSwitch = state.isRunning && (state.availableCameras ?? 0) > 1;
         return Scaffold(
-          backgroundColor: Colors.black,
+          backgroundColor: kScanBackdrop,
           body: Stack(
             fit: StackFit.expand,
             children: [
-              ScanOverlay(controller: controller, onDetect: _onDetect),
-              if (_busy && _routeVisible) _BusyIndicator(l10n.scannerLookingUp),
-              _TopBar(
-                title: widget.title,
-                closeLabel:
-                    widget.closeSemanticLabel ?? l10n.closeScannerSemantic,
-                onClose: _close,
+              // ponytail: no `scanWindow` — mobile_scanner 6.x on Android
+              // filters by an unrotated bounding box and drops every barcode
+              // (same fix as the food scanner). The frame is a visual guide.
+              MobileScanner(
                 controller: controller,
+                fit: BoxFit.cover,
+                onDetect: _onDetect,
               ),
-              _BottomPanel(
-                instruction: widget.instruction,
-                hintText: widget.manualHint ?? l10n.scannerManualEntryHint,
-                submitLabel:
-                    widget.manualSubmitLabel ?? l10n.scannerManualEntrySubmit,
+              ScanOverlay(
+                mode: _mode,
+                onMode: _setMode,
+                showModes: widget.showModes,
+                hint: widget.instruction,
+                torch: torchOn,
+                torchAvailable: torchAvailable,
+                onTorch: () => unawaited(controller.toggleTorch()),
+                onClose: _close,
+                closeTooltip: closeLabel,
+                onType: _openTypeSheet,
+                trailing: canSwitch
+                    ? ScanSwitchCameraButton(
+                        onPressed: () => unawaited(controller.switchCamera()),
+                      )
+                    : null,
+                result: _result?.withHandler(_runAction),
                 busy: _busy,
-                onSubmit: _handleManual,
               ),
+              if (_busy && _routeVisible) _BusyIndicator(l10n.scannerLookingUp),
             ],
           ),
         );
       },
-    );
-  }
-
-  PreferredSizeWidget _plainAppBar(BuildContext context) {
-    return AppBar(
-      title: Text(widget.title),
-      leading: IconButton(
-        icon: const BackButtonIcon(),
-        tooltip:
-            widget.closeSemanticLabel ??
-            AppLocalizations.of(context)!.closeScannerSemantic,
-        onPressed: _close,
-      ),
-    );
-  }
-}
-
-class _TopBar extends StatelessWidget {
-  const _TopBar({
-    required this.title,
-    required this.closeLabel,
-    required this.onClose,
-    required this.controller,
-  });
-
-  final String title;
-  final String closeLabel;
-  final VoidCallback onClose;
-  final MobileScannerController controller;
-
-  @override
-  Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.titleMedium?.copyWith(
-      color: Colors.white,
-      fontWeight: FontWeight.w600,
-      shadows: const [Shadow(blurRadius: 6, color: Colors.black54)],
-    );
-    return PositionedDirectional(
-      top: 0,
-      start: 0,
-      end: 0,
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.sm),
-          child: Row(
-            children: [
-              ScannerOverlayButton(
-                icon: const BackButtonIcon(),
-                tooltip: closeLabel,
-                onPressed: onClose,
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: textStyle,
-                  ),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              SwitchCameraButton(controller: controller),
-              const SizedBox(width: HoomiSpacing.xs),
-              TorchButton(controller: controller),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
@@ -427,17 +456,16 @@ class _BusyIndicator extends StatelessWidget {
         liveRegion: true,
         label: label,
         child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: Colors.black87,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+          decoration: scanDarkDecoration().copyWith(
+            borderRadius: BorderRadius.circular(22),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
+            padding: const EdgeInsets.all(18),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const CircularProgressIndicator(color: Colors.white),
-                const SizedBox(height: HoomiSpacing.sm),
+                const SizedBox(height: 10),
                 ExcludeSemantics(
                   child: Text(
                     label,
@@ -446,144 +474,6 @@ class _BusyIndicator extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Instruction + manual entry, pinned to the
-/// bottom of the preview. Single column so nothing is squeezed on narrow
-/// phones or with long (German) labels; the submit button is the field's
-/// suffix icon.
-class _BottomPanel extends StatefulWidget {
-  const _BottomPanel({
-    required this.instruction,
-    required this.hintText,
-    required this.submitLabel,
-    required this.busy,
-    required this.onSubmit,
-  });
-
-  final String instruction;
-  final String hintText;
-  final String submitLabel;
-  final bool busy;
-  final Future<void> Function(String value) onSubmit;
-
-  @override
-  State<_BottomPanel> createState() => _BottomPanelState();
-}
-
-class _BottomPanelState extends State<_BottomPanel> {
-  final _controller = TextEditingController();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    final value = _controller.text.trim();
-    if (value.isEmpty || widget.busy) return;
-    FocusScope.of(context).unfocus();
-    _controller.clear();
-    unawaited(widget.onSubmit(value));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    const border = OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusLg)),
-      borderSide: BorderSide(color: Colors.white38),
-    );
-
-    return PositionedDirectional(
-      start: 0,
-      end: 0,
-      bottom: 0,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            HoomiSpacing.md,
-            0,
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-          ),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    widget.instruction,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: Colors.white,
-                      shadows: const [
-                        Shadow(blurRadius: 6, color: Colors.black87),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  Theme(
-                    // Force a dark field: it always sits on the camera image.
-                    data: theme.copyWith(
-                      colorScheme: theme.colorScheme.copyWith(
-                        brightness: Brightness.dark,
-                        primary: Colors.white,
-                        onSurface: Colors.white,
-                        onSurfaceVariant: Colors.white70,
-                      ),
-                      textSelectionTheme: const TextSelectionThemeData(
-                        cursorColor: Colors.white,
-                      ),
-                    ),
-                    child: TextField(
-                      controller: _controller,
-                      textInputAction: TextInputAction.search,
-                      autocorrect: false,
-                      enableSuggestions: false,
-                      style: const TextStyle(color: Colors.white),
-                      onSubmitted: (_) => _submit(),
-                      decoration: InputDecoration(
-                        hintText: widget.hintText,
-                        hintStyle: const TextStyle(color: Colors.white70),
-                        filled: true,
-                        fillColor: Colors.black54,
-                        isDense: true,
-                        contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                          HoomiSpacing.md,
-                          HoomiSpacing.sm,
-                          HoomiSpacing.xs,
-                          HoomiSpacing.sm,
-                        ),
-                        border: border,
-                        enabledBorder: border,
-                        focusedBorder: border.copyWith(
-                          borderSide: const BorderSide(
-                            color: Colors.white,
-                            width: 2,
-                          ),
-                        ),
-                        suffixIcon: IconButton(
-                          onPressed: widget.busy ? null : _submit,
-                          tooltip: widget.submitLabel,
-                          color: Colors.white,
-                          icon: const Icon(Icons.search),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
             ),
           ),
         ),

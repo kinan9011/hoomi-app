@@ -1,26 +1,31 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'manual_lookup_form.dart';
+import 'scan_top_bar.dart';
 
-/// Manual-entry scanner body for platforms without camera scanning
-/// (desktop, web). Also reused under the permission / camera-error headers.
+/// Manual-entry scanner page for platforms without camera scanning, used by
+/// the spool scanner (the item scanner shows `DeskScanner` instead): a
+/// [ScanTopBar] with [title] and one glass card with the explainer and the
+/// [ManualLookupForm].
 class DesktopScannerFallback extends StatelessWidget {
   const DesktopScannerFallback({
     super.key,
+    required this.title,
+    required this.closeTooltip,
+    required this.onClose,
     required this.onLookup,
-    this.header,
     this.hintText,
     this.submitLabel,
     this.busy = false,
   });
 
+  final String title;
+  final String closeTooltip;
+  final VoidCallback onClose;
   final Future<void> Function(String value) onLookup;
-
-  /// Replaces the default "camera scanning is available on mobile" header.
-  final Widget? header;
   final String? hintText;
   final String? submitLabel;
   final bool busy;
@@ -28,34 +33,48 @@ class DesktopScannerFallback extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
 
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              header ??
-                  EmptyStateView(
-                    icon: Icons.qr_code_scanner_outlined,
-                    title: l10n.desktopScannerTitle,
-                    subtitle: l10n.desktopScannerBody,
-                    padding: EdgeInsets.zero,
-                  ),
-              const SizedBox(height: HoomiSpacing.lg),
-              ManualLookupForm(
-                onLookup: onLookup,
-                hintText: hintText,
-                submitLabel: submitLabel,
-                busy: busy,
-              ),
-            ],
-          ),
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        bottomBar: false,
+        top: ScanTopBar(
+          title: title,
+          closeTooltip: closeTooltip,
+          onClose: onClose,
         ),
+        children: [
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: GlassCard(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l10n.desktopScannerTitle,
+                      style: hText(context, 18, weight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      l10n.desktopScannerBody,
+                      style: hText(context, 14.5, color: g.inkSoft),
+                    ),
+                    const SizedBox(height: 14),
+                    ManualLookupForm(
+                      onLookup: onLookup,
+                      hintText: hintText,
+                      submitLabel: submitLabel,
+                      busy: busy,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

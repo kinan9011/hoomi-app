@@ -7197,6 +7197,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifScreenTitle => 'Notifications';
 
   @override
+  String notifNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new',
+      one: '1 new',
+      zero: 'Nothing new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifNothingToOpen => 'Nothing to open for this notification';
+
+  @override
+  String get notifPrefOtherGroup => 'Other';
+
+  @override
   String get nullFieldPlaceholder => '—';
 
   @override
@@ -28344,6 +28362,97 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t switch collections. Try again.';
 
   @override
+  String get scanModeThings => 'Things';
+
+  @override
+  String get scanModeFood => 'Food';
+
+  @override
+  String get scanLight => 'Light';
+
+  @override
+  String get scanHintThings => 'Point the camera at a Hoomi label or barcode';
+
+  @override
+  String get scanHintFood => 'Point the camera at the barcode on the package';
+
+  @override
+  String get scanHintAuto => 'It scans by itself. No button needed.';
+
+  @override
+  String get scanTypeInstead => 'Type the code instead';
+
+  @override
+  String get scanTypeTitle => 'Type the code';
+
+  @override
+  String get scanTypeBody =>
+      'The numbers under the barcode, or the code on a Hoomi label.';
+
+  @override
+  String get scanTypePlaceholder => 'e.g. 4006381333931';
+
+  @override
+  String get scanBackToCamera => 'Back to camera';
+
+  @override
+  String get scanFoundIt => 'Found it';
+
+  @override
+  String get scanOpen => 'Open';
+
+  @override
+  String get scanProductRecognised => 'Product recognised';
+
+  @override
+  String get scanProductUnknownTitle => 'Product not recognised';
+
+  @override
+  String get scanAddToPantry => 'Add to pantry';
+
+  @override
+  String get scanNewCode => 'New code';
+
+  @override
+  String get scanNotInHomeTitle => 'This isn\'t in your home yet';
+
+  @override
+  String scanNotInHomeBody(String code) {
+    return 'Code $code. Add it now and it will be found next time.';
+  }
+
+  @override
+  String get scanTryAgain => 'Try again';
+
+  @override
+  String get scanAddAsNew => 'Add as new';
+
+  @override
+  String scanCodeLabel(String code) {
+    return 'Code $code';
+  }
+
+  @override
+  String get scanDeskTitle => 'Scan or look up a code';
+
+  @override
+  String get scanDeskSubtitle =>
+      'Cameras work best on your phone. On a computer, type the code.';
+
+  @override
+  String get scanPhoneTitle => 'Scan with your phone';
+
+  @override
+  String get scanPhoneBody =>
+      'Point your phone camera at this code to open the scanner there.';
+
+  @override
+  String get scanPhoneQrSemantic => 'QR code that opens the Hoomi scanner';
+
+  @override
+  String get scanUseThisCamera => 'Use this computer\'s camera';
+
+  @override
   String get utilitiesContractOverlapError =>
       'These dates overlap another contract on this meter. Change the dates or end the other contract first.';
 
@@ -29272,4 +29381,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeTodayTitle => 'Today';
+
+  @override
+  String get searchFieldHint => 'Search items, food, rooms…';
+
+  @override
+  String get searchChipApps => 'Apps';
+
+  @override
+  String get searchChipFood => 'Food';
+
+  @override
+  String get searchOpenApp => 'Open app';
+
+  @override
+  String get searchIdleTitle => 'Find anything in your home';
+
+  @override
+  String get searchIdleBody => 'Type a name, a room or an app.';
+
+  @override
+  String searchNothingFound(String query) {
+    return 'Nothing found for “$query”';
+  }
+
+  @override
+  String get searchNothingFoundBody =>
+      'Check the spelling or try another word.';
+
+  @override
+  String get searchEsc => 'Esc';
 }

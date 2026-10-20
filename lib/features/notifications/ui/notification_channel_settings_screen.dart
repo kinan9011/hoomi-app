@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/routing/generated/manifest.dart';
+import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/notifications_repository.dart';
 import '../models/notification_models.dart';
+import 'widgets/notification_settings_parts.dart';
 
 class NotificationChannelSettingsScreen extends ConsumerStatefulWidget {
   const NotificationChannelSettingsScreen({super.key});
@@ -66,9 +70,7 @@ class _NotificationChannelSettingsScreenState
           .updateChannelSettings(_draft);
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.notificationChannelsSaved)));
+      showHToast(context, l10n.notificationChannelsSaved);
       setState(() {
         _draft = updated;
         _isSaving = false;
@@ -76,15 +78,10 @@ class _NotificationChannelSettingsScreenState
     } catch (e) {
       if (!mounted) return;
       setState(() => _isSaving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            userErrorMessage(
-              e,
-              AppLocalizations.of(context)!.commonActionFailed,
-            ),
-          ),
-        ),
+      showHToast(
+        context,
+        userErrorMessage(e, AppLocalizations.of(context)!.commonActionFailed),
+        icon: Icons.error_outline_rounded,
       );
     }
   }
@@ -141,7 +138,10 @@ class _NotificationChannelSettingsScreenState
   }) {
     final l10n = AppLocalizations.of(context)!;
     final time = _parseHHmm(value);
-    return ListTile(
+    return HRow(
+      leading: NotificationIconSquare(
+        icon: isStart ? Icons.bedtime_outlined : Icons.wb_twilight_rounded,
+      ),
       title: Text(label),
       subtitle: Text(
         time == null
@@ -154,118 +154,149 @@ class _NotificationChannelSettingsScreenState
               ),
       ),
       trailing: value == null
-          ? const Icon(Icons.chevron_right)
-          : IconButton(
-              icon: const Icon(Icons.close),
-              tooltip: l10n.notificationsQuietHoursClear(label),
+          ? const NotificationChevron()
+          : HIconButton(
+              icon: Icons.close_rounded,
+              label: l10n.notificationsQuietHoursClear(label),
               onPressed: () => _clearTime(isStart),
             ),
       onTap: () => _pickTime(isStart),
     );
   }
 
+  Widget _switchRow({
+    required IconData icon,
+    required String title,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) => HRow(
+    leading: NotificationIconSquare(icon: icon),
+    title: Text(title),
+    trailing: HToggle(value: value, onChanged: onChanged, semanticLabel: title),
+    onTap: () => onChanged(!value),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     // The backend ignores quiet hours unless both ends are set.
     final halfSet =
         (_draft.quietHoursStart == null) != (_draft.quietHoursEnd == null);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l10n.notificationChannelsTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: [
-          TextButton(
-            onPressed: _isLoading || _isSaving ? null : _save,
-            child: _isSaving
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(l10n.save),
+    // The desktop top bar already carries Back, search, bell and Add, which
+    // leaves no room for Save at large text: it moves under the settings.
+    final desk = context.isExpanded;
+    // Full-size (50, not the design's small 40) so the tap target is >= 44.
+    final saveButton = HButton(
+      full: desk,
+      label: l10n.save,
+      onPressed: _isLoading || _isSaving ? null : _save,
+    );
+
+    final List<Widget> body;
+    if (_isLoading) {
+      body = [
+        notificationColumn(const SizedBox(height: 320, child: LoadingView())),
+      ];
+    } else if (_loadError != null) {
+      body = [
+        notificationColumn(
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 320),
+            child: ErrorView(message: _loadError!, onRetry: _load),
           ),
-        ],
-      ),
-      body: SafeArea(
-        child: _isLoading
-            ? const LoadingView()
-            : _loadError != null
-            ? ErrorView(message: _loadError!, onRetry: _load)
-            : Align(
-                alignment: Alignment.topCenter,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 720),
-                  child: ListView(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: HoomiSpacing.md,
-                    ),
-                    children: [
-                      SwitchListTile.adaptive(
-                        title: Text(l10n.notificationChannelsPushEnabled),
-                        value: _draft.pushEnabled,
-                        onChanged: (v) => setState(
-                          () => _draft = _draft.copyWith(pushEnabled: v),
-                        ),
-                      ),
-                      SwitchListTile.adaptive(
-                        title: Text(l10n.notificationChannelsEmailDigest),
-                        value: _draft.emailDigestEnabled,
-                        onChanged: (v) => setState(
-                          () => _draft = _draft.copyWith(emailDigestEnabled: v),
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: HoomiSpacing.md,
-                        ),
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            l10n.notificationChannelsQuietHours,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              color: colors.inkSoft,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          HoomiSpacing.md,
-                          HoomiSpacing.xs,
-                          HoomiSpacing.md,
-                          0,
-                        ),
-                        child: Text(
-                          l10n.notificationsQuietHoursHint,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: halfSet ? colors.warning : colors.inkSoft,
-                          ),
-                        ),
-                      ),
-                      _quietHoursTile(
-                        context,
-                        label: l10n.notificationChannelsQuietHoursStart,
-                        value: _draft.quietHoursStart,
-                        isStart: true,
-                      ),
-                      _quietHoursTile(
-                        context,
-                        label: l10n.notificationChannelsQuietHoursEnd,
-                        value: _draft.quietHoursEnd,
-                        isStart: false,
-                      ),
-                    ],
-                  ),
+        ),
+      ];
+    } else {
+      body = [
+        notificationColumn(
+          GlassList(
+            children: [
+              _switchRow(
+                icon: Icons.notifications_active_outlined,
+                title: l10n.notificationChannelsPushEnabled,
+                value: _draft.pushEnabled,
+                onChanged: (v) =>
+                    setState(() => _draft = _draft.copyWith(pushEnabled: v)),
+              ),
+              _switchRow(
+                icon: Icons.mail_outline_rounded,
+                title: l10n.notificationChannelsEmailDigest,
+                value: _draft.emailDigestEnabled,
+                onChanged: (v) => setState(
+                  () => _draft = _draft.copyWith(emailDigestEnabled: v),
                 ),
               ),
+            ],
+          ),
+        ),
+        notificationColumn(
+          SecTitle(title: l10n.notificationChannelsQuietHours),
+        ),
+        notificationColumn(
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 12),
+            child: Text(
+              l10n.notificationsQuietHoursHint,
+              style: hText(context, 14, color: halfSet ? g.warn.fg : g.inkSoft),
+            ),
+          ),
+        ),
+        notificationColumn(
+          GlassList(
+            children: [
+              _quietHoursTile(
+                context,
+                label: l10n.notificationChannelsQuietHoursStart,
+                value: _draft.quietHoursStart,
+                isStart: true,
+              ),
+              _quietHoursTile(
+                context,
+                label: l10n.notificationChannelsQuietHoursEnd,
+                value: _draft.quietHoursEnd,
+                isStart: false,
+              ),
+            ],
+          ),
+        ),
+        if (desk)
+          notificationColumn(
+            Padding(padding: const EdgeInsets.only(top: 24), child: saveButton),
+          ),
+      ];
+    }
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: GlassTopBar(
+          leading: TopBarLeading.back,
+          onLeading: () => notificationBack(context, Routes.more_),
+          actions: desk
+              ? null
+              : [
+                  // Capped so a long label at large text ellipsizes.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.sizeOf(context).width * 0.45,
+                    ),
+                    child: saveButton,
+                  ),
+                ],
+        ),
+        children: [
+          notificationColumn(BigTitle(title: l10n.notificationChannelsTitle)),
+          if (_isSaving)
+            notificationColumn(
+              const Padding(
+                padding: EdgeInsets.only(bottom: 12),
+                child: LinearProgressIndicator(minHeight: 2),
+              ),
+            ),
+          ...body,
+        ],
       ),
     );
   }

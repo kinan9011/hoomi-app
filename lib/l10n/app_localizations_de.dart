@@ -7294,6 +7294,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notifScreenTitle => 'Benachrichtigungen';
 
   @override
+  String notifNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count neu',
+      one: '1 neu',
+      zero: 'Nichts Neues',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifNothingToOpen =>
+      'Für diese Benachrichtigung gibt es nichts zu öffnen';
+
+  @override
+  String get notifPrefOtherGroup => 'Sonstiges';
+
+  @override
   String get nullFieldPlaceholder => '—';
 
   @override
@@ -28793,6 +28812,98 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Sammlung konnte nicht gewechselt werden. Versuche es erneut.';
 
   @override
+  String get scanModeThings => 'Dinge';
+
+  @override
+  String get scanModeFood => 'Lebensmittel';
+
+  @override
+  String get scanLight => 'Licht';
+
+  @override
+  String get scanHintThings =>
+      'Richte die Kamera auf ein Hoomi-Etikett oder einen Barcode';
+
+  @override
+  String get scanHintFood => 'Richte die Kamera auf den Barcode der Verpackung';
+
+  @override
+  String get scanHintAuto => 'Es scannt von selbst. Kein Knopfdruck nötig.';
+
+  @override
+  String get scanTypeInstead => 'Code stattdessen eingeben';
+
+  @override
+  String get scanTypeTitle => 'Code eingeben';
+
+  @override
+  String get scanTypeBody =>
+      'Die Ziffern unter dem Barcode oder der Code auf einem Hoomi-Etikett.';
+
+  @override
+  String get scanTypePlaceholder => 'z. B. 4006381333931';
+
+  @override
+  String get scanBackToCamera => 'Zurück zur Kamera';
+
+  @override
+  String get scanFoundIt => 'Gefunden';
+
+  @override
+  String get scanOpen => 'Öffnen';
+
+  @override
+  String get scanProductRecognised => 'Produkt erkannt';
+
+  @override
+  String get scanProductUnknownTitle => 'Produkt nicht erkannt';
+
+  @override
+  String get scanAddToPantry => 'Zur Speisekammer hinzufügen';
+
+  @override
+  String get scanNewCode => 'Neuer Code';
+
+  @override
+  String get scanNotInHomeTitle => 'Das ist noch nicht in deinem Zuhause';
+
+  @override
+  String scanNotInHomeBody(String code) {
+    return 'Code $code. Füge es jetzt hinzu, dann wird es beim nächsten Mal gefunden.';
+  }
+
+  @override
+  String get scanTryAgain => 'Erneut versuchen';
+
+  @override
+  String get scanAddAsNew => 'Neu hinzufügen';
+
+  @override
+  String scanCodeLabel(String code) {
+    return 'Code $code';
+  }
+
+  @override
+  String get scanDeskTitle => 'Code scannen oder nachschlagen';
+
+  @override
+  String get scanDeskSubtitle =>
+      'Die Kamera funktioniert am besten auf dem Handy. Am Computer gibst du den Code ein.';
+
+  @override
+  String get scanPhoneTitle => 'Mit dem Handy scannen';
+
+  @override
+  String get scanPhoneBody =>
+      'Richte die Handykamera auf diesen Code, um dort den Scanner zu öffnen.';
+
+  @override
+  String get scanPhoneQrSemantic => 'QR-Code, der den Hoomi-Scanner öffnet';
+
+  @override
+  String get scanUseThisCamera => 'Kamera dieses Computers verwenden';
+
+  @override
   String get utilitiesContractOverlapError =>
       'Diese Daten überschneiden sich mit einem anderen Vertrag dieses Zählers. Ändere die Daten oder beende zuerst den anderen Vertrag.';
 
@@ -29734,4 +29845,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeTodayTitle => 'Heute';
+
+  @override
+  String get searchFieldHint => 'Artikel, Essen, Räume suchen…';
+
+  @override
+  String get searchChipApps => 'Apps';
+
+  @override
+  String get searchChipFood => 'Lebensmittel';
+
+  @override
+  String get searchOpenApp => 'App öffnen';
+
+  @override
+  String get searchIdleTitle => 'Finde alles in deinem Zuhause';
+
+  @override
+  String get searchIdleBody => 'Gib einen Namen, einen Raum oder eine App ein.';
+
+  @override
+  String searchNothingFound(String query) {
+    return 'Nichts gefunden für „$query“';
+  }
+
+  @override
+  String get searchNothingFoundBody =>
+      'Prüfe die Schreibweise oder versuche ein anderes Wort.';
+
+  @override
+  String get searchEsc => 'Esc';
 }

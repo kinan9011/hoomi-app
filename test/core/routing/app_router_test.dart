@@ -565,13 +565,11 @@ void main() {
         initialLocation: Routes.scan_,
       );
 
-      expect(
-        find.text('Camera scanning is available on mobile devices'),
-        findsOneWidget,
-      );
+      // Glass redesign: the desk scanner (type the code / phone QR).
+      expect(find.text('Scan or look up a code'), findsOneWidget);
       expect(currentLocation(tester, find.text('Look Up')), Routes.scan_);
       // Camera scanning follows defaultTargetPlatform (Android in tests); the
-      // manual-entry fallback is what desktop/web render.
+      // desk scanner is what desktop/web render.
     },
     variant: TargetPlatformVariant.only(TargetPlatform.linux),
   );

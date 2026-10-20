@@ -4697,6 +4697,18 @@
   "@notifPrefPushLabel": {},
   "notifScreenTitle": "Notifications",
   "@notifScreenTitle": {},
+  "notifNewCount": "{count, plural, =0{Nothing new} =1{1 new} other{{count} new}}",
+  "@notifNewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifNothingToOpen": "Nothing to open for this notification",
+  "@notifNothingToOpen": {},
+  "notifPrefOtherGroup": "Other",
+  "@notifPrefOtherGroup": {},
   "nullFieldPlaceholder": "—",
   "ocrFailureSnackbar": "Couldn't read receipt — fill fields manually.",
   "ocrSuccessBannerDismiss": "Dismiss",
@@ -18089,6 +18101,48 @@
   "scannerOtherCollectionBody": "This item isn't in the collection you're viewing. Switch collections to open it.",
   "scannerOtherCollectionOpen": "Switch and open",
   "scannerOtherCollectionSwitchFailed": "Couldn't switch collections. Try again.",
+  "scanModeThings": "Things",
+  "scanModeFood": "Food",
+  "scanLight": "Light",
+  "scanHintThings": "Point the camera at a Hoomi label or barcode",
+  "scanHintFood": "Point the camera at the barcode on the package",
+  "scanHintAuto": "It scans by itself. No button needed.",
+  "scanTypeInstead": "Type the code instead",
+  "scanTypeTitle": "Type the code",
+  "scanTypeBody": "The numbers under the barcode, or the code on a Hoomi label.",
+  "scanTypePlaceholder": "e.g. 4006381333931",
+  "scanBackToCamera": "Back to camera",
+  "scanFoundIt": "Found it",
+  "scanOpen": "Open",
+  "scanProductRecognised": "Product recognised",
+  "scanProductUnknownTitle": "Product not recognised",
+  "scanAddToPantry": "Add to pantry",
+  "scanNewCode": "New code",
+  "scanNotInHomeTitle": "This isn't in your home yet",
+  "scanNotInHomeBody": "Code {code}. Add it now and it will be found next time.",
+  "@scanNotInHomeBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "scanTryAgain": "Try again",
+  "scanAddAsNew": "Add as new",
+  "scanCodeLabel": "Code {code}",
+  "@scanCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "scanDeskTitle": "Scan or look up a code",
+  "scanDeskSubtitle": "Cameras work best on your phone. On a computer, type the code.",
+  "scanPhoneTitle": "Scan with your phone",
+  "scanPhoneBody": "Point your phone camera at this code to open the scanner there.",
+  "scanPhoneQrSemantic": "QR code that opens the Hoomi scanner",
+  "scanUseThisCamera": "Use this computer's camera",
   "utilitiesContractOverlapError": "These dates overlap another contract on this meter. Change the dates or end the other contract first.",
   "floorPlanMarkersRejected": "The server rejected these marker positions, so the change wasn't saved.",
   "@floorPlanMarkersRejected": {
@@ -18586,5 +18640,21 @@
   "homeFoodWarningsNone": "No food safety warnings",
   "homeAnalyticsUnavailable": "Reports aren't available to you",
   "homeEditHint": "Drag to move. Tap a tile to make it an icon or a widget.",
-  "homeTodayTitle": "Today"
+  "homeTodayTitle": "Today",
+  "searchFieldHint": "Search items, food, rooms…",
+  "searchChipApps": "Apps",
+  "searchChipFood": "Food",
+  "searchOpenApp": "Open app",
+  "searchIdleTitle": "Find anything in your home",
+  "searchIdleBody": "Type a name, a room or an app.",
+  "searchNothingFound": "Nothing found for “{query}”",
+  "@searchNothingFound": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNothingFoundBody": "Check the spelling or try another word.",
+  "searchEsc": "Esc"
 }

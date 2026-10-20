@@ -2,11 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../../core/logging/logs.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'qr_label_exporter.dart';
 
 enum _LabelAction { save, share, print }
+
+/// Opens the item's QR label in a glass sheet (centred dialog from 900 px).
+Future<void> showQrLabelSheet(
+  BuildContext context, {
+  required String itemId,
+  required String itemName,
+}) {
+  return showGlassSheet<void>(
+    context,
+    title: AppLocalizations.of(context)!.qrLabelTitle,
+    builder: (_) => QrLabelSheet(itemId: itemId, itemName: itemName),
+  );
+}
 
 class QrLabelSheet extends StatefulWidget {
   const QrLabelSheet({super.key, required this.itemId, required this.itemName});
@@ -30,109 +44,98 @@ class _QrLabelSheetState extends State<QrLabelSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final data = QrLabelExporter.payloadFor(widget.itemId);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.lg,
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-        HoomiSpacing.lg,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.qrLabelTitle,
-                style: theme.textTheme.headlineSmall,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              Center(
-                child: RepaintBoundary(
-                  key: _boundaryKey,
-                  // The label is always printed black-on-white, whatever the
-                  // app theme.
-                  child: Container(
-                    width: 232,
+    // The glass sheet frame draws the title and scrolls this column.
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: RepaintBoundary(
+                key: _boundaryKey,
+                // The label is always printed black-on-white, whatever the
+                // app theme.
+                child: Container(
+                  width: 232,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
                     color: Colors.white,
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Semantics(
-                          label: l10n.qrCodeSemantic(widget.itemName),
-                          image: true,
-                          child: QrImageView(
-                            data: data,
-                            size: 200,
-                            padding: EdgeInsets.zero,
-                            backgroundColor: Colors.white,
-                          ),
+                    borderRadius: BorderRadius.circular(g.radius),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Semantics(
+                        label: l10n.qrCodeSemantic(widget.itemName),
+                        image: true,
+                        child: QrImageView(
+                          data: data,
+                          size: 200,
+                          padding: EdgeInsets.zero,
+                          backgroundColor: Colors.white,
                         ),
-                        const SizedBox(height: HoomiSpacing.sm),
-                        Text(
-                          widget.itemName,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          textScaler: TextScaler.noScaling,
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black,
-                          ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        widget.itemName,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        textScaler: TextScaler.noScaling,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.black,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-              const SizedBox(height: HoomiSpacing.sm),
-              SelectableText(
-                data,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.ltr,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: 10),
+            SelectableText(
+              data,
+              textAlign: TextAlign.center,
+              textDirection: TextDirection.ltr,
+              style: hText(context, 13, color: g.inkMuted),
+            ),
+            const SizedBox(height: 18),
+            // Wrap, not a Row of Expanded: three translated labels side by
+            // side squeeze to one letter per line on narrow phones.
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                if (QrLabelExporter.canSaveToGallery)
+                  _ActionButton(
+                    label: l10n.qrLabelSaveToGallery,
+                    icon: Icons.save_alt_rounded,
+                    running: _running == _LabelAction.save,
+                    onPressed: _running == null ? _saveToGallery : null,
+                  ),
+                _ActionButton(
+                  key: _shareButtonKey,
+                  label: l10n.qrLabelShare,
+                  icon: Icons.share_rounded,
+                  running: _running == _LabelAction.share,
+                  onPressed: _running == null ? _share : null,
                 ),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              // Wrap, not a Row of Expanded: three translated labels side by
-              // side squeeze to one letter per line on narrow phones.
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: HoomiSpacing.sm,
-                runSpacing: HoomiSpacing.sm,
-                children: [
-                  if (QrLabelExporter.canSaveToGallery)
-                    _ActionButton(
-                      label: l10n.qrLabelSaveToGallery,
-                      icon: Icons.save_alt,
-                      running: _running == _LabelAction.save,
-                      onPressed: _running == null ? _saveToGallery : null,
-                    ),
-                  _ActionButton(
-                    key: _shareButtonKey,
-                    label: l10n.qrLabelShare,
-                    icon: Icons.share,
-                    running: _running == _LabelAction.share,
-                    onPressed: _running == null ? _share : null,
-                  ),
-                  _ActionButton(
-                    label: l10n.scannerQrLabelPrint,
-                    icon: Icons.print_outlined,
-                    running: _running == _LabelAction.print,
-                    onPressed: _running == null ? _print : null,
-                  ),
-                ],
-              ),
-            ],
-          ),
+                _ActionButton(
+                  label: l10n.scannerQrLabelPrint,
+                  icon: Icons.print_rounded,
+                  running: _running == _LabelAction.print,
+                  onPressed: _running == null ? _print : null,
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
@@ -144,16 +147,19 @@ class _QrLabelSheetState extends State<QrLabelSheet> {
     required String errorMessage,
     String? successMessage,
   }) async {
-    final messenger = ScaffoldMessenger.of(context);
+    // The root navigator outlives the sheet; toasts show above it.
+    final navigatorContext = Navigator.of(context, rootNavigator: true).context;
     setState(() => _running = action);
     try {
       await task();
-      if (successMessage != null) {
-        messenger.showSnackBar(SnackBar(content: Text(successMessage)));
+      if (successMessage != null && navigatorContext.mounted) {
+        showHToast(navigatorContext, successMessage);
       }
     } catch (e, st) {
       printError(e, st, '[QrLabelSheet] ${action.name} failed');
-      messenger.showSnackBar(SnackBar(content: Text(errorMessage)));
+      if (navigatorContext.mounted) {
+        showHToast(navigatorContext, errorMessage, icon: Icons.error_rounded);
+      }
     } finally {
       if (mounted) setState(() => _running = null);
     }
@@ -214,16 +220,10 @@ class _ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton.icon(
+    return HButton.glass(
+      icon: running ? Icons.hourglass_top_rounded : icon,
+      label: label,
       onPressed: onPressed,
-      style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
-      icon: running
-          ? const SizedBox.square(
-              dimension: 18,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : Icon(icon),
-      label: Text(label, textAlign: TextAlign.center),
     );
   }
 }

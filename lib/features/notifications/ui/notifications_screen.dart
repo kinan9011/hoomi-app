@@ -1,25 +1,32 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/generated/manifest.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/data/module_nav_tree.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../controllers/notifications_controller.dart';
 import '../data/notification_route.dart';
 import '../models/notification_models.dart';
+import 'widgets/notification_module.dart';
+import 'widgets/notification_settings_parts.dart';
 import 'widgets/notification_tile.dart';
 
-/// Notification inbox: day sections, All/Unread filter, swipe-to-delete with
-/// undo, infinite scroll and pull-to-refresh. Standalone route
-/// (`/notifications`, opened from the bell), so it draws its own AppBar.
+/// Notification inbox (`NotificationsScreen`, `hoomi-screens3.jsx:332`):
+/// Today / Earlier groups, All / Unread filter, swipe-to-delete with undo,
+/// infinite scroll and pull-to-refresh. Standalone route (`/notifications`,
+/// opened from the bell) outside the shell, so it draws its own top bar with
+/// Back on every width (there is no sidebar to leave by), "Mark all read" and
+/// the preferences entry.
 class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 
@@ -84,15 +91,51 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   }
 
   Future<void> _markAllRead() async {
-    final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final toastContext = context;
     try {
       await _controller.markAllRead();
     } catch (e, stackTrace) {
       printLog('[NotificationsScreen] markAllRead failed: $e\n$stackTrace');
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.notifMarkAllReadError)),
+      if (!toastContext.mounted) return;
+      showHToast(
+        toastContext,
+        l10n.notifMarkAllReadError,
+        icon: Icons.error_outline_rounded,
       );
+    }
+  }
+
+  /// Marks the row read and opens its target: the specific screen when the
+  /// payload names one, else the module root (both from
+  /// `notificationRoute`). A module that is switched off (or not usable for
+  /// this user) or a notification with no target only shows a toast, so
+  /// there is never a dead route.
+  void _open(AppNotification notification) {
+    final l10n = AppLocalizations.of(context)!;
+    _controller.markRead(notification.id);
+    final module = notificationModule(notification);
+    final route = notificationRoute(notification);
+    if (route == null) {
+      showHToast(
+        context,
+        l10n.notifNothingToOpen,
+        icon: Icons.info_outline_rounded,
+      );
+      return;
+    }
+    if (module != null && !ref.read(shellModulesProvider).contains(module.id)) {
+      showHToast(
+        context,
+        l10n.moduleOffNotice(module.shortLabel(l10n)),
+        icon: Icons.block_rounded,
+      );
+      return;
+    }
+    if (isTabRoot(route)) {
+      openModuleRoute(context, route);
+    } else {
+      context.push(route);
     }
   }
 
@@ -137,59 +180,85 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(notificationsControllerProvider);
+    final size = MediaQuery.sizeOf(context);
+    final desk = context.isExpanded;
     final hasUnread =
         state.unreadCount > 0 ||
         (state.notifications.valueOrNull?.any((n) => !n.isRead) ?? false);
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: BackButton(onPressed: _back),
-        title: Text(
-          l10n.notifScreenTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.done_all),
-            tooltip: l10n.notifMarkAllRead,
+    final top = GlassTopBar(
+      // Back on every width: this standalone route sits outside the shell,
+      // so desktop has no sidebar to leave by (overrides the design).
+      leading: TopBarLeading.back,
+      onLeading: _back,
+      actions: [
+        // Narrow desktop windows (900–1099 px) also carry Back, the search
+        // pill, the bell and Add, so the action collapses to an icon there.
+        if (desk && size.width < 1100)
+          HIconButton(
+            icon: Icons.done_all_rounded,
+            label: l10n.notifMarkAllRead,
             onPressed: hasUnread ? _markAllRead : null,
-          ),
-          IconButton(
-            icon: const Icon(Icons.tune),
-            tooltip: l10n.notifPreferencesTitle,
-            onPressed: () => context.push(Routes.notificationsPreferences_),
-          ),
-        ],
-        bottom: PreferredSize(
-          preferredSize: Size.fromHeight(_FilterBar.heightFor(context)),
-          child: _FilterBar(
-            unreadOnly: state.unreadOnly,
-            unreadCount: state.unreadCount,
-            onChanged: _controller.setUnreadOnly,
-          ),
-        ),
-      ),
-      body: SafeArea(
-        top: false,
-        child: RefreshIndicator(
-          onRefresh: _controller.refresh,
-          child: switch (state.notifications) {
-            AsyncData(:final value) => _buildList(context, state, value),
-            AsyncError() => _ScrollableFill(
-              child: ErrorView(
-                message: l10n.notifLoadError,
-                onRetry: _controller.load,
-              ),
+          )
+        else
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: desk ? 200 : size.width * 0.45,
             ),
-            _ => const LoadingView(),
-          },
+            // Full-size (50) rather than the design's small ghost (40): the
+            // tap target must stay >= 44.
+            child: HButton.ghost(
+              label: l10n.notifMarkAllRead,
+              tooltip: l10n.notifMarkAllRead,
+              onPressed: hasUnread ? _markAllRead : null,
+            ),
+          ),
+        HIconButton(
+          icon: Icons.tune_rounded,
+          label: l10n.notifPreferencesTitle,
+          onPressed: () => context.push(Routes.notificationsPreferences_),
         ),
+      ],
+    );
+
+    final body = switch (state.notifications) {
+      AsyncData(:final value) => _buildBody(context, state, value),
+      AsyncError() => [
+        notificationColumn(
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 320),
+            child: ErrorView(
+              message: l10n.notifLoadError,
+              onRetry: _controller.load,
+            ),
+          ),
+        ),
+      ],
+      _ => [
+        notificationColumn(const SizedBox(height: 320, child: LoadingView())),
+      ],
+    };
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: top,
+        controller: _scrollController,
+        onRefresh: _controller.refresh,
+        children: [
+          notificationColumn(
+            BigTitle(
+              title: l10n.notifScreenTitle,
+              subtitle: l10n.notifNewCount(state.unreadCount),
+            ),
+          ),
+          ...body,
+        ],
       ),
     );
   }
 
-  Widget _buildList(
+  List<Widget> _buildBody(
     BuildContext context,
     NotificationsState state,
     List<AppNotification> all,
@@ -201,101 +270,93 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
 
     if (state.hasMore && !state.isLoadingMore) _fillViewport();
 
+    final filters = notificationColumn(
+      _FilterBar(
+        unreadOnly: state.unreadOnly,
+        unreadCount: state.unreadCount,
+        onChanged: _controller.setUnreadOnly,
+      ),
+    );
+
     if (visible.isEmpty && !state.hasMore) {
-      return _ScrollableFill(
-        child: state.unreadOnly
-            ? EmptyStateView(
-                icon: Icons.mark_email_read_outlined,
-                title: l10n.notificationsUnreadEmptyTitle,
-                subtitle: l10n.notificationsUnreadEmptyBody,
-                action: TextButton(
-                  onPressed: () => _controller.setUnreadOnly(false),
-                  child: Text(l10n.notificationsShowAll),
-                ),
-              )
-            : EmptyStateView(
-                icon: Icons.notifications_none,
-                title: l10n.notifEmptyTitle,
-                subtitle: l10n.notifEmptyBody,
-              ),
-      );
+      return [
+        filters,
+        notificationColumn(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Center(
+              child: state.unreadOnly
+                  ? EmptyStateView(
+                      icon: Icons.mark_email_read_outlined,
+                      title: l10n.notificationsUnreadEmptyTitle,
+                      subtitle: l10n.notificationsUnreadEmptyBody,
+                      actionLabel: l10n.notificationsShowAll,
+                      onAction: () => _controller.setUnreadOnly(false),
+                    )
+                  : EmptyStateView(
+                      icon: Icons.notifications_none,
+                      title: l10n.notifEmptyTitle,
+                      subtitle: l10n.notifEmptyBody,
+                    ),
+            ),
+          ),
+        ),
+      ];
     }
 
-    final rows = _withDayHeaders(visible, DateTime.now());
+    final groups = _groupByDay(visible, DateTime.now());
     final showFooter = state.isLoadingMore || state.sectionError != null;
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final gutter = math.max(
-          0.0,
-          (constraints.maxWidth - NotificationsScreen.maxContentWidth) / 2,
-        );
-        return ListView.builder(
-          controller: _scrollController,
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(
-            gutter,
-            HoomiSpacing.xs,
-            gutter,
-            HoomiSpacing.lg,
+    return [
+      filters,
+      for (final group in groups) ...[
+        notificationColumn(
+          SecTitle(
+            title: switch (group.section) {
+              _DaySection.today => l10n.notificationsSectionToday,
+              _DaySection.earlier => l10n.notificationsSectionEarlier,
+            },
           ),
-          itemCount: rows.length + (showFooter ? 1 : 0),
-          itemBuilder: (context, i) {
-            if (i == rows.length) {
-              return _ListFooter(
-                failed: state.sectionError != null,
-                onRetry: _controller.loadMore,
-              );
-            }
-            return switch (rows[i]) {
-              final _DaySection section => _DayHeader(
-                label: switch (section) {
-                  _DaySection.today => l10n.notificationsSectionToday,
-                  _DaySection.yesterday => l10n.notificationsSectionYesterday,
-                  _DaySection.earlier => l10n.notificationsSectionEarlier,
-                },
-              ),
-              final AppNotification n => _buildRow(context, n),
-              _ => const SizedBox.shrink(),
-            };
-          },
-        );
-      },
-    );
+        ),
+        notificationColumn(
+          GlassList(children: [for (final n in group.items) _buildRow(n)]),
+        ),
+      ],
+      if (showFooter)
+        notificationColumn(
+          _ListFooter(
+            failed: state.sectionError != null,
+            onRetry: _controller.loadMore,
+          ),
+        ),
+    ];
   }
 
-  Widget _buildRow(BuildContext context, AppNotification notification) {
+  Widget _buildRow(AppNotification notification) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-    final route = notificationRoute(notification);
+    final g = context.glass;
     return Dismissible(
       key: ValueKey(notification.id),
       // endToStart follows the reading direction, so RTL swipes the other way.
       direction: DismissDirection.endToStart,
       background: Container(
         alignment: AlignmentDirectional.centerEnd,
-        margin: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.xs,
-        ),
-        padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.lg),
-        decoration: BoxDecoration(
-          color: colorScheme.error,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        ),
+        padding: const EdgeInsetsDirectional.only(end: 16),
+        color: g.danger.bg,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.delete_outline, color: colorScheme.onError),
-            const SizedBox(width: HoomiSpacing.sm),
+            Icon(Icons.delete_outline, color: g.danger.fg),
+            const SizedBox(width: 8),
             Flexible(
               child: Text(
                 l10n.delete,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: colorScheme.onError,
-                  fontWeight: FontWeight.w600,
+                style: hText(
+                  context,
+                  14,
+                  weight: FontWeight.w700,
+                  color: g.danger.fg,
                 ),
               ),
             ),
@@ -305,68 +366,32 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       onDismissed: (_) => _delete(notification),
       child: NotificationTile(
         notification: notification,
-        onTap: () {
-          _controller.markRead(notification.id);
-          if (route != null) context.push(route);
-        },
+        onTap: () => _open(notification),
         onDelete: () => _delete(notification),
       ),
     );
   }
 }
 
-enum _DaySection { today, yesterday, earlier }
+enum _DaySection { today, earlier }
 
-/// Interleaves a section header before the first row of each day bucket.
-/// The list is newest-first, so buckets arrive in order.
-List<Object> _withDayHeaders(List<AppNotification> items, DateTime now) {
+typedef _DayGroup = ({_DaySection section, List<AppNotification> items});
+
+/// Splits the newest-first list into Today and Earlier (everything before
+/// today, yesterday included), dropping empty buckets.
+List<_DayGroup> _groupByDay(List<AppNotification> items, DateTime now) {
   final today = DateUtils.dateOnly(now);
-  final yesterday = today.subtract(const Duration(days: 1));
-  _DaySection sectionOf(AppNotification n) {
-    final day = DateUtils.dateOnly(n.createdAt.toLocal());
-    if (!day.isBefore(today)) return _DaySection.today;
-    if (!day.isBefore(yesterday)) return _DaySection.yesterday;
-    return _DaySection.earlier;
-  }
-
-  final rows = <Object>[];
-  _DaySection? current;
+  final groups = <_DayGroup>[];
   for (final n in items) {
-    final section = sectionOf(n);
-    if (section != current) {
-      rows.add(section);
-      current = section;
+    final section = DateUtils.dateOnly(n.createdAt.toLocal()).isBefore(today)
+        ? _DaySection.earlier
+        : _DaySection.today;
+    if (groups.isEmpty || groups.last.section != section) {
+      groups.add((section: section, items: <AppNotification>[]));
     }
-    rows.add(n);
+    groups.last.items.add(n);
   }
-  return rows;
-}
-
-class _DayHeader extends StatelessWidget {
-  const _DayHeader({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    return Semantics(
-      header: true,
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md + 4,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          HoomiSpacing.xs,
-        ),
-        child: Text(
-          label,
-          style: theme.textTheme.labelLarge?.copyWith(color: colors.inkSoft),
-        ),
-      ),
-    );
-  }
+  return groups;
 }
 
 class _ListFooter extends StatelessWidget {
@@ -379,20 +404,25 @@ class _ListFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!failed) {
       return const Padding(
-        padding: EdgeInsets.all(HoomiSpacing.md),
+        padding: EdgeInsets.all(16),
         child: LinearProgressIndicator(minHeight: 2),
       );
     }
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     return Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
+      padding: const EdgeInsets.all(16),
       child: Wrap(
         alignment: WrapAlignment.center,
         crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: HoomiSpacing.sm,
+        spacing: 8,
         children: [
-          Text(l10n.notificationsLoadMoreError, textAlign: TextAlign.center),
-          TextButton(onPressed: onRetry, child: Text(l10n.commonRetry)),
+          Text(
+            l10n.notificationsLoadMoreError,
+            textAlign: TextAlign.center,
+            style: hText(context, 14, color: g.inkSoft),
+          ),
+          HButton.ghost(label: l10n.commonRetry, onPressed: onRetry),
         ],
       ),
     );
@@ -412,10 +442,6 @@ class _FilterBar extends StatelessWidget {
   final int unreadCount;
   final ValueChanged<bool> onChanged;
 
-  /// Chips grow with the text scale, so the AppBar row must too.
-  static double heightFor(BuildContext context) =>
-      math.max(56, 40 * MediaQuery.textScalerOf(context).scale(1) + 16);
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -423,45 +449,22 @@ class _FilterBar extends StatelessWidget {
       alignment: AlignmentDirectional.centerStart,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
         child: Row(
           children: [
-            ChoiceChip(
-              label: Text(l10n.notificationsFilterAll),
+            HChip(
+              label: l10n.notificationsFilterAll,
               selected: !unreadOnly,
-              onSelected: (_) => onChanged(false),
+              onTap: () => onChanged(false),
             ),
-            const SizedBox(width: HoomiSpacing.sm),
-            ChoiceChip(
-              label: Text(
-                unreadCount > 0
-                    ? l10n.notificationsFilterUnreadCount(unreadCount)
-                    : l10n.notificationsFilterUnread,
-              ),
+            const SizedBox(width: 8),
+            HChip(
+              label: unreadCount > 0
+                  ? l10n.notificationsFilterUnreadCount(unreadCount)
+                  : l10n.notificationsFilterUnread,
               selected: unreadOnly,
-              onSelected: (_) => onChanged(true),
+              onTap: () => onChanged(true),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Lets a non-list state (empty, error) take part in pull-to-refresh.
-class _ScrollableFill extends StatelessWidget {
-  const _ScrollableFill({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: Center(child: child),
         ),
       ),
     );

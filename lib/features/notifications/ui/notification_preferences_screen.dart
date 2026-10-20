@@ -3,20 +3,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/generated/manifest.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../controllers/notification_preferences_controller.dart';
+import 'widgets/notification_module.dart';
+import 'widgets/notification_settings_parts.dart';
 
-/// Per-topic notification preferences with the webhook trigger matrix.
-/// Requirement: NOTIF-02. Changes save on their own (debounced) and roll
-/// back with a message when the server refuses them.
+/// Per-topic notification preferences with the webhook trigger matrix,
+/// laid out as a settings hub: topics grouped per module, one `HToggle` row
+/// per switch. Requirement: NOTIF-02. Changes save on their own (debounced)
+/// and roll back with a message when the server refuses them.
 class NotificationPreferencesScreen extends ConsumerWidget {
   const NotificationPreferencesScreen({super.key});
-
-  static const _maxContentWidth = 720.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,177 +33,230 @@ class NotificationPreferencesScreen extends ConsumerWidget {
       notificationPreferencesControllerProvider,
       (prev, next) {
         if (next.saveError != null && next.saveError != prev?.saveError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.notificationsPrefSaveError)),
+          showHToast(
+            context,
+            l10n.notificationsPrefSaveError,
+            icon: Icons.error_outline_rounded,
           );
         }
       },
     );
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l10n.notifPreferencesTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: GlassTopBar(
+          leading: TopBarLeading.back,
+          onLeading: () => notificationBack(context, Routes.notifications_),
         ),
-        bottom: state.isSubmitting
-            ? const PreferredSize(
-                preferredSize: Size.fromHeight(2),
+        children: [
+          notificationColumn(BigTitle(title: l10n.notifPreferencesTitle)),
+          // Autosave progress: a thin line, no Save button.
+          if (state.isSubmitting)
+            notificationColumn(
+              const Padding(
+                padding: EdgeInsets.only(bottom: 12),
                 child: LinearProgressIndicator(minHeight: 2),
-              )
-            : null,
-      ),
-      body: SafeArea(
-        child: switch (state.preferences) {
-          AsyncData() => _buildBody(context, state, controller),
-          AsyncError() => ErrorView(
-            message: l10n.notifLoadError,
-            onRetry: controller.load,
-          ),
-          _ => const LoadingView(),
-        },
+              ),
+            ),
+          ...switch (state.preferences) {
+            AsyncData() => _buildBody(context, state, controller),
+            AsyncError() => [
+              notificationColumn(
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 320),
+                  child: ErrorView(
+                    message: l10n.notifLoadError,
+                    onRetry: controller.load,
+                  ),
+                ),
+              ),
+            ],
+            _ => [
+              notificationColumn(
+                const SizedBox(height: 320, child: LoadingView()),
+              ),
+            ],
+          },
+        ],
       ),
     );
   }
 
-  Widget _buildBody(
+  List<Widget> _buildBody(
     BuildContext context,
     NotificationPreferencesState state,
     NotificationPreferencesController controller,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final topics = state.topics;
+    final g = context.glass;
 
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-        child: ListView(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
+    // Topics grouped per module, in the order the modules first appear.
+    final groups = <HoomiModule?, List<String>>{};
+    for (final topic in state.topics) {
+      (groups[moduleForTopic(topic)] ??= []).add(topic);
+    }
+
+    return [
+      notificationColumn(
+        GlassList(
           children: [
-            Card(
-              margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-              child: ListTile(
-                leading: const Icon(Icons.tune),
-                title: Text(l10n.notificationChannelsTitle),
-                subtitle: Text(l10n.notificationsPrefChannelsHint),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(Routes.settingsNotificationChannels_),
-              ),
+            HRow(
+              leading: const NotificationIconSquare(icon: Icons.tune_rounded),
+              title: Text(l10n.notificationChannelsTitle),
+              subtitle: Text(l10n.notificationsPrefChannelsHint),
+              trailing: const NotificationChevron(),
+              onTap: () => context.push(Routes.settingsNotificationChannels_),
             ),
-            for (final topic in topics)
-              _TopicCard(
-                label: notificationTopicLabel(topic, l10n),
-                enabled: state.preferenceFor(topic).enabled,
-                externalEnabled: state.preferenceFor(topic).externalEnabled,
-                inAppEnabled: state.preferenceFor(topic).inAppEnabled,
-                onEnabled: (v) => controller.setPreference(topic, enabled: v),
-                onExternal: (v) =>
-                    controller.setPreference(topic, externalEnabled: v),
-                onInApp: (v) =>
-                    controller.setPreference(topic, inAppEnabled: v),
-              ),
-            if (state.notifiers.isNotEmpty) ...[
-              const SizedBox(height: HoomiSpacing.sm),
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.notificationsPrefTriggersTitle,
-                  style: theme.textTheme.titleMedium,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                l10n.notificationsPrefTriggersHint,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.inkSoft,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              for (final notifier in state.notifiers)
-                Card(
-                  margin: const EdgeInsets.only(bottom: HoomiSpacing.sm + 4),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      ListTile(
-                        leading: const Icon(Icons.webhook),
-                        title: Text(
-                          notifier.name,
-                          style: theme.textTheme.titleSmall,
-                        ),
-                      ),
-                      for (final topic in topics)
-                        CheckboxListTile(
-                          title: Text(notificationTopicLabel(topic, l10n)),
-                          value: state.triggers[topic]?[notifier.id] ?? false,
-                          onChanged: (v) => controller.setTrigger(
-                            topic,
-                            notifier.id,
-                            v ?? false,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-            ],
           ],
         ),
       ),
+      for (final MapEntry(key: module, value: topics) in groups.entries) ...[
+        notificationColumn(
+          SecTitle(title: module?.shortLabel(l10n) ?? l10n.notifPrefOtherGroup),
+        ),
+        notificationColumn(
+          GlassList(
+            children: [
+              for (final topic in topics)
+                ..._topicRows(
+                  context,
+                  state,
+                  controller,
+                  topic,
+                  module?.glyph ?? Icons.notifications_rounded,
+                ),
+            ],
+          ),
+        ),
+      ],
+      if (state.notifiers.isNotEmpty) ...[
+        notificationColumn(
+          SecTitle(title: l10n.notificationsPrefTriggersTitle),
+        ),
+        notificationColumn(
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 12),
+            child: Text(
+              l10n.notificationsPrefTriggersHint,
+              style: hText(context, 14, color: g.inkSoft),
+            ),
+          ),
+        ),
+        for (final notifier in state.notifiers)
+          notificationColumn(
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: GlassList(
+                children: [
+                  HRow(
+                    leading: const NotificationIconSquare(
+                      icon: Icons.webhook_rounded,
+                    ),
+                    title: Text(notifier.name),
+                  ),
+                  for (final topic in state.topics)
+                    _ToggleRow(
+                      title: notificationTopicLabel(topic, l10n),
+                      value: state.triggers[topic]?[notifier.id] ?? false,
+                      onChanged: (v) =>
+                          controller.setTrigger(topic, notifier.id, v),
+                    ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    ];
+  }
+
+  /// The topic switch (doubles as the row title) plus its in-app and
+  /// webhook switches, which only apply while the topic is on.
+  List<Widget> _topicRows(
+    BuildContext context,
+    NotificationPreferencesState state,
+    NotificationPreferencesController controller,
+    String topic,
+    IconData glyph,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final pref = state.preferenceFor(topic);
+    final enabled = pref.enabled;
+    Widget indent(IconData icon) => SizedBox(
+      width: 40,
+      child: ExcludeSemantics(child: Icon(icon, size: 20, color: g.inkMuted)),
     );
+    return [
+      _ToggleRow(
+        leading: NotificationIconSquare(icon: glyph),
+        title: notificationTopicLabel(topic, l10n),
+        value: enabled,
+        onChanged: (v) => controller.setPreference(topic, enabled: v),
+      ),
+      _ToggleRow(
+        leading: indent(Icons.notifications_active_outlined),
+        title: l10n.notifPrefInAppLabel,
+        value: enabled && pref.inAppEnabled,
+        dimmed: !enabled,
+        onChanged: (v) => controller.setPreference(topic, inAppEnabled: v),
+      ),
+      _ToggleRow(
+        leading: indent(Icons.webhook_outlined),
+        title: l10n.notificationsPrefExternalLabel,
+        subtitle: l10n.notificationsPrefExternalHint,
+        value: enabled && pref.externalEnabled,
+        dimmed: !enabled,
+        onChanged: (v) => controller.setPreference(topic, externalEnabled: v),
+      ),
+    ];
   }
 }
 
-class _TopicCard extends StatelessWidget {
-  const _TopicCard({
-    required this.label,
-    required this.enabled,
-    required this.externalEnabled,
-    required this.inAppEnabled,
-    required this.onEnabled,
-    required this.onExternal,
-    required this.onInApp,
+/// `HRow` with an `HToggle` at the end; tapping anywhere on the row flips
+/// it. [dimmed] (the parent switch is off) greys the row out and disables
+/// it for taps and for screen readers (announced as a disabled switch).
+class _ToggleRow extends StatelessWidget {
+  const _ToggleRow({
+    this.leading,
+    required this.title,
+    this.subtitle,
+    required this.value,
+    required this.onChanged,
+    this.dimmed = false,
   });
 
-  final String label;
-  final bool enabled;
-  final bool externalEnabled;
-  final bool inAppEnabled;
-  final ValueChanged<bool> onEnabled;
-  final ValueChanged<bool> onExternal;
-  final ValueChanged<bool> onInApp;
+  final Widget? leading;
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final bool dimmed;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Card(
-      margin: const EdgeInsets.only(bottom: HoomiSpacing.sm + 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // The topic switch doubles as the card title.
-          SwitchListTile.adaptive(
-            title: Text(label, style: Theme.of(context).textTheme.titleSmall),
-            value: enabled,
-            onChanged: onEnabled,
-          ),
-          const Divider(height: 1),
-          SwitchListTile.adaptive(
-            title: Text(l10n.notifPrefInAppLabel),
-            value: enabled && inAppEnabled,
-            onChanged: enabled ? onInApp : null,
-          ),
-          SwitchListTile.adaptive(
-            title: Text(l10n.notificationsPrefExternalLabel),
-            subtitle: Text(l10n.notificationsPrefExternalHint),
-            value: enabled && externalEnabled,
-            onChanged: enabled ? onExternal : null,
-          ),
-        ],
-      ),
+    final toggle = HToggle(
+      value: value,
+      onChanged: onChanged,
+      semanticLabel: title,
+    );
+    final row = HRow(
+      leading: leading,
+      title: Text(title),
+      subtitle: subtitle == null ? null : Text(subtitle!),
+      trailing: dimmed
+          ? ExcludeSemantics(child: IgnorePointer(child: toggle))
+          : toggle,
+      onTap: dimmed ? null : () => onChanged(!value),
+    );
+    if (!dimmed) return row;
+    return Semantics(
+      container: true,
+      enabled: false,
+      toggled: value,
+      label: subtitle == null ? title : '$title. $subtitle',
+      excludeSemantics: true,
+      child: Opacity(opacity: 0.45, child: row),
     );
   }
 }

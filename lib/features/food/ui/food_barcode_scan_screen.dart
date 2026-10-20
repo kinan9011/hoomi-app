@@ -10,6 +10,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../scanner/ui/widgets/scan_overlay.dart';
 
 /// Scans a food barcode and returns its raw value to the caller.
 ///
@@ -230,6 +231,7 @@ class _FoodBarcodeScanScreenState extends ConsumerState<FoodBarcodeScanScreen>
   }
 
   Widget _buildCompactLayout(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -240,24 +242,51 @@ class _FoodBarcodeScanScreenState extends ConsumerState<FoodBarcodeScanScreen>
             processing: _processing,
             error: _cameraError,
             onRetry: _startCamera,
+            showFrame: false,
           )
         else
           _UnsupportedCameraPanel(onManualEntry: _openManualEntry),
         if (!_cameraScanningSupported)
           _UnsupportedTopBar(processing: _processing, onClose: _close),
-        if (_cameraScanningSupported) ...[
+        if (_cameraScanningSupported && _cameraError != null)
           _TopBar(
             controller: _scannerController,
             processing: _processing,
             onClose: _close,
             onToggleTorch: _toggleTorch,
             onSwitchCamera: _switchCamera,
+          )
+        else if (_cameraScanningSupported)
+          // Shared glass camera overlay (`/scan`'s), food hint, no modes.
+          ValueListenableBuilder<MobileScannerState>(
+            valueListenable: _scannerController,
+            builder: (context, state, _) {
+              final canSwitch = (state.availableCameras ?? 0) > 1;
+              return ScanOverlay(
+                mode: ScanMode.food,
+                onMode: (_) {},
+                showModes: false,
+                hint: _processing
+                    ? l10n.foodBarcodeScannerProcessing
+                    : l10n.scanHintFood,
+                torch: state.torchState == TorchState.on,
+                torchAvailable: state.torchState != TorchState.unavailable,
+                // Processing: Light and "Type the code instead" disabled,
+                // spinner on the latter (the old panel's processing state).
+                busy: _processing,
+                onTorch: () => unawaited(_toggleTorch()),
+                onClose: _close,
+                onType: () => unawaited(_openManualEntry()),
+                trailing: canSwitch
+                    ? ScanSwitchCameraButton(
+                        onPressed: _processing
+                            ? null
+                            : () => unawaited(_switchCamera()),
+                      )
+                    : null,
+              );
+            },
           ),
-          _BottomScannerPanel(
-            processing: _processing,
-            onManualEntry: _openManualEntry,
-          ),
-        ],
       ],
     );
   }
@@ -331,6 +360,7 @@ class _CameraViewport extends StatelessWidget {
     required this.processing,
     required this.error,
     required this.onRetry,
+    this.showFrame = true,
   });
 
   final MobileScannerController controller;
@@ -339,49 +369,45 @@ class _CameraViewport extends StatelessWidget {
   final Object? error;
   final Future<void> Function() onRetry;
 
+  /// Draws the shared viewfinder; off where [ScanOverlay] draws it.
+  final bool showFrame;
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final shortestSide = constraints.biggest.shortestSide;
-        final scanWidth = (constraints.maxWidth * 0.72).clamp(240.0, 480.0);
-        final scanHeight = math
-            .min(scanWidth * 0.58, constraints.maxHeight * 0.38)
-            .clamp(130.0, 280.0);
-        final scanWindow = Rect.fromCenter(
-          center: Offset(
-            constraints.maxWidth / 2,
-            constraints.maxHeight * 0.46,
-          ),
-          width: scanWidth,
-          height: scanHeight,
+        final frame = math.min(
+          ScanOverlay.frameSize,
+          constraints.biggest.shortestSide * 0.7,
         );
 
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            // ponytail: no `scanWindow` — mobile_scanner 6.x on Android
-            // filters by an unrotated bounding box and drops every barcode.
-            // The overlay frame below is a visual guide only.
-            MobileScanner(controller: controller, fit: BoxFit.cover),
-            IgnorePointer(
-              child: _AnimatedScannerOverlay(
-                scanWindow: scanWindow,
-                accentColor: Theme.of(context).colorScheme.primary,
-                processing: processing,
-                compact: shortestSide < 500,
-              ),
-            ),
-            if (starting && error == null)
-              const Center(
-                child: CircularProgressIndicator(color: Colors.white),
-              ),
-            if (error != null)
-              _CameraErrorPanel(
-                permissionDenied: !controller.value.hasCameraPermission,
-                onRetry: onRetry,
-              ),
-          ],
+        // [ScanFrame]'s dim paints far past the frame; without the clip it
+        // covers the side panel in the wide layout.
+        return ClipRect(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // ponytail: no `scanWindow` — mobile_scanner 6.x on Android
+              // filters by an unrotated bounding box and drops every barcode.
+              // The frame is a visual guide only.
+              MobileScanner(controller: controller, fit: BoxFit.cover),
+              if (showFrame)
+                Center(
+                  child: IgnorePointer(
+                    child: ScanFrame(size: frame, scanning: !processing),
+                  ),
+                ),
+              if (starting && error == null)
+                const Center(
+                  child: CircularProgressIndicator(color: Colors.white),
+                ),
+              if (error != null)
+                _CameraErrorPanel(
+                  permissionDenied: !controller.value.hasCameraPermission,
+                  onRetry: onRetry,
+                ),
+            ],
+          ),
         );
       },
     );
@@ -464,107 +490,6 @@ class _TopBar extends StatelessWidget {
             },
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _BottomScannerPanel extends StatelessWidget {
-  const _BottomScannerPanel({
-    required this.processing,
-    required this.onManualEntry,
-  });
-
-  final bool processing;
-  final VoidCallback onManualEntry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return PositionedDirectional(
-      start: HoomiSpacing.md,
-      end: HoomiSpacing.md,
-      bottom: HoomiSpacing.md,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: const Color(0xE61A1A1A),
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: Colors.white24),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.black38,
-                  blurRadius: 24,
-                  offset: Offset(0, 10),
-                ),
-              ],
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
-                    child: Row(
-                      key: ValueKey(processing),
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (processing) ...[
-                          const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(width: HoomiSpacing.sm),
-                        ] else ...[
-                          const Icon(
-                            Icons.qr_code_scanner_rounded,
-                            color: Colors.white,
-                          ),
-                          const SizedBox(width: HoomiSpacing.sm),
-                        ],
-                        Flexible(
-                          child: Text(
-                            processing
-                                ? l10n.foodBarcodeScannerProcessing
-                                : l10n.scanInstruction,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyLarge
-                                ?.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: processing ? null : onManualEntry,
-                      icon: const Icon(Icons.keyboard_alt_outlined),
-                      label: Text(l10n.foodBarcodeManualEntry),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: Colors.white,
-                        disabledForegroundColor: Colors.white54,
-                        side: const BorderSide(color: Colors.white38),
-                        minimumSize: const Size.fromHeight(48),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -969,178 +894,5 @@ class _ManualBarcodeSheetState extends State<_ManualBarcodeSheet> {
         ),
       ),
     );
-  }
-}
-
-class _AnimatedScannerOverlay extends StatefulWidget {
-  const _AnimatedScannerOverlay({
-    required this.scanWindow,
-    required this.accentColor,
-    required this.processing,
-    required this.compact,
-  });
-
-  final Rect scanWindow;
-  final Color accentColor;
-  final bool processing;
-  final bool compact;
-
-  @override
-  State<_AnimatedScannerOverlay> createState() =>
-      _AnimatedScannerOverlayState();
-}
-
-class _AnimatedScannerOverlayState extends State<_AnimatedScannerOverlay>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1800),
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void didUpdateWidget(covariant _AnimatedScannerOverlay oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.processing && !oldWidget.processing) {
-      _controller.stop();
-    } else if (!widget.processing && oldWidget.processing) {
-      _controller.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) => CustomPaint(
-        painter: _ScannerOverlayPainter(
-          scanWindow: widget.scanWindow,
-          accentColor: widget.accentColor,
-          processing: widget.processing,
-          compact: widget.compact,
-          scanProgress: _controller.value,
-        ),
-      ),
-    );
-  }
-}
-
-class _ScannerOverlayPainter extends CustomPainter {
-  const _ScannerOverlayPainter({
-    required this.scanWindow,
-    required this.accentColor,
-    required this.processing,
-    required this.compact,
-    required this.scanProgress,
-  });
-
-  final Rect scanWindow;
-  final Color accentColor;
-  final bool processing;
-  final bool compact;
-  final double scanProgress;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final overlayPath = Path()
-      ..fillType = PathFillType.evenOdd
-      ..addRect(Offset.zero & size)
-      ..addRRect(
-        RRect.fromRectAndRadius(scanWindow, const Radius.circular(22)),
-      );
-
-    canvas.drawPath(
-      overlayPath,
-      Paint()..color = Colors.black.withValues(alpha: 0.56),
-    );
-
-    final cornerLength = compact ? 26.0 : 34.0;
-    final cornerRadius = compact ? 18.0 : 22.0;
-    final strokeWidth = processing ? 4.0 : 3.0;
-    final paint = Paint()
-      ..color = processing ? Colors.white : accentColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    final left = scanWindow.left;
-    final right = scanWindow.right;
-    final top = scanWindow.top;
-    final bottom = scanWindow.bottom;
-
-    final corners = <Path>[
-      Path()
-        ..moveTo(left, top + cornerLength)
-        ..lineTo(left, top + cornerRadius)
-        ..quadraticBezierTo(left, top, left + cornerRadius, top)
-        ..lineTo(left + cornerLength, top),
-      Path()
-        ..moveTo(right - cornerLength, top)
-        ..lineTo(right - cornerRadius, top)
-        ..quadraticBezierTo(right, top, right, top + cornerRadius)
-        ..lineTo(right, top + cornerLength),
-      Path()
-        ..moveTo(right, bottom - cornerLength)
-        ..lineTo(right, bottom - cornerRadius)
-        ..quadraticBezierTo(right, bottom, right - cornerRadius, bottom)
-        ..lineTo(right - cornerLength, bottom),
-      Path()
-        ..moveTo(left + cornerLength, bottom)
-        ..lineTo(left + cornerRadius, bottom)
-        ..quadraticBezierTo(left, bottom, left, bottom - cornerRadius)
-        ..lineTo(left, bottom - cornerLength),
-    ];
-
-    for (final path in corners) {
-      canvas.drawPath(path, paint);
-    }
-
-    if (!processing) {
-      final scanY =
-          scanWindow.top + 22 + ((scanWindow.height - 44) * scanProgress);
-      final scanPaint = Paint()
-        ..shader =
-            LinearGradient(
-              colors: [
-                accentColor.withValues(alpha: 0),
-                accentColor,
-                accentColor.withValues(alpha: 0),
-              ],
-            ).createShader(
-              Rect.fromLTWH(
-                scanWindow.left + 18,
-                scanY - 1,
-                scanWindow.width - 36,
-                2,
-              ),
-            )
-        ..strokeWidth = 2
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(
-        Offset(scanWindow.left + 18, scanY),
-        Offset(scanWindow.right - 18, scanY),
-        scanPaint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _ScannerOverlayPainter oldDelegate) {
-    return scanWindow != oldDelegate.scanWindow ||
-        accentColor != oldDelegate.accentColor ||
-        processing != oldDelegate.processing ||
-        compact != oldDelegate.compact ||
-        scanProgress != oldDelegate.scanProgress;
   }
 }

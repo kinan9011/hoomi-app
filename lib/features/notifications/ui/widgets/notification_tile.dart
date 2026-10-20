@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/notification_models.dart';
+import 'notification_module.dart';
 
-/// A single notification row: module icon, title, message and age.
+/// A single inbox row (`hoomi-screens3.jsx:346`): the module's 42 px tile with
+/// an accent dot while unread, the title (800 unread, 600 read), the message
+/// and the age.
 ///
-/// Unread rows are told apart by more than colour: a bold title, a dot next
-/// to it, an accent edge on the leading side, and an "Unread" prefix for
-/// screen readers.
+/// Unread rows are told apart by more than colour: a bold title, a dot on the
+/// tile, and an "Unread" prefix for screen readers. Rows go inside a
+/// `GlassList`, which draws the hair lines between them.
 class NotificationTile extends StatelessWidget {
   const NotificationTile({
     super.key,
@@ -31,108 +34,74 @@ class NotificationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final textTheme = theme.textTheme;
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final unread = !notification.isRead;
+    final module = notificationModule(notification);
 
-    final typeColor = notificationColorForTopic(notification.type, colors);
     final age = notificationRelativeTime(
       notification.createdAt,
       now ?? DateTime.now(),
       l10n,
       MaterialLocalizations.of(context).formatMediumDate,
     );
+    final ageStyle = hText(
+      context,
+      12.5,
+      weight: FontWeight.w700,
+      color: g.inkMuted,
+    );
+    // Large text: the age moves under the message so the title keeps a
+    // readable width.
+    final ageBelow = MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
-    final content = Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.md - 4,
-        HoomiSpacing.sm + 4,
-        HoomiSpacing.md,
-        HoomiSpacing.sm + 4,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final Widget icon = module != null
+        ? ModIcon.module(module, size: 42)
+        : _NeutralIcon(topic: notification.type);
+
+    final leading = ExcludeSemantics(
+      child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          ExcludeSemantics(
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: typeColor.withValues(alpha: 0.15),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                notificationIconForTopic(notification.type),
-                color: typeColor,
-                size: 20,
+          icon,
+          if (unread)
+            PositionedDirectional(
+              top: -3,
+              end: -3,
+              child: Container(
+                key: const ValueKey('notification-unread-dot'),
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: g.accent,
+                  shape: BoxShape.circle,
+                  // Ring in the opaque glass fill the row sits on, so the
+                  // dot reads as cut out of the icon in every theme.
+                  border: Border.all(color: g.glassBase, width: 2),
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: HoomiSpacing.sm + 4),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        notification.title,
-                        style: textTheme.bodyLarge?.copyWith(
-                          fontWeight: unread
-                              ? FontWeight.w700
-                              : FontWeight.w400,
-                          color: colors.ink,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    if (unread)
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(
-                          start: HoomiSpacing.sm,
-                          top: 6,
-                        ),
-                        child: Container(
-                          key: const ValueKey('notification-unread-dot'),
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: colors.accent,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                if (notification.message.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    notification.message,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: unread ? colors.ink : colors.inkSoft,
-                    ),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  age,
-                  style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );
+
+    final hasMessage = notification.message.isNotEmpty;
+    Widget? subtitle;
+    if (hasMessage || ageBelow) {
+      subtitle = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (hasMessage)
+            Text(
+              notification.message,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+          if (ageBelow) Text(age, style: ageStyle),
+        ],
+      );
+    }
 
     // One node per row: "Unread, <title>, <message>, <age>" plus actions.
     return MergeSemantics(
@@ -142,37 +111,47 @@ class NotificationTile extends StatelessWidget {
         customSemanticsActions: {
           CustomSemanticsAction(label: l10n.delete): ?onDelete,
         },
-        child: Card(
-          color: unread ? colors.surface : colors.surfaceAlt,
-          elevation: 0,
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            side: BorderSide(
-              color: unread ? colors.hairline : colors.hairlineSoft,
+        child: HRow(
+          onTap: onTap,
+          leading: leading,
+          title: Text(
+            notification.title,
+            style: TextStyle(
+              fontWeight: unread ? FontWeight.w800 : FontWeight.w600,
             ),
           ),
-          margin: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.xs,
-          ),
-          child: InkWell(
-            onTap: onTap,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 56),
-              decoration: BoxDecoration(
-                border: BorderDirectional(
-                  start: BorderSide(
-                    color: unread ? colors.accent : Colors.transparent,
-                    width: 4,
-                  ),
+          subtitle: subtitle,
+          trailing: ageBelow
+              ? null
+              : Text(
+                  age,
+                  style: ageStyle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-              child: content,
-            ),
-          ),
         ),
       ),
+    );
+  }
+}
+
+/// 42 px tile for a notification whose module is unknown.
+class _NeutralIcon extends StatelessWidget {
+  const _NeutralIcon({required this.topic});
+
+  final String? topic;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Container(
+      width: 42,
+      height: 42,
+      decoration: BoxDecoration(
+        color: g.accentSoft,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Icon(notificationIconForTopic(topic), color: g.accentText),
     );
   }
 }
@@ -208,18 +187,6 @@ const _topicIcons = <(String, IconData)>[
   ('error', Icons.error_outline),
   ('success', Icons.check_circle_outline),
 ];
-
-/// Severity colour inferred from the topic wording.
-Color notificationColorForTopic(String? topic, HoomiColors colors) {
-  final t = topic ?? '';
-  bool has(List<String> words) => words.any(t.contains);
-  if (has(const ['error', 'fail'])) return colors.danger;
-  if (has(const ['warn', 'expir', 'overdue', 'due', 'low'])) {
-    return colors.warning;
-  }
-  if (has(const ['success', 'complete', 'done'])) return colors.success;
-  return colors.info;
-}
 
 /// "Just now", "5 minutes ago", "3 days ago", then a localized date.
 String notificationRelativeTime(

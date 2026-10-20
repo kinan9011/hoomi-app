@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'scan_type_code_sheet.dart';
 
 /// Full-width manual code entry used wherever the camera is not available
-/// (desktop/web, permission denied, camera error).
+/// (desktop/web spool lookup).
 ///
 /// Stacks vertically so long translations never squeeze the field or the
-/// buttons into a one-letter-per-line column.
+/// button.
 class ManualLookupForm extends StatefulWidget {
   const ManualLookupForm({
     super.key,
@@ -28,7 +29,7 @@ class ManualLookupForm extends StatefulWidget {
 
 class _ManualLookupFormState extends State<ManualLookupForm> {
   final _controller = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
+  bool _empty = false;
 
   @override
   void dispose() {
@@ -37,50 +38,46 @@ class _ManualLookupFormState extends State<ManualLookupForm> {
   }
 
   Future<void> _submit() async {
-    if (widget.busy || !(_formKey.currentState?.validate() ?? false)) return;
-    await widget.onLookup(_controller.text.trim());
+    if (widget.busy) return;
+    final value = _controller.text.trim();
+    if (value.isEmpty) {
+      setState(() => _empty = true);
+      return;
+    }
+    await widget.onLookup(value);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Form(
-      key: _formKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextFormField(
-            controller: _controller,
-            textInputAction: TextInputAction.search,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(
-              labelText: widget.hintText ?? l10n.scannerManualEntryHint,
-              prefixIcon: const Icon(Icons.keyboard_outlined),
-            ),
-            validator: (value) => value == null || value.trim().isEmpty
-                ? l10n.desktopLookupEmptyValidation
-                : null,
-            onFieldSubmitted: (_) => _submit(),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          FilledButton.icon(
-            onPressed: widget.busy ? null : _submit,
-            icon: widget.busy
-                ? const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.search),
-            label: Text(
-              widget.submitLabel ?? l10n.desktopLookupButton,
-              textAlign: TextAlign.center,
-            ),
-          ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        HField(
+          controller: _controller,
+          icon: Icons.keyboard_rounded,
+          hint: widget.hintText ?? l10n.scannerManualEntryHint,
+          onChanged: (_) {
+            if (_empty) setState(() => _empty = false);
+          },
+          onSubmitted: (_) => _submit(),
+        ),
+        if (_empty) ...[
+          const SizedBox(height: 8),
+          ScanFieldError(l10n.desktopLookupEmptyValidation),
         ],
-      ),
+        const SizedBox(height: 12),
+        HButton(
+          icon: widget.busy
+              ? Icons.hourglass_top_rounded
+              : Icons.search_rounded,
+          label: widget.submitLabel ?? l10n.desktopLookupButton,
+          full: true,
+          onPressed: widget.busy ? null : _submit,
+        ),
+      ],
     );
   }
 }

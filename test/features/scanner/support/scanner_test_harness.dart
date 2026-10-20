@@ -29,9 +29,15 @@ Widget localizedApp({
   );
 }
 
+/// Sets the window to [size] logical px: the render surface *and* the view
+/// (so `MediaQuery.sizeOf` and breakpoints follow).
 Future<void> setSurface(WidgetTester tester, Size size) async {
   await tester.binding.setSurfaceSize(size);
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = size;
   addTearDown(() => tester.binding.setSurfaceSize(null));
+  addTearDown(tester.view.reset);
 }
 
 /// Fails if any multi-character text was laid out narrower than a few

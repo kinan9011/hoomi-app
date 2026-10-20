@@ -31,6 +31,7 @@ void main() {
     quantity: 1,
     createdAt: DateTime.utc(2026, 5, 1),
     updatedAt: DateTime.utc(2026, 5, 1),
+    location: const ItemLocationSummary(id: 'l1', name: 'Garage'),
   );
 
   ItemSummary summary(String id, {String? barcode}) => ItemSummary(
@@ -41,6 +42,7 @@ void main() {
     createdAt: DateTime.utc(2026, 5, 1),
     updatedAt: DateTime.utc(2026, 5, 1),
     barcode: barcode,
+    location: const ItemLocationSummary(id: 'l2', name: 'Kitchen'),
   );
 
   void stubFetchItem(Future<ItemDetail> Function() answer) {
@@ -63,6 +65,9 @@ void main() {
 
         expect(result.type, ScanResultType.hoomiMatch);
         expect(result.itemId, uuid);
+        // Carried for the "Found it" card (no second GET /items/{id}).
+        expect(result.itemName, 'Lamp');
+        expect(result.locationName, 'Garage');
         verify(
           () => repository.fetchItem(
             uuid,
@@ -168,6 +173,8 @@ void main() {
 
       expect(result.type, ScanResultType.hoomiMatch);
       expect(result.itemId, 'item-7');
+      expect(result.itemName, 'Toaster');
+      expect(result.locationName, 'Kitchen');
       verify(
         () => repository.fetchItemsByAssetId(
           '000007',
@@ -246,6 +253,8 @@ void main() {
       expect(result.type, ScanResultType.barcodeMatch);
       expect(result.itemId, 'item-2');
       expect(result.rawValue, '12345678');
+      expect(result.itemName, 'Toaster');
+      expect(result.locationName, 'Kitchen');
     });
 
     test('no exact match is notFound (offer to add)', () async {

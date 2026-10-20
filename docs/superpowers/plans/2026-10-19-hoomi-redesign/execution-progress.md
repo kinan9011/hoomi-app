@@ -14,8 +14,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | 02 | glass-primitives | done | `4565b74d` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5252 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 03 | module-identity-and-layout-model | done | `83fd8dd8` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5294 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 04 | adaptive-shell | done | `8cb6738a` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5370 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 05 | home | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5427 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 06 | search-scanner-notifications | pending | | |
+| 05 | home | done | `379986f3` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5427 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
+| 06 | search-scanner-notifications | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5510 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 07 | inventory-core | pending | | |
 | 08 | food-and-shopping | pending | | |
 | 09 | money | pending | | |
@@ -30,6 +30,7 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 - Manual GUI smoke (overview exit step 4) may be impossible headless; workers record what they actually ran (e.g. `flutter build linux`) instead of claiming a smoke walk.
 - Pre-existing unrelated working-tree changes, if any appear, are left unstaged.
 - Commit hashes: workers do NOT amend. A wave leaves its own hash as "see git log"; the orchestrator writes it in and the next wave commits that edit.
+- Wave 12 / final verification MUST check: one-tap shortcuts the old dashboard sections had (wardrobe today/lending/item, printing create/spool, maintenance item detail, upcoming event route, subscription widget actions) are reachable from the new Home widgets or restored there before dead dashboard code is deleted (D4 "keep all features").
 
 ## Wave handoffs
 
@@ -209,3 +210,25 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
   - The wardrobe count can go stale after a collection switch (Wave 10).
   - Small `HButton`s (Edit/Add/Done, the Icon/Widget buttons in sheet rows) are 40 px, per the Wave 2 primitive (Wave 12).
   - Once payments are on: legacy blocks use the full upgrade card, which can overflow at large text, and locked module bodies still fetch behind the blur.
+
+### Wave 06 — search-scanner-notifications
+
+- **Decisions:**
+  - **Search** (`global_search_overlay.dart`, `search_result_tile.dart`): `GlobalSearchOverlay.show(context)` unchanged. Data layer, debounce, `_searchSeq`/CancelToken stale guard and recent store untouched. Chips All · Apps · Items · Food · Rooms · Money, then one chip per other existing source (tags, maintenance, supplies, recipes, shopping+stores, wardrobe, subscriptions, spools+printers, utilities, Screens). The chip/group says "Food" (spec), while the module row still says "Pantry". Apps group = `shellModulesProvider` modules matching `shortLabel`/`description` → `context.go(rootRoute)`. Phone sheet capped at 720 px on 600–899. Desktop 680×600 panel at top 70 with Esc. Enter still means "search now"; it never meant "open first result".
+  - **Scanner:** new `ScanOverlay` (`widgets/scan_overlay.dart`, `enum ScanMode {things, food}`, optional `busy`) is shared by `/scan`, `/scan/printing` (spool hint) and `food_barcode_scan_screen.dart` (overlay swap only). It clips itself (`ClipRect`); `ScanFrame`'s dim paints far outside its box. New widgets: `scan_result_view.dart` (`ScanResultView` + actions), `scan_type_code_sheet.dart`, `desk_scanner.dart`, `scan_top_bar.dart`. `scan_not_found_sheet.dart` and `torch_button.dart` were deleted; their actions now live in the result card ("Add as new", "Scan again") and the Light pill.
+  - `DeskScanner` is used when `context.isExpanded || !scannerCameraSupported()`, which includes landscape phones ≥900 (plan rule). Its phone-QR card encodes `hoomi://scan`. **New deep link:** `lib/app.dart` maps host `scan` to the fixed `Routes.scan_`, ignoring path and query, and `AndroidManifest.xml` gained the intent filter. iOS already registered the `hoomi` scheme.
+  - Food mode uses the existing `lookupBarcode` and opens `/pantry/food/new?…` with the food form's existing prefill params. The pill only shows when Pantry is on. The design's **"You already have N" is omitted (D8)** because the food list `q` only matches name, description and notes (backend `repo_food_items.go:465-469`), so there is no barcode filter.
+  - `ScanResult` gained optional `itemName`/`locationName`, filled by `scanner_controller.dart`, so there is no second `GET /items/{id}`. `scanWindow` was removed from the item and spool scanners: it is the same mobile_scanner 6.x Android bug already fixed for food, and the frame is now a visual guide only. Codes inside running text are LTR-isolated (`ltrCode`).
+  - **Notifications:** the inbox is `BigTitle` + `notifNewCount` (ICU plural, "Nothing new" at 0), with Today/Earlier groups; yesterday folds into Earlier, so `notificationsSectionYesterday` is now unused. Rows use `ModIcon.module(42)` with an unread dot. The module comes from the resolved route (`notification_module.dart` → `moduleForRoute(notificationRoute(n))`, longest `rootRoute` prefix), a single source with `data/notification_route.dart`.
+  - Tapping a row marks it read and opens the route. If the module is off, a toast appears and the screen stays. If there is no route, a `notifNothingToOpen` toast appears.
+  - **Back on every width (deviation from the doc's "desk none"):** `/notifications` is standalone with no sidebar, so dropping Back would strand desktop users. On 900–1099 px "Mark all read" becomes an icon button with the same tooltip to avoid overflow.
+  - Age is shown as relative time, not clock time, because existing semantics labels depend on it. Swipe-delete + undo keeps its `SnackBar`.
+  - Preferences and channels use the Hub pattern with `HToggle`. Preferences autosave as before; channels keep explicit Save. Dimmed rows are truly disabled (no tap, `enabled:false` semantics).
+- **For later waves:**
+  - All breakpoint checks in these files use `context.isExpanded`. `glass_top_bar.dart:49` still has a literal `>= 900` (Wave 12).
+  - **Desktop bell on `/notifications` pushes another copy** (shell `notification_bell.dart`). It should skip the push when already on `/notifications` (Wave 12).
+  - Unused l10n keys for Wave 12: `globalSearchHint`, `globalSearchHintBody`, `globalSearchNoResults`, `globalSearchNoResultsBody`, `globalSearchPlaceholder`, `scanAddItemButton`, `scanNotFoundTitle/Body/ScannedCodeLabel`, `notificationsSectionYesterday`.
+  - Tap targets: `test/a11y/notifications_root_matrix_test.dart` now checks ≥44 px instead of Android's 48, because the shell `HIconButton` is 44. Other a11y matrices still use 48. Wave 12 should decide on 48 px hit areas. Scanner mode segments are 44×44. `HChip` (40) and `HButton.small` (40, scanner desktop Back) are still under 44.
+- **Tests:** search overlay 49, scanner +92 → +97 incl. new desk/overlay/result/clip tests, notifications +88, new `test/features/food/food_barcode_scan_clip_test.dart`. Finder-only updates: `app_router_test` (/scan on Linux shows the desk scanner), search group-scoped finders, "Nothing found for “q”", Pantry→Food chip. Final full run (JSON reporter, `-j 2`): **+5510, 27 skipped, 0 failed**. Route guard 3/3. Analyze: 155 info, identical per rule and file. `flutter build linux --debug` ok.
+  - Process: 3 parallel implementers (search / scanner / notifications), a task review each, one fix round each for scanner and notifications, then a final whole-wave review (1 critical: desktop inbox Back; 2 important: scan dim leak, second typed code ignored; plus minors), one fix wave and a scoped re-review, all addressed.
+- **Limitations:** no GUI smoke walk (headless); the smoke script is covered only by widget tests. Not device-tested: the `hoomi://scan` link from the desk QR, item/spool scanning without `scanWindow`, and the food screen camera path (it has no camera test hook). Android permission-denied has no "Open settings" (unchanged; iOS has it). On ≥900 Android tablets "Use this computer's camera" then Close leaves the scanner. On short screens with camera denied, the result card can cover "Type the code instead"; "Scan again" clears it.

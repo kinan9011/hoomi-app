@@ -37,17 +37,33 @@ class ScanResult {
     this.targetId,
     this.rawValue,
     this.matches = const [],
+    this.itemName,
+    this.locationName,
   });
 
-  const ScanResult.hoomiMatch(String itemId)
-    : this._(type: ScanResultType.hoomiMatch, targetId: itemId);
+  const ScanResult.hoomiMatch(
+    String itemId, {
+    String? itemName,
+    String? locationName,
+  }) : this._(
+         type: ScanResultType.hoomiMatch,
+         targetId: itemId,
+         itemName: itemName,
+         locationName: locationName,
+       );
 
-  const ScanResult.barcodeMatch(String itemId, String rawValue)
-    : this._(
-        type: ScanResultType.barcodeMatch,
-        targetId: itemId,
-        rawValue: rawValue,
-      );
+  const ScanResult.barcodeMatch(
+    String itemId,
+    String rawValue, {
+    String? itemName,
+    String? locationName,
+  }) : this._(
+         type: ScanResultType.barcodeMatch,
+         targetId: itemId,
+         rawValue: rawValue,
+         itemName: itemName,
+         locationName: locationName,
+       );
 
   const ScanResult.locationMatch(String locationId)
     : this._(type: ScanResultType.locationMatch, targetId: locationId);
@@ -84,6 +100,11 @@ class ScanResult {
 
   /// Where the item is instead, for [ScanResultType.otherCollection].
   final List<ItemCollectionMatch> matches;
+
+  /// Name and location of the matched item (hoomi/barcode matches), from the
+  /// record the lookup already loaded; shown on the "Found it" card.
+  final String? itemName;
+  final String? locationName;
 
   /// The resolved item ID for [ScanResultType.hoomiMatch] and
   /// [ScanResultType.barcodeMatch]; `null` otherwise.

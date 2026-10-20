@@ -155,6 +155,9 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
         final locationId = uri.pathSegments.first;
         router.go(Routes.locationDetail_(id: locationId));
 
+      case 'scan': // desk scanner's "Scan with your phone" QR code
+        router.go(Routes.scan_);
+
       case 'shared':
         if (uri.pathSegments.isEmpty) {
           printLog('[App] deep link shared: missing token');

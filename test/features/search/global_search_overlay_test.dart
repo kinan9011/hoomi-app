@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/search/data/recent_searches_store.dart';
 import 'package:hoomi_app/features/search/data/search_repository.dart';
 import 'package:hoomi_app/features/search/ui/global_search_overlay.dart';
+import 'package:hoomi_app/features/shell/data/module_nav_tree.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -86,21 +88,23 @@ void main() {
     repo = _FakeSearchRepository();
   });
 
-  List<Override> overrides(Set<String> usableModules) => [
+  List<Override> overrides(Set<String> usableModules, {Set<String>? shell}) => [
     searchRepositoryProvider.overrideWithValue(repo),
     usableModulesProvider.overrideWithValue(usableModules),
+    shellModulesProvider.overrideWithValue(shell ?? usableModules),
     recentSearchesStoreProvider.overrideWithValue(RecentSearchesStore()),
   ];
 
   Future<void> pumpOverlay(
     WidgetTester tester, {
     Set<String> usableModules = _allUsableModules,
+    Set<String>? shell,
     Locale? locale,
     Brightness brightness = Brightness.light,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: overrides(usableModules),
+        overrides: overrides(usableModules, shell: shell),
         child: MaterialApp(
           theme: AppTheme.buildTheme(
             state: AppearanceState(),
@@ -115,6 +119,19 @@ void main() {
     );
     await tester.pump();
   }
+
+  /// A result group card/section by its section id (`item`, `food`, `apps`,
+  /// `screens` …). The chips row repeats the group names, so tests look
+  /// inside the group instead of at bare text.
+  Finder grp(String id) => find.byKey(ValueKey('search-group-$id'));
+
+  Finder inGroup(String id, String text) =>
+      find.descendant(of: grp(id), matching: find.text(text));
+
+  Finder chip(String label) => find.descendant(
+    of: find.byKey(const ValueKey('search-chips')),
+    matching: find.text(label),
+  );
 
   /// Hosts a launcher under a real GoRouter so [GlobalSearchOverlay.show]
   /// and result taps run the production navigation path.
@@ -140,6 +157,10 @@ void main() {
         GoRoute(
           path: '/utilities',
           builder: (_, _) => const Text('utilities home'),
+        ),
+        GoRoute(
+          path: '/maintenance',
+          builder: (_, _) => const Text('maintenance home'),
         ),
         GoRoute(
           path: '/utilities/meters/:id',
@@ -208,19 +229,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(repo.queries, ['lam']);
-    for (final text in [
-      'Items',
-      'Desk lamp',
-      'Office',
-      'Rooms',
-      'Lamp shelf',
-      'Tags',
-      'Lamps',
-      'Pantry',
-      'Lamb chops',
+    for (final (id, header, title) in [
+      ('item', 'Items', 'Desk lamp'),
+      ('location', 'Rooms', 'Lamp shelf'),
+      ('tag', 'Tags', 'Lamps'),
+      ('food', 'Food', 'Lamb chops'),
     ]) {
-      expect(find.text(text), findsOneWidget, reason: text);
+      expect(inGroup(id, header), findsOneWidget, reason: header);
+      expect(inGroup(id, title), findsOneWidget, reason: title);
     }
+    expect(find.text('Office'), findsOneWidget);
   });
 
   testWidgets('SRCH-06: hits of an unusable module are not shown', (
@@ -284,8 +302,8 @@ void main() {
     await tester.enterText(find.byType(TextField), 'maint');
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('Screens'), findsOneWidget);
-    expect(find.text('Maintenance'), findsOneWidget);
+    expect(inGroup('screens', 'Screens'), findsOneWidget);
+    expect(inGroup('screens', 'Maintenance'), findsOneWidget);
   });
 
   testWidgets('SRCH-09: a slow older query never overwrites newer results', (
@@ -307,7 +325,7 @@ void main() {
     expect(find.text('Stale abacus'), findsNothing);
   });
 
-  testWidgets('SRCH-10: non-pantry results carry no "Pantry" header', (
+  testWidgets('SRCH-10: non-food results carry no "Food" header', (
     tester,
   ) async {
     repo.hits = [_hit('wardrobe.item', 'w-1', 'Denim Jacket')];
@@ -316,7 +334,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('Denim Jacket'), findsOneWidget);
-    expect(find.text('Pantry'), findsNothing);
+    expect(grp('food'), findsNothing, reason: 'no Food group');
+    expect(inGroup('wardrobe', 'Food'), findsNothing);
   });
 
   testWidgets('SRCH-11: 320w at 2x text scale lays out without overflow', (
@@ -354,11 +373,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100)); // debounce pending
 
     expect(repo.queries, isEmpty);
-    expect(find.text('No results'), findsNothing);
+    expect(find.textContaining('Nothing found'), findsNothing);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('No results'), findsOneWidget);
+    expect(find.text('Nothing found for “zz”'), findsOneWidget);
   });
 
   testWidgets('SRCH-13: an offline search shows offline + Retry', (
@@ -371,7 +390,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.textContaining("You're offline"), findsOneWidget);
-    expect(find.text('No results'), findsNothing);
+    expect(find.textContaining('Nothing found'), findsNothing);
 
     // Back online: Retry re-runs the search.
     repo
@@ -382,7 +401,7 @@ void main() {
 
     expect(repo.queries, ['lamp', 'lamp']);
     expect(find.textContaining("You're offline"), findsNothing);
-    expect(find.text('Items'), findsOneWidget); // section header
+    expect(inGroup('item', 'Items'), findsOneWidget); // section header
     expect(find.text('Desk lamp'), findsOneWidget);
   });
 
@@ -489,6 +508,382 @@ void main() {
     expect(router.routeInformationProvider.value.uri.path, '/utilities');
   });
 
+  // ---- Wave 06 (glass redesign) -------------------------------------------
+
+  testWidgets('typing 2 chars shows grouped results', (tester) async {
+    repo.hits = [
+      _hit('item', 'i-1', 'Lamp', 'Office'),
+      _hit('location', 'l-1', 'Laundry'),
+    ];
+    await pumpOverlay(tester);
+    expect(find.text('Find anything in your home'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'la');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('Find anything in your home'), findsNothing);
+    for (final id in ['item', 'location']) {
+      expect(grp(id), findsOneWidget, reason: id);
+      expect(
+        find.descendant(
+          of: grp(id),
+          matching: find.byIcon(Icons.chevron_right),
+        ),
+        findsOneWidget,
+        reason: '$id row chevron',
+      );
+    }
+    expect(inGroup('item', 'Items'), findsOneWidget);
+    expect(inGroup('location', 'Rooms'), findsOneWidget);
+    expect(find.text('Office'), findsOneWidget);
+  });
+
+  testWidgets('Apps group matches module description', (tester) async {
+    await pumpOverlay(tester, shell: const {'food', 'maintenance'});
+    await tester.enterText(find.byType(TextField), 'expires');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(grp('apps'), findsOneWidget);
+    expect(inGroup('apps', 'Apps'), findsOneWidget);
+    expect(inGroup('apps', 'Pantry'), findsOneWidget);
+    expect(inGroup('apps', 'Open app'), findsOneWidget);
+    expect(inGroup('apps', 'Maintenance'), findsNothing);
+  });
+
+  testWidgets('Apps group omits modules outside the shell set', (tester) async {
+    await pumpOverlay(tester, shell: const {'maintenance'});
+    await tester.enterText(find.byType(TextField), 'expires');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(grp('apps'), findsNothing);
+  });
+
+  testWidgets('tapping an app closes search and opens its root route', (
+    tester,
+  ) async {
+    final router = await pumpRouted(tester);
+    await tester.enterText(find.byType(TextField), 'meter readings');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(inGroup('apps', 'Utilities'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GlobalSearchOverlay), findsNothing);
+    expect(router.routeInformationProvider.value.uri.path, '/utilities');
+  });
+
+  testWidgets('chip filters to one group', (tester) async {
+    repo.hits = [
+      _hit('item', 'i-1', 'Tape measure'),
+      _hit('tag', 't-1', 'Tape'),
+    ];
+    await pumpOverlay(tester);
+    await tester.enterText(find.byType(TextField), 'tape');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(grp('item'), findsOneWidget);
+    expect(grp('tag'), findsOneWidget);
+
+    await tester.tap(chip('Tags'));
+    await tester.pump();
+    expect(grp('tag'), findsOneWidget);
+    expect(grp('item'), findsNothing);
+
+    await tester.tap(chip('All'));
+    await tester.pump();
+    expect(grp('item'), findsOneWidget);
+    expect(grp('tag'), findsOneWidget);
+
+    // A chip whose group has no hits shows the empty result.
+    await tester.tap(chip('Rooms'));
+    await tester.pump();
+    expect(find.text('Nothing found for “tape”'), findsOneWidget);
+  });
+
+  testWidgets('chips row: spec chips plus one per extra source', (
+    tester,
+  ) async {
+    await pumpOverlay(tester);
+    for (final label in [
+      'All',
+      'Apps',
+      'Items',
+      'Food',
+      'Rooms',
+      'Money',
+      // Sources the repository returns beyond the design's six.
+      'Tags',
+      'Maintenance',
+      'Supplies',
+      'Recipes',
+      'Shopping',
+      'Wardrobe',
+      'Subscriptions',
+      '3D printing',
+      'Utilities',
+      'Screens',
+    ]) {
+      expect(chip(label), findsOneWidget, reason: label);
+    }
+  });
+
+  testWidgets('chips of unusable modules are hidden', (tester) async {
+    await pumpOverlay(tester, usableModules: const {});
+    expect(chip('Items'), findsOneWidget);
+    expect(chip('Rooms'), findsOneWidget);
+    expect(chip('Tags'), findsOneWidget);
+    expect(chip('Food'), findsNothing);
+    expect(chip('Money'), findsNothing);
+    expect(chip('Utilities'), findsNothing);
+  });
+
+  testWidgets('recent chip fills query', (tester) async {
+    await RecentSearchesStore().add('drill');
+    repo.hits = [_hit('item', 'i-1', 'Power drill')];
+    await pumpOverlay(tester);
+    await tester.pump();
+    expect(find.text('Recent'), findsOneWidget);
+
+    await tester.tap(find.text('drill'));
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      'drill',
+    );
+    expect(repo.queries, ['drill']);
+    expect(find.text('Power drill'), findsOneWidget);
+  });
+
+  testWidgets('Clear recent empties the recent chips', (tester) async {
+    await RecentSearchesStore().add('drill');
+    await pumpOverlay(tester);
+    await tester.pump();
+    expect(find.text('drill'), findsOneWidget);
+
+    await tester.tap(find.text('Clear recent'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('drill'), findsNothing);
+    expect(await RecentSearchesStore().load(), isEmpty);
+  });
+
+  testWidgets('no results message', (tester) async {
+    await pumpOverlay(tester);
+    await tester.enterText(find.byType(TextField), 'zzqq');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('Nothing found for “zzqq”'), findsOneWidget);
+    expect(
+      find.text('Check the spelling or try another word.'),
+      findsOneWidget,
+    );
+    expect(find.text('Find anything in your home'), findsNothing);
+  });
+
+  testWidgets('one typed character shows the minimum-length hint', (
+    tester,
+  ) async {
+    await pumpOverlay(tester);
+    await tester.enterText(find.byType(TextField), 'a');
+    await tester.pump();
+
+    expect(find.text('Type at least 2 characters to search'), findsOneWidget);
+    expect(find.textContaining('Nothing found'), findsNothing);
+  });
+
+  testWidgets('field hint and clear button reset to the idle state', (
+    tester,
+  ) async {
+    repo.hits = [_hit('item', 'i-1', 'Desk lamp')];
+    await pumpOverlay(tester);
+    expect(find.text('Search items, food, rooms…'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'lamp');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Desk lamp'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Clear'));
+    await tester.pump();
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      isEmpty,
+    );
+    expect(find.text('Desk lamp'), findsNothing);
+    expect(find.text('Find anything in your home'), findsOneWidget);
+  });
+
+  testWidgets('Cancel closes the overlay on a phone', (tester) async {
+    await pumpRouted(tester);
+    expect(find.text('Esc'), findsNothing);
+
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GlobalSearchOverlay), findsNothing);
+  });
+
+  testWidgets('a Screens row opens its screen', (tester) async {
+    final router = await pumpRouted(tester);
+    await tester.enterText(find.byType(TextField), 'maint');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(inGroup('screens', 'Maintenance'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GlobalSearchOverlay), findsNothing);
+    expect(router.routeInformationProvider.value.uri.path, '/maintenance');
+  });
+
+  testWidgets('desktop shows the Ctrl+K tip in the idle state', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    try {
+      await pumpOverlay(tester);
+      expect(
+        find.text('Tip: press Ctrl+K anywhere to open search'),
+        findsOneWidget,
+      );
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('desktop renders centred panel at 1440', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpOverlay(tester);
+
+    final panel = find.byKey(const ValueKey('search-panel'));
+    expect(panel, findsOneWidget);
+    final rect = tester.getRect(panel);
+    expect(rect.width, 680);
+    expect(rect.height, 600);
+    expect(rect.top, 70);
+    expect(rect.center.dx, closeTo(720, 0.5));
+    expect(find.text('Esc'), findsOneWidget);
+    expect(find.text('Cancel'), findsNothing);
+  });
+
+  testWidgets('desktop: clicking outside the panel or Esc closes', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpRouted(tester);
+    expect(find.byKey(const ValueKey('search-panel')), findsOneWidget);
+
+    // Inside the panel's empty area: stays open.
+    await tester.tapAt(const Offset(720, 500));
+    await tester.pumpAndSettle();
+    expect(find.byType(GlobalSearchOverlay), findsOneWidget);
+
+    await tester.tapAt(const Offset(100, 400));
+    await tester.pumpAndSettle();
+    expect(find.byType(GlobalSearchOverlay), findsNothing);
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Esc'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GlobalSearchOverlay), findsNothing);
+  });
+
+  testWidgets('phone renders a full-screen sheet, no panel', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpOverlay(tester);
+
+    expect(find.byKey(const ValueKey('search-panel')), findsNothing);
+    expect(
+      tester.getSize(find.byKey(const ValueKey('search-sheet'))),
+      const Size(390, 844),
+    );
+    expect(find.text('Cancel'), findsOneWidget);
+  });
+
+  testWidgets('German Food chip matches the scanner wording', (tester) async {
+    await pumpOverlay(tester, locale: const Locale('de'));
+    // Same term as the scanner's Food mode (`scanModeFood`).
+    expect(find.text('Lebensmittel'), findsWidgets);
+    expect(find.text('Essen'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tablet sheet caps its content at 720 px, centred', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(860, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpOverlay(tester);
+
+    expect(find.byKey(const ValueKey('search-panel')), findsNothing);
+    expect(
+      tester.getSize(find.byKey(const ValueKey('search-sheet'))),
+      const Size(860, 1000),
+    );
+    // The field row spans the capped column, not the whole sheet.
+    final field = tester.getRect(find.byType(TextField));
+    expect(field.left, greaterThanOrEqualTo((860 - 720) / 2));
+    expect(field.right, lessThanOrEqualTo(860 - (860 - 720) / 2));
+  });
+
+  testWidgets('desktop panel shrinks on a short window', (tester) async {
+    tester.view.physicalSize = const Size(1200, 500);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    repo.hits = [for (var i = 0; i < 5; i++) _hit('tag', 't-$i', 'Tag $i')];
+    await pumpOverlay(tester);
+    await tester.enterText(find.byType(TextField), 'tag');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(tester.takeException(), isNull);
+    final rect = tester.getRect(find.byKey(const ValueKey('search-panel')));
+    expect(rect.bottom, lessThanOrEqualTo(500));
+  });
+
+  testWidgets('result chevrons mirror in Arabic', (tester) async {
+    repo.hits = [_hit('item', 'i-1', 'مصباح')];
+    await pumpOverlay(tester, locale: const Locale('ar'));
+    await tester.enterText(find.byType(TextField), 'مصباح');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    final icon = tester.widget<Icon>(
+      find.descendant(
+        of: grp('item'),
+        matching: find.byIcon(Icons.chevron_right),
+      ),
+    );
+    expect(icon.icon!.matchTextDirection, isTrue);
+    expect(Directionality.of(tester.element(grp('item'))), TextDirection.rtl);
+    // The field's clear button sits at the end (left in RTL) of the pill.
+    final field = tester.getRect(find.byType(TextField));
+    final clear = tester.getRect(find.byTooltip('مسح'));
+    expect(clear.right, lessThan(field.left));
+  });
+
+  testWidgets('320w at 2x text with the Apps group lays out cleanly', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    repo.hits = [_hit('item', 'i-1', 'Meter reading binder with long name')];
+
+    await pumpOverlay(tester);
+    await tester.enterText(find.byType(TextField), 'meter');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(tester.takeException(), isNull);
+    expect(grp('apps'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'zzqq');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(tester.takeException(), isNull);
+  });
+
   test('SearchHit.fromJson reads parentId; empty or missing is null', () {
     SearchHit parse(Object? parentId) => SearchHit.fromJson({
       'kind': 'maintenance',
@@ -542,7 +937,7 @@ void main() {
     final title = find.textContaining('قابل للتعديل', findRichText: true);
     expect(title, findsOneWidget);
     expect(tester.getSize(title).width, greaterThan(100));
-    expect(find.text('العناصر'), findsOneWidget); // "Items" header
+    expect(inGroup('item', 'العناصر'), findsOneWidget); // "Items" header
   });
 
   group('SearchRepository', () {

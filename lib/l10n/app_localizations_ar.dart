@@ -7221,6 +7221,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifScreenTitle => 'الإشعارات';
 
   @override
+  String notifNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count جديد',
+      many: '$count جديدًا',
+      few: '$count جديدة',
+      two: '2 جديدان',
+      one: '1 جديد',
+      zero: 'لا جديد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifNothingToOpen => 'لا يوجد ما يمكن فتحه لهذا الإشعار';
+
+  @override
+  String get notifPrefOtherGroup => 'أخرى';
+
+  @override
   String get nullFieldPlaceholder => '—';
 
   @override
@@ -28576,6 +28597,97 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر تبديل المجموعة. حاول مرة أخرى.';
 
   @override
+  String get scanModeThings => 'الأشياء';
+
+  @override
+  String get scanModeFood => 'الطعام';
+
+  @override
+  String get scanLight => 'الضوء';
+
+  @override
+  String get scanHintThings => 'وجّه الكاميرا نحو ملصق Hoomi أو رمز شريطي';
+
+  @override
+  String get scanHintFood => 'وجّه الكاميرا نحو الرمز الشريطي على العبوة';
+
+  @override
+  String get scanHintAuto => 'يتم المسح تلقائيًا، لا حاجة لأي زر.';
+
+  @override
+  String get scanTypeInstead => 'اكتب الرمز بدلًا من ذلك';
+
+  @override
+  String get scanTypeTitle => 'اكتب الرمز';
+
+  @override
+  String get scanTypeBody =>
+      'الأرقام الموجودة أسفل الرمز الشريطي، أو الرمز المكتوب على ملصق Hoomi.';
+
+  @override
+  String get scanTypePlaceholder => 'مثال: 4006381333931';
+
+  @override
+  String get scanBackToCamera => 'العودة إلى الكاميرا';
+
+  @override
+  String get scanFoundIt => 'تم العثور عليه';
+
+  @override
+  String get scanOpen => 'فتح';
+
+  @override
+  String get scanProductRecognised => 'تم التعرّف على المنتج';
+
+  @override
+  String get scanProductUnknownTitle => 'لم يتم التعرّف على المنتج';
+
+  @override
+  String get scanAddToPantry => 'إضافة إلى المؤن';
+
+  @override
+  String get scanNewCode => 'رمز جديد';
+
+  @override
+  String get scanNotInHomeTitle => 'هذا غير موجود في منزلك بعد';
+
+  @override
+  String scanNotInHomeBody(String code) {
+    return 'الرمز $code. أضفه الآن وسيتم العثور عليه في المرة القادمة.';
+  }
+
+  @override
+  String get scanTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get scanAddAsNew => 'إضافة كعنصر جديد';
+
+  @override
+  String scanCodeLabel(String code) {
+    return 'الرمز $code';
+  }
+
+  @override
+  String get scanDeskTitle => 'امسح رمزًا أو ابحث عنه';
+
+  @override
+  String get scanDeskSubtitle =>
+      'تعمل الكاميرا بشكل أفضل على هاتفك. على الكمبيوتر، اكتب الرمز.';
+
+  @override
+  String get scanPhoneTitle => 'امسح باستخدام هاتفك';
+
+  @override
+  String get scanPhoneBody =>
+      'وجّه كاميرا هاتفك نحو هذا الرمز لفتح الماسح عليه.';
+
+  @override
+  String get scanPhoneQrSemantic => 'رمز QR يفتح ماسح Hoomi';
+
+  @override
+  String get scanUseThisCamera => 'استخدم كاميرا هذا الكمبيوتر';
+
+  @override
   String get utilitiesContractOverlapError =>
       'تتداخل هذه التواريخ مع عقد آخر لهذا العداد. غيّر التواريخ أو أنهِ العقد الآخر أولاً.';
 
@@ -29537,4 +29649,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeTodayTitle => 'اليوم';
+
+  @override
+  String get searchFieldHint => 'ابحث في العناصر والطعام والغرف…';
+
+  @override
+  String get searchChipApps => 'التطبيقات';
+
+  @override
+  String get searchChipFood => 'الطعام';
+
+  @override
+  String get searchOpenApp => 'فتح التطبيق';
+
+  @override
+  String get searchIdleTitle => 'ابحث عن أي شيء في منزلك';
+
+  @override
+  String get searchIdleBody => 'اكتب اسماً أو غرفة أو تطبيقاً.';
+
+  @override
+  String searchNothingFound(String query) {
+    return 'لا توجد نتائج لـ “$query”';
+  }
+
+  @override
+  String get searchNothingFoundBody => 'تحقق من الإملاء أو جرّب كلمة أخرى.';
+
+  @override
+  String get searchEsc => 'Esc';
 }
