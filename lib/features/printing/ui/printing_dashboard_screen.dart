@@ -16,6 +16,7 @@ import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/printing_analytics_controller.dart';
 import '../data/printing_dashboard_config_controller.dart';
 import '../data/printing_printers_controller.dart';
@@ -400,6 +401,14 @@ class _PrintingDashboardScreenState
           autofocus: true,
           child: Scaffold(
             backgroundColor: Colors.transparent,
+            // One bar: the screen's own (the manifest turns the shell's off
+            // here), swapped for the selection bar while selecting.
+            appBar: _selecting
+                ? _buildSelectionBar(l10n)
+                : shellTopBar(
+                    context,
+                    title: HoomiModule.printing.shortLabel(l10n),
+                  ),
             floatingActionButton: _selecting
                 ? null
                 : HFab(
@@ -430,10 +439,10 @@ class _PrintingDashboardScreenState
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
-                        // The shell draws the normal bar at this root; this
-                        // bar only appears while selecting so bulk actions
-                        // stay reachable.
-                        if (_selecting) _buildSelectionBar(l10n),
+                        if (_bulkBusy)
+                          const SliverToBoxAdapter(
+                            child: LinearProgressIndicator(minHeight: 3),
+                          ),
                         SliverPadding(
                           padding: EdgeInsetsDirectional.fromSTEB(
                             side,
@@ -587,9 +596,12 @@ class _PrintingDashboardScreenState
   }
 
   Widget _buildInitialStateScaffold({required Widget child}) {
-    // Shell chrome owns the app bar (menu + title), as in the loaded state.
     return Scaffold(
       backgroundColor: Colors.transparent,
+      appBar: shellTopBar(
+        context,
+        title: HoomiModule.printing.shortLabel(AppLocalizations.of(context)!),
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -604,34 +616,14 @@ class _PrintingDashboardScreenState
     );
   }
 
-  SliverAppBar _buildSelectionBar(AppLocalizations l10n) {
-    return SliverAppBar(
-      pinned: true,
-      // Opaque (canvas = app background): the scaffold is transparent and
-      // the cards scroll under this pinned bar.
-      backgroundColor: Theme.of(context).canvasColor,
-      automaticallyImplyLeading: false,
-      leading: Center(
-        child: HIconButton(
-          icon: Icons.close_rounded,
-          label: l10n.printingBulkDeleteCancel,
-          onPressed: _bulkBusy ? null : _exitSelection,
-        ),
-      ),
+  PreferredSizeWidget _buildSelectionBar(AppLocalizations l10n) {
+    return GlassTopBar(
+      leading: TopBarLeading.close,
+      onLeading: _bulkBusy ? () {} : _exitSelection,
       title: Semantics(
         label: l10n.printingSelectionModeSemantics(_selectedIds.length),
-        child: Text(
-          l10n.printingSelectedCount(_selectedIds.length),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
+        child: Text(l10n.printingSelectedCount(_selectedIds.length)),
       ),
-      bottom: _bulkBusy
-          ? const PreferredSize(
-              preferredSize: Size.fromHeight(3),
-              child: LinearProgressIndicator(minHeight: 3),
-            )
-          : null,
       actions: [
         HIconButton(
           key: const ValueKey('bulkActionsBtn'),
@@ -641,7 +633,6 @@ class _PrintingDashboardScreenState
               ? null
               : _showBulkActionsSheet,
         ),
-        const SizedBox(width: 12),
       ],
     );
   }

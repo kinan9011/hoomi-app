@@ -192,6 +192,10 @@ class HoomiGlass extends ThemeExtension<HoomiGlass> {
   /// Bars, icon buttons, search pills. No radius — callers add their shape.
   BoxDecoration get bar => _glassOf(math.max(opacity, 0.72), null);
 
+  /// Top and bottom bars: the user's own cover, so content scrolling under
+  /// them shows through the blur. No radius — callers add their shape.
+  BoxDecoration get chrome => _glassOf(opacity, null);
+
   /// Sheets, dialogs, drawer. No radius — callers add their shape.
   BoxDecoration get sheet => _glassOf(math.max(opacity, 0.84), null);
 

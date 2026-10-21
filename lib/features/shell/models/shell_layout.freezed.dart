@@ -26,6 +26,11 @@ mixin _$HomeBlock {
   @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   HomeBlockSize? get size => throw _privateConstructorUsedError;
 
+  /// Widget span the user dragged it to, in grid cells; null = [size]'s
+  /// default (2 or 4 columns, the widget's own rows).
+  int? get cols => throw _privateConstructorUsedError;
+  int? get rows => throw _privateConstructorUsedError;
+
   /// Serializes this HomeBlock to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -46,6 +51,8 @@ abstract class $HomeBlockCopyWith<$Res> {
     HomeBlockKind kind,
     @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
     HomeBlockSize? size,
+    int? cols,
+    int? rows,
   });
 }
 
@@ -63,7 +70,13 @@ class _$HomeBlockCopyWithImpl<$Res, $Val extends HomeBlock>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null, Object? kind = null, Object? size = freezed}) {
+  $Res call({
+    Object? id = null,
+    Object? kind = null,
+    Object? size = freezed,
+    Object? cols = freezed,
+    Object? rows = freezed,
+  }) {
     return _then(
       _value.copyWith(
             id: null == id
@@ -78,6 +91,14 @@ class _$HomeBlockCopyWithImpl<$Res, $Val extends HomeBlock>
                 ? _value.size
                 : size // ignore: cast_nullable_to_non_nullable
                       as HomeBlockSize?,
+            cols: freezed == cols
+                ? _value.cols
+                : cols // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            rows: freezed == rows
+                ? _value.rows
+                : rows // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -98,6 +119,8 @@ abstract class _$$HomeBlockImplCopyWith<$Res>
     HomeBlockKind kind,
     @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
     HomeBlockSize? size,
+    int? cols,
+    int? rows,
   });
 }
 
@@ -114,7 +137,13 @@ class __$$HomeBlockImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null, Object? kind = null, Object? size = freezed}) {
+  $Res call({
+    Object? id = null,
+    Object? kind = null,
+    Object? size = freezed,
+    Object? cols = freezed,
+    Object? rows = freezed,
+  }) {
     return _then(
       _$HomeBlockImpl(
         id: null == id
@@ -129,6 +158,14 @@ class __$$HomeBlockImplCopyWithImpl<$Res>
             ? _value.size
             : size // ignore: cast_nullable_to_non_nullable
                   as HomeBlockSize?,
+        cols: freezed == cols
+            ? _value.cols
+            : cols // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        rows: freezed == rows
+            ? _value.rows
+            : rows // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -141,6 +178,8 @@ class _$HomeBlockImpl extends _HomeBlock {
     required this.id,
     required this.kind,
     @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.size,
+    this.cols,
+    this.rows,
   }) : super._();
 
   factory _$HomeBlockImpl.fromJson(Map<String, dynamic> json) =>
@@ -154,9 +193,16 @@ class _$HomeBlockImpl extends _HomeBlock {
   @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   final HomeBlockSize? size;
 
+  /// Widget span the user dragged it to, in grid cells; null = [size]'s
+  /// default (2 or 4 columns, the widget's own rows).
+  @override
+  final int? cols;
+  @override
+  final int? rows;
+
   @override
   String toString() {
-    return 'HomeBlock(id: $id, kind: $kind, size: $size)';
+    return 'HomeBlock(id: $id, kind: $kind, size: $size, cols: $cols, rows: $rows)';
   }
 
   @override
@@ -166,12 +212,14 @@ class _$HomeBlockImpl extends _HomeBlock {
             other is _$HomeBlockImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.kind, kind) || other.kind == kind) &&
-            (identical(other.size, size) || other.size == size));
+            (identical(other.size, size) || other.size == size) &&
+            (identical(other.cols, cols) || other.cols == cols) &&
+            (identical(other.rows, rows) || other.rows == rows));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, kind, size);
+  int get hashCode => Object.hash(runtimeType, id, kind, size, cols, rows);
 
   /// Create a copy of HomeBlock
   /// with the given fields replaced by the non-null parameter values.
@@ -193,6 +241,8 @@ abstract class _HomeBlock extends HomeBlock {
     required final HomeBlockKind kind,
     @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
     final HomeBlockSize? size,
+    final int? cols,
+    final int? rows,
   }) = _$HomeBlockImpl;
   const _HomeBlock._() : super._();
 
@@ -206,6 +256,13 @@ abstract class _HomeBlock extends HomeBlock {
   @override
   @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   HomeBlockSize? get size;
+
+  /// Widget span the user dragged it to, in grid cells; null = [size]'s
+  /// default (2 or 4 columns, the widget's own rows).
+  @override
+  int? get cols;
+  @override
+  int? get rows;
 
   /// Create a copy of HomeBlock
   /// with the given fields replaced by the non-null parameter values.

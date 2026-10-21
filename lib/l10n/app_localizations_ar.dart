@@ -27008,6 +27008,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shellOpenMenu => 'فتح القائمة';
 
   @override
+  String get shellCollapseMenu => 'طي القائمة';
+
+  @override
+  String get shellExpandMenu => 'توسيع القائمة';
+
+  @override
   String get shellSearchAnything => 'ابحث عن أي شيء';
 
   @override

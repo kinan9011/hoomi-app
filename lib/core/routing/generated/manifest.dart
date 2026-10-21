@@ -1411,7 +1411,7 @@ final routeManifest = <RouteSpec>[
     module: 'threeDPrinting',
     screenFactory: (c, s) => screenFactories['printingRoot']!(c, s),
     showInDrawer: true,
-    showDrawer: true,
+    showDrawer: false,
     showBackButton: false,
     primary: true,
     premium: true,

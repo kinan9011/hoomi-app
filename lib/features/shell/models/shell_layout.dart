@@ -28,6 +28,11 @@ class HomeBlock with _$HomeBlock {
     required HomeBlockKind kind,
     @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
     HomeBlockSize? size,
+
+    /// Widget span the user dragged it to, in grid cells; null = [size]'s
+    /// default (2 or 4 columns, the widget's own rows).
+    int? cols,
+    int? rows,
   }) = _HomeBlock;
 
   factory HomeBlock.icon(String id) =>

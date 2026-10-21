@@ -172,5 +172,14 @@ void main() {
       'dress_code': 'black_tie',
     });
     expect(summary.dressCode, 'black_tie');
+    expect(summary.coverUrl, isNull);
+  });
+
+  test('summary reads the derived cover_url', () {
+    final summary = WardrobeLookSummary.fromRawRow(const {
+      'id': 'look-9',
+      'cover_url': '/api/v1/items/item-1/attachments/att-1',
+    });
+    expect(summary.coverUrl, '/api/v1/items/item-1/attachments/att-1');
   });
 }

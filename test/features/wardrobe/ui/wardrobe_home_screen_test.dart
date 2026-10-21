@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_dashboard_controller.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_item_covers_provider.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_items_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_looks_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_mutation_status.dart';
@@ -237,6 +238,7 @@ void main() {
             (ref) => _ScreenLooksController(),
           ),
           wardrobeHomeTodayProvider.overrideWith((ref) async => _todayResponse),
+          wardrobeItemCoversProvider.overrideWith((ref) async => const {}),
           wardrobeCapabilitiesProvider.overrideWithValue(capabilities),
           wardrobeItemsRepositoryProvider.overrideWithValue(
             _FakeWardrobeItemsRepository(onRebuildStats: onRebuildStats),

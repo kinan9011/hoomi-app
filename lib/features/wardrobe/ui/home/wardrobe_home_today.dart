@@ -20,6 +20,7 @@ import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../settings/controllers/active_group_notifier.dart';
 import '../../controllers/wardrobe_dashboard_controller.dart';
+import '../../controllers/wardrobe_item_covers_provider.dart';
 import '../../controllers/wardrobe_items_controller.dart';
 import '../../controllers/wardrobe_ws_reload.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
@@ -152,6 +153,9 @@ class _WardrobeTodayOutfitSectionState
       for (final item in ref.watch(wardrobeItemsControllerProvider).items)
         item.id: item,
     };
+    final covers =
+        ref.watch(wardrobeItemCoversProvider).valueOrNull ??
+        const <String, String>{};
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -179,6 +183,7 @@ class _WardrobeTodayOutfitSectionState
                           ? _OutfitTile(
                               item: outfit[i],
                               source: itemsById[outfit[i].itemId],
+                              coverUrl: covers[outfit[i].itemId],
                               onTap: () => pushFromWardrobeHome(
                                 context,
                                 ref,
@@ -217,10 +222,16 @@ class _WardrobeTodayOutfitSectionState
 }
 
 class _OutfitTile extends StatelessWidget {
-  const _OutfitTile({required this.item, this.source, required this.onTap});
+  const _OutfitTile({
+    required this.item,
+    this.source,
+    this.coverUrl,
+    required this.onTap,
+  });
 
   final WardrobeTodayItem item;
   final WardrobeItem? source;
+  final String? coverUrl;
   final VoidCallback onTap;
 
   @override
@@ -234,10 +245,14 @@ class _OutfitTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            WardrobeSwatch(
-              color: source?.attributes.primaryColor,
-              wardrobeType: source?.attributes.wardrobeType,
+            WardrobeCoverImage(
+              coverUrl: coverUrl,
               height: 96,
+              fallback: WardrobeSwatch(
+                color: source?.attributes.primaryColor,
+                wardrobeType: source?.attributes.wardrobeType,
+                height: 96,
+              ),
             ),
             const SizedBox(height: 6),
             Text(

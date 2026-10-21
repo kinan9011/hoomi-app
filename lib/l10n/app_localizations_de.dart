@@ -27134,6 +27134,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shellOpenMenu => 'Menü öffnen';
 
   @override
+  String get shellCollapseMenu => 'Menü einklappen';
+
+  @override
+  String get shellExpandMenu => 'Menü ausklappen';
+
+  @override
   String get shellSearchAnything => 'Alles durchsuchen';
 
   @override

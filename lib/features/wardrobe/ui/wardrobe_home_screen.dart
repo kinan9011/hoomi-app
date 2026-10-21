@@ -26,6 +26,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
 import '../../shell/widgets/glass_top_bar.dart';
 import '../controllers/wardrobe_dashboard_controller.dart';
+import '../controllers/wardrobe_item_covers_provider.dart';
 import '../controllers/wardrobe_items_controller.dart';
 import '../controllers/wardrobe_looks_controller.dart';
 import '../controllers/wardrobe_mutation_status.dart';
@@ -152,6 +153,9 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
       ref.read(wardrobeLooksControllerProvider.notifier).refresh(),
       ref
           .refresh(wardrobeHomeTodayProvider.future)
+          .then<void>((_) {}, onError: (_) {}),
+      ref
+          .refresh(wardrobeItemCoversProvider.future)
           .then<void>((_) {}, onError: (_) {}),
       ref
           .refresh(wardrobeUnknownLocationCountProvider.future)
@@ -856,6 +860,9 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
               const <WardrobeTodayItem>[])
         item.itemId: item.timesWorn,
     };
+    final covers =
+        ref.watch(wardrobeItemCoversProvider).valueOrNull ??
+        const <String, String>{};
 
     return [
       _cardsSliver(
@@ -869,6 +876,7 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
           canManage,
           grid: grid,
           timesWorn: timesWorn[visible[index].id],
+          coverUrl: covers[visible[index].id],
         ),
       ),
     ];
@@ -941,6 +949,9 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
 
     final loadMoreFailed =
         itemsState.searchError != null && !itemsState.isSearchingMore;
+    final covers =
+        ref.watch(wardrobeItemCoversProvider).valueOrNull ??
+        const <String, String>{};
 
     return [
       _cardsSliver(
@@ -956,6 +967,7 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
             wardrobeType: hit.wardrobeType,
             category: hit.category,
             primaryColor: hit.primaryColor,
+            coverUrl: covers[hit.itemId],
           );
           void open() => pushFromWardrobeHome(
             context,
@@ -1006,6 +1018,7 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
     bool canManage, {
     bool grid = false,
     int? timesWorn,
+    String? coverUrl,
   }) {
     final data = WardrobeItemCardData(
       id: item.id,
@@ -1013,6 +1026,7 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
       wardrobeType: item.attributes.wardrobeType,
       category: item.attributes.category,
       primaryColor: item.attributes.primaryColor,
+      coverUrl: coverUrl,
     );
     final isBusy = _pendingDeletes.contains(item.id);
     final selected = _selectedIds.contains(item.id);

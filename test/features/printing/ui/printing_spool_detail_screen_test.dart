@@ -151,6 +151,9 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    // The list scrolls under the glass top bar; centre the menu so the tap
+    // reaches it, not the bar.
+    await Scrollable.ensureVisible(tester.element(jobMenu), alignment: 0.5);
     await tester.pumpAndSettle();
     await tester.tap(jobMenu);
     await tester.pumpAndSettle();

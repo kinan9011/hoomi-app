@@ -105,6 +105,21 @@ void main() {
       expect(homeGridRowCount(cells), 6);
     });
 
+    test('a resized widget keeps its own span, columns clamped', () {
+      final cells = packHomeGrid(
+        [
+          HomeBlock.widget('w').copyWith(cols: 3, rows: 4),
+          HomeBlock.icon('i'),
+          HomeBlock.widget('big').copyWith(cols: 8, rows: 1),
+        ],
+        4,
+        rowsOf: (_) => 3,
+      );
+      expect(cells[0], const HomeCell(col: 0, row: 0, colSpan: 3, rowSpan: 4));
+      expect(cells[1], const HomeCell(col: 3, row: 0, colSpan: 1, rowSpan: 1));
+      expect(cells[2], const HomeCell(col: 0, row: 4, colSpan: 4, rowSpan: 1));
+    });
+
     test('empty list packs to no cells and zero rows', () {
       final cells = packHomeGrid(const [], 4);
       expect(cells, isEmpty);

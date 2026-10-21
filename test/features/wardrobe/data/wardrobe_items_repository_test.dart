@@ -520,6 +520,43 @@ void main() {
       },
     );
 
+    test(
+      'fetchCoverUrls maps item ids to cover_url from an unfiltered search',
+      () async {
+        adapter.responseData = {
+          'hits': [
+            {
+              'item_id': 'item-1',
+              'name': 'Blazer',
+              'cover_url': '/api/v1/items/item-1/attachments/att-1',
+            },
+            {'item_id': 'item-2', 'name': 'No photo'},
+          ],
+        };
+
+        final covers = await repository.fetchCoverUrls();
+
+        expect(adapter.lastRequest?.method, 'POST');
+        expect(adapter.lastRequest?.path, '/api/v1/wardrobe/search');
+        expect(adapter.lastRequest?.body, {'limit': 200});
+        expect(covers, {'item-1': '/api/v1/items/item-1/attachments/att-1'});
+      },
+    );
+
+    test('fetchCoverUrls follows next_cursor up to maxPages', () async {
+      adapter.responseData = {
+        'hits': [
+          {'item_id': 'item-1', 'name': 'Blazer', 'cover_url': '/c/1'},
+        ],
+        'next_cursor': 'page-2',
+      };
+
+      final covers = await repository.fetchCoverUrls(maxPages: 2);
+
+      expect(adapter.lastRequest?.body, {'limit': 200, 'cursor': 'page-2'});
+      expect(covers, {'item-1': '/c/1'});
+    });
+
     test('fetchSavedViews decodes a bare array', () async {
       adapter.responseData = [
         {

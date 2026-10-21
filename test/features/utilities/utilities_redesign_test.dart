@@ -19,6 +19,7 @@ import 'package:hoomi_app/features/utilities/ui/utilities_meter_detail_screen.da
 import 'package:hoomi_app/features/utilities/ui/utilities_reading_history_screen.dart';
 import 'package:hoomi_app/features/utilities/ui/widgets/utilities_reading_form_sheet.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import '../../helpers/glass_scroll.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -243,7 +244,7 @@ Future<void> _pump(WidgetTester tester, Widget app, {Size? size}) async {
 }
 
 Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
-  await tester.ensureVisible(finder);
+  await tester.ensureCentered(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
   await tester.pumpAndSettle();

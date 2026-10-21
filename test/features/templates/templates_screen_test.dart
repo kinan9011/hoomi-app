@@ -18,6 +18,7 @@ import 'package:hoomi_app/features/templates/ui/templates_screen.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/screen_matrix.dart';
+import '../../helpers/glass_scroll.dart';
 
 class _MockTemplatesRepository extends Mock implements TemplatesRepository {}
 
@@ -99,7 +100,7 @@ List<Override> _overrides(
 Future<void> _tapInSheet(WidgetTester tester, Finder finder) async {
   FocusManager.instance.primaryFocus?.unfocus();
   await tester.pumpAndSettle();
-  await tester.ensureVisible(finder);
+  await tester.ensureCentered(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
 }
@@ -331,7 +332,7 @@ void main() {
       );
       // Locale-independent: the hero's Create item button.
       final createItem = find.widgetWithIcon(HButton, Icons.add_box_outlined);
-      await tester.ensureVisible(createItem);
+      await tester.ensureCentered(createItem);
       await tester.pumpAndSettle();
       await tester.tap(createItem);
       await tester.pumpAndSettle();

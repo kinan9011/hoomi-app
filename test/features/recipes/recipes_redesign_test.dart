@@ -25,6 +25,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/screen_matrix.dart';
 import 'recipe_detail_fixtures.dart';
+import '../../helpers/glass_scroll.dart';
 
 class _MockShoppingRepository extends Mock implements ShoppingRepository {}
 
@@ -400,7 +401,7 @@ void main() {
       expect(find.text('2 kg'), findsOneWidget);
       expect(find.text('handful'), findsOneWidget);
 
-      await tester.ensureVisible(
+      await tester.ensureCentered(
         find.byTooltip(l10n.recipeDetailServingsIncrease),
       );
       await tester.pump();

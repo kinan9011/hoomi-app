@@ -8946,6 +8946,8 @@
   "todayBlockTitle": "Heute-Liste",
   "todayBlockDesc": "Dinge, die deine Aufmerksamkeit brauchen",
   "shellOpenMenu": "Menü öffnen",
+  "shellCollapseMenu": "Menü einklappen",
+  "shellExpandMenu": "Menü ausklappen",
   "shellSearchAnything": "Alles durchsuchen",
   "shellAdd": "Hinzufügen",
   "shellAddSomething": "Etwas hinzufügen",

@@ -70,8 +70,7 @@ class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
               child: title!,
             ),
           );
-    return Material(
-      type: MaterialType.transparency,
+    return _GlassBarSurface(
       child: desk
           // The desktop bar also holds the 280 px search pill, bell and Add:
           // at 2x text with long labels (German) they squeeze the pill's
@@ -190,6 +189,26 @@ class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
   );
 }
 
+/// Top bar glass: the translucent bar fill with a bottom hairline, blurred,
+/// so content scrolling under the bar ([GlassScreen]) shows through.
+class _GlassBarSurface extends StatelessWidget {
+  const _GlassBarSurface({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return GlassSurface(
+      decoration: g.chrome.copyWith(
+        border: Border(bottom: BorderSide(color: g.rim)),
+      ),
+      blur: g.barBlur,
+      child: Material(type: MaterialType.transparency, child: child),
+    );
+  }
+}
+
 /// The nearest ancestor [Scaffold] that has a drawer, or null.
 ScaffoldState? _drawerScaffold(BuildContext context) {
   var scaffold = Scaffold.maybeOf(context);
@@ -290,8 +309,7 @@ class GlassFormTopBar extends StatelessWidget implements PreferredSizeWidget {
     final l10n = AppLocalizations.of(context)!;
     final mq = MediaQuery.of(context);
     final desk = context.isExpanded;
-    return Material(
-      type: MaterialType.transparency,
+    return _GlassBarSurface(
       child: Padding(
         padding: EdgeInsetsDirectional.fromSTEB(
           desk ? 32 : 16,

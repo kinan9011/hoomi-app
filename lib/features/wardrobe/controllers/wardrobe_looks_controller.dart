@@ -31,6 +31,7 @@ class WardrobeLookSummary {
     this.occasion,
     this.season,
     this.dressCode,
+    this.coverUrl,
   });
 
   factory WardrobeLookSummary.fromRawRow(WardrobeRawRow row) {
@@ -48,6 +49,7 @@ class WardrobeLookSummary {
       occasion: readString(['occasion', 'Occasion']),
       season: readString(['season', 'Season']),
       dressCode: readString(['dress_code', 'DressCode']),
+      coverUrl: readString(['cover_url']),
     );
   }
 
@@ -56,6 +58,10 @@ class WardrobeLookSummary {
   final String? occasion;
   final String? season;
   final String? dressCode;
+
+  /// Relative cover photo path: the look's stored cover, else the first
+  /// piece (by position) with a photo; null when no piece has one.
+  final String? coverUrl;
 }
 
 enum WardrobeLooksListStatus { initial, loading, loaded, empty, failure }

@@ -309,11 +309,10 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
           drawer: GlassDrawer(currentRoute: currentRoute),
           drawerEnableOpenDragGesture: atBranchRoot,
           body: content,
-          // ponytail: the bar takes its own space instead of floating over
-          // the body (`extendBody`), so screens not yet rebuilt on
-          // GlassScreen keep their last rows and FABs clear of it. Flip to
-          // extendBody once every branch root uses GlassScreen (not yet as
-          // of Wave 12, ruling R5).
+          // The bar floats over the body so content shows through its
+          // glass; the body's bottom padding grows by the bar's height, which
+          // lists and FABs already respect.
+          extendBody: true,
           bottomNavigationBar:
               atBranchRoot && !_noBarRoutes.contains(currentRoute)
               ? GlassBottomBar(currentRoute: currentRoute)
@@ -339,7 +338,11 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
           body: _withSidebar(
             DeskSidebar(
               currentRoute: currentRoute,
+              collapsed: ref.watch(sidebarCollapsedProvider),
               showActions: topBar == null,
+              onToggleCollapsed: ref
+                  .read(sidebarCollapsedProvider.notifier)
+                  .toggle,
             ),
             main(),
           ),

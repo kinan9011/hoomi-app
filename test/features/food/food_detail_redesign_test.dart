@@ -28,6 +28,7 @@ import 'package:hoomi_app/features/shopping/ui/widgets/add_to_shopping_list_shee
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import 'food_edit_fixtures.dart';
+import '../../helpers/glass_scroll.dart';
 
 String _location(GoRouter router) =>
     router.routerDelegate.currentConfiguration.last.matchedLocation;
@@ -135,7 +136,7 @@ Finder _semantics(String label) => find.byWidgetPredicate(
 );
 
 Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
-  await tester.scrollUntilVisible(
+  await tester.scrollUntilCentered(
     finder,
     200,
     scrollable: find.byType(Scrollable).first,

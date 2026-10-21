@@ -3,17 +3,21 @@
 // backend search results (card-ready hits — see search.md; this widget
 // never triggers a per-row detail fetch).
 //
-// Glass redesign (Wave 10): the list row is a glass card with a colour
-// swatch thumb; the grid tile is the design's clothing tile
-// (`hoomi-screens3.jsx:240`) — a swatch gradient from the item's primary
-// colour, name and "Worn N×". The list API has no cover photo, so tiles
-// never fetch photos per item (500-item wardrobes stay one request).
+// Glass redesign (Wave 10): the list row is a glass card with a thumb; the
+// grid tile is the design's clothing tile (`hoomi-screens3.jsx:240`) — name
+// and "Worn N×" under the item's cover photo, or a swatch gradient from its
+// primary colour when it has none. GET /items has no cover photo: callers
+// pass [WardrobeItemCardData.coverUrl] from `wardrobeItemCoversProvider`
+// (one batched search), so tiles never fetch photos per item.
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../../core/api/server_config_provider.dart';
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_glass.dart';
 import '../../../../../core/widgets/glass/glass.dart';
+import '../../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../wardrobe_item_format.dart';
 
@@ -28,6 +32,7 @@ class WardrobeItemCardData {
     this.category,
     this.primaryColor,
     this.highlight,
+    this.coverUrl,
   });
 
   final String id;
@@ -36,6 +41,9 @@ class WardrobeItemCardData {
   final String? category;
   final String? primaryColor;
   final String? highlight;
+
+  /// Cover photo path (`cover_url`); null shows the colour swatch.
+  final String? coverUrl;
 }
 
 /// Wardrobe module hue (`HoomiModule.wardrobe`), used for colourless items.
@@ -114,6 +122,57 @@ class WardrobeSwatch extends StatelessWidget {
   }
 }
 
+/// A cover photo (item or look) clipped like the swatches, or [fallback]
+/// when there is no photo or it fails to load. [coverUrl] is the server's
+/// relative `cover_url` path (or an absolute URL); the image goes through
+/// [HoomiNetworkImage], which adds the auth token.
+class WardrobeCoverImage extends ConsumerWidget {
+  const WardrobeCoverImage({
+    super.key,
+    required this.coverUrl,
+    required this.fallback,
+    required this.height,
+    this.width,
+    this.radius,
+    this.thumbWidth = 300,
+  });
+
+  final String? coverUrl;
+  final Widget fallback;
+  final double height;
+
+  /// Null fills the available width.
+  final double? width;
+
+  /// Defaults to the swatch radius (glass radius − 8, at least 6).
+  final double? radius;
+  final int thumbWidth;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final path = coverUrl;
+    if (path == null || path.isEmpty) return fallback;
+    final url = path.startsWith('http')
+        ? path
+        : '${ref.watch(currentBaseUrlProvider)}$path';
+    final g = context.glass;
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(
+          radius ?? (g.radius - 8).clamp(6, 40).toDouble(),
+        ),
+        child: HoomiNetworkImage(
+          url: url,
+          width: width ?? double.infinity,
+          height: height,
+          thumbWidth: thumbWidth,
+          errorWidget: fallback,
+        ),
+      ),
+    );
+  }
+}
+
 /// Accent ring drawn over a selected card in bulk-selection mode.
 Widget _selectable(BuildContext context, bool selected, Widget child) {
   if (!selected) return child;
@@ -183,11 +242,17 @@ class WardrobeItemCard extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.only(end: 10),
                 child: _selectionMark(context, selected),
               ),
-            WardrobeSwatch(
-              color: data.primaryColor,
-              wardrobeType: data.wardrobeType,
+            WardrobeCoverImage(
+              coverUrl: data.coverUrl,
               width: 50,
               height: 50,
+              thumbWidth: 150,
+              fallback: WardrobeSwatch(
+                color: data.primaryColor,
+                wardrobeType: data.wardrobeType,
+                width: 50,
+                height: 50,
+              ),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -284,9 +349,13 @@ class WardrobeItemGridCard extends StatelessWidget {
           children: [
             Stack(
               children: [
-                WardrobeSwatch(
-                  color: data.primaryColor,
-                  wardrobeType: data.wardrobeType,
+                WardrobeCoverImage(
+                  coverUrl: data.coverUrl,
+                  height: 84,
+                  fallback: WardrobeSwatch(
+                    color: data.primaryColor,
+                    wardrobeType: data.wardrobeType,
+                  ),
                 ),
                 if (selectionMode)
                   PositionedDirectional(

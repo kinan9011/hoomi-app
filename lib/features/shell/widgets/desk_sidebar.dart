@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../core/api/server_config_provider.dart';
+import '../../../core/env.dart';
 
 import '../../../core/routing/adaptive_shell.dart' show openModuleRoute;
 import '../../../core/routing/app_router.dart';
@@ -22,16 +26,21 @@ import 'sidebar_editor_sheet.dart';
 ///
 /// [collapsed] is the 76 px medium-width rail (D7): icons with tooltips and
 /// a menu button that opens the full drawer, where module sub-pages live.
+/// Wide windows fold to the same rail by choice ([onToggleCollapsed]).
 class DeskSidebar extends ConsumerWidget {
   const DeskSidebar({
     super.key,
     required this.currentRoute,
     this.collapsed = false,
     this.showActions = false,
+    this.onToggleCollapsed,
   });
 
   final String currentRoute;
   final bool collapsed;
+
+  /// Shows a row that folds the sidebar to the icon rail or unfolds it.
+  final VoidCallback? onToggleCollapsed;
 
   /// Search and the bell, for screens whose own app bar has neither (the
   /// shell draws no top bar for them). Goes away as Waves 6–11 move screens
@@ -93,7 +102,16 @@ class DeskSidebar extends ConsumerWidget {
         collapsed ? const NavDivider() : NavSectionLabel(text, top: 18);
 
     final rows = <Widget>[
-      if (collapsed && Scaffold.maybeOf(context)?.hasDrawer == true)
+      if (onToggleCollapsed != null)
+        NavRow(
+          density: density,
+          leading: Icon(
+            collapsed ? Icons.menu_rounded : Icons.menu_open_rounded,
+          ),
+          label: collapsed ? l10n.shellExpandMenu : l10n.shellCollapseMenu,
+          onTap: onToggleCollapsed!,
+        )
+      else if (collapsed && Scaffold.maybeOf(context)?.hasDrawer == true)
         NavRow(
           density: density,
           leading: const Icon(Icons.menu_rounded),
@@ -229,5 +247,31 @@ class DeskSidebar extends ConsumerWidget {
         ),
       ),
     );
+  }
+}
+
+/// Whether the wide-window sidebar is folded to the icon rail. Device-local
+/// (SharedPreferences), like the appearance settings.
+final sidebarCollapsedProvider =
+    NotifierProvider<SidebarCollapsedNotifier, bool>(
+      SidebarCollapsedNotifier.new,
+    );
+
+class SidebarCollapsedNotifier extends Notifier<bool> {
+  /// Null where main.dart's override is missing (widget tests).
+  SharedPreferences? get _prefs {
+    try {
+      return ref.read(sharedPreferencesProvider);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  bool build() => _prefs?.getBool(Env.keySidebarCollapsed) ?? false;
+
+  void toggle() {
+    state = !state;
+    _prefs?.setBool(Env.keySidebarCollapsed, state);
   }
 }

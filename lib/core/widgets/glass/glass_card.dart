@@ -224,13 +224,13 @@ class GlassScreen extends StatelessWidget {
     this.onRefresh,
   });
 
-  /// Fixed header above the scroll area (top bar).
+  /// Fixed header (top bar); the list scrolls under its translucent glass.
   final PreferredSizeWidget? top;
   final List<Widget> children;
 
-  /// Whether the bottom bar sits over this screen. The Wave 4 shell
-  /// reserves the bar's own space (no `extendBody`), so phones pad 40 either
-  /// way; the design's 130 comes back if the bar is made to overlay.
+  /// Whether the bottom bar sits over this screen. The shell's bar overlays
+  /// the body (`extendBody`) and adds its height to the bottom padding, so
+  /// the list pads 40 past it either way.
   final bool bottomBar;
   final ScrollController? controller;
   final Future<void> Function()? onRefresh;
@@ -251,9 +251,11 @@ class GlassScreen extends StatelessWidget {
           physics: onRefresh == null
               ? null
               : const AlwaysScrollableScrollPhysics(),
+          // Under a top bar the inner Scaffold sets padding.top to its
+          // height (`extendBodyBehindAppBar`).
           padding: EdgeInsetsDirectional.fromSTEB(
             side,
-            top == null ? mq.padding.top : 0,
+            MediaQuery.paddingOf(context).top,
             side,
             (desk ? 56 : 40) + mq.padding.bottom,
           ),
@@ -262,15 +264,26 @@ class GlassScreen extends StatelessWidget {
       },
     );
     if (onRefresh != null) {
-      list = RefreshIndicator(onRefresh: onRefresh!, child: list);
+      final scroll = list;
+      list = Builder(
+        builder: (context) => RefreshIndicator(
+          edgeOffset: MediaQuery.paddingOf(context).top,
+          onRefresh: onRefresh!,
+          child: scroll,
+        ),
+      );
     }
-    return BackdropGroup(
-      child: Column(
-        children: [
-          ?top,
-          Expanded(child: list),
-        ],
-      ),
-    );
+    if (top != null) {
+      // ponytail: a nested Scaffold sizes the bar and pads the list by its
+      // real height. Drawer lookups walk past it and only the root Scaffold
+      // shows snack bars, so it is invisible otherwise.
+      list = Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBodyBehindAppBar: true,
+        appBar: top,
+        body: list,
+      );
+    }
+    return BackdropGroup(child: list);
   }
 }

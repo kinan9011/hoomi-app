@@ -26679,6 +26679,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shellOpenMenu => 'Open menu';
 
   @override
+  String get shellCollapseMenu => 'Collapse menu';
+
+  @override
+  String get shellExpandMenu => 'Expand menu';
+
+  @override
   String get shellSearchAnything => 'Search anything';
 
   @override

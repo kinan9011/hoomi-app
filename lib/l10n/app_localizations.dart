@@ -45370,6 +45370,18 @@ abstract class AppLocalizations {
   /// **'Open menu'**
   String get shellOpenMenu;
 
+  /// Sidebar row that folds the wide sidebar to icons only
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse menu'**
+  String get shellCollapseMenu;
+
+  /// Rail row that unfolds the sidebar to show labels
+  ///
+  /// In en, this message translates to:
+  /// **'Expand menu'**
+  String get shellExpandMenu;
+
   /// No description provided for @shellSearchAnything.
   ///
   /// In en, this message translates to:

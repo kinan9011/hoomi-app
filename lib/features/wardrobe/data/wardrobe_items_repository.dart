@@ -298,6 +298,39 @@ class WardrobeItemsRepository {
     return WardrobeSearchResponse.fromJson(response.data ?? const {});
   }
 
+  /// Item id → cover photo path (`/api/v1/items/{id}/attachments/{aid}`,
+  /// the flagged cover or else the first photo). GET /items carries no
+  /// photo, but every search hit has `cover_url` (batch-loaded server-side),
+  /// so an unfiltered search maps the covers of up to [maxPages] × 200 items
+  /// in at most [maxPages] requests. Items without photos are absent.
+  Future<Map<String, String>> fetchCoverUrls({
+    int maxPages = 3,
+    CancelToken? cancelToken,
+  }) async {
+    final covers = <String, String>{};
+    String? cursor;
+    for (var page = 0; page < maxPages; page++) {
+      final response = await _guard(
+        () => _dio.post<Map<String, dynamic>>(
+          WardrobeApiPaths.search,
+          data: {'limit': 200, 'cursor': ?cursor},
+          cancelToken: cancelToken,
+        ),
+      );
+      final data = response.data ?? const <String, dynamic>{};
+      for (final hit in (data['hits'] as List?) ?? const <dynamic>[]) {
+        if (hit is! Map) continue;
+        final id = hit['item_id'];
+        final url = hit['cover_url'];
+        if (id is String && url is String && url.isNotEmpty) covers[id] = url;
+      }
+      final next = data['next_cursor'];
+      if (next is! String || next.isEmpty) break;
+      cursor = next;
+    }
+    return covers;
+  }
+
   Future<List<WardrobeSavedView>> fetchSavedViews({
     CancelToken? cancelToken,
   }) async {

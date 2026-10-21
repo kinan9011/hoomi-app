@@ -37,8 +37,9 @@ class HomeCell {
 /// free spot in a row-major scan, so later icons back-fill holes.
 ///
 /// Icon = 1x1, small widget = 2x2, wide widget = min(4, [columns]) x rows.
-/// Widget row span is 2 unless [rowsOf] says otherwise; icons ignore it. The
-/// result is parallel to [blocks].
+/// Widget row span is 2 unless [rowsOf] says otherwise; icons ignore it. A
+/// widget the user resized keeps its own [HomeBlock.cols] / [HomeBlock.rows]
+/// (columns clamped to the grid). The result is parallel to [blocks].
 List<HomeCell> packHomeGrid(
   List<HomeBlock> blocks,
   int columns, {
@@ -64,8 +65,8 @@ List<HomeCell> packHomeGrid(
       rowSpan = 1;
     } else {
       final wide = b.size == HomeBlockSize.wide;
-      colSpan = (wide ? 4 : 2).clamp(1, columns);
-      rowSpan = rowsOf?.call(b) ?? 2;
+      colSpan = (b.cols ?? (wide ? 4 : 2)).clamp(1, columns);
+      rowSpan = b.rows ?? rowsOf?.call(b) ?? 2;
     }
 
     var row = 0;

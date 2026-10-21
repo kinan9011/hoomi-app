@@ -13,6 +13,7 @@ import 'package:hoomi_app/features/food/models/food_models.dart';
 import 'package:hoomi_app/features/food/ui/food_item_detail_screen.dart';
 import 'package:hoomi_app/features/food/ui/widgets/food_price_history_section.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import '../../helpers/glass_scroll.dart';
 
 class _FakeFoodRepository extends FoodRepository {
   _FakeFoodRepository() : super(Dio());
@@ -185,7 +186,7 @@ void main() {
     // its "Add stock" button below — ensureVisible top-aligns its target,
     // which would otherwise scroll the increment button itself off-screen.
     final increment = find.byIcon(Icons.add, skipOffstage: false).first;
-    await tester.ensureVisible(increment);
+    await tester.ensureCentered(increment);
     await tester.pumpAndSettle();
 
     expect(find.text('Add stock'), findsOneWidget);
@@ -215,7 +216,7 @@ void main() {
     final controller = await pumpScreen(tester, size: const Size(390, 844));
 
     final field = find.byType(TextField, skipOffstage: false).last;
-    await tester.ensureVisible(field);
+    await tester.ensureCentered(field);
     await tester.pumpAndSettle();
     expect(tester.widget<TextField>(field).controller?.text, '1');
 
@@ -233,7 +234,7 @@ void main() {
     await pumpScreen(tester, size: const Size(390, 844));
 
     final field = find.byType(TextField, skipOffstage: false).last;
-    await tester.ensureVisible(field);
+    await tester.ensureCentered(field);
     await tester.pumpAndSettle();
     await tester.enterText(field, '4');
     await tester.pump();
@@ -256,7 +257,7 @@ void main() {
     );
 
     final addButton = find.text('Bestand hinzufügen', skipOffstage: false);
-    await tester.ensureVisible(addButton);
+    await tester.ensureCentered(addButton);
     await tester.pumpAndSettle();
     await tester.tap(addButton);
     // pumpAndSettle hangs: the sheet's quantity field ends up focused and
@@ -278,7 +279,7 @@ void main() {
     // fold. ensureVisible's scroll is animated, so give it bounded frames
     // rather than pumpAndSettle (the focused quantity field's cursor blink
     // would otherwise reschedule frames forever).
-    await tester.ensureVisible(saveButton);
+    await tester.ensureCentered(saveButton);
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(saveButton);
     await tester.pump(const Duration(milliseconds: 500));
@@ -292,7 +293,7 @@ void main() {
     await pumpScreen(tester, size: const Size(390, 844));
 
     final addButton = find.text('Add stock', skipOffstage: false);
-    await tester.ensureVisible(addButton);
+    await tester.ensureCentered(addButton);
     await tester.pumpAndSettle();
     await tester.tap(addButton);
     // pumpAndSettle hangs: the sheet's quantity field ends up focused and
@@ -312,7 +313,7 @@ void main() {
     );
     // The sheet has its own scrollable and the save button starts below its
     // fold; ensureVisible's scroll is animated, so give it bounded frames.
-    await tester.ensureVisible(saveButton);
+    await tester.ensureCentered(saveButton);
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(saveButton);
     await tester.pump();
@@ -364,7 +365,7 @@ void main() {
   ) async {
     await pumpScreen(tester, size: const Size(390, 844));
 
-    await tester.scrollUntilVisible(
+    await tester.scrollUntilCentered(
       find.text('Edit'),
       300,
       scrollable: find.byType(Scrollable).first,
@@ -399,7 +400,7 @@ void main() {
         'per-100 g table', (tester) async {
       await pumpScreen(tester, size: const Size(390, 844), item: withFacts);
       // The card's title is scrolled to the top, so the whole card shows.
-      await tester.scrollUntilVisible(
+      await tester.scrollUntilCentered(
         find.text('Product facts'),
         300,
         scrollable: find.byType(Scrollable).first,
@@ -589,7 +590,7 @@ void main() {
           size: const Size(390, 844),
           usableModules: const {'shopping'},
         );
-        await tester.scrollUntilVisible(
+        await tester.scrollUntilCentered(
           find.text('Add to list'),
           300,
           scrollable: find.byType(Scrollable).first,

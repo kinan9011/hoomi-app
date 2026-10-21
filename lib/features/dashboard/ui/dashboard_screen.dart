@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/routing/adaptive_shell.dart'
@@ -137,7 +137,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
 
     return Scaffold(
+      // The list pads the bottom itself so it scrolls under the glass bar.
       body: SafeArea(
+        bottom: false,
         child: BackdropGroup(
           child: RefreshIndicator(
             semanticsLabel: l10n.dashboardRefreshing,
@@ -155,7 +157,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     side - kHomeBadgeOutset,
                     0,
                     side,
-                    desk ? 56 : 40,
+                    (desk ? 56 : 40) + MediaQuery.paddingOf(context).bottom,
                   ),
                   children: [
                     // Offline: discloses how old the cached numbers are.
@@ -388,7 +390,8 @@ const String _kAllAppsId = '_allApps';
 /// another moves it to that block's place (design `onDragOver`), once per
 /// entry so blocks of different sizes don't swap back and forth. Blocks are
 /// drawn [kHomeBadgeOutset] in from the top / start so the remove badge's
-/// hit box stays inside the grid.
+/// hit box stays inside the grid. In edit mode widget blocks also get resize
+/// handles on the end edge, bottom edge and corner, snapping to cells.
 class _HomeGrid extends ConsumerStatefulWidget {
   const _HomeGrid({super.key, required this.editing, required this.onEdit});
 
@@ -416,6 +419,15 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
   /// recognizer, delay included, is fixed at mount), else the drag loses
   /// its end callback.
   bool _armedEdit = false;
+
+  /// Live span of the widget whose handle is being dragged; saved on release.
+  ({String id, int cols, int rows})? _resize;
+
+  /// Pointer travel since the resize drag began, and the span it began at.
+  Offset _resizeTravel = Offset.zero;
+  (int, int) _resizeFrom = (2, 2);
+
+  static const int _maxRows = 6;
 
   List<HomeBlock> _visible(Map<String, HomeWidgetSpec> registry) => [
     for (final b in visibleHome(
@@ -467,7 +479,18 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
     final blocks = _visible(registry);
     final editing = widget.editing;
     if (_dragging == null) _armedEdit = editing;
-    final items = [...blocks, if (!editing) HomeBlock.icon(_kAllAppsId)];
+    final resize = _resize;
+    final items = [
+      for (final b in blocks)
+        resize != null && b.id == resize.id
+            ? b.copyWith(
+                cols: resize.cols,
+                rows: resize.rows,
+                size: _sizeFor(registry[b.id]!, resize.cols),
+              )
+            : b,
+      if (!editing) HomeBlock.icon(_kAllAppsId),
+    ];
 
     final bp = context.breakpoint;
     final columns = switch (bp) {
@@ -513,7 +536,17 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
                         onTap: () => showAllApps(context),
                       ),
                     )
-                  : _block(context, b, registry, i, blocks.length, Size(w, h)),
+                  : _block(
+                      context,
+                      b,
+                      registry,
+                      i,
+                      blocks.length,
+                      Size(w, h),
+                      cell: cell,
+                      columns: columns,
+                      step: Offset(cellWidth + colGap, _rowHeight + rowGap),
+                    ),
             ),
           );
         }
@@ -523,6 +556,59 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
         );
       },
     );
+  }
+
+  /// Wide body from 4 columns when the widget has one; small otherwise.
+  static HomeBlockSize _sizeFor(HomeWidgetSpec spec, int cols) =>
+      (cols >= 4 && spec.sizes.contains(HomeBlockSize.wide)) ||
+          !spec.sizes.contains(HomeBlockSize.small)
+      ? HomeBlockSize.wide
+      : HomeBlockSize.small;
+
+  void _resizeStart(HomeBlock b, HomeCell cell) {
+    _resizeTravel = Offset.zero;
+    _resizeFrom = (cell.colSpan, cell.rowSpan);
+    setState(
+      () => _resize = (id: b.id, cols: cell.colSpan, rows: cell.rowSpan),
+    );
+  }
+
+  /// [delta] in screen space; [axes] masks the edge being dragged.
+  void _resizeMove(
+    Offset delta,
+    Offset axes,
+    Offset step,
+    int minCols,
+    int columns,
+  ) {
+    final r = _resize;
+    if (r == null) return;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    _resizeTravel += Offset(
+      (rtl ? -delta.dx : delta.dx) * axes.dx,
+      delta.dy * axes.dy,
+    );
+    final int lo = math.min(minCols, columns);
+    final cols = (_resizeFrom.$1 + (_resizeTravel.dx / step.dx).round()).clamp(
+      lo,
+      columns,
+    );
+    final rows = (_resizeFrom.$2 + (_resizeTravel.dy / step.dy).round()).clamp(
+      1,
+      _maxRows,
+    );
+    if (cols != r.cols || rows != r.rows) {
+      setState(() => _resize = (id: r.id, cols: cols, rows: rows));
+    }
+  }
+
+  void _resizeEnd(HomeWidgetSpec spec) {
+    final r = _resize;
+    if (r == null) return;
+    setState(() => _resize = null);
+    ref
+        .read(shellLayoutControllerProvider.notifier)
+        .resizeHomeBlock(r.id, r.cols, r.rows, _sizeFor(spec, r.cols));
   }
 
   Widget _inset(Widget child) => Padding(
@@ -536,8 +622,11 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
     Map<String, HomeWidgetSpec> registry,
     int index,
     int count,
-    Size size,
-  ) {
+    Size size, {
+    required HomeCell cell,
+    required int columns,
+    required Offset step,
+  }) {
     final l10n = AppLocalizations.of(context)!;
     final spec = registry[b.id]!;
     final editing = widget.editing;
@@ -617,8 +706,37 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
       ),
     );
 
+    // Drag-only: screen readers pick small / wide in the block sheet.
+    Widget handle(Offset axes, Widget grip) => ExcludeSemantics(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onPanStart: (_) => _resizeStart(b, cell),
+        onPanUpdate: (d) => _resizeMove(
+          d.delta,
+          axes,
+          step,
+          spec.sizes.contains(HomeBlockSize.small) ? 2 : 4,
+          columns,
+        ),
+        onPanEnd: (_) => _resizeEnd(spec),
+        onPanCancel: () => _resizeEnd(spec),
+        child: Center(child: grip),
+      ),
+    );
+    final dark = context.glass.dark;
+    final gripColor = dark ? const Color(0xFFEEEEEE) : const Color(0xFF333333);
+    Widget pill(double w, double h) => Container(
+      width: w,
+      height: h,
+      decoration: BoxDecoration(
+        color: gripColor,
+        borderRadius: BorderRadius.circular(99),
+      ),
+    );
+    final resizable = editing && !icon;
+
     return Wiggle(
-      active: editing,
+      active: editing && _resize?.id != b.id,
       index: index,
       child: Stack(
         clipBehavior: Clip.none,
@@ -654,6 +772,49 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
                 },
               ),
             ),
+          if (resizable) ...[
+            PositionedDirectional(
+              end: 0,
+              top: kHomeBadgeOutset,
+              bottom: 36,
+              width: 28,
+              child: handle(const Offset(1, 0), pill(6, 32)),
+            ),
+            PositionedDirectional(
+              start: kHomeBadgeOutset,
+              end: 36,
+              bottom: 0,
+              height: 28,
+              child: handle(const Offset(0, 1), pill(32, 6)),
+            ),
+            PositionedDirectional(
+              end: 0,
+              bottom: 0,
+              width: 36,
+              height: 36,
+              child: handle(
+                const Offset(1, 1),
+                Container(
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: gripColor,
+                  ),
+                  // `open_in_full` points NE/SW; flipped to point at the
+                  // bottom-end corner (SE in LTR, SW in RTL).
+                  child: Transform.flip(
+                    flipX: Directionality.of(context) != TextDirection.rtl,
+                    child: Icon(
+                      Icons.open_in_full_rounded,
+                      size: 14,
+                      color: dark ? const Color(0xFF111111) : Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

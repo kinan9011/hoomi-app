@@ -213,6 +213,7 @@ abstract final class Env {
   // restarts without round-tripping through the backend.
   static const String keyEnabledModules = 'enabled_modules';
   static const String keyShellLayout = 'shell_layout_v1';
+  static const String keySidebarCollapsed = 'sidebar_collapsed';
   static const String keyDashboardSectionOrder = 'dashboard_section_order';
   static const String keyDashboardHiddenSections = 'dashboard_hidden_sections';
   static const String keyDashboardDiscoverDismissed =

@@ -10,7 +10,8 @@
 // path — see wardrobe_look_detail_controller.dart).
 //
 // Look items only carry an item id; names and colours come from the
-// wardrobe item list (wardrobeItemsByIdProvider). An id that is not in that
+// wardrobe item list (wardrobeItemsByIdProvider), photos from
+// wardrobeItemCoversProvider. An id that is not in that
 // list (sold or deleted item) shows a generic "Unknown item" label.
 //
 // Not built (D8): the design's "Worn" history — no endpoint lists a look's
@@ -32,6 +33,7 @@ import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_calendar_controller.dart';
+import '../../controllers/wardrobe_item_covers_provider.dart';
 import '../../controllers/wardrobe_look_detail_controller.dart';
 import '../../controllers/wardrobe_looks_controller.dart';
 import '../../controllers/wardrobe_mutation_status.dart';
@@ -43,6 +45,7 @@ import '../../models/wardrobe_core_models.dart';
 import '../../models/wardrobe_planning_models.dart';
 import '../home/wardrobe_home_today.dart';
 import '../items/wardrobe_item_detail_screen.dart';
+import '../items/widgets/wardrobe_item_card.dart';
 import '../items/widgets/wardrobe_section_card.dart';
 import 'wardrobe_planning_labels.dart';
 import 'widgets/wardrobe_look_findings.dart';
@@ -318,6 +321,9 @@ class WardrobeLookDetailScreen extends ConsumerWidget {
     final meta = state.meta;
     final g = context.glass;
     final itemsById = ref.watch(wardrobeItemsByIdProvider);
+    final covers =
+        ref.watch(wardrobeItemCoversProvider).valueOrNull ??
+        const <String, String>{};
     final busy =
         state.saveStatus == WardrobeMutationStatus.submitting ||
         state.itemMutationStatus == WardrobeMutationStatus.submitting;
@@ -349,6 +355,7 @@ class WardrobeLookDetailScreen extends ConsumerWidget {
             child: _LookTiles(
               items: state.items,
               itemsById: itemsById,
+              covers: covers,
               canManage: canManage && !busy,
               onOpenItem: (item) =>
                   context.push(Routes.wardrobeItemDetail_(id: item.itemId)),
@@ -526,6 +533,7 @@ class _LookTiles extends StatelessWidget {
   const _LookTiles({
     required this.items,
     required this.itemsById,
+    required this.covers,
     required this.canManage,
     required this.onOpenItem,
     required this.onSwap,
@@ -534,6 +542,9 @@ class _LookTiles extends StatelessWidget {
 
   final List<WardrobeLookItem> items;
   final Map<String, WardrobeItem> itemsById;
+
+  /// Item id → cover photo path (`wardrobeItemCoversProvider`).
+  final Map<String, String> covers;
   final bool canManage;
   final ValueChanged<WardrobeLookItem> onOpenItem;
   final ValueChanged<WardrobeLookItem> onSwap;
@@ -558,6 +569,7 @@ class _LookTiles extends StatelessWidget {
                 child: _LookTile(
                   item: item,
                   wardrobeItem: itemsById[item.itemId],
+                  coverUrl: covers[item.itemId],
                   canManage: canManage,
                   onOpen: () => onOpenItem(item),
                   onSwap: () => onSwap(item),
@@ -575,6 +587,7 @@ class _LookTile extends StatelessWidget {
   const _LookTile({
     required this.item,
     required this.wardrobeItem,
+    this.coverUrl,
     required this.canManage,
     required this.onOpen,
     required this.onSwap,
@@ -583,6 +596,7 @@ class _LookTile extends StatelessWidget {
 
   final WardrobeLookItem item;
   final WardrobeItem? wardrobeItem;
+  final String? coverUrl;
   final bool canManage;
   final VoidCallback onOpen;
   final VoidCallback onSwap;
@@ -614,12 +628,18 @@ class _LookTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(
                   (g.radius - 8).clamp(6, 40).toDouble(),
                 ),
-                child: WardrobeClothSwatch(
+                child: WardrobeCoverImage(
+                  // A sold piece keeps the warning tile.
+                  coverUrl: unavailable ? null : coverUrl,
                   height: 130,
-                  color: wardrobeItem?.attributes.primaryColor,
-                  icon: unavailable
-                      ? Icons.error_outline_rounded
-                      : Icons.checkroom_rounded,
+                  thumbWidth: 400,
+                  fallback: WardrobeClothSwatch(
+                    height: 130,
+                    color: wardrobeItem?.attributes.primaryColor,
+                    icon: unavailable
+                        ? Icons.error_outline_rounded
+                        : Icons.checkroom_rounded,
+                  ),
                 ),
               ),
             ),

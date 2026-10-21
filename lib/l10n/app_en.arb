@@ -17106,6 +17106,14 @@
   "todayBlockTitle": "Today list",
   "todayBlockDesc": "Things that need your attention",
   "shellOpenMenu": "Open menu",
+  "shellCollapseMenu": "Collapse menu",
+  "@shellCollapseMenu": {
+    "description": "Sidebar row that folds the wide sidebar to icons only"
+  },
+  "shellExpandMenu": "Expand menu",
+  "@shellExpandMenu": {
+    "description": "Rail row that unfolds the sidebar to show labels"
+  },
   "shellSearchAnything": "Search anything",
   "shellAdd": "Add",
   "shellAddSomething": "Add something",

@@ -27,6 +27,7 @@ import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../helpers/mock_settings_repository.dart';
+import '../../helpers/glass_scroll.dart';
 
 class _MockAuthController extends Mock implements AuthController {}
 
@@ -404,7 +405,7 @@ void main() {
     testWidgets('maps backend event types to readable labels', (tester) async {
       await _pump(tester, const SecurityScreen());
 
-      await tester.ensureVisible(find.text('Recent Security Events'));
+      await tester.ensureCentered(find.text('Recent Security Events'));
       await tester.pump();
       await tester.tap(find.text('Recent Security Events'));
       await tester.pumpAndSettle();
@@ -491,7 +492,7 @@ void main() {
 
       expect(find.text('JBSWY3DPEHPK3PXP'), findsOneWidget);
       expect(find.text('Open in authenticator app'), findsOneWidget);
-      await tester.ensureVisible(find.text('Cancel'));
+      await tester.ensureCentered(find.text('Cancel'));
       await tester.pump();
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
@@ -543,7 +544,7 @@ void main() {
             find.byIcon(Icons.devices_outlined),
             find.byIcon(Icons.history_outlined),
           ]) {
-            await tester.ensureVisible(tile);
+            await tester.ensureCentered(tile);
             await tester.pump();
             await tester.tap(tile);
             await tester.pumpAndSettle();

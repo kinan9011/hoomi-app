@@ -18,6 +18,7 @@ import '../../controllers/wardrobe_looks_controller.dart';
 import '../../controllers/wardrobe_unknown_locations_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../items/wardrobe_item_format.dart';
+import '../items/widgets/wardrobe_item_card.dart';
 import '../items/widgets/wardrobe_unknown_locations_sheet.dart';
 import '../home/wardrobe_home_today.dart';
 import '../looks/wardrobe_planning_labels.dart';
@@ -246,8 +247,9 @@ class WardrobeItemsToolbar extends ConsumerWidget {
 }
 
 /// The Outfits segment: one row per look. The list API carries no item ids
-/// or wear dates per look, so rows show a style tile and the look's occasion
-/// and season instead of the design's piece tiles and "last worn" (D8).
+/// or wear dates per look, so rows show the look's cover photo (`cover_url`,
+/// else a style tile) and its occasion and season instead of the design's
+/// piece tiles and "last worn" (D8).
 class WardrobeHomeOutfits extends ConsumerWidget {
   const WardrobeHomeOutfits({super.key});
 
@@ -297,7 +299,16 @@ class WardrobeHomeOutfits extends ConsumerWidget {
                         Routes.wardrobeLookDetail_(id: look.id),
                       ),
                 child: HRow(
-                  leading: const HThumb(icon: Icons.style_rounded, hue: _hue),
+                  leading: WardrobeCoverImage(
+                    coverUrl: look.coverUrl,
+                    width: 52,
+                    height: 52,
+                    thumbWidth: 150,
+                    fallback: const HThumb(
+                      icon: Icons.style_rounded,
+                      hue: _hue,
+                    ),
+                  ),
                   title: Text(
                     look.name?.trim().isNotEmpty == true
                         ? look.name!

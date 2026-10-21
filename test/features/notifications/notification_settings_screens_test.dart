@@ -13,6 +13,7 @@ import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/screen_matrix.dart';
+import '../../helpers/glass_scroll.dart';
 
 class _MockNotificationsRepo extends Mock implements NotificationsRepository {}
 
@@ -109,7 +110,7 @@ void main() {
     // Grouped per module: Low stock + Warranty under Items.
     expect(find.text('Items'), findsOneWidget);
     // Rows are built lazily: scroll to the last topic.
-    await tester.scrollUntilVisible(find.text('Maintenance due'), 200);
+    await tester.scrollUntilCentered(find.text('Maintenance due'), 200);
     expect(find.text('Maintenance due'), findsOneWidget);
     // Fresh account: no server rows, every switch shows the default (on).
     final switches = tester.widgetList<HToggle>(find.byType(HToggle));
@@ -117,7 +118,7 @@ void main() {
     expect(switches.every((s) => s.value), isTrue);
     expect(find.text('Maintenance'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('Webhook triggers'), 300);
+    await tester.scrollUntilCentered(find.text('Webhook triggers'), 300);
     expect(find.text('Webhook triggers'), findsOneWidget);
   });
 
@@ -239,12 +240,12 @@ void main() {
       screenBuilder: () => const NotificationPreferencesScreen(),
       overrides: _preferencesOverrides(),
     );
-    await tester.scrollUntilVisible(
+    await tester.scrollUntilCentered(
       find.text('Family Telegram channel with a very long name'),
       300,
     );
     expect(find.text('Webhook triggers'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Low stock').last, 200);
+    await tester.scrollUntilCentered(find.text('Low stock').last, 200);
     await tester.tap(find.text('Low stock').last);
     await tester.pump(const Duration(milliseconds: 700));
     verify(
@@ -254,7 +255,7 @@ void main() {
       ),
     ).called(1);
 
-    await tester.scrollUntilVisible(find.text('Notification Channels'), -300);
+    await tester.scrollUntilCentered(find.text('Notification Channels'), -300);
     await tester.tap(find.text('Notification Channels'));
     await tester.pumpAndSettle();
     expect(

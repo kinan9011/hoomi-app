@@ -485,8 +485,8 @@
     "semantic_hash": ""
   },
   "lib/core/env.dart": {
-    "mtime": 1792550023.549585,
-    "ast_hash": "998b60f36dc5d1ed86c44b31ace86744",
+    "mtime": 1792574248.7087119,
+    "ast_hash": "cd57b1d28af54942574f56f6af1b6235",
     "semantic_hash": ""
   },
   "lib/core/events/event_bus.dart": {
@@ -600,7 +600,7 @@
     "semantic_hash": ""
   },
   "lib/core/offline/hoomi_offline_database.g.dart": {
-    "mtime": 1792447115.7361867,
+    "mtime": 1792574552.4927971,
     "ast_hash": "f667b40f7afd225ed79713f49defddc5",
     "semantic_hash": ""
   },
@@ -700,8 +700,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/adaptive_shell.dart": {
-    "mtime": 1792565015.8195338,
-    "ast_hash": "90fc6f0b6c4c898f9b6db8d836c202e5",
+    "mtime": 1792574423.6665692,
+    "ast_hash": "feac85f8567a902a6f2c6adfb4aa7b66",
     "semantic_hash": ""
   },
   "lib/core/routing/app_router.dart": {
@@ -720,8 +720,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/generated/manifest.dart": {
-    "mtime": 1792521088.9192028,
-    "ast_hash": "6e7fae69ed42472aa7e3d9b8d3811cad",
+    "mtime": 1792574567.8768127,
+    "ast_hash": "85c8a63b3e720baa67f93051e97f19c9",
     "semantic_hash": ""
   },
   "lib/core/routing/module_drawer.dart": {
@@ -800,12 +800,12 @@
     "semantic_hash": ""
   },
   "lib/core/websocket/websocket_event.freezed.dart": {
-    "mtime": 1792447115.558186,
+    "mtime": 1792574552.386797,
     "ast_hash": "c662a76e56910823126c3cf9620b2b15",
     "semantic_hash": ""
   },
   "lib/core/websocket/websocket_event.g.dart": {
-    "mtime": 1792447115.7371867,
+    "mtime": 1792574552.4927971,
     "ast_hash": "3f27cb0aa3d4b2ef240a0525db7b7cca",
     "semantic_hash": ""
   },
@@ -975,12 +975,12 @@
     "semantic_hash": ""
   },
   "lib/features/_shared/currencies/currencies_models.freezed.dart": {
-    "mtime": 1792447115.5591862,
+    "mtime": 1792574552.386797,
     "ast_hash": "3fcbc5283e8ed3cfd83b6fa6df6b6d95",
     "semantic_hash": ""
   },
   "lib/features/_shared/currencies/currencies_models.g.dart": {
-    "mtime": 1792447115.7371867,
+    "mtime": 1792574552.4927971,
     "ast_hash": "8d5e31683a6acc6ca0b206eb7ad86e81",
     "semantic_hash": ""
   },
@@ -1085,12 +1085,12 @@
     "semantic_hash": ""
   },
   "lib/features/admin/models/admin_models.freezed.dart": {
-    "mtime": 1792544761.2970428,
+    "mtime": 1792574552.3877969,
     "ast_hash": "8c46a09a9270d4760918596e92e91699",
     "semantic_hash": ""
   },
   "lib/features/admin/models/admin_models.g.dart": {
-    "mtime": 1792544761.562043,
+    "mtime": 1792574552.4927971,
     "ast_hash": "db716bb1576997bed0fe80c3dee526dd",
     "semantic_hash": ""
   },
@@ -1250,12 +1250,12 @@
     "semantic_hash": ""
   },
   "lib/features/auth/models/auth_models.freezed.dart": {
-    "mtime": 1792447115.561186,
+    "mtime": 1792574552.3877969,
     "ast_hash": "d0f145de55ffe91a9a90509d10a332b8",
     "semantic_hash": ""
   },
   "lib/features/auth/models/auth_models.g.dart": {
-    "mtime": 1792447115.7371867,
+    "mtime": 1792574552.4927971,
     "ast_hash": "031b7065b8baf2a9fc4d47db4f89ebe4",
     "semantic_hash": ""
   },
@@ -1385,12 +1385,12 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/models/analytics_models.freezed.dart": {
-    "mtime": 1792447115.561186,
+    "mtime": 1792574552.3877969,
     "ast_hash": "ebc00c5b67ff5fdca8d4e1733499be4d",
     "semantic_hash": ""
   },
   "lib/features/dashboard/models/analytics_models.g.dart": {
-    "mtime": 1792447115.7371867,
+    "mtime": 1792574552.4927971,
     "ast_hash": "7aaefca6b1500aed1b12a0c6546bd996",
     "semantic_hash": ""
   },
@@ -1400,12 +1400,12 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/models/dashboard_models.freezed.dart": {
-    "mtime": 1792447115.561924,
+    "mtime": 1792574552.389205,
     "ast_hash": "dd3837476ad8128af587c551b1d977ff",
     "semantic_hash": ""
   },
   "lib/features/dashboard/models/dashboard_models.g.dart": {
-    "mtime": 1792447115.738155,
+    "mtime": 1792574552.494301,
     "ast_hash": "0f2424bd5e58b777d4bf2d4596114a1d",
     "semantic_hash": ""
   },
@@ -1425,8 +1425,8 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/ui/dashboard_screen.dart": {
-    "mtime": 1792550687.1334367,
-    "ast_hash": "bd361486ece6ebc6862e3b0c677720ba",
+    "mtime": 1792574625.751016,
+    "ast_hash": "6e3700e36f7486a61f0cb92a6382595c",
     "semantic_hash": ""
   },
   "lib/features/dashboard/ui/no_collections_screen.dart": {
@@ -1760,12 +1760,12 @@
     "semantic_hash": ""
   },
   "lib/features/expenses/models/expenses_models.freezed.dart": {
-    "mtime": 1792447115.5661862,
+    "mtime": 1792574552.390797,
     "ast_hash": "2bad1cd179a573b9d30981d229b06a1a",
     "semantic_hash": ""
   },
   "lib/features/expenses/models/expenses_models.g.dart": {
-    "mtime": 1792447115.7381866,
+    "mtime": 1792574552.494301,
     "ast_hash": "6d5b2da4f95ea0b2b3b2ca9c5437e53f",
     "semantic_hash": ""
   },
@@ -1780,12 +1780,12 @@
     "semantic_hash": ""
   },
   "lib/features/expenses/models/expenses_v23_models.freezed.dart": {
-    "mtime": 1792447115.5681863,
+    "mtime": 1792574552.3919766,
     "ast_hash": "f85f28ede530cec78d22305065ffffe7",
     "semantic_hash": ""
   },
   "lib/features/expenses/models/expenses_v23_models.g.dart": {
-    "mtime": 1792447115.7385166,
+    "mtime": 1792574552.4951487,
     "ast_hash": "99e496b57d7e51e1948d40027412c8d4",
     "semantic_hash": ""
   },
@@ -1795,12 +1795,12 @@
     "semantic_hash": ""
   },
   "lib/features/expenses/models/transaction_list_out.freezed.dart": {
-    "mtime": 1792447115.5685256,
+    "mtime": 1792574552.392087,
     "ast_hash": "2b416db625e998127debec0b545c52b2",
     "semantic_hash": ""
   },
   "lib/features/expenses/models/transaction_list_out.g.dart": {
-    "mtime": 1792447115.7385542,
+    "mtime": 1792574552.495307,
     "ast_hash": "031ec760bef2e739c7800a2036744079",
     "semantic_hash": ""
   },
@@ -2170,12 +2170,12 @@
     "semantic_hash": ""
   },
   "lib/features/food/models/food_models.freezed.dart": {
-    "mtime": 1792447115.5691862,
+    "mtime": 1792574552.392087,
     "ast_hash": "c2c80bfb61adf7800476f0b51155535e",
     "semantic_hash": ""
   },
   "lib/features/food/models/food_models.g.dart": {
-    "mtime": 1792447115.7385542,
+    "mtime": 1792574552.495307,
     "ast_hash": "1189a47096ad5ed3f42e1620b760d72c",
     "semantic_hash": ""
   },
@@ -2400,12 +2400,12 @@
     "semantic_hash": ""
   },
   "lib/features/items/models/item_models.freezed.dart": {
-    "mtime": 1792447115.5721862,
+    "mtime": 1792574552.392797,
     "ast_hash": "39f2bb66b3e986c0f126d54c4ae64e97",
     "semantic_hash": ""
   },
   "lib/features/items/models/item_models.g.dart": {
-    "mtime": 1792447115.7385542,
+    "mtime": 1792574552.495307,
     "ast_hash": "6a232f26774661a79db936b2f578ec40",
     "semantic_hash": ""
   },
@@ -2680,12 +2680,12 @@
     "semantic_hash": ""
   },
   "lib/features/locations/models/location_models.freezed.dart": {
-    "mtime": 1792447115.5731862,
+    "mtime": 1792574552.393797,
     "ast_hash": "75bd044a7a965ff66418343f977c583b",
     "semantic_hash": ""
   },
   "lib/features/locations/models/location_models.g.dart": {
-    "mtime": 1792447115.7391868,
+    "mtime": 1792574552.495307,
     "ast_hash": "84b38d59d845f875fcb2df90dc2ce94d",
     "semantic_hash": ""
   },
@@ -2840,12 +2840,12 @@
     "semantic_hash": ""
   },
   "lib/features/notifications/models/notification_models.freezed.dart": {
-    "mtime": 1792447115.5731862,
+    "mtime": 1792574552.393797,
     "ast_hash": "c719bd18354090c7bcf5e4350fec50d5",
     "semantic_hash": ""
   },
   "lib/features/notifications/models/notification_models.g.dart": {
-    "mtime": 1792447115.7391868,
+    "mtime": 1792574552.495307,
     "ast_hash": "44dfe80ce286c9f148e4f328caa2205c",
     "semantic_hash": ""
   },
@@ -2945,12 +2945,12 @@
     "semantic_hash": ""
   },
   "lib/features/payments/models/subscription_models.freezed.dart": {
-    "mtime": 1792458987.8574953,
+    "mtime": 1792574552.393797,
     "ast_hash": "65d7b8a906f40ff4f40700285f2cc4d6",
     "semantic_hash": ""
   },
   "lib/features/payments/models/subscription_models.g.dart": {
-    "mtime": 1792458987.9714954,
+    "mtime": 1792574552.495307,
     "ast_hash": "46181c15002a40509908b621d4640efc",
     "semantic_hash": ""
   },
@@ -3020,12 +3020,12 @@
     "semantic_hash": ""
   },
   "lib/features/preferences/models/user_preferences.freezed.dart": {
-    "mtime": 1792447115.5731862,
+    "mtime": 1792574552.393797,
     "ast_hash": "0c0db6f94c41698d0f184a581f86692b",
     "semantic_hash": ""
   },
   "lib/features/preferences/models/user_preferences.g.dart": {
-    "mtime": 1792447115.7391868,
+    "mtime": 1792574552.495307,
     "ast_hash": "1c7b83cd8861a99b3c641517cbc8b453",
     "semantic_hash": ""
   },
@@ -3145,12 +3145,12 @@
     "semantic_hash": ""
   },
   "lib/features/printing/models/printing_models.freezed.dart": {
-    "mtime": 1792447115.577186,
+    "mtime": 1792574552.395797,
     "ast_hash": "00df0e3b0678e4c4602355d4b4dfc3a5",
     "semantic_hash": ""
   },
   "lib/features/printing/models/printing_models.g.dart": {
-    "mtime": 1792447115.7391868,
+    "mtime": 1792574552.4957972,
     "ast_hash": "f22e1d4ab1965808d867674c1bf456c4",
     "semantic_hash": ""
   },
@@ -3165,8 +3165,8 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_dashboard_screen.dart": {
-    "mtime": 1792525579.429615,
-    "ast_hash": "2d3e2efd02791e5461db69c019d5099b",
+    "mtime": 1792574270.2205274,
+    "ast_hash": "ae24ba3b0a8fb36b22b8cd90d7a8af3e",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_inventory_screen.dart": {
@@ -3425,12 +3425,12 @@
     "semantic_hash": ""
   },
   "lib/features/profile/models/security_models.freezed.dart": {
-    "mtime": 1792458987.8584955,
+    "mtime": 1792574552.396797,
     "ast_hash": "e8ea85f2d0298f88c680e5a302ead9e5",
     "semantic_hash": ""
   },
   "lib/features/profile/models/security_models.g.dart": {
-    "mtime": 1792458987.9714954,
+    "mtime": 1792574552.4957972,
     "ast_hash": "aa6a663069579f78411b2bd54c592081",
     "semantic_hash": ""
   },
@@ -3540,12 +3540,12 @@
     "semantic_hash": ""
   },
   "lib/features/recipes/models/recipe_models.freezed.dart": {
-    "mtime": 1792447115.5801861,
+    "mtime": 1792574552.396797,
     "ast_hash": "d7a1441e33a39991e441e81b94409596",
     "semantic_hash": ""
   },
   "lib/features/recipes/models/recipe_models.g.dart": {
-    "mtime": 1792447115.7401867,
+    "mtime": 1792574552.4957972,
     "ast_hash": "9338abfe5d15bbefb66224e95fb01cd9",
     "semantic_hash": ""
   },
@@ -3890,12 +3890,12 @@
     "semantic_hash": ""
   },
   "lib/features/settings/models/settings_models.freezed.dart": {
-    "mtime": 1792447115.5801861,
+    "mtime": 1792574552.3977969,
     "ast_hash": "f38883f4947b80fc9d9464ba8053524d",
     "semantic_hash": ""
   },
   "lib/features/settings/models/settings_models.g.dart": {
-    "mtime": 1792447115.7401867,
+    "mtime": 1792574552.4957972,
     "ast_hash": "9047406701598c803b82b42e55c70c00",
     "semantic_hash": ""
   },
@@ -4050,12 +4050,12 @@
     "semantic_hash": ""
   },
   "lib/features/shared/models/shared_item.freezed.dart": {
-    "mtime": 1792447115.5811863,
+    "mtime": 1792574552.3977969,
     "ast_hash": "249ac66470bbd8012374ae5de323558e",
     "semantic_hash": ""
   },
   "lib/features/shared/models/shared_item.g.dart": {
-    "mtime": 1792447115.7401867,
+    "mtime": 1792574552.4957972,
     "ast_hash": "4abbd5a129554a55819055bf4d7b83d0",
     "semantic_hash": ""
   },
@@ -4150,12 +4150,12 @@
     "semantic_hash": ""
   },
   "lib/features/shopping/models/shopping_models.freezed.dart": {
-    "mtime": 1792447115.5821862,
+    "mtime": 1792574552.398797,
     "ast_hash": "f34a6dae5600e1f6f6063604e82c2744",
     "semantic_hash": ""
   },
   "lib/features/shopping/models/shopping_models.g.dart": {
-    "mtime": 1792447115.7401867,
+    "mtime": 1792574552.4957972,
     "ast_hash": "1a78e23e5c091b8ad69983a8fa457883",
     "semantic_hash": ""
   },
@@ -4405,12 +4405,12 @@
     "semantic_hash": ""
   },
   "lib/features/subscription_tracker/models/subscription_tracker_models.freezed.dart": {
-    "mtime": 1792447115.5841863,
+    "mtime": 1792574552.399797,
     "ast_hash": "839d2b191898774aa8dc9a9ddad1d482",
     "semantic_hash": ""
   },
   "lib/features/subscription_tracker/models/subscription_tracker_models.g.dart": {
-    "mtime": 1792447115.7401867,
+    "mtime": 1792574552.4957972,
     "ast_hash": "f869b9c6403dab3140a41c0c17d5a8c9",
     "semantic_hash": ""
   },
@@ -4565,12 +4565,12 @@
     "semantic_hash": ""
   },
   "lib/features/supplies/models/supplies_models.freezed.dart": {
-    "mtime": 1792447115.5851862,
+    "mtime": 1792574552.400797,
     "ast_hash": "12b9c7964fe47630baa7c7aac642d54c",
     "semantic_hash": ""
   },
   "lib/features/supplies/models/supplies_models.g.dart": {
-    "mtime": 1792447115.7411866,
+    "mtime": 1792574552.4957972,
     "ast_hash": "80cac135b99b5a454243116ad689418f",
     "semantic_hash": ""
   },
@@ -4680,12 +4680,12 @@
     "semantic_hash": ""
   },
   "lib/features/tags/models/tag_models.freezed.dart": {
-    "mtime": 1792447115.5861862,
+    "mtime": 1792574552.400797,
     "ast_hash": "8c77969acfec677a5f8774ef3f349de9",
     "semantic_hash": ""
   },
   "lib/features/tags/models/tag_models.g.dart": {
-    "mtime": 1792447115.7411866,
+    "mtime": 1792574552.4957972,
     "ast_hash": "21eafb27d2983dd3a131d4c6e8b3decf",
     "semantic_hash": ""
   },
@@ -4810,12 +4810,12 @@
     "semantic_hash": ""
   },
   "lib/features/utilities/models/utilities_models.freezed.dart": {
-    "mtime": 1792447115.5871863,
+    "mtime": 1792574552.401797,
     "ast_hash": "88562ca9a04ce99f182d64824f19b7de",
     "semantic_hash": ""
   },
   "lib/features/utilities/models/utilities_models.g.dart": {
-    "mtime": 1792447115.7411866,
+    "mtime": 1792574552.4957972,
     "ast_hash": "33c7ec54afec68ad2bb9a3e19c118c3d",
     "semantic_hash": ""
   },
@@ -4965,8 +4965,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/controllers/wardrobe_item_detail_controller.dart": {
-    "mtime": 1792420940.2109976,
-    "ast_hash": "2e445ade900a7a5b4621a88cb639ce2f",
+    "mtime": 1792574525.8048975,
+    "ast_hash": "693422c088a250da45d069b3122f61a7",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/controllers/wardrobe_items_controller.dart": {
@@ -4990,8 +4990,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/controllers/wardrobe_looks_controller.dart": {
-    "mtime": 1792420920.785379,
-    "ast_hash": "6750cdac0abf50fd0906b459c51af57c",
+    "mtime": 1792574468.4277034,
+    "ast_hash": "3d90d7218ec7ffb1159cae59316f9cfa",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/controllers/wardrobe_mutation_status.dart": {
@@ -5085,8 +5085,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/data/wardrobe_items_repository.dart": {
-    "mtime": 1792421036.5909474,
-    "ast_hash": "71d7b4b5833e1a11c85893d7d59bcc57",
+    "mtime": 1792574525.8052788,
+    "ast_hash": "ef57424d0d72b177d5f87587120ec7dd",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/data/wardrobe_lifecycle_repository.dart": {
@@ -5140,12 +5140,12 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_ai_models.freezed.dart": {
-    "mtime": 1792447115.5891862,
+    "mtime": 1792574552.401797,
     "ast_hash": "d33122475607770348b0b3074d60e732",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_ai_models.g.dart": {
-    "mtime": 1792447115.7411866,
+    "mtime": 1792574552.496797,
     "ast_hash": "e19c953539275676a9c5776f3a7cd73f",
     "semantic_hash": ""
   },
@@ -5155,12 +5155,12 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_core_models.freezed.dart": {
-    "mtime": 1792447115.5921862,
+    "mtime": 1792574552.403797,
     "ast_hash": "e4ee8938839baa13aa9f3b03a627d738",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_core_models.g.dart": {
-    "mtime": 1792447115.7419412,
+    "mtime": 1792574552.4975104,
     "ast_hash": "d6d3b04ca813c9abd7f191cc896903c9",
     "semantic_hash": ""
   },
@@ -5170,12 +5170,12 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_lifecycle_models.freezed.dart": {
-    "mtime": 1792447115.5941863,
+    "mtime": 1792574552.4051497,
     "ast_hash": "59b13ad424fae52f457e6c7b34a8825e",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_lifecycle_models.g.dart": {
-    "mtime": 1792447115.7420301,
+    "mtime": 1792574552.497599,
     "ast_hash": "c415afa28557dea71dd27aa89c23ad1b",
     "semantic_hash": ""
   },
@@ -5185,12 +5185,12 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_offline_models.freezed.dart": {
-    "mtime": 1792447115.5950174,
+    "mtime": 1792574552.4052773,
     "ast_hash": "0d343b34666726bcb220bdbf871aa6e0",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_offline_models.g.dart": {
-    "mtime": 1792447115.742064,
+    "mtime": 1792574552.497631,
     "ast_hash": "e054ddf0de8c0f11407c49ffca47baf8",
     "semantic_hash": ""
   },
@@ -5200,12 +5200,12 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_planning_models.freezed.dart": {
-    "mtime": 1792447115.5961862,
+    "mtime": 1792574552.405908,
     "ast_hash": "f0740e7e6b8c582d1beb63592daf2d5e",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_planning_models.g.dart": {
-    "mtime": 1792447115.7421868,
+    "mtime": 1792574552.4977303,
     "ast_hash": "53ca1417591e1c77d847662a275a1578",
     "semantic_hash": ""
   },
@@ -5215,12 +5215,12 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_secondary_models.freezed.dart": {
-    "mtime": 1792447115.5981863,
+    "mtime": 1792574552.4071133,
     "ast_hash": "91b9fcbbf56e6f04bc12a2dfbb8e1a0e",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_secondary_models.g.dart": {
-    "mtime": 1792447115.7426941,
+    "mtime": 1792574552.497866,
     "ast_hash": "b20a4734e0fae13b24ab31d3b14bd592",
     "semantic_hash": ""
   },
@@ -5230,12 +5230,12 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_transfer_models.freezed.dart": {
-    "mtime": 1792447115.6001863,
+    "mtime": 1792574552.4076395,
     "ast_hash": "835c65eb48b59814bca6651f789df2f3",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/models/wardrobe_transfer_models.g.dart": {
-    "mtime": 1792447115.7427819,
+    "mtime": 1792574552.497949,
     "ast_hash": "3799a4175113935c78334d9c31c6d46a",
     "semantic_hash": ""
   },
@@ -5315,8 +5315,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_item_card.dart": {
-    "mtime": 1792525731.6822088,
-    "ast_hash": "1dbc35267f91635baf82b034f555baad",
+    "mtime": 1792574428.455677,
+    "ast_hash": "9ab9fda3bfba84bd2220072a136dbb2b",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/items/widgets/wardrobe_item_lending_section.dart": {
@@ -5375,8 +5375,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/wardrobe_look_detail_screen.dart": {
-    "mtime": 1792525521.3294036,
-    "ast_hash": "670320ffa9b6ce48b236b753dfc83edd",
+    "mtime": 1792574489.0745864,
+    "ast_hash": "3d40f7be957d2107dce4395f191868f0",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/wardrobe_look_form_screen.dart": {
@@ -5385,8 +5385,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/wardrobe_looks_screen.dart": {
-    "mtime": 1792525351.7388372,
-    "ast_hash": "f2ffbd86d711a0280e0b7ec4135183cf",
+    "mtime": 1792574489.0738297,
+    "ast_hash": "cdc1a11789873af5c747e43122b563c9",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/looks/wardrobe_rules_screen.dart": {
@@ -5455,8 +5455,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/wardrobe_home_screen.dart": {
-    "mtime": 1792544250.2198029,
-    "ast_hash": "c87c659c80e84516a9d62d1dbc75417d",
+    "mtime": 1792574450.207933,
+    "ast_hash": "b8b7447a7b385fde320daf47d4266e23",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/wishlist/wardrobe_wishlist_detail_screen.dart": {
@@ -5485,23 +5485,23 @@
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations.dart": {
-    "mtime": 1792569449.5781395,
-    "ast_hash": "5db5a629a011303849ab65ef94064b76",
+    "mtime": 1792577224.2901711,
+    "ast_hash": "a61a5baf5a774fbaba13282853ba37ca",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_ar.dart": {
-    "mtime": 1792569448.9341395,
-    "ast_hash": "78f8c14f5579467cd04e11408d08e5ed",
+    "mtime": 1792577223.323165,
+    "ast_hash": "5fe4966ed4541b48d00dc11f13bb26a3",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_de.dart": {
-    "mtime": 1792569449.1901395,
-    "ast_hash": "c37b8d77ab3b150ad27ac4f7a14f5148",
+    "mtime": 1792577223.6621673,
+    "ast_hash": "19348699acc71ebc5e4917ac3247ea8d",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_en.dart": {
-    "mtime": 1792569449.3711395,
-    "ast_hash": "43c917219c7221efc2bbb4a2848989d1",
+    "mtime": 1792577223.938169,
+    "ast_hash": "db10bbc3966551974a165bc1d6053c34",
     "semantic_hash": ""
   },
   "lib/main.dart": {
@@ -6985,8 +6985,8 @@
     "semantic_hash": ""
   },
   "test/features/food/food_item_detail_screen_test.dart": {
-    "mtime": 1792489093.0915685,
-    "ast_hash": "9e1f21e7a77e4005acd8178d987536f7",
+    "mtime": 1792580646.2022038,
+    "ast_hash": "43a9eee024ac8c0f1cfcbb22ff58e655",
     "semantic_hash": ""
   },
   "test/features/food/food_search_test.dart": {
@@ -7695,8 +7695,8 @@
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_detail_screen_test.dart": {
-    "mtime": 1792488415.4920263,
-    "ast_hash": "203a36afd145355978d6cc59c149cc1e",
+    "mtime": 1792580646.3109403,
+    "ast_hash": "436048a1dc4bcad411b9e01c0a600581",
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_filter_sheet_test.dart": {
@@ -8135,8 +8135,8 @@
     "semantic_hash": ""
   },
   "test/features/templates/templates_screen_test.dart": {
-    "mtime": 1792477200.7671762,
-    "ast_hash": "bbe4e60daab1d4bdb24a320139a7f8d7",
+    "mtime": 1792580646.4021597,
+    "ast_hash": "40fbf45fe2007ae99bd80d4fa10dcc79",
     "semantic_hash": ""
   },
   "test/features/utilities/utilities_contract_list_test.dart": {
@@ -8260,8 +8260,8 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/controllers/wardrobe_looks_controller_test.dart": {
-    "mtime": 1791851282.1047122,
-    "ast_hash": "437d525e954c0109cca892094942343f",
+    "mtime": 1792574555.998915,
+    "ast_hash": "ce7f9f56f4c8cc3eb07d7f6b1e406247",
     "semantic_hash": ""
   },
   "test/features/wardrobe/controllers/wardrobe_reports_controller_test.dart": {
@@ -8305,8 +8305,8 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/data/wardrobe_items_repository_test.dart": {
-    "mtime": 1792421044.9699557,
-    "ast_hash": "1df95febc255e442d6c380b55b93904e",
+    "mtime": 1792574554.0447328,
+    "ast_hash": "3f66a0676f628c223f10975ec2b7eada",
     "semantic_hash": ""
   },
   "test/features/wardrobe/data/wardrobe_lifecycle_repository_test.dart": {
@@ -8440,8 +8440,8 @@
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/wardrobe_home_screen_test.dart": {
-    "mtime": 1792522509.7671294,
-    "ast_hash": "76659751212d1124bb37a20cc2da0190",
+    "mtime": 1792580671.6376858,
+    "ast_hash": "0f4cafc8d5d796e517eca12c6e2de2af",
     "semantic_hash": ""
   },
   "test/features/wardrobe/ui/wardrobe_item_detail_screen_test.dart": {
@@ -9820,8 +9820,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/generated/manifest.yaml": {
-    "mtime": 1792564755.0767102,
-    "ast_hash": "1f2d5e3dcb27180aadcfbe10e90948bd",
+    "mtime": 1792574270.2209666,
+    "ast_hash": "6ef63bdf417db3cc5dcc4ca5bed76f7b",
     "semantic_hash": ""
   },
   "linux/CMakeLists.txt": {
@@ -10525,8 +10525,8 @@
     "semantic_hash": ""
   },
   "test/features/notifications/notification_settings_screens_test.dart": {
-    "mtime": 1792472700.0527365,
-    "ast_hash": "447ac041d251293d99fa2d5b9932ef9c",
+    "mtime": 1792580646.46716,
+    "ast_hash": "d28c710aba6cff5da6f0b6fafadaaf97",
     "semantic_hash": ""
   },
   "test/features/notifications/notification_tile_test.dart": {
@@ -10660,8 +10660,8 @@
     "semantic_hash": ""
   },
   "test/features/profile/profile_screens_test.dart": {
-    "mtime": 1792544952.042136,
-    "ast_hash": "962dc0f5b5c7c6e7020647677f2771f6",
+    "mtime": 1792580646.2817092,
+    "ast_hash": "a873e4aaba11da903f1219ba90e93471",
     "semantic_hash": ""
   },
   "lib/features/subscription_tracker/data/subscription_tracker_sync.dart": {
@@ -10805,8 +10805,8 @@
     "semantic_hash": ""
   },
   "test/features/printing/ui/printing_spool_detail_screen_test.dart": {
-    "mtime": 1792522509.5720947,
-    "ast_hash": "20d3374a04a0dc1d1354dd21207ad6bf",
+    "mtime": 1792579736.1315742,
+    "ast_hash": "b9d2baf99e4ff10153d7a2b3feeb2ca8",
     "semantic_hash": ""
   },
   "test/features/printing/ui/widgets/printing_job_tile_test.dart": {
@@ -10955,8 +10955,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/widgets/wardrobe_home_sections.dart": {
-    "mtime": 1792525425.5726078,
-    "ast_hash": "a112df445b42c9737ff36cecae0fc1e7",
+    "mtime": 1792574489.0732412,
+    "ast_hash": "ab39d43c59592186e8682dc6ce658d94",
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/widgets/wardrobe_picker_sheet.dart": {
@@ -11065,8 +11065,8 @@
     "semantic_hash": ""
   },
   "test/features/settings/settings_screens_test.dart": {
-    "mtime": 1792542096.0484078,
-    "ast_hash": "f1690f5d3aa76642a4207ab0dd673bf0",
+    "mtime": 1792580646.369808,
+    "ast_hash": "1dcfc436d44cdd0cdcf5b312d1cd7fc2",
     "semantic_hash": ""
   },
   "docs/queue-reports/09-calendar.md": {
@@ -11350,8 +11350,8 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/execution-progress.md": {
-    "mtime": 1792566161.210983,
-    "ast_hash": "61dcef35d0aa1c51a75e7da0647642d1",
+    "mtime": 1792572286.1645093,
+    "ast_hash": "4ec989b7049918d8cc02743de2d3dea3",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/wave-00-baseline.md": {
@@ -11435,8 +11435,8 @@
     "semantic_hash": ""
   },
   "lib/core/theme/hoomi_glass.dart": {
-    "mtime": 1792547800.4594922,
-    "ast_hash": "47a778c4763b7efbeb215abb23feed06",
+    "mtime": 1792574411.855794,
+    "ast_hash": "f62a211993bde8d6a8ac361d8d7c6129",
     "semantic_hash": ""
   },
   "test/core/theme/app_theme_test.dart": {
@@ -11470,8 +11470,8 @@
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_card.dart": {
-    "mtime": 1792544234.7605305,
-    "ast_hash": "b882ab4a2e6057826c8b94b115dac2cb",
+    "mtime": 1792579467.779854,
+    "ast_hash": "44559a7051324489fde0dd9f4f64ccae",
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_chips.dart": {
@@ -11565,8 +11565,8 @@
     "semantic_hash": ""
   },
   "lib/features/shell/data/shell_layout_controller.dart": {
-    "mtime": 1792567454.034914,
-    "ast_hash": "74897ae1382518cd0aadc9e7ee730e67",
+    "mtime": 1792574281.9543831,
+    "ast_hash": "3a00b3b9586734664537e8700b84bf69",
     "semantic_hash": ""
   },
   "lib/features/shell/data/shell_layout_store.dart": {
@@ -11575,18 +11575,18 @@
     "semantic_hash": ""
   },
   "lib/features/shell/models/shell_layout.dart": {
-    "mtime": 1792459015.1695194,
-    "ast_hash": "68f57ccca9959ffddceb2597f8899573",
+    "mtime": 1792574281.9541502,
+    "ast_hash": "bca2c44dfc4da9338a564ba3c15705dd",
     "semantic_hash": ""
   },
   "lib/features/shell/models/shell_layout.freezed.dart": {
-    "mtime": 1792544761.2980428,
-    "ast_hash": "f5a3e59c93e05cfa84b83c4cc5ce24eb",
+    "mtime": 1792574552.3977969,
+    "ast_hash": "fda18791c00c856af264f63d6c05b52a",
     "semantic_hash": ""
   },
   "lib/features/shell/models/shell_layout.g.dart": {
-    "mtime": 1792544761.562043,
-    "ast_hash": "f5ba3b48d9f112d2cb1ac031f476af5e",
+    "mtime": 1792574552.4957972,
+    "ast_hash": "913cc046e62fbb302cb17ccee497f605",
     "semantic_hash": ""
   },
   "test/features/_shared/module_identity_test.dart": {
@@ -11615,13 +11615,13 @@
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/desk_sidebar.dart": {
-    "mtime": 1792463284.9426289,
-    "ast_hash": "923e6dd428a924b7a7b3ac32b057effb",
+    "mtime": 1792574248.7076194,
+    "ast_hash": "ee9dbedc17ab0c6b2df1503de99566db",
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/glass_bottom_bar.dart": {
-    "mtime": 1792461575.449804,
-    "ast_hash": "b018f2f83d3297a68a2257d729284662",
+    "mtime": 1792574411.857959,
+    "ast_hash": "25fbb6307f2f27e368be269086ed1b48",
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/glass_drawer.dart": {
@@ -11630,8 +11630,8 @@
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/glass_top_bar.dart": {
-    "mtime": 1792567419.0907457,
-    "ast_hash": "af26d1c2e2a3e2ea0319e87770cdd27c",
+    "mtime": 1792574411.8586545,
+    "ast_hash": "dab075ad9c20bc55940e0edf7457b751",
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/household_header.dart": {
@@ -11715,8 +11715,8 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/home/home_grid.dart": {
-    "mtime": 1792465470.2333422,
-    "ast_hash": "1335b17159c962c42e8e92faf1c689a9",
+    "mtime": 1792574281.9551482,
+    "ast_hash": "faf13499f90f946ef68bf35d2a664b70",
     "semantic_hash": ""
   },
   "lib/features/dashboard/home/home_widget_registry.dart": {
@@ -11740,8 +11740,8 @@
     "semantic_hash": ""
   },
   "test/features/dashboard/home_grid_test.dart": {
-    "mtime": 1792465470.2393422,
-    "ast_hash": "239c0758a0c327197d8d4848661e7276",
+    "mtime": 1792574658.1108956,
+    "ast_hash": "178a222b977f1dfef7d8f139e8033c84",
     "semantic_hash": ""
   },
   "test/features/dashboard/home_screen_test.dart": {
@@ -11970,8 +11970,8 @@
     "semantic_hash": ""
   },
   "test/features/food/food_detail_redesign_test.dart": {
-    "mtime": 1792491030.63727,
-    "ast_hash": "9bfe8b22b946ca9a6157fa3585ab69ed",
+    "mtime": 1792580646.2268136,
+    "ast_hash": "0f37cc10ff75dd72eb1d502b155c4461",
     "semantic_hash": ""
   },
   "test/features/food/pantry_lists_redesign_test.dart": {
@@ -11990,8 +11990,8 @@
     "semantic_hash": ""
   },
   "test/features/recipes/recipes_redesign_test.dart": {
-    "mtime": 1792490161.4571466,
-    "ast_hash": "5ec32562848eab6cb3c3bd06b43ae06f",
+    "mtime": 1792580646.3408313,
+    "ast_hash": "a7c0e7832c90ba7a1372c6cc32a664bc",
     "semantic_hash": ""
   },
   "test/features/recipes/recipes_secondary_redesign_test.dart": {
@@ -12100,8 +12100,8 @@
     "semantic_hash": ""
   },
   "test/features/utilities/utilities_redesign_test.dart": {
-    "mtime": 1792504517.6390538,
-    "ast_hash": "8a28a25d10e6ebf90b434769c7266625",
+    "mtime": 1792580646.4352646,
+    "ast_hash": "27f11e4fbacaa1b6c595df6bfc422f51",
     "semantic_hash": ""
   },
   ".superpowers/sdd/wave-09-money/FINAL-pkg.md": {
@@ -13235,8 +13235,8 @@
     "semantic_hash": ""
   },
   "lib/features/wardrobe/ui/home/wardrobe_home_today.dart": {
-    "mtime": 1792522730.8272364,
-    "ast_hash": "c1a9047418d85c878cbab8972710c1cf",
+    "mtime": 1792574462.1351476,
+    "ast_hash": "3d04bbf4e44e55adc96732a26c69e3e0",
     "semantic_hash": ""
   },
   "test/features/calendar/calendar_redesign_test.dart": {
@@ -14470,8 +14470,8 @@
     "semantic_hash": ""
   },
   "test/features/profile/profile_redesign_test.dart": {
-    "mtime": 1792545049.4924793,
-    "ast_hash": "a4bbcc6c64001e67309176d5aa349c21",
+    "mtime": 1792580646.2546391,
+    "ast_hash": "f28c86cc9e418bba6cc79c7e21b63acd",
     "semantic_hash": ""
   },
   "test/features/settings/appearance_redesign_test.dart": {
@@ -14765,12 +14765,12 @@
     "semantic_hash": ""
   },
   "lib/features/_shared/branding/branding_models.freezed.dart": {
-    "mtime": 1792544761.2950428,
+    "mtime": 1792574552.386797,
     "ast_hash": "18fd038f01856dfafc712b888aa29e19",
     "semantic_hash": ""
   },
   "lib/features/_shared/branding/branding_models.g.dart": {
-    "mtime": 1792544761.561505,
+    "mtime": 1792574552.4927971,
     "ast_hash": "c6a3adc618836917a1c90de12dfa58d6",
     "semantic_hash": ""
   },
@@ -15090,63 +15090,78 @@
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/bottom_bar_docked.png": {
-    "mtime": 1792564657.2514026,
-    "ast_hash": "31e0edcaff017f8be52a8935dc35d3d4",
+    "mtime": 1792579767.3216326,
+    "ast_hash": "df7119f44b6c024fdf2ad57b7fe7ff20",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/bottom_bar_floating.png": {
-    "mtime": 1792564657.1234026,
-    "ast_hash": "5f6b54ed44e415303169f1b1be478613",
+    "mtime": 1792579767.1285565,
+    "ast_hash": "5521dda036923eb9b9279410c25603d5",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/calendar.png": {
-    "mtime": 1792564659.5534034,
-    "ast_hash": "fda1efa6d119ae594e232b7ff045a5c1",
+    "mtime": 1792579769.6315835,
+    "ast_hash": "bd63bc46c8056f27932e0bb9dcc607d2",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/desktop_shell.png": {
-    "mtime": 1792564657.6374028,
+    "mtime": 1792579767.8298764,
     "ast_hash": "5507570471ee20f50958723e2c6111ba",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/home_aurora_dark.png": {
-    "mtime": 1792564656.9794025,
-    "ast_hash": "683beb501ae76ee2ce2beefc4a44cad8",
+    "mtime": 1792579766.9295874,
+    "ast_hash": "26d2c3d974b1e1cb8f7bcb64066b4512",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/home_frost_light.png": {
-    "mtime": 1792564656.7424023,
-    "ast_hash": "277263a19d2d25b91eaf526dce86ad8e",
+    "mtime": 1792579766.5986557,
+    "ast_hash": "4295cf59479676cb37bde6e18a22c2e5",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/item_detail.png": {
-    "mtime": 1792564658.245403,
-    "ast_hash": "290f1e86a18e79cf65d02eb3e6f6ece2",
+    "mtime": 1792579768.55954,
+    "ast_hash": "0021447ff9610b491744a30beafef839",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/items_list.png": {
-    "mtime": 1792564657.9524028,
+    "mtime": 1792579768.1854193,
     "ast_hash": "b0a7e2444d016d4b75419ec7d911e698",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/look_and_feel.png": {
-    "mtime": 1792564659.7144036,
-    "ast_hash": "2d5525d4fd5b1329cd9b1eaff37301d3",
+    "mtime": 1792579769.8509638,
+    "ast_hash": "392f0cee9086d1be88677ba604a07b09",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/money_hub.png": {
-    "mtime": 1792564659.4114034,
+    "mtime": 1792579769.4229693,
     "ast_hash": "5866f0d56340b5d83a1ad91f09e51c11",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/pantry.png": {
-    "mtime": 1792564658.9794033,
+    "mtime": 1792579768.817818,
     "ast_hash": "fa8a5a224d53a86104b14edce5116906",
     "semantic_hash": ""
   },
   "test/redesign/goldens/png/shopping_list.png": {
-    "mtime": 1792564659.1984034,
-    "ast_hash": "1e7fbcdbed10867cd4dddf01690a45d6",
+    "mtime": 1792579769.1166625,
+    "ast_hash": "6eee77f84bc1cf2db46dc62a100c3f6a",
+    "semantic_hash": ""
+  },
+  "lib/features/wardrobe/controllers/wardrobe_item_covers_provider.dart": {
+    "mtime": 1792574398.443641,
+    "ast_hash": "6fb0a146536e51c4e2c3754512450c8b",
+    "semantic_hash": ""
+  },
+  "test/features/wardrobe/ui/wardrobe_cover_image_test.dart": {
+    "mtime": 1792580649.472158,
+    "ast_hash": "8f66ec176d780a5b6a87a15512c53e36",
+    "semantic_hash": ""
+  },
+  "test/helpers/glass_scroll.dart": {
+    "mtime": 1792580637.0911648,
+    "ast_hash": "b43b951fac0c31304b7dc5c76bf23439",
     "semantic_hash": ""
   }
 }

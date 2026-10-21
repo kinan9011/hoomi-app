@@ -9365,6 +9365,8 @@
   "todayBlockTitle": "قائمة اليوم",
   "todayBlockDesc": "أشياء تحتاج إلى انتباهك",
   "shellOpenMenu": "فتح القائمة",
+  "shellCollapseMenu": "طي القائمة",
+  "shellExpandMenu": "توسيع القائمة",
   "shellSearchAnything": "ابحث عن أي شيء",
   "shellAdd": "إضافة",
   "shellAddSomething": "أضف شيئًا",

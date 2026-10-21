@@ -50,7 +50,7 @@ class GlassBottomBar extends ConsumerWidget {
           children: [
             Expanded(
               child: GlassSurface(
-                decoration: g.bar.copyWith(borderRadius: pill),
+                decoration: g.chrome.copyWith(borderRadius: pill),
                 blur: g.barBlur,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -79,7 +79,7 @@ class GlassBottomBar extends ConsumerWidget {
           top: 8,
           bottom: 0,
           child: GlassSurface(
-            decoration: g.bar.copyWith(
+            decoration: g.chrome.copyWith(
               borderRadius: BorderRadius.vertical(top: r),
               border: Border(top: BorderSide(color: g.rim)),
             ),

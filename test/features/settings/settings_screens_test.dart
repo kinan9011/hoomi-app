@@ -28,6 +28,7 @@ import 'package:hoomi_app/features/settings/ui/tools_screen.dart';
 import 'package:hoomi_app/features/settings/ui/trash_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../helpers/glass_scroll.dart';
 
 // ── Fakes ──────────────────────────────────────────────────────────────
 
@@ -623,7 +624,7 @@ void main() {
     tester,
   ) async {
     await pump(tester, const ToolsScreen());
-    await tester.ensureVisible(find.text('Set Primary Photos'));
+    await tester.ensureCentered(find.text('Set Primary Photos'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Set Primary Photos'));
     await tester.pumpAndSettle();

@@ -11,6 +11,7 @@ import 'package:mocktail/mocktail.dart';
 
 import 'meal_plan_fakes.dart' show FakeMealPlanRepository;
 import 'recipe_detail_fixtures.dart';
+import '../../helpers/glass_scroll.dart';
 
 void main() {
   late MockRecipesRepository repo;
@@ -78,7 +79,7 @@ void main() {
       expect(find.text('0.5 L'), findsOneWidget);
       expect(find.text(l10n.recipeDetailServingsCount(2)), findsOneWidget);
 
-      await tester.ensureVisible(
+      await tester.ensureCentered(
         find.byTooltip(l10n.recipeDetailServingsIncrease),
       );
       await tester.pump();
@@ -135,13 +136,13 @@ void main() {
     // Editing controls step aside while cooking.
     expect(find.byTooltip(l10n.recipeDetailItemActions('Flour')), findsNothing);
 
-    await tester.ensureVisible(find.text('Mix everything'));
+    await tester.ensureCentered(find.text('Mix everything'));
     await tester.pump();
     await tester.tap(find.text('Mix everything'));
     await tester.pump();
     expect(find.text(l10n.recipeDetailStepsProgress(1, 2)), findsOneWidget);
 
-    await tester.ensureVisible(find.byTooltip(l10n.recipeDetailTimerStart(5)));
+    await tester.ensureCentered(find.byTooltip(l10n.recipeDetailTimerStart(5)));
     await tester.pump();
     await tester.tap(find.byTooltip(l10n.recipeDetailTimerStart(5)));
     await tester.pump();
@@ -151,7 +152,7 @@ void main() {
     await tester.pump();
     expect(find.text('05:00'), findsNothing);
 
-    await tester.ensureVisible(find.text(l10n.recipeDetailCookStop));
+    await tester.ensureCentered(find.text(l10n.recipeDetailCookStop));
     await tester.pump();
     await tester.tap(find.text(l10n.recipeDetailCookStop));
     await tester.pump();
@@ -171,11 +172,11 @@ void main() {
     ).thenThrow(Exception('500'));
     await pumpDetail(tester, repo: repo);
 
-    await tester.ensureVisible(find.text(l10n.recipeDetailEditNotes));
+    await tester.ensureCentered(find.text(l10n.recipeDetailEditNotes));
     await tester.pump();
     await tester.tap(find.text(l10n.recipeDetailEditNotes));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text(l10n.recipeDetailSaveNotes));
+    await tester.ensureCentered(find.text(l10n.recipeDetailSaveNotes));
     await tester.pump();
     await tester.tap(find.text(l10n.recipeDetailSaveNotes));
     await tester.pumpAndSettle();

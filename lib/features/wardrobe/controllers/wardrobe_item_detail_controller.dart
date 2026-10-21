@@ -22,6 +22,7 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../data/wardrobe_items_repository.dart';
 import '../models/wardrobe_core_models.dart';
+import 'wardrobe_item_covers_provider.dart';
 import 'wardrobe_mutation_status.dart';
 import 'wardrobe_ws_reload.dart';
 
@@ -195,6 +196,19 @@ final wardrobeItemDetailControllerProvider = StateNotifierProvider.autoDispose
         ref,
         (e) => wardrobeMutationOf(e, const {'photo'}, id: itemId),
         controller.refresh,
+      );
+      // A photo upload/patch/delete can change the item's cover on the
+      // home and look tiles.
+      var photoStatus = WardrobeMutationStatus.idle;
+      ref.onDispose(
+        controller.addListener((state) {
+          final previous = photoStatus;
+          photoStatus = state.photoStatus;
+          if (previous != photoStatus &&
+              photoStatus == WardrobeMutationStatus.success) {
+            ref.invalidate(wardrobeItemCoversProvider);
+          }
+        }, fireImmediately: false),
       );
       return controller;
     });

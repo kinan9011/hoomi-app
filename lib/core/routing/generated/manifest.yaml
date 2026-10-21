@@ -462,7 +462,7 @@ routes:
     primary: true
     show_in_drawer: true
     premium: true
-    show_drawer: true
+    show_drawer: false
     show_back_button: false
   - id: printingCreate
     path: /3d-printing/create

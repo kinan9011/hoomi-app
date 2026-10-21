@@ -37,6 +37,7 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../helpers/mock_settings_repository.dart';
 import '../../helpers/screen_matrix.dart';
+import '../../helpers/glass_scroll.dart';
 
 class _MockAuthController extends Mock implements AuthController {}
 
@@ -241,7 +242,7 @@ Future<void> _pumpProfileRouted(WidgetTester tester) async {
 }
 
 Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
-  await tester.ensureVisible(finder);
+  await tester.ensureCentered(finder);
   await tester.pump();
 }
 

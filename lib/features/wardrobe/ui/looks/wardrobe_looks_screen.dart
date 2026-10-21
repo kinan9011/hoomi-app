@@ -25,6 +25,7 @@ import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_looks_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_planning_models.dart';
+import '../items/widgets/wardrobe_item_card.dart';
 import 'wardrobe_planning_labels.dart';
 import 'wardrobe_rules_screen.dart';
 import 'widgets/wardrobe_look_meta_form.dart';
@@ -298,7 +299,13 @@ class _LookCard extends StatelessWidget {
       padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
       child: Row(
         children: [
-          ModIcon.module(HoomiModule.wardrobe, size: 44),
+          WardrobeCoverImage(
+            coverUrl: look.coverUrl,
+            width: 44,
+            height: 44,
+            thumbWidth: 150,
+            fallback: ModIcon.module(HoomiModule.wardrobe, size: 44),
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

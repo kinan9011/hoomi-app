@@ -247,6 +247,20 @@ class ShellLayoutController extends StateNotifier<ShellLayout> {
     );
   }
 
+  /// Widget [id] dragged to [cols] x [rows] cells; [size] follows the width
+  /// so the body picks its small or wide layout.
+  void resizeHomeBlock(String id, int cols, int rows, HomeBlockSize size) =>
+      _edit(
+        (s) => s.copyWith(
+          home: [
+            for (final b in s.home)
+              b.id == id && b.kind == HomeBlockKind.widget
+                  ? b.copyWith(cols: cols, rows: rows, size: size)
+                  : b,
+          ],
+        ),
+      );
+
   /// Design `setOrder`: [visibleIdsInOrder] first, then the blocks the UI
   /// didn't show (module off, unknown widget) in their old order.
   void reorderHome(List<String> visibleIdsInOrder) => _edit((s) {
