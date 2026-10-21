@@ -385,13 +385,10 @@ class _ExpensesEnvelopeFormScreenState
     final dateFmt = DateFormat.yMMMd(locale);
     final state = ref.watch(envelopeFormControllerProvider(widget.editId));
     final saving = state.status == EnvelopeFormStatus.saving;
-    final topBar = shellTopBar(
-      context,
+    final topBar = GlassFormTopBar(
       title: _isEdit
           ? l10n.expensesEnvelopeFormEditTitle
           : l10n.expensesEnvelopesAdd,
-      leading: TopBarLeading.close,
-      actions: const [],
     );
 
     if (_loadingExisting || (_isEdit && state.draft == null)) {

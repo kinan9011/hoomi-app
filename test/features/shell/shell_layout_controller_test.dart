@@ -490,13 +490,14 @@ void main() {
       final c = ShellLayoutController(const ShellLayoutStore(), now: () => 77);
       await c.load();
       final home = c.state.home;
-      expect(home.take(7).map((b) => (b.id, b.kind, b.size)), [
+      expect(home.take(8).map((b) => (b.id, b.kind, b.size)), [
         ('utilities.meterSummary', HomeBlockKind.widget, HomeBlockSize.wide),
         ('food', HomeBlockKind.widget, HomeBlockSize.wide),
         (kTodayBlockId, HomeBlockKind.widget, HomeBlockSize.wide),
+        ('calendar', HomeBlockKind.widget, HomeBlockSize.wide),
         ('expenses', HomeBlockKind.widget, HomeBlockSize.wide),
-        ('subscriptionTracker', HomeBlockKind.widget, HomeBlockSize.small),
-        ('maintenance', HomeBlockKind.widget, HomeBlockSize.small),
+        ('subscriptionTracker', HomeBlockKind.widget, HomeBlockSize.wide),
+        ('maintenance', HomeBlockKind.widget, HomeBlockSize.wide),
         ('inventory', HomeBlockKind.icon, null),
       ]);
       expect(
@@ -514,6 +515,45 @@ void main() {
         isNotNull,
         reason: 'old keys untouched',
       );
+    });
+
+    // R6: sections whose one-tap links live in a module widget's wide body
+    // migrate as wide widgets, so the shortcuts are visible straight away.
+    for (final (section, blocks) in const [
+      ('wardrobe', ['wardrobe']),
+      ('printing', ['printing']),
+      ('maintenance', ['maintenance']),
+      ('subscriptions', ['subscriptionTracker']),
+      ('upcoming', [kTodayBlockId, 'calendar']),
+    ]) {
+      test('$section migrates to wide ${blocks.join(' + ')}', () {
+        final others = {
+          'upcoming',
+          'inventory',
+          'expenses',
+          'wardrobe',
+          'pantry',
+          'printing',
+          'subscriptions',
+          'utilities',
+          'maintenance',
+        }..remove(section);
+        final l = migrateFromDashboardSections([section], others);
+        expect(l.home.take(blocks.length).map((b) => (b.id, b.kind, b.size)), [
+          for (final id in blocks)
+            (id, HomeBlockKind.widget, HomeBlockSize.wide),
+        ]);
+        // Each id once: the icon preset doesn't add a second copy.
+        expect(l.home.map((b) => b.id).toSet().length, l.home.length);
+        expect(l.updatedAt, 0, reason: 'D5: a server copy may still win');
+      });
+    }
+
+    test('hidden upcoming leaves Calendar as a plain icon', () {
+      final l = migrateFromDashboardSections(const [], const {'upcoming'});
+      expect(l.home.any((b) => b.id == kTodayBlockId), isFalse);
+      final calendar = l.home.where((b) => b.id == 'calendar');
+      expect(calendar.every((b) => b.kind == HomeBlockKind.icon), isTrue);
     });
 
     test('no saved keys → defaults', () async {

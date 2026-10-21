@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 
-/// Read-only field that opens a date picker. Uses [InputDecorator] so the
-/// label/value/error layout matches the text fields above it and long
-/// labels wrap instead of squeezing the value.
+/// Read-only field that opens a date picker. Uses [InputDecorator] (the
+/// theme's glass field) so the label/value/error layout matches the text
+/// fields above it and long labels wrap instead of squeezing the value.
 class ItemDateField extends StatelessWidget {
   const ItemDateField({
     super.key,
@@ -34,7 +34,6 @@ class ItemDateField extends StatelessWidget {
           labelText: label,
           errorText: errorText,
           prefixIcon: Icon(icon),
-          border: const OutlineInputBorder(),
           enabled: onTap != null,
           suffixIcon: onClear == null
               ? null

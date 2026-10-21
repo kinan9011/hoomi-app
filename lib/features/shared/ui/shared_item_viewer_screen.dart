@@ -13,6 +13,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/shared_view_repository.dart';
 import '../models/shared_item.dart';
 
@@ -35,26 +36,24 @@ class SharedItemViewerScreen extends ConsumerWidget {
     final collection = async.valueOrNull?.share?.collectionName.trim() ?? '';
 
     return Scaffold(
-      appBar: AppBar(
-        // Start-aligned and ellipsised: a centred title shrinks to nothing
-        // beside the Open Hoomi button at large text.
-        centerTitle: false,
+      // Public, unauthenticated: a glass bar with no leading control and no
+      // shell search / bell / Add; the title is ellipsised by the bar.
+      appBar: GlassTopBar(
+        leading: TopBarLeading.none,
+        showShellActions: false,
         title: Text(
           collection.isNotEmpty ? collection : l10n.sharedViewerTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
         ),
-        automaticallyImplyLeading: false,
         actions: [
-          // Flexible: the label ellipsises instead of overflowing the bar.
-          Flexible(
+          // Capped so a long label at large text can't squeeze the title.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 160),
             child: HButton.ghost(
               small: true,
               label: l10n.sharedViewerOpenApp,
               onPressed: () => context.go('/'),
             ),
           ),
-          const SizedBox(width: HoomiSpacing.sm),
         ],
       ),
       body: SafeArea(

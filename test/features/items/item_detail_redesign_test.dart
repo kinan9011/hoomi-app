@@ -414,7 +414,8 @@ void main() {
     await tester.tap(action);
     await tester.pumpAndSettle();
     // Same confirm as the lending list, then the banner goes away.
-    await tester.tap(find.widgetWithText(FilledButton, 'Mark as Returned'));
+    // The sheet's confirm (the banner behind has the same label).
+    await tester.tap(find.widgetWithText(HButton, 'Mark as Returned').last);
     await tester.pumpAndSettle();
     verify(
       () => repo.markLendingReturned(

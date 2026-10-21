@@ -13,8 +13,7 @@ import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../admin/data/admin_repository.dart';
-import '../../admin/models/admin_models.dart' show BrandingSettings;
+import '../../_shared/branding/public_branding.dart';
 import '../../auth/auth_controller.dart';
 import '../../auth/models/auth_models.dart';
 import '../../notifications/controllers/notifications_controller.dart';
@@ -42,13 +41,6 @@ final _groupStorageProvider = FutureProvider.autoDispose<GroupStorageInfo>((
   ref.watch(activeGroupIdProvider.select((id) => id));
   return ref.watch(settingsRepositoryProvider).fetchGroupStorage();
 });
-
-/// Instance branding (public `GET /api/v1/branding`): its help and support
-/// links feed "Help & tips", which stays hidden while loading, on error or
-/// when the admin configured none.
-final _brandingProvider = FutureProvider.autoDispose<BrandingSettings>(
-  (ref) => ref.watch(adminRepositoryProvider).fetchBranding(),
-);
 
 /// `(icon, label, url)` of every help / support link [b] configures.
 List<(IconData, String, String)> _helpLinks(
@@ -90,7 +82,7 @@ class MoreMenuScreen extends ConsumerWidget {
       notificationsControllerProvider.select((s) => s.unreadCount),
     );
     final storage = ref.watch(_groupStorageProvider).valueOrNull;
-    final branding = ref.watch(_brandingProvider).valueOrNull;
+    final branding = ref.watch(publicBrandingProvider).valueOrNull;
     final helpLinks = branding == null
         ? const <(IconData, String, String)>[]
         : _helpLinks(l10n, branding);

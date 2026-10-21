@@ -199,11 +199,10 @@ class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView> {
     BuildContext context, {
     MaintenanceEntrySummary? existing,
   }) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) =>
-          MaintenanceFormSheet(itemId: widget.itemId, existing: existing),
+    showMaintenanceFormSheet(
+      context,
+      itemId: widget.itemId,
+      existing: existing,
     );
   }
 }

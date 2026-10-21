@@ -8,6 +8,7 @@ import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../data/payment_repository.dart';
 import '../../data/self_host_purchase_controller.dart';
 import '../widgets/health_check_result_view.dart';
@@ -40,7 +41,13 @@ class _SelfHostPurchaseScreenState
     final state = ref.watch(selfHostPurchaseControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.payWizardTitle)),
+      // A purchase flow: no shell search / bell / Add.
+      appBar: shellTopBar(
+        context,
+        title: l10n.payWizardTitle,
+        actions: const [],
+        showShellActions: false,
+      ),
       body: SafeArea(
         // Scrolls so the keyboard / large text never overflows a step; the
         // capped width keeps the form readable on tablet and desktop.

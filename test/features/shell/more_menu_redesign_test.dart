@@ -13,9 +13,7 @@ import 'package:hoomi_app/core/routing/generated/manifest.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
 import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
-import 'package:hoomi_app/features/admin/data/admin_repository.dart';
-import 'package:hoomi_app/features/admin/models/admin_models.dart'
-    show BrandingSettings, HelpLinks, SupportLink;
+import 'package:hoomi_app/features/_shared/branding/public_branding.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
@@ -24,6 +22,7 @@ import 'package:hoomi_app/features/settings/data/locale_notifier.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:hoomi_app/features/shell/ui/more_menu_screen.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -82,16 +81,6 @@ class _FakeSettingsRepository extends SettingsRepository {
   @override
   Future<List<GroupInfo>> fetchAllGroups({CancelToken? cancelToken}) async =>
       const [GroupInfo(id: 'group-1', name: 'Becker home')];
-}
-
-class _FakeAdminRepository extends AdminRepository {
-  _FakeAdminRepository(this.branding) : super(Dio());
-
-  final BrandingSettings branding;
-
-  @override
-  Future<BrandingSettings> fetchBranding({CancelToken? cancelToken}) async =>
-      branding;
 }
 
 class _FakeServerPreferencesStore implements ServerPreferencesStore {
@@ -185,9 +174,7 @@ Future<GoRouter> _pump(
       settingsRepositoryProvider.overrideWith(
         (ref) => _FakeSettingsRepository(),
       ),
-      adminRepositoryProvider.overrideWith(
-        (ref) => _FakeAdminRepository(branding),
-      ),
+      publicBrandingProvider.overrideWith((ref) async => branding),
       serverConfigControllerProvider.overrideWith(
         (ref) => _TestServerConfigController(),
       ),
@@ -238,6 +225,21 @@ const _adminPages = <String, String>{
 };
 
 void main() {
+  test('moreNotificationsNew is an ICU plural (en / de / ar forms)', () {
+    final en = lookupAppLocalizations(const Locale('en'));
+    final de = lookupAppLocalizations(const Locale('de'));
+    final ar = lookupAppLocalizations(const Locale('ar'));
+    expect(en.moreNotificationsNew(1), '1 new');
+    expect(en.moreNotificationsNew(3), '3 new');
+    expect(de.moreNotificationsNew(1), '1 neu');
+    expect(de.moreNotificationsNew(5), '5 neu');
+    expect(ar.moreNotificationsNew(1), 'إشعار جديد واحد');
+    expect(ar.moreNotificationsNew(2), 'إشعاران جديدان');
+    expect(ar.moreNotificationsNew(3), '3 إشعارات جديدة');
+    expect(ar.moreNotificationsNew(11), '11 إشعارًا جديدًا');
+    expect(ar.moreNotificationsNew(100), '100 إشعار جديد');
+  });
+
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();

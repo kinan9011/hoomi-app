@@ -32,7 +32,6 @@ import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:hoomi_app/features/dashboard/ui/cached_staleness_pill.dart';
-import 'package:hoomi_app/features/dashboard/ui/widgets/upcoming_strip.dart';
 import 'package:hoomi_app/core/widgets/glass/glass.dart' show ModIcon;
 import 'package:hoomi_app/features/shell/data/module_nav_tree.dart';
 import 'package:hoomi_app/features/shell/data/shell_layout_controller.dart';
@@ -807,7 +806,10 @@ void main() {
     );
 
     expect(find.text('Today'), findsOneWidget);
-    await tester.tap(find.text('Boiler check with a deliberately long title'));
+    // The caption (first) and the event's own shortcut link (W12 D4 audit).
+    final title = find.text('Boiler check with a deliberately long title');
+    expect(title, findsNWidgets(2));
+    await tester.tap(title.first);
     await tester.pumpAndSettle();
     expect(find.text('CALENDAR SCREEN'), findsOneWidget);
   });
@@ -1033,21 +1035,5 @@ void main() {
     expect(ago(const Duration(minutes: 5)), '5 minutes ago');
     expect(ago(const Duration(hours: 3)), '3 hours ago');
     expect(ago(const Duration(days: 3)), 'Oct 9, 2026');
-  });
-
-  test('upcoming date label uses Today / Tomorrow', () {
-    final now = DateTime(2026, 10, 12, 18);
-    expect(
-      upcomingDateLabel(_en, 'en', DateTime(2026, 10, 12, 9), now),
-      'Today',
-    );
-    expect(
-      upcomingDateLabel(_en, 'en', DateTime(2026, 10, 13), now),
-      'Tomorrow',
-    );
-    expect(
-      upcomingDateLabel(_en, 'en', DateTime(2026, 10, 15), now),
-      'Thu, Oct 15',
-    );
   });
 }

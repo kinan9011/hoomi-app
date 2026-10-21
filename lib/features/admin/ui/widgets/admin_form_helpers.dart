@@ -233,22 +233,27 @@ class AdminToggleRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final change = onChanged;
-    return Opacity(
-      opacity: change == null ? 0.5 : 1,
-      child: MergeSemantics(
+    // The toggle dims itself when disabled; the text and icon dim here.
+    Widget dim(Widget child) =>
+        change == null ? Opacity(opacity: 0.5, child: child) : child;
+    // Screen readers: the switch says the title, the help text follows as
+    // the hint ("Title, switch, on, help"), each read once.
+    return MergeSemantics(
+      child: Semantics(
+        hint: subtitle,
         child: HRow(
           divider: divider,
-          leading: leading,
-          title: Text(title),
-          subtitle: subtitle == null ? null : Text(subtitle!),
+          leading: leading == null ? null : dim(leading!),
+          title: dim(ExcludeSemantics(child: Text(title))),
+          subtitle: subtitle == null
+              ? null
+              : dim(ExcludeSemantics(child: Text(subtitle!))),
           onTap: change == null ? null : () => change(!value),
-          trailing: IgnorePointer(
-            ignoring: change == null,
-            child: HToggle(
-              value: value,
-              semanticLabel: title,
-              onChanged: change ?? (_) {},
-            ),
+          trailing: HToggle(
+            value: value,
+            semanticLabel: title,
+            enabled: change != null,
+            onChanged: change ?? (_) {},
           ),
         ),
       ),

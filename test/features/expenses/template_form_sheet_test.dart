@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_templates_page_controller.dart';
@@ -269,14 +270,7 @@ void main() {
         scheduleNextTime: '1700000000000',
       );
       await _pumpForm(tester, controller: controller, template: existing);
-      expect(
-        tester
-            .widget<SwitchListTile>(
-              find.byKey(const Key('templateForm.isScheduled')),
-            )
-            .value,
-        isTrue,
-      );
+      expect(_scheduledToggle(tester).value, isTrue);
       expect(find.byKey(const Key('templateForm.frequency')), findsOneWidget);
     },
   );
@@ -286,14 +280,7 @@ void main() {
     (tester) async {
       final controller = _makeController();
       await _pumpForm(tester, controller: controller);
-      expect(
-        tester
-            .widget<SwitchListTile>(
-              find.byKey(const Key('templateForm.isScheduled')),
-            )
-            .value,
-        isFalse,
-      );
+      expect(_scheduledToggle(tester).value, isFalse);
       expect(find.byKey(const Key('templateForm.frequency')), findsNothing);
       expect(find.byKey(const Key('templateForm.scheduleType')), findsNothing);
     },
@@ -506,12 +493,13 @@ void main() {
       scheduleNextTime: '1700000000000',
     );
     await _pumpForm(tester, controller: controller, template: existing);
-    final tile = tester.widget<SwitchListTile>(
-      find.byKey(const Key('templateForm.isScheduled')),
-    );
+    final toggle = _scheduledToggle(tester);
     // Backend TemplateUpdate has no templateType; flipping it used to send
     // interval 0 for a still-scheduled row (backend scheduler hang).
-    expect(tile.onChanged, isNull);
+    expect(toggle.enabled, isFalse);
+    await tester.tap(find.byKey(const Key('templateForm.isScheduled')));
+    await tester.pump();
+    expect(_scheduledToggle(tester).value, isTrue);
   });
 
   testWidgets('scheduled template without an account fails validation', (
@@ -559,3 +547,11 @@ void main() {
     expect(find.byKey(const Key('templateForm.saveError')), findsOneWidget);
   });
 }
+
+/// The glass switch inside the "Scheduled" row.
+HToggle _scheduledToggle(WidgetTester tester) => tester.widget<HToggle>(
+  find.descendant(
+    of: find.byKey(const Key('templateForm.isScheduled')),
+    matching: find.byType(HToggle),
+  ),
+);

@@ -111,6 +111,9 @@ class _ExpensesLocationMapPickerScreenState
             ),
             child: GlassCard(
               padding: const EdgeInsets.all(12),
+              // Cancel / Confirm are never inside a scroll view, so they stay
+              // fully visible; the coordinate text is capped at two lines and
+              // the map's points list gives up height instead.
               child: Wrap(
                 alignment: WrapAlignment.end,
                 crossAxisAlignment: WrapCrossAlignment.center,
@@ -123,6 +126,8 @@ class _ExpensesLocationMapPickerScreenState
                       _picked == null
                           ? l10n.expensesFormLocationNotPicked
                           : '${_picked!.lat.toStringAsFixed(5)}, ${_picked!.lng.toStringAsFixed(5)}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: hText(
                         context,
                         14.5,

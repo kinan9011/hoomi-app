@@ -309,6 +309,7 @@ class _UtilitiesContractFormScreenState
           title: _isEdit
               ? l10n.utilitiesEditContractTitle
               : l10n.utilitiesAddContractTitle,
+          showShellActions: false,
         ),
         body: const LoadingView(),
       );
@@ -321,6 +322,7 @@ class _UtilitiesContractFormScreenState
         title: _isEdit
             ? l10n.utilitiesEditContractTitle
             : l10n.utilitiesAddContractTitle,
+        showShellActions: false,
       ),
       bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: _submitting,

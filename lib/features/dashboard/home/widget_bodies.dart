@@ -13,7 +13,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/pantry/pantry_enums.dart';
-import '../../../core/routing/adaptive_shell.dart' show openModuleRoute;
+import '../../../core/routing/adaptive_shell.dart'
+    show isBranchRoot, openModuleRoute;
 import '../../../core/routing/generated/manifest.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/utils/calendar_days.dart';
@@ -41,6 +42,7 @@ import '../../supplies/data/supplies_repository.dart';
 import '../../supplies/data/supplies_sync.dart';
 import '../../supplies/models/supplies_models.dart';
 import '../../wardrobe/controllers/wardrobe_picker_providers.dart';
+import '../../wardrobe/data/wardrobe_dashboard_summary_provider.dart';
 import '../data/dashboard_controller.dart';
 import '../data/dashboard_expenses_provider.dart';
 import '../data/dashboard_food_providers.dart'
@@ -213,6 +215,66 @@ String _dayLabel(BuildContext context, DateTime date) {
   return DateFormat.MMMEd(
     Localizations.localeOf(context).toString(),
   ).format(date);
+}
+
+/// Opens [route] from Home: a module root switches branch, a deeper page is
+/// pushed so Back returns Home.
+void _open(BuildContext context, String route) =>
+    isBranchRoot(route) ? openModuleRoute(context, route) : context.push(route);
+
+/// A one-tap link in a wide body's [_Shortcuts] row.
+class _Link extends StatelessWidget {
+  const _Link({required this.icon, required this.label, required this.route});
+
+  final IconData icon;
+  final String label;
+  final String route;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    // Long names (items, events) ellipsize instead of filling the row.
+    constraints: const BoxConstraints(maxWidth: 220),
+    child: HButton.glass(
+      small: true,
+      icon: icon,
+      label: label,
+      onPressed: () => _open(context, route),
+    ),
+  );
+}
+
+/// A wide body's figure ([top]) over one row of [links]: the one-tap
+/// shortcuts the old dashboard sections had (D4). The row stays pinned
+/// under the figure, which is clipped first, and scrolls sideways when the
+/// links don't fit.
+class _Shortcuts extends StatelessWidget {
+  const _Shortcuts({required this.top, required this.links});
+
+  final Widget top;
+  final List<Widget> links;
+
+  @override
+  Widget build(BuildContext context) {
+    if (links.isEmpty) return top;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: ClipRect(child: top)),
+        const SizedBox(height: 8),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final (i, link) in links.indexed) ...[
+                if (i > 0) const SizedBox(width: 6),
+                link,
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 // ─── Today ────────────────────────────────────────────────────────────────────
@@ -524,7 +586,7 @@ class _ShoppingBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(shoppingListsControllerProvider);
-    // Same pick as `ActiveShoppingListWidget`: the first active non-template
+    // The old active-list card's pick: the first active non-template
     // list, never a completed one or a template.
     final list = state.items
         .where((l) => l.status == ShoppingListStatus.active && !l.isTemplate)
@@ -616,7 +678,7 @@ class _MaintenanceBody extends ConsumerWidget {
           1 => l10n.dashboardUpcomingTomorrow,
           final d => l10n.homeDays(d),
         };
-        return _fit(
+        final figure = _fit(
           _Big(
             when,
             wide && next.itemName.isNotEmpty
@@ -624,6 +686,26 @@ class _MaintenanceBody extends ConsumerWidget {
                 : next.name,
             wide: wide,
           ),
+        );
+        if (!wide) return figure;
+        // The old alerts section opened the alert's item in one tap.
+        return _Shortcuts(
+          top: figure,
+          links: [
+            _Link(
+              icon: HoomiModule.maintenance.glyph,
+              label: next.name,
+              route: Routes.maintenanceDetail_(id: next.id),
+            ),
+            if (next.itemId.isNotEmpty)
+              _Link(
+                icon: HoomiModule.inventory.glyph,
+                label: next.itemName.isNotEmpty
+                    ? next.itemName
+                    : l10n.homeWidgetOpen,
+                route: Routes.itemsDetail_(id: next.itemId),
+              ),
+          ],
         );
       },
     );
@@ -689,7 +771,7 @@ class _CalendarBody extends ConsumerWidget {
       onRetry: () => ref.invalidate(dashboardUpcomingProvider),
       (events) {
         final next = events.firstOrNull;
-        return _fit(
+        final figure = _fit(
           next == null
               ? _Big(
                   l10n.homeWidgetNothingSoon,
@@ -697,6 +779,15 @@ class _CalendarBody extends ConsumerWidget {
                   wide: wide,
                 )
               : _Big(_dayLabel(context, next.date), next.title, wide: wide),
+        );
+        if (!wide) return figure;
+        // The old Upcoming strip: each event opens its own page.
+        return _Shortcuts(
+          top: figure,
+          links: [
+            for (final e in events.take(3))
+              _Link(icon: e.icon, label: e.title, route: e.route),
+          ],
         );
       },
     );
@@ -716,7 +807,7 @@ class _SubscriptionsBody extends ConsumerWidget {
       onRetry: () => ref.invalidate(subscriptionTrackerStatsProvider),
       (stats) {
         final currency = stats.primaryCurrency;
-        // Same formatting as `SubscriptionTrackerWidget`.
+        // The primary currency's total, like the module's own stats.
         final total = currency == null
             ? formatSubscriptionNumber(context, stats.monthlyTotal)
             : formatSubscriptionMoney(context, stats.monthlyTotal, currency);
@@ -775,7 +866,7 @@ class _RecipesBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    // The unfiltered picker list, like `ActiveRecipesWidget`.
+    // The unfiltered picker list, like the old active-recipes card.
     final state = ref.watch(recipePickerControllerProvider);
     if (state.recipes.isEmpty) {
       if (state.status == RecipeListStatus.initial ||
@@ -844,7 +935,7 @@ class _WardrobeBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    return _whenAsync(
+    final figure = _whenAsync(
       ref.watch(wardrobePickableItemsProvider),
       onRetry: () => ref.invalidate(wardrobePickableItemsProvider),
       (items) => _fit(
@@ -854,6 +945,43 @@ class _WardrobeBody extends ConsumerWidget {
           wide: wide,
         ),
       ),
+    );
+    if (!wide) return figure;
+    // The old Wardrobe card's links: log today's outfit, lending, and its
+    // best cost-per-wear item. Until the summary loads there is no item
+    // link (no flicker); when it fails or has no wear history yet, the first
+    // wardrobe item stands in, so the link never just vanishes.
+    final summary = ref.watch(wardrobeDashboardSummaryProvider);
+    final best = summary.valueOrNull?.topCostPerWear.firstOrNull;
+    final first = ref
+        .watch(wardrobePickableItemsProvider)
+        .valueOrNull
+        ?.firstOrNull;
+    final ({String id, String name})? item = best != null
+        ? (id: best.itemId, name: best.name)
+        : summary.isLoading || first == null
+        ? null
+        : (id: first.id, name: first.name);
+    return _Shortcuts(
+      top: figure,
+      links: [
+        _Link(
+          icon: Icons.today_rounded,
+          label: l10n.wardrobeHomeTodaysOutfit,
+          route: Routes.wardrobeToday_,
+        ),
+        _Link(
+          icon: Icons.swap_horiz_rounded,
+          label: l10n.wardrobeLendingAction,
+          route: Routes.wardrobeLending_,
+        ),
+        if (item != null)
+          _Link(
+            icon: HoomiModule.wardrobe.glyph,
+            label: item.name,
+            route: Routes.wardrobeItemDetail_(id: item.id),
+          ),
+      ],
     );
   }
 }
@@ -881,8 +1009,31 @@ class _PrintingBody extends ConsumerWidget {
     final lowSpools = state.lowStockSpools;
     if (lowSpools == null) return const _Loading();
     final low = lowSpools.length;
-    return _fit(
+    final figure = _fit(
       _Big(l10n.homeLowCount(low), l10n.homePrintingCaption(low), wide: wide),
+    );
+    if (!wide) return figure;
+    // The old spools card: add a spool, open one. Low spools come first.
+    final seen = <String>{};
+    final spools = [
+      for (final s in [...lowSpools, ...state.allSpools])
+        if (!s.archived && seen.add(s.id)) s,
+    ].take(2);
+    return _Shortcuts(
+      top: figure,
+      links: [
+        _Link(
+          icon: Icons.add_rounded,
+          label: l10n.printingAddSpoolTooltip,
+          route: Routes.printingCreate_,
+        ),
+        for (final s in spools)
+          _Link(
+            icon: HoomiModule.printing.glyph,
+            label: s.filament?.name ?? l10n.printingSpoolUnknownFilament,
+            route: Routes.printingSpoolDetail_(id: s.id),
+          ),
+      ],
     );
   }
 }

@@ -157,6 +157,21 @@ void main() {
       expect(find.text('Join'), findsOneWidget);
     });
 
+    testWidgets('create: the name is capped at 255 characters', (tester) async {
+      await pump(tester);
+
+      final field = find.byKey(const ValueKey('noHomeNameField'));
+      await tester.enterText(field, 'a' * 300);
+      await tester.pump();
+
+      final text = tester.widget<TextField>(
+        find.descendant(of: field, matching: find.byType(TextField)),
+      );
+      expect(text.controller!.text.length, 255);
+      expect(text.maxLength, 255);
+      expect(text.textInputAction, TextInputAction.done);
+    });
+
     testWidgets('create: empty or blank name is rejected without a request', (
       tester,
     ) async {

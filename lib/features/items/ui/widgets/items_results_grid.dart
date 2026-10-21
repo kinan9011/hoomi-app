@@ -74,6 +74,17 @@ class ItemsResultsGrid extends ConsumerWidget {
     Widget card(ItemSummary item, ItemCardLayout l) =>
         _buildCard(context, ref, item, l, roomFor(taxonomy, item.location?.id));
 
+    // Large grids drop the per-tile backdrop blur (Wave 12 blur budget).
+    return GlassBlurBudget(
+      itemCount: items.length,
+      child: _results(context, card),
+    );
+  }
+
+  Widget _results(
+    BuildContext context,
+    Widget Function(ItemSummary item, ItemCardLayout l) card,
+  ) {
     if (sliver) {
       return SliverLayoutBuilder(
         builder: (context, constraints) {

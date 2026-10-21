@@ -579,11 +579,18 @@ class _ExpensesTransactionFormScreenState
     final geoLat = double.tryParse(_geoLatController.text.trim());
     final geoLng = double.tryParse(_geoLngController.text.trim());
 
+    // A deep-linked `categoryId` (quick sheet "More options") may be unknown
+    // or of another type. The field then shows no category, so none is sent.
+    final knownCategory =
+        _isEdit ||
+        _filteredCategories(
+          ref.read(categoryListControllerProvider).categories,
+        ).any((c) => c.id == _categoryId);
     final sharedBody = TransactionCreate(
       type: _type,
       accountId: _accountId!,
       destAccountId: _showDestAccount ? _destAccountId : null,
-      categoryId: _showCategory ? _categoryId : null,
+      categoryId: _showCategory && knownCategory ? _categoryId : null,
       amount: amount,
       destAmount: destAmount,
       transactionTime: dateMs,
@@ -1379,11 +1386,8 @@ class _ExpensesTransactionFormScreenState
     AppLocalizations l10n,
     TagGroupsListState state,
   ) async {
-    final selected = await showModalBottomSheet<Set<String>>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
+    final selected = await showGlassFooterSheet<Set<String>>(
+      context,
       builder: (_) => _TagPickerSheet(initial: _tagIds.toSet()),
     );
     if (selected != null && mounted) {
@@ -1889,206 +1893,130 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
               filterLower.isEmpty || t.name.toLowerCase().contains(filterLower),
         )
         .toList(growable: false);
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.expensesFormTagsAddAction,
-                style: hText(context, 21, weight: FontWeight.w800),
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            TextField(
-              autofocus: true,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search_rounded),
-                hintText: l10n.actionSearch,
-              ),
-              onChanged: (v) => setState(() => _filter = v),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                children: [
-                  for (final g in groups)
-                    if (tags
-                        .where((t) => t.tagGroupId == g.id)
-                        .any(
-                          (t) =>
-                              filterLower.isEmpty ||
-                              t.name.toLowerCase().contains(filterLower),
-                        ))
-                      _groupSection(context, g, filterLower, tags),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: HoomiSpacing.sm,
-                    ),
-                    child: Text(
-                      l10n.expensesTagsTitle,
-                      style: hText(
-                        context,
-                        14.5,
-                        weight: FontWeight.w800,
-                        color: glass.inkSoft,
-                      ),
-                    ),
-                  ),
-                  for (final t in visibleOrphan)
-                    CheckboxListTile(
-                      dense: true,
-                      value: _selected.contains(t.id),
-                      onChanged: (v) => setState(() {
-                        if (v ?? false) {
-                          _selected.add(t.id);
-                        } else {
-                          _selected.remove(t.id);
-                        }
-                      }),
-                      title: Text(t.name, style: hText(context, 15)),
-                    ),
-                  if (_creatingGroups.contains(_kOrphanGroupId))
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: HoomiSpacing.sm,
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: TextField(
-                              autofocus: true,
-                              controller: _controllerFor(_draftKeyFor(null)),
-                              decoration: InputDecoration(
-                                hintText: l10n.expensesFormTagsNewTagHint,
-                                isDense: true,
-                              ),
-                              onSubmitted: (_) => _createTag(groupId: null),
-                            ),
-                          ),
-                          const SizedBox(width: HoomiSpacing.sm),
-                          TextButton(
-                            onPressed: () => _createTag(groupId: null),
-                            child: Text(l10n.apply),
-                          ),
-                        ],
-                      ),
-                    )
-                  else
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: HoomiSpacing.sm,
-                      ),
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: TextButton.icon(
-                          onPressed: () => setState(
-                            () => _creatingGroups.add(_kOrphanGroupId),
-                          ),
-                          icon: const Icon(Icons.add, size: 18),
-                          label: Text(l10n.expensesFormTagsAddNew),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            HButton(
-              full: true,
-              icon: Icons.check_rounded,
-              label: l10n.apply,
-              onPressed: () => Navigator.pop(context, _selected),
-            ),
-          ],
+    return GlassFooterSheet(
+      title: l10n.expensesFormTagsAddAction,
+      closeLabel: l10n.commonClose,
+      onClose: () => Navigator.pop(context),
+      body: ListView(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        children: [
+          HField(
+            autofocus: true,
+            icon: Icons.search_rounded,
+            hint: l10n.actionSearch,
+            textInputAction: TextInputAction.search,
+            onChanged: (v) => setState(() => _filter = v),
+          ),
+          for (final g in groups)
+            if (tags
+                .where((t) => t.tagGroupId == g.id)
+                .any(
+                  (t) =>
+                      filterLower.isEmpty ||
+                      t.name.toLowerCase().contains(filterLower),
+                ))
+              _section(context, g.name, g.id, [
+                for (final t in tags)
+                  if (t.tagGroupId == g.id &&
+                      (filterLower.isEmpty ||
+                          t.name.toLowerCase().contains(filterLower)))
+                    t,
+              ]),
+          _section(
+            context,
+            l10n.expensesTagsTitle,
+            null,
+            visibleOrphan,
+            headerColor: glass.inkSoft,
+          ),
+        ],
+      ),
+      footer: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: HButton(
+          full: true,
+          icon: Icons.check_rounded,
+          label: l10n.apply,
+          onPressed: () => Navigator.pop(context, _selected),
         ),
       ),
     );
   }
 
-  Widget _groupSection(
+  /// One group: its name, the tags as toggle chips, then an inline "new
+  /// tag" field (or the button that opens it). [groupId] null = ungrouped.
+  Widget _section(
     BuildContext context,
-    TagGroupOut group,
-    String filterLower,
-    List<TagOut> allTags,
-  ) {
+    String title,
+    String? groupId,
+    List<TagOut> tags, {
+    Color? headerColor,
+  }) {
     final l10n = AppLocalizations.of(context)!;
-    final tags = allTags
-        .where((t) => t.tagGroupId == group.id)
-        .where(
-          (t) =>
-              filterLower.isEmpty || t.name.toLowerCase().contains(filterLower),
-        )
-        .toList(growable: false);
-    if (tags.isEmpty) return const SizedBox.shrink();
+    final creatingKey = groupId ?? _kOrphanGroupId;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: HoomiSpacing.sm),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+        const SizedBox(height: HoomiSpacing.md),
+        Semantics(
+          header: true,
           child: Text(
-            group.name,
+            title,
             style: hText(
               context,
               14.5,
               weight: FontWeight.w800,
-              color: context.glass.inkSoft,
+              color: headerColor ?? context.glass.inkSoft,
             ),
           ),
         ),
-        for (final t in tags)
-          CheckboxListTile(
-            dense: true,
-            value: _selected.contains(t.id),
-            onChanged: (v) => setState(() {
-              if (v ?? false) {
-                _selected.add(t.id);
-              } else {
-                _selected.remove(t.id);
-              }
-            }),
-            title: Text(t.name, style: hText(context, 15)),
+        if (tags.isNotEmpty) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            children: [
+              for (final t in tags)
+                HChip(
+                  label: t.name,
+                  icon: _selected.contains(t.id) ? Icons.check_rounded : null,
+                  selected: _selected.contains(t.id),
+                  onTap: () => setState(() {
+                    if (!_selected.remove(t.id)) _selected.add(t.id);
+                  }),
+                ),
+            ],
           ),
-        if (_creatingGroups.contains(group.id))
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    autofocus: true,
-                    controller: _controllerFor(_draftKeyFor(group.id)),
-                    decoration: InputDecoration(
-                      hintText: l10n.expensesFormTagsNewTagHint,
-                      isDense: true,
-                    ),
-                    onSubmitted: (v) => _createTag(groupId: group.id),
-                  ),
+        ],
+        const SizedBox(height: HoomiSpacing.sm),
+        if (_creatingGroups.contains(creatingKey))
+          Row(
+            children: [
+              Expanded(
+                child: HField(
+                  autofocus: true,
+                  controller: _controllerFor(_draftKeyFor(groupId)),
+                  hint: l10n.expensesFormTagsNewTagHint,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) => _createTag(groupId: groupId),
                 ),
-                const SizedBox(width: HoomiSpacing.sm),
-                TextButton(
-                  onPressed: () => _createTag(groupId: group.id),
-                  child: Text(l10n.apply),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
+              HButton.tonal(
+                small: true,
+                label: l10n.apply,
+                onPressed: () => _createTag(groupId: groupId),
+              ),
+            ],
           )
         else
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                onPressed: () => setState(() => _creatingGroups.add(group.id)),
-                icon: const Icon(Icons.add, size: 18),
-                label: Text(l10n.expensesFormTagsAddNew),
-              ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: HButton.ghost(
+              small: true,
+              icon: Icons.add_rounded,
+              label: l10n.expensesFormTagsAddNew,
+              onPressed: () => setState(() => _creatingGroups.add(creatingKey)),
             ),
           ),
       ],

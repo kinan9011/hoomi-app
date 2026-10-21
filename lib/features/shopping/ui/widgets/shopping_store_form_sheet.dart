@@ -1,6 +1,3 @@
-import 'dart:math' as math;
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/fold_aware_pane.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -273,7 +269,7 @@ class _ShoppingStoreFormSheetState
           ),
         );
       },
-      child: ShoppingSheetFrame(
+      child: GlassFooterSheet(
         maxWidth: 680,
         title: widget.isEditing
             ? l10n.shoppingEditStoreTitle
@@ -325,179 +321,6 @@ class _ShoppingStoreFormSheetState
             },
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Glass bottom-sheet frame shared by the store form and the category map:
-/// blurred glass surface, handle, title row with a close button, a scrolling
-/// [body] and a pinned [footer]. Hosted in a transparent modal sheet.
-class ShoppingSheetFrame extends StatelessWidget {
-  const ShoppingSheetFrame({
-    super.key,
-    required this.title,
-    required this.closeLabel,
-    required this.onClose,
-    required this.body,
-    required this.footer,
-    this.subtitle,
-    this.busy = false,
-    this.maxWidth = 680,
-  });
-
-  final String title;
-  final String? subtitle;
-  final String closeLabel;
-  final VoidCallback? onClose;
-  final Widget body;
-  final Widget footer;
-  final bool busy;
-  final double maxWidth;
-
-  @override
-  Widget build(BuildContext context) {
-    final mediaQuery = MediaQuery.of(context);
-    final g = context.glass;
-    final radius = BorderRadius.vertical(top: Radius.circular(g.radius + 8));
-    final availableHeight = math.max(
-      0.0,
-      math.min(
-        mediaQuery.size.height * 0.92,
-        mediaQuery.size.height -
-            mediaQuery.viewInsets.bottom -
-            mediaQuery.padding.top -
-            HoomiSpacing.md,
-      ),
-    );
-
-    return HoomiFoldAwarePane(
-      child: Padding(
-        padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
-        child: SafeArea(
-          top: false,
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: maxWidth,
-                maxHeight: availableHeight,
-              ),
-              child: Semantics(
-                scopesRoute: true,
-                namesRoute: true,
-                explicitChildNodes: true,
-                label: title,
-                child: ClipRRect(
-                  borderRadius: radius,
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(
-                      sigmaX: g.sheetBlur,
-                      sigmaY: g.sheetBlur,
-                    ),
-                    child: DecoratedBox(
-                      decoration: g.sheet.copyWith(
-                        borderRadius: radius,
-                        boxShadow: const [],
-                      ),
-                      child: Material(
-                        type: MaterialType.transparency,
-                        child: Column(
-                          children: [
-                            _SheetHeader(
-                              title: title,
-                              subtitle: subtitle,
-                              closeLabel: closeLabel,
-                              onClose: onClose,
-                            ),
-                            if (busy)
-                              const LinearProgressIndicator(minHeight: 2)
-                            else
-                              Divider(height: 1, color: g.hair),
-                            Expanded(child: body),
-                            Divider(height: 1, color: g.hair),
-                            footer,
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SheetHeader extends StatelessWidget {
-  const _SheetHeader({
-    required this.title,
-    required this.subtitle,
-    required this.closeLabel,
-    required this.onClose,
-  });
-
-  final String title;
-  final String? subtitle;
-  final String closeLabel;
-  final VoidCallback? onClose;
-
-  @override
-  Widget build(BuildContext context) {
-    final g = context.glass;
-
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(18, 10, 14, 12),
-      child: Column(
-        children: [
-          Container(
-            width: 40,
-            height: 5,
-            decoration: BoxDecoration(
-              color: g.hair,
-              borderRadius: BorderRadius.circular(9),
-            ),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: hText(context, 21, weight: FontWeight.w800),
-                      ),
-                    ),
-                    if (subtitle != null) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        subtitle!,
-                        style: hText(context, 14, color: g.inkSoft),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              HIconButton(
-                icon: Icons.close_rounded,
-                label: closeLabel,
-                size: 44,
-                onPressed: onClose,
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }

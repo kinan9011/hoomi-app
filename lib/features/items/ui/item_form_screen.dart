@@ -19,6 +19,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../_shared/providers.dart';
 import '../../dashboard/data/dashboard_controller.dart';
 import '../../locations/data/taxonomy_controller.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/item_detail_controller.dart';
 import '../data/item_form_controller.dart';
 import '../data/items_controller.dart';
@@ -363,7 +364,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
         backgroundColor: Colors.transparent,
         body: Column(
           children: [
-            _FormTopBar(title: title),
+            GlassFormTopBar(title: title),
             Expanded(
               child: LoadingView(
                 message: l10n.itemFormLoading,
@@ -382,7 +383,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
         backgroundColor: Colors.transparent,
         body: Column(
           children: [
-            _FormTopBar(title: title),
+            GlassFormTopBar(title: title),
             Expanded(
               child: ErrorView(
                 message: l10n.itemFormLoadError,
@@ -687,24 +688,12 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       ),
     );
 
-    // Narrow or large text: the bar's Save shrinks to an icon so the title
-    // keeps its room.
-    final compactBar = MediaQuery.sizeOf(context).width / textScale < 400;
-    final topSave = compactBar
-        ? HIconButton(
-            icon: Icons.check_rounded,
-            label: l10n.commonSave,
-            accent: true,
-            onPressed: save,
-          )
-        : HButton(small: true, label: l10n.commonSave, onPressed: save);
-
     final scaffold = Scaffold(
       backgroundColor: Colors.transparent,
       body: BackdropGroup(
         child: Column(
           children: [
-            _FormTopBar(title: title, action: topSave),
+            GlassFormTopBar(title: title, showSave: true, onSave: save),
             Expanded(
               child: LayoutBuilder(
                 builder: (context, constraints) {
@@ -793,60 +782,6 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           ),
         },
         child: Focus(autofocus: true, child: guarded),
-      ),
-    );
-  }
-}
-
-/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
-/// centred title, small primary Save. Close pops through the form's
-/// [PopScope], so unsaved changes still ask first.
-class _FormTopBar extends StatelessWidget {
-  const _FormTopBar({required this.title, this.action});
-
-  final String title;
-  final Widget? action;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final mq = MediaQuery.of(context);
-    final desk = mq.size.width >= 900;
-    return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        desk ? 32 : 16,
-        mq.padding.top + (desk ? 22 : 10),
-        desk ? 32 : 16,
-        desk ? 14 : 10,
-      ),
-      child: Row(
-        children: [
-          HIconButton(
-            icon: Icons.close_rounded,
-            label: l10n.commonClose,
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: desk ? TextAlign.start : TextAlign.center,
-                style: hText(
-                  context,
-                  desk ? 22 : 16,
-                  weight: desk ? FontWeight.w800 : FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          // Keeps the title centred when there is no action yet.
-          action ?? const SizedBox(width: 44),
-        ],
       ),
     );
   }

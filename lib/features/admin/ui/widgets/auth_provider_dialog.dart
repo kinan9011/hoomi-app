@@ -8,6 +8,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/auth_providers_controller.dart';
 import '../../models/admin_models.dart';
 import 'admin_form_helpers.dart';
@@ -235,13 +236,12 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
     if (widget.fullscreen) {
       return Dialog.fullscreen(
         child: Scaffold(
-          appBar: AppBar(
-            leading: IconButton(
-              icon: const Icon(Icons.close),
-              tooltip: l10n.cancel,
-              onPressed: submitting ? null : () => Navigator.pop(context),
-            ),
-            title: Text(title),
+          // Glass form bar: Close + title; Save stays in the bottom bar.
+          appBar: GlassFormTopBar(
+            title: title,
+            closeLabel: l10n.cancel,
+            closeEnabled: !submitting,
+            onClose: () => Navigator.pop(context),
           ),
           // Bottom, not the app bar: a long localized label would squeeze
           // the title to one letter per line on a 320 px phone.

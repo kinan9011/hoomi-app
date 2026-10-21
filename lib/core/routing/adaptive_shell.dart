@@ -233,7 +233,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
             defaultTargetPlatform == TargetPlatform.linux ||
             defaultTargetPlatform == TargetPlatform.windows);
     final variant = chromeVariantFor(currentRoute);
-    // A module's own root (e.g. `/pantry/food`) is a bottom-bar tab even
+    // A module's own root (e.g. `/pantry/supplies`) is a bottom-bar tab even
     // when the manifest nests it under another branch root.
     final atBranchRoot = isTabRoot(currentRoute);
     final compact = breakpoint == LayoutBreakpoint.compact;
@@ -312,7 +312,8 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
           // ponytail: the bar takes its own space instead of floating over
           // the body (`extendBody`), so screens not yet rebuilt on
           // GlassScreen keep their last rows and FABs clear of it. Flip to
-          // extendBody once every branch root uses GlassScreen (Wave 12).
+          // extendBody once every branch root uses GlassScreen (not yet as
+          // of Wave 12, ruling R5).
           bottomNavigationBar:
               atBranchRoot && !_noBarRoutes.contains(currentRoute)
               ? GlassBottomBar(currentRoute: currentRoute)

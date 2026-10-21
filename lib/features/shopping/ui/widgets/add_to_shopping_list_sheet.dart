@@ -2,18 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/pantry/pantry_enums.dart';
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_lists_controller.dart';
 import '../../data/shopping_repository.dart';
 import '../../models/shopping_models.dart';
 
-/// Bottom sheet to add one item to an active shopping list — the pantry →
+/// Sheet body to add one item to an active shopping list — the pantry →
 /// shopping link for low-stock and expired items, and the shopping home's
 /// "You often buy" chips (no pantry link). Modeled on `RecipeAddToListSheet`,
 /// simplified to a single item at quantity 1 (the user adjusts quantity on
 /// the list afterwards).
+///
+/// Open it with [show] (a glass sheet; pops `true` once added).
 class AddToShoppingListSheet extends ConsumerStatefulWidget {
   const AddToShoppingListSheet({
     super.key,
@@ -27,6 +30,34 @@ class AddToShoppingListSheet extends ConsumerStatefulWidget {
   final String unit;
   final String? foodItemId;
   final String? suppliesItemId;
+
+  /// Opens the sheet in a glass sheet (a dialog from 900 px). Resolves to
+  /// `true` once the item was added. [useRootNavigator] puts the phone sheet
+  /// above the shell's bottom bar.
+  static Future<bool?> show(
+    BuildContext context, {
+    required String name,
+    required String unit,
+    String? foodItemId,
+    String? suppliesItemId,
+    bool useRootNavigator = false,
+  }) {
+    // `Navigator.of` on the root navigator's own context resolves to it, so
+    // the glass sheet opens there.
+    final host = useRootNavigator
+        ? Navigator.of(context, rootNavigator: true).context
+        : context;
+    return showGlassSheet<bool>(
+      host,
+      title: AppLocalizations.of(context)!.pantryAddToShoppingListTitle,
+      builder: (_) => AddToShoppingListSheet(
+        name: name,
+        unit: unit,
+        foodItemId: foodItemId,
+        suppliesItemId: suppliesItemId,
+      ),
+    );
+  }
 
   @override
   ConsumerState<AddToShoppingListSheet> createState() =>
@@ -81,7 +112,6 @@ class _AddToShoppingListSheetState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final listsState = ref.watch(shoppingListsControllerProvider);
     final activeLists = listsState.items
         .where(
@@ -101,88 +131,81 @@ class _AddToShoppingListSheetState
         ? null
         : activeLists.first.id;
 
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.lg,
-          HoomiSpacing.lg,
-          HoomiSpacing.lg,
-          HoomiSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
+    final g = context.glass;
+    final canAdd = !_submitting && selectedListId != null;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          widget.name,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: hText(context, 15, color: g.inkSoft),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.pantryAddToShoppingListTitle,
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              widget.name,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.lg),
-            if (loading)
-              const LinearProgressIndicator()
-            else if (failed)
-              Row(
-                children: [
-                  Expanded(child: Text(l10n.shoppingListsLoadFailure)),
-                  TextButton(
-                    onPressed: () => ref
-                        .read(shoppingListsControllerProvider.notifier)
-                        .retry(),
-                    child: Text(l10n.shoppingRetry),
-                  ),
-                ],
-              )
-            else if (activeLists.isEmpty)
-              Text(
-                l10n.recipeAddToListNoActiveLists,
-                style: TextStyle(color: colors.danger),
-              )
-            else
-              DropdownButtonFormField<String>(
-                initialValue: selectedListId,
-                isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: l10n.recipeAddToListShoppingListLabel,
+        const SizedBox(height: HoomiSpacing.md),
+        if (loading)
+          const LinearProgressIndicator()
+        else if (failed)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.shoppingListsLoadFailure,
+                  style: hText(context, 14, color: g.inkSoft),
                 ),
-                items: [
-                  for (final list in activeLists)
-                    DropdownMenuItem(
-                      value: list.id,
-                      child: Text(list.name, overflow: TextOverflow.ellipsis),
-                    ),
-                ],
-                onChanged: _submitting
-                    ? null
-                    : (value) => setState(() => _selectedListId = value),
               ),
-            const SizedBox(height: HoomiSpacing.lg),
-            FilledButton(
-              onPressed: (_submitting || selectedListId == null)
-                  ? null
-                  : () => _submit(selectedListId),
-              child: _submitting
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l10n.pantryAddToShoppingListAction),
+              const SizedBox(width: 10),
+              HButton.glass(
+                small: true,
+                label: l10n.shoppingRetry,
+                onPressed: () =>
+                    ref.read(shoppingListsControllerProvider.notifier).retry(),
+              ),
+            ],
+          )
+        else if (activeLists.isEmpty)
+          Text(
+            l10n.recipeAddToListNoActiveLists,
+            style: hText(context, 14, color: g.danger.fg),
+          )
+        else ...[
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+            child: Text(
+              l10n.recipeAddToListShoppingListLabel,
+              style: hText(
+                context,
+                13,
+                weight: FontWeight.w700,
+                color: g.inkSoft,
+              ),
             ),
-          ],
+          ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final list in activeLists)
+                HChip(
+                  label: list.name,
+                  selected: list.id == selectedListId,
+                  onTap: _submitting
+                      ? null
+                      : () => setState(() => _selectedListId = list.id),
+                ),
+            ],
+          ),
+        ],
+        const SizedBox(height: HoomiSpacing.lg),
+        HButton(
+          full: true,
+          label: l10n.pantryAddToShoppingListAction,
+          loading: _submitting,
+          onPressed: canAdd ? () => _submit(selectedListId) : null,
         ),
-      ),
+      ],
     );
   }
 }

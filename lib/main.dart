@@ -32,6 +32,7 @@ import 'features/tags/data/cached_tags_repository_provider.dart';
 import 'features/tags/data/tags_repository.dart';
 import 'features/dashboard/data/cached_dashboard_repository_provider.dart';
 import 'features/dashboard/data/dashboard_repository.dart';
+import 'features/dashboard/data/legacy_dashboard_prefs.dart';
 import 'features/food/data/cached_food_repository_provider.dart';
 import 'features/food/data/food_repository.dart';
 import 'features/supplies/data/cached_supplies_repository_provider.dart';
@@ -122,6 +123,8 @@ Future<void> main() async {
       assertHttpsInRelease();
 
       final sharedPrefs = await SharedPreferences.getInstance();
+      // Old dashboard keys, once the shell layout migrated from them is saved.
+      unawaited(clearLegacyDashboardPrefs(sharedPrefs));
       final savedUrl = sharedPrefs.getString(Env.keyCustomServerUrl);
       printLog(
         '[App] Custom server URL from prefs: ${savedUrl ?? "(none — using default)"}',

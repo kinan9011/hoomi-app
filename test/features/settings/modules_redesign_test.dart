@@ -342,7 +342,9 @@ void main() {
           hasToggledState: true,
           isToggled: true,
           hasTapAction: true,
-          hasEnabledState: false,
+          // HToggle reports its enabled state (Wave 12 `enabled` support).
+          hasEnabledState: true,
+          isEnabled: true,
         ),
       );
       handle.dispose();

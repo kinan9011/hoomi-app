@@ -10,6 +10,7 @@ import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/auth/is_owner_provider.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
@@ -804,7 +805,7 @@ void main() {
         expect(
           find
               .descendant(
-                of: find.byType(FilledButton),
+                of: find.byType(HButton),
                 matching: find.text(l10n.subTrackerPauseCta),
               )
               .hitTestable(),

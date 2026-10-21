@@ -162,7 +162,7 @@ void main() {
 
     await tester.tap(_tab('Pantry'));
     await tester.pumpAndSettle();
-    expect(_location, '/pantry/food');
+    expect(_location, '/pantry');
     await tester.tap(_tab('Home'));
     await tester.pumpAndSettle();
     expect(_location, '/dashboard');

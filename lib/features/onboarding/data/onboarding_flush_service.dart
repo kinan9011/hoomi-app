@@ -53,6 +53,9 @@ Future<void> applyOnboardingModules(
 /// state — then its module picks are applied to this device's modules and
 /// shell layout ([applyOnboardingModules]; the layout is per account, so it
 /// can only be set after sign-in), and the draft is cleared. An account that
+/// already has `enabled_modules` on the server keeps them: they are left out
+/// of the PATCH and adopted on this device instead of the wizard's picks. An
+/// account that
 /// already has a synced layout (`shell_v1` in the PATCH response: a new
 /// device or a reinstall) keeps it — the server copy wins (D5); replacing it
 /// would stamp it newer and mirror it back over every device. On a failed
@@ -80,15 +83,43 @@ class OnboardingFlushService {
       final draft = await store.read();
       if (draft == null) return;
 
-      // patch() PATCHes and sets PreferencesController state from the response.
+      // An existing account (server `enabled_modules` already set: a new
+      // device or a reinstall) keeps its modules, like the layout below (D5):
+      // the PATCH leaves the field out (an empty list is dropped from the
+      // partial body) and this device adopts the server's modules. Only a
+      // fresh account (no modules saved yet) takes the wizard's picks.
       // Throws on failure → draft is left intact for a later retry.
-      await _ref.read(preferencesControllerProvider.notifier).patch(draft);
-      final saved = _ref.read(preferencesControllerProvider).dashboardLayout;
-      final hasServerLayout = saved[kShellLayoutServerKey] is Map;
+      final server = await _ref.read(preferencesRepositoryProvider).get();
+      final keepServerModules = server.enabledModules.isNotEmpty;
+      // An existing account also keeps its language and currency unless the
+      // user picked them in the wizard (the defaults — EUR, the device
+      // language — are only seeds). Blank fields are left out of the PATCH.
+      // A draft from before picks were recorded (null) sends both, as before.
+      final picked = await store.readPicked();
+      bool sends(String field) => picked == null || picked.contains(field);
+      // patch() PATCHes and sets PreferencesController state from the response.
+      await _ref
+          .read(preferencesControllerProvider.notifier)
+          .patch(
+            keepServerModules
+                ? draft.copyWith(
+                    enabledModules: const <String>[],
+                    locale: sends(kDraftPickedLocale) ? draft.locale : '',
+                    currency: sends(kDraftPickedCurrency) ? draft.currency : '',
+                  )
+                : draft,
+          );
+      final saved = _ref.read(preferencesControllerProvider);
+      final hasServerLayout =
+          saved.dashboardLayout[kShellLayoutServerKey] is Map;
       await applyOnboardingModules(
         _ref.read(enabledModulesControllerProvider.notifier),
         _ref.read(shellLayoutControllerProvider.notifier),
-        draft.enabledModules,
+        keepServerModules
+            ? (saved.enabledModules.isNotEmpty
+                  ? saved.enabledModules
+                  : server.enabledModules)
+            : draft.enabledModules,
         replaceLayout: !hasServerLayout,
       );
       await store.clear();

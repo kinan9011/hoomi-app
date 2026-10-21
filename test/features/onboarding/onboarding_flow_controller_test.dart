@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:hoomi_app/features/_shared/module_definitions.dart';
+import 'package:hoomi_app/features/onboarding/data/onboarding_draft_store.dart';
 import 'package:hoomi_app/features/onboarding/data/onboarding_flow_controller.dart';
 
 void main() {
@@ -21,6 +22,21 @@ void main() {
     expect(c.state.inProgress.locale, 'ar');
     expect(c.state.inProgress.currency, 'AED');
     expect(c.state.inProgress.enabledModules, ['utilities', 'expenses']);
+  });
+
+  test('only user choices count as picked (not the seeded defaults)', () {
+    final c = OnboardingFlowController(initialLocale: 'de');
+    expect(c.pickedFields, isEmpty);
+    // Following the app language as it loads is a seed, not a pick.
+    c.setLocale('ar', picked: false);
+    expect(c.pickedFields, isEmpty);
+    c.setCurrency('AED');
+    expect(c.pickedFields, {kDraftPickedCurrency});
+    c.setLocale('en');
+    expect(c.pickedFields, {kDraftPickedCurrency, kDraftPickedLocale});
+    // A later seed doesn't undo the pick.
+    c.setLocale('de', picked: false);
+    expect(c.pickedFields, contains(kDraftPickedLocale));
   });
 
   test('next / back increments and decrements stepIndex', () {

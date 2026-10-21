@@ -30,6 +30,30 @@ void main() {
     expect(loaded.enabledModules, ['utilities', 'expenses']);
   });
 
+  test('save records the picked fields; readPicked reads them back', () async {
+    const store = OnboardingDraftStore();
+    await store.save(draft, picked: {kDraftPickedCurrency});
+    expect(await store.readPicked(), {kDraftPickedCurrency});
+    // The prefs still round-trip (the extra key is ignored by fromJson).
+    expect((await store.read())!.currency, 'AED');
+    await store.save(draft);
+    expect(await store.readPicked(), isEmpty);
+  });
+
+  test(
+    'readPicked is null with no draft or a draft from before picks',
+    () async {
+      const store = OnboardingDraftStore();
+      expect(await store.readPicked(), isNull);
+      SharedPreferences.setMockInitialValues({
+        Env.keyOnboardingDraft:
+            '{"locale":"ar","currency":"AED","enabled_modules":[]}',
+      });
+      expect(await store.readPicked(), isNull);
+      expect((await store.read())!.locale, 'ar');
+    },
+  );
+
   test(
     'save also mirrors non-core enabled modules to the local module store',
     () async {

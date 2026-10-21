@@ -85,8 +85,39 @@ class _OuterShadowPainter extends CustomPainter {
       old.radius != radius || !identical(old.shadows, shadows);
 }
 
+/// Most glass cards one scrollable may hold before they stop blurring.
+// ponytail: heuristic, swap for measured frame-time degrade if users report jank
+const int kGlassBlurBudget = 24;
+
+/// Blur budget of a scrollable of [itemCount] glass cards: list / grid
+/// builders wrap their scrollable (or sliver) in it, and over
+/// [kGlassBlurBudget] cards [GlassCard] (and [blurOf] users) drop the
+/// per-card `BackdropFilter` and keep only the tinted fill and rim. Works with
+/// lazy builders: the count is the list's, not the built children's.
+class GlassBlurBudget extends InheritedWidget {
+  const GlassBlurBudget({
+    super.key,
+    required this.itemCount,
+    required super.child,
+  });
+
+  final int itemCount;
+
+  bool get _over => itemCount > kGlassBlurBudget;
+
+  /// [blur], or 0 inside a [GlassBlurBudget] that is over budget.
+  static double blurOf(BuildContext context, double blur) {
+    final b = context.dependOnInheritedWidgetOfExactType<GlassBlurBudget>();
+    return b != null && b._over ? 0 : blur;
+  }
+
+  @override
+  bool updateShouldNotify(GlassBlurBudget old) => old._over != _over;
+}
+
 /// The design's `Glass` card (`hoomi-core.jsx:173`) in the user's card style.
-/// Only `glass` cards blur; blur 0 or solid / outline skip the filter.
+/// Only `glass` cards blur; blur 0 or solid / outline skip the filter, and so
+/// do cards in an over-budget [GlassBlurBudget].
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -132,7 +163,7 @@ class GlassCard extends StatelessWidget {
     }
     Widget body = GlassSurface(
       decoration: deco,
-      blur: g.cardBlur,
+      blur: GlassBlurBudget.blurOf(context, g.cardBlur),
       child: Padding(padding: padding, child: child),
     );
     if (onTap != null || onLongPress != null) {

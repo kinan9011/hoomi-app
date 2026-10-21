@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'utilities_list_enums.dart';
 
+/// Sort choice of the utilities list, shown inside a [showGlassSheet] frame
+/// (title + close come from the frame). Pops `(key, asc)` on Apply.
 class UtilitiesSortSheet extends StatefulWidget {
   const UtilitiesSortSheet({
     super.key,
@@ -30,59 +34,42 @@ class _UtilitiesSortSheetState extends State<UtilitiesSortSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            Text(
-              l10n.utilitiesSortBy,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            RadioGroup<UtilitiesSortKey>(
-              groupValue: _selected,
-              onChanged: (v) => setState(() => _selected = v!),
-              child: Column(
-                children: [
-                  for (final key in UtilitiesSortKey.values)
-                    RadioListTile<UtilitiesSortKey>(
-                      value: key,
-                      title: Text(_labelFor(key, l10n)),
-                    ),
-                ],
+            for (final key in UtilitiesSortKey.values)
+              HChip(
+                label: _labelFor(key, l10n),
+                selected: _selected == key,
+                onTap: () => setState(() => _selected = key),
               ),
-            ),
-            const Divider(),
-            SwitchListTile(
-              title: Text(l10n.utilitiesSortAscending),
-              value: _asc,
-              onChanged: (v) => setState(() => _asc = v),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text(l10n.commonCancel),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: () =>
-                        Navigator.pop(context, (key: _selected, asc: _asc)),
-                    child: Text(l10n.utilitiesStatsCustomApply),
-                  ),
-                ),
-              ],
-            ),
           ],
         ),
-      ),
+        const SizedBox(height: 8),
+        MergeSemantics(
+          child: HRow(
+            title: ExcludeSemantics(child: Text(l10n.utilitiesSortAscending)),
+            onTap: () => setState(() => _asc = !_asc),
+            trailing: HToggle(
+              value: _asc,
+              semanticLabel: l10n.utilitiesSortAscending,
+              onChanged: (v) => setState(() => _asc = v),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        HButton(
+          full: true,
+          icon: Icons.check_rounded,
+          label: l10n.utilitiesStatsCustomApply,
+          onPressed: () => Navigator.pop(context, (key: _selected, asc: _asc)),
+        ),
+      ],
     );
   }
 

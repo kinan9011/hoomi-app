@@ -9,6 +9,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/trash_row.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
 import '../../auth/auth_controller.dart';
@@ -181,10 +182,8 @@ int? _daysUntil(DateTime? expiresAt) {
   return diff.isNegative ? 0 : diff.inDays;
 }
 
-/// One trashed item: thumb, name, "location · Deleted {date}", countdown
-/// pill (warn at two days or less), then a tonal Restore and Delete forever
-/// 8 px apart — beside the text from 600 px, under it on phones and at
-/// large text. No actions without the delete permission.
+/// One trashed item ([TrashRow]): "location · Deleted {date}" and the
+/// countdown pill. No actions without the delete permission.
 class _TrashTile extends ConsumerWidget {
   const _TrashTile({
     required this.item,
@@ -205,70 +204,17 @@ class _TrashTile extends ConsumerWidget {
       l10n.trashDeletedOn(format.format(item.deletedAt.toLocal())),
     ].join(' · ');
     final expires = item.expiresAt;
-    final days = _daysUntil(expires);
-    final stacked =
-        MediaQuery.sizeOf(context).width < 600 ||
-        MediaQuery.textScalerOf(context).scale(1) > 1.3;
-
-    final Widget? actions = !canManage
-        ? null
-        : busy
-        ? const SizedBox.square(
-            dimension: 44,
-            child: Center(
-              child: SizedBox.square(
-                dimension: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ),
-          )
-        : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: HButton.tonal(
-                  label: l10n.trashRestore,
-                  onPressed: () => _restore(context, ref),
-                ),
-              ),
-              const SizedBox(width: 8),
-              HIconButton(
-                icon: Icons.delete_forever_rounded,
-                label: l10n.trashDeleteForever,
-                onPressed: () => _confirmDelete(context, ref),
-              ),
-            ],
-          );
-
-    return HRow(
-      leading: HThumb(
-        icon: Icons.inventory_2_rounded,
-        hue: HoomiModule.inventory.hue,
-        size: 44,
-      ),
-      title: Text(item.name),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(details, maxLines: 2, overflow: TextOverflow.ellipsis),
-          if (days != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Semantics(
-                label: l10n.trashPurgesOn(format.format(expires!.toLocal())),
-                excludeSemantics: true,
-                child: HPill(
-                  icon: Icons.schedule_rounded,
-                  label: l10n.trashDaysLeft(days),
-                  tone: days <= 2 ? HTone.warn : HTone.info,
-                ),
-              ),
-            ),
-          if (stacked && actions != null)
-            Padding(padding: const EdgeInsets.only(top: 10), child: actions),
-        ],
-      ),
-      trailing: stacked ? null : actions,
+    return TrashRow(
+      name: item.name,
+      hue: HoomiModule.inventory.hue,
+      details: details,
+      daysLeft: _daysUntil(expires),
+      daysLeftSemantics: expires == null
+          ? null
+          : l10n.trashPurgesOn(format.format(expires.toLocal())),
+      busy: busy,
+      onRestore: canManage ? () => _restore(context, ref) : null,
+      onDelete: canManage ? () => _confirmDelete(context, ref) : null,
     );
   }
 

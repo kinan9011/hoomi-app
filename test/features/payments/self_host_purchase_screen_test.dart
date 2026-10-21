@@ -4,6 +4,7 @@ import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/ui/screens/self_host_purchase_screen.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../helpers/screen_matrix.dart';
@@ -123,7 +124,8 @@ void main() {
   ) async {
     await pump(tester);
     expect(find.text('Self-Host Setup'), findsOneWidget);
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
+    expect(find.byType(AppBar), findsNothing);
     expect(find.byType(GlassCard), findsOneWidget);
     final cta = tester.widget<HButton>(
       find.widgetWithText(HButton, 'Purchase Self-Host License'),

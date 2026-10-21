@@ -163,22 +163,6 @@ class _CreateHomeSheetState extends ConsumerState<CreateHomeSheet> {
   String? _error;
 
   @override
-  void initState() {
-    super.initState();
-    _controller.addListener(_limitLength);
-  }
-
-  /// [HField] has no length limit; cut longer input like a formatter would.
-  void _limitLength() {
-    final text = _controller.text;
-    if (text.length <= _maxHomeNameLength) return;
-    _controller.value = TextEditingValue(
-      text: text.substring(0, _maxHomeNameLength),
-      selection: const TextSelection.collapsed(offset: _maxHomeNameLength),
-    );
-  }
-
-  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -248,6 +232,8 @@ class _CreateHomeSheetState extends ConsumerState<CreateHomeSheet> {
         icon: Icons.home_rounded,
         hint: l10n.dashboardNoHomeNameHint,
         autofocus: !widget.inline,
+        maxLength: _maxHomeNameLength,
+        textInputAction: TextInputAction.done,
         onSubmitted: (_) => _submit(),
       ),
     );

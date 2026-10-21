@@ -126,9 +126,6 @@ abstract final class Env {
   /// Values: 'compact', 'comfortable', 'cozy'
   static const String defaultDensity = 'comfortable';
 
-  /// Values: 'glass', 'solid', 'outline'
-  static const String defaultCardStyle = 'glass';
-
   /// Values: 'floating', 'docked'
   static const String defaultBottomBarStyle = 'floating';
 

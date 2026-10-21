@@ -23,6 +23,7 @@ import '../data/expenses_repository.dart';
 import '../models/expenses_models.dart';
 import 'expenses_budget_list_screen.dart' show budgetCycleLabel;
 import '../models/expenses_money.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 
 /// Budget create / edit form screen.
 ///
@@ -360,15 +361,13 @@ class _ExpensesBudgetFormScreenState
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: widget.showAppBar
-          ? _FormTopBar(
+          ? GlassFormTopBar(
               title: _isEdit
                   ? l10n.expensesBudgetEditTitle
                   : l10n.expensesBudgetAddTitle,
-              desk: MediaQuery.sizeOf(context).width >= 900,
-              action: _TopSave(
-                label: l10n.expensesBudgetSave,
-                onPressed: canSubmit ? _submit : null,
-              ),
+              showSave: true,
+              saveLabel: l10n.expensesBudgetSave,
+              onSave: canSubmit ? _submit : null,
             )
           : null,
       body: SafeArea(
@@ -606,93 +605,6 @@ class _DatePickerTile extends StatelessWidget {
         ),
         child: Text(DateFormat.yMMMd(locale).format(value)),
       ),
-    );
-  }
-}
-
-/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
-/// centred title, small primary Save (the Wave 08 form idiom).
-///
-/// Not the shell GlassTopBar: on desktop that one adds search, bell and
-/// Add, which don't belong on a form.
-class _FormTopBar extends StatelessWidget implements PreferredSizeWidget {
-  const _FormTopBar({required this.title, required this.desk, this.action});
-
-  final String title;
-  final Widget? action;
-
-  /// ≥ 900 px: the desktop paddings (22 + 44 + 14 = 80; phone 10 + 44 + 10).
-  final bool desk;
-
-  @override
-  Size get preferredSize => Size.fromHeight(desk ? 80 : 64);
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final mq = MediaQuery.of(context);
-    return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        desk ? 32 : 16,
-        mq.padding.top + (desk ? 22 : 10),
-        desk ? 32 : 16,
-        desk ? 14 : 10,
-      ),
-      child: Row(
-        children: [
-          HIconButton(
-            icon: Icons.close_rounded,
-            label: l10n.commonClose,
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: desk ? TextAlign.start : TextAlign.center,
-                style: hText(
-                  context,
-                  desk ? 22 : 16,
-                  weight: desk ? FontWeight.w800 : FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          action ?? const SizedBox(width: 44),
-        ],
-      ),
-    );
-  }
-}
-
-/// Small primary Save; an accent check icon on narrow / large-text bars so
-/// the title keeps its room.
-class _TopSave extends StatelessWidget {
-  const _TopSave({required this.label, required this.onPressed});
-
-  final String label;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final scale = MediaQuery.textScalerOf(context).scale(1);
-    if (MediaQuery.sizeOf(context).width / scale < 400) {
-      return HIconButton(
-        icon: Icons.check_rounded,
-        label: label,
-        accent: true,
-        onPressed: onPressed,
-      );
-    }
-    // The small pill is 40; stretch it to the 44 px tap-target floor.
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 44),
-      child: HButton(small: true, label: label, onPressed: onPressed),
     );
   }
 }

@@ -17,6 +17,7 @@ import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/shared/data/shared_view_repository.dart';
 import 'package:hoomi_app/features/shared/models/shared_item.dart';
 import 'package:hoomi_app/features/shared/ui/shared_item_viewer_screen.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class _Adapter implements HttpClientAdapter {
@@ -398,6 +399,12 @@ void main() {
       expect(find.byTooltip('Open navigation menu'), findsNothing);
       // No back arrow either: the page has no history to return to.
       expect(find.byType(BackButton), findsNothing);
+      expect(find.byTooltip('Back'), findsNothing);
+      // A glass bar without the shell's search / bell / Add.
+      expect(find.byType(GlassTopBar), findsOneWidget);
+      expect(find.byType(AppBar), findsNothing);
+      expect(find.byType(ShellSearchButton), findsNothing);
+      expect(find.text('Our flat'), findsOneWidget);
     });
 
     testWidgets('Open Hoomi leads to the app root', (tester) async {

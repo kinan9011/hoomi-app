@@ -60,10 +60,13 @@ class HoomiGlass extends ThemeExtension<HoomiGlass> {
 
     // A user-picked custom colour is used as-is; its ink follows the colour's
     // own lightness (a yellow needs dark ink even in light mode).
+    // Light-mode accent pair is contrast-corrected for hues ≈108–245 (see
+    // HoomiColors.lightAccent).
     final custom = s.customAccent;
-    final accent = custom ?? (d ? ok(0.76, 0.15, h) : ok(0.56, 0.18, h));
+    final light = HoomiColors.lightAccent(h);
+    final accent = custom ?? (d ? ok(0.76, 0.15, h) : light.accent);
     final accentInk = custom == null
-        ? (d ? ok(0.2, 0.04, h) : const Color(0xFFFFFFFF))
+        ? (d ? ok(0.2, 0.04, h) : light.ink)
         : ok(
             HoomiColors.readableOn(custom) == Colors.black ? 0.15 : 0.98,
             0.01,
@@ -106,8 +109,8 @@ class HoomiGlass extends ThemeExtension<HoomiGlass> {
         ),
       ],
       ok: tone(150, 0.14),
-      warn: tone(70, 0.13),
-      danger: tone(25, 0.17),
+      warn: tone(warnHue, 0.13),
+      danger: tone(dangerHue, 0.17),
       info: tone(240, 0.12),
     );
   }
@@ -125,6 +128,11 @@ class HoomiGlass extends ThemeExtension<HoomiGlass> {
   final Color glassBase;
   final List<BoxShadow> shadow;
   final HoomiTone ok, warn, danger, info;
+
+  /// Hues of the [warn] and [danger] tones, for widgets that take a hue
+  /// rather than a colour (e.g. `HBar`).
+  static const double warnHue = 70;
+  static const double dangerHue = 25;
 
   /// Module / category tone for a hue (thumbs, module pills).
   HoomiTone modTone(double hue) => _tone(dark, hue, 0.13);

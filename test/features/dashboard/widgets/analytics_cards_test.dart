@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart'
     show DashboardSection;
 import 'package:hoomi_app/features/dashboard/models/analytics_models.dart';
-import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/analytics_bar_card.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/analytics_chart_utils.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/analytics_donut_card.dart';
@@ -12,7 +11,6 @@ import 'package:hoomi_app/features/dashboard/ui/widgets/analytics_lent_card.dart
 import 'package:hoomi_app/features/dashboard/ui/widgets/analytics_line_card.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/analytics_list_card.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/analytics_section_shell.dart';
-import 'package:hoomi_app/features/dashboard/ui/widgets/maintenance_alerts_section.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart'
     show ItemSummary;
 
@@ -428,64 +426,6 @@ void main() {
         () => AnalyticsLentCard(
           title: 'Lent Items',
           section: DashboardSection.loaded(lent),
-        ),
-      );
-    });
-  });
-
-  group('MaintenanceAlertsSection', () {
-    final alerts = [
-      MaintenanceAlert(
-        id: 'm1',
-        itemId: 'item-1',
-        itemName: 'Washing machine in the basement',
-        name: 'Replace the inlet filter and descale the drum',
-        scheduledDate: DateTime(2020, 1, 1),
-        description: 'Use the descaler under the sink.',
-      ),
-      const MaintenanceAlert(
-        id: 'm2',
-        itemId: 'item-2',
-        itemName: 'Boiler',
-        name: 'Annual service',
-        scheduledDate: null,
-      ),
-    ];
-
-    testWidgets('missing dates are localized, rows navigate', (tester) async {
-      final visited = await pumpDashboardWidget(
-        tester,
-        MaintenanceAlertsSection(
-          section: DashboardSection.loaded(alerts),
-          onRetry: () {},
-        ),
-      );
-      expect(find.text('No date'), findsOneWidget);
-      expect(find.text('--'), findsNothing);
-      await tester.tap(find.text('Annual service'));
-      await tester.pumpAndSettle();
-      expect(visited, ['/items/item-2']);
-    });
-
-    testWidgets('see all opens the maintenance module', (tester) async {
-      final visited = await pumpDashboardWidget(
-        tester,
-        MaintenanceAlertsSection(
-          section: DashboardSection.loaded(alerts),
-          onRetry: () {},
-        ),
-      );
-      await tester.tap(find.text('See all'));
-      await tester.pumpAndSettle();
-      expect(visited, ['/maintenance']);
-    });
-
-    testWidgets('survives narrow widths, RTL and large text', (tester) async {
-      await _expectSurvivesLayouts(
-        tester,
-        () => MaintenanceAlertsSection(
-          section: DashboardSection.loaded(alerts),
-          onRetry: () {},
         ),
       );
     });

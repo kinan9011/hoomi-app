@@ -18,7 +18,8 @@ extension HToneGlass on HoomiGlass {
 }
 
 /// Filter / choice chip (`Chip`, `hoomi-core.jsx:204`): 40 high pill, accent
-/// fill when [selected], card surface otherwise.
+/// fill when [selected], card surface otherwise. The tap target is padded to
+/// 44 × 44 around the pill ([HTapTarget]).
 class HChip extends StatelessWidget {
   const HChip({
     super.key,
@@ -45,38 +46,40 @@ class HChip extends StatelessWidget {
             border: Border.all(color: Colors.transparent),
           )
         : g.card(radius: 999).copyWith(boxShadow: const []);
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: Pressable(
-        onTap: onTap,
-        borderRadius: pill,
-        child: GlassSurface(
-          decoration: deco,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 40),
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, size: 18, color: fg),
-                  const SizedBox(width: 6),
-                ],
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: hText(
-                      context,
-                      14,
-                      weight: FontWeight.w600,
-                      color: fg,
+    return HTapTarget(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: Pressable(
+          onTap: onTap,
+          borderRadius: pill,
+          child: GlassSurface(
+            decoration: deco,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 40),
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: 18, color: fg),
+                    const SizedBox(width: 6),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: hText(
+                        context,
+                        14,
+                        weight: FontWeight.w600,
+                        color: fg,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -6,7 +6,7 @@ modules:
     drawer:
       order: 40
       icon: kitchen_outlined
-      label: pantryModule
+      label: moduleShortPantry
   - id: wardrobe
     primary: false
     premium: true

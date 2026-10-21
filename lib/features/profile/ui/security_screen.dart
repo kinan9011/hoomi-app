@@ -32,11 +32,6 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final notifier = ref.read(securityControllerProvider.notifier);
-    final hasPasskeys = ref.watch(
-      securityControllerProvider.select(
-        (state) => (state.status.valueOrNull?.webauthnCount ?? 0) > 0,
-      ),
-    );
 
     // The screen draws its own glass top bar (the route is standalone), so
     // the old Material appBar stays out:
@@ -58,7 +53,10 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
                 title: l10n.securityAuthenticationSection,
                 children: [
                   const SecurityTotpSection(),
-                  if (hasPasskeys) const SecurityWebAuthnSection(),
+                  // Always mounted: the section hides itself only when there
+                  // are no passkeys AND this platform can't add one, so "Add a
+                  // passkey" is reachable with 0 passkeys.
+                  const SecurityWebAuthnSection(),
                   const SecurityAuthLinksSection(),
                 ],
               );

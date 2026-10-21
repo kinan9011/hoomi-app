@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart' show HButton;
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:hoomi_app/features/settings/controllers/active_group_notifier.dart';
@@ -299,8 +300,9 @@ void main() {
         find.widgetWithText(TextField, l10n.wardrobeLendingReturnNotesLabel),
         'Back safe',
       );
+      // The sheet's submit (the card behind has the same label).
       await tester.tap(
-        find.widgetWithText(FilledButton, l10n.wardrobeLendReturnAction),
+        find.widgetWithText(HButton, l10n.wardrobeLendReturnAction).last,
       );
       await tester.pumpAndSettle();
 

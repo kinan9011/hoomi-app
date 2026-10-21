@@ -402,52 +402,58 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
     switch (_viewMode) {
       case SupplyViewMode.grid:
         return <Widget>[
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: sidePadding),
-            sliver: SliverGrid(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: _gridColumnCount(viewportWidth),
-                mainAxisExtent: _gridCardExtent(),
-                crossAxisSpacing: HoomiSpacing.sm,
-                mainAxisSpacing: HoomiSpacing.sm,
-              ),
-              delegate: SliverChildBuilderDelegate((context, index) {
-                final item = visibleItems[index];
-                return SupplyItemGridCard(
-                  key: ValueKey<String>('supply-grid-${item.id}'),
-                  item: item,
-                  isBusy: _pendingItemActions.contains(item.id),
-                  onTap: () => _openItem(item.id),
-                  onRestock: () => _restockItem(item),
-                  onEdit: () => _editItem(item),
-                  onDelete: () => _deleteItem(item),
-                );
-              }, childCount: visibleItems.length),
-            ),
-          ),
-        ];
-      case SupplyViewMode.table:
-        if (viewportWidth < 600) {
-          return <Widget>[
+          _blurBudget(
+            visibleItems.length,
             SliverPadding(
               padding: EdgeInsets.symmetric(horizontal: sidePadding),
-              sliver: SliverList.separated(
-                itemCount: visibleItems.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: HoomiSpacing.sm),
-                itemBuilder: (context, index) {
+              sliver: SliverGrid(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: _gridColumnCount(viewportWidth),
+                  mainAxisExtent: _gridCardExtent(),
+                  crossAxisSpacing: HoomiSpacing.sm,
+                  mainAxisSpacing: HoomiSpacing.sm,
+                ),
+                delegate: SliverChildBuilderDelegate((context, index) {
                   final item = visibleItems[index];
-                  return SupplyTableItemCard(
-                    key: ValueKey<String>('supply-table-card-${item.id}'),
+                  return SupplyItemGridCard(
+                    key: ValueKey<String>('supply-grid-${item.id}'),
                     item: item,
-                    visibleColumns: _visibleColumns,
                     isBusy: _pendingItemActions.contains(item.id),
                     onTap: () => _openItem(item.id),
                     onRestock: () => _restockItem(item),
                     onEdit: () => _editItem(item),
                     onDelete: () => _deleteItem(item),
                   );
-                },
+                }, childCount: visibleItems.length),
+              ),
+            ),
+          ),
+        ];
+      case SupplyViewMode.table:
+        if (viewportWidth < 600) {
+          return <Widget>[
+            _blurBudget(
+              visibleItems.length,
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: sidePadding),
+                sliver: SliverList.separated(
+                  itemCount: visibleItems.length,
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(height: HoomiSpacing.sm),
+                  itemBuilder: (context, index) {
+                    final item = visibleItems[index];
+                    return SupplyTableItemCard(
+                      key: ValueKey<String>('supply-table-card-${item.id}'),
+                      item: item,
+                      visibleColumns: _visibleColumns,
+                      isBusy: _pendingItemActions.contains(item.id),
+                      onTap: () => _openItem(item.id),
+                      onRestock: () => _restockItem(item),
+                      onEdit: () => _editItem(item),
+                      onDelete: () => _deleteItem(item),
+                    );
+                  },
+                ),
               ),
             ),
           ];
@@ -482,34 +488,41 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
             .watch(usableModulesProvider)
             .contains(HoomiModule.shopping.id);
         return <Widget>[
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: sidePadding),
-            // Lazy: the paginated list can grow. Each row draws its slice of
-            // one glass card (rounded first/last, hair line between).
-            sliver: SliverList.builder(
-              itemCount: visibleItems.length,
-              itemBuilder: (context, index) {
-                final item = visibleItems[index];
-                return _GlassListSlice(
-                  first: index == 0,
-                  last: index == visibleItems.length - 1,
-                  child: SupplyItemCard(
-                    key: ValueKey<String>('supply-list-${item.id}'),
-                    item: item,
-                    isBusy: _pendingItemActions.contains(item.id),
-                    onTap: () => _openItem(item.id),
-                    onRestock: () => _restockItem(item),
-                    onEdit: () => _editItem(item),
-                    onDelete: () => _deleteItem(item),
-                    onBuy: canShop ? () => _buyItem(item) : null,
-                  ),
-                );
-              },
+          _blurBudget(
+            visibleItems.length,
+            SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: sidePadding),
+              // Lazy: the paginated list can grow. Each row draws its slice of
+              // one glass card (rounded first/last, hair line between).
+              sliver: SliverList.builder(
+                itemCount: visibleItems.length,
+                itemBuilder: (context, index) {
+                  final item = visibleItems[index];
+                  return _GlassListSlice(
+                    first: index == 0,
+                    last: index == visibleItems.length - 1,
+                    child: SupplyItemCard(
+                      key: ValueKey<String>('supply-list-${item.id}'),
+                      item: item,
+                      isBusy: _pendingItemActions.contains(item.id),
+                      onTap: () => _openItem(item.id),
+                      onRestock: () => _restockItem(item),
+                      onEdit: () => _editItem(item),
+                      onDelete: () => _deleteItem(item),
+                      onBuy: canShop ? () => _buyItem(item) : null,
+                    ),
+                  );
+                },
+              ),
             ),
           ),
         ];
     }
   }
+
+  /// Long lazy lists drop the per-row backdrop blur (Wave 12 blur budget).
+  Widget _blurBudget(int count, Widget sliver) =>
+      GlassBlurBudget(itemCount: count, child: sliver);
 
   double _gridCardExtent() {
     final scaledBodyHeight = MediaQuery.textScalerOf(context).scale(16);
@@ -655,17 +668,12 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   /// Design "Buy": the existing add-to-shopping sheet (as on the detail
   /// screen).
   Future<void> _buyItem(SupplyItemOut item) {
-    return showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      constraints: const BoxConstraints(maxWidth: 600),
+    return AddToShoppingListSheet.show(
+      context,
+      name: item.name,
+      unit: item.unit.toJson(),
+      suppliesItemId: item.id,
       useRootNavigator: true,
-      useSafeArea: true,
-      builder: (_) => AddToShoppingListSheet(
-        name: item.name,
-        unit: item.unit.toJson(),
-        suppliesItemId: item.id,
-      ),
     );
   }
 
@@ -882,7 +890,7 @@ class _GlassListSlice extends StatelessWidget {
     final card = g.card();
     // Fill only: a rim with mixed sides can't take rounded corners.
     return GlassSurface(
-      blur: g.cardBlur,
+      blur: GlassBlurBudget.blurOf(context, g.cardBlur),
       decoration: BoxDecoration(
         color: card.color,
         gradient: card.gradient,

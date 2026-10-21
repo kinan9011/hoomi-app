@@ -458,17 +458,12 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
   }
 
   Future<void> _addToShopping(FoodItemOut item) {
-    return showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      constraints: const BoxConstraints(maxWidth: 600),
+    return AddToShoppingListSheet.show(
+      context,
+      name: item.name,
+      unit: item.unit.toJson(),
+      foodItemId: item.id,
       useRootNavigator: true,
-      useSafeArea: true,
-      builder: (_) => AddToShoppingListSheet(
-        name: item.name,
-        unit: item.unit.toJson(),
-        foodItemId: item.id,
-      ),
     );
   }
 

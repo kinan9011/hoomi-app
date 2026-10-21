@@ -54,11 +54,8 @@ class _ShoppingStoresScreenState extends ConsumerState<ShoppingStoresScreen> {
       ref.read(shoppingStoresControllerProvider.notifier).retry();
 
   void _showCreateStoreSheet() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: false,
-      backgroundColor: Colors.transparent,
+    showGlassFooterSheet<void>(
+      context,
       builder: (_) => const ShoppingStoreFormSheet.create(),
     );
   }

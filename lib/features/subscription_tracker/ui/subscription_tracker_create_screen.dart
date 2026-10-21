@@ -9,15 +9,16 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/utils/subscription_http_url.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
-import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/currencies/currency_picker_field.dart';
 import '../data/subscription_tracker_detail_controller.dart';
 import '../data/subscription_tracker_list_controller.dart';
 import '../data/subscription_tracker_stats_provider.dart';
 import '../models/subscription_tracker_models.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import 'widgets/billing_cycle_badge.dart';
 import 'widgets/category_badge.dart';
 import 'widgets/subscription_form_utils.dart';
@@ -554,10 +555,10 @@ class _SubscriptionTrackerCreateScreenState
     };
   }
 
-  /// Close + title form bar (the shared form-bar idiom; the desk
-  /// `GlassTopBar` would add search, bell and Add to a form).
+  /// Close + title form bar (the shared [GlassFormTopBar]: no shell
+  /// search, bell or Add on a form).
   PreferredSizeWidget _appBar(AppLocalizations l10n) {
-    return _FormTopBar(
+    return GlassFormTopBar(
       title: _isEditing ? l10n.subTrackerEditTitle : l10n.subTrackerCreateTitle,
       closeLabel: MaterialLocalizations.of(context).closeButtonTooltip,
       onClose: _requestLeave,
@@ -906,14 +907,28 @@ class _SubscriptionTrackerCreateScreenState
               ),
             ),
             _gap(),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _autoRenew,
-              onChanged: _isSubmitting
-                  ? null
-                  : (v) => setState(() => _autoRenew = v),
-              title: Text(l10n.subTrackerAutoRenew),
-              subtitle: Text(l10n.stFormAutoRenewSubtitle),
+            // The switch says the title, the help text is the hint.
+            MergeSemantics(
+              child: Semantics(
+                hint: l10n.stFormAutoRenewSubtitle,
+                child: HRow(
+                  title: ExcludeSemantics(
+                    child: Text(l10n.subTrackerAutoRenew),
+                  ),
+                  subtitle: ExcludeSemantics(
+                    child: Text(l10n.stFormAutoRenewSubtitle),
+                  ),
+                  onTap: _isSubmitting
+                      ? null
+                      : () => setState(() => _autoRenew = !_autoRenew),
+                  trailing: HToggle(
+                    value: _autoRenew,
+                    semanticLabel: l10n.subTrackerAutoRenew,
+                    enabled: !_isSubmitting,
+                    onChanged: (v) => setState(() => _autoRenew = v),
+                  ),
+                ),
+              ),
             ),
             _gap(),
             TextFormField(
@@ -958,63 +973,6 @@ class _SubscriptionTrackerCreateScreenState
               textCapitalization: TextCapitalization.sentences,
             ),
           ],
-        ],
-      ),
-    );
-  }
-}
-
-class _FormTopBar extends StatelessWidget implements PreferredSizeWidget {
-  const _FormTopBar({
-    required this.title,
-    required this.closeLabel,
-    required this.onClose,
-  });
-
-  final String title;
-  final String closeLabel;
-  final VoidCallback onClose;
-
-  @override
-  Size get preferredSize => const Size.fromHeight(64);
-
-  @override
-  Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    final desk = mq.size.width >= 900;
-    return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        desk ? 32 : 16,
-        mq.padding.top + (desk ? 22 : 10),
-        desk ? 32 : 16,
-        desk ? 14 : 10,
-      ),
-      child: Row(
-        children: [
-          HIconButton(
-            icon: Icons.close_rounded,
-            label: closeLabel,
-            onPressed: onClose,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: desk ? TextAlign.start : TextAlign.center,
-                style: hText(
-                  context,
-                  desk ? 22 : 16,
-                  weight: desk ? FontWeight.w800 : FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-          // Keeps the title centred against the close button.
-          const SizedBox(width: 54),
         ],
       ),
     );

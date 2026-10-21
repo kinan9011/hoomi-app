@@ -752,30 +752,34 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
         MediaQuery.textScalerOf(context).scale(10) /
         10 *
         context.glass.textScale;
-    return SliverPadding(
-      padding: gutter,
-      sliver: _viewMode == WardrobeItemsViewMode.grid
-          ? SliverGrid(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: width >= 900
-                    ? 6
-                    : width >= 600
-                    ? 4
-                    : 3,
-                mainAxisExtent: WardrobeItemGridCard.extentFor(textScale),
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
+    // Large grids drop the per-card backdrop blur (Wave 12 blur budget).
+    return GlassBlurBudget(
+      itemCount: count,
+      child: SliverPadding(
+        padding: gutter,
+        sliver: _viewMode == WardrobeItemsViewMode.grid
+            ? SliverGrid(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: width >= 900
+                      ? 6
+                      : width >= 600
+                      ? 4
+                      : 3,
+                  mainAxisExtent: WardrobeItemGridCard.extentFor(textScale),
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                ),
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => builder(context, index, true),
+                  childCount: count,
+                ),
+              )
+            : SliverList.separated(
+                itemCount: count,
+                separatorBuilder: (_, _) => const SizedBox(height: 10),
+                itemBuilder: (context, index) => builder(context, index, false),
               ),
-              delegate: SliverChildBuilderDelegate(
-                (context, index) => builder(context, index, true),
-                childCount: count,
-              ),
-            )
-          : SliverList.separated(
-              itemCount: count,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
-              itemBuilder: (context, index) => builder(context, index, false),
-            ),
+      ),
     );
   }
 

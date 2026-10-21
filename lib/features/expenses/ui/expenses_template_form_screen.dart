@@ -115,14 +115,7 @@ class _ExpensesTemplateFormScreenState
     return Scaffold(
       backgroundColor: Colors.transparent,
       // Keep the bar in loading / error states too so the user can leave.
-      appBar: widget.showAppBar
-          ? shellTopBar(
-              context,
-              title: title,
-              leading: TopBarLeading.close,
-              actions: const [],
-            )
-          : null,
+      appBar: widget.showAppBar ? GlassFormTopBar(title: title) : null,
       body: SafeArea(top: !widget.showAppBar, child: body),
     );
   }

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'printing_list_enums.dart';
 
+/// Sort choices for the spool inventory (the sheet body; open it with
+/// [show]). Tapping the current key flips the direction. Pops the picked
+/// `(key, asc)`.
 class PrintingSortSheet extends StatelessWidget {
   const PrintingSortSheet({
     super.key,
@@ -15,71 +18,54 @@ class PrintingSortSheet extends StatelessWidget {
   final PrintingSortKey currentKey;
   final bool currentAsc;
 
+  /// Opens the sort choices in a glass sheet (a dialog from 900 px).
+  static Future<({PrintingSortKey key, bool asc})?> show(
+    BuildContext context, {
+    required PrintingSortKey currentKey,
+    required bool currentAsc,
+  }) => showGlassSheet<({PrintingSortKey key, bool asc})>(
+    context,
+    title: AppLocalizations.of(context)!.sort,
+    builder: (_) =>
+        PrintingSortSheet(currentKey: currentKey, currentAsc: currentAsc),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
-    return SafeArea(
+    return GlassCard(
+      padding: EdgeInsets.zero,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.sort,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ],
-            ),
-          ),
-          const Divider(height: 1),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: PrintingSortKey.values.map((key) {
-                final isSelected = key == currentKey;
-                final label = _labelFor(key, l10n);
-                return ListTile(
-                  title: Text(
-                    label,
-                    style: TextStyle(
-                      fontWeight: isSelected
-                          ? FontWeight.w700
-                          : FontWeight.normal,
-                      color: isSelected ? colors.accent : colors.ink,
-                    ),
-                  ),
-                  trailing: isSelected
-                      ? Icon(
-                          currentAsc
-                              ? Icons.arrow_upward
-                              : Icons.arrow_downward,
-                          color: colors.accent,
+          for (final key in PrintingSortKey.values)
+            Semantics(
+              selected: key == currentKey,
+              child: HRow(
+                title: Text(
+                  _labelFor(key, l10n),
+                  style: key == currentKey
+                      ? TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: g.accentText,
                         )
                       : null,
-                  onTap: () {
-                    if (isSelected) {
-                      Navigator.pop(context, (key: key, asc: !currentAsc));
-                    } else {
-                      Navigator.pop(context, (key: key, asc: true));
-                    }
-                  },
-                );
-              }).toList(),
+                ),
+                trailing: key == currentKey
+                    ? Icon(
+                        currentAsc ? Icons.arrow_upward : Icons.arrow_downward,
+                        color: g.accentText,
+                      )
+                    : null,
+                divider: key != PrintingSortKey.values.last,
+                onTap: () => Navigator.pop(context, (
+                  key: key,
+                  asc: key == currentKey ? !currentAsc : true,
+                )),
+              ),
             ),
-          ),
         ],
       ),
     );

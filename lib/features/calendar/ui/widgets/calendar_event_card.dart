@@ -3,6 +3,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/time/hoomi_clock.dart';
 import '../../../../core/utils/calendar_days.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -25,7 +26,7 @@ Color calendarModuleDotColor(HoomiModule module) =>
 bool _isOverdue(CalendarEventMaintenance event) {
   final day = event.date ?? event.entry.scheduledDate;
   if (event.entry.completedDate != null || day == null) return false;
-  return calendarDate(day).isBefore(localToday(DateTime.now()));
+  return calendarDate(day).isBefore(localToday(HoomiClock.now()));
 }
 
 /// Day-list row (`hoomi-screens3.jsx:73`): module tile, title, status
@@ -94,13 +95,19 @@ class CalendarEventCard extends StatelessWidget {
       ),
     };
 
+    final module = calendarEventModule(event);
     return Semantics(
-      label: l10n.semanticsOpenCalendarEvent,
+      // The tile shows the app only as an icon; say it. A line break (not a
+      // Latin comma) separates the parts in every language.
+      label: [
+        l10n.semanticsOpenCalendarEvent,
+        module.shortLabel(l10n),
+      ].join('\n'),
       button: true,
       child: HRow(
         divider: divider,
         onTap: onTap,
-        leading: ModIcon.module(calendarEventModule(event), size: 42),
+        leading: ModIcon.module(module, size: 42),
         title: Text(title),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

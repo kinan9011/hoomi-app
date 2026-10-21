@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'category_badge.dart';
@@ -117,7 +118,6 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final dateFormat = DateFormat.yMMMd(locale);
 
@@ -139,7 +139,9 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                   l10n.subTrackerFilterTooltip,
                   style: HoomiOneUi.title(context),
                 );
-                final clearButton = TextButton(
+                final clearButton = HButton.ghost(
+                  small: true,
+                  label: l10n.subTrackerClearFilters,
                   onPressed: () {
                     setState(() {
                       _category = null;
@@ -150,7 +152,6 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                       _dateRangeError = null;
                     });
                   },
-                  child: Text(l10n.subTrackerClearFilters),
                 );
                 if (constraints.maxWidth < 420 ||
                     HoomiOneUi.isLargeText(context)) {
@@ -183,7 +184,12 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
               const SizedBox(height: HoomiSpacing.sm),
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final startButton = OutlinedButton(
+                  final startButton = HButton.glass(
+                    full: true,
+                    icon: Icons.calendar_today_outlined,
+                    label: _from == null
+                        ? l10n.subTrackerSelectStartDate
+                        : dateFormat.format(_from!),
                     onPressed: () async {
                       final picked = await showDatePicker(
                         context: context,
@@ -198,13 +204,13 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                         });
                       }
                     },
-                    child: Text(
-                      _from == null
-                          ? l10n.subTrackerSelectStartDate
-                          : dateFormat.format(_from!),
-                    ),
                   );
-                  final endButton = OutlinedButton(
+                  final endButton = HButton.glass(
+                    full: true,
+                    icon: Icons.calendar_today_outlined,
+                    label: _to == null
+                        ? l10n.subTrackerSelectEndDate
+                        : dateFormat.format(_to!),
                     onPressed: () async {
                       final picked = await showDatePicker(
                         context: context,
@@ -219,11 +225,6 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                         });
                       }
                     },
-                    child: Text(
-                      _to == null
-                          ? l10n.subTrackerSelectEndDate
-                          : dateFormat.format(_to!),
-                    ),
                   );
                   if (constraints.maxWidth < 520 ||
                       HoomiOneUi.isLargeText(context)) {
@@ -250,9 +251,7 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                   padding: const EdgeInsets.only(top: HoomiSpacing.xs),
                   child: Text(
                     _dateRangeError!,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+                    style: hText(context, 12.5, color: context.glass.danger.fg),
                   ),
                 ),
             ],
@@ -267,23 +266,10 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
               runSpacing: HoomiSpacing.xs,
               children: ['all', 'active', 'paused', 'cancelled'].map((status) {
                 final isSelected = _statusKey() == status;
-                return FilterChip(
+                return HChip(
+                  label: _statusLabel(status, l10n),
                   selected: isSelected,
-                  showCheckmark: false,
-                  label: Text(_statusLabel(status, l10n)),
-                  onSelected: (_) => _setStatus(status),
-                  selectedColor: colors.accent,
-                  backgroundColor: colors.surface,
-                  labelStyle: TextStyle(
-                    color: isSelected ? colors.accentInk : colors.ink,
-                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-                    side: BorderSide(
-                      color: isSelected ? colors.accent : colors.hairlineSoft,
-                    ),
-                  ),
+                  onTap: () => _setStatus(status),
                 );
               }).toList(),
             ),
@@ -298,29 +284,19 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
               runSpacing: HoomiSpacing.xs,
               children: _categoryValues.map((cat) {
                 final isSelected = _category == cat;
-                return FilterChip(
+                return HChip(
+                  label: subscriptionCategoryLabel(l10n, cat),
                   selected: isSelected,
-                  showCheckmark: false,
-                  label: Text(subscriptionCategoryLabel(l10n, cat)),
-                  onSelected: (_) =>
+                  onTap: () =>
                       setState(() => _category = isSelected ? null : cat),
-                  selectedColor: colors.accent,
-                  backgroundColor: colors.surface,
-                  labelStyle: TextStyle(
-                    color: isSelected ? colors.accentInk : colors.ink,
-                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-                    side: BorderSide(
-                      color: isSelected ? colors.accent : colors.hairlineSoft,
-                    ),
-                  ),
                 );
               }).toList(),
             ),
             const SizedBox(height: HoomiSpacing.xl2),
-            FilledButton(
+            HButton(
+              full: true,
+              icon: Icons.check_rounded,
+              label: l10n.subTrackerApplyFilters,
               onPressed: () {
                 if (_from != null && _to != null && _from!.isAfter(_to!)) {
                   setState(
@@ -337,7 +313,6 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                 );
                 Navigator.pop(context);
               },
-              child: Text(l10n.subTrackerApplyFilters),
             ),
           ],
         ),

@@ -426,24 +426,34 @@ class _StatusLine extends StatelessWidget {
 
 /// One-time display: the user must tap "I've saved them" to close (the
 /// sheet's own close, barrier and back are locked).
-Future<void> showRecoveryCodesSheet(BuildContext context, List<String> codes) {
+Future<void> showRecoveryCodesSheet(
+  BuildContext context,
+  List<String> codes,
+) async {
   final messenger = ScaffoldMessenger.of(context);
   final copied = AppLocalizations.of(context)!.securityCopied;
-  return showGlassSheet<void>(
-    context,
-    title: AppLocalizations.of(context)!.securityTotpRecoveryCodesTitle,
-    dismissible: _locked,
-    builder: (_) => RecoveryCodesSheet(
-      codes: codes,
-      onCopy: (text) async {
-        await Clipboard.setData(ClipboardData(text: text));
-        messenger.showSnackBar(SnackBar(content: Text(copied)));
-      },
-    ),
-  );
+  // Per sheet, disposed with it: never dismissible (no shared global state
+  // between sheets or screens).
+  final dismissible = ValueNotifier<bool>(false);
+  try {
+    await showGlassSheet<void>(
+      context,
+      title: AppLocalizations.of(context)!.securityTotpRecoveryCodesTitle,
+      dismissible: dismissible,
+      builder: (_) => RecoveryCodesSheet(
+        codes: codes,
+        onCopy: (text) async {
+          await Clipboard.setData(ClipboardData(text: text));
+          messenger.showSnackBar(SnackBar(content: Text(copied)));
+        },
+      ),
+    );
+  } finally {
+    // Safe while the exit animation still listens: removeListener is
+    // allowed after dispose.
+    dismissible.dispose();
+  }
 }
-
-final ValueNotifier<bool> _locked = ValueNotifier<bool>(false);
 
 /// Body of the recovery-codes sheet (the glass frame supplies the title).
 class RecoveryCodesSheet extends StatelessWidget {

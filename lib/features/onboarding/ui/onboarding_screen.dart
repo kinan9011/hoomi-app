@@ -4,11 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/logging/logs.dart';
 import '../../../core/routing/generated/manifest.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/enabled_modules_store.dart';
 import '../../shell/data/shell_layout_controller.dart';
+import '../../shell/models/shell_layout.dart';
 import '../data/onboarding_config.dart';
 import '../data/onboarding_draft_store.dart';
 import '../data/onboarding_flow_controller.dart';
@@ -32,7 +34,8 @@ import 'wizard/wizard_scaffold.dart';
 /// [replay] (`/onboarding?replay=1`, "Show welcome again" in More, signed
 /// in): only apps and look, starting from the current modules (captured once
 /// they have loaded, so later module changes never restart it); finish
-/// applies the picks and layout right away and returns to More. Null reads
+/// applies the picks and layout right away and returns to More. A
+/// customised layout is only replaced after a confirm. Null reads
 /// the `replay` query parameter of the current route.
 class OnboardingScreen extends ConsumerWidget {
   const OnboardingScreen({super.key, this.replay});
@@ -98,8 +101,18 @@ class _WizardState extends ConsumerState<_Wizard> {
 
   Future<void> _finish() async {
     if (_busy) return;
+    if (widget.replay) {
+      // A customised Home, bar or sidebar is only replaced after a confirm;
+      // Cancel keeps everything (modules and layout) and stays here. Busy
+      // without a rebuild: no spinner behind the sheet, no second sheet.
+      _busy = true;
+      final ok = await _confirmReplaceLayout();
+      _busy = false;
+      if (!ok || !mounted) return;
+    }
     setState(() => _busy = true);
-    final snapshot = ref.read(onboardingFlowProvider.notifier).finishSnapshot();
+    final flowCtl = ref.read(onboardingFlowProvider.notifier);
+    final snapshot = flowCtl.finishSnapshot();
     final modules = ref.read(enabledModulesControllerProvider.notifier);
     if (widget.replay) {
       final layout = ref.read(shellLayoutControllerProvider.notifier);
@@ -118,7 +131,7 @@ class _WizardState extends ConsumerState<_Wizard> {
     try {
       // Not signed in yet: keep the choices locally; OnboardingFlushService
       // PATCHes them and sets up the layout after sign-in.
-      await draftStore.save(snapshot);
+      await draftStore.save(snapshot, picked: flowCtl.pickedFields);
       // The enabled-modules controller loaded (core only) before onboarding
       // ran and caches that load; push the picks in so the drawer updates
       // without an app restart.
@@ -132,6 +145,26 @@ class _WizardState extends ConsumerState<_Wizard> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// True when the replay may apply its layout: the current layout is the
+  /// default one (nothing to lose; `updatedAt` ignored), or the user
+  /// confirmed replacing their customised Home, bar and sidebar.
+  Future<bool> _confirmReplaceLayout() async {
+    // A cold-start deep link may get here before the layout has loaded.
+    await ref.read(shellLayoutControllerProvider.notifier).load();
+    final current = ref.read(shellLayoutControllerProvider);
+    if (current.copyWith(updatedAt: 0) == defaultShellLayout()) return true;
+    if (!mounted) return false;
+    final l = AppLocalizations.of(context)!;
+    return ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.dashboard_customize_rounded,
+      title: l.onboardingReplayReplaceTitle,
+      description: l.onboardingReplayReplaceBody,
+      destructiveLabel: l.onboardingReplayReplaceConfirm,
+      keepLabel: l.cancel,
+    );
   }
 
   @override

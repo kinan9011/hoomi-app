@@ -361,21 +361,15 @@ class _ShoppingStoreDetailScreenState
   }
 
   void _openMappingEditor(BuildContext context, StoreOut store) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: false,
-      backgroundColor: Colors.transparent,
+    showGlassFooterSheet<void>(
+      context,
       builder: (_) => StoreAisleCategoryMapSheet(store: store),
     );
   }
 
   void _showEditSheet(BuildContext context, StoreOut store) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: false,
-      backgroundColor: Colors.transparent,
+    showGlassFooterSheet<void>(
+      context,
       builder: (_) => ShoppingStoreFormSheet.edit(store: store),
     );
   }

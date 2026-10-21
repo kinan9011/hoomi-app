@@ -45,19 +45,6 @@ class TagUpdateInput with _$TagUpdateInput {
       _$TagUpdateInputFromJson(json);
 }
 
-const curatedTagColors = <String>[
-  '#2563EB',
-  '#0F766E',
-  '#16A34A',
-  '#CA8A04',
-  '#EA580C',
-  '#DC2626',
-  '#DB2777',
-  '#7C3AED',
-  '#4F46E5',
-  '#475569',
-];
-
 final _tagHexColorPattern = RegExp(r'^#[0-9A-Fa-f]{6}$');
 
 bool isValidTagHexColor(String value) {

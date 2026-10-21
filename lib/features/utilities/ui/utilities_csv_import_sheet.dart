@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_csv_import_controller.dart';
 import '../models/utilities_models.dart';
@@ -187,47 +188,44 @@ class _UtilitiesCsvImportSheetState
               : l10n.utilitiesCsvImportFailure)
         : null;
 
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
-      ),
-      child: SingleChildScrollView(
+    final busy = submitting || parsing;
+    final canSubmit = !busy && headerRow.isNotEmpty && missing.isEmpty;
+
+    // Glass footer sheet: Cancel / Import stay pinned under the scrolling
+    // paste field, preview and results.
+    return GlassFooterSheet(
+      title: l10n.utilitiesCsvImportTitle,
+      closeLabel: l10n.utilitiesCsvImportCancelAction,
+      onClose: busy ? null : () => Navigator.pop(context),
+      busy: busy,
+      body: SingleChildScrollView(
         controller: _scrollController,
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        padding: const EdgeInsets.all(HoomiSpacing.md),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.utilitiesCsvImportTitle,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: colors.ink,
-                    ),
-                  ),
-                ),
-                TextButton.icon(
-                  onPressed: submitting || parsing ? null : _downloadTemplate,
-                  icon: const Icon(Icons.download_outlined, size: 18),
-                  label: Text(l10n.utilitiesCsvImportDownloadTemplate),
-                ),
-              ],
+            Text(
+              l10n.utilitiesCsvImportHint,
+              style: hText(context, 13, color: colors.inkMuted),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: HButton.ghost(
+                small: true,
+                icon: Icons.download_outlined,
+                label: l10n.utilitiesCsvImportDownloadTemplate,
+                onPressed: busy ? null : _downloadTemplate,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             Text(
-              l10n.utilitiesCsvImportHint,
-              style: TextStyle(fontSize: 13, color: colors.inkMuted),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
               l10n.utilitiesCsvImportPasteLabel,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
+              style: hText(
+                context,
+                14,
+                weight: FontWeight.w600,
                 color: colors.inkSoft,
               ),
             ),
@@ -236,7 +234,7 @@ class _UtilitiesCsvImportSheetState
               controller: _pasteController,
               maxLines: 8,
               minLines: 4,
-              enabled: !submitting && !parsing,
+              enabled: !busy,
               style: TextStyle(
                 fontSize: 13,
                 fontFamily: 'monospace',
@@ -244,7 +242,6 @@ class _UtilitiesCsvImportSheetState
               ),
               decoration: InputDecoration(
                 hintText: _csvTemplate().split('\n').first,
-                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
@@ -258,9 +255,10 @@ class _UtilitiesCsvImportSheetState
             const SizedBox(height: HoomiSpacing.md),
             Text(
               l10n.utilitiesCsvImportPreviewTitle,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
+              style: hText(
+                context,
+                14,
+                weight: FontWeight.w600,
                 color: colors.inkSoft,
               ),
             ),
@@ -269,52 +267,37 @@ class _UtilitiesCsvImportSheetState
             const SizedBox(height: HoomiSpacing.xs),
             Text(
               l10n.utilitiesCsvImportRowSummary(rows.length),
-              style: TextStyle(fontSize: 12, color: colors.inkMuted),
+              style: hText(context, 12, color: colors.inkMuted),
             ),
             if (_snapshot != null) ...[
               const SizedBox(height: HoomiSpacing.md),
               _ResultBlock(snapshot: _snapshot!, l10n: l10n, colors: colors),
             ],
-            const SizedBox(height: HoomiSpacing.lg),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: submitting || parsing
-                        ? null
-                        : () => Navigator.pop(context),
-                    child: Text(l10n.utilitiesCsvImportCancelAction),
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: FilledButton(
-                    onPressed:
-                        submitting ||
-                            parsing ||
-                            headerRow.isEmpty ||
-                            missing.isNotEmpty
-                        ? null
-                        : () => _submit(l10n),
-                    child: submitting || parsing
-                        ? SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: colors.accentInk,
-                            ),
-                          )
-                        : Text(
-                            parsing
-                                ? l10n.utilitiesCsvImportParsing
-                                : l10n.utilitiesCsvImportSubmitAction,
-                          ),
-                  ),
-                ),
-              ],
+          ],
+        ),
+      ),
+      footer: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Row(
+          children: [
+            Expanded(
+              child: HButton.glass(
+                full: true,
+                label: l10n.utilitiesCsvImportCancelAction,
+                onPressed: busy ? null : () => Navigator.pop(context),
+              ),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
+            const SizedBox(width: HoomiSpacing.sm),
+            Expanded(
+              child: HButton(
+                full: true,
+                label: parsing
+                    ? l10n.utilitiesCsvImportParsing
+                    : l10n.utilitiesCsvImportSubmitAction,
+                loading: busy,
+                onPressed: canSubmit ? () => _submit(l10n) : null,
+              ),
+            ),
           ],
         ),
       ),

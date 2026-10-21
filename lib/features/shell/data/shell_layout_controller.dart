@@ -284,53 +284,76 @@ class ShellLayoutController extends StateNotifier<ShellLayout> {
   void replaceAll(ShellLayout l) => _edit((_) => l);
 }
 
-/// Old dashboard section → Home block (Task 3.4).
-const Map<String, HomeBlock> _legacySectionBlocks = {
-  'upcoming': HomeBlock(
-    id: kTodayBlockId,
-    kind: HomeBlockKind.widget,
-    size: HomeBlockSize.wide,
-  ),
-  'inventory': HomeBlock(
-    id: 'inventory',
-    kind: HomeBlockKind.widget,
-    size: HomeBlockSize.small,
-  ),
-  'expenses': HomeBlock(
-    id: 'expenses',
-    kind: HomeBlockKind.widget,
-    size: HomeBlockSize.wide,
-  ),
-  'wardrobe': HomeBlock(
-    id: 'wardrobe',
-    kind: HomeBlockKind.widget,
-    size: HomeBlockSize.small,
-  ),
-  'pantry': HomeBlock(
-    id: 'food',
-    kind: HomeBlockKind.widget,
-    size: HomeBlockSize.wide,
-  ),
-  'printing': HomeBlock(
-    id: 'printing',
-    kind: HomeBlockKind.widget,
-    size: HomeBlockSize.small,
-  ),
-  'subscriptions': HomeBlock(
-    id: 'subscriptionTracker',
-    kind: HomeBlockKind.widget,
-    size: HomeBlockSize.small,
-  ),
-  'utilities': HomeBlock(
-    id: 'utilities.meterSummary',
-    kind: HomeBlockKind.widget,
-    size: HomeBlockSize.wide,
-  ),
-  'maintenance': HomeBlock(
-    id: 'maintenance',
-    kind: HomeBlockKind.widget,
-    size: HomeBlockSize.small,
-  ),
+/// Old dashboard section → Home blocks (Task 3.4). The old sections were
+/// full width, so the ones whose one-tap links now live in a module widget's
+/// wide body (Wave 12, D4 / R6) migrate as wide widgets: wardrobe, printing,
+/// maintenance, subscriptions, and Upcoming as Today plus the Calendar
+/// widget (its event links).
+const Map<String, List<HomeBlock>> _legacySectionBlocks = {
+  'upcoming': [
+    HomeBlock(
+      id: kTodayBlockId,
+      kind: HomeBlockKind.widget,
+      size: HomeBlockSize.wide,
+    ),
+    HomeBlock(
+      id: 'calendar',
+      kind: HomeBlockKind.widget,
+      size: HomeBlockSize.wide,
+    ),
+  ],
+  'inventory': [
+    HomeBlock(
+      id: 'inventory',
+      kind: HomeBlockKind.widget,
+      size: HomeBlockSize.small,
+    ),
+  ],
+  'expenses': [
+    HomeBlock(
+      id: 'expenses',
+      kind: HomeBlockKind.widget,
+      size: HomeBlockSize.wide,
+    ),
+  ],
+  'wardrobe': [
+    HomeBlock(
+      id: 'wardrobe',
+      kind: HomeBlockKind.widget,
+      size: HomeBlockSize.wide,
+    ),
+  ],
+  'pantry': [
+    HomeBlock(id: 'food', kind: HomeBlockKind.widget, size: HomeBlockSize.wide),
+  ],
+  'printing': [
+    HomeBlock(
+      id: 'printing',
+      kind: HomeBlockKind.widget,
+      size: HomeBlockSize.wide,
+    ),
+  ],
+  'subscriptions': [
+    HomeBlock(
+      id: 'subscriptionTracker',
+      kind: HomeBlockKind.widget,
+      size: HomeBlockSize.wide,
+    ),
+  ],
+  'utilities': [
+    HomeBlock(
+      id: 'utilities.meterSummary',
+      kind: HomeBlockKind.widget,
+      size: HomeBlockSize.wide,
+    ),
+  ],
+  'maintenance': [
+    HomeBlock(
+      id: 'maintenance',
+      kind: HomeBlockKind.widget,
+      size: HomeBlockSize.wide,
+    ),
+  ],
 };
 
 /// Home from the old dashboard customisation: sections in saved order
@@ -345,7 +368,7 @@ ShellLayout migrateFromDashboardSections(
     ...order.where(_legacySectionBlocks.containsKey),
     ..._legacySectionBlocks.keys,
   }.where((s) => !hidden.contains(s));
-  final home = [for (final s in sections) _legacySectionBlocks[s]!];
+  final home = [for (final s in sections) ..._legacySectionBlocks[s]!];
   final onHome = {for (final b in home) b.id};
   for (final b in homePresetBlocks(HomePreset.icons)) {
     if (b.kind == HomeBlockKind.icon && onHome.add(b.id)) home.add(b);

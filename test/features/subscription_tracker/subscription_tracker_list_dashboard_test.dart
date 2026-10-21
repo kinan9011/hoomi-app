@@ -23,7 +23,6 @@ import 'package:hoomi_app/features/subscription_tracker/ui/widgets/subscription_
 import 'package:hoomi_app/features/subscription_tracker/ui/widgets/subscription_list_enums.dart';
 import 'package:hoomi_app/features/subscription_tracker/ui/widgets/subscription_table_view.dart';
 import 'package:hoomi_app/features/subscription_tracker/ui/widgets/subscription_tracker_stats_grid.dart';
-import 'package:hoomi_app/features/subscription_tracker/ui/widgets/subscription_tracker_widget.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 // ─── Fakes ────────────────────────────────────────────────────────────────────
@@ -392,9 +391,7 @@ void main() {
         expect(scrollable.position.maxScrollExtent, greaterThan(0));
       });
 
-      testWidgets('grid, stats tiles and home widget fit at $config', (
-        tester,
-      ) async {
+      testWidgets('grid and stats tiles fit at $config', (tester) async {
         await _pumpRouted(
           tester,
           config: config,
@@ -411,8 +408,6 @@ void main() {
               builder: (context) => ListView(
                 padding: const EdgeInsets.all(24),
                 children: [
-                  const SubscriptionTrackerWidget(),
-                  const SizedBox(height: 16),
                   SubscriptionTrackerStatsGrid(
                     stats: _stats(multiCurrency: true),
                     density: HoomiDensity.comfortable,
@@ -448,10 +443,8 @@ void main() {
         expect(tester.takeException(), isNull);
         final context = tester.element(find.byType(ListView));
         final l10n = AppLocalizations.of(context)!;
-        _expectReadable(tester, find.text(l10n.subTrackerWidgetTitle));
 
-        // At 2x text the home card is taller than the 640dp viewport, so
-        // bring the stats grid on screen before checking its labels.
+        // Bring the stats grid on screen before checking its labels.
         await tester.ensureVisible(
           find.byType(SubscriptionTrackerStatsGrid, skipOffstage: false),
         );

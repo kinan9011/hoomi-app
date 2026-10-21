@@ -15,6 +15,7 @@ import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_mark.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../data/payment_repository.dart';
 import '../../data/subscription_status_notifier.dart';
 import '../../models/subscription_models.dart';
@@ -78,9 +79,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       }
     });
 
-    // Every state keeps an AppBar so Back is always reachable.
+    // Every state keeps the glass top bar so Back is always reachable. A
+    // purchase flow: no shell search / bell / Add.
     return Scaffold(
-      appBar: AppBar(),
+      appBar: shellTopBar(context, actions: const [], showShellActions: false),
       body: SafeArea(
         child: statusAsync.when(
           loading: () => LoadingView(

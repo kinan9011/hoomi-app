@@ -273,6 +273,33 @@ void main() {
       expect(find.text('item page item-e1'), findsOneWidget);
     });
 
+    testWidgets('event rows name their app for screen readers', (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pump(
+        tester,
+        _loaded({
+          _today: [_maintenance('e1', _today), _subscription(_today)],
+        }),
+      );
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(HRow).first),
+      )!;
+      for (final m in [
+        HoomiModule.maintenance,
+        HoomiModule.subscriptionTracker,
+      ]) {
+        expect(
+          find.bySemanticsLabel(
+            RegExp(
+              '^${RegExp.escape('Open calendar event\n${m.shortLabel(l10n)}')}',
+            ),
+          ),
+          findsOneWidget,
+        );
+      }
+      handle.dispose();
+    });
+
     testWidgets('agenda toggle shows grouped list', (tester) async {
       await _pump(
         tester,

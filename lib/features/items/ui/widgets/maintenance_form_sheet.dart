@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/maintenance_tab_controller.dart';
 import '../../models/item_models.dart';
@@ -36,6 +38,24 @@ num? parseMaintenanceCost(String raw) {
   return value;
 }
 
+/// Opens [MaintenanceFormSheet] in a glass sheet (a dialog from 900 px).
+Future<void> showMaintenanceFormSheet(
+  BuildContext context, {
+  required String itemId,
+  MaintenanceEntrySummary? existing,
+}) {
+  final l10n = AppLocalizations.of(context)!;
+  return showGlassSheet<void>(
+    context,
+    title: existing == null
+        ? l10n.maintenanceSheetTitleCreate
+        : l10n.maintenanceSheetTitleEdit,
+    builder: (_) => MaintenanceFormSheet(itemId: itemId, existing: existing),
+  );
+}
+
+/// Create / edit form for one maintenance entry (the sheet body; open it with
+/// [showMaintenanceFormSheet]).
 class MaintenanceFormSheet extends ConsumerStatefulWidget {
   const MaintenanceFormSheet({super.key, required this.itemId, this.existing});
 
@@ -92,139 +112,126 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
     );
     final isCreate = widget.existing == null;
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  Expanded(
+    final g = context.glass;
+
+    // The title and close button are drawn by the glass sheet
+    // ([showMaintenanceFormSheet]).
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TextField(
+          controller: _nameController,
+          enabled: !_isSubmitting,
+          autofocus: isCreate,
+          decoration: InputDecoration(
+            labelText: l10n.maintenanceNameLabel,
+            errorText: _nameError,
+          ),
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) {
+            if (_nameError != null) setState(() => _nameError = null);
+          },
+        ),
+        const SizedBox(height: 12),
+        ItemDateField(
+          key: const Key('maintenanceScheduledDate'),
+          icon: Icons.event_outlined,
+          label: l10n.maintenanceScheduledDateLabel,
+          value: _scheduledDate == null
+              ? null
+              : dateFormat.format(_scheduledDate!),
+          errorText: _dateError,
+          onTap: _isSubmitting ? null : _pickScheduledDate,
+          onClear: _scheduledDate == null || _isSubmitting
+              ? null
+              : () => setState(() => _scheduledDate = null),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _costController,
+          enabled: !_isSubmitting,
+          decoration: InputDecoration(
+            labelText: l10n.maintenanceCostLabel,
+            errorText: _costError,
+          ),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          onChanged: (_) {
+            if (_costError != null) setState(() => _costError = null);
+          },
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _notesController,
+          enabled: !_isSubmitting,
+          decoration: InputDecoration(labelText: l10n.maintenanceNotesLabel),
+          maxLines: 3,
+        ),
+        const SizedBox(height: 8),
+        // The whole row toggles, like the SwitchListTile it replaces; the
+        // toggle carries the semantics.
+        InkWell(
+          onTap: _isSubmitting ? null : () => _setCompleted(!_isCompleted),
+          excludeFromSemantics: true,
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: ExcludeSemantics(
                     child: Text(
-                      isCreate
-                          ? l10n.maintenanceSheetTitleCreate
-                          : l10n.maintenanceSheetTitleEdit,
-                      style: Theme.of(context).textTheme.titleLarge,
+                      l10n.maintenanceCompletedToggleLabel,
+                      style: hText(context, 15, weight: FontWeight.w600),
                     ),
                   ),
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).closeButtonTooltip,
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: _nameController,
-                enabled: !_isSubmitting,
-                autofocus: isCreate,
-                decoration: InputDecoration(
-                  labelText: l10n.maintenanceNameLabel,
-                  errorText: _nameError,
-                  border: const OutlineInputBorder(),
                 ),
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.next,
-                onChanged: (_) {
-                  if (_nameError != null) setState(() => _nameError = null);
-                },
-              ),
-              const SizedBox(height: 12),
-              ItemDateField(
-                key: const Key('maintenanceScheduledDate'),
-                icon: Icons.event_outlined,
-                label: l10n.maintenanceScheduledDateLabel,
-                value: _scheduledDate == null
-                    ? null
-                    : dateFormat.format(_scheduledDate!),
-                errorText: _dateError,
-                onTap: _isSubmitting ? null : _pickScheduledDate,
-                onClear: _scheduledDate == null || _isSubmitting
-                    ? null
-                    : () => setState(() => _scheduledDate = null),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _costController,
-                enabled: !_isSubmitting,
-                decoration: InputDecoration(
-                  labelText: l10n.maintenanceCostLabel,
-                  errorText: _costError,
-                  border: const OutlineInputBorder(),
-                ),
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                onChanged: (_) {
-                  if (_costError != null) setState(() => _costError = null);
-                },
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _notesController,
-                enabled: !_isSubmitting,
-                decoration: InputDecoration(
-                  labelText: l10n.maintenanceNotesLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                maxLines: 3,
-              ),
-              const SizedBox(height: 8),
-              SwitchListTile(
-                title: Text(l10n.maintenanceCompletedToggleLabel),
-                value: _isCompleted,
-                onChanged: _isSubmitting
-                    ? null
-                    : (v) => setState(() {
-                        // Keep an existing completion date when toggled back
-                        // on; default to today otherwise.
-                        _completedDate = v
-                            ? (widget.existing?.completedDate ?? _today())
-                            : null;
-                        _dateError = null;
-                      }),
-                contentPadding: EdgeInsets.zero,
-              ),
-              if (_isCompleted)
-                ItemDateField(
-                  key: const Key('maintenanceCompletedDate'),
-                  icon: Icons.done_all,
-                  label: l10n.itemDetailMaintenanceCompletedOn,
-                  value: dateFormat.format(_completedDate!),
-                  onTap: _isSubmitting ? null : _pickCompletedDate,
-                ),
-              if (_submitError != null) ...[
-                const SizedBox(height: 12),
-                Text(
-                  _submitError!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                const SizedBox(width: 12),
+                HToggle(
+                  value: _isCompleted,
+                  semanticLabel: l10n.maintenanceCompletedToggleLabel,
+                  enabled: !_isSubmitting,
+                  onChanged: _setCompleted,
                 ),
               ],
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: _isSubmitting ? null : _submit,
-                icon: _isSubmitting
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.save_outlined),
-                label: Text(l10n.maintenanceSaveAction),
-              ),
-            ],
+            ),
           ),
         ),
-      ),
+        if (_isCompleted) ...[
+          const SizedBox(height: 8),
+          ItemDateField(
+            key: const Key('maintenanceCompletedDate'),
+            icon: Icons.done_all,
+            label: l10n.itemDetailMaintenanceCompletedOn,
+            value: dateFormat.format(_completedDate!),
+            onTap: _isSubmitting ? null : _pickCompletedDate,
+          ),
+        ],
+        if (_submitError != null) ...[
+          const SizedBox(height: 12),
+          Text(_submitError!, style: hText(context, 14, color: g.danger.fg)),
+        ],
+        const SizedBox(height: 16),
+        HButton(
+          full: true,
+          icon: Icons.save_outlined,
+          label: l10n.maintenanceSaveAction,
+          loading: _isSubmitting,
+          onPressed: _isSubmitting ? null : _submit,
+        ),
+      ],
     );
   }
+
+  void _setCompleted(bool value) => setState(() {
+    // Keep an existing completion date when toggled back on; default to
+    // today otherwise.
+    _completedDate = value
+        ? (widget.existing?.completedDate ?? _today())
+        : null;
+    _dateError = null;
+  });
 
   static DateTime _today() {
     final now = DateTime.now();

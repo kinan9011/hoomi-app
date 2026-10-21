@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/item_tab_permissions.dart';
@@ -287,19 +290,28 @@ Future<bool?> confirmLendingReturned(
   String borrowerName,
 ) {
   final l10n = AppLocalizations.of(context)!;
-  return showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(l10n.lendingMarkReturnedAction),
-      content: Text(l10n.itemDetailLendingReturnConfirmBody(borrowerName)),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
+  return showGlassSheet<bool>(
+    context,
+    title: l10n.lendingMarkReturnedAction,
+    builder: (ctx) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.itemDetailLendingReturnConfirmBody(borrowerName),
+          style: hText(ctx, 15, color: ctx.glass.inkSoft),
         ),
-        FilledButton(
+        const SizedBox(height: 18),
+        HButton(
+          full: true,
+          icon: Icons.assignment_return_outlined,
+          label: l10n.lendingMarkReturnedAction,
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(l10n.lendingMarkReturnedAction),
+        ),
+        const SizedBox(height: 10),
+        HButton.glass(
+          full: true,
+          label: MaterialLocalizations.of(ctx).cancelButtonLabel,
+          onPressed: () => Navigator.of(ctx).pop(false),
         ),
       ],
     ),
@@ -308,34 +320,21 @@ Future<bool?> confirmLendingReturned(
 
 Future<bool?> confirmLendingDelete(BuildContext context, String borrowerName) {
   final l10n = AppLocalizations.of(context)!;
-  return showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(l10n.lendingDeleteDialogTitle),
-      content: Text(l10n.lendingDeleteDialogBody(borrowerName)),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
-        ),
-        FilledButton(
-          style: FilledButton.styleFrom(
-            backgroundColor: Theme.of(ctx).colorScheme.error,
-            foregroundColor: Theme.of(ctx).colorScheme.onError,
-          ),
-          onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(l10n.lendingDeleteConfirmAction),
-        ),
-      ],
-    ),
+  return ConfirmDeleteSheet.show(
+    context,
+    icon: Icons.delete_outline_rounded,
+    title: l10n.lendingDeleteDialogTitle,
+    description: l10n.lendingDeleteDialogBody(borrowerName),
+    destructiveLabel: l10n.lendingDeleteConfirmAction,
+    keepLabel: MaterialLocalizations.of(context).cancelButtonLabel,
   );
 }
 
 /// Opens the "lend this item" sheet.
 Future<void> showLendItemSheet(BuildContext context, String itemId) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
+  return showGlassSheet<void>(
+    context,
+    title: AppLocalizations.of(context)!.lendingSheetTitle,
     builder: (_) => LendItemSheet(itemId: itemId),
   );
 }

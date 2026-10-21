@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/time/hoomi_clock.dart';
 import '../../settings/controllers/active_group_notifier.dart';
 import '../models/expenses_models.dart';
 import '../models/transaction_list_out.dart';
@@ -23,8 +24,8 @@ class MoneyHubData {
     required this.currencyByAccount,
   });
 
-  /// Currency of [spent] and [budget]: the server's month total row for the
-  /// first wallet's currency (never a client-side sum across currencies).
+  /// Currency of [spent] and [budget]: the server's month total row for
+  /// [moneyHeroCurrency] (never a client-side sum across currencies).
   final String currency;
 
   /// Expenses this month in major units; null when the month is empty.
@@ -45,6 +46,24 @@ class MoneyHubData {
 
   /// Wallet id → ISO currency, so each Recent row uses its own wallet's.
   final Map<String, String> currencyByAccount;
+}
+
+/// The active collection's currency (`GroupInfo.currency`); null or empty
+/// until the group has loaded or when none is set.
+final moneyCollectionCurrencyProvider = Provider<String?>(
+  (ref) => ref.watch(activeGroupNotifierProvider.select((g) => g?.currency)),
+);
+
+/// The Money hero's currency, shared by Home's Money widget and the Money
+/// hub: the active collection's [collectionCurrency] when set, else the
+/// first wallet's, else `EUR`.
+String moneyHeroCurrency(
+  String? collectionCurrency,
+  List<AccountOut> accounts,
+) {
+  final code = collectionCurrency?.trim() ?? '';
+  if (code.isNotEmpty) return code.toUpperCase();
+  return accounts.isNotEmpty ? accounts.first.currency : 'EUR';
 }
 
 /// Expenses this month in the currency row for [primaryCurrency] (else the
@@ -124,8 +143,9 @@ const _progressFetchCap = 10;
 final moneyHubProvider = FutureProvider.autoDispose<MoneyHubData>((ref) async {
   // Refetch for the new collection after a switch.
   ref.watch(activeGroupIdProvider);
+  final collectionCurrency = ref.watch(moneyCollectionCurrencyProvider);
   final repo = ref.watch(expensesRepositoryProvider);
-  final now = DateTime.now();
+  final now = HoomiClock.now();
   final results = await Future.wait<Object>([
     repo.fetchAccounts(),
     repo.fetchTransactions(
@@ -166,7 +186,7 @@ final moneyHubProvider = FutureProvider.autoDispose<MoneyHubData>((ref) async {
     entries.whereType<MapEntry<String, BudgetProgressOut>>(),
   );
 
-  final primary = accounts.isNotEmpty ? accounts.first.currency : 'EUR';
+  final primary = moneyHeroCurrency(collectionCurrency, accounts);
   final spent = moneyHubMonthSpent(month, primary);
   final currency = spent?.$2 ?? primary;
   return MoneyHubData(

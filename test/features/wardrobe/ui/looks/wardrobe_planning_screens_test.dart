@@ -582,8 +582,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.wardrobeDetailConditionGood).last);
       await tester.pumpAndSettle();
+      // The sheet's submit (the card behind has the same label).
       await tester.tap(
-        find.widgetWithText(FilledButton, l10n.wardrobeLendReturnAction),
+        find.widgetWithText(HButton, l10n.wardrobeLendReturnAction).last,
       );
       await tester.pumpAndSettle();
 

@@ -118,6 +118,34 @@ void main() {
       expect(find.text('New Store'), findsOneWidget);
     });
 
+    testWidgets('desktop: Add store opens the create form as a dialog', (
+      tester,
+    ) async {
+      await pumpStores(tester, const [], width: 1280);
+
+      await tester.tap(find.text('Add store').first);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShoppingStoreFormSheet), findsOneWidget);
+      expect(find.byType(BottomSheet), findsNothing);
+      final sheet = tester.getRect(
+        find
+            .descendant(
+              of: find.byType(GlassFooterSheet),
+              matching: find.byType(ClipRRect),
+            )
+            .first,
+      );
+      final screen = tester.getRect(find.byType(MaterialApp));
+      expect(sheet.center.dx, closeTo(screen.center.dx, 1));
+      expect(sheet.center.dy, closeTo(screen.center.dy, 1));
+
+      // An untouched form closes on a barrier tap.
+      await tester.tapAt(const Offset(8, 8));
+      await tester.pumpAndSettle();
+      expect(find.byType(ShoppingStoreFormSheet), findsNothing);
+    });
+
     testWidgets('Add store stays reachable once stores exist', (tester) async {
       await pumpStores(tester, _stores(2));
 

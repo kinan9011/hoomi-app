@@ -20,6 +20,7 @@ import 'package:hoomi_app/core/widgets/one_ui.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../../locations/data/locations_repository.dart';
 import '../../locations/models/location_models.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/food_categories_controller.dart';
 import '../data/food_controller.dart';
 import '../data/food_detail_controller.dart';
@@ -245,12 +246,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
             detailState.status == FoodDetailStatus.notFound;
         return Scaffold(
           backgroundColor: Colors.transparent,
-          appBar: widget.showAppBar
-              ? _FormTopBar(
-                  title: title,
-                  desk: MediaQuery.sizeOf(context).width >= 900,
-                )
-              : null,
+          appBar: widget.showAppBar ? GlassFormTopBar(title: title) : null,
           body: SafeArea(
             top: !widget.showAppBar,
             child: failed
@@ -278,13 +274,10 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: widget.showAppBar
-            ? _FormTopBar(
+            ? GlassFormTopBar(
                 title: title,
-                desk: MediaQuery.sizeOf(context).width >= 900,
-                action: _TopSave(
-                  label: l10n.commonSave,
-                  onPressed: _submitting ? null : _doSubmit,
-                ),
+                showSave: true,
+                onSave: _submitting ? null : _doSubmit,
               )
             : null,
         body: SafeArea(
@@ -1340,95 +1333,6 @@ class _FoodFormSubmitBar extends StatelessWidget {
           );
         },
       ),
-    );
-  }
-}
-
-/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
-/// centred title, small primary Save. Close pops through the form's
-/// [PopScope], so unsaved changes still ask first.
-///
-/// Not [GlassTopBar]: on desktop that one adds the shell's search, bell and
-/// Add, which don't belong on a form.
-class _FormTopBar extends StatelessWidget implements PreferredSizeWidget {
-  const _FormTopBar({required this.title, required this.desk, this.action});
-
-  final String title;
-  final Widget? action;
-
-  /// ≥ 900 px: the desktop paddings (22 + 44 + 14 = 80; phone 10 + 44 + 10).
-  final bool desk;
-
-  @override
-  Size get preferredSize => Size.fromHeight(desk ? 80 : 64);
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final mq = MediaQuery.of(context);
-    return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        desk ? 32 : 16,
-        mq.padding.top + (desk ? 22 : 10),
-        desk ? 32 : 16,
-        desk ? 14 : 10,
-      ),
-      child: Row(
-        children: [
-          HIconButton(
-            icon: Icons.close_rounded,
-            label: l10n.commonClose,
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: desk ? TextAlign.start : TextAlign.center,
-                style: hText(
-                  context,
-                  desk ? 22 : 16,
-                  weight: desk ? FontWeight.w800 : FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          // Keeps the title centred when there is no action.
-          action ?? const SizedBox(width: 44),
-        ],
-      ),
-    );
-  }
-}
-
-/// Small primary Save; an accent check icon on narrow / large-text bars so
-/// the title keeps its room.
-class _TopSave extends StatelessWidget {
-  const _TopSave({required this.label, required this.onPressed});
-
-  final String label;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final scale = MediaQuery.textScalerOf(context).scale(1);
-    if (MediaQuery.sizeOf(context).width / scale < 400) {
-      return HIconButton(
-        icon: Icons.check_rounded,
-        label: label,
-        accent: true,
-        onPressed: onPressed,
-      );
-    }
-    // The small pill is 40; stretch it to the 44 px tap-target floor.
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 44),
-      child: HButton(small: true, label: label, onPressed: onPressed),
     );
   }
 }

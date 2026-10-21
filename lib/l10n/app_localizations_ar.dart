@@ -75,12 +75,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionSearch => 'بحث...';
 
   @override
-  String get activeShoppingListEmpty => 'لا توجد قائمة تسوق نشطة';
-
-  @override
-  String get activeShoppingListTitle => 'قائمة التسوق';
-
-  @override
   String get activityAllLoaded => 'تم تحميل جميع النشاط.';
 
   @override
@@ -107,9 +101,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر على هومي تحميل النشاط. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
-  String get activityLoadingMore => 'جارٍ تحميل المزيد من النشاط...';
-
-  @override
   String get activityLoadMoreAction => 'تحميل المزيد من النشاط';
 
   @override
@@ -128,22 +119,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addItemPhoto => 'إضافة صورة للعنصر';
 
   @override
-  String get addItemPhotoTooltip => 'إضافة صورة';
-
-  @override
   String get addSupplyCategory => 'إضافة فئة';
 
   @override
   String get addSupplyCategoryTooltip => 'إضافة فئة للمستلزمات';
 
   @override
-  String get addSupplyItemTooltip => 'إضافة عنصر مستلزمات';
-
-  @override
   String get adminAddTier => 'إضافة مستوى';
-
-  @override
-  String get adminAiLoadError => 'فشل تحميل إعدادات الذكاء الاصطناعي.';
 
   @override
   String get adminAiTitle => 'الذكاء الاصطناعي / MCP';
@@ -158,12 +140,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminApprove => 'موافقة';
 
   @override
-  String get adminAssign => 'تعيين';
-
-  @override
-  String get adminAssignRoleTitle => 'تعيين دور';
-
-  @override
   String get adminAssignTier => 'تعيين المستوى';
 
   @override
@@ -172,9 +148,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get adminAuthDeleteBody =>
       'سيؤدي هذا إلى إزالة موفر OIDC. لن يتمكن المستخدمون الذين سجلوا دخولهم عبر هذا الموفر من تسجيل الدخول.';
-
-  @override
-  String get adminAuthDeleteTitle => 'حذف الموفر؟';
 
   @override
   String get adminAuthEditProvider => 'تعديل الموفر';
@@ -261,16 +234,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminBlock => 'حظر';
 
   @override
-  String get adminBlockUserBody => 'سيفقد الوصول حتى يتم رفع الحظر.';
-
-  @override
-  String get adminBlockUserTitle => 'حظر هذا المستخدم؟';
-
-  @override
   String get adminBrandingTitle => 'العلامة التجارية';
-
-  @override
-  String get adminBulkAssign => 'تعيين مجمّع';
 
   @override
   String get adminCollectionsEmptyBody =>
@@ -299,15 +263,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminDeleteTier => 'حذف المستوى';
 
   @override
-  String get adminDeleteTierConfirm => 'سيتم حذف هذا المستوى نهائيًا.';
-
-  @override
-  String get adminDeleteUserBody => 'لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get adminDeleteUserTitle => 'حذف هذا المستخدم؟';
-
-  @override
   String get adminDeny => 'رفض';
 
   @override
@@ -315,9 +270,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminDiscard => 'تجاهل';
-
-  @override
-  String get adminDrawerLabel => 'الإدارة';
 
   @override
   String get adminEditTier => 'تعديل المستوى';
@@ -361,9 +313,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminShellGroupInstance => 'المثيل';
 
   @override
-  String get adminPrivacyUrl => 'رابط الخصوصية';
-
-  @override
   String get adminSave => 'حفظ';
 
   @override
@@ -371,12 +320,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminSubscriptionsTitle => 'الاشتراكات';
-
-  @override
-  String get adminSupportUrl => 'رابط الدعم';
-
-  @override
-  String get adminTierLimits => 'الحدود (JSON)';
 
   @override
   String get adminTierName => 'الاسم';
@@ -454,12 +397,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get allFood => 'كل المواد الغذائية';
 
   @override
-  String get allModules => 'كل الوحدات';
-
-  @override
-  String get alreadyHaveAccount => 'لديك حساب بالفعل؟';
-
-  @override
   String get alreadyHaveAccountPrompt => 'لديك حساب بالفعل؟';
 
   @override
@@ -502,23 +439,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get analyticsPeriodAll => 'الكل';
 
   @override
-  String get analyticsPlaceholderBody =>
-      'ستظهر المخططات ورؤى المخزون هنا بعد اكتمال عمل التحليلات.';
-
-  @override
-  String get analyticsPlaceholderTitle => 'التحليلات قريبًا';
-
-  @override
-  String get analyticsRefreshing => 'جارٍ تحديث التحليلات';
-
-  @override
   String get analyticsSectionError => 'تعذّر تحميل هذا القسم';
 
   @override
   String get analyticsSectionRetry => 'إعادة المحاولة';
-
-  @override
-  String get analyticsTitle => 'التحليلات';
 
   @override
   String get analyticsTopItemsEmpty => 'لا توجد عناصر';
@@ -545,9 +469,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get analyticsWarrantyExpiringSubtitle => 'تنتهي خلال 30 يومًا';
 
   @override
-  String get analyticsWarrantyExpiringTitle => 'الضمانات القادمة';
-
-  @override
   String get apiKeyCopiedHint =>
       'احتفظ بهذا المفتاح سرًّا — تعامل معه كلمة مرور.';
 
@@ -564,9 +485,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get apiKeyCreatedTitle => 'تم إنشاء مفتاح API';
 
   @override
-  String get apiKeyCreateError => 'تعذّر إنشاء مفتاح API. حاول مرة أخرى.';
-
-  @override
   String get apiKeyCreateTitle => 'مفتاح API جديد';
 
   @override
@@ -575,9 +493,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get apiKeyDeleteConfirm => 'حذف';
-
-  @override
-  String get apiKeyDeleteError => 'تعذّر حذف هذا المفتاح. حاول مرة أخرى.';
 
   @override
   String get apiKeyDeleteTitle => 'حذف مفتاح API؟';
@@ -622,43 +537,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearance => 'المظهر';
 
   @override
-  String get appearanceAccentPalette => 'لون التمييز';
-
-  @override
-  String get appearanceCardElevated => 'مرتفع';
-
-  @override
-  String get appearanceCardFlat => 'مسطح';
-
-  @override
-  String get appearanceCardOutlined => 'محدد';
-
-  @override
-  String get appearanceCardStyle => 'نمط البطاقة';
-
-  @override
-  String get appearanceBottomBarStyle => 'نمط الشريط السفلي';
-
-  @override
-  String get appearanceBottomBarNotched => 'مُقطّب';
-
-  @override
-  String get appearanceBottomBarFlat => 'مسطّح';
-
-  @override
-  String get appearanceBottomBarLiquidGlass => 'زجاج سائل';
-
-  @override
-  String get appearanceCustomAccentDefault => 'اللوحة الافتراضية';
-
-  @override
   String get appearanceCustomAccentReset => 'إعادة تعيين';
-
-  @override
-  String get appearanceCustomAccentTitle => 'لون تمييز مخصص';
-
-  @override
-  String get appearanceDensity => 'الكثافة';
 
   @override
   String get appearanceDensityComfortable => 'مريح';
@@ -668,21 +547,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearanceDensityCozy => 'دافئ';
-
-  @override
-  String get appearancePaletteForest => 'غابة';
-
-  @override
-  String get appearancePaletteGraphite => 'جرافيت';
-
-  @override
-  String get appearancePaletteIndigo => 'نيلي';
-
-  @override
-  String get appearancePaletteTan => 'بيج';
-
-  @override
-  String get appearancePaletteTerracotta => 'تراكوتا';
 
   @override
   String get appearanceHuePink => 'وردي';
@@ -908,9 +772,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachmentRemovedSnackbar => 'تمت إزالة المرفق.';
 
   @override
-  String get attachmentRemovedUndo => 'تراجع';
-
-  @override
   String get attachmentRenameError => 'تعذر إعادة تسمية المرفق. حاول مجدداً.';
 
   @override
@@ -926,9 +787,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachmentSectionOther => 'أخرى';
 
   @override
-  String get attachmentSectionPhotos => 'الصور';
-
-  @override
   String get attachmentSectionReceipts => 'الإيصالات';
 
   @override
@@ -937,10 +795,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get attachmentsEmptyBody =>
       'أضف مرفقًا من نموذج العنصر أو من إجراءات الوسائط في شاشة التفاصيل.';
-
-  @override
-  String get attachmentsEmptySection =>
-      'لا توجد مرفقات بعد. انقر على \"إضافة مرفق\" لرفع الصور والإيصالات أو المستندات.';
 
   @override
   String get attachmentSourceCamera => 'التقاط صورة';
@@ -963,22 +817,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachmentsTitle => 'المرفقات';
 
   @override
-  String attachmentUploadError(String filename) {
-    return 'تعذر رفع $filename. انقر للمحاولة مجدداً.';
-  }
-
-  @override
   String get attachmentUploadFailedHint => 'فشل الرفع — انقر للمحاولة مجدداً';
 
   @override
   String get auditLog => 'سجل التغييرات';
-
-  @override
-  String get authenticatedBody =>
-      'تم ربط حساب هومي الخاص بك. ستصل شاشات الجرد في المرحلة التالية.';
-
-  @override
-  String get authenticatedHeading => 'تم تسجيل دخولك';
 
   @override
   String authRetryInSeconds(int seconds) {
@@ -1046,9 +888,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختياري. الصق رمز دعوة للانضمام إلى مجموعة موجودة.';
 
   @override
-  String get backupsModule => 'النسخ الاحتياطية';
-
-  @override
   String get blockedBody =>
       'تم حظر حسابك. أرسل طلبًا إلى المسؤول لاستعادة الوصول.';
 
@@ -1087,12 +926,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get blockedSubmitting => 'جارٍ الإرسال…';
 
   @override
-  String get blockedSuccessBody => 'تم إرسال طلب رفع الحظر. سيراجعه المسؤول.';
-
-  @override
-  String get blockedSuccessTitle => 'تم إرسال الطلب';
-
-  @override
   String cachedDataAsOf(String timestamp) {
     return 'بيانات مخزنة — في $timestamp';
   }
@@ -1108,11 +941,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get calendarEventScheduled => 'مجدول';
-
-  @override
-  String calendarEventsForDay(String date) {
-    return 'الأحداث في $date';
-  }
 
   @override
   String get calendarLoadError => 'تعذّر تحميل أحداث التقويم';
@@ -1232,12 +1060,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get category => 'الفئة';
 
   @override
-  String get changeItemPhoto => 'تغيير صورة العنصر';
-
-  @override
-  String get changePasswordAction => 'تغيير كلمة المرور';
-
-  @override
   String get changePasswordError =>
       'تعذر على هومي تغيير كلمة مرورك. تحقق من كلمة مرورك الحالية وحاول مرة أخرى.';
 
@@ -1249,9 +1071,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checkServerConnection => 'تحقق من اتصال الخادم';
-
-  @override
-  String get choresModule => 'المهام المنزلية';
 
   @override
   String get closeAttachments => 'إغلاق المرفقات';
@@ -1282,16 +1101,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get collectionSaveSuccess => 'تم حفظ إعدادات المجموعة.';
 
   @override
-  String get collectionSettingsTile => 'المجموعة';
-
-  @override
   String get collectionSettingsTitle => 'إعدادات المجموعة';
 
   @override
   String get collectionWarrantyDaysRange => 'أدخل رقمًا من 0 إلى 365.';
-
-  @override
-  String get collectionsModule => 'المجموعات';
 
   @override
   String get currencyAed => 'AED — درهم إماراتي';
@@ -1421,19 +1234,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get conflictResolvedBadge => 'تم حل التعارض';
 
   @override
-  String get conflictReviewLocalLabel => 'محلي';
-
-  @override
   String get conflictReviewMarkReviewed => 'وضع علامة تمت المراجعة';
-
-  @override
-  String get conflictReviewOutboxKeyLabel => 'مفتاح الصادر';
-
-  @override
-  String get conflictReviewResolvedLabel => 'تم الحل';
-
-  @override
-  String get conflictReviewServerLabel => 'الخادم';
 
   @override
   String get conflictReviewSheetEmptyBody => 'المزامنة محدّثة. لا يوجد جديد.';
@@ -1449,26 +1250,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get conflictReviewSheetTitle => 'مراجعة التعارضات';
 
   @override
-  String get conflictReviewShowMore => 'عرض المزيد';
-
-  @override
-  String get conflictReviewSnapshotDialogTitle => 'تتبع التعارض';
-
-  @override
-  String get conflictReviewWinnerLabel => 'الفائز';
-
-  @override
   String get connected => 'متصل';
 
   @override
   String get connectionChecking => 'جارٍ التحقق من اتصال الخادم...';
-
-  @override
-  String get copyItemLinkTooltip => 'نسخ رابط العنصر';
-
-  @override
-  String get couldNotLoadCalendarEvents =>
-      'تعذّر تحميل أحداث التقويم. اسحب للتحديث.';
 
   @override
   String get couldNotLoadLocation => 'تعذّر تحميل الموقع. اسحب للتحديث.';
@@ -1508,12 +1293,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboard => 'لوحة التحكم';
 
   @override
-  String get dashboard3dPrinting => 'الطباعة ثلاثية الأبعاد';
-
-  @override
-  String get dashboardComingSoon => 'قريبًا';
-
-  @override
   String get dashboardError =>
       'تعذر على هومي تحميل لوحة التحكم. تحقق من الاتصال وحاول مرة أخرى.';
 
@@ -1524,9 +1303,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String dashboardGreetingWithUser(String firstName) {
     return 'صباح الخير، $firstName';
   }
-
-  @override
-  String get dashboardHomeInventory => 'مخزون المنزل';
 
   @override
   String get dashboardHomePulse => 'نبض المنزل';
@@ -1552,38 +1328,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboardLocations => 'المواقع';
 
   @override
-  String dashboardMaintenanceAlertSemantics(String itemName, String status) {
-    return 'تنبيه صيانة لـ $itemName. الحالة: $status.';
-  }
-
-  @override
   String get dashboardMaintenanceCostsLabel => 'تكاليف الصيانة';
 
   @override
   String get dashboardMaintenanceDue => 'الصيانة المستحقة';
 
   @override
-  String get dashboardMaintenanceEmptyBody =>
-      'ستظهر العناصر التي تحتاج إلى صيانة هنا عندما يحين وقتها.';
-
-  @override
   String get dashboardMaintenanceEmptyTitle => 'لا توجد صيانة مستحقة';
 
   @override
-  String get dashboardMaintenanceError =>
-      'تعذر تحميل تنبيهات الصيانة. حاول تحديث هذا القسم.';
-
-  @override
-  String get dashboardMaintenanceRetry => 'إعادة تحميل تنبيهات الصيانة';
-
-  @override
   String get dashboardMaintenanceStatusOverdue => 'متأخر';
-
-  @override
-  String get dashboardMaintenanceStatusUpcoming => 'قادم';
-
-  @override
-  String get dashboardMaintenanceTitle => 'تنبيهات الصيانة';
 
   @override
   String get dashboardMoreActions => 'المزيد من الإجراءات';
@@ -1592,34 +1346,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboardNoActiveShoppingList => 'لا توجد قائمة تسوق نشطة';
 
   @override
-  String get dashboardPantryExpiryEmpty =>
-      'لا شيء تنتهي صلاحيته خلال الأيام السبعة القادمة';
-
-  @override
-  String dashboardShoppingProgress(int checked, int total) {
-    return 'تم شطب $checked من $total عنصر';
-  }
-
-  @override
-  String get dashboardShoppingQuickAddHint => 'أضف عنصرًا…';
-
-  @override
   String dashboardUtilitiesLastReading(String date) {
     return 'آخر قراءة: $date';
   }
-
-  @override
-  String get dashboardPantryExpiryTitle => 'صلاحية المؤن';
-
-  @override
-  String get dashboardPantrySnapshot => 'لقطة المؤن';
-
-  @override
-  String get dashboardPlaceholderBody =>
-      'سيظهر ملخص مخزون منزلك هنا بعد مرحلة لوحة التحكم.';
-
-  @override
-  String get dashboardPlaceholderTitle => 'لوحة التحكم قريبًا';
 
   @override
   String get dashboardRecentEmptyBody =>
@@ -1637,9 +1366,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashboardRecentRetry => 'إعادة تحميل العناصر الحديثة';
-
-  @override
-  String get dashboardRefresh => 'تحديث لوحة التحكم';
 
   @override
   String get dashboardRefreshing => 'جارٍ تحديث بيانات لوحة التحكم';
@@ -1736,22 +1462,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dashboardMaintenanceNoDate => 'بدون تاريخ';
-
-  @override
   String get dashboardRetry => 'إعادة تحميل لوحة التحكم';
-
-  @override
-  String dashboardShoppingListItemsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عناصر',
-      one: 'عنصر واحد',
-      zero: 'لا توجد عناصر',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get dashboardStatsError =>
@@ -1770,16 +1481,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboardTotalItems => 'إجمالي العناصر';
 
   @override
-  String get dashboardTotalValue => 'القيمة الإجمالية';
-
-  @override
   String get dashboardUpcomingMaintenanceLabel => 'الصيانة القادمة';
 
   @override
   String get dashboardWarrantyPulse => 'نبض الضمان';
-
-  @override
-  String get dashboardWelcomeBack => 'مرحبًا بعودتك';
 
   @override
   String get days => 'أيام';
@@ -1794,17 +1499,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteAttachment => 'حذف المرفق';
 
   @override
-  String get deleteItemAction => 'حذف العنصر';
-
-  @override
-  String get deleteItemBody =>
-      'هل تريد حذف هذا العنصر من مخزونك؟ لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
   String get deleteItemError => 'تعذر حذف العنصر';
-
-  @override
-  String get deleteItemSuccess => 'تم حذف العنصر';
 
   @override
   String deleteItemTitle(String itemName) {
@@ -1819,9 +1514,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get desktopLookupEmptyValidation => 'أدخل قيمة باركود أو QR للمتابعة.';
-
-  @override
-  String get desktopLookupNoMatch => 'لم يتم العثور على عنصر مطابق لهذا الرمز.';
 
   @override
   String get desktopScannerBody =>
@@ -1849,40 +1541,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drawerSubCategories => 'الفئات';
 
   @override
-  String get drawerSubExpensesSub => 'المصروفات';
-
-  @override
   String get drawerSubFormat => 'التنسيق';
 
   @override
-  String get drawerSubLocations => 'المواقع';
-
-  @override
-  String get drawerSubManufacturers => 'المصنعون';
-
-  @override
-  String get drawerSubMap => 'الخريطة';
-
-  @override
-  String get drawerSubMaterials => 'المواد';
-
-  @override
-  String get drawerSubOverview => 'نظرة عامة';
-
-  @override
   String get drawerSubPrinters => 'الطابعات';
-
-  @override
-  String get drawerSubSettings => 'الإعدادات';
-
-  @override
-  String get drawerSubSpools => 'البكرات / الزجاجات';
-
-  @override
-  String get drawerSubStatistics => 'الإحصائيات';
-
-  @override
-  String get drawerSubSubscriptions => 'الاشتراكات';
 
   @override
   String get drawerSubTags => 'الوسوم';
@@ -1900,9 +1562,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get duplicateItemCopyAttachments => 'نسخ المرفقات';
 
   @override
-  String get duplicateItemCopyChildren => 'نسخ العناصر الفرعية';
-
-  @override
   String get duplicateItemCopyCustomFields => 'نسخ الحقول المخصصة';
 
   @override
@@ -1915,22 +1574,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get duplicateItemDialogTitle => 'تكرار العنصر';
 
   @override
-  String get duplicateItemKeepOriginal => 'الاحتفاظ بالأصل';
-
-  @override
   String get duplicateItemMenuLabel => 'تكرار العنصر';
-
-  @override
-  String get duplicateItemNameSuffix => 'لاحقة الاسم';
-
-  @override
-  String get duplicateItemQuantityBehavior => 'الكمية';
-
-  @override
-  String get duplicateItemQuantityKeep => 'الاحتفاظ بالكمية الأصلية';
-
-  @override
-  String get duplicateItemQuantityReset => 'إعادة الضبط إلى 1';
 
   @override
   String get edit => 'تعديل';
@@ -1955,16 +1599,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emailInvalidFormat => 'أدخل عنوان بريد إلكتروني صالح';
 
   @override
-  String get emptyInventoryScreensBody =>
-      'الأساس جاهز. ستظهر شاشات الميزات في المراحل التالية.';
-
-  @override
-  String get emptyInventoryScreensTitle => 'لا توجد شاشات مخزون بعد';
-
-  @override
-  String get equipmentModule => 'المعدات';
-
-  @override
   String get error => 'خطأ';
 
   @override
@@ -1972,9 +1606,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesAddCategoryTitle => 'إضافة فئة';
-
-  @override
-  String get expensesAddCategoryTooltip => 'إضافة فئة';
 
   @override
   String get expensesAddExplorerCta => 'مستكشف جديد';
@@ -1986,9 +1617,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesAddTagGroupCta => 'إضافة مجموعة';
 
   @override
-  String get expensesAddTemplateCta => 'إضافة قالب';
-
-  @override
   String get expensesAddWalletCta => 'إضافة محفظة';
 
   @override
@@ -1996,9 +1624,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesAddWalletTooltip => 'إضافة محفظة';
-
-  @override
-  String get expensesArchivedBadge => 'مؤرشفة';
 
   @override
   String get expensesArchiveWalletBody =>
@@ -2023,12 +1648,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesBudgetAddTitle => 'ميزانية جديدة';
 
   @override
-  String get expensesBudgetAlertThresholdHint => 'مثال: 0.75 لـ 75%';
-
-  @override
-  String get expensesBudgetAlertThresholdLabel => 'تنبيه عند';
-
-  @override
   String get expensesBudgetAmountInvalid => 'أدخل مبلغاً موجباً صحيحاً';
 
   @override
@@ -2036,9 +1655,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesBudgetCategoryLabel => 'الفئة';
-
-  @override
-  String get expensesBudgetCategoryRequired => 'اختر فئة';
 
   @override
   String get expensesBudgetCurrencyLabel => 'العملة';
@@ -2068,13 +1684,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesBudgetEndDateLabel => 'تاريخ النهاية';
 
   @override
-  String get expensesBudgetLimitInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
-
-  @override
   String get expensesBudgetLimitLabel => 'حد الإنفاق';
-
-  @override
-  String get expensesBudgetLimitRequired => 'حد الإنفاق مطلوب';
 
   @override
   String get expensesBudgetListEmpty => 'لا توجد ميزانيات بعد';
@@ -2096,16 +1706,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesBudgetPeriodCustom => 'مخصص';
 
   @override
-  String get expensesBudgetPeriodEndLabel => 'نهاية الفترة (YYYY-MM-DD)';
-
-  @override
   String get expensesBudgetPeriodLabel => 'الفترة';
 
   @override
   String get expensesBudgetPeriodMonthly => 'شهري';
-
-  @override
-  String get expensesBudgetPeriodStartLabel => 'بداية الفترة (YYYY-MM-DD)';
 
   @override
   String get expensesBudgetPeriodWeekly => 'أسبوعي';
@@ -2157,9 +1761,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesCalculatorConfirm => 'استخدام النتيجة';
 
   @override
-  String get expensesCalculatorTitle => 'الحاسبة';
-
-  @override
   String get expensesCategoriesEmpty => 'لا توجد فئات بعد';
 
   @override
@@ -2189,10 +1790,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesCategoryIconLabel => 'الأيقونة';
 
   @override
-  String get expensesCategoryInvalidParent =>
-      'لا يمكن تعيين هذه الفئة كفئة أم لنفسها';
-
-  @override
   String get expensesCategoryNameHint => 'مثال: البقالة';
 
   @override
@@ -2217,10 +1814,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesCategoryResetDefaults => 'إعادة التعيين إلى الافتراضي';
 
   @override
-  String get expensesCategoryResetDefaultsConfirm =>
-      'سيؤدي ذلك إلى استبدال جميع الفئات بالمجموعة الافتراضية. هل تريد المتابعة؟';
-
-  @override
   String get expensesCategorySave => 'حفظ الفئة';
 
   @override
@@ -2236,19 +1829,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesCategoryUpdatedSuccess => 'تم حفظ التغييرات';
 
   @override
-  String get expensesDashboardActiveBudgets => 'الميزانيات';
-
-  @override
-  String get expensesDashboardEmpty =>
-      'لا توجد مصروفات بعد — اضغط + لإضافة معاملة.';
-
-  @override
-  String get expensesDashboardLowestBalance => 'أدنى رصيد';
-
-  @override
-  String get expensesDashboardNetThisMonth => 'هذا الشهر';
-
-  @override
   String get expensesDashboardRetry => 'إعادة المحاولة';
 
   @override
@@ -2258,120 +1838,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesDashboardTitle => 'المصروفات';
 
   @override
-  String get expensesDebtAddTitle => 'دين جديد';
-
-  @override
-  String get expensesDebtAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
-
-  @override
-  String get expensesDebtAmountLabel => 'المبلغ';
-
-  @override
-  String get expensesDebtAmountRequired => 'المبلغ مطلوب';
-
-  @override
-  String get expensesDebtCounterpartyHint => 'اسم الشخص أو المنظمة';
-
-  @override
-  String get expensesDebtCounterpartyLabel => 'الطرف المقابل';
-
-  @override
-  String get expensesDebtCounterpartyRequired => 'اسم الطرف المقابل مطلوب';
-
-  @override
-  String get expensesDebtCurrencyLabel => 'العملة';
-
-  @override
-  String get expensesDebtCurrencyRequired => 'العملة مطلوبة';
-
-  @override
-  String get expensesDebtDeleteBody => 'سيؤدي ذلك إلى حذف سجل الدين نهائياً.';
-
-  @override
-  String get expensesDebtDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesDebtDeletedSuccess => 'تم حذف الدين';
-
-  @override
-  String get expensesDebtDeleteError => 'تعذّر حذف الدين. حاول مجدداً.';
-
-  @override
-  String get expensesDebtDeleteTitle => 'حذف الدين';
-
-  @override
-  String get expensesDebtDirectionIOwe => 'أنا مدين';
-
-  @override
-  String get expensesDebtDirectionLabel => 'الاتجاه';
-
-  @override
-  String get expensesDebtDirectionOwedToMe => 'مستحق لي';
-
-  @override
-  String get expensesDebtDueDateLabel => 'تاريخ الاستحقاق';
-
-  @override
-  String get expensesDebtEditTitle => 'تعديل الدين';
-
-  @override
-  String get expensesDebtListEmpty => 'لا توجد ديون مسجّلة';
-
-  @override
-  String get expensesDebtListEmptyBody =>
-      'تتبع الأموال التي تدين بها أو المستحقة لك.';
-
-  @override
-  String get expensesDebtListLoadError => 'تعذّر تحميل الديون. حاول مجدداً.';
-
-  @override
-  String get expensesDebtNotesLabel => 'ملاحظات';
-
-  @override
-  String get expensesDebtSave => 'حفظ الدين';
-
-  @override
-  String get expensesDebtSavedSuccess => 'تم حفظ الدين';
-
-  @override
-  String get expensesDebtSaveError => 'تعذّر حفظ الدين. حاول مجدداً.';
-
-  @override
-  String get expensesDebtSettleBody => 'تأكيد تسوية هذا الدين.';
-
-  @override
-  String get expensesDebtSettleCancel => 'إلغاء';
-
-  @override
-  String get expensesDebtSettleConfirm => 'تسوية';
-
-  @override
-  String get expensesDebtSettledSuccess => 'تم تسجيل تسوية الدين';
-
-  @override
-  String get expensesDebtSettleError => 'تعذّر تسوية الدين. حاول مجدداً.';
-
-  @override
-  String get expensesDebtSettleTitle => 'تسجيل التسوية';
-
-  @override
-  String get expensesDebtStatusOutstanding => 'قائم';
-
-  @override
-  String get expensesDebtStatusSettled => 'مسوّى';
-
-  @override
-  String get expensesDebtTitle => 'الديون';
-
-  @override
-  String get expensesDebtUpdatedSuccess => 'تم تحديث الدين';
-
-  @override
   String get expensesDeleteCategoryBody => 'لا يمكن التراجع عن هذا.';
-
-  @override
-  String get expensesDeleteCategoryBodyWithTransactions =>
-      'لا يمكن التراجع عن هذا. ستصبح المعاملات الموجودة بدون فئة.';
 
   @override
   String get expensesDeleteCategoryCancel => 'الاحتفاظ بالفئة';
@@ -2430,104 +1897,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesEditCategoryTitle => 'تعديل الفئة';
 
   @override
-  String get expensesEditTemplateCta => 'تعديل القالب';
-
-  @override
   String get expensesEditWalletTitle => 'تعديل المحفظة';
 
   @override
   String get expensesEditWalletTooltip => 'تعديل المحفظة';
-
-  @override
-  String get expensesEventAddTitle => 'حدث جديد';
-
-  @override
-  String get expensesEventDeleteBody =>
-      'سيتم حذف الحدث. لن تُحذف المعاملات المرتبطة به.';
-
-  @override
-  String get expensesEventDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesEventDeletedSuccess => 'تم حذف الحدث';
-
-  @override
-  String get expensesEventDeleteError => 'تعذّر حذف الحدث. حاول مجدداً.';
-
-  @override
-  String get expensesEventDeleteTitle => 'حذف الحدث';
-
-  @override
-  String get expensesEventDescriptionLabel => 'الوصف';
-
-  @override
-  String get expensesEventEditTitle => 'تعديل الحدث';
-
-  @override
-  String get expensesEventEndDateLabel => 'تاريخ النهاية';
-
-  @override
-  String get expensesEventLinkedTransactionsEmpty =>
-      'لا توجد معاملات مرتبطة بعد';
-
-  @override
-  String get expensesEventLinkedTransactionsLabel => 'المعاملات المرتبطة';
-
-  @override
-  String get expensesEventLinkError => 'تعذّر ربط المعاملة. حاول مجدداً.';
-
-  @override
-  String get expensesEventLinkSuccess => 'تم ربط المعاملة';
-
-  @override
-  String get expensesEventLinkTransactionsDone => 'تم';
-
-  @override
-  String get expensesEventLinkTransactionsTitle => 'ربط المعاملات';
-
-  @override
-  String get expensesEventListEmpty => 'لا توجد أحداث بعد';
-
-  @override
-  String get expensesEventListEmptyBody =>
-      'أنشئ حدثاً لتجميع المعاملات ذات الصلة.';
-
-  @override
-  String get expensesEventListLoadError => 'تعذّر تحميل الأحداث. حاول مجدداً.';
-
-  @override
-  String get expensesEventNameLabel => 'اسم الحدث';
-
-  @override
-  String get expensesEventNameRequired => 'اسم الحدث مطلوب';
-
-  @override
-  String get expensesEventSave => 'حفظ الحدث';
-
-  @override
-  String get expensesEventSavedSuccess => 'تم حفظ الحدث';
-
-  @override
-  String get expensesEventSaveError => 'تعذّر حفظ الحدث. حاول مجدداً.';
-
-  @override
-  String get expensesEventStartDateLabel => 'تاريخ البداية';
-
-  @override
-  String get expensesEventTitle => 'الأحداث المالية';
-
-  @override
-  String get expensesEventTotalSpendLabel => 'إجمالي الإنفاق';
-
-  @override
-  String get expensesEventUnlinkError =>
-      'تعذّر إلغاء ربط المعاملة. حاول مجدداً.';
-
-  @override
-  String get expensesEventUnlinkSuccess => 'تم إلغاء ربط المعاملة';
-
-  @override
-  String get expensesEventUpdatedSuccess => 'تم تحديث الحدث';
 
   @override
   String get expensesExchangeRateHistoryCta => 'السجل';
@@ -2564,16 +1937,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر التحديث من المصدر. حاول لاحقاً.';
 
   @override
-  String expensesExchangeRateRefreshSuccess(int count, String s) {
-    return 'تم التحديث من $count مصدر$s';
-  }
-
-  @override
   String get expensesExchangeRatesEmpty => 'لا توجد أسعار صرف بعد';
-
-  @override
-  String get expensesExchangeRatesEmptyBody =>
-      'حدّث الأسعار بعد إضافة حسابات بعملات مختلفة.';
 
   @override
   String get expensesExchangeRateSetCancel => 'إلغاء';
@@ -2592,9 +1956,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesExchangeRateSetRateLabel => 'السعر';
-
-  @override
-  String get expensesExchangeRateSetRequired => 'الحقول من وإلى والسعر مطلوبة.';
 
   @override
   String get expensesExchangeRateSetSave => 'حفظ';
@@ -2671,9 +2032,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesExplorerResultsColumnCount => 'العدد';
-
-  @override
-  String get expensesExplorerResultsColumnDimension => 'البُعد';
 
   @override
   String get expensesExplorerResultsColumnExpense => 'المصروف';
@@ -2790,9 +2148,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'الاسم الموحّد مطلوب';
 
   @override
-  String get expensesClusterAcceptCategoryOptional => 'معرّف التصنيف (اختياري)';
-
-  @override
   String expensesClusterMembers(int memberCount, int transactionCount) {
     return '$memberCount أعضاء · $transactionCount معاملة';
   }
@@ -2878,9 +2233,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesEnvelopesAdd => 'مظروف جديد';
 
   @override
-  String get expensesEnvelopeStatusFilter => 'الحالة';
-
-  @override
   String get expensesEnvelopeShowArchived => 'عرض المؤرشف';
 
   @override
@@ -2902,13 +2254,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesEnvelopeFormNameLabel => 'الاسم';
 
   @override
-  String get expensesEnvelopeFormTargetLabel => 'المبلغ المستهدف (سنت)';
-
-  @override
   String get expensesEnvelopeFormCurrencyLabel => 'العملة (ISO 4217)';
-
-  @override
-  String get expensesEnvelopeFormFundingAccountLabel => 'معرّف حساب التمويل';
 
   @override
   String get expensesEnvelopeFormDueDateLabel => 'تاريخ الاستحقاق';
@@ -2975,9 +2321,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormatNegativeMinus => '-10';
 
   @override
-  String get expensesFormatNegativeNone => '10';
-
-  @override
   String get expensesFormatNegativeParens => '(10)';
 
   @override
@@ -3034,9 +2377,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormatReset => 'إعادة ضبط المسودة';
 
   @override
-  String get expensesFormatPresetsLabel => 'نماذج شائعة';
-
-  @override
   String get expensesFormatRetry => 'إعادة المحاولة';
 
   @override
@@ -3079,28 +2419,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesSettingsTitle => 'الإعدادات';
 
   @override
-  String get expensesSettingsTabTags => 'الوسوم';
-
-  @override
-  String get expensesSettingsTabTemplates => 'القوالب';
-
-  @override
-  String get expensesSettingsTabExchangeRates => 'أسعار الصرف';
-
-  @override
-  String get expensesSettingsTabExplorer => 'المستكشفات';
-
-  @override
-  String get expensesSettingsTabImport => 'الاستيراد';
-
-  @override
-  String get expensesSettingsTabPreferences => 'التفضيلات';
-
-  @override
   String get expensesSettingsSaveCta => 'حفظ';
-
-  @override
-  String get expensesImportAccountIdLabel => 'معرّف الحساب';
 
   @override
   String get expensesImportBatchesEmpty => 'لا توجد دفعات استيراد بعد.';
@@ -3126,15 +2445,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesImportPreviewError => 'تعذّر معاينة الملف.';
-
-  @override
-  String expensesImportResultSummary(
-    Object failed,
-    Object inserted,
-    Object skipped,
-  ) {
-    return 'تم استيراد $inserted، تم تخطي $skipped، فشل $failed';
-  }
 
   @override
   String get expensesImportJobQueued => 'تم إدراج الاستيراد في قائمة الانتظار';
@@ -3185,9 +2495,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesImportRuleCancel => 'إلغاء';
 
   @override
-  String get expensesImportRuleCategoryLabel => 'معرّف التصنيف (اختياري)';
-
-  @override
   String get expensesImportRuleDelete => 'حذف';
 
   @override
@@ -3231,9 +2538,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesImportTabBatches => 'الدفعات';
-
-  @override
-  String get expensesImportTabPreview => 'معاينة';
 
   @override
   String get expensesImportTabRules => 'القواعد';
@@ -3310,9 +2614,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesImportColumnAmount => 'المبلغ';
 
   @override
-  String get expensesImportColumnCurrency => 'العملة';
-
-  @override
   String get expensesImportColumnDescription => 'الوصف';
 
   @override
@@ -3346,21 +2647,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String expensesImportTemplateReady(int length) {
-    return 'القالب جاهز ($length حرف)';
-  }
-
-  @override
   String get expensesImportTemplateEmpty => 'قالب فارغ';
 
   @override
-  String get expensesImportRollbackSuccess => 'تم التراجع عن دفعة الاستيراد';
-
-  @override
   String get expensesImportDismiss => 'إغلاق';
-
-  @override
-  String get expensesImportRetry => 'إعادة المحاولة';
 
   @override
   String get expensesSettingsSubtitle =>
@@ -3465,121 +2755,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesRecentTitle => 'الأخيرة';
-
-  @override
-  String get expensesRecurringAddTitle => 'قاعدة جديدة';
-
-  @override
-  String get expensesRecurringAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
-
-  @override
-  String get expensesRecurringAmountLabel => 'المبلغ';
-
-  @override
-  String get expensesRecurringAmountRequired => 'المبلغ مطلوب';
-
-  @override
-  String get expensesRecurringCategoryLabel => 'الفئة';
-
-  @override
-  String get expensesRecurringDeleteBody =>
-      'سيؤدي ذلك إلى حذف القاعدة المتكررة نهائياً.';
-
-  @override
-  String get expensesRecurringDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesRecurringDeletedSuccess => 'تم حذف القاعدة';
-
-  @override
-  String get expensesRecurringDeleteError => 'تعذّر حذف القاعدة. حاول مجدداً.';
-
-  @override
-  String get expensesRecurringDeleteTitle => 'حذف القاعدة';
-
-  @override
-  String get expensesRecurringEditTitle => 'تعديل القاعدة';
-
-  @override
-  String get expensesRecurringListEmpty => 'لا توجد قواعد متكررة بعد';
-
-  @override
-  String get expensesRecurringListEmptyBody =>
-      'أنشئ قاعدة لترحيل المعاملات تلقائياً وفق جدول زمني.';
-
-  @override
-  String get expensesRecurringListLoadError =>
-      'تعذّر تحميل القواعد المتكررة. حاول مجدداً.';
-
-  @override
-  String get expensesRecurringNextRunLabel => 'التشغيل التالي';
-
-  @override
-  String get expensesRecurringNotesLabel => 'ملاحظات';
-
-  @override
-  String get expensesRecurringPause => 'إيقاف مؤقت';
-
-  @override
-  String get expensesRecurringPausedSuccess => 'تم إيقاف القاعدة مؤقتاً';
-
-  @override
-  String get expensesRecurringPauseError =>
-      'تعذّر تحديث حالة القاعدة. حاول مجدداً.';
-
-  @override
-  String get expensesRecurringPayeeLabel => 'الدافع/المستفيد';
-
-  @override
-  String get expensesRecurringResume => 'استئناف';
-
-  @override
-  String get expensesRecurringResumedSuccess => 'تم استئناف القاعدة';
-
-  @override
-  String get expensesRecurringSave => 'حفظ القاعدة';
-
-  @override
-  String get expensesRecurringSavedSuccess => 'تم حفظ القاعدة';
-
-  @override
-  String get expensesRecurringSaveError => 'تعذّر حفظ القاعدة. حاول مجدداً.';
-
-  @override
-  String get expensesRecurringScheduleDaily => 'يومي';
-
-  @override
-  String get expensesRecurringScheduleLabel => 'الجدول الزمني';
-
-  @override
-  String get expensesRecurringScheduleMonthly => 'شهري';
-
-  @override
-  String get expensesRecurringScheduleWeekly => 'أسبوعي';
-
-  @override
-  String get expensesRecurringScheduleYearly => 'سنوي';
-
-  @override
-  String get expensesRecurringStatusActive => 'نشط';
-
-  @override
-  String get expensesRecurringStatusPaused => 'موقوف مؤقتاً';
-
-  @override
-  String get expensesRecurringTitle => 'القواعد المتكررة';
-
-  @override
-  String get expensesRecurringTypeLabel => 'نوع المعاملة';
-
-  @override
-  String get expensesRecurringUpdatedSuccess => 'تم تحديث القاعدة';
-
-  @override
-  String get expensesRecurringWalletLabel => 'المحفظة';
-
-  @override
-  String get expensesRecurringWalletRequired => 'اختر محفظة';
 
   @override
   String get expensesStatisticsAmountsEmpty =>
@@ -3726,29 +2901,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTagsTitle => 'الوسوم';
 
   @override
-  String get expensesTemplateAmountLabel => 'المبلغ';
-
-  @override
-  String get expensesTemplateCommentLabel => 'تعليق';
-
-  @override
-  String get expensesTemplateDeleteCancel => 'إلغاء';
-
-  @override
-  String get expensesTemplateDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesTemplateDeleteTitle => 'حذف القالب؟';
-
-  @override
-  String expensesTemplateIntervalLabel(String unit) {
-    return 'كل $unit';
-  }
-
-  @override
-  String get expensesTemplateLoadError => 'تعذّر تحميل القوالب. حاول مجدداً.';
-
-  @override
   String get expensesTemplateMatchEmpty => 'لا توجد قوالب مطابقة';
 
   @override
@@ -3759,27 +2911,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesTemplateMatchTitle => 'مطابقة قالب';
-
-  @override
-  String get expensesTemplateNameLabel => 'اسم القالب';
-
-  @override
-  String get expensesTemplateNameRequired => 'اسم القالب مطلوب';
-
-  @override
-  String get expensesTemplateSave => 'حفظ القالب';
-
-  @override
-  String get expensesTemplateSaved => 'تم حفظ القالب';
-
-  @override
-  String get expensesTemplateSaveError => 'تعذّر حفظ القالب. حاول مجدداً.';
-
-  @override
-  String get expensesTemplateScheduleLabel => 'الجدولة';
-
-  @override
-  String get expensesTemplatesEmpty => 'لا توجد قوالب';
 
   @override
   String get expensesTemplatesEmptyBody =>
@@ -3801,35 +2932,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionAmountRequired => 'المبلغ مطلوب';
 
   @override
-  String get expensesTransactionAttachmentDeleteConfirm => 'إزالة المرفق';
-
-  @override
   String get expensesTransactionAttachmentLabel => 'المرفق';
 
   @override
   String get expensesTransactionAttachmentPickCamera => 'التقط صورة';
 
   @override
-  String get expensesTransactionAttachmentPickFile => 'اختر مستنداً';
-
-  @override
   String get expensesTransactionAttachmentPickImage => 'اختر من المعرض';
-
-  @override
-  String get expensesTransactionAttachmentUploadError =>
-      'تعذّر رفع المرفق. حاول مجدداً.';
-
-  @override
-  String get expensesTransactionAttachmentUploading => 'جارٍ رفع الإيصال…';
 
   @override
   String get expensesTransactionCategoryLabel => 'الفئة';
 
   @override
   String get expensesTransactionCategoryOptional => 'الفئة (اختياري)';
-
-  @override
-  String get expensesTransactionDateLabel => 'التاريخ';
 
   @override
   String get expensesTransactionDeleteBody =>
@@ -3856,9 +2971,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesTransactionDestWalletRequired => 'اختر محفظة الوجهة';
-
-  @override
-  String get expensesTransactionDetailTitle => 'تفاصيل المعاملة';
 
   @override
   String get txDetailDetails => 'التفاصيل';
@@ -3894,46 +3006,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionEditTitle => 'تعديل المعاملة';
 
   @override
-  String get expensesTransactionFxAddTitle => 'تحويل عبر العملات';
-
-  @override
-  String get expensesTransactionFxDestAmount => 'مبلغ الوجهة';
-
-  @override
-  String expensesTransactionFxRateDisplay(
-    String source,
-    String rate,
-    String dest,
-  ) {
-    return '1 $source = $rate $dest';
-  }
-
-  @override
-  String get expensesTransactionFxRateHint => 'مثال: 3.67';
-
-  @override
-  String get expensesTransactionFxRateInvalid => 'أدخل سعراً صحيحاً وموجباً';
-
-  @override
-  String get expensesTransactionFxRateLabel => 'سعر الصرف';
-
-  @override
-  String get expensesTransactionFxRateRequired => 'سعر الصرف مطلوب';
-
-  @override
-  String get expensesTransactionFxSave => 'إنشاء تحويل العملات';
-
-  @override
-  String get expensesTransactionFxSavedSuccess => 'تم إنشاء تحويل العملات';
-
-  @override
-  String get expensesTransactionFxSaveError =>
-      'تعذّر إنشاء تحويل العملات. حاول مجدداً.';
-
-  @override
-  String get expensesTransactionFxSourceAmount => 'مبلغ المصدر';
-
-  @override
   String get expensesTransactionListEmpty => 'لا توجد معاملات بعد';
 
   @override
@@ -3954,12 +3026,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionNotesLabel => 'ملاحظات';
 
   @override
-  String get expensesTransactionPayeeHint => 'من دفع أو استلم؟';
-
-  @override
-  String get expensesTransactionPayeeLabel => 'الدافع/المستفيد';
-
-  @override
   String get expensesTransactionSave => 'حفظ المعاملة';
 
   @override
@@ -3975,16 +3041,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionsTitle => 'كل المعاملات';
 
   @override
-  String get expensesTransactionTitle => 'المعاملات';
-
-  @override
   String get expensesTransactionToday => 'اليوم';
 
   @override
   String get expensesTransactionTypeExpense => 'مصروف';
-
-  @override
-  String get expensesTransactionTypeFxTransfer => 'تحويل عملات';
 
   @override
   String get expensesTransactionTypeIncome => 'دخل';
@@ -4021,12 +3081,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesWalletArchivedSuccess => 'تمت أرشفة المحفظة';
-
-  @override
-  String get expensesWalletAccountTypeSingle => 'حساب واحد';
-
-  @override
-  String get expensesWalletAccountTypeMulti => 'حساب متعدد الفروع';
 
   @override
   String get expensesWalletBalanceLabel => 'الرصيد';
@@ -4137,9 +3191,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesWalletsSearchHint => 'البحث في المحافظ…';
 
   @override
-  String get expensesWalletsSearchTooltip => 'البحث في المحافظ';
-
-  @override
   String get expensesWalletsSummaryTotal => 'إجمالي الرصيد';
 
   @override
@@ -4189,22 +3240,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filter => 'تصفية';
 
   @override
-  String foodActiveFiltersCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عامل تصفية نشط',
-      few: '$count عوامل تصفية نشطة',
-      two: 'عاملا تصفية نشطان',
-      one: 'عامل تصفية نشط واحد',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get foodAddBatch => 'إضافة دفعة';
-
-  @override
   String get foodAddItem => 'إضافة عنصر طعام';
 
   @override
@@ -4227,9 +3262,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodAuditActionUpdated => 'تم التحديث';
-
-  @override
-  String get foodAuditByLocation => 'حسب الموقع';
 
   @override
   String get foodAuditClearFilters => 'مسح البحث وعوامل التصفية';
@@ -4270,9 +3302,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodAuditFilterPeriod => 'الفترة الزمنية';
 
   @override
-  String get foodAuditGlobal => 'سجل التدقيق';
-
-  @override
   String get foodAuditHideFilters => 'إخفاء عوامل التصفية';
 
   @override
@@ -4309,9 +3338,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get foodAuditRefreshError =>
       'تعذّر تحديث سجل التدقيق. ما زالت السجلات المحمّلة سابقًا معروضة.';
-
-  @override
-  String get foodAuditRefreshTooltip => 'تحديث سجل التدقيق';
 
   @override
   String foodAuditResultsCount(int count) {
@@ -4406,13 +3432,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodBarcodeScannerSwitchCamera => 'تبديل الكاميرا';
 
   @override
-  String get foodBarcodeScanning => 'وجّه الكاميرا نحو الباركود';
-
-  @override
   String get foodBatchConsumed => 'مستهلكة';
-
-  @override
-  String get foodBatchesTitle => 'الدفعات';
 
   @override
   String get foodBatchExpired => 'منتهية الصلاحية';
@@ -4487,15 +3507,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodByLocationError => 'تعذّر تحميل المواقع.';
 
   @override
-  String get foodByLocationFilterAll => 'كل المواقع';
-
-  @override
-  String get foodByLocationFilterAssigned => 'بموقع';
-
-  @override
-  String get foodByLocationFilterUnassigned => 'بدون موقع';
-
-  @override
   String foodByLocationItemCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4540,9 +3551,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodByLocationNoResultsTitle => 'لا توجد مواقع مطابقة';
-
-  @override
-  String get foodByLocationOpen => 'فتح الموقع';
 
   @override
   String get foodByLocationRefreshTooltip => 'تحديث المواقع';
@@ -4647,9 +3655,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodCategoriesSortAscending => 'ترتيب من أ إلى ي';
 
   @override
-  String get foodCategoriesSortByName => 'ترتيب حسب الاسم';
-
-  @override
   String get foodCategoriesSortDescending => 'ترتيب من ي إلى أ';
 
   @override
@@ -4718,30 +3723,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodColumnsTitle => 'أعمدة الجدول';
 
   @override
-  String get foodConsumeAction => 'استهلاك';
-
-  @override
-  String get foodConsumeCancel => 'الاحتفاظ بالدفعة';
-
-  @override
-  String get foodConsumeCta => 'تأكيد الاستهلاك';
-
-  @override
   String get foodConsumeError => 'تعذر تسجيل الاستهلاك. حاول مرة أخرى.';
 
   @override
-  String get foodConsumeQuantityLabel => 'الكمية المراد استهلاكها';
-
-  @override
   String get foodConsumeSuccess => 'تم استهلاك المخزون';
-
-  @override
-  String get foodConsumeTitle => 'استهلاك الدفعة';
-
-  @override
-  String foodConsumeValidationError(num available) {
-    return 'أدخل كمية بين 1 و$available.';
-  }
 
   @override
   String get foodCreateBatchSection => 'الدفعة الأولى (اختياري)';
@@ -4761,21 +3746,12 @@ class AppLocalizationsAr extends AppLocalizations {
       'أضف أي تفاصيل تساعد على التعرف على العنصر أو استخدامه.';
 
   @override
-  String get foodCreateNotesSectionTitle => 'ملاحظات';
-
-  @override
   String get foodCreateProductSectionBody =>
       'أضف الاسم والباركود والصورة والوصف.';
 
   @override
-  String get foodCreateProductSectionTitle => 'تفاصيل العنصر';
-
-  @override
   String get foodCreateStorageSectionBody =>
       'اختر مكان العنصر وحد التنبيه عند انخفاض المخزون.';
-
-  @override
-  String get foodCreateStorageSectionTitle => 'التخزين والمخزون';
 
   @override
   String get foodCreateSuccess => 'تمت إضافة العنصر الغذائي';
@@ -4808,10 +3784,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodDashboardRefreshing => 'جارٍ تحديث المؤن';
 
   @override
-  String get foodDashboardSubtitle =>
-      'تتبّع المخزون وتواريخ الانتهاء والمواقع وسلامة الغذاء في مكان واحد.';
-
-  @override
   String get foodDashboardTitle => 'المؤن';
 
   @override
@@ -4823,9 +3795,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get foodDeleteItemDescription =>
       'هل تريد حذف هذا العنصر وكل دفعاته؟ لا يمكن التراجع عن ذلك.';
-
-  @override
-  String get foodDeleteItemMenu => 'حذف العنصر';
 
   @override
   String get foodDeleteItemTitle => 'حذف العنصر الغذائي';
@@ -4850,9 +3819,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodDetailBatchDeleteError => 'تعذر حذف الدفعة. حاول مرة أخرى.';
-
-  @override
-  String get foodDetailBatchesSection => 'الدفعات';
 
   @override
   String get foodDetailBatchSaveError => 'تعذر حفظ الدفعة. حاول مرة أخرى.';
@@ -4909,9 +3875,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodDetailPriceHistory => 'سجل الأسعار';
 
   @override
-  String get foodDetailQuantityLabel => 'الكمية';
-
-  @override
   String get foodDetailQuantityRequired => 'أدخل كمية صحيحة';
 
   @override
@@ -4920,9 +3883,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get foodDetailRefreshError =>
       'تعذر تحديث العنصر. اسحب لإعادة المحاولة.';
-
-  @override
-  String get foodDetailStockActionsSection => 'إجراءات المخزون';
 
   @override
   String foodDetailStockThreshold(int threshold, String unit) {
@@ -5145,15 +4105,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get foodExpiringSoon => 'تنتهي قريبًا';
-
-  @override
-  String get foodExpiringWarning => 'ينتهي قريباً';
-
-  @override
-  String get foodExpiryLabel => 'تاريخ الانتهاء';
-
-  @override
   String foodExpiryStatsExpired(int count) {
     return 'منتهية: $count';
   }
@@ -5168,9 +4119,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodFilterAllLocations => 'كل المواقع';
-
-  @override
-  String get foodFilterAllStatuses => 'كل الحالات';
 
   @override
   String get foodFilterApply => 'تطبيق عوامل التصفية';
@@ -5190,12 +4138,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodFilterExpiringSoon => 'ينتهي قريبًا';
-
-  @override
-  String get foodFilterFresh => 'طازج';
-
-  @override
-  String get foodFilterItemsTooltip => 'تصفية عناصر الطعام';
 
   @override
   String get foodFilterLocation => 'الموقع';
@@ -5231,13 +4173,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodItemOptions => 'خيارات العنصر';
 
   @override
-  String get foodInventorySubtitle =>
-      'ابحث وصفِّ ورتّب وبدّل طرق العرض من لوحة التحكم نفسها.';
-
-  @override
-  String get foodInventoryTitle => 'مخزون المؤن';
-
-  @override
   String get foodItemsEmpty => 'لا توجد عناصر طعام بعد';
 
   @override
@@ -5267,9 +4202,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String foodItemsShowingCount(int shown, int total) {
     return 'عرض $shown من $total';
   }
-
-  @override
-  String get foodItemsSubtitle => 'ابحث في مخزون الطعام وصفِّه وأدِره بسهولة.';
 
   @override
   String get foodItemsTitle => 'عناصر الطعام';
@@ -5302,11 +4234,6 @@ class AppLocalizationsAr extends AppLocalizations {
       zero: 'لا يوجد طعام في المنزل',
     );
     return '$_temp0';
-  }
-
-  @override
-  String foodItemsVisibleCount(int count) {
-    return '$count معروض';
   }
 
   @override
@@ -5346,10 +4273,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodModule => 'الطعام';
 
   @override
-  String get foodModuleDescription =>
-      'تتبع مخزون الطعام وتواريخ الانتهاء والاستهلاك';
-
-  @override
   String get foodNameLabel => 'الاسم';
 
   @override
@@ -5360,12 +4283,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodNoExpiry => 'بدون تاريخ انتهاء';
-
-  @override
-  String get foodNoExpiryDate => 'لا يوجد تاريخ انتهاء';
-
-  @override
-  String get foodNoExpiryItems => 'لا توجد مواد غذائية لها تاريخ انتهاء.';
 
   @override
   String get foodNoPrice => 'بدون سعر';
@@ -5384,12 +4301,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodRefreshTooltip => 'تحديث المواد الغذائية';
-
-  @override
-  String get foodRefreshWarnings => 'إعادة فحص التنبيهات';
-
-  @override
-  String get foodRefreshWarningsFailed => 'تعذر تحديث التنبيهات.';
 
   @override
   String get foodSaveChanges => 'حفظ التغييرات';
@@ -5414,9 +4325,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodSortAscending => 'تصاعدي';
-
-  @override
-  String get foodSortBy => 'ترتيب المواد الغذائية';
 
   @override
   String get foodSortDescending => 'تنازلي';
@@ -5478,9 +4386,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodViewGrid => 'شبكة';
 
   @override
-  String get foodViewHistory => 'عرض السجل';
-
-  @override
   String get foodViewList => 'قائمة';
 
   @override
@@ -5511,41 +4416,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get forgotPassword => 'هل نسيت كلمة المرور؟';
 
   @override
-  String get forgotPasswordBody =>
-      'أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين.';
-
-  @override
-  String get forgotPasswordEmailInvalid => 'أدخل عنوان بريد إلكتروني صالح';
-
-  @override
-  String get forgotPasswordEmailRequired => 'البريد الإلكتروني مطلوب';
-
-  @override
-  String get forgotPasswordError =>
-      'تعذّر على هومي إرسال رابط إعادة التعيين. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
   String get forgotPasswordHeading => 'هل نسيت كلمة المرور؟';
 
   @override
   String get forgotPasswordUnavailable =>
       'إعادة تعيين كلمة المرور غير متاحة حالياً. تواصل مع المسؤول لإعادة تعيين كلمتك.';
-
-  @override
-  String get forgotPasswordSendAgain => 'إرسال مجددًا';
-
-  @override
-  String get forgotPasswordSubmit => 'إرسال رابط إعادة التعيين';
-
-  @override
-  String get forgotPasswordSubmitting => 'جارٍ الإرسال…';
-
-  @override
-  String get forgotPasswordSuccessBody =>
-      'إذا كان هناك حساب مرتبط بهذا البريد، فقد أُرسل رابط إعادة تعيين.';
-
-  @override
-  String get forgotPasswordSuccessTitle => 'تحقق من بريدك الإلكتروني';
 
   @override
   String get generateQrLabel => 'إنشاء ملصق QR';
@@ -5557,20 +4432,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get globalSearchError => 'تعذّر تحميل النتائج. حاول مجددًا.';
 
   @override
-  String get globalSearchHint => 'ابحث في كل شيء';
-
-  @override
-  String get globalSearchHintBody =>
-      'ابحث عن العناصر والمؤن والتسوق والمصروفات والشاشات والمزيد';
-
-  @override
   String get globalSearchNoResults => 'لا توجد نتائج';
-
-  @override
-  String get globalSearchNoResultsBody => 'جرّب مصطلح بحث مختلف';
-
-  @override
-  String get globalSearchPlaceholder => 'ابحث…';
 
   @override
   String get globalSearchRecent => 'الأخيرة';
@@ -5595,9 +4457,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchOfflineError => 'أنت غير متصل. اتصل بالإنترنت للبحث.';
 
   @override
-  String get searchPartialError => 'تعذّر تحميل بعض النتائج.';
-
-  @override
   String get groupLoadError => 'تعذّر تحميل المجموعات. حاول مرة أخرى.';
 
   @override
@@ -5612,22 +4471,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupSwitcherTitle => 'تبديل المجموعة';
 
   @override
-  String get groupTokenHelper => 'رمز دعوة اختياري من أسرتك.';
-
-  @override
   String get groupTokenLabel => 'رمز المجموعة';
-
-  @override
-  String get hideEmptyFieldsTooltip => 'إخفاء الحقول الفارغة';
 
   @override
   String get hidePassword => 'إخفاء كلمة المرور';
 
   @override
   String get home => 'الرئيسية';
-
-  @override
-  String get homeSettings => 'إعدادات المنزل';
 
   @override
   String get imageViewerCloseTooltip => 'إغلاق';
@@ -5745,38 +4595,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get inviteCreate => 'إنشاء دعوة';
 
   @override
-  String get inviteCreateDiscard => 'إلغاء';
-
-  @override
   String get inviteCreateTitle => 'دعوة جديدة';
 
   @override
   String get inviteExpired => 'منتهية الصلاحية';
 
   @override
-  String inviteExpiresIn(int days) {
-    return 'تنتهي خلال $days أيام';
-  }
-
-  @override
   String get inviteLinkCopied => 'تم نسخ رابط الدعوة.';
-
-  @override
-  String get inviteRole => 'الدور (اختياري)';
 
   @override
   String get invitesEmpty => 'لا توجد دعوات نشطة.';
 
   @override
-  String get invitesTile => 'الدعوات';
-
-  @override
   String get invitesTitle => 'الدعوات';
-
-  @override
-  String itemAssetId(String assetId) {
-    return 'معرّف الأصل: $assetId';
-  }
 
   @override
   String get itemBackToInventory => 'العودة إلى المخزون';
@@ -5792,11 +4623,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemConditionPoor => 'رديء';
-
-  @override
-  String itemCreatedAt(String dateTime) {
-    return 'تم الإنشاء في $dateTime';
-  }
 
   @override
   String get itemDeleteTooltip => 'حذف العنصر';
@@ -5820,20 +4646,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemDetailsNoLocation => 'لا يوجد موقع';
 
   @override
-  String get itemDetailsNoValue => 'لا توجد قيمة';
-
-  @override
   String get itemDetailStaleWarning =>
       'قد تكون تفاصيل العنصر غير محدثة. اسحب للتحديث مرة أخرى.';
-
-  @override
-  String get itemEditTooltip => 'تعديل العنصر';
-
-  @override
-  String get itemForm409Conflict => 'يوجد عنصر بهذا المعرف بالفعل.';
-
-  @override
-  String get itemForm409ViewItem => 'عرض العنصر';
 
   @override
   String get itemFormAddAttachment => 'إضافة مرفق';
@@ -5848,14 +4662,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemFormArchivedSubtitle => 'إخفاء هذا العنصر من المخزون النشط';
 
   @override
-  String get itemFormAssetIdHint => 'مثال: SN-00123';
-
-  @override
   String get itemFormAssetIdLabel => 'معرف الأصل';
-
-  @override
-  String get itemFormAttachmentsHelp =>
-      'تُفتح المرفقات من ورقة وسائط التفاصيل.';
 
   @override
   String get itemFormBarcodeLabel => 'الباركود';
@@ -5876,17 +4683,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemFormCoverageStartLabel => 'بداية التغطية';
 
   @override
-  String get itemFormCustomFieldEditingSoon =>
-      'سيظهر تعديل الحقول المخصصة هنا.';
-
-  @override
   String get itemFormCustomFieldRemoved => 'تمت إزالة الحقل المخصص.';
 
   @override
   String get itemFormCustomFieldsEmpty => 'لا توجد حقول مخصصة بعد.';
-
-  @override
-  String get itemFormCustomFieldsSection => 'الحقول المخصصة';
 
   @override
   String get itemFormCustomFieldUndo => 'تراجع';
@@ -5961,9 +4761,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemFormModelNumberLabel => 'رقم الطراز';
-
-  @override
-  String get itemFormNoLocationSelected => 'لم يتم تحديد موقع';
 
   @override
   String get itemFormNoTagsSelected => 'لم يتم تحديد وسوم';
@@ -6061,12 +4858,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemFormTagsLabel => 'الوسوم';
 
   @override
-  String get itemFormTitleCreate => 'إنشاء عنصر';
-
-  @override
-  String get itemFormTitleEdit => 'تعديل العنصر';
-
-  @override
   String get itemFormTypeConsumable => 'مستهلك';
 
   @override
@@ -6074,12 +4865,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemFormTypeLabel => 'نوع العنصر';
-
-  @override
-  String get itemFormTypeNone => 'بلا';
-
-  @override
-  String get itemFormValueLabel => 'القيمة';
 
   @override
   String get itemFormWarrantyDetailsLabel => 'تفاصيل الضمان';
@@ -6094,31 +4879,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemInformationSection => 'معلومات العنصر';
 
   @override
-  String itemInsuranceCoverageLabel(String value) {
-    return 'التغطية: $value';
-  }
-
-  @override
-  String itemInsuranceProviderLabel(String value) {
-    return 'المزوّد: $value';
-  }
-
-  @override
-  String get itemLocationSection => 'موقع العنصر';
-
-  @override
-  String itemManufacturerLabel(String value) {
-    return 'الشركة المصنّعة: $value';
-  }
-
-  @override
   String get itemMediaMutationFailure =>
       'فشلت تغييرات الوسائط، لكن تفاصيل العنصر المحفوظة لا تزال ظاهرة.';
-
-  @override
-  String itemModelLabel(String value) {
-    return 'الطراز: $value';
-  }
 
   @override
   String get itemNameLabel => 'اسم العنصر';
@@ -6128,47 +4890,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تم حفظ العنصر، لكن بعض الوسائط ما زالت بحاجة إلى معالجة.';
 
   @override
-  String itemPhotosQueued(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count صورة في الانتظار',
-      many: '$count صورة في الانتظار',
-      few: '$count صور في الانتظار',
-      two: 'صورتان في الانتظار',
-      one: 'صورة واحدة في الانتظار',
-      zero: 'لا توجد صور في الانتظار',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get itemPhotosSection => 'صور العنصر';
-
-  @override
-  String itemPurchaseFromLabel(String value) {
-    return 'من: $value';
-  }
-
-  @override
-  String get itemQrCardPrintButton => 'طباعة';
-
-  @override
-  String itemQuantityChip(int count) {
-    return 'الكمية $count';
-  }
-
-  @override
   String get items => 'العناصر';
 
   @override
   String get itemsAddCustomFieldFilter => 'إضافة عامل تصفية للحقل';
-
-  @override
-  String get itemsAddFilterValue => 'إضافة';
-
-  @override
-  String get itemsAllShown => 'تم عرض جميع عناصر المخزون المطابقة';
 
   @override
   String get itemsAppendError =>
@@ -6181,9 +4906,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String itemsAssetIdNotFound(String id) {
     return 'لم يتم العثور على عنصر بمعرف الأصل #$id';
   }
-
-  @override
-  String get itemSaveFailure => 'تعذر حفظ العنصر. لا تزال تغييراتك موجودة.';
 
   @override
   String get itemsBulkActionTitle => 'تعديل العناصر جماعيًا';
@@ -6252,9 +4974,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsClearSearch => 'مسح بحث العناصر';
 
   @override
-  String get itemsClearSelection => 'مسح تحديد العناصر';
-
-  @override
   String get itemsCustomFieldName => 'حقل مخصص';
 
   @override
@@ -6265,11 +4984,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemsEmptyTitle => 'لا يوجد مخزون بعد';
-
-  @override
-  String itemSerialLabel(String value) {
-    return 'الرقم التسلسلي: $value';
-  }
 
   @override
   String get itemsError =>
@@ -6297,9 +5011,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsFilterTooltip => 'فتح فلاتر العناصر';
 
   @override
-  String get itemShareTooltip => 'مشاركة العنصر';
-
-  @override
   String itemStatusLentTo(String name) {
     return 'مُعار إلى $name';
   }
@@ -6324,18 +5035,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsImporting => 'جارٍ الاستيراد…';
 
   @override
-  String itemsImportSuccess(int count) {
-    return 'اكتمل الاستيراد — تمت إضافة $count عنصر';
-  }
-
-  @override
   String get itemsIncludeArchived => 'تضمين العناصر المؤرشفة';
-
-  @override
-  String get itemsInvalidId => 'أدخل معرفًا صالحًا قبل إضافة هذا الفلتر.';
-
-  @override
-  String get itemsInventoryTitle => 'المخزون';
 
   @override
   String get itemsLoading => 'جارٍ تحميل المخزون...';
@@ -6353,9 +5053,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsLocationIdsLabel => 'المواقع';
 
   @override
-  String get itemsNoLocation => 'لا يوجد موقع';
-
-  @override
   String get itemsNoLocations => 'لم يتم تحديد مواقع';
 
   @override
@@ -6367,9 +5064,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemsNoTags => 'لا توجد وسوم';
-
-  @override
-  String get itemsNoValue => 'لا توجد قيمة';
 
   @override
   String get itemsPerPageLabel => 'عدد العناصر في الصفحة';
@@ -6386,23 +5080,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsPhotoFilterLabel => 'وجود صور';
 
   @override
-  String get itemsPlaceholderBody =>
-      'سيظهر البحث والفلاتر وقوائم المخزون هنا بعد مرحلة العناصر.';
-
-  @override
-  String get itemsPlaceholderTitle => 'العناصر قريبًا';
-
-  @override
-  String get itemsQuantityFieldHelper =>
-      'حقل التخصيص المدعوم في المرحلة 5 هو quantity فقط.';
-
-  @override
   String get itemsQuantityFieldLabel => 'الكمية';
-
-  @override
-  String itemsQuantityValue(int count) {
-    return 'الكمية: $count';
-  }
 
   @override
   String get itemsQueryError =>
@@ -6416,9 +5094,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemsRetryLoadMore => 'إعادة محاولة تحميل المزيد';
-
-  @override
-  String get itemsSearchHint => 'البحث في العناصر، العلامات، المواقع';
 
   @override
   String get itemsSearchTipsAssetId =>
@@ -6511,11 +5186,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemTagsSection => 'Item Tags';
 
   @override
-  String itemUpdatedAt(String dateTime) {
-    return 'تم التحديث في $dateTime';
-  }
-
-  @override
   String get itemValidationLocationRequired =>
       'اختر موقعًا قبل حفظ هذا العنصر.';
 
@@ -6526,18 +5196,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemValidationQuantityRequired => 'أدخل كمية قبل حفظ هذا العنصر.';
 
   @override
-  String get itemValidationValueRequired => 'أدخل قيمة قبل حفظ هذا العنصر.';
-
-  @override
-  String itemValueLabel(String value) {
-    return 'القيمة: $value';
-  }
-
-  @override
   String get keepMeSignedIn => 'إبقني مسجلاً للدخول';
-
-  @override
-  String get labelMakerDialogDescription => 'عاين الملصق، ثم نزّله أو اطبعه.';
 
   @override
   String get labelMakerDialogTitle => 'طباعة الملصق';
@@ -6555,19 +5214,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get labelMakerLoadError => 'تعذّر تحميل الملصق.';
 
   @override
-  String get labelMakerLoading => 'جارٍ تحميل الملصق…';
-
-  @override
   String get labelMakerPrintAction => 'طباعة';
-
-  @override
-  String get labelMakerServerPrintAction => 'إرسال إلى الطابعة';
-
-  @override
-  String get labelMakerServerPrintError => 'تعذّر الإرسال إلى الطابعة.';
-
-  @override
-  String get labelMakerServerPrintSuccess => 'تم الإرسال إلى الطابعة.';
 
   @override
   String get labelTabLabel => 'ملصق';
@@ -6620,9 +5267,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lendingLentDateLabel => 'تاريخ الإعارة';
-
-  @override
-  String get lendingLentDateRequired => 'أدخل تاريخ الإعارة قبل الحفظ.';
 
   @override
   String get lendingLoadError =>
@@ -6679,9 +5323,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get location => 'الموقع';
 
   @override
-  String get locationBreadcrumbLabel => 'المسار';
-
-  @override
   String get locationBulkCancel => 'إلغاء';
 
   @override
@@ -6714,15 +5355,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String locationBulkDuplicateApply(int count) {
     return 'تكرار $count عناصر';
   }
-
-  @override
-  String get locationBulkDuplicateCountLabel => 'كم نسخة لكل عنصر؟';
-
-  @override
-  String get locationBulkDuplicateDefaultSuffix => ' (نسخة)';
-
-  @override
-  String get locationBulkDuplicateSuffixLabel => 'لاحقة الاسم (اختياري)';
 
   @override
   String get locationBulkDuplicateTitle => 'تكرار العناصر';
@@ -6798,15 +5430,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get locationsCatalogEmptyHint => 'الكتالوج غير متوفر';
-
-  @override
-  String get locationsCatalogFilterAllLabel => 'الكل';
-
-  @override
-  String get locationsCatalogFilterItemTypesLabel => 'تصفية حسب نوع العنصر';
-
-  @override
-  String get locationsCatalogFilterModulesLabel => 'تصفية حسب الوحدة';
 
   @override
   String get locationsCatalogStoresLabel => 'ما يخزنه هذا الموقع';
@@ -6929,9 +5552,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationsRemoveMarkerTitle => 'إزالة العلامة؟';
 
   @override
-  String get locationsShowItems => 'إظهار العناصر';
-
-  @override
   String get locationsUploadFloorPlan => 'تحميل مخطط الطابق';
 
   @override
@@ -6947,9 +5567,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get loginBody =>
       'سجّل الدخول إلى خادم هومي الخاص بك. تبقى بياناتك في مكان استضافتها.';
-
-  @override
-  String get loginEmailInvalid => 'أدخل عنوان بريد إلكتروني صالح';
 
   @override
   String get loginEmailRequired => 'البريد الإلكتروني مطلوب';
@@ -7037,9 +5654,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maintenanceEmptyTitle => 'لا توجد سجلات صيانة بعد';
 
   @override
-  String get maintenanceHistoryTitle => 'سجل الصيانة';
-
-  @override
   String get maintenanceLoadError =>
       'تعذر على هومي تحميل سجلات الصيانة. تحقق من الاتصال وحاول مرة أخرى.';
 
@@ -7105,9 +5719,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maintenanceStatusCompleted => 'مكتمل';
 
   @override
-  String get maintenanceStatusPending => 'معلق';
-
-  @override
   String get maintenanceStatusScheduled => 'مجدولة';
 
   @override
@@ -7120,16 +5731,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get markConsumed => 'تحديد كمستهلك';
 
   @override
-  String get mcpConfigAccessAdmin => 'مسؤول';
-
-  @override
   String get mcpConfigAccessLevel => 'مستوى الوصول';
-
-  @override
-  String get mcpConfigAccessRead => 'قراءة';
-
-  @override
-  String get mcpConfigAccessWrite => 'كتابة';
 
   @override
   String get mcpConfigAdminOperations => 'السماح بعمليات المسؤول';
@@ -7142,9 +5744,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpConfigSaved => 'تم حفظ إعدادات MCP';
-
-  @override
-  String get mcpConfigTitle => 'إعدادات MCP';
 
   @override
   String mealPlanAddToShoppingButton(int count) {
@@ -7165,24 +5764,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mealPlanAssignSuccess => 'تمت إضافة الوجبة إلى الخطة.';
-
-  @override
-  String get mealPlanBulkBody => 'اختر نطاقًا زمنيًا. تُضاف كل وصفة مرة واحدة.';
-
-  @override
-  String mealPlanBulkDone(int count, int created, int skipped) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'تمت معالجة $count وصفة',
-      many: 'تمت معالجة $count وصفة',
-      few: 'تمت معالجة $count وصفات',
-      two: 'تمت معالجة وصفتين',
-      one: 'تمت معالجة وصفة واحدة',
-      zero: 'لم تتم معالجة أي وصفة',
-    );
-    return '$_temp0: تمت إضافة $created عنصر، وتخطي $skipped.';
-  }
 
   @override
   String mealPlanBulkFailed(int count) {
@@ -7270,22 +5851,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealPlanNotesLabel => 'ملاحظات (اختياري)';
 
   @override
-  String get mealPlanPickEndDate => 'اختيار تاريخ الانتهاء';
-
-  @override
-  String get mealPlanPickStartDate => 'اختيار تاريخ البدء';
-
-  @override
   String get mealPlanPlannedMeals => 'الوجبات المخططة';
 
   @override
   String get mealPlanPreviousMonth => 'الشهر السابق';
-
-  @override
-  String get mealPlanRangeFrom => 'من';
-
-  @override
-  String get mealPlanRangeTo => 'إلى';
 
   @override
   String get mealPlanRecipeLabel => 'الوصفة';
@@ -7319,23 +5888,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealPlanRemoveAction => 'إزالة الوجبة';
 
   @override
-  String mealPlanRemoveBody(String recipeName) {
-    return 'هل تريد إزالة $recipeName من هذا اليوم؟';
-  }
-
-  @override
   String get mealPlanRemoveFailure => 'تعذّرت إزالة الوجبة. حاول مرة أخرى.';
-
-  @override
-  String get mealPlanRemoveSuccess => 'تمت إزالة الوجبة من الخطة.';
-
-  @override
-  String get mealPlanRemoveTitle => 'إزالة الوجبة المخططة؟';
-
-  @override
-  String mealPlanRemoveTooltip(String recipeName) {
-    return 'إزالة $recipeName';
-  }
 
   @override
   String get mealPlanRetry => 'حاول مرة أخرى';
@@ -7456,13 +6009,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealPlanBulkAllFailed => 'تعذّرت إضافة الوصفات. حاول مرة أخرى.';
 
   @override
-  String get memberRemove => 'إزالة العضو';
-
-  @override
   String get memberRemoveBody => 'سيفقد هذا العضو الوصول إلى المجموعة.';
-
-  @override
-  String get memberRemoveCancel => 'إلغاء';
 
   @override
   String get memberRemoveConfirm => 'إزالة العضو';
@@ -7494,9 +6041,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get modulePlaceholderBody =>
       'مسار هذه الوحدة جاهز الآن، وستصل تجربتها الكاملة في مرحلة لاحقة.';
-
-  @override
-  String get modulePlaceholderTitle => 'الوحدة قريبًا';
 
   @override
   String get more => 'المزيد';
@@ -7538,7 +6082,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String moreNotificationsNew(int count) {
-    return '$count جديدة';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إشعار جديد',
+      many: '$count إشعارًا جديدًا',
+      few: '$count إشعارات جديدة',
+      two: 'إشعاران جديدان',
+      one: 'إشعار جديد واحد',
+      zero: 'لا جديد',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -7599,34 +6153,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newToHoomi => 'جديد على هومي؟';
 
   @override
-  String get noAccount => 'ليس لديك حساب؟';
-
-  @override
   String get noAttachments => 'لا توجد مرفقات';
 
   @override
   String get noCustomFields => 'لا توجد حقول مخصصة';
 
   @override
-  String get noDate => 'لا يوجد تاريخ';
-
-  @override
   String get noItemPhotosYet => 'لا توجد صور لهذا العنصر بعد';
 
   @override
-  String get noMaintenanceHistoryBody => 'ستظهر سجلات الصيانة لهذا العنصر هنا.';
-
-  @override
-  String get noMaintenanceHistoryTitle => 'لا يوجد سجل صيانة بعد';
-
-  @override
   String get noResults => 'لا توجد نتائج';
-
-  @override
-  String get noSubItems => 'لا توجد عناصر فرعية';
-
-  @override
-  String get notesAttachmentsSection => 'الملاحظات والمرفقات';
 
   @override
   String get notifBell => 'الإشعارات';
@@ -7689,9 +6225,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationLogRetryFailed => 'إعادة محاولة الفاشلة';
 
   @override
-  String get notificationsModule => 'الإشعارات';
-
-  @override
   String get notificationsToggleDescription =>
       'يعرض شريطًا عند وصول إشعار أثناء فتح Hoomi.';
 
@@ -7746,9 +6279,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifierUrl => 'رابط Shoutrrr';
 
   @override
-  String get notifierUrlHint => 'مثال: ntfy://topic';
-
-  @override
   String get notifLoadError => 'تعذّر تحميل الإشعارات. اسحب للتحديث.';
 
   @override
@@ -7758,16 +6288,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifMarkAllReadError => 'تعذّر تحديد الكل كمقروء. حاول مرة أخرى.';
 
   @override
-  String get notifPrefEmailLabel => 'إشعارات البريد الإلكتروني';
-
-  @override
   String get notifPreferencesTitle => 'تفضيلات الإشعارات';
 
   @override
   String get notifPrefInAppLabel => 'الإشعارات داخل التطبيق';
-
-  @override
-  String get notifPrefPushLabel => 'الإشعارات الفورية';
 
   @override
   String get notifScreenTitle => 'الإشعارات';
@@ -7813,39 +6337,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingCommonBack => 'السابق';
 
   @override
-  String get onboardingCommonFinish => 'إنهاء';
-
-  @override
-  String get onboardingCommonNext => 'التالي';
-
-  @override
-  String get onboardingStepCurrencySubtitle => 'تُستخدم للأسعار والتقارير.';
-
-  @override
   String get onboardingStepCurrencyTitle => 'اختر عملتك';
-
-  @override
-  String get onboardingStepDashboardBody =>
-      'سنختار الأدوات بناءً على ما اخترت.';
-
-  @override
-  String get onboardingStepDashboardCta => 'استخدام الافتراضي';
-
-  @override
-  String get onboardingStepDashboardSkip => 'تخطّي';
-
-  @override
-  String get onboardingStepDashboardTitle => 'لوحتك';
-
-  @override
-  String get onboardingStepDashboardWhereToFind =>
-      'ستجدها في القائمة أو ضمن المزيد › الوحدات.';
-
-  @override
-  String get onboardingStepLanguageSubtitle => 'سنُترجم التطبيق بالكامل.';
-
-  @override
-  String get onboardingStepLanguageTitle => 'اختر لغتك';
 
   @override
   String get onboardingStepModulesClear => 'إلغاء الاختياري';
@@ -7860,16 +6352,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingStepModulesSelectAll => 'اختر الكل (الاختياري)';
-
-  @override
-  String get onboardingStepModulesSubtitle =>
-      'أطفئ ما لا تحتاجه — يمكنك التغيير لاحقًا.';
-
-  @override
-  String get onboardingStepModulesTitle => 'اختر ما ستتابعه';
-
-  @override
-  String get onboardingWelcomeBody => 'منزلك، منظَّم بطريقتك.';
 
   @override
   String get onboardingWelcomeCta => 'ابدأ';
@@ -7923,6 +6405,17 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر إكمال الإعداد. يُرجى المحاولة مرة أخرى.';
 
   @override
+  String get onboardingReplayReplaceTitle =>
+      'استبدال الرئيسية والشريط والشريط الجانبي؟';
+
+  @override
+  String get onboardingReplayReplaceBody =>
+      'سيُعاد إعداد الرئيسية والشريط السفلي والشريط الجانبي من التطبيقات التي اخترتها. سيُستبدل ترتيبك الحالي.';
+
+  @override
+  String get onboardingReplayReplaceConfirm => 'استبدال';
+
+  @override
   String get onboardingSkip => 'تخطٍّ';
 
   @override
@@ -7937,13 +6430,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get splashTagline => 'منزلك، منظَّم.';
 
   @override
-  String get openModuleDrawer => 'افتح درج الوحدات';
-
-  @override
   String get openSourceLicensesLabel => 'تراخيص المصدر المفتوح';
-
-  @override
-  String get orContinueWith => 'أو تابع بـ';
 
   @override
   String get pantryAddToShoppingListAction => 'إضافة إلى القائمة';
@@ -8132,9 +6619,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantryBatchExpiryDateNotSet => 'غير محدد';
 
   @override
-  String get pantryBatchFormAddTitle => 'إضافة مخزون';
-
-  @override
   String get pantryBatchFormEditTitle => 'تعديل الدفعة';
 
   @override
@@ -8202,9 +6686,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantryCategoriesSearchHint => 'البحث في الفئات';
 
   @override
-  String get pantryCategoriesSortByName => 'الترتيب حسب الاسم';
-
-  @override
   String get pantryCategoriesTitle => 'فئات المستلزمات';
 
   @override
@@ -8222,18 +6703,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantryCategoryEdit => 'تعديل الفئة';
 
   @override
-  String get pantryExpiryEmpty => 'لا توجد عناصر تنتهي قريبًا';
-
-  @override
-  String get pantryExpiryWidgetTitle => 'تنتهي قريبًا';
-
-  @override
-  String get pantryModule => 'المؤن';
-
-  @override
-  String get pantrySnapshotTitle => 'لقطة المؤن';
-
-  @override
   String pantrySuppliesActiveFilters(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -8247,48 +6716,6 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get pantrySuppliesBatchesEmptyBody =>
-      'أضف دفعة لتتبع الكميات والأسعار وأرقام التشغيلات والمصنّعين.';
-
-  @override
-  String get pantrySuppliesBatchesEmptyTitle => 'لا توجد دفعات مستلزمات بعد';
-
-  @override
-  String get pantrySuppliesBatchesFilterAll => 'الكل';
-
-  @override
-  String get pantrySuppliesBatchesFilterPriced => 'بسعر';
-
-  @override
-  String get pantrySuppliesBatchesFilterUnpriced => 'بدون سعر';
-
-  @override
-  String get pantrySuppliesBatchesFilterWithLot => 'مع رقم تشغيلة';
-
-  @override
-  String get pantrySuppliesBatchesFilterWithManufacturer => 'مع مصنّع';
-
-  @override
-  String get pantrySuppliesBatchesSummaryPriced => 'دفعات مسعّرة';
-
-  @override
-  String get pantrySuppliesBatchesSummaryTotal => 'إجمالي الدفعات';
-
-  @override
-  String get pantrySuppliesBatchesSummaryWithLot => 'مع رقم تشغيلة';
-
-  @override
-  String get pantrySuppliesBatchesSummaryWithManufacturer => 'مع مصنّع';
-
-  @override
-  String pantrySuppliesBatchSemantics(String name, String quantity) {
-    return '$name، الكمية $quantity';
-  }
-
-  @override
-  String get pantrySuppliesBatchUnnamed => 'دفعة بلا اسم';
 
   @override
   String get pantrySuppliesCategoriesAction => 'الفئات';
@@ -8388,10 +6815,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesConsumeSuccess => 'تم استهلاك المخزون';
 
   @override
-  String get pantrySuppliesCreateBatchSection =>
-      'إضافة المخزون الأولي (اختياري)';
-
-  @override
   String get pantrySuppliesCreateCta => 'إضافة مستلزم';
 
   @override
@@ -8399,29 +6822,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر حفظ عنصر المستلزمات. حاول مرة أخرى.';
 
   @override
-  String get pantrySuppliesCreateItemSectionBody =>
-      'سمِّ العنصر وأضف التفاصيل التي تساعد على التعرف عليه.';
-
-  @override
   String get pantrySuppliesCreateItemSectionTitle => 'تفاصيل المستلزم';
-
-  @override
-  String get pantrySuppliesCreateNotesSectionBody =>
-      'أضف تفاصيل الشراء أو الاستخدام أو التخزين الخاصة بالمنزل.';
 
   @override
   String get pantrySuppliesCreateNotesSectionTitle => 'ملاحظات';
 
   @override
-  String get pantrySuppliesCreateStockHint =>
-      'تُضاف الكميات من شاشة تفاصيل العنصر بعد إنشائه.';
-
-  @override
   String get pantrySuppliesCreateStockSectionTitle => 'المخزون الابتدائي';
-
-  @override
-  String get pantrySuppliesCreateStorageSectionBody =>
-      'اختر مكان العنصر وحدد متى يظهر تنبيه انخفاض المخزون.';
 
   @override
   String get pantrySuppliesCreateStorageSectionTitle => 'التخزين والتتبع';
@@ -8466,16 +6873,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesDetailGoBack => 'رجوع';
 
   @override
-  String get pantrySuppliesDetailLastConsumed => 'آخر استهلاك';
-
-  @override
-  String get pantrySuppliesDetailLastRestocked => 'آخر إعادة تخزين';
-
-  @override
   String get pantrySuppliesDetailLoading => 'جارٍ تحميل تفاصيل العنصر…';
-
-  @override
-  String get pantrySuppliesDetailNever => 'أبدًا';
 
   @override
   String get pantrySuppliesDetailNoBatches => 'لم تُسجّل دفعات مخزون.';
@@ -8507,19 +6905,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get pantrySuppliesDetailNoNotes => 'بدون ملاحظات';
-
-  @override
   String get pantrySuppliesDetailNotFound => 'العنصر غير موجود';
 
   @override
   String get pantrySuppliesDetailNotFoundBody => 'ربما تم حذف هذا العنصر.';
-
-  @override
-  String get pantrySuppliesDetailRefresh => 'تحديث تفاصيل العنصر';
-
-  @override
-  String get pantrySuppliesDetailStockActionsSection => 'إجراءات المخزون';
 
   @override
   String pantrySuppliesDetailStockThreshold(int threshold, String unit) {
@@ -8558,9 +6947,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesError => 'تعذر تحميل المستلزمات. حاول مرة أخرى.';
 
   @override
-  String get pantrySuppliesExpiryLabel => 'تاريخ الانتهاء';
-
-  @override
   String get pantrySuppliesFilterApply => 'تطبيق عوامل التصفية';
 
   @override
@@ -8591,31 +6977,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesFilterReset => 'إعادة ضبط عوامل التصفية';
 
   @override
-  String get pantrySuppliesFilterSortBy => 'الترتيب حسب';
-
-  @override
-  String get pantrySuppliesFilterSortCategory => 'الفئة';
-
-  @override
-  String get pantrySuppliesFilterSortExpiry => 'تاريخ الانتهاء';
-
-  @override
-  String get pantrySuppliesFilterSortLastRestocked => 'آخر إعادة تخزين';
-
-  @override
-  String get pantrySuppliesFilterSortName => 'الاسم';
-
-  @override
-  String get pantrySuppliesFilterSortPrice => 'السعر';
-
-  @override
-  String get pantrySuppliesFilterSortQuantity => 'الكمية';
-
-  @override
   String get pantrySuppliesFilterTitle => 'عوامل التصفية';
-
-  @override
-  String get pantrySuppliesFilterTooltip => 'تصفية المستلزمات';
 
   @override
   String pantrySuppliesIconOption(int index) {
@@ -8658,16 +7020,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesNoLocations => 'لا توجد مواقع متاحة';
 
   @override
-  String get pantrySuppliesNoStockToConsume => 'لا يوجد مخزون متاح للاستهلاك.';
-
-  @override
   String get pantrySuppliesNotesLabel => 'ملاحظات';
 
   @override
   String get pantrySuppliesPriceLabel => 'السعر';
-
-  @override
-  String get pantrySuppliesQuantityLabel => 'الكمية';
 
   @override
   String pantrySuppliesQuantityWithUnit(String quantity, String unit) {
@@ -8704,36 +7060,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesSelectIcon => 'اختيار أيقونة للمستلزم';
 
   @override
-  String pantrySuppliesStatsLowStockLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عنصر منخفض المخزون',
-      many: '$count عنصرًا منخفض المخزون',
-      few: '$count عناصر منخفضة المخزون',
-      two: 'عنصران منخفضا المخزون',
-      one: 'عنصر واحد منخفض المخزون',
-      zero: 'لا عناصر منخفضة المخزون',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String pantrySuppliesStatsTotalLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عنصر',
-      many: '$count عنصرًا',
-      few: '$count عناصر',
-      two: 'عنصران',
-      one: 'عنصر واحد',
-      zero: 'لا عناصر',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get pantrySuppliesSubtitle =>
       'ابحث عن المستلزمات المنزلية وقم بتصفيتها وإدارتها.';
 
@@ -8767,9 +7093,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pantrySuppliesTotalCategoryNone => 'بلا فئة';
-
-  @override
-  String get pantrySuppliesTotalStock => 'إجمالي المخزون';
 
   @override
   String get pantrySuppliesUnitLabel => 'الوحدة';
@@ -8883,9 +7206,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get payTierCtaCurrentPlan => 'الخطة الحالية';
 
   @override
-  String get payTierCtaFreeGetStarted => 'ابدأ الآن';
-
-  @override
   String get payTierCtaPremiumGet => 'احصل على بريميوم';
 
   @override
@@ -8974,12 +7294,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get payWizardTitle => 'إعداد الاستضافة الذاتية';
 
   @override
-  String get peopleAndRoles => 'الأشخاص والأدوار';
-
-  @override
-  String get pinnedModules => 'الوحدات المثبتة';
-
-  @override
   String get previewAttachment => 'معاينة المرفق';
 
   @override
@@ -8987,9 +7301,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get primaryPhoto => 'الصورة الأساسية';
-
-  @override
-  String get primaryPhotoAlreadySet => 'هي الصورة الأساسية بالفعل';
 
   @override
   String get primaryPhotoTooltip => 'الصورة الأساسية';
@@ -9001,9 +7312,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingAddJob => 'إضافة مهمة طباعة';
 
   @override
-  String get printingAddJobTooltip => 'إضافة مهمة';
-
-  @override
   String get printingAddMaterialFabTooltip => 'إضافة مادة';
 
   @override
@@ -9013,13 +7321,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingAddSpoolTooltip => 'إضافة بكرة';
 
   @override
-  String get printingAdjustWeight => 'تعديل الوزن';
-
-  @override
   String get printingAdjustWeightTooltip => 'ضبط الوزن';
-
-  @override
-  String get printingAnalytics => 'التحليلات';
 
   @override
   String get printingAnalyticsMaterialsLabel => 'مواد';
@@ -9123,9 +7425,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingBackupSettingsSheetEntry => 'النسخ الاحتياطي والاستعادة';
 
   @override
-  String get printingBackupTitle => 'النسخ الاحتياطي';
-
-  @override
   String get printingBatchCreateAddRow => 'إضافة صف';
 
   @override
@@ -9192,11 +7491,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String printingBulkActionResultAll(String action, int affected) {
     return 'تم $action $affected بكرة/بكرات.';
-  }
-
-  @override
-  String printingBulkActionsCount(int count) {
-    return 'إجراءات ($count)';
   }
 
   @override
@@ -9273,9 +7567,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingCatalogClearSelection => 'مسح التحديد';
-
-  @override
-  String get printingCatalogColumns => 'الأعمدة';
 
   @override
   String get printingCatalogDiameterAny => 'أي قطر';
@@ -9359,9 +7650,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingCatalogLoading => 'جارٍ تحميل الكتالوج…';
 
   @override
-  String get printingCatalogNoFilters => 'لا توجد فلاتر مفعّلة';
-
-  @override
   String get printingCatalogOptInBody =>
       'هذا يزامن ذاكرة SpoolmanDB لهذه المجموعة. التصفح والاستيراد من الكتالوج العام يحتاجان اتصالاً بالشبكة.';
 
@@ -9420,17 +7708,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingCatalogViewTable => 'عرض جدول';
 
   @override
-  String get printingCompletedJobs => 'مكتملة';
-
-  @override
-  String get printingConsumption => 'الاستهلاك';
-
-  @override
   String get printingConsumptionChartSemantics =>
       'مخطط شريطي للاستهلاك الشهري للفتيل';
-
-  @override
-  String get printingConsumptionChartTitle => 'الاستهلاك الشهري (غ)';
 
   @override
   String get printingConsumptionFirstUsed => 'أول استخدام';
@@ -9445,12 +7724,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingConsumptionSection => 'الاستهلاك';
 
   @override
-  String get printingCreateSpool => 'إضافة بكرة';
-
-  @override
-  String get printingDashboard => 'لوحة الطباعة';
-
-  @override
   String get printingDashboardConfigError =>
       'تعذّر تحميل التخطيط. حاول مجدداً.';
 
@@ -9460,16 +7733,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get printingDashboardConfigSaveError =>
       'تعذّر حفظ التخطيط. حاول مجدداً.';
-
-  @override
-  String get printingDashboardConfigTitle => 'عناصر لوحة المعلومات';
-
-  @override
-  String get printingDashboardOverviewDescription =>
-      'أدر مخزون البكرات، وراقب استهلاك المواد، وصل إلى أدوات الطباعة من مكان واحد.';
-
-  @override
-  String get printingDashboardTitle => 'طباعة ثلاثية الأبعاد';
 
   @override
   String printingDeleteFilamentConfirm(String name) {
@@ -9484,31 +7747,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingDeleteSpoolMenu => 'حذف البكرة';
 
   @override
-  String get printingDetailInitial => 'الأولي';
-
-  @override
-  String get printingDetailLocation => 'الموقع';
-
-  @override
-  String get printingDetailOpened => 'تاريخ الفتح';
-
-  @override
-  String get printingDetailPrice => 'السعر';
-
-  @override
-  String get printingDetailPurchased => 'تاريخ الشراء';
-
-  @override
-  String get printingDetailRemaining => 'المتبقي';
-
-  @override
   String get printingEditLocation => 'تعديل الموقع';
 
   @override
   String get printingEditSpoolTitle => 'تعديل البكرة';
-
-  @override
-  String get printingEditSpoolTooltip => 'تعديل البكرة';
 
   @override
   String get printingEmptyBody => 'أضف أول بكرة لبدء تتبع استخدام الفتيل.';
@@ -9527,29 +7769,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر تحميل بيانات الطباعة. اسحب لإعادة المحاولة.';
 
   @override
-  String printingEventSpoolEmptyBody(String name) {
-    return '$name فارغة';
-  }
-
-  @override
-  String get printingEventSpoolEmptyTitle => 'البكرة فارغة';
-
-  @override
-  String printingEventSpoolLowBody(String name, String percent) {
-    return '$name: $percent٪ متبقي';
-  }
-
-  @override
-  String get printingEventSpoolLowTitle => 'البكرة منخفضة';
-
-  @override
   String get printingExposureTime => 'وقت التعريض (ث)';
 
   @override
   String get printingExternalId => 'المعرّف الخارجي';
-
-  @override
-  String get printingExternalIdDuplicate => 'مستخدم بالفعل في هذه المجموعة';
 
   @override
   String get printingExternalIdHint => 'مرجع الكتالوج (اختياري)';
@@ -9616,16 +7839,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingExtraFieldsNoDataTitle => 'لا توجد حقول مخصصة';
 
   @override
-  String get printingFabTooltip => 'إضافة بكرة';
-
-  @override
-  String get printingFailedJobs => 'فاشلة';
-
-  @override
   String get printingFilamentColor => 'اللون';
-
-  @override
-  String get printingFilamentColorHex => 'كود اللون';
 
   @override
   String get printingFilamentDeletedSnackbar => 'تم حذف المادة';
@@ -9640,9 +7854,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingFilamentFormCancel => 'إغلاق';
 
   @override
-  String get printingFilamentFormColorLabel => 'اللون (اختياري)';
-
-  @override
   String get printingFilamentFormCtaCreate => 'إنشاء مادة';
 
   @override
@@ -9654,12 +7865,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get printingFilamentFormManufacturerLabel =>
       'الشركة المصنعة (اختياري)';
-
-  @override
-  String get printingFilamentFormMaterialLabel => 'نوع المادة (مثال: PLA, ABS)';
-
-  @override
-  String get printingFilamentFormNameLabel => 'الاسم';
 
   @override
   String get printingFilamentFormNotesLabel => 'ملاحظات (اختياري)';
@@ -9720,9 +7925,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingGlow => 'متوهج';
-
-  @override
-  String get printingImportDuplicateCta => 'عرض المادة الحالية';
 
   @override
   String get printingImportDuplicateProblem =>
@@ -9846,13 +8048,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'ابحث في البكرات أو المواد أو الملاحظات…';
 
   @override
-  String get printingInventoryStatActive => 'نشطة';
-
-  @override
   String get printingInventoryStatLow => 'منخفض';
-
-  @override
-  String get printingInventoryStatTotal => 'الإجمالي';
 
   @override
   String get printingInventoryStatWeight => 'المتبقي';
@@ -9905,9 +8101,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingJobDeleteMenu => 'حذف المهمة';
 
   @override
-  String get printingJobDuration => 'المدة (دقيقة)';
-
-  @override
   String get printingJobEditMenu => 'تعديل المهمة';
 
   @override
@@ -9954,18 +8147,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingJobFormWeightLabel => 'الوزن المستخدم (غ)';
 
   @override
-  String get printingJobName => 'اسم المهمة';
-
-  @override
-  String get printingJobPrintedAt => 'طُبعت في';
-
-  @override
-  String get printingJobPrinterName => 'اسم الطابعة';
-
-  @override
-  String get printingJobs => 'مهام الطباعة';
-
-  @override
   String get printingJobStatus => 'الحالة';
 
   @override
@@ -9981,13 +8162,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingJobStatusInProgress => 'قيد التنفيذ';
 
   @override
-  String get printingJobWeight => 'الوزن المستخدم (غ)';
-
-  @override
   String get printingKanbanFilter => 'فلترة';
-
-  @override
-  String get printingKanbanSearchHint => 'ابحث عن المواقع والعناصر...';
 
   @override
   String get printingLabelPresetColumns => 'الأعمدة';
@@ -10073,9 +8248,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingLabelPresetSaveError => 'تعذّر حفظ القالب.';
 
   @override
-  String get printingLabelPresetsCreated => 'تم إنشاء القالب.';
-
-  @override
   String printingLabelPresetsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -10089,9 +8261,6 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get printingLabelPresetsDeleted => 'تم حذف القالب.';
 
   @override
   String get printingLabelPresetsListEmpty =>
@@ -10110,14 +8279,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingLabelPresetsTitle => 'قوالب الملصقات';
 
   @override
-  String get printingLabelPresetsUpdated => 'تم تحديث القالب.';
-
-  @override
   String get printingLabelPresetTemplate => 'القالب';
-
-  @override
-  String get printingLabelPresetTemplateTooLong =>
-      'يجب ألا يتجاوز اسم القالب 50 حرفاً.';
 
   @override
   String get printingLabelPresetWidthMm => 'العرض (مم)';
@@ -10192,9 +8354,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingLocationResetCustomization => 'إعادة تعيين';
 
   @override
-  String get printingLocationsBack => 'رجوع';
-
-  @override
   String get printingLocationsClearFilters => 'مسح الفلاتر';
 
   @override
@@ -10246,10 +8405,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingLocationsSearchLabel => 'البحث في المواقع والمواد';
-
-  @override
-  String get printingLocationsSubtitle =>
-      'نظّم مواد الطباعة حسب الموقع وانقلها عند الحاجة.';
 
   @override
   String get printingLocationsTitle => 'المواقع';
@@ -10358,15 +8513,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingManufacturersEmptyStateTitle => 'لا توجد شركات مصنعة بعد';
 
   @override
-  String get printingManufacturersHeaderActions => 'الإجراءات';
-
-  @override
-  String get printingManufacturersHeaderComment => 'الملاحظة';
-
-  @override
-  String get printingManufacturersHeaderName => 'الاسم';
-
-  @override
   String get printingManufacturersLoadError => 'تعذر تحميل الشركات المصنعة.';
 
   @override
@@ -10383,12 +8529,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingManufacturersViewList => 'عرض القائمة';
-
-  @override
-  String get printingManufacturersViewTable => 'عرض الجدول';
-
-  @override
-  String get printingMaterialBreakdown => 'تفصيل المواد';
 
   @override
   String get printingMaterialDonutGramsTotal => 'غ الإجمالي';
@@ -10447,9 +8587,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingMaterialsTitle => 'المواد';
-
-  @override
-  String get printingMaterialsTooltip => 'المواد';
 
   @override
   String get printingMaterialsViewGrid => 'عرض الشبكة';
@@ -10535,9 +8672,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingPrinterDeleteTooltip => 'حذف';
 
   @override
-  String get printingPrinterDetailFallbackTitle => 'تفاصيل الطابعة';
-
-  @override
   String get printingPrinterEditTooltip => 'تعديل';
 
   @override
@@ -10592,9 +8726,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get printingPrinterSaveErrorSnackbar =>
       'تعذر حفظ الطابعة. حاول مرة أخرى.';
-
-  @override
-  String get printingPrinterSectionActions => 'الإجراءات';
 
   @override
   String get printingPrinterSectionActiveSpool => 'البكرة النشطة';
@@ -10716,9 +8847,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get printingPrintersTooltip => 'الطابعات';
-
-  @override
   String get printingPrinterTestConnectionButton => 'اختبار الاتصال';
 
   @override
@@ -10731,9 +8859,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingPrinterTestSuccessNoVersion => 'تم الاتصال بنجاح';
-
-  @override
-  String get printingPrinterTestTooltip => 'اختبار الاتصال';
 
   @override
   String get printingPrinterToggleFailedSnackbar =>
@@ -10756,12 +8881,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingPrinterUrlRequired => 'الرابط مطلوب';
 
   @override
-  String get printingPrintJobsSection => 'مهام الطباعة';
-
-  @override
-  String get printingPrintLabel => 'طباعة الملصق';
-
-  @override
   String get printingPrintTempMax => 'أقصى حرارة طباعة (°م)';
 
   @override
@@ -10773,12 +8892,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get printingQrMissingBaseUrl =>
       'اضبط رابط الخادم في الإعدادات لعرض رمز QR هذا.';
-
-  @override
-  String get printingQuickActionsSection => 'إجراءات سريعة';
-
-  @override
-  String get printingRefreshTooltip => 'تحديث لوحة الطباعة';
 
   @override
   String printingRemaining(Object percent) {
@@ -10798,28 +8911,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingScanSpoolCloseSemantic => 'إغلاق الماسح';
 
   @override
-  String printingScanSpoolDesktopHelper(Object id) {
-    return 'الصق بيانات رمز QR لبكرة Hoomi — `WEB+HOOMI:S-$id` أو رابط /printing/spools/$id';
-  }
-
-  @override
-  String get printingScanSpoolDesktopTitle => 'بحث يدوي عن بكرة';
-
-  @override
-  String get printingScanSpoolFabTooltip => 'مسح بكرة';
-
-  @override
-  String get printingScanSpoolFallbackAction => 'ابحث عن بكرة Hoomi';
-
-  @override
   String get printingScanSpoolInstruction =>
       'وجّه الكاميرا نحو ملصق بكرة Hoomi';
 
   @override
   String get printingScanSpoolInvalidCode => 'هذا الرمز لا يشير إلى بكرة Hoomi';
-
-  @override
-  String get printingScanSpoolInvalidCta => 'مسح بكرة أخرى';
 
   @override
   String get printingScanSpoolManualHint => 'أو الصق رابط بكرة';
@@ -11058,13 +9154,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingSettingsSheetSettingsEntry => 'إعدادات الوحدة';
 
   @override
-  String get printingSettingsSheetTitle => 'إعدادات الطباعة';
-
-  @override
   String get printingSettingsTitle => 'إعدادات الطباعة';
-
-  @override
-  String get printingSettingsTooltip => 'الإعدادات';
 
   @override
   String get printingSettingsUnsavedBanner => 'لديك تغييرات غير محفوظة';
@@ -11073,22 +9163,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingSettingsUnsavedDiscard => 'تجاهل';
 
   @override
-  String get printingSpendByQuarter => 'الإنفاق بالربع';
-
-  @override
   String get printingSpendChartSemantics => 'مخطط خطي للإنفاق الفصلي';
-
-  @override
-  String get printingSpendChartTitle => 'الإنفاق الفصلي';
 
   @override
   String get printingSpendSection => 'الإنفاق';
 
   @override
   String get printingSpoolAddedSnackbar => 'تمت إضافة البكرة';
-
-  @override
-  String get printingSpoolArchived => 'مؤرشفة';
 
   @override
   String printingSpoolAutoArchivedSnackbar(String name) {
@@ -11126,9 +9207,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingSpoolEditMenu => 'تعديل البكرة';
 
   @override
-  String get printingSpoolEditTooltip => 'تعديل هذه البكرة';
-
-  @override
   String get printingSpoolLabelLoadError => 'تعذّر تحميل الملصق';
 
   @override
@@ -11157,12 +9235,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingSpoolLocation => 'الموقع';
-
-  @override
-  String get printingSpoolLotNumber => 'رقم الدفعة';
-
-  @override
-  String get printingSpoolLowStock => 'مخزون منخفض';
 
   @override
   String get printingNotifSpoolLowTitle => 'البكرة على وشك النفاد';
@@ -11203,32 +9275,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingSpoolOpenedAt => 'تاريخ الفتح';
 
   @override
-  String get printingSpoolPercentRemaining => 'المتبقي';
-
-  @override
   String get printingSpoolPrice => 'السعر';
 
   @override
   String get printingSpoolPurchaseDate => 'تاريخ الشراء';
 
   @override
-  String get printingSpools => 'البكرات';
-
-  @override
   String get printingSpoolSaveErrorSnackbar => 'تعذّر حفظ البكرة. حاول مجدداً.';
-
-  @override
-  String get printingSpoolsWidgetEmpty => 'لا توجد بكرات نشطة.';
-
-  @override
-  String get printingSpoolsWidgetError =>
-      'فشل تحميل البكرات النشطة. انقر لإعادة المحاولة.';
-
-  @override
-  String get printingSpoolsWidgetHeader => 'طباعة ثلاثية الأبعاد';
-
-  @override
-  String get printingSpoolsWidgetViewAll => 'عرض الكل';
 
   @override
   String get printingSpoolUnknownFilament => 'خيط غير معروف';
@@ -11237,16 +9290,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingSpoolUpdatedSnackbar => 'تم تحديث البكرة';
 
   @override
-  String get printingSpoolVolume => 'الحجم (مل)';
-
-  @override
   String get printingSpoolWeight => 'الوزن الإجمالي (غ)';
-
-  @override
-  String get printingSpoolWeightRemaining => 'الوزن المتبقي (غ)';
-
-  @override
-  String get printingSpoolWeightUsed => 'الوزن المستخدم (غ)';
 
   @override
   String get printingStatsActive => 'نشط';
@@ -11262,15 +9306,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingStatsWeightUsed => 'الوزن المستخدم';
-
-  @override
-  String get printingSuccessRate => 'نسبة النجاح';
-
-  @override
-  String get printingTotalJobs => 'إجمالي المهام';
-
-  @override
-  String get printingTotalSpend => 'إجمالي الإنفاق';
 
   @override
   String get printingTranslucent => 'شبه شفاف';
@@ -11322,10 +9357,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'يجب أن يتجاوز الوزن الإجمالي وزن الملف الفارغ';
 
   @override
-  String get printingWeightAdjustErrorChooseOne =>
-      'اختر واحدًا من: الوزن أو الطول';
-
-  @override
   String get printingWeightAdjustErrorConflict =>
       'تم تعديل الملف من قبل عملية أخرى. إعادة المحاولة؟';
 
@@ -11343,9 +9374,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingWeightAdjustFieldGrossWeight => 'الوزن الإجمالي (غ)';
-
-  @override
-  String get printingWeightAdjustFieldLabel => 'الوزن الجديد (غ)';
 
   @override
   String get printingWeightAdjustFieldLengthUsed => 'الطول المستخدم (مم)';
@@ -11373,18 +9401,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingWeightAdjustModeFromScale => 'من الميزان';
 
   @override
-  String get printingWeightAdjustNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String printingWeightAdjustOverCapSnackbar(String max) {
-    return 'الوزن المتبقي الأقصى هو $max غ';
-  }
-
-  @override
   String get printingWeightAdjustRetry => 'إعادة المحاولة';
-
-  @override
-  String get printingWeightAdjustSave => 'حفظ الوزن';
 
   @override
   String get printingWeightAdjustSubmitRecord => 'تسجيل القراءة';
@@ -11401,19 +9418,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingWeightAdjustTitle => 'ضبط الوزن';
 
   @override
-  String printingWeightAdjustValidationCap(
-    String max,
-    String used,
-    String total,
-  ) {
-    return 'الحد الأقصى $max غ (مستهلك $used من $total)';
-  }
-
-  @override
   String get printingWeightAdjustValidationPositive => 'أدخل رقماً موجباً';
-
-  @override
-  String get printingWeightAdjustValidationRequired => 'أدخل وزناً';
 
   @override
   String printingWeightGaugeSemantics(String remaining, String initial) {
@@ -11489,9 +9494,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printLabelTooltip => 'طباعة الملصق';
 
   @override
-  String get printQrTooltip => 'طباعة ملصق QR';
-
-  @override
   String get privacyPolicyLabel => 'سياسة الخصوصية';
 
   @override
@@ -11503,13 +9505,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileLoading => 'جارٍ تحميل الملف الشخصي...';
-
-  @override
-  String get profilePlaceholderBody =>
-      'ستظهر تفاصيل الملف الشخصي وعناصر التحكم بالحساب هنا بعد مرحلة الملف الشخصي.';
-
-  @override
-  String get profilePlaceholderTitle => 'الملف الشخصي قريبًا';
 
   @override
   String get profileRetry => 'إعادة تحميل الملف الشخصي';
@@ -11556,50 +9551,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quantity => 'الكمية';
 
   @override
-  String get quantityPatchError =>
-      'تعذر تحديث الكمية. تم التراجع عن التغييرات.';
-
-  @override
-  String get quickActionsTitle => 'إجراءات سريعة';
-
-  @override
   String get quickCreateItem => 'عنصر جديد';
-
-  @override
-  String get quickCreateLocation => 'موقع جديد';
-
-  @override
-  String get quickCreateMeterReading => 'قراءة عداد جديدة';
-
-  @override
-  String get quickCreatePantryFood => 'طعام جديد';
-
-  @override
-  String get quickCreatePantrySupplies => 'مستلزمات جديدة';
-
-  @override
-  String get quickCreateRecipe => 'وصفة جديدة';
-
-  @override
-  String get quickCreateShoppingList => 'قائمة تسوق جديدة';
-
-  @override
-  String get quickCreateSpool => 'بكرة جديدة';
-
-  @override
-  String get quickCreateSubscription => 'اشتراك جديد';
-
-  @override
-  String get quickCreateTag => 'وسم جديد';
-
-  @override
-  String get quickCreateTitle => 'إنشاء جديد';
-
-  @override
-  String get quickCreateTransaction => 'معاملة جديدة';
-
-  @override
-  String get quickCreateWardrobeItem => 'قطعة ملابس جديدة';
 
   @override
   String get recipeAddToListAction => 'إضافة إلى القائمة';
@@ -11610,9 +9562,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get recipeAddToListFailure =>
       'تعذرت إضافة المكونات. راجع القيم وحاول مرة أخرى.';
-
-  @override
-  String get recipeAddToListIngredientsLabel => 'المكونات';
 
   @override
   String get recipeAddToListMissing => 'المفقودة فقط';
@@ -11722,10 +9671,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeCreateEditStepTooltip => 'تعديل الخطوة';
 
   @override
-  String get recipeCreateEditSubtitle =>
-      'حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها وصورها.';
-
-  @override
   String get recipeCreateEditSuccess => 'تم تحديث الوصفة.';
 
   @override
@@ -11767,9 +9712,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeCreateFieldName => 'الاسم';
-
-  @override
-  String get recipeCreateFieldNoCategory => 'بلا فئة';
 
   @override
   String get recipeCreateFieldNotes => 'ملاحظات ونصائح';
@@ -11832,9 +9774,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeCreateIngredientUnit => 'الوحدة';
 
   @override
-  String get recipeCreateInstructionsRequired => 'التعليمات مطلوبة.';
-
-  @override
   String get recipeCreateJsonEmpty => 'ألصق بيانات JSON للوصفة قبل الاستيراد.';
 
   @override
@@ -11853,9 +9792,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeCreateKeep => 'إبقاء';
-
-  @override
-  String get recipeCreateMoreActions => 'إجراءات إضافية';
 
   @override
   String get recipeCreatePickIngredient => 'إضافة مكوّن';
@@ -11899,20 +9835,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeCreateSectionBasics => 'تفاصيل الوصفة';
 
   @override
-  String get recipeCreateSectionBasicsBody =>
-      'أضف الاسم والوصف وتعليمات الطهي.';
-
-  @override
-  String get recipeCreateSectionClassification => 'التصنيف';
-
-  @override
-  String get recipeCreateSectionClassificationBody =>
-      'نظّم الوصفة حسب الفئة والمطبخ.';
-
-  @override
-  String get recipeCreateSectionDetails => 'تفاصيل الوصفة';
-
-  @override
   String get recipeCreateSectionNotesBody =>
       'أضف البدائل أو التنويعات أو أي ملاحظات مفيدة.';
 
@@ -11921,10 +9843,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeCreateSectionTiming => 'الحصص والوقت';
-
-  @override
-  String get recipeCreateSectionTimingBody =>
-      'حدّد عدد الحصص ووقت التحضير ووقت الطهي.';
 
   @override
   String get recipeCreateStepsEmpty => 'لا توجد خطوات بعد.';
@@ -11955,12 +9873,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeCreateTitle => 'وصفة جديدة';
 
   @override
-  String get recipeCreateUpdatedSuccess => 'تم تحديث الوصفة.';
-
-  @override
-  String get recipeCreateUrlInvalid => 'أدخل رابط HTTP أو HTTPS صالحًا.';
-
-  @override
   String get recipeCreateUrlSectionBody =>
       'ألصق رابط وصفة عامًا، وراجع التفاصيل المستخرجة، ثم استورد الوصفة.';
 
@@ -11982,14 +9894,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeCreateValidationNumber => 'أدخل رقمًا صالحًا.';
 
   @override
-  String get recipeCreateValidationPositive => 'أدخل رقمًا أكبر من صفر.';
-
-  @override
   String get recipeCreateValidationPositiveWholeNumber =>
       'أدخل عددًا صحيحًا أكبر من 0.';
-
-  @override
-  String get recipeCreateValidationWholeNumber => 'أدخل عددًا صحيحًا.';
 
   @override
   String get recipeFormDiscardTitle => 'تجاهل التغييرات؟';
@@ -12103,12 +10009,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeDetailCarbs => 'الكربوهيدرات (غ)';
 
   @override
-  String get recipeDetailCook => 'الطهي';
-
-  @override
-  String get recipeDetailCoverPlaceholder => 'لا توجد صورة غلاف';
-
-  @override
   String get recipeDetailDelete => 'حذف';
 
   @override
@@ -12128,11 +10028,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String recipeDetailDeleteIngredientTitle(String name) {
     return 'حذف «$name»؟';
-  }
-
-  @override
-  String recipeDetailDeleteIngredientTooltip(String name) {
-    return 'حذف $name';
   }
 
   @override
@@ -12162,11 +10057,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String recipeDetailDeleteStepTooltip(int number) {
-    return 'حذف الخطوة $number';
-  }
-
-  @override
   String recipeDetailDragStep(int number) {
     return 'إعادة ترتيب الخطوة $number';
   }
@@ -12183,11 +10073,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeDetailEditNotes => 'تعديل الملاحظات';
 
   @override
-  String recipeDetailEditStepTooltip(int number) {
-    return 'تعديل الخطوة $number';
-  }
-
-  @override
   String get recipeDetailError => 'تعذر تحميل الوصفة.';
 
   @override
@@ -12201,15 +10086,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeDetailFiber => 'الألياف (غ)';
-
-  @override
-  String get recipeDetailIngredientAvailable => 'متوفر';
-
-  @override
-  String get recipeDetailIngredientLinkFood => 'مرتبط بعنصر غذائي';
-
-  @override
-  String get recipeDetailIngredientLinkSupplies => 'مرتبط بعنصر من المستلزمات';
 
   @override
   String get recipeDetailIngredientMissing => 'مفقود';
@@ -12277,9 +10153,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get recipeDetailPrep => 'التحضير';
-
-  @override
   String get recipeDetailProtein => 'البروتين (غ)';
 
   @override
@@ -12296,9 +10169,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeDetailRetry => 'إعادة المحاولة';
 
   @override
-  String get recipeDetailSave => 'حفظ';
-
-  @override
   String get recipeDetailSaveNotes => 'حفظ الملاحظات';
 
   @override
@@ -12311,19 +10181,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeDetailSourceImported => 'مستوردة';
 
   @override
-  String get recipeDetailSourceManual => 'يدوية';
-
-  @override
   String get recipeDetailSourceUrl => 'من رابط';
 
   @override
   String get recipeDetailStatCalories => 'سعرة';
-
-  @override
-  String get recipeDetailStatCuisine => 'المطبخ';
-
-  @override
-  String get recipeDetailStatTotalTime => 'الوقت الإجمالي';
 
   @override
   String recipeDetailStepNumber(int number) {
@@ -12338,9 +10199,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeDetailSugar => 'السكر (غ)';
-
-  @override
-  String get recipeDetailTags => 'الوسوم';
 
   @override
   String get recipeDetailIngredientUnitMismatch => 'الوحدة غير متطابقة';
@@ -12467,14 +10325,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا يمكن استخدام هذه الوحدة في قوائم التسوق';
 
   @override
-  String get recipeEditSubtitle =>
-      'حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها ومعرض صورها.';
-
-  @override
   String get recipeEditTitle => 'تعديل الوصفة';
-
-  @override
-  String get recipeFavoriteAction => 'المفضلة';
 
   @override
   String get recipeGalleryAdd => 'إضافة صورة';
@@ -12509,12 +10360,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeGalleryEditCaption => 'تعديل الوصف';
 
   @override
-  String get recipeGalleryMoveEarlier => 'نقل إلى موضع أسبق';
-
-  @override
-  String get recipeGalleryMoveLater => 'نقل إلى موضع لاحق';
-
-  @override
   String get recipeGalleryMoveNext => 'نقل الصورة إلى الأمام';
 
   @override
@@ -12527,15 +10372,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String recipeGalleryPhotoLabel(int number) {
     return 'صورة الوصفة $number';
   }
-
-  @override
-  String recipeGalleryPhotoSemantics(int index) {
-    return 'صورة الوصفة $index';
-  }
-
-  @override
-  String get recipeGalleryReorderHint =>
-      'اضغط مطولاً للقائمة، استخدم الأسهم للترتيب';
 
   @override
   String get recipeGalleryReplaceFailed =>
@@ -12572,46 +10408,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeIngredientAddTitle => 'إضافة مكوّن';
 
   @override
-  String get recipeIngredientAvailabilityAvailable => 'متوفر';
-
-  @override
-  String get recipeIngredientAvailabilityMissing => 'غير متوفر';
-
-  @override
-  String get recipeIngredientAvailabilityPartial => 'متوفر جزئيًا';
-
-  @override
   String get recipeIngredientChangeLink => 'تغيير';
 
   @override
   String get recipeIngredientEditCancel => 'إلغاء';
 
   @override
-  String get recipeIngredientEditChange => 'تغيير';
-
-  @override
-  String get recipeIngredientEditClearSearch => 'مسح البحث';
-
-  @override
   String get recipeIngredientEditFood => 'طعام';
-
-  @override
-  String get recipeIngredientEditLinkFoodTitle => 'ربط عنصر غذائي';
-
-  @override
-  String get recipeIngredientEditLinkSuppliesTitle => 'ربط عنصر من المستلزمات';
-
-  @override
-  String get recipeIngredientEditLinkTitle => 'الربط بالمخزون';
-
-  @override
-  String get recipeIngredientEditName => 'الاسم';
-
-  @override
-  String get recipeIngredientEditNoItemSelected => 'لم يتم تحديد عنصر';
-
-  @override
-  String get recipeIngredientEditNoMatches => 'لم يتم العثور على عناصر مطابقة.';
 
   @override
   String get recipeIngredientEditNone => 'بدون';
@@ -12620,33 +10423,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeIngredientEditOptional => 'اختياري';
 
   @override
-  String get recipeIngredientEditPick => 'اختيار';
-
-  @override
-  String get recipeIngredientEditQuantity => 'الكمية';
-
-  @override
-  String get recipeIngredientEditQuantityInvalid => 'أدخل كمية أكبر من 0.';
-
-  @override
   String get recipeIngredientEditSaveAndAddAnother => 'حفظ وإضافة آخر';
-
-  @override
-  String get recipeIngredientEditSaveFailed =>
-      'تعذر حفظ المكوّن. حاول مرة أخرى.';
-
-  @override
-  String get recipeIngredientEditSearchFailed => 'تعذر البحث في عناصر المخزون.';
-
-  @override
-  String get recipeIngredientEditSearchFoodHint => 'ابحث في المواد الغذائية…';
-
-  @override
-  String get recipeIngredientEditSearchPrompt =>
-      'أدخل اسمًا للبحث في عناصر المخزون.';
-
-  @override
-  String get recipeIngredientEditSearchSuppliesHint => 'ابحث في المستلزمات…';
 
   @override
   String get recipeIngredientEditSupplies => 'مستلزمات';
@@ -12655,20 +10432,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeIngredientEditTitle => 'تعديل المكوّن';
 
   @override
-  String get recipeIngredientEditTitleAdd => 'إضافة مكوّن';
-
-  @override
-  String get recipeIngredientEditTitleEdit => 'تعديل المكوّن';
-
-  @override
-  String get recipeIngredientEditUnit => 'الوحدة';
-
-  @override
   String get recipeIngredientEditUnlink => 'إلغاء الربط';
-
-  @override
-  String get recipeIngredientEditUnlinkedHelp =>
-      'غير مرتبط. ستوضح جاهزية الوصفة أن الربط مطلوب.';
 
   @override
   String get recipeIngredientLinkFoodTitle => 'ربط عنصر غذائي';
@@ -12721,11 +10485,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeIngredientSearchSuppliesHint => 'البحث في المستلزمات…';
-
-  @override
-  String recipeIngredientsShort(int n) {
-    return '$n عناصر';
-  }
 
   @override
   String get recipeIngredientsTitle => 'المكونات';
@@ -12859,9 +10618,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeListMealPlanTooltip => 'فتح خطة الوجبات';
-
-  @override
-  String get recipeListQueryFailed => 'تعذّر تحديث البحث أو عوامل التصفية.';
 
   @override
   String get recipeListRefreshFailed =>
@@ -13003,9 +10759,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get recipePhotosTitle => 'الصور';
-
-  @override
   String recipeReadinessBadgeText(int availableCount, int requiredCount) {
     return 'الجاهزية: يتوفر $availableCount من أصل $requiredCount من المكونات';
   }
@@ -13026,30 +10779,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipesCategoriesTitle => 'فئات الوصفات';
 
   @override
-  String get recipeScrapePartialWarning => 'سحب جزئي — راجع بعناية';
-
-  @override
-  String get recipeScrapeSaveButton => 'حفظ الوصفة';
-
-  @override
-  String recipeServingsShort(int n) {
-    return '$n حصة';
-  }
-
-  @override
   String get recipesModule => 'الوصفات';
 
   @override
   String get recipesNew => 'وصفة جديدة';
-
-  @override
-  String get recipeSourceImport => 'مستورد';
-
-  @override
-  String get recipeSourceManual => 'يدوي';
-
-  @override
-  String get recipeSourceUrl => 'من URL';
 
   @override
   String get recipesTagsTitle => 'وسوم الوصفات';
@@ -13073,53 +10806,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeStepEditCancel => 'إلغاء';
 
   @override
-  String get recipeStepEditDuration => 'المدة (بالدقائق)';
-
-  @override
-  String get recipeStepEditInstructions => 'التعليمات أو الخطوات الفرعية';
-
-  @override
-  String get recipeStepEditNoPhoto => 'لا توجد صورة مرفقة بالخطوة.';
-
-  @override
-  String get recipeStepEditPhotoAttached => 'توجد صورة مرفقة بالخطوة.';
-
-  @override
-  String get recipeStepEditPhotoUploaded => 'تم رفع صورة الخطوة.';
-
-  @override
-  String get recipeStepEditPhotoUploadFailed => 'تعذر رفع صورة الخطوة.';
-
-  @override
   String get recipeStepEditProvideInstructions =>
       'أضف تعليمات أو خطوة فرعية واحدة على الأقل.';
-
-  @override
-  String get recipeStepEditRemoveSubStep => 'إزالة الخطوة الفرعية';
 
   @override
   String get recipeStepEditSaveAndAddAnother => 'حفظ وإضافة أخرى';
 
   @override
-  String get recipeStepEditSaveFailed => 'تعذر حفظ الخطوة. حاول مرة أخرى.';
-
-  @override
-  String get recipeStepEditSubSteps => 'الخطوات الفرعية';
-
-  @override
-  String get recipeStepEditSubStepsEmpty => 'لم تتم إضافة خطوات فرعية.';
-
-  @override
   String get recipeStepEditTitle => 'تعديل الخطوة';
-
-  @override
-  String get recipeStepEditTitleAdd => 'إضافة خطوة';
-
-  @override
-  String get recipeStepEditTitleEdit => 'تعديل الخطوة';
-
-  @override
-  String get recipeStepEditTitleOptional => 'العنوان (اختياري)';
 
   @override
   String get recipeStepInstructionsHelp =>
@@ -13150,15 +10844,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeStepSaveFailed => 'تعذر حفظ الخطوة. حاول مرة أخرى.';
 
   @override
-  String recipeStepsShort(int n) {
-    return '$n خطوات';
-  }
-
-  @override
   String get recipeStepsTitle => 'الخطوات';
-
-  @override
-  String get recipeStepSubStepHint => 'نص الخطوة الفرعية';
 
   @override
   String recipeStepSubStepNumber(int number) {
@@ -13173,9 +10859,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeStepUploadPhoto => 'رفع صورة';
-
-  @override
-  String get recipesTitle => 'الوصفات';
 
   @override
   String get recipeTagsAdd => 'Tag hinzufügen';
@@ -13337,16 +11020,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registerConfirmPasswordRequired => 'يرجى تأكيد كلمة المرور';
 
   @override
-  String get registerEmailInvalid => 'أدخل عنوان بريد إلكتروني صالح';
-
-  @override
   String get registerEmailRequired => 'البريد الإلكتروني مطلوب';
 
   @override
   String get registerHeading => 'أنشئ حساب هومي الخاص بك';
-
-  @override
-  String get registerLoading => 'جارٍ إنشاء الحساب...';
 
   @override
   String get registerNameRequired => 'الاسم مطلوب';
@@ -13364,14 +11041,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registerTermsLabel => 'أوافق على شروط الخدمة';
 
   @override
-  String get registerTermsPrefix => 'أوافق على ';
-
-  @override
   String get registerTermsRequired => 'يجب قبول شروط الخدمة للمتابعة';
-
-  @override
-  String get replaceLabelBrandingHint =>
-      'استبدل الملصق الحالي لتحديث علامته التجارية.';
 
   @override
   String get reportGenerateRequiresConnection =>
@@ -13483,13 +11153,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get requiresConnectionTitle => 'يلزم اتصال بالإنترنت';
 
   @override
-  String get resetPassword => 'إعادة تعيين كلمة المرور';
-
-  @override
   String get retry => 'إعادة المحاولة';
-
-  @override
-  String get returnToDashboard => 'العودة إلى لوحة التحكم';
 
   @override
   String get roleCreate => 'إنشاء';
@@ -13540,15 +11204,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rolesTitle => 'الأدوار';
 
   @override
-  String get routeOpenError => 'تعذر على هومي فتح هذا المسار الآن.';
-
-  @override
-  String get safeAsyncBoundaryErrorSubtitle => 'اسحب للأسفل لإعادة المحاولة.';
-
-  @override
-  String get safeAsyncBoundaryErrorTitle => 'تعذّر تحميل هذا القسم';
-
-  @override
   String get save => 'حفظ';
 
   @override
@@ -13568,17 +11223,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get saveItemChanges => 'حفظ تغييرات العنصر';
 
   @override
-  String get saveItemToUploadMedia =>
-      'احفظ العنصر لرفع الوسائط الموجودة في الانتظار.';
-
-  @override
   String get saveProfileChanges => 'حفظ التغييرات';
 
   @override
   String get scan => 'المسح';
-
-  @override
-  String get scanAddItemButton => 'إضافة عنصر';
 
   @override
   String get scanBarcode => 'مسح الباركود';
@@ -13591,23 +11239,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scannerManualEntrySubmit => 'بحث';
-
-  @override
-  String get scannerPlaceholderBody =>
-      'سيظهر مسح الباركود ورموز QR هنا بعد مرحلة الماسح.';
-
-  @override
-  String get scannerPlaceholderTitle => 'الماسح قريبًا';
-
-  @override
-  String get scanNotFoundBody =>
-      'تعذر على هومي مطابقة هذا الرمز مع عنصر موجود.';
-
-  @override
-  String get scanNotFoundScannedCodeLabel => 'الرمز الممسوح';
-
-  @override
-  String get scanNotFoundTitle => 'العنصر غير موجود';
 
   @override
   String get scanTitle => 'المسح';
@@ -13632,11 +11263,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get securityDangerZone => 'منطقة الخطر';
-
-  @override
-  String securityDaysAgo(int days) {
-    return 'قبل $days يوم';
-  }
 
   @override
   String get securityDeleteAccount => 'حذف الحساب';
@@ -13665,14 +11291,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get securityFailedToLoadSessions => 'تعذّر تحميل الجلسات';
 
   @override
-  String securityHoursAgo(int hours) {
-    return 'قبل $hours ساعة';
-  }
-
-  @override
-  String get securityLinkedAccountsAdd => 'إضافة حساب';
-
-  @override
   String get securityLinkedAccountsNone => 'لا توجد حسابات مرتبطة';
 
   @override
@@ -13695,22 +11313,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get securityLoadRetry => 'إعادة المحاولة';
 
   @override
-  String get securityManagePasskeys => 'إدارة مفاتيح المرور';
-
-  @override
-  String get securityManagePasskeysComingSoon =>
-      'تتطلب إدارة مفاتيح المرور الفردية سرد بيانات الاعتماد — الدعم الكامل قادم في إصدار مستقبلي.';
-
-  @override
-  String securityMinutesAgo(int minutes) {
-    return 'قبل $minutes دقيقة';
-  }
-
-  @override
   String get securityNoActiveSessions => 'لم يتم العثور على جلسات نشطة.';
-
-  @override
-  String get securityNoPasskeys => 'لا توجد مفاتيح مرور مسجّلة.';
 
   @override
   String get securityNoRecentEvents => 'لا توجد أحداث أمان حديثة.';
@@ -13737,13 +11340,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get securityRecentEvents => 'أحداث الأمان الأخيرة';
 
   @override
-  String get securityRegisterPasskey => 'تسجيل مفتاح مرور';
-
-  @override
-  String get securityRegisterPasskeyComingSoon =>
-      'يتطلب تسجيل مفتاح المرور القياسات الحيوية للجهاز — الدعم الكامل قادم في إصدار مستقبلي.';
-
-  @override
   String get securityRemoveAuthenticator => 'إزالة تطبيق المصادقة';
 
   @override
@@ -13764,17 +11360,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get securityTotpCopyAll => 'نسخ الكل';
 
   @override
-  String get securityTotpCopyCode => 'نسخ الرمز';
-
-  @override
-  String get securityTotpDisable => 'تعطيل المصادقة الثنائية';
-
-  @override
   String get securityTotpDisabledBody =>
       'المصادقة الثنائية غير مفعّلة. أضف طبقة حماية إضافية لحسابك.';
-
-  @override
-  String get securityTotpEnable => 'إدخال الرمز';
 
   @override
   String get securityTotpEnabled => 'المصادقة الثنائية مفعّلة';
@@ -13818,17 +11405,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get securityUnknownDevice => 'جهاز غير معروف';
 
   @override
-  String get securityWebAuthnComingSoon => 'تسجيل WebAuthn قريبًا';
-
-  @override
-  String securityWebAuthnCount(Object count) {
-    return '$count مفاتيح مسجّلة';
-  }
-
-  @override
-  String get securityWebAuthnSection => 'مفاتيح الأمان (WebAuthn)';
-
-  @override
   String get semanticsAddSpoolMaterial => 'إضافة مادة البكرة';
 
   @override
@@ -13841,34 +11417,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get semanticsLineChart => 'مخطط خطي';
 
   @override
-  String get semanticsOpenActiveShoppingList => 'فتح قائمة التسوق النشطة';
-
-  @override
   String get semanticsOpenCalendarEvent => 'فتح حدث التقويم';
-
-  @override
-  String get semanticsOpenMaintenanceEntry => 'فتح سجل الصيانة';
 
   @override
   String get semanticsOpenRecentItem => 'فتح العنصر الأخير';
 
   @override
-  String get semanticsOpenShoppingItem => 'فتح عنصر التسوق';
-
-  @override
-  String get semanticsOpenShoppingTemplate => 'فتح قالب التسوق';
-
-  @override
   String get semanticsOpenStatCard => 'فتح بطاقة الإحصائية';
-
-  @override
-  String get semanticsOpenSubscription => 'فتح الاشتراك';
-
-  @override
-  String get semanticsPauseSubscription => 'إيقاف الاشتراك مؤقتاً';
-
-  @override
-  String get semanticsSelectTag => 'اختر الوسم';
 
   @override
   String get semanticsSwitchCollection => 'تبديل المجموعة';
@@ -13878,10 +11433,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get serverUrl => 'رابط الخادم';
-
-  @override
-  String get serverUrlHelper =>
-      'استخدم رابط هومي السحابي أو رابط خادمك المستضاف ذاتيًا.';
 
   @override
   String get serverUrlInvalidFormat =>
@@ -13907,29 +11458,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsActionError => 'تعذّر إكمال الإجراء. حاول مرة أخرى.';
 
   @override
-  String get settingsMenuModules => 'الوحدات';
-
-  @override
   String get settingsMenuNotificationChannels => 'قنوات الإشعارات';
 
   @override
   String get settingsMenuNotificationLog => 'سجل الإشعارات';
-
-  @override
-  String get settingsModulesRetry => 'إعادة المحاولة';
-
-  @override
-  String get settingsModulesSaveFailed => 'تعذّر الحفظ. اسحب لإعادة المحاولة.';
-
-  @override
-  String get settingsModulesSaveSuccess => 'تم الحفظ';
-
-  @override
-  String get settingsModulesSubtitle =>
-      'فعّل الوحدات أو عطّلها. الوحدات الأساسية مفعّلة دائمًا.';
-
-  @override
-  String get settingsModulesTitle => 'الوحدات';
 
   @override
   String get modulesYourAppsTitle => 'تطبيقاتك';
@@ -13949,32 +11481,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get settingsPlaceholderBody =>
-      'ستظهر إعدادات التطبيق وتفضيلات الحساب هنا بعد مرحلة الإعدادات.';
-
-  @override
-  String get settingsPlaceholderTitle => 'الإعدادات قريبًا';
-
-  @override
-  String get settingsSectionAccessControl => 'التحكم في الوصول';
-
-  @override
   String get settingsSectionAccount => 'الحساب';
 
   @override
-  String get settingsSectionAppearance => 'المظهر';
-
-  @override
   String get settingsSectionCollection => 'المجموعة';
-
-  @override
-  String get settingsSectionData => 'البيانات';
-
-  @override
-  String get settingsSectionNotifications => 'الإشعارات';
-
-  @override
-  String get settingsSectionServer => 'الخادم';
 
   @override
   String settingsStorageUsed(String used) {
@@ -13987,30 +11497,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get settingsSubtitle => 'تكوين حسابك، والمجموعة، وتفضيلات التطبيق.';
-
-  @override
   String get settingsTitle => 'الإعدادات';
 
   @override
   String get languageGerman => 'الألمانية';
-
-  @override
-  String get settingUpHoomi => 'جاري إعداد هومي...';
-
-  @override
-  String get setupCompleteBody =>
-      'تم إعداد أساس التطبيق. ستظهر ميزات المخزون عند إضافتها.';
-
-  @override
-  String get setupCompleteTitle => 'هومي جاهز';
-
-  @override
-  String get setupScreenError =>
-      'تعذر على هومي تحميل شاشة الإعداد. حاول مرة أخرى.';
-
-  @override
-  String get setupStatusAction => 'تحقق من حالة الإعداد';
 
   @override
   String get shareCreate => 'إنشاء';
@@ -14019,15 +11509,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareExpired => 'منتهية الصلاحية';
 
   @override
-  String shareExpiresIn(int days) {
-    return 'تنتهي خلال $days أيام';
-  }
-
-  @override
   String get shareLinkCopied => 'تم نسخ الرابط إلى الحافظة.';
-
-  @override
-  String get shareRevoke => 'إلغاء';
 
   @override
   String get sharesEmpty => 'لا توجد روابط مشتركة بعد.';
@@ -14047,9 +11529,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingActionDelete => 'حذف';
-
-  @override
-  String get shoppingActionRetry => 'إعادة المحاولة';
 
   @override
   String shoppingActiveListsSummary(int count) {
@@ -14087,29 +11566,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingAddItem => 'إضافة عنصر';
 
   @override
-  String get shoppingAddItemTooltip => 'إضافة عنصر';
-
-  @override
-  String get shoppingAddressLabel => 'العنوان';
-
-  @override
   String get shoppingAddStore => 'إضافة متجر';
-
-  @override
-  String get shoppingAisleCategoryMapEdit => 'تعديل';
 
   @override
   String get shoppingAisleCategoryMapEmpty =>
       'لا توجد فئات للربط. أضف بعض الفئات أولاً.';
-
-  @override
-  String get shoppingAisleCategoryMapNone => '(بدون)';
-
-  @override
-  String get shoppingAisleCategoryMapSave => 'حفظ الربط';
-
-  @override
-  String get shoppingAisleCategoryMapTitle => 'ربط الفئة بالممر';
 
   @override
   String get shoppingAisleDeleted => 'تم حذف الممر.';
@@ -14164,11 +11625,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingAislesTitle => 'الممرات';
-
-  @override
-  String shoppingAnalyticsAverageDays(String days) {
-    return 'بمتوسط مرة كل $days يومًا';
-  }
 
   @override
   String get shoppingAnalyticsDonutChartLabel => 'مخطط الإنفاق حسب المتجر';
@@ -14450,10 +11906,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingCaptureSkip => 'تخطي';
 
   @override
-  String get shoppingCategoriesLoadFailure =>
-      'تعذر تحميل الفئات. حاول مرة أخرى.';
-
-  @override
   String get shoppingCategoryFood => 'طعام';
 
   @override
@@ -14461,13 +11913,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingCategorySupplies => 'مستلزمات';
-
-  @override
-  String get shoppingChooseStoreSubtitle =>
-      'اختر متجرًا لتجميع العناصر حسب الممر.';
-
-  @override
-  String get shoppingChooseStoreTitle => 'اختر متجرًا';
 
   @override
   String get shoppingClearFilters => 'مسح عوامل التصفية';
@@ -14482,28 +11927,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingColorLabel => 'اللون';
 
   @override
-  String get shoppingCompleteAnyway => 'إكمال على أي حال';
-
-  @override
   String get shoppingCompleteListAction => 'إكمال القائمة';
-
-  @override
-  String get shoppingCompleteListReady =>
-      'تم تحديد جميع العناصر. القائمة جاهزة للإكمال.';
-
-  @override
-  String shoppingCompleteListUncheckedWarning(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'لا يزال $count عنصر غير محدد. ستبقى غير محددة عند الإكمال الآن.',
-      many: 'لا يزال $count عنصرًا غير محدد. ستبقى غير محددة عند الإكمال الآن.',
-      few: 'لا تزال $count عناصر غير محددة. ستبقى غير محددة عند الإكمال الآن.',
-      two: 'لا يزال عنصران غير محددين. سيبقيان غير محددين عند الإكمال الآن.',
-      one: 'لا يزال عنصر واحد غير محدد. سيبقى غير محدد عند الإكمال الآن.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get shoppingCompletionTitle => 'اكتملت القائمة';
@@ -14630,9 +12054,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingFilterSortQty => 'الكمية';
 
   @override
-  String get shoppingFilterStore => 'المتجر';
-
-  @override
   String get shoppingGoBack => 'رجوع';
 
   @override
@@ -14713,14 +12134,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingItemCategoryLabel => 'الفئة';
-
-  @override
-  String get shoppingItemDeleteConfirmBody => 'سيتم حذف العنصر من القائمة.';
-
-  @override
-  String shoppingItemDeleteConfirmTitle(String itemName) {
-    return 'حذف «$itemName»؟';
-  }
 
   @override
   String get shoppingItemDeleted => 'تم حذف العنصر';
@@ -14911,12 +12324,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shoppingListItemsTitle => 'عناصر القائمة';
-
-  @override
-  String get shoppingListMarkedComplete => 'تم وضع علامة مكتملة على القائمة';
-
-  @override
   String get shoppingListNameHint => 'مثال: مشتريات الأسبوع';
 
   @override
@@ -14982,9 +12389,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingLoadingList => 'جارٍ تحميل القائمة…';
 
   @override
-  String get shoppingLoadingRecipes => 'جارٍ تحميل الوصفات…';
-
-  @override
   String get shoppingLoadingStore => 'جارٍ تحميل المتجر…';
 
   @override
@@ -15028,12 +12432,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingMoreActions => 'إجراءات إضافية';
 
   @override
-  String get shoppingMoveCurrentList => 'الحالية';
-
-  @override
-  String get shoppingMoveDown => 'نقل لأسفل';
-
-  @override
   String shoppingMovedToList(String listName) {
     return 'تم النقل إلى «$listName».';
   }
@@ -15048,24 +12446,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingMoveToList => 'نقل إلى قائمة';
 
   @override
-  String get shoppingMoveUp => 'نقل لأعلى';
-
-  @override
   String get shoppingNewItemsBody =>
       'لم تكن هذه العناصر في القالب الأصلي. هل تريد مزامنتها؟';
-
-  @override
-  String shoppingNewItemsSnackbar(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عناصر جديدة منذ القالب',
-      two: 'عنصران جديدان منذ القالب',
-      one: 'عنصر جديد منذ القالب',
-      zero: 'لا توجد عناصر جديدة',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get shoppingNewItemsSync => 'مزامنة مع القالب';
@@ -15097,10 +12479,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingNoActiveListsTitle => 'No active lists';
-
-  @override
-  String get shoppingNoAislesEditMessage =>
-      'لا توجد ممرات بعد. اضغط على «إضافة» لإنشاء ممر.';
 
   @override
   String get shoppingNoAislesMessage =>
@@ -15157,9 +12535,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم يتم العثور على عناصر مستلزمات.';
 
   @override
-  String get shoppingNotesLabel => 'ملاحظات';
-
-  @override
   String get shoppingNotesOptionalLabel => 'ملاحظات (اختياري)';
 
   @override
@@ -15209,9 +12584,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingReplacePhoto => 'استبدال الصورة';
-
-  @override
-  String get shoppingRequiredField => 'مطلوب';
 
   @override
   String get shoppingResolveAddToFood => 'إضافة إلى الطعام';
@@ -15299,11 +12671,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingShareJson => 'مشاركة بصيغة JSON';
 
   @override
-  String shoppingShareReady(String format, int chars) {
-    return '$format جاهز ($chars حرف)';
-  }
-
-  @override
   String get shoppingShareText => 'مشاركة كنص';
 
   @override
@@ -15312,18 +12679,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shoppingSseConnecting => 'جارٍ الاتصال';
-
-  @override
   String get shoppingSseLive => 'مباشر';
 
   @override
   String shoppingSseOnline(int count) {
     return '$count متصل';
   }
-
-  @override
-  String get shoppingSseStatusConnecting => 'جارٍ توصيل التحديثات المباشرة';
 
   @override
   String get shoppingSseStatusLive => 'التحديثات المباشرة متصلة';
@@ -15340,9 +12701,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingStoreAddAisle => 'إضافة';
-
-  @override
-  String get shoppingStoreAddress => 'العنوان';
 
   @override
   String get shoppingStoreAddressHint => 'مثال: شارع الملك 123';
@@ -15415,9 +12773,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingStoreNameHint => 'مثال: كارفور';
-
-  @override
-  String get shoppingStoreNameLabel => 'اسم المتجر';
 
   @override
   String get shoppingStoreNew => 'متجر جديد';
@@ -15709,9 +13064,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingUnitLabel => 'الوحدة';
 
   @override
-  String get shoppingUnitRequired => 'أدخل وحدة.';
-
-  @override
   String get shoppingUnlinkedItemsBody =>
       'لم يتم ربط هذه العناصر بمخزونك. عالجها الآن.';
 
@@ -15726,9 +13078,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingUploadPhoto => 'رفع صورة';
-
-  @override
-  String get shortcutsClose => 'إغلاق';
 
   @override
   String get shortcutsEscape => 'إغلاق النافذة المنبثقة أو الحوار';
@@ -15773,9 +13122,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signOutOfHoomi => 'تسجيل الخروج من هومي';
 
   @override
-  String get signUp => 'إنشاء حساب';
-
-  @override
   String get soldDateLabel => 'تاريخ البيع';
 
   @override
@@ -15800,15 +13146,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionActive => 'نشط';
 
   @override
-  String get subscriptionBillingEmpty => 'لا يوجد سجل فواتير.';
-
-  @override
-  String get subscriptionBillingSection => 'سجل الفواتير';
-
-  @override
-  String get subscriptionBillingViewAll => 'عرض الكل';
-
-  @override
   String get subscriptionCancelBody =>
       'هل أنت متأكد من رغبتك في الإلغاء؟ ستحتفظ بالوصول حتى نهاية دورة الفوترة.';
 
@@ -15817,9 +13154,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subscriptionCancelError => 'تعذّر إلغاء الاشتراك. حاول مجددًا.';
-
-  @override
-  String get subscriptionCancelledLabel => 'ملغى في';
 
   @override
   String get subscriptionCancelSuccess => 'تم إلغاء الاشتراك.';
@@ -15857,9 +13191,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionRenewsLabel => 'تجديد في';
 
   @override
-  String get subscriptionRetry => 'إعادة المحاولة';
-
-  @override
   String get subscriptionsAdd => 'إضافة اشتراك';
 
   @override
@@ -15868,10 +13199,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get subscriptionsDashboardSubtitle =>
       'تتبّع المدفوعات المتكررة والتجديدات والإنفاق الشهري.';
-
-  @override
-  String get subscriptionsEmptySubtitle =>
-      'تتبع مدفوعاتك المتكررة في مكان واحد.';
 
   @override
   String get subscriptionsEmptyTitle => 'لا توجد اشتراكات بعد';
@@ -15885,9 +13212,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subscriptionsLoading => 'جاري تحميل الاشتراكات...';
-
-  @override
-  String get subscriptionsModule => 'الاشتراكات';
 
   @override
   String get subscriptionsMonthlyTotalsByCurrency =>
@@ -15904,12 +13228,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionsOverviewSemantics => 'نظرة عامة على الاشتراكات';
 
   @override
-  String get subscriptionsPartialErrorTitle => 'تعذر تحميل بعض البيانات';
-
-  @override
-  String get subscriptionsQuickActions => 'إجراءات سريعة';
-
-  @override
   String get subscriptionsRefresh => 'تحديث';
 
   @override
@@ -15919,19 +13237,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionsSpendChartSemantics => 'مخطط الإنفاق حسب الفئة';
 
   @override
-  String get subscriptionStatusActive => 'نشط';
-
-  @override
   String get subscriptionStatusCancelled => 'ملغى';
 
   @override
-  String get subscriptionStatusPaused => 'متوقف مؤقتا';
-
-  @override
   String get subscriptionsTitle => 'الاشتراكات';
-
-  @override
-  String get subscriptionsUpcomingRenewals => 'التجديدات القادمة';
 
   @override
   String get subscriptionsUpcomingSemantics => 'تجديدات الاشتراكات القادمة';
@@ -15949,16 +13258,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionUpgradeCta => 'ترقية الخطة';
 
   @override
-  String get subscriptionUsageItems => 'العناصر';
-
-  @override
-  String get subscriptionUsageMembers => 'الأعضاء';
-
-  @override
   String get subscriptionUsageSection => 'الاستخدام';
-
-  @override
-  String get subscriptionUsageStorage => 'التخزين';
 
   @override
   String get subscriptionUsageUnlimited => 'غير محدود';
@@ -15967,9 +13267,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String subscriptionUsageValue(Object used, Object max) {
     return '$used / $max';
   }
-
-  @override
-  String get subTrackerActionsHeader => 'الإجراءات';
 
   @override
   String get subTrackerActiveCount => 'نشط';
@@ -15984,9 +13281,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerAddDocument => 'إضافة مستند';
 
   @override
-  String get subTrackerAdditionalInfo => 'معلومات إضافية';
-
-  @override
   String get subTrackerAddSubscription => 'إضافة اشتراك';
 
   @override
@@ -15996,16 +13290,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerAmount => 'المبلغ';
 
   @override
-  String get subTrackerAnnualProjection => 'التوقع السنوي:';
-
-  @override
   String get subTrackerAutoRenew => 'تجديد تلقائي';
 
   @override
   String get subTrackerBillingCycle => 'دورة الفوترة';
-
-  @override
-  String get subTrackerBillingDetails => 'تفاصيل الفاتورة';
 
   @override
   String get subTrackerBudgetAdd => 'إضافة ميزانية';
@@ -16026,28 +13314,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerBudgetsEmpty => 'لا توجد ميزانيات بعد';
 
   @override
-  String get subTrackerBudgetSet => 'تعيين الميزانية';
-
-  @override
-  String get subTrackerBudgetSpent => 'المُنفَق';
-
-  @override
   String get subTrackerBudgetsTitle => 'الميزانيات';
-
-  @override
-  String get subTrackerBulkReminderApply => 'تعيين التذكير';
-
-  @override
-  String get subTrackerBulkReminderNote => 'ملاحظة (اختياري)';
-
-  @override
-  String get subTrackerBulkReminderTitle => 'تذكير جماعي';
-
-  @override
-  String get subTrackerByCurrency => 'حسب العملة';
-
-  @override
-  String get subTrackerCalendarEmpty => 'لا توجد تجديدات هذا الشهر';
 
   @override
   String subTrackerCalendarItems(int count) {
@@ -16072,9 +13339,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subTrackerCalendarTitle => 'تقويم التجديد';
-
-  @override
-  String get subTrackerCancel => 'إلغاء الاشتراك';
 
   @override
   String get subTrackerCancelBy => 'إلغاء قبل';
@@ -16124,10 +13388,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerCategoryUtilities => 'الخدمات';
 
   @override
-  String get subTrackerClearCustomDaysNote =>
-      'إيقاف الدورة المخصصة — غيّر دورة الفوترة أيضاً';
-
-  @override
   String get subTrackerClearFilters => 'مسح عوامل التصفية';
 
   @override
@@ -16149,10 +13409,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerColumnStatus => 'الحالة';
 
   @override
-  String get subTrackerConfirmCancel =>
-      'هل أنت متأكد من رغبتك في إلغاء هذا الاشتراك؟';
-
-  @override
   String get subTrackerConfirmDelete =>
       'هل أنت متأكد من رغبتك في حذف هذا الاشتراك؟';
 
@@ -16166,46 +13422,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerContractDuration => 'مدة العقد';
 
   @override
-  String get subTrackerContractDurationOptional => 'مدة العقد (اختياري)';
-
-  @override
-  String get subTrackerContractsEndingHeader => 'العقود المنتهية';
-
-  @override
   String get subTrackerCreateTitle => 'إضافة اشتراك';
 
   @override
   String get subTrackerCurrency => 'العملة';
-
-  @override
-  String get subTrackerCurrencyAED => 'درهم إماراتي';
-
-  @override
-  String get subTrackerCurrencyCNY => 'يوان صيني';
-
-  @override
-  String get subTrackerCurrencyEGP => 'جنيه مصري';
-
-  @override
-  String get subTrackerCurrencyEUR => 'يورو';
-
-  @override
-  String get subTrackerCurrencyGBP => 'جنيه إسترليني';
-
-  @override
-  String get subTrackerCurrencyINR => 'روبية هندية';
-
-  @override
-  String get subTrackerCurrencyJPY => 'ين ياباني';
-
-  @override
-  String get subTrackerCurrencySAR => 'ريال سعودي';
-
-  @override
-  String get subTrackerCurrencyTRY => 'ليرة تركية';
-
-  @override
-  String get subTrackerCurrencyUSD => 'دولار أمريكي';
 
   @override
   String get subTrackerCycleCustom => 'مخصص';
@@ -16223,9 +13443,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerCycleYearly => 'سنوي';
 
   @override
-  String get subTrackerDashboardTitle => 'الاشتراكات';
-
-  @override
   String get subTrackerDelete => 'حذف الاشتراك';
 
   @override
@@ -16235,12 +13452,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subTrackerDeletedSuccess => 'تم حذف الاشتراك';
-
-  @override
-  String get subTrackerDeleteTooltip => 'حذف';
-
-  @override
-  String get subTrackerDetailTitle => 'تفاصيل الاشتراك';
 
   @override
   String get subTrackerDismiss => 'تجاهل';
@@ -16273,28 +13484,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerDocumentUrl => 'عنوان URL';
 
   @override
-  String get subTrackerDue => 'مستحق';
-
-  @override
-  String get subTrackerDue30d => 'الأيام الـ30 القادمة';
-
-  @override
   String get subTrackerDue7d => 'الأيام الـ7 القادمة';
-
-  @override
-  String get subTrackerDueNone => 'أي وقت';
 
   @override
   String get subTrackerEditTitle => 'تعديل الاشتراك';
 
   @override
   String get subTrackerEditTooltip => 'تعديل';
-
-  @override
-  String get subTrackerEmptyBody => 'تتبّع مدفوعاتك المتكررة في مكان واحد.';
-
-  @override
-  String get subTrackerEmptyBodyFiltered => 'حاول تعديل الفلاتر.';
 
   @override
   String get subTrackerEmptyBodyList => 'أضف اشتراكك الأول للبدء.';
@@ -16307,17 +13503,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerEmptyExpensesTitle => 'لا توجد بيانات مصاريف بعد';
 
   @override
-  String get subTrackerErrorDashboard =>
-      'تعذّر تحميل الاشتراكات. اسحب للتحديث.';
-
-  @override
   String get subTrackerErrorDetail => 'تعذّر تحميل الاشتراك. حاول مجدداً.';
 
   @override
   String get subTrackerErrorExpenses => 'تعذّر تحميل المصاريف. حاول مجدداً.';
-
-  @override
-  String get subTrackerErrorInvalidNumber => 'الرجاء إدخال رقم صحيح';
 
   @override
   String get subTrackerErrorList => 'تعذّر تحميل الاشتراكات. حاول مجدداً.';
@@ -16335,31 +13524,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerExportCsv => 'تصدير CSV';
 
   @override
-  String get subTrackerExportFormat => 'التنسيق';
-
-  @override
   String get subTrackerExportJson => 'تصدير JSON';
-
-  @override
-  String get subTrackerExportPdf => 'تصدير PDF';
-
-  @override
-  String get subTrackerExportScope => 'النطاق';
-
-  @override
-  String get subTrackerExportScopeAll => 'الكل (دون حد)';
-
-  @override
-  String get subTrackerExportScopeCurrent => 'العرض الحالي';
-
-  @override
-  String get subTrackerExportScopeSelected => 'المحدد';
-
-  @override
-  String get subTrackerExportShare => 'مشاركة الملف';
-
-  @override
-  String get subTrackerExportTitle => 'تصدير';
 
   @override
   String get subTrackerExportTooltip => 'تصدير';
@@ -16386,19 +13551,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerFilterTooltip => 'تصفية الاشتراكات';
 
   @override
-  String get subTrackerGeneralInfo => 'معلومات عامة';
-
-  @override
-  String get subTrackerImportCommit => 'تنفيذ الاستيراد';
-
-  @override
-  String get subTrackerImportFieldRow => 'الحقل';
-
-  @override
   String get subTrackerImportFileTooLarge => 'يتجاوز حجم الملف 5 ميغابايت';
-
-  @override
-  String get subTrackerImportHeaderRow => 'عمود CSV';
 
   @override
   String get subTrackerImportPickFile => 'اختيار ملف CSV';
@@ -16415,19 +13568,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerImportTitle => 'استيراد CSV';
 
   @override
-  String get subTrackerInsightsHeader => 'الرؤى';
-
-  @override
   String get subTrackerInsightsLabel => 'الرؤى';
-
-  @override
-  String get subTrackerLastMonthsChart => 'آخر 12 شهراً';
-
-  @override
-  String get subTrackerLastMonthTotal => 'الشهر الماضي';
-
-  @override
-  String get subTrackerListTooltip => 'كل الاشتراكات';
 
   @override
   String get subTrackerLoadingDetail => 'جارٍ تحميل الاشتراك...';
@@ -16443,9 +13584,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subTrackerModule => 'تتبع الاشتراكات';
-
-  @override
-  String get subTrackerMonthlyExpensesHeader => 'المصاريف الشهرية';
 
   @override
   String get subTrackerMonthlyHistory => 'السجل الشهري';
@@ -16466,31 +13604,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerNextBilling => 'تاريخ الفاتورة التالية';
 
   @override
-  String get subTrackerNextPaymentLabel => 'التالي:';
-
-  @override
   String get subTrackerNoMatchesBody => 'جرّب تعديل البحث أو عوامل التصفية.';
 
   @override
   String get subTrackerNoMatchesTitle => 'لم يتم العثور على اشتراكات';
 
   @override
-  String get subTrackerNoResults => 'لا توجد اشتراكات مطابقة';
-
-  @override
   String get subTrackerNoSubscriptions => 'لا توجد اشتراكات بعد';
 
   @override
   String get subTrackerNotes => 'ملاحظات';
-
-  @override
-  String get subTrackerNotesOptional => 'ملاحظات (اختياري)';
-
-  @override
-  String get subTrackerNoUpcoming => 'لا توجد تجديدات قادمة';
-
-  @override
-  String get subTrackerOpenTooltip => 'فتح';
 
   @override
   String get subTrackerPause => 'إيقاف الاشتراك';
@@ -16507,9 +13630,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subTrackerPauseSuccess => 'تم إيقاف الاشتراك مؤقتاً';
-
-  @override
-  String get subTrackerPauseUntil => 'إيقاف حتى';
 
   @override
   String get subTrackerPauseUntilToggle => 'إيقاف مؤقت حتى تاريخ';
@@ -16533,9 +13653,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerPerMonth => '/شهر';
 
   @override
-  String get subTrackerPerMonthFull => '/ شهر';
-
-  @override
   String subTrackerPriceHistoryCurrency(String cycle, String currency) {
     return '$cycle • $currency';
   }
@@ -16550,12 +13667,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerProviderHint => 'مثال: Netflix Inc.';
 
   @override
-  String get subTrackerProviderOptional => 'المزوّد (اختياري)';
-
-  @override
-  String get subTrackerReactivate => 'إعادة تفعيل';
-
-  @override
   String get subTrackerReactivateButton => 'إعادة تفعيل الاشتراك';
 
   @override
@@ -16565,14 +13676,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String subTrackerRenewalAmount(String amount) {
     return '$amount / شهرياً';
   }
-
-  @override
-  String subTrackerRenewalInDays(int days) {
-    return 'التجديد خلال $days أيام';
-  }
-
-  @override
-  String get subTrackerResume => 'استئناف';
 
   @override
   String get subTrackerResumeButton => 'استئناف الاشتراك';
@@ -16588,15 +13691,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subTrackerSavedEdit => 'تم تحديث الاشتراك';
-
-  @override
-  String get subTrackerSavedViewsApply => 'تطبيق';
-
-  @override
-  String get subTrackerSavedViewsSaveAs => 'حفظ الحالي باسم…';
-
-  @override
-  String get subTrackerSavedViewsTitle => 'العروض المحفوظة';
 
   @override
   String get subTrackerSaveError => 'تعذّر حفظ الاشتراك. حاول مجدداً.';
@@ -16620,12 +13714,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerSortNextBilling => 'الفوترة التالية (الأقرب)';
 
   @override
-  String get subTrackerSpendByCategory => 'الإنفاق حسب الفئة';
-
-  @override
-  String get subTrackerStartedAt => 'تاريخ البدء';
-
-  @override
   String get subTrackerStatusActive => 'نشط';
 
   @override
@@ -16638,38 +13726,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerSubscriptionsHeader => 'الاشتراكات';
 
   @override
-  String get subTrackerTagAdd => 'إضافة وسم';
-
-  @override
-  String get subTrackerTags => 'الوسوم';
-
-  @override
-  String get subTrackerUpcoming => 'التجديدات القادمة';
-
-  @override
   String get subTrackerUrl => 'رابط الموقع';
 
   @override
   String get subTrackerUrlInvalid =>
       'يجب أن يبدأ عنوان URL بـ http:// أو https://';
-
-  @override
-  String get subTrackerViewAll => 'عرض الكل';
-
-  @override
-  String get subTrackerViewMode => 'View Mode (AR)';
-
-  @override
-  String get subTrackerVisibilityHidden => 'مخفي';
-
-  @override
-  String get subTrackerVisibilityHome => 'الرئيسية';
-
-  @override
-  String get subTrackerVisibilityShared => 'مشترك';
-
-  @override
-  String get subTrackerWidgetTitle => 'الاشتراكات';
 
   @override
   String get subTrackerYearlyTotal => 'الإجمالي السنوي';
@@ -16678,17 +13739,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get suppliesAddItem => 'إضافة عنصر مستلزمات';
 
   @override
-  String get suppliesCategoriesTitle => 'فئات المستلزمات';
-
-  @override
-  String get suppliesItemsTitle => 'عناصر المستلزمات';
-
-  @override
   String get suppliesModule => 'المستلزمات';
-
-  @override
-  String get suppliesModuleDescription =>
-      'إدارة المواد الاستهلاكية غير الغذائية ومستلزمات المنزل';
 
   @override
   String get suppliesRestockAction => 'إعادة التخزين';
@@ -16750,11 +13801,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get templatesCardScheduleDaily => 'يوميًا';
-
-  @override
-  String templatesCardScheduleEveryN(int n) {
-    return 'كل $n أيام';
-  }
 
   @override
   String get templatesCardScheduleMonthly => 'شهريًا';
@@ -16888,9 +13934,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get templatesImportAction => 'استيراد';
 
   @override
-  String get templatesImportFailed => 'فشل الاستيراد. تحقق من تنسيق JSON.';
-
-  @override
   String get templatesImportInvalidJson => 'ملف JSON غير صالح.';
 
   @override
@@ -16958,9 +14001,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get templatesSortTransactionType => 'النوع';
 
   @override
-  String get templatesStatAutoExecute => 'تنفيذ تلقائي';
-
-  @override
   String get templatesStatNormal => 'عادي';
 
   @override
@@ -17018,37 +14058,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get templatesFieldScheduleType => 'نوع الجدولة';
 
   @override
-  String get templatesFieldInterval => 'الفاصل';
-
-  @override
-  String get templatesFieldEveryNHelper => 'تكرار كل N يوم';
-
-  @override
   String get templatesFieldDaysOfWeek => 'أيام الأسبوع';
 
   @override
   String get templatesFieldDayOfMonth => 'يوم الشهر';
 
   @override
-  String get templatesFieldMonthAnchor => 'مرساة الشهر';
-
-  @override
-  String get templatesFieldDayAnchor => 'مرساة اليوم';
-
-  @override
   String get templatesFieldTimezone => 'المنطقة الزمنية';
-
-  @override
-  String get templatesFieldStartDate => 'تاريخ البدء (epoch ms)';
-
-  @override
-  String get templatesFieldEndDate => 'تاريخ الانتهاء (epoch ms)';
-
-  @override
-  String get templatesFieldOccurrenceCount => 'عدد مرات التكرار';
-
-  @override
-  String get templatesFieldNextTime => 'التشغيل التالي (epoch ms)';
 
   @override
   String get templatesFieldNextTimeRequired => 'تاريخ التشغيل التالي مطلوب';
@@ -17086,9 +14102,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get templatesErrorAmountMissing => 'المبلغ مطلوب';
-
-  @override
   String get templatesErrorAmountNumeric => 'يجب أن يكون المبلغ رقماً';
 
   @override
@@ -17108,36 +14121,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get templatesFormPreview => 'معاينة الجدولة';
 
   @override
-  String get templatesWeekdayMon => 'الإثنين';
-
-  @override
-  String get templatesWeekdayTue => 'الثلاثاء';
-
-  @override
-  String get templatesWeekdayWed => 'الأربعاء';
-
-  @override
-  String get templatesWeekdayThu => 'الخميس';
-
-  @override
-  String get templatesWeekdayFri => 'الجمعة';
-
-  @override
-  String get templatesWeekdaySat => 'السبت';
-
-  @override
-  String get templatesWeekdaySun => 'الأحد';
-
-  @override
   String get templatesTagsUngrouped => 'أخرى';
 
   @override
   String templatesTagsSelectedCount(int n) {
     return '$n مختار';
   }
-
-  @override
-  String get termsOfServiceLabel => 'شروط الخدمة';
 
   @override
   String get themeDark => 'داكن';
@@ -17155,98 +14144,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get threeDPrintingModule => 'الطباعة ثلاثية الأبعاد';
 
   @override
-  String get toastModuleDisabled => 'تم تعطيل الوحدة في الإعدادات → الوحدات';
-
-  @override
-  String get toolsBackupExport => 'تصدير نسخة احتياطية';
-
-  @override
-  String get toolsBackupExportError =>
-      'فشل تصدير النسخة الاحتياطية. حاول مجددًا.';
-
-  @override
-  String get toolsBackupExportFailed => 'فشل تصدير النسخة الاحتياطية.';
-
-  @override
-  String get toolsBackupExporting => 'جارٍ التصدير…';
-
-  @override
-  String get toolsBackupExportSuccess => 'تم تصدير النسخة الاحتياطية.';
-
-  @override
-  String get toolsBackupImport => 'استيراد نسخة احتياطية';
-
-  @override
-  String get toolsBackupImportCta => 'استيراد';
-
-  @override
-  String get toolsBackupImportError =>
-      'فشل استيراد النسخة الاحتياطية. حاول مجددًا.';
-
-  @override
-  String get toolsBackupImporting => 'جارٍ الاستيراد…';
-
-  @override
-  String get toolsBackupImportStrategy => 'استراتيجية الاستيراد';
-
-  @override
-  String get toolsBackupImportSuccess => 'تم استيراد النسخة الاحتياطية.';
-
-  @override
-  String get toolsBackupSelectAll => 'تحديد الكل';
-
-  @override
-  String get toolsBackupSelectModules => 'اختر الوحدات للتصدير';
-
-  @override
-  String get toolsBackupStrategyMerge => 'دمج (إضافة جديد، الاحتفاظ بالموجود)';
-
-  @override
-  String get toolsBackupStrategyReplace => 'استبدال (الكتابة فوق الموجود)';
-
-  @override
-  String get toolsBackupStrategySkip => 'تخطي المكررات';
-
-  @override
-  String get toolsContinue => 'متابعة';
-
-  @override
   String get toolsCsvImportSuccess => 'تم استيراد ملف CSV.';
 
   @override
-  String get toolsDeselectAll => 'إلغاء تحديد الكل';
-
-  @override
-  String get toolsExport => 'تصدير';
-
-  @override
-  String get toolsImportFailed => 'فشل الاستيراد.';
-
-  @override
-  String get toolsImportStrategy => 'استراتيجية الاستيراد';
-
-  @override
-  String get toolsImportStrategyMerge =>
-      'دمج — إضافة الجديد والاحتفاظ بالموجود';
-
-  @override
-  String get toolsImportStrategyReplace =>
-      'استبدال — الكتابة فوق جميع البيانات';
-
-  @override
-  String get toolsImportStrategySkip => 'تخطي المكررات — إضافة الجديد فقط';
-
-  @override
-  String get toolsOperationDone => 'تم.';
-
-  @override
   String get toolsOperationFailed => 'فشلت العملية.';
-
-  @override
-  String get toolsSectionBackup => 'النسخ الاحتياطي';
-
-  @override
-  String get toolsSectionCsv => 'استيراد / تصدير CSV';
 
   @override
   String get toolsSectionDangerZone => 'منطقة الخطر';
@@ -17255,16 +14156,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get toolsSectionUtilities => 'الأدوات المساعدة';
 
   @override
-  String get toolsSelectAll => 'تحديد الكل';
-
-  @override
-  String get toolsSelectModules => 'تحديد الوحدات';
-
-  @override
   String get toolsTile => 'الأدوات';
-
-  @override
-  String get toolsTitle => 'الأدوات';
 
   @override
   String get toolsUtilityCreateThumbnails => 'إنشاء الصور المصغرة';
@@ -17273,16 +14165,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get toolsUtilityEnsureAssetIds => 'ضمان معرّفات الأصول';
 
   @override
-  String get toolsUtilityError => 'فشلت الأداة المساعدة. حاول مجددًا.';
-
-  @override
-  String get toolsUtilityRunning => 'جارٍ التشغيل…';
-
-  @override
   String get toolsUtilitySetPrimaryPhotos => 'تعيين الصور الأساسية';
-
-  @override
-  String get toolsUtilitySuccess => 'اكتملت الأداة المساعدة.';
 
   @override
   String get toolsUtilityZeroDatetimes => 'إعادة ضبط التواريخ';
@@ -17295,18 +14178,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get toolsWipeConfirmLabel => 'اكتب DELETE للتأكيد';
-
-  @override
-  String get toolsWipeError => 'فشل المسح. حاول مجددًا.';
-
-  @override
-  String get toolsWipeFailed => 'فشل المسح.';
-
-  @override
-  String get toolsWipeInventory => 'تم مسح المخزون.';
-
-  @override
-  String get toolsWipeSuccess => 'تم مسح المخزون.';
 
   @override
   String get toolsWipeTitle => 'مسح المخزون';
@@ -17330,11 +14201,6 @@ class AppLocalizationsAr extends AppLocalizations {
       zero: 'لا توجد عناصر',
     );
     return '$_temp0';
-  }
-
-  @override
-  String totalValue(String value) {
-    return 'القيمة الإجمالية: $value';
   }
 
   @override
@@ -17411,9 +14277,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trashTitle => 'المهملات';
 
   @override
-  String get trashViewBin => 'عرض المهملات';
-
-  @override
   String get tryLoadingAgain => 'حاول التحميل مرة أخرى';
 
   @override
@@ -17455,12 +14318,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get upgradeToUnlock => 'ترقية لفتح';
-
-  @override
-  String get useAuthenticatorCode => 'استخدم رمز تطبيق المصادقة';
-
-  @override
-  String get useRecoveryCode => 'استخدم رمز الاسترداد';
 
   @override
   String get utilities => 'المرافق';
@@ -17679,11 +14536,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesColorPickerTitle => 'اختر لوناً';
 
   @override
-  String utilitiesComparisonDelta(Object percent) {
-    return '$percent';
-  }
-
-  @override
   String get utilitiesContractActive => 'نشط';
 
   @override
@@ -17694,19 +14546,6 @@ class AppLocalizationsAr extends AppLocalizations {
   ) {
     return '$provider، $billingModel، $cycle، نشط';
   }
-
-  @override
-  String get utilitiesContractAllowanceAmount => 'البدل';
-
-  @override
-  String get utilitiesContractAllowanceAmountRequired => 'أدخل مبلغ البدل';
-
-  @override
-  String get utilitiesContractAllowanceHint =>
-      'الوحدات المشمولة في العقد (مثال: كيلوواط/ساعة، م³)';
-
-  @override
-  String get utilitiesContractAllowanceUnit => 'الوحدة';
 
   @override
   String utilitiesContractAllowanceWarnDesc(int percent) {
@@ -17738,15 +14577,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesContractBillingAnnual => 'سنوي';
 
   @override
-  String get utilitiesContractBillingCustom => 'مخصص';
-
-  @override
-  String get utilitiesContractBillingCycle => 'دورة الفوترة';
-
-  @override
-  String get utilitiesContractBillingCycleRequired => 'اختر دورة فوترة';
-
-  @override
   String get utilitiesContractBillingModel => 'نموذج الفوترة';
 
   @override
@@ -17760,9 +14590,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractCancel => 'إلغاء';
-
-  @override
-  String get utilitiesContractCostTierRules => 'قواعد شرائح التكلفة';
 
   @override
   String get utilitiesContractCurrency => 'العملة';
@@ -17788,13 +14615,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractCurrencyUsd => 'USD — دولار أمريكي';
-
-  @override
-  String get utilitiesContractEndDate => 'تاريخ الانتهاء';
-
-  @override
-  String get utilitiesContractEndDateInvalid =>
-      'يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء';
 
   @override
   String get utilitiesContractFieldHelpTitle => 'مساعدة';
@@ -17913,9 +14733,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesContractSaveError => 'تعذّر حفظ العقد. حاول مجدداً.';
 
   @override
-  String get utilitiesContractSaving => 'جارٍ الحفظ…';
-
-  @override
   String get utilitiesContractSearchEmpty => 'لا توجد عقود تطابق بحثك';
 
   @override
@@ -17952,9 +14769,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم يُحدَّد عقد — التعديلات والدفعات غير متاحة حتى تُرفق عقداً.';
 
   @override
-  String get utilitiesContractsRowLabel => 'العقود';
-
-  @override
   String get utilitiesContractsSectionTitle => 'العقود';
 
   @override
@@ -17976,13 +14790,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'رسم ثابت تدفعه مقابل إبقاء الخدمة فعالة بغض النظر عن مقدار الاستهلاك. مثال: 0.50 يومياً أو 15 شهرياً.';
 
   @override
-  String get utilitiesContractStandingChargeInvalid =>
-      'أدخل رسوماً ثابتة غير سالبة';
-
-  @override
-  String get utilitiesContractStartDate => 'تاريخ البدء';
-
-  @override
   String get utilitiesContractsTitle => 'العقود';
 
   @override
@@ -18001,10 +14808,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractValidFrom => 'صالح من';
-
-  @override
-  String get utilitiesContractValidFromFutureError =>
-      'لا يمكن أن يكون في المستقبل';
 
   @override
   String get utilitiesContractValidFromHelp =>
@@ -18035,33 +14838,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesCostBreakdownTotal => 'الإجمالي';
-
-  @override
-  String get utilitiesCostEngineConsumed => 'المستهلك';
-
-  @override
-  String get utilitiesCostEngineCost => 'التكلفة';
-
-  @override
-  String utilitiesCostEngineDaysRemaining(int days) {
-    return '~$days يوم متبقٍ';
-  }
-
-  @override
-  String get utilitiesCostEngineLoadError =>
-      'تعذّر تحميل محرك التكلفة. اسحب للتحديث.';
-
-  @override
-  String get utilitiesCostEnginePrepayBalance => 'رصيد الدفع المسبق';
-
-  @override
-  String get utilitiesCostEngineProjection => 'متوقع';
-
-  @override
-  String get utilitiesCostEngineRowLabel => 'محرك التكلفة';
-
-  @override
-  String get utilitiesCostEngineTitle => 'محرك التكلفة';
 
   @override
   String get utilitiesCreateAddAnother => 'إنشاء وإضافة عدّاد آخر';
@@ -18145,9 +14921,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesCsvImportSubmitAction => 'استيراد';
 
   @override
-  String get utilitiesCsvImportSubmitting => 'جارٍ الاستيراد…';
-
-  @override
   String get utilitiesCsvImportSuccess => 'تم استيراد القراءات';
 
   @override
@@ -18203,9 +14976,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesDeleteMeterTooltip => 'حذف العدّاد';
 
   @override
-  String get utilitiesDetailLoading => 'جارٍ التحميل…';
-
-  @override
   String get utilitiesDeviceActiveLabel => 'نشِط';
 
   @override
@@ -18226,19 +14996,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesDeviceNameRequired => 'أدخل اسم الجهاز';
-
-  @override
-  String get utilitiesDeviceNotesHint =>
-      'أي ملاحظات تستحق التذكر عن هذا الجهاز';
-
-  @override
-  String get utilitiesDeviceNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get utilitiesDevicePowerHint => 'متوسط استهلاك الجهاز بالواط';
-
-  @override
-  String get utilitiesDevicePowerLabel => 'القدرة (واط)';
 
   @override
   String get utilitiesDeviceRenameTitle => 'إعادة تسمية الجهاز';
@@ -18264,9 +15021,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesDevicesLoadError => 'تعذّر تحميل الأجهزة. اسحب للتحديث.';
 
   @override
-  String get utilitiesDevicesRowLabel => 'الأجهزة';
-
-  @override
   String get utilitiesDevicesSectionTitle => 'الأجهزة';
 
   @override
@@ -18283,9 +15037,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesEditMeterTitle => 'تعديل العدّاد';
-
-  @override
-  String get utilitiesEditMeterTooltip => 'تعديل العدّاد';
 
   @override
   String get utilitiesEmptyBody =>
@@ -18305,12 +15056,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesFilterTooltip => 'تصفية المرافق';
-
-  @override
-  String get utilitiesHaSectionTitle => 'Home Assistant';
-
-  @override
-  String get utilitiesIconOverrideHint => 'رمز تعبيري أو مفتاح أيقونة';
 
   @override
   String get utilitiesIconOverrideLabel => 'تجاوز الأيقونة';
@@ -18340,9 +15085,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesInlineNoteLabel => 'ملاحظة';
 
   @override
-  String get utilitiesLoadingMeters => 'جارٍ تحميل العدّادات…';
-
-  @override
   String utilitiesMeterCardSemantics(
     String meterName,
     String meterType,
@@ -18352,14 +15094,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get utilitiesMeterColorLabel => 'لون العدّاد';
-
-  @override
   String get utilitiesMeterDeleteBody =>
       'سيتم حذف هذا العدّاد نهائياً مع جميع قراءاته وعقوده وأجهزته ودفعاته المقدمة ومدفوعاته.';
-
-  @override
-  String get utilitiesMeterEmojiPickerTitle => 'اختر رمزاً تعبيرياً';
 
   @override
   String get utilitiesMeterHeaderDelete => 'حذف العدّاد';
@@ -18368,9 +15104,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String utilitiesMeterHeaderDeleteTitle(String name) {
     return 'حذف $name؟';
   }
-
-  @override
-  String get utilitiesMeterIconDetailLabel => 'النوع';
 
   @override
   String get utilitiesMeterIconHelp =>
@@ -18384,9 +15117,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesMeterNameRequired => 'أدخل اسم العدّاد';
-
-  @override
-  String get utilitiesMeterNotesDetailLabel => 'ملاحظات';
 
   @override
   String get utilitiesMeterNotesHint =>
@@ -18426,9 +15156,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesMeterTypeRequired => 'اختر نوع العدّاد';
-
-  @override
-  String get utilitiesMeterUnitDetailLabel => 'الوحدة';
 
   @override
   String get utilitiesMeterUnitHint => 'مثال: كيلوواط/ساعة، م³، لتر';
@@ -18589,20 +15316,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesReadingSourceManual => 'يدوي';
 
   @override
-  String get utilitiesReadingsPageNext => 'التالي';
-
-  @override
-  String get utilitiesReadingsPagePrev => 'السابق';
-
-  @override
-  String utilitiesReadingsPagination(Object page, Object pages) {
-    return 'الصفحة $page من $pages';
-  }
-
-  @override
-  String get utilitiesReadingsRowLabel => 'القراءات';
-
-  @override
   String get utilitiesReadingsSectionTitle => 'القراءات';
 
   @override
@@ -18628,9 +15341,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesReadingValueRequired => 'أدخل قيمة';
 
   @override
-  String get utilitiesRefreshAction => 'تحديث المرافق';
-
-  @override
   String get utilitiesRefreshError => 'تعذّر تحديث المرافق. حاول مجدداً.';
 
   @override
@@ -18641,21 +15351,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesSearchHint => 'البحث في العدّادات';
-
-  @override
-  String get utilitiesSectionElectricity => 'الكهرباء';
-
-  @override
-  String get utilitiesSectionGas => 'الغاز';
-
-  @override
-  String get utilitiesSectionHeating => 'التدفئة';
-
-  @override
-  String get utilitiesSectionOther => 'أخرى';
-
-  @override
-  String get utilitiesSectionWater => 'الماء';
 
   @override
   String get utilitiesSortAscending => 'تصاعدي';
@@ -18724,17 +15419,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesStatsCustomApply => 'تطبيق';
 
   @override
-  String get utilitiesStatsCustomFrom => 'من';
-
-  @override
   String get utilitiesStatsCustomInvalid =>
       'يجب أن يكون \"من\" قبل \"إلى\" وليس في المستقبل';
 
   @override
   String get utilitiesStatsCustomRangeTitle => 'نطاق تاريخ مخصص';
-
-  @override
-  String get utilitiesStatsCustomTo => 'إلى';
 
   @override
   String get utilitiesStatsDeltaConsumption => 'الاستهلاك مقارنة بالسابق';
@@ -18852,9 +15541,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesStatsProjectionTile => 'التسوية المتوقعة';
 
   @override
-  String get utilitiesStatsRowLabel => 'الإحصائيات';
-
-  @override
   String get utilitiesStatsSectionTitle => 'الإحصائيات';
 
   @override
@@ -18920,13 +15606,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesWidgetHealthTitle => 'حالة الاستيراد';
 
   @override
-  String get utilitiesWidgetLastReading => 'آخر قراءة';
-
-  @override
   String get utilitiesWidgetNoData => 'لا توجد بيانات';
-
-  @override
-  String get utilitiesWidgetSectionHeader => 'المرافق';
 
   @override
   String get utilitiesWidgetStale => 'قديمة > 24 ساعة';
@@ -18938,27 +15618,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesWidgetTrendTitle => 'اتجاه الاستهلاك';
 
   @override
-  String get verifyCode => 'تحقق من الرمز';
-
-  @override
   String get verifyLoginCode => 'تحقق من رمز الدخول';
 
   @override
-  String get viewAllFoodItems => 'عرض جميع العناصر الغذائية';
-
-  @override
   String get wardrobeModule => 'خزانة الملابس';
-
-  @override
-  String get wardrobeHomeSubtitle =>
-      'تتبع ما تملكه، وما ترتديه، وما هو معار حاليًا.';
-
-  @override
-  String get wardrobeHomeStatusHeading => 'نظرة عامة على خزانة الملابس';
-
-  @override
-  String get wardrobeHomeStatusBody =>
-      'هذه هي الصفحة الرئيسية لخزانة الملابس. استخدم الإجراءات السريعة والوجهات أدناه للتنقل — ستصل سير عمل القطع والإطلالات والتقويم الكاملة في مراحل لاحقة.';
 
   @override
   String get wardrobeReadOnlyNotice =>
@@ -18969,9 +15632,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeEditItemTitle => 'تعديل القطعة';
-
-  @override
-  String get wardrobeItemDetailTitle => 'القطعة';
 
   @override
   String get wardrobeTodayAction => 'اليوم';
@@ -18995,37 +15655,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeReportsAction => 'التقارير';
 
   @override
-  String get wardrobeDestinationsHeading => 'تصفح خزانة الملابس';
-
-  @override
-  String get wardrobeItemsDestinationLabel => 'القطع';
-
-  @override
-  String get wardrobeItemsDestinationSubtitle =>
-      'أضف أول قطعة لديك — ستصل التصفح الكاملة في مرحلة لاحقة.';
-
-  @override
-  String get wardrobeLooksDestinationSubtitle =>
-      'خطط لإطلالاتك من القطع التي تملكها.';
-
-  @override
-  String get wardrobeCalendarDestinationSubtitle =>
-      'اطّلع على ما خططت لارتدائه في كل يوم.';
-
-  @override
-  String get wardrobeLendingDestinationSubtitle =>
-      'تابع القطع التي أعرتها أو استعرتها.';
-
-  @override
-  String get wardrobeReportsDestinationSubtitle =>
-      'احتفظ، أصلح، بِع، تبرّع، استبدل، أو اشترِ — بلمحة واحدة.';
-
-  @override
-  String wardrobeItemCountLabel(int count) {
-    return '$count قطعة في خزانة ملابسك';
-  }
-
-  @override
   String wardrobeTodayWornCountLabel(int count) {
     return '$count قطعة ارتديتها اليوم';
   }
@@ -19035,19 +15664,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر تحميل نظرة عامة على خزانة الملابس';
 
   @override
-  String get wardrobeYourItemsHeading => 'قطعك';
-
-  @override
-  String wardrobeUnknownLocationBannerTitle(int count) {
-    return '$count قطعة تحتاج إلى مكان';
-  }
-
-  @override
   String get wardrobeUnknownLocationBannerBody =>
       'بعض قطعك ليس لها مكان محدد بعد.';
-
-  @override
-  String get wardrobeUnknownLocationResolveAction => 'حل';
 
   @override
   String get wardrobeItemsEmptyTitle => 'لا توجد قطع بعد';
@@ -19071,12 +15689,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeSearchLabel => 'البحث في القطع';
 
   @override
-  String get wardrobeSearchHint => 'ابحث بالاسم أو النوع أو اللون';
-
-  @override
-  String get wardrobeSearchClearTooltip => 'مسح البحث';
-
-  @override
   String get wardrobeSearchNoResultsTitle => 'لا توجد نتائج';
 
   @override
@@ -19098,9 +15710,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeViewGrid => 'شبكة';
 
   @override
-  String get wardrobeViewTable => 'جدول';
-
-  @override
   String get wardrobeSavedViewsHeading => 'العروض المحفوظة';
 
   @override
@@ -19108,9 +15717,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeSavedViewNameLabel => 'اسم العرض';
-
-  @override
-  String get wardrobeSavedViewNameRequired => 'أدخل اسمًا لهذا العرض';
 
   @override
   String get wardrobeSavedViewSaveSuccess => 'تم حفظ العرض';
@@ -19235,9 +15841,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeBulkUndoSuccess => 'تم التراجع';
 
   @override
-  String get wardrobeRefreshError => 'تعذّر تحديث خزانة ملابسك';
-
-  @override
   String get wardrobeTypeClothing => 'ملابس';
 
   @override
@@ -19273,9 +15876,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeFormTypeLabel => 'النوع';
-
-  @override
-  String get wardrobeFormTypeRequired => 'اختر نوعًا';
 
   @override
   String get wardrobeFormAttributesSectionTitle => 'الخصائص';
@@ -19427,9 +16027,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeDetailLocationMoveAction => 'نقل القطعة';
 
   @override
-  String get wardrobeDetailLocationNote => 'ملاحظة';
-
-  @override
   String get wardrobeDetailPhotosSection => 'الصور';
 
   @override
@@ -19443,10 +16040,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeDetailPhotosEmpty => 'لا توجد صور بعد';
-
-  @override
-  String get wardrobeDetailPhotosStorageNotice =>
-      'الصور المرفوعة غير قابلة للعرض بعد — الخلفية البرمجية في هذه البيئة لا تخزّن ملفات الصور.';
 
   @override
   String get wardrobeDetailPhotoCover => 'صورة الغلاف';
@@ -19552,9 +16145,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeDetailMoveLocationOption => 'مكان محدد';
 
   @override
-  String get wardrobeDetailMovePseudoNone => 'لا يوجد مكان محدد';
-
-  @override
   String get wardrobeDetailMovePseudoLaundry => 'سلة الغسيل';
 
   @override
@@ -19610,12 +16200,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeDetailWearRatingLabel => 'التقييم (1-5)';
-
-  @override
-  String get wardrobeTodayEmptyTitle => 'لم يتم تسجيل شيء بعد';
-
-  @override
-  String get wardrobeTodayEmptyBody => 'ستظهر هنا القطع التي ترتديها اليوم.';
 
   @override
   String get wardrobeTodayLoadError => 'تعذّر تحميل ارتداء اليوم';
@@ -19937,9 +16521,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeLookDetailPackForTrip => 'احزمها لرحلة';
 
   @override
-  String get wardrobeLookItemsHeading => 'القطع في هذه الإطلالة';
-
-  @override
   String get wardrobeLookItemsEmptyTitle => 'لا توجد قطع بعد';
 
   @override
@@ -20258,10 +16839,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeImportTryAgain => 'حاول مرة أخرى';
 
   @override
-  String get wardrobeImportNoSourcesAvailable =>
-      'لا توجد مصادر استيراد متاحة حاليًا.';
-
-  @override
   String get wardrobeImportNothingStaged =>
       'لم يتم العثور على حقول قابلة للاستخدام.';
 
@@ -20370,9 +16947,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeShareRecipientLabel => 'لمن هذا؟';
-
-  @override
-  String get wardrobeShareNoExpiry => 'بلا انتهاء صلاحية';
 
   @override
   String get wardrobeShareShowDateAdded => 'إظهار تاريخ الإضافة';
@@ -20705,10 +17279,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeTripsAction => 'الرحلات';
 
   @override
-  String get wardrobeTripsDestinationSubtitle =>
-      'تجهيز الحقائب وتنسيق الإطلالات للرحلات القادمة.';
-
-  @override
   String get wardrobeTripsTitle => 'الرحلات والحقائب';
 
   @override
@@ -20831,10 +17401,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeWishlistAction => 'قائمة الرغبات';
-
-  @override
-  String get wardrobeWishlistDestinationSubtitle =>
-      'متابعة القطع المرغوبة، تقلبات الأسعار، ونصائح الشراء.';
 
   @override
   String get wardrobeWishlistTitle => 'قائمة الرغبات';
@@ -20961,9 +17527,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeWishlistFulfillAction => 'تحديد كمشترى';
 
   @override
-  String get wardrobeWishlistFulfillTitle => 'إتمام شراء قطعة الرغبات';
-
-  @override
   String get wardrobeWishlistFulfillBody =>
       'ربط بقطعة خزانة الملابس المقتناة حديثًا.';
 
@@ -20989,9 +17552,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeResaleCreateAction => 'إنشاء إعلان بيع';
 
   @override
-  String get wardrobeResaleEditAction => 'تعديل الإعلان';
-
-  @override
   String get wardrobeResaleTitleLabel => 'عنوان الإعلان';
 
   @override
@@ -20999,9 +17559,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeResalePlatformLabel => 'المنصة';
-
-  @override
-  String get wardrobeResaleUrlLabel => 'رابط الإعلان';
 
   @override
   String get wardrobeResaleAskingPriceLabel => 'السعر المطلوب';
@@ -21035,9 +17592,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeResaleTrackingLabel => 'رقم التتبع';
-
-  @override
-  String get wardrobeResalePaymentStatusLabel => 'حالة الدفع';
 
   @override
   String get wardrobeResaleBelowFloorWarningTitle =>
@@ -21165,9 +17719,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get warrantySection => 'الضمان';
 
   @override
-  String get wsConnected => 'متصل';
-
-  @override
   String get wsDisconnected => 'انقطع الاتصال. قد تكون البيانات قديمة.';
 
   @override
@@ -21186,21 +17737,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String subTrackerBudgetSpentOf(String spent, String limit) {
     return 'تم إنفاق $spent من $limit';
   }
-
-  @override
-  String get subTrackerGeneralInfoDescription =>
-      'أدخل اسم الاشتراك واختر الفئة المستخدمة في التقارير.';
-
-  @override
-  String get subTrackerBillingDetailsDescription =>
-      'أدخل المبلغ المتكرر والعملة والدورة وتاريخ الفوترة التالي.';
-
-  @override
-  String get subTrackerAdditionalInfoDescription =>
-      'أضف ملاحظات اختيارية تساعدك على تمييز هذا الاشتراك.';
-
-  @override
-  String get subTrackerSelectNextBillingDate => 'اختيار تاريخ الفوترة التالي';
 
   @override
   String get subTrackerMutationError => 'تعذّر حفظ التغيير. حاول مرة أخرى.';
@@ -21247,14 +17783,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get subTrackerImportPreviewError =>
       'تعذّر إنشاء معاينة CSV. تحقّق من الملف وحاول مرة أخرى.';
-
-  @override
-  String get subTrackerImportPreviewIncomplete =>
-      'لا تحتوي المعاينة على جميع الصفوف، لذلك لا يمكن استيرادها بأمان.';
-
-  @override
-  String get subTrackerImportMappingIncomplete =>
-      'يجب أن يتضمن كل صف اسماً وفئة ومبلغاً موجباً وعملة ودورة فوترة وتاريخ الفوترة التالي وتاريخ البدء بقيم صالحة.';
 
   @override
   String get subTrackerImportCommitError =>
@@ -21327,15 +17855,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerDocumentsError => 'تعذّر تحميل المستندات.';
 
   @override
-  String subTrackerExportReady(String filename) {
-    return 'الملف $filename جاهز للمشاركة.';
-  }
-
-  @override
   String get adminAddSupportLink => 'إضافة رابط';
-
-  @override
-  String get adminAuthCallbackUrl => 'عنوان URL لمعاودة الاتصال';
 
   @override
   String get adminAuthClientId => 'معرّف العميل';
@@ -21345,12 +17865,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminAuthProviderName => 'اسم المزوّد';
-
-  @override
-  String get adminBackupCronExpression => 'تعبير Cron';
-
-  @override
-  String get adminBackupCronHint => 'مثال: 0 2 * * *';
 
   @override
   String get adminBackupExportConfirmBody =>
@@ -21371,10 +17885,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminBrandingIdentitySection => 'هوية التطبيق';
-
-  @override
-  String get adminBrandingLinksDescription =>
-      'أضف روابط آمنة لمعلومات الدعم والخصوصية.';
 
   @override
   String get adminBrandingLoadError => 'تعذّر تحميل إعدادات العلامة التجارية.';
@@ -21480,22 +17990,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminMaxMembersPerCollection => 'الحد الأقصى للأعضاء لكل مجموعة';
 
   @override
-  String get adminMcpAccessSettings => 'إعدادات وصول MCP';
-
-  @override
-  String get adminMcpAccessSettingsDescription =>
-      'اضبط خيارات MCP التي يوفّرها الخادم لهذا المثيل.';
-
-  @override
   String get adminMcpConfigurationTitle => 'إعداد MCP';
 
   @override
   String adminMemberEmailRole(String email, String role) {
     return '$email · $role';
   }
-
-  @override
-  String get adminNoConfigurableSettings => 'لا توجد إعدادات قابلة للضبط.';
 
   @override
   String get adminOwnerRoleManagementEnabled => 'إدارة دور المالك مفعّلة';
@@ -21552,16 +18052,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminSupportLinksTitle => 'روابط الدعم';
 
   @override
-  String get adminTierLimitsHint => 'مثال: itemLimit 100، memberLimit 5';
-
-  @override
-  String get adminTierLimitsJsonError =>
-      'بيانات JSON غير صالحة. تحقّق من الحدود المدخلة.';
-
-  @override
-  String get adminTierLimitsObjectError => 'يجب أن تكون الحدود كائن JSON.';
-
-  @override
   String get adminTiersLoadError => 'تعذّر تحميل فئات الاشتراك.';
 
   @override
@@ -21590,12 +18080,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String apiKeyCreatedMetadata(String date, String lastUsed) {
     return 'أُنشئ في $date · $lastUsed';
   }
-
-  @override
-  String get appearanceGeneralSection => 'عام';
-
-  @override
-  String get comingSoonMessage => 'ستتوفر هذه الميزة في تحديث قادم.';
 
   @override
   String get copyLinkTooltip => 'نسخ الرابط';
@@ -21631,18 +18115,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invitationLinkLabel => 'رابط الدعوة';
 
   @override
-  String get inviteRoleDefault => 'استخدام الدور الافتراضي';
-
-  @override
-  String get inviteRoleEditor => 'محرّر';
-
-  @override
-  String get inviteRoleOwner => 'مالك';
-
-  @override
-  String get inviteRoleViewer => 'مشاهد';
-
-  @override
   String get invitesEmptyAction => 'أنشئ دعوة لإضافة شخص.';
 
   @override
@@ -21650,9 +18122,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpConfigSaveError => 'تعذّر حفظ إعداد MCP.';
-
-  @override
-  String get memberDefaultRole => 'عضو';
 
   @override
   String get nonNegativeIntegerError =>
@@ -21788,9 +18257,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get roleDeleteTooltip => 'حذف الدور';
 
   @override
-  String get roleEditTooltip => 'تعديل الدور';
-
-  @override
   String roleMemberCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -21807,10 +18273,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get roleSystemLabel => 'النظام';
-
-  @override
-  String get securityRevokeSessionBody =>
-      'سيتم تسجيل خروج هذا الجهاز من حسابك.';
 
   @override
   String securityRevokeSessionDeviceBody(String device) {
@@ -21871,20 +18333,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'نزّل جميع البيانات كملف نسخة احتياطية.';
 
   @override
-  String get toolsBackupImportDescription =>
-      'استعد البيانات من ملف نسخة احتياطية.';
-
-  @override
-  String get toolsCsvExport => 'تصدير بصيغة CSV';
-
-  @override
   String get toolsCsvExportDescription => 'نزّل العناصر كجدول بيانات.';
-
-  @override
-  String get toolsCsvImport => 'استيراد من CSV';
-
-  @override
-  String get toolsCsvImportDescription => 'حمّل ملف CSV لإضافة عناصر.';
 
   @override
   String get toolsUtilityEnsureImportReferences => 'ضمان مراجع الاستيراد';
@@ -22164,9 +18613,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminSupportIconPaypal => 'PayPal';
 
   @override
-  String get adminAiSaveError => 'تعذّر حفظ إعدادات الذكاء الاصطناعي.';
-
-  @override
   String get adminAiSubtitle =>
       'راجع خيارات الذكاء الاصطناعي وMCP التي يوفرها الخادم وعدّلها.';
 
@@ -22195,9 +18641,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminBackupLoadError => 'تعذّر تحميل ملفات النسخ الاحتياطي.';
-
-  @override
-  String get adminBackupNoNextRun => 'لا يوجد تشغيل تالٍ مجدول';
 
   @override
   String get adminBackupSchedulesEmptyBody =>
@@ -22299,10 +18742,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'اسمح لعملاء MCP بطلب عمليات إدارة النسخة.';
 
   @override
-  String get adminMcpConfigurationSubtitle =>
-      'تحكّم في وصول وقت التشغيل إلى خدمة MCP للنسخة.';
-
-  @override
   String get adminMcpRuntimeDescription => 'شغّل خدمة MCP للنسخة أو أوقفها.';
 
   @override
@@ -22346,10 +18785,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminSupportLinksSaved => 'حُفظت روابط الدعم.';
-
-  @override
-  String get adminSupportLinksSubtitle =>
-      'أدِر وجهات المساعدة والدعم لهذه النسخة.';
 
   @override
   String get adminAuthAllowedDomains => 'نطاقات البريد المسموح بها';
@@ -22746,11 +19181,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminTierActionError => 'تعذّر إكمال التغيير على مستوى الاشتراك.';
 
   @override
-  String adminTierMonthlyPrice(String price) {
-    return '$price شهرياً';
-  }
-
-  @override
   String get adminUnblockActionError => 'تعذّر إكمال طلب إلغاء الحظر.';
 
   @override
@@ -22759,11 +19189,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminUserActionError => 'تعذّر إكمال التغيير على حساب المستخدم.';
-
-  @override
-  String adminUserMetadata(String email, String role) {
-    return '$email · $role';
-  }
 
   @override
   String get adminUserSubscriptionActionError =>
@@ -23024,9 +19449,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminTierTrialDays => 'مدة التجربة (أيام)';
 
   @override
-  String get adminTierSectionDetails => 'التفاصيل';
-
-  @override
   String get adminTierSectionPricing => 'التسعير';
 
   @override
@@ -23142,9 +19564,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminExpiryDate => 'تاريخ الانتهاء';
-
-  @override
-  String get adminChooseExpiryDate => 'اختر التاريخ';
 
   @override
   String get adminQuickAdd30Days => '+30 يوماً';
@@ -23279,10 +19698,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get securityEventUnknown => 'نشاط أمني';
-
-  @override
-  String get securityPasskeyUnavailable =>
-      'إدارة مفاتيح المرور غير متاحة في هذا التطبيق حتى الآن.';
 
   @override
   String get authSocialDivider => 'أو تابع باستخدام';
@@ -23498,9 +19913,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormDateTimeLabel => 'التاريخ والوقت';
 
   @override
-  String get expensesFormTimeLabel => 'الوقت';
-
-  @override
   String get expensesFormTagsLabel => 'الوسوم';
 
   @override
@@ -23516,21 +19928,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormLocationSet => 'تم تحديد الموقع';
 
   @override
-  String get expensesFormLocationLatitudeLabel => 'خط العرض';
-
-  @override
-  String get expensesFormLocationLongitudeLabel => 'خط الطول';
-
-  @override
   String get expensesFormLocationNameLabel => 'اسم الموقع';
 
   @override
   String get expensesFormLocationClear => 'مسح الموقع';
-
-  @override
-  String expensesFormCommentCounter(int count) {
-    return '$count/1000';
-  }
 
   @override
   String get expensesFormSplitToggle => 'تقسيم المعاملة';
@@ -23581,9 +19982,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get expensesFormErrorDateInvalid =>
       'اختر تاريخاً ووقتاً صالحَين للمعاملة.';
-
-  @override
-  String get expensesCategoryTypeBoth => 'كلاهما';
 
   @override
   String get expensesCategoryTypeIncome => 'دخل فقط';
@@ -23641,10 +20039,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionsAllClear => 'مسح';
 
   @override
-  String get expensesTransactionsAllDateRangeError =>
-      'يجب أن يكون تاريخ النهاية بعد تاريخ البداية. لن يتم تطبيق فلتر التاريخ حتى يتم إصلاحه.';
-
-  @override
   String get expensesTransactionsAllDeleteBody =>
       'هل أنت متأكد من حذف المعاملات المحددة؟';
 
@@ -23680,9 +20074,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get expensesTransactionsAllFilteredNet => 'الصافي المفلتر';
-
-  @override
   String get expensesTransactionsAllFiltersTitle => 'المرشحات';
 
   @override
@@ -23704,9 +20095,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String expensesTransactionsAllSelected(int count) {
     return '$count محددة';
   }
-
-  @override
-  String get expensesTransactionsAllSelectedCount => 'المحددة';
 
   @override
   String expensesTransactionsAllShowing(int start, int end, int total) {
@@ -23814,9 +20202,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get templatesToolsRulePatternLabel => 'نمط المستفيد';
 
   @override
-  String get templatesToolsRulePatternHint => 'مثال: *amazon*';
-
-  @override
   String get templatesToolsRulePatternRequired => 'نمط المستفيد مطلوب.';
 
   @override
@@ -23914,50 +20299,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moduleOffTurnOn => 'تشغيل';
 
   @override
-  String get inventoryModuleDescription =>
-      'فهرسة وتتبع كل ما تملكه، غرفة بغرفة.';
-
-  @override
-  String get locationsModuleDescription =>
-      'تنظيم أماكن التخزين والغرف والحاويات.';
-
-  @override
-  String get tagsModuleDescription => 'تصنيف وتجميع العناصر للتصفية السريعة.';
-
-  @override
   String get scannerModuleDescription =>
       'امسح الباركود لإضافة العناصر في ثوانٍ.';
-
-  @override
-  String get maintenanceModuleDescription =>
-      'تتبع مهام الصيانة وتذكيرات الخدمة لممتلكاتك.';
-
-  @override
-  String get calendarModuleDescription =>
-      'عرض الصيانة والاشتراكات والمواعيد الأخرى في مكان واحد.';
-
-  @override
-  String get reportsModuleDescription =>
-      'إنشاء تقارير التأمين وقائمة المواد والملصقات.';
-
-  @override
-  String get utilitiesModuleDescription =>
-      'تسجيل قراءات العدادات وتتبع تكاليف المرافق بمرور الوقت.';
-
-  @override
-  String get expensesModuleDescription =>
-      'تتبع المعاملات والميزانيات والإنفاق عبر الحسابات.';
-
-  @override
-  String get printingModuleDescription =>
-      'إدارة طابعات ثلاثية الأبعاد وبكرات الخيوط ومهام الطباعة.';
-
-  @override
-  String get recipesModuleDescription => 'تخطيط الوجبات وتنظيم مجموعة وصفاتك.';
-
-  @override
-  String get shoppingModuleDescription =>
-      'إنشاء قوائم التسوق وتتبع زيارات المتاجر.';
 
   @override
   String get shoppingStoreAddAisleFailed =>
@@ -23990,69 +20333,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingStoresSortTooltip => 'ترتيب المتاجر';
 
   @override
-  String get subscriptionTrackerModuleDescription =>
-      'تتبع الاشتراكات المتكررة والتجديدات القادمة.';
-
-  @override
-  String get templatesModuleDescription =>
-      'إعادة استخدام قوالب العناصر لتسريع إدخال البيانات.';
-
-  @override
-  String get wardrobeModuleDescription =>
-      'تنظيم خزانة ملابسك وتخطيط الإطلالات وتتبع الارتداء.';
-
-  @override
-  String wardrobeDashboardWidgetWornToday(int count) {
-    return 'تم ارتداء $count اليوم';
-  }
-
-  @override
-  String get wardrobeDashboardWidgetLendingDue => 'إعارات مستحقة';
-
-  @override
-  String get wardrobeDashboardWidgetTopCostPerWear => 'أفضل تكلفة لكل ارتداء';
-
-  @override
-  String get wardrobeDashboardWidgetEmpty =>
-      'سجّل ارتداءً أو أعر عنصرًا لتراه هنا';
-
-  @override
-  String get dashboardUpcomingTitle => 'القادم';
-
-  @override
   String get dashboardUpcomingEmpty =>
       'لا شيء مستحق خلال الأيام السبعة القادمة';
 
   @override
-  String get dashboardUpcomingViewCalendar => 'التقويم';
-
-  @override
-  String get dashboardCustomizeTooltip => 'تخصيص لوحة التحكم';
-
-  @override
-  String get dashboardCustomizeTitle => 'تخصيص لوحة التحكم';
-
-  @override
   String get dashboardCustomizeReset => 'إعادة الضبط الافتراضي';
-
-  @override
-  String get dashboardCustomizeDone => 'تم';
-
-  @override
-  String get dashboardDiscoverTitle => 'اكتشف المزيد من الوحدات';
-
-  @override
-  String dashboardDiscoverBody(int count) {
-    return 'لديك $count وحدات إضافية يمكنك تفعيلها.';
-  }
-
-  @override
-  String get dashboardDiscoverBrowse => 'تصفح الوحدات';
-
-  @override
-  String dashboardDiscoverMoreCount(int count) {
-    return '+$count أخرى';
-  }
 
   @override
   String dashboardGreetingAfternoonWithUser(String firstName) {
@@ -24074,20 +20359,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboardStatLoading => 'جارٍ التحميل';
 
   @override
-  String get dashboardNoHomeTitle => 'لم يتم العثور على منزل';
-
-  @override
-  String get dashboardNoHomeBody =>
-      'لست عضوًا في أي منزل بعد. أنشئ منزلك الخاص، أو انضم إلى منزل بدعوة من أحد أفراد منزلك.';
-
-  @override
   String get dashboardNoHomeCreateAction => 'إنشاء منزل';
 
   @override
   String get dashboardNoHomeJoinAction => 'الانضمام برمز دعوة';
-
-  @override
-  String get dashboardNoHomeNameLabel => 'اسم المنزل';
 
   @override
   String get dashboardNoHomeNameHint => 'مثال: شقتنا';
@@ -24178,22 +20453,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashboardSignOut => 'تسجيل الخروج';
-
-  @override
-  String get dashboardCustomizeHint =>
-      'اسحب لإعادة الترتيب. أوقف الأقسام التي لا تحتاجها.';
-
-  @override
-  String dashboardCustomizeDragHandle(String section) {
-    return 'اسحب لإعادة ترتيب $section';
-  }
-
-  @override
-  String get dashboardAllHiddenTitle => 'لوحة المعلومات فارغة';
-
-  @override
-  String get dashboardAllHiddenBody =>
-      'جميع الأقسام مخفية. اختر ما تريد عرضه هنا.';
 
   @override
   String get dashboardUpcomingToday => 'اليوم';
@@ -24372,9 +20631,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesCategoriesSearchHint => 'ابحث في الفئات…';
-
-  @override
-  String get expensesClearSearch => 'مسح البحث';
 
   @override
   String get expensesCategoryFilterAll => 'الكل';
@@ -25157,9 +21413,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationsSectionToday => 'اليوم';
 
   @override
-  String get notificationsSectionYesterday => 'أمس';
-
-  @override
   String get notificationsSectionEarlier => 'أقدم';
 
   @override
@@ -25521,12 +21774,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemFormKeepEditing => 'متابعة التعديل';
-
-  @override
-  String get itemFormSectionBasics => 'المعلومات الأساسية';
-
-  @override
-  String get itemFormSectionPlacement => 'الموقع والوسوم';
 
   @override
   String get itemFormSectionIdentification => 'التعريف';
@@ -25895,9 +22142,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemDetailSectionEmpty => 'لم تتم إضافة شيء بعد';
 
   @override
-  String get itemsListImportDone => 'اكتمل الاستيراد. قائمة العناصر محدّثة.';
-
-  @override
   String get locationBulkDuplicatePrefixLabel => 'بادئة الاسم (اختياري)';
 
   @override
@@ -25961,9 +22205,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationsUiClearSearch => 'مسح البحث';
 
   @override
-  String get locationsUiRefreshPartial => 'تم الحفظ، لكن تعذر تحديث القائمة.';
-
-  @override
   String get locationsUiFormCreateTitle => 'موقع جديد';
 
   @override
@@ -25988,10 +22229,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get locationsUiFormUpdateError =>
       'تعذر على Hoomi حفظ هذا الموقع. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get locationsUiFormDetailsLoadError =>
-      'تعذر تحميل الوصف الحالي. سيؤدي الحفظ إلى استبداله بما يظهر هنا.';
 
   @override
   String get locationsUiFormCreateAction => 'إنشاء الموقع';
@@ -26033,18 +22270,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String locationsUiDeleteItemsWarning(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'سيتم حذف $count من العناصر المخزنة مباشرة في هذا الموقع نهائيًا.',
-      one: 'سيتم حذف العنصر المخزن مباشرة في هذا الموقع نهائيًا.',
-      zero: 'سيتم حذف أي عناصر مخزنة مباشرة في هذا الموقع نهائيًا.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String locationsUiDeleteChildrenNote(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -26066,9 +22291,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationsUiAddItemHere => 'إضافة عنصر هنا';
 
   @override
-  String get locationsUiSubLocations => 'المواقع الفرعية';
-
-  @override
   String locationsUiInParent(String parent) {
     return 'داخل $parent';
   }
@@ -26088,9 +22310,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get locationsUiBulkQuantityInvalid =>
       'أدخل عددًا صحيحًا يساوي 0 أو أكثر.';
-
-  @override
-  String get locationsUiBulkContinue => 'متابعة';
 
   @override
   String get locationsUiCostInvalid => 'أدخل مبلغًا صالحًا.';
@@ -26390,11 +22609,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String taxonomyPickerRemove(String label) {
-    return 'إزالة $label';
-  }
-
-  @override
   String get itemSearchSheetError =>
       'تعذّر تحميل العناصر. تحقق من الاتصال وحاول مرة أخرى.';
 
@@ -26670,9 +22884,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stFormExportError => 'تعذّر إنشاء ملف التصدير. حاول مرة أخرى.';
 
   @override
-  String get stFormMixedCurrencies => 'الإجماليات حسب العملة';
-
-  @override
   String get stFormImportMapsTo => 'يقابل';
 
   @override
@@ -26909,9 +23120,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subsCancelledThis => 'لقد ألغيت هذا';
-
-  @override
-  String get maintenanceStatusOverdue => 'متأخرة';
 
   @override
   String get maintenanceFilterAll => 'الكل';
@@ -27458,9 +23666,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get printingJobFormLockedHelper => 'لا يمكن تغييره بعد إنشاء المهمة';
-
-  @override
   String get printingPriceInvalid => 'أدخل سعرًا صالحًا';
 
   @override
@@ -27490,9 +23695,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportsExportsHeader => 'التصدير';
-
-  @override
-  String get reportsInsightsHeader => 'الرؤى';
 
   @override
   String get reportsGlassSubtitle => 'ملخصات بسيطة يمكنك مشاركتها أو طباعتها';
@@ -28256,21 +24458,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String wardrobeHomeItemCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count قطعة',
-      many: '$count قطعة',
-      few: '$count قطع',
-      two: 'قطعتان',
-      one: 'قطعة واحدة',
-      zero: 'لا توجد قطع بعد',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String wardrobeHomeUnknownCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -28387,12 +24574,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wardrobeTodayCameraError => 'تعذّر فتح الكاميرا';
-
-  @override
-  String get wardrobeDashboardWidgetOpenTooltip => 'فتح خزانة الملابس';
-
-  @override
-  String get wardrobeDashboardWidgetUnknownItem => 'قطعة بلا اسم';
 
   @override
   String get wardrobeLookOccasionAny => 'أي مناسبة';

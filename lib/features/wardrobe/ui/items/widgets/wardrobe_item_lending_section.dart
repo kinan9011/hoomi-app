@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../core/theme/hoomi_colors.dart';
+import '../../../../../core/theme/hoomi_glass.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/glass/glass.dart';
 import '../../../../../l10n/app_localizations.dart';
@@ -24,8 +25,9 @@ Future<void> showWardrobeLendOutFlow(
   Future<bool> Function(WardrobeLendOutRequest request) onLendOut,
 ) async {
   final l10n = AppLocalizations.of(context)!;
-  final request = await showDialog<WardrobeLendOutRequest>(
-    context: context,
+  final request = await showGlassSheet<WardrobeLendOutRequest>(
+    context,
+    title: l10n.wardrobeLendOutAction,
     builder: (_) => _LendOutDialog(l10n: l10n),
   );
   if (request == null || !context.mounted) return;
@@ -56,8 +58,9 @@ class WardrobeItemLendingSection extends StatelessWidget {
 
   Future<void> _openReturn(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    final result = await showDialog<(String?, String?)>(
-      context: context,
+    final result = await showGlassSheet<(String?, String?)>(
+      context,
+      title: l10n.wardrobeLendReturnAction,
       builder: (_) => _ReturnDialog(l10n: l10n),
     );
     if (result == null || !context.mounted) return;
@@ -158,6 +161,62 @@ class WardrobeItemLendingSection extends StatelessWidget {
   }
 }
 
+/// Condition choice chips ("Not set" + [kWardrobeLendingConditions]) under
+/// a small label.
+class _ConditionChips extends StatelessWidget {
+  const _ConditionChips({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String? value;
+  final ValueChanged<String?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+          child: Text(
+            label,
+            style: hText(
+              context,
+              13,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
+            ),
+          ),
+        ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final condition in <String?>[
+              null,
+              ...kWardrobeLendingConditions,
+            ])
+              HChip(
+                label: condition == null
+                    ? l10n.wardrobeFormNotSetOption
+                    : wardrobeConditionLabel(l10n, condition),
+                selected: value == condition,
+                onTap: () => onChanged(condition),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// "Lend out" sheet body (the title is drawn by the glass sheet). Pops a
+/// [WardrobeLendOutRequest]; Save needs a due-back date.
 class _LendOutDialog extends StatefulWidget {
   const _LendOutDialog({required this.l10n});
 
@@ -194,69 +253,49 @@ class _LendOutDialogState extends State<_LendOutDialog> {
   Widget build(BuildContext context) {
     final l10n = widget.l10n;
     final locale = Localizations.localeOf(context).toString();
-    return AlertDialog(
-      title: Text(l10n.wardrobeLendOutAction),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              controller: _contactController,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeLendingContactLabel,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.wardrobeLendingDueBackLabel),
-              subtitle: Text(
-                _dueBack == null
-                    ? l10n.wardrobeLendingDueBackRequired
-                    : DateFormat.yMMMd(locale).format(_dueBack!),
-              ),
-              trailing: const Icon(Icons.calendar_month_outlined),
-              onTap: _pickDueBack,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            DropdownButtonFormField<String?>(
-              initialValue: _condition,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeLendingConditionBeforeLabel,
-              ),
-              items: [
-                DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text(l10n.wardrobeFormNotSetOption),
-                ),
-                for (final condition in kWardrobeLendingConditions)
-                  DropdownMenuItem<String?>(
-                    value: condition,
-                    child: Text(wardrobeConditionLabel(l10n, condition)),
-                  ),
-              ],
-              onChanged: (value) => setState(() => _condition = value),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _notesController,
-              minLines: 1,
-              maxLines: 3,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeLendingNotesLabel,
-              ),
-            ),
-          ],
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _contactController,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeLendingContactLabel,
+          ),
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
+        const SizedBox(height: HoomiSpacing.xs),
+        HRow(
+          title: Text(l10n.wardrobeLendingDueBackLabel),
+          subtitle: Text(
+            _dueBack == null
+                ? l10n.wardrobeLendingDueBackRequired
+                : DateFormat.yMMMd(locale).format(_dueBack!),
+          ),
+          trailing: Icon(
+            Icons.calendar_month_outlined,
+            color: context.glass.inkSoft,
+          ),
+          onTap: _pickDueBack,
         ),
-        FilledButton(
+        const SizedBox(height: HoomiSpacing.sm),
+        _ConditionChips(
+          label: l10n.wardrobeLendingConditionBeforeLabel,
+          value: _condition,
+          onChanged: (value) => setState(() => _condition = value),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        TextField(
+          controller: _notesController,
+          minLines: 1,
+          maxLines: 3,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeLendingNotesLabel,
+          ),
+        ),
+        const SizedBox(height: 18),
+        HButton(
+          full: true,
+          label: l10n.save,
           onPressed: _dueBack == null
               ? null
               : () => Navigator.of(context).pop(
@@ -271,13 +310,19 @@ class _LendOutDialogState extends State<_LendOutDialog> {
                         : _notesController.text.trim(),
                   ),
                 ),
-          child: Text(l10n.save),
+        ),
+        const SizedBox(height: 10),
+        HButton.glass(
+          full: true,
+          label: l10n.cancel,
+          onPressed: () => Navigator.of(context).pop(),
         ),
       ],
     );
   }
 }
 
+/// "Return" sheet body. Pops `(conditionAfter, notes)`.
 class _ReturnDialog extends StatefulWidget {
   const _ReturnDialog({required this.l10n});
 
@@ -300,56 +345,40 @@ class _ReturnDialogState extends State<_ReturnDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = widget.l10n;
-    return AlertDialog(
-      title: Text(l10n.wardrobeLendReturnAction),
-      scrollable: true,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          DropdownButtonFormField<String?>(
-            initialValue: _condition,
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText: l10n.wardrobeLendingConditionAfterLabel,
-            ),
-            items: [
-              DropdownMenuItem<String?>(
-                value: null,
-                child: Text(l10n.wardrobeFormNotSetOption),
-              ),
-              for (final condition in kWardrobeLendingConditions)
-                DropdownMenuItem<String?>(
-                  value: condition,
-                  child: Text(wardrobeConditionLabel(l10n, condition)),
-                ),
-            ],
-            onChanged: (value) => setState(() => _condition = value),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          TextField(
-            controller: _notesController,
-            minLines: 1,
-            maxLines: 3,
-            decoration: InputDecoration(
-              labelText: l10n.wardrobeLendingNotesLabel,
-            ),
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _ConditionChips(
+          label: l10n.wardrobeLendingConditionAfterLabel,
+          value: _condition,
+          onChanged: (value) => setState(() => _condition = value),
         ),
-        FilledButton(
+        const SizedBox(height: HoomiSpacing.md),
+        TextField(
+          controller: _notesController,
+          minLines: 1,
+          maxLines: 3,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeLendingNotesLabel,
+          ),
+        ),
+        const SizedBox(height: 18),
+        HButton(
+          full: true,
+          label: l10n.save,
           onPressed: () => Navigator.of(context).pop((
             _condition,
             _notesController.text.trim().isEmpty
                 ? null
                 : _notesController.text.trim(),
           )),
-          child: Text(l10n.save),
+        ),
+        const SizedBox(height: 10),
+        HButton.glass(
+          full: true,
+          label: l10n.cancel,
+          onPressed: () => Navigator.of(context).pop(),
         ),
       ],
     );

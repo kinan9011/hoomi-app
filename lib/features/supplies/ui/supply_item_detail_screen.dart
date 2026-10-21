@@ -499,17 +499,12 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     BuildContext context,
     SupplyItemOut item,
   ) {
-    return showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      constraints: const BoxConstraints(maxWidth: 600),
+    return AddToShoppingListSheet.show(
+      context,
+      name: item.name,
+      unit: item.unit.toJson(),
+      suppliesItemId: item.id,
       useRootNavigator: true,
-      useSafeArea: true,
-      builder: (_) => AddToShoppingListSheet(
-        name: item.name,
-        unit: item.unit.toJson(),
-        suppliesItemId: item.id,
-      ),
     );
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../data/printing_manufacturers_controller.dart';
 import '../../models/printing_models.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -133,9 +134,6 @@ class _PrintingManufacturerFormDialogState
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusXl)),
-      ),
       title: Text(
         _isEditing
             ? l10n.printingManufacturersDialogEditTitle
@@ -204,24 +202,17 @@ class _PrintingManufacturerFormDialogState
         ),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.printingManufacturersDialogDismiss,
           onPressed: _submitting ? null : () => Navigator.of(context).pop(),
-          child: Text(l10n.printingManufacturersDialogDismiss),
         ),
-        FilledButton(
+        HButton(
           key: const ValueKey('manufacturerSubmitBtn'),
+          label: _isEditing
+              ? l10n.printingManufacturersDialogSave
+              : l10n.printingManufacturersDialogCreate,
+          loading: _submitting,
           onPressed: _submitting ? null : _submit,
-          child: _submitting
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(
-                  _isEditing
-                      ? l10n.printingManufacturersDialogSave
-                      : l10n.printingManufacturersDialogCreate,
-                ),
         ),
       ],
     );

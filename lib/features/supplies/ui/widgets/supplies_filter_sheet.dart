@@ -92,7 +92,6 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
                       child: Text(
                         l10n.pantrySuppliesFilterTitle,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontFamily: 'Roboto',
                           fontSize: 20,
                           fontWeight: FontWeight.w500,
                         ),

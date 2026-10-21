@@ -1,5 +1,7 @@
 # Hoomi — App & Design Handoff for UI/UX Designers
 
+> **Superseded by the redesign: see `docs/superpowers/plans/2026-10-19-hoomi-redesign/`.** This document describes the app as it was before the glass redesign (generated 2026-10-19) and is kept as historical input. The current design is in `docs/design/` and the plans above.
+
 > Purpose: give a designer everything needed to understand **what Hoomi is, what every screen contains, how it looks today, and where the design is weak**, so they can propose a better design without reading code.
 > Source of truth: the Flutter codebase (`lib/`), generated 2026-10-19. Where a statement is a judgment rather than a fact, it is labelled **Observation**.
 

@@ -308,4 +308,198 @@ void main() {
       expect(pill.right, lessThan(back.left - 100));
     }
   });
+
+  group('shell actions opt-out', () {
+    testWidgets('desktop close bar leaves out search, bell and Add', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        (context) => shellTopBar(
+          context,
+          title: 'New item',
+          leading: TopBarLeading.close,
+        ),
+        width: 1440,
+      );
+      expect(find.byType(ShellSearchPill), findsNothing);
+      expect(find.byTooltip('Notifications'), findsNothing);
+      expect(find.text('Add'), findsNothing);
+      expect(find.text('Cancel'), findsOneWidget);
+    });
+
+    testWidgets('phone close bar leaves out the search button', (tester) async {
+      await _pump(
+        tester,
+        (_) => const GlassTopBar(
+          leading: TopBarLeading.close,
+          title: Text('New item'),
+        ),
+      );
+      expect(find.byTooltip('Search'), findsNothing);
+      expect(find.byTooltip('Close'), findsOneWidget);
+    });
+
+    testWidgets('showShellActions overrides the leading default', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        (_) => GlassTopBar(
+          leading: TopBarLeading.back,
+          showShellActions: false,
+          actions: [
+            HIconButton(icon: Icons.edit, label: 'Edit', onPressed: () {}),
+          ],
+        ),
+        width: 1440,
+      );
+      expect(find.byType(ShellSearchPill), findsNothing);
+      expect(find.byTooltip('Notifications'), findsNothing);
+      expect(find.byTooltip('Edit'), findsOneWidget);
+
+      await _pump(
+        tester,
+        (_) => const GlassTopBar(
+          leading: TopBarLeading.close,
+          showShellActions: true,
+        ),
+        width: 1440,
+      );
+      expect(find.byType(ShellSearchPill), findsOneWidget);
+    });
+
+    testWidgets('desktop layout starts at the expanded breakpoint (900)', (
+      tester,
+    ) async {
+      await _pump(tester, (_) => const GlassTopBar(), width: 899);
+      expect(find.byType(ShellSearchPill), findsNothing);
+      await _pump(tester, (_) => const GlassTopBar(), width: 900);
+      expect(find.byType(ShellSearchPill), findsOneWidget);
+    });
+  });
+
+  group('GlassFormTopBar', () {
+    testWidgets('phone: close, centred title, accent check Save', (
+      tester,
+    ) async {
+      var saved = 0;
+      await _pump(
+        tester,
+        (_) => GlassFormTopBar(
+          title: 'New item',
+          showSave: true,
+          onSave: () => saved++,
+        ),
+      );
+      final title = tester.getCenter(find.text('New item'));
+      final bar = tester.getRect(find.byType(GlassFormTopBar));
+      expect((title.dx - bar.center.dx).abs(), lessThan(1));
+      expect(find.byTooltip('Search'), findsNothing);
+      await tester.tap(find.byTooltip('Save'));
+      expect(saved, 1);
+    });
+
+    testWidgets('desktop: small Save pill, no shell actions', (tester) async {
+      var saved = 0;
+      await _pump(
+        tester,
+        (_) => GlassFormTopBar(
+          title: 'New item',
+          showSave: true,
+          saveLabel: 'Save item',
+          onSave: () => saved++,
+        ),
+        width: 1440,
+      );
+      expect(find.byType(ShellSearchPill), findsNothing);
+      expect(find.byTooltip('Notifications'), findsNothing);
+      final save = find.widgetWithText(HButton, 'Save item');
+      expect(save, findsOneWidget);
+      expect(tester.getSize(save).height, greaterThanOrEqualTo(44));
+      // Title start-aligned after Close.
+      expect(
+        tester.getTopLeft(find.text('New item')).dx,
+        lessThan(tester.getTopLeft(save).dx),
+      );
+      await tester.tap(save);
+      expect(saved, 1);
+    });
+
+    testWidgets('no Save without showSave; null onSave disables it', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        (_) => const GlassFormTopBar(title: 'Loading'),
+        width: 1440,
+      );
+      expect(find.text('Save'), findsNothing);
+
+      await _pump(
+        tester,
+        (_) => const GlassFormTopBar(title: 'Saving', showSave: true),
+        width: 1440,
+      );
+      final button = tester.widget<HButton>(
+        find.widgetWithText(HButton, 'Save'),
+      );
+      expect(button.onPressed, isNull);
+    });
+
+    testWidgets('close pops by default; onClose, closeEnabled, closeLabel', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        (_) => const GlassFormTopBar(title: 'Form'),
+        pushed: true,
+      );
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      expect(find.text('child page'), findsNothing);
+
+      var closed = 0;
+      await _pump(
+        tester,
+        (_) => GlassFormTopBar(
+          title: 'Form',
+          closeLabel: 'Cancel recipe',
+          onClose: () => closed++,
+        ),
+      );
+      await tester.tap(find.byTooltip('Cancel recipe'));
+      expect(closed, 1);
+
+      await _pump(
+        tester,
+        (_) => GlassFormTopBar(
+          title: 'Form',
+          closeEnabled: false,
+          onClose: () => closed++,
+        ),
+      );
+      await tester.tap(find.byTooltip('Close'), warnIfMissed: false);
+      expect(closed, 1);
+    });
+
+    testWidgets('action replaces the Save slot', (tester) async {
+      await _pump(
+        tester,
+        (_) => GlassFormTopBar(
+          title: 'Supply',
+          showSave: true,
+          action: HIconButton(
+            icon: Icons.check_rounded,
+            label: 'Save supply',
+            accent: true,
+            onPressed: () {},
+          ),
+        ),
+        width: 1440,
+      );
+      expect(find.byTooltip('Save supply'), findsOneWidget);
+      expect(find.widgetWithText(HButton, 'Save'), findsNothing);
+    });
+  });
 }

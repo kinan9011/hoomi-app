@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../env.dart';
+
 /// Custom ThemeExtension for Hoomi brand v2 color tokens.
 ///
 /// Access via: `Theme.of(context).extension<HoomiColors>()!`
@@ -72,6 +74,33 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
     return blackContrast > whiteContrast ? Colors.black : Colors.white;
   }
 
+  /// WCAG 2.x contrast ratio of two opaque colours (1–21).
+  static double contrast(Color a, Color b) {
+    final la = a.computeLuminance();
+    final lb = b.computeLuminance();
+    return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+  }
+
+  /// Light-mode accent fill and the ink drawn on it (`makeT`: accent
+  /// `oklch(0.56 0.18 h)`, ink white).
+  ///
+  // ponytail: prototype deviation for hues ≈108–245 (yellow-green, green,
+  // teal, cyan, sky): white on oklch(0.56 0.18 h) drops to 3.8–4.49:1 there,
+  // so the ink switches to a dark ink oklch(0.15 0.03 h), and at the band
+  // edges (≈108–140 / 240–245) the accent lightens in 0.005 L steps (max
+  // +0.01 L) until that ink reaches 4.5:1. Every other hue keeps the
+  // prototype pair. Guarded by test/core/theme/contrast_test.dart.
+  static ({Color accent, Color ink}) lightAccent(double h) {
+    const white = Color(0xFFFFFFFF);
+    var accent = oklch(0.56, 0.18, h);
+    if (contrast(white, accent) >= 4.5) return (accent: accent, ink: white);
+    final ink = oklch(0.15, 0.03, h);
+    for (var l = 0.565; contrast(ink, accent) < 4.5 && l <= 0.7; l += 0.005) {
+      accent = oklch(l, 0.18, h);
+    }
+    return (accent: accent, ink: ink);
+  }
+
   /// Converts an OKLCH color to a Flutter [Color].
   ///
   /// Algorithm: OKLCH → OKLab → linear sRGB → gamma-compressed sRGB.
@@ -115,8 +144,14 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
   static Color oklch(double l, double c, double h, [double alpha = 1]) =>
       oklchToColor(l, c, h).withValues(alpha: alpha);
 
+  /// OKLab chroma under which [hueOf] treats a colour as grey.
+  static const double greyChroma = 0.005;
+
   /// OKLCH hue of [color] in degrees, 0–360 (sRGB → OKLab → atan2).
-  /// Greys have no hue and return 0.
+  ///
+  /// Greys and near-greys (OKLab chroma below [greyChroma]) have no
+  /// meaningful hue — rounding noise would pick an arbitrary one — so they
+  /// return [Env.defaultAccentHue].
   static double hueOf(Color color) {
     double linear(double v) => v <= 0.04045
         ? v / 12.92
@@ -130,7 +165,9 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
     final s = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
     final labA = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
     final labB = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
-    if (labA.abs() < 1e-6 && labB.abs() < 1e-6) return 0;
+    if (math.sqrt(labA * labA + labB * labB) < greyChroma) {
+      return Env.defaultAccentHue;
+    }
     return (math.atan2(labB, labA) * 180 / math.pi + 360) % 360;
   }
 
@@ -147,6 +184,7 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
     final hair = d ? oklch(1, 0, 0, 0.12) : oklch(0.3, 0.03, h, 0.12);
     Color toneFg(double hue, double c) =>
         d ? oklch(0.82, c, hue) : oklch(0.47, c, hue);
+    final light = lightAccent(h);
     return HoomiColors(
       bg: bg,
       bgRaised: solidCard,
@@ -157,9 +195,9 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
       inkMuted: d ? oklch(0.72, 0.015, h) : oklch(0.48, 0.02, h),
       hairline: hair,
       hairlineSoft: hair.withValues(alpha: hair.a / 2),
-      accent: d ? oklch(0.76, 0.15, h) : oklch(0.56, 0.18, h),
+      accent: d ? oklch(0.76, 0.15, h) : light.accent,
       accentSoft: d ? oklch(0.4, 0.1, h, 0.6) : oklch(0.91, 0.06, h, 0.9),
-      accentInk: d ? oklch(0.2, 0.04, h) : const Color(0xFFFFFFFF),
+      accentInk: d ? oklch(0.2, 0.04, h) : light.ink,
       accentDeep: oklch(d ? 0.6 : 0.46, 0.18, h),
       success: toneFg(150, 0.14),
       warning: toneFg(70, 0.13),

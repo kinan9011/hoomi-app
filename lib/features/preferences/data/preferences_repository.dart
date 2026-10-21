@@ -41,12 +41,16 @@ class PreferencesRepository {
   };
 
   /// Backend PATCH is partial: omitted fields keep their saved value. Drop
-  /// unset fields so a blank locale/currency doesn't 422 (`unknown_locale`)
-  /// and an untouched empty layout doesn't wipe the saved dashboard layout.
+  /// unset fields so a blank locale/currency doesn't 422 (`unknown_locale`),
+  /// an empty module list doesn't wipe an account's saved modules (the app
+  /// always sends at least the core modules, so empty means "unset": the
+  /// onboarding flush uses it to keep an existing account's modules) and an
+  /// untouched empty layout doesn't wipe the saved dashboard layout.
   static Map<String, dynamic> patchBody(UserPreferences prefs) => {
     if (prefs.locale.isNotEmpty) 'locale': prefs.locale,
     if (prefs.currency.isNotEmpty) 'currency': prefs.currency,
-    'enabled_modules': prefs.enabledModules,
+    if (prefs.enabledModules.isNotEmpty)
+      'enabled_modules': prefs.enabledModules,
     if (prefs.dashboardLayout.isNotEmpty)
       'dashboard_layout': prefs.dashboardLayout,
   };

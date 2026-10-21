@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart' show HButton;
 import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/widgets/hoomi_color_picker_field.dart';
@@ -144,7 +145,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Submit without filling anything — should NOT call createFilament.
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.tap(find.widgetWithText(HButton, 'Create Material'));
       await tester.pumpAndSettle();
 
       expect(filaments.lastCreate, isNull);
@@ -198,10 +199,10 @@ void main() {
 
         // Submit.
         await tester.ensureVisible(
-          find.widgetWithText(FilledButton, 'Create Material'),
+          find.widgetWithText(HButton, 'Create Material'),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+        await tester.tap(find.widgetWithText(HButton, 'Create Material'));
         await tester.pumpAndSettle();
 
         expect(filaments.lastCreate, isNotNull);
@@ -306,9 +307,9 @@ void main() {
         await tester.pumpAndSettle();
 
         await tester.ensureVisible(
-          find.widgetWithText(FilledButton, 'Create Material'),
+          find.widgetWithText(HButton, 'Create Material'),
         );
-        await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+        await tester.tap(find.widgetWithText(HButton, 'Create Material'));
         await tester.pumpAndSettle();
 
         expect(find.text('Max 255 characters'), findsOneWidget);
@@ -346,9 +347,9 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.ensureVisible(
-        find.widgetWithText(FilledButton, 'Create Material'),
+        find.widgetWithText(HButton, 'Create Material'),
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.tap(find.widgetWithText(HButton, 'Create Material'));
       await tester.pumpAndSettle();
 
       expect(filaments.lastCreate, isNotNull);
@@ -377,9 +378,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       await tester.ensureVisible(
-        find.widgetWithText(FilledButton, 'Create Material'),
+        find.widgetWithText(HButton, 'Create Material'),
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.tap(find.widgetWithText(HButton, 'Create Material'));
       await tester.pumpAndSettle();
 
       expect(
@@ -465,9 +466,9 @@ void main() {
         '2,85',
       );
       await tester.ensureVisible(
-        find.widgetWithText(FilledButton, 'Create Material'),
+        find.widgetWithText(HButton, 'Create Material'),
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.tap(find.widgetWithText(HButton, 'Create Material'));
       await tester.pumpAndSettle();
 
       expect(filaments.lastCreate, isNotNull);
@@ -502,9 +503,9 @@ void main() {
         '200',
       );
       await tester.ensureVisible(
-        find.widgetWithText(FilledButton, 'Create Material'),
+        find.widgetWithText(HButton, 'Create Material'),
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.tap(find.widgetWithText(HButton, 'Create Material'));
       await tester.pumpAndSettle();
 
       expect(filaments.lastCreate, isNull);
@@ -528,9 +529,9 @@ void main() {
         'Grey Standard',
       );
       await tester.ensureVisible(
-        find.widgetWithText(FilledButton, 'Create Material'),
+        find.widgetWithText(HButton, 'Create Material'),
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.tap(find.widgetWithText(HButton, 'Create Material'));
       await tester.pumpAndSettle();
 
       final req = filaments.lastCreate;
@@ -561,9 +562,9 @@ void main() {
         await tester.pumpAndSettle();
 
         await tester.ensureVisible(
-          find.widgetWithText(FilledButton, 'Save Material'),
+          find.widgetWithText(HButton, 'Save Material'),
         );
-        await tester.tap(find.widgetWithText(FilledButton, 'Save Material'));
+        await tester.tap(find.widgetWithText(HButton, 'Save Material'));
         await tester.pumpAndSettle();
 
         final req = filaments.lastUpdate;

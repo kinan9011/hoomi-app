@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'utilities_list_enums.dart';
 
+/// Visible table columns, shown inside a [showGlassSheet] frame (title +
+/// close come from the frame). At least one column stays selected.
 class UtilitiesColumnsSheet extends StatefulWidget {
   const UtilitiesColumnsSheet({
     super.key,
@@ -41,77 +44,50 @@ class _UtilitiesColumnsSheetState extends State<UtilitiesColumnsSheet> {
     }
   }
 
+  void _toggle(UtilitiesTableColumn col) {
+    setState(() {
+      if (!_selectedColumns.contains(col)) {
+        _selectedColumns.add(col);
+      } else if (_selectedColumns.length > 1) {
+        // Prevent unselecting all columns.
+        _selectedColumns.remove(col);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
-    return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                HoomiSpacing.md,
-                HoomiSpacing.md,
-                0,
+            for (final col in UtilitiesTableColumn.values)
+              HChip(
+                label: _getColumnName(col, l10n),
+                icon: _selectedColumns.contains(col)
+                    ? Icons.check_rounded
+                    : null,
+                selected: _selectedColumns.contains(col),
+                onTap: () => _toggle(col),
               ),
-              child: Row(
-                children: [
-                  Text(
-                    l10n.columns,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
-              ),
-            ),
-            const Divider(),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                children: UtilitiesTableColumn.values.map((col) {
-                  return CheckboxListTile(
-                    title: Text(_getColumnName(col, l10n)),
-                    value: _selectedColumns.contains(col),
-                    onChanged: (selected) {
-                      setState(() {
-                        if (selected == true) {
-                          _selectedColumns.add(col);
-                        } else {
-                          // Prevent unselecting all columns
-                          if (_selectedColumns.length > 1) {
-                            _selectedColumns.remove(col);
-                          }
-                        }
-                      });
-                    },
-                  );
-                }).toList(),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: FilledButton(
-                onPressed: () {
-                  widget.onApply(_selectedColumns);
-                  Navigator.of(context).pop();
-                },
-                child: Text(l10n.utilitiesStatsCustomApply),
-              ),
-            ),
           ],
         ),
-      ),
+        const SizedBox(height: 18),
+        HButton(
+          full: true,
+          icon: Icons.check_rounded,
+          label: l10n.utilitiesStatsCustomApply,
+          onPressed: () {
+            widget.onApply(_selectedColumns);
+            Navigator.of(context).pop();
+          },
+        ),
+      ],
     );
   }
 }

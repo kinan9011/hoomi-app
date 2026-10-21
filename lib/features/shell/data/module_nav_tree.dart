@@ -39,9 +39,10 @@ class ModuleNavNode {
 /// One node per module in [usable] (and, when [permissions] is non-null,
 /// whose [HoomiModule.requiredPermission] is in it), in [HoomiModule] order.
 /// Children are the manifest `show_in_drawer` routes under the module's root
-/// route, in manifest order (D3). A drawer root that is no module's own root
-/// (`/pantry`, the food dashboard) becomes an "Overview" child of the first
-/// module beneath it, so it stays reachable. The scanner has no row.
+/// route, in manifest order (D3). A drawer root that is no listed module's
+/// own root (`/pantry`, the Pantry screen, when food is off) becomes an
+/// "Overview" child of the first module beneath it, so it stays reachable.
+/// The scanner has no row.
 List<ModuleNavNode> moduleNavTree({
   required Set<String> usable,
   required Set<String>? permissions,
@@ -50,6 +51,12 @@ List<ModuleNavNode> moduleNavTree({
   final byId = {for (final e in entries) e.id: e};
   final byPath = {for (final r in routeManifest) r.path: r};
   final moduleRoots = {for (final m in HoomiModule.values) m.rootRoute};
+  // Roots with their own row; another root (food's `/pantry` with food off)
+  // is offered as an Overview instead.
+  final listedRoots = {
+    for (final m in HoomiModule.values)
+      if (usable.contains(m.id)) m.rootRoute,
+  };
   final claimed = <String>{};
 
   ModuleNavChild child(RouteSpec spec, {bool overview = false}) =>
@@ -83,7 +90,7 @@ List<ModuleNavNode> moduleNavTree({
             }
             return [
               if (root.id != spec.id &&
-                  !moduleRoots.contains(root.path) &&
+                  !listedRoots.contains(root.path) &&
                   claimed.add(root.id))
                 child(root, overview: true),
               for (final e in entries)

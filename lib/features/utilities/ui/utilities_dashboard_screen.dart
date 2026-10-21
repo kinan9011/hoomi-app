@@ -114,9 +114,10 @@ class _UtilitiesDashboardScreenState
   }
 
   void _showColumnsSheet() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
+    final l10n = AppLocalizations.of(context)!;
+    showGlassSheet<void>(
+      context,
+      title: l10n.columns,
       builder: (context) => UtilitiesColumnsSheet(
         initialColumns: _visibleColumns,
         onApply: (newCols) async {
@@ -578,13 +579,12 @@ class _UtilitiesDashboardScreenState
   }
 
   Future<void> _showSortSheet() async {
-    final picked =
-        await showModalBottomSheet<({UtilitiesSortKey key, bool asc})>(
-          context: context,
-          isScrollControlled: true,
-          builder: (_) =>
-              UtilitiesSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
-        );
+    final picked = await showGlassSheet<({UtilitiesSortKey key, bool asc})>(
+      context,
+      title: AppLocalizations.of(context)!.utilitiesSortBy,
+      builder: (_) =>
+          UtilitiesSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
+    );
     if (picked != null) {
       setState(() {
         _sortKey = picked.key;

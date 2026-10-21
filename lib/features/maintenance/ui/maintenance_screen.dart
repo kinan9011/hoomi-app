@@ -98,12 +98,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
       builder: (_) => const _ItemPickerDialog(),
     );
     if (itemId == null || !mounted) return;
-    await showModalBottomSheet<void>(
-      context: navigator.context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => MaintenanceFormSheet(itemId: itemId),
-    );
+    await showMaintenanceFormSheet(navigator.context, itemId: itemId);
     if (mounted) ref.read(maintenanceControllerProvider.notifier).load();
   }
 

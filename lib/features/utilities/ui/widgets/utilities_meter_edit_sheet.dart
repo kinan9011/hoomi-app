@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/utilities_meter_form_controller.dart';
 import '../../models/utilities_models.dart';
@@ -216,197 +218,151 @@ class _UtilitiesMeterEditSheetState
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Padding(
-      padding: EdgeInsets.only(
-        left: HoomiSpacing.lg,
-        right: HoomiSpacing.lg,
-        top: HoomiSpacing.lg,
-        bottom: MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.lg,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.utilitiesEditMeterLabel,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
+    final g = context.glass;
+    final tint = _selectedColor ?? meterTypeDefaultColor(colors, _type);
+    // Shown in a [showGlassSheet] frame: the title, close and scrolling come
+    // from the frame. The labelled fields stay themed text fields (HField has
+    // no visible label).
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _nameController,
+          enabled: !_submitting,
+          maxLength: 255,
+          textInputAction: TextInputAction.next,
+          decoration: InputDecoration(
+            labelText: l10n.utilitiesMeterNameLabel,
+            isDense: true,
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        DropdownButtonFormField<MeterType>(
+          initialValue: _type,
+          decoration: InputDecoration(
+            labelText: l10n.utilitiesTypeLabel,
+            isDense: true,
+          ),
+          items: MeterType.values
+              .map(
+                (type) => DropdownMenuItem(
+                  value: type,
+                  child: Text(meterTypeLabel(l10n, type)),
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextField(
-                  controller: _nameController,
-                  enabled: !_submitting,
-                  maxLength: 255,
-                  decoration: InputDecoration(
-                    labelText: l10n.utilitiesMeterNameLabel,
-                    isDense: true,
-                  ),
+              )
+              .toList(),
+          onChanged: _submitting
+              ? null
+              : (type) {
+                  if (type == null) return;
+                  setState(() => _type = type);
+                },
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        TextField(
+          controller: _unitController,
+          enabled: !_submitting,
+          textInputAction: TextInputAction.next,
+          decoration: InputDecoration(
+            labelText: l10n.utilitiesMeterUnitLabel,
+            isDense: true,
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        TextField(
+          controller: _meterNumberController,
+          enabled: !_submitting,
+          maxLength: 64,
+          textInputAction: TextInputAction.next,
+          decoration: InputDecoration(
+            labelText: l10n.utilitiesMeterNumberLabel,
+            isDense: true,
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        // Custom icon & colour.
+        GlassCard(
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 6, 12),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: tint.withValues(alpha: 0.2),
                 ),
-                const SizedBox(height: HoomiSpacing.sm),
-                DropdownButtonFormField<MeterType>(
-                  initialValue: _type,
-                  decoration: InputDecoration(
-                    labelText: l10n.utilitiesTypeLabel,
-                    isDense: true,
-                  ),
-                  items: MeterType.values
-                      .map(
-                        (type) => DropdownMenuItem(
-                          value: type,
-                          child: Text(meterTypeLabel(l10n, type)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: _submitting
-                      ? null
-                      : (type) {
-                          if (type == null) return;
-                          setState(() => _type = type);
-                        },
+                child: buildMeterIconWidget(
+                  _selectedIconKey,
+                  size: 24,
+                  color: tint,
                 ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextField(
-                  controller: _unitController,
-                  enabled: !_submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.utilitiesMeterUnitLabel,
-                    isDense: true,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextField(
-                  controller: _meterNumberController,
-                  enabled: !_submitting,
-                  maxLength: 64,
-                  decoration: InputDecoration(
-                    labelText: l10n.utilitiesMeterNumberLabel,
-                    isDense: true,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-
-                // Custom Icon & Color Picker Row
-                Card(
-                  color: colors.surfaceAlt,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                    side: BorderSide(color: colors.hairline),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color:
-                                (_selectedColor ??
-                                        meterTypeDefaultColor(colors, _type))
-                                    .withValues(alpha: 0.2),
-                          ),
-                          child: buildMeterIconWidget(
-                            _selectedIconKey,
-                            size: 24,
-                            color:
-                                _selectedColor ??
-                                meterTypeDefaultColor(colors, _type),
-                          ),
-                        ),
-                        const SizedBox(width: HoomiSpacing.md),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.utilitiesIconOverrideLabel,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  color: colors.ink,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                l10n.utilitiesMeterIconHelp,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: colors.inkSoft,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        IconButton(
-                          icon: Icon(
-                            Icons.palette_outlined,
-                            color: colors.accent,
-                          ),
-                          onPressed: _pickColor,
-                          tooltip: l10n.utilitiesMeterSelectColor,
-                        ),
-                        IconButton(
-                          icon: Icon(
-                            Icons.emoji_emotions_outlined,
-                            color: colors.accent,
-                          ),
-                          onPressed: _showIconPicker,
-                          tooltip: l10n.utilitiesMeterSelectIcon,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: HoomiSpacing.sm),
-                TextField(
-                  controller: _notesController,
-                  enabled: !_submitting,
-                  maxLength: 500,
-                  maxLines: 2,
-                  decoration: InputDecoration(
-                    labelText: l10n.utilitiesMeterNotesLabel,
-                    isDense: true,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                Row(
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: _submitting
-                            ? null
-                            : () => Navigator.pop(context),
-                        child: Text(l10n.utilitiesInlineCancelAction),
-                      ),
+                    Text(
+                      l10n.utilitiesIconOverrideLabel,
+                      style: hText(context, 15, weight: FontWeight.w700),
                     ),
-                    const SizedBox(width: HoomiSpacing.md),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: _submitting ? null : () => _submit(l10n),
-                        child: Text(
-                          _submitting
-                              ? l10n.utilitiesContractSaving
-                              : l10n.utilitiesSaveChanges,
-                        ),
-                      ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.utilitiesMeterIconHelp,
+                      style: hText(context, 12.5, color: g.inkSoft),
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+              HIconButton(
+                icon: Icons.palette_outlined,
+                label: l10n.utilitiesMeterSelectColor,
+                onPressed: _submitting ? null : _pickColor,
+              ),
+              HIconButton(
+                icon: Icons.emoji_emotions_outlined,
+                label: l10n.utilitiesMeterSelectIcon,
+                onPressed: _submitting ? null : _showIconPicker,
+              ),
+            ],
           ),
         ),
-      ),
+        const SizedBox(height: HoomiSpacing.sm),
+        TextField(
+          controller: _notesController,
+          enabled: !_submitting,
+          maxLength: 500,
+          maxLines: 2,
+          decoration: InputDecoration(
+            labelText: l10n.utilitiesMeterNotesLabel,
+            isDense: true,
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        Row(
+          children: [
+            Expanded(
+              child: HButton.glass(
+                full: true,
+                label: l10n.utilitiesInlineCancelAction,
+                onPressed: _submitting ? null : () => Navigator.pop(context),
+              ),
+            ),
+            const SizedBox(width: HoomiSpacing.sm),
+            Expanded(
+              child: HButton(
+                full: true,
+                label: l10n.utilitiesSaveChanges,
+                loading: _submitting,
+                onPressed: _submitting ? null : () => _submit(l10n),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

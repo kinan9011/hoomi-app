@@ -16,6 +16,7 @@ import '../data/account_form_controller.dart';
 import '../data/account_list_controller.dart';
 import '../models/expenses_models.dart';
 import '../models/expenses_money.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import 'expenses_account_list_screen.dart'
     show
         KeyboardDismissOnDrag,
@@ -249,7 +250,7 @@ class _ExpensesAccountFormScreenState
         child: GlassScreen(
           bottomBar: false,
           top: widget.showAppBar
-              ? _WalletFormTopBar(
+              ? GlassFormTopBar(
                   title: title,
                   action: HButton(
                     small: true,
@@ -497,61 +498,6 @@ class _ExpensesAccountFormScreenState
 Widget _labelled(String label, Widget field) => MergeSemantics(
   child: Semantics(label: label, child: field),
 );
-
-/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
-/// centred title, small primary Save.
-class _WalletFormTopBar extends StatelessWidget implements PreferredSizeWidget {
-  const _WalletFormTopBar({required this.title, required this.action});
-
-  final String title;
-  final Widget action;
-
-  @override
-  Size get preferredSize => const Size.fromHeight(64);
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final mq = MediaQuery.of(context);
-    final desk = mq.size.width >= 900;
-    return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        desk ? 32 : 16,
-        mq.padding.top + (desk ? 22 : 10),
-        desk ? 32 : 16,
-        desk ? 14 : 10,
-      ),
-      child: Row(
-        children: [
-          HIconButton(
-            icon: Icons.close_rounded,
-            label: l10n.commonClose,
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: desk ? TextAlign.start : TextAlign.center,
-                style: hText(
-                  context,
-                  desk ? 22 : 16,
-                  weight: desk ? FontWeight.w800 : FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          action,
-        ],
-      ),
-    );
-  }
-}
 
 /// Question-style label (`ItemNew` `lbl`, `hoomi-screens1.jsx:132`).
 class _Question extends StatelessWidget {

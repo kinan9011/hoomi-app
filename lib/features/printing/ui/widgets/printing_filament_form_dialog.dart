@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../data/printing_filaments_controller.dart';
 import '../../data/printing_manufacturers_controller.dart';
@@ -387,9 +388,6 @@ class _PrintingFilamentFormDialogState
     ];
 
     return AlertDialog(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusXl)),
-      ),
       title: Text(
         _isEditing
             ? l10n.printingFilamentFormTitleEdit
@@ -706,23 +704,16 @@ class _PrintingFilamentFormDialogState
         ),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.printingFilamentFormCancel,
           onPressed: _submitting ? null : () => Navigator.of(context).pop(),
-          child: Text(l10n.printingFilamentFormCancel),
         ),
-        FilledButton(
+        HButton(
+          label: _isEditing
+              ? l10n.printingFilamentFormCtaEdit
+              : l10n.printingFilamentFormCtaCreate,
+          loading: _submitting,
           onPressed: _submitting ? null : _doSubmit,
-          child: _submitting
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(
-                  _isEditing
-                      ? l10n.printingFilamentFormCtaEdit
-                      : l10n.printingFilamentFormCtaCreate,
-                ),
         ),
       ],
     );

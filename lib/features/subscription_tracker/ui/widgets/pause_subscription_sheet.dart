@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_tracker_detail_controller.dart';
@@ -80,6 +81,12 @@ class _PauseSubscriptionSheetState
       );
   }
 
+  void _setPauseUntil(bool v) => setState(() {
+    _hasPauseUntil = v;
+    _dateError = null;
+    if (!v) _pauseUntilDate = null;
+  });
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -89,23 +96,16 @@ class _PauseSubscriptionSheetState
         ? l10n.subTrackerSelectEndDate
         : formatSubscriptionDate(context, _pauseUntilDate!);
 
-    final dismiss = OutlinedButton(
-      style: OutlinedButton.styleFrom(minimumSize: const Size(64, 48)),
+    final dismiss = HButton.glass(
+      full: true,
+      label: l10n.subTrackerDismiss,
       onPressed: _isLoading ? null : () => Navigator.pop(context),
-      child: Text(l10n.subTrackerDismiss, textAlign: TextAlign.center),
     );
-    final confirm = FilledButton(
-      style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
+    final confirm = HButton(
+      full: true,
+      label: l10n.subTrackerPauseCta,
+      loading: _isLoading,
       onPressed: _isLoading ? null : _submit,
-      child: _isLoading
-          ? SizedBox.square(
-              dimension: 18,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.38),
-              ),
-            )
-          : Text(l10n.subTrackerPauseCta, textAlign: TextAlign.center),
     );
 
     // The actions stay pinned under the scrolling content, so at 200% text
@@ -155,17 +155,21 @@ class _PauseSubscriptionSheetState
                       ),
                     ),
                     const SizedBox(height: HoomiSpacing.md),
-                    SwitchListTile(
-                      title: Text(l10n.subTrackerPauseUntilToggle),
-                      value: _hasPauseUntil,
-                      onChanged: _isLoading
-                          ? null
-                          : (v) => setState(() {
-                              _hasPauseUntil = v;
-                              _dateError = null;
-                              if (!v) _pauseUntilDate = null;
-                            }),
-                      contentPadding: EdgeInsets.zero,
+                    MergeSemantics(
+                      child: HRow(
+                        title: ExcludeSemantics(
+                          child: Text(l10n.subTrackerPauseUntilToggle),
+                        ),
+                        onTap: _isLoading
+                            ? null
+                            : () => _setPauseUntil(!_hasPauseUntil),
+                        trailing: HToggle(
+                          value: _hasPauseUntil,
+                          semanticLabel: l10n.subTrackerPauseUntilToggle,
+                          enabled: !_isLoading,
+                          onChanged: _setPauseUntil,
+                        ),
+                      ),
                     ),
                     if (_hasPauseUntil)
                       Semantics(

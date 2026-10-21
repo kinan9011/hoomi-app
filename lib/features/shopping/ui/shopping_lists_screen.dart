@@ -134,16 +134,11 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen> {
 
   /// Picks the target list in the shared sheet: never a silent write.
   void _addToList(String name, {PantryUnit? unit, String? foodItemId}) {
-    showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (_) => AddToShoppingListSheet(
-        name: name,
-        unit: (unit ?? PantryUnit.piece).toJson(),
-        foodItemId: foodItemId,
-      ),
+    AddToShoppingListSheet.show(
+      context,
+      name: name,
+      unit: (unit ?? PantryUnit.piece).toJson(),
+      foodItemId: foodItemId,
     );
   }
 

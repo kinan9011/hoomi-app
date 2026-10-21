@@ -258,7 +258,7 @@ class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
           child: Column(
             children: [
               if (widget.showAppBar)
-                _FormTopBar(
+                GlassFormTopBar(
                   title: widget.isEditMode
                       ? l10n.pantrySuppliesEditItemTitle
                       : l10n.pantrySuppliesCreateTitle,
@@ -780,59 +780,6 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
           onSelected: widget.onChanged,
         );
       },
-    );
-  }
-}
-
-/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
-/// centred title, small primary Save. Close pops through the form's
-/// [PopScope], so unsaved changes still ask first.
-class _FormTopBar extends StatelessWidget {
-  const _FormTopBar({required this.title, required this.action});
-
-  final String title;
-  final Widget action;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final mq = MediaQuery.of(context);
-    final desk = mq.size.width >= 900;
-    return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        desk ? 32 : 16,
-        mq.padding.top + (desk ? 22 : 10),
-        desk ? 32 : 16,
-        desk ? 14 : 10,
-      ),
-      child: Row(
-        children: [
-          HIconButton(
-            icon: Icons.close_rounded,
-            label: l10n.commonClose,
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: desk ? TextAlign.start : TextAlign.center,
-                style: hText(
-                  context,
-                  desk ? 22 : 16,
-                  weight: desk ? FontWeight.w800 : FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          action,
-        ],
-      ),
     );
   }
 }

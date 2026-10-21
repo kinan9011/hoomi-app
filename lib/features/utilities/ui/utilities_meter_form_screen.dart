@@ -590,6 +590,8 @@ class _UtilitiesMeterFormScreenState
         title: _isEdit
             ? l10n.utilitiesEditMeterTitle
             : l10n.utilitiesAddMeterTitle,
+        // A form: no shell search, bell or Add on desktop.
+        showShellActions: false,
         actions: [
           if (_isEdit)
             HIconButton(

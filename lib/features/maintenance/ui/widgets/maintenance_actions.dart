@@ -103,11 +103,10 @@ Future<void> editMaintenanceEntry(
 ) async {
   // Read before the await: the caller may be rebuilt away meanwhile.
   final notifier = ref.read(maintenanceControllerProvider.notifier);
-  await showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (_) => MaintenanceFormSheet(itemId: entry.itemId, existing: entry),
+  await showMaintenanceFormSheet(
+    context,
+    itemId: entry.itemId,
+    existing: entry,
   );
   if (notifier.mounted) await notifier.load();
 }

@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/time/hoomi_clock.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/hidden_amount_text.dart';
@@ -71,9 +72,9 @@ class MoneyHubScreen extends ConsumerWidget {
     final data = hub.valueOrNull;
     String month;
     try {
-      month = DateFormat.yMMMM(l10n.localeName).format(DateTime.now());
+      month = DateFormat.yMMMM(l10n.localeName).format(HoomiClock.now());
     } catch (_) {
-      month = DateFormat.yMMMM().format(DateTime.now());
+      month = DateFormat.yMMMM().format(HoomiClock.now());
     }
 
     return Scaffold(
@@ -249,7 +250,7 @@ class _Hero extends StatelessWidget {
                 Text(
                   l10n.moneyHubBudgetDaysLeft(
                     money(limit),
-                    _daysToGo(DateTime.now()),
+                    _daysToGo(HoomiClock.now()),
                   ),
                   style: line.copyWith(color: g.inkSoft),
                 ),
@@ -498,7 +499,7 @@ class _RecentRow extends StatelessWidget {
   String _day(AppLocalizations l10n) {
     final date = tx.date;
     if (date == null) return '';
-    final now = DateTime.now();
+    final now = HoomiClock.now();
     final diff = DateTime.utc(
       now.year,
       now.month,

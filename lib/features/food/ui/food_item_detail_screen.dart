@@ -544,22 +544,12 @@ class _FoodItemDetailScreenState extends ConsumerState<FoodItemDetailScreen> {
     BuildContext context,
     FoodItemOut item,
   ) {
-    return showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      constraints: const BoxConstraints(maxWidth: 600),
+    return AddToShoppingListSheet.show(
+      context,
+      name: item.name,
+      unit: item.unit.toJson(),
+      foodItemId: item.id,
       useRootNavigator: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) => AddToShoppingListSheet(
-        name: item.name,
-        unit: item.unit.toJson(),
-        foodItemId: item.id,
-      ),
     );
   }
 

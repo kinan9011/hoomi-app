@@ -716,7 +716,7 @@ void main() {
       // German decimal comma.
       await tester.enterText(find.byType(TextField).at(1), '12,50');
       // Un-complete with no scheduled date → the server would 422.
-      await tester.tap(find.byType(Switch));
+      await tester.tap(find.byType(HToggle));
       await tester.pump();
       await tester.tap(find.byIcon(Icons.save_outlined));
       await tester.pump();
@@ -730,7 +730,7 @@ void main() {
       expect(sent, isNull);
 
       // Re-complete: the original completion date comes back.
-      await tester.tap(find.byType(Switch));
+      await tester.tap(find.byType(HToggle));
       await tester.pump();
       await tester.tap(find.byIcon(Icons.save_outlined));
       await tester.pumpAndSettle();
@@ -738,6 +738,29 @@ void main() {
       expect(sent!.cost, 12.5);
       expect(sent!.completedDate, DateTime.utc(2025, 12, 24));
       expect(sent!.recurringIntervalDays, 180);
+    });
+
+    testWidgets('tapping the Completed label toggles it, like the toggle', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const MaintenanceFormSheet(itemId: 'item-1'),
+        overrides: [
+          itemsRepositoryProvider.overrideWithValue(_MockItemsRepository()),
+        ],
+      );
+      final completedDate = find.byKey(const Key('maintenanceCompletedDate'));
+      expect(completedDate, findsNothing);
+
+      await tester.tap(find.text('Mark as Completed'));
+      await tester.pump();
+      expect(completedDate, findsOneWidget);
+      expect(tester.widget<HToggle>(find.byType(HToggle)).value, isTrue);
+
+      await tester.tap(find.text('Mark as Completed'));
+      await tester.pump();
+      expect(completedDate, findsNothing);
     });
 
     test('markComplete keeps recurringIntervalDays', () async {

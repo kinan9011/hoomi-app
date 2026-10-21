@@ -146,14 +146,9 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
   }
 
   void _showEditSheet(BuildContext context, AppLocalizations l10n) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
+    showGlassSheet<void>(
+      context,
+      title: l10n.utilitiesEditMeterLabel,
       builder: (ctx) => UtilitiesMeterEditSheet(meter: widget.meter),
     );
   }

@@ -2,6 +2,10 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+// The public branding models live in `_shared` (More reads them without
+// depending on admin); re-exported so admin code keeps one import.
+export '../../_shared/branding/branding_models.dart';
+
 part 'admin_models.freezed.dart';
 part 'admin_models.g.dart';
 
@@ -173,50 +177,6 @@ class AdminCollection with _$AdminCollection {
 /// payments enum `SubscriptionTier` (which lives in a different package tree).
 typedef SubscriptionTier = AdminSubscriptionTier;
 typedef SubscriptionTierInput = AdminSubscriptionTierInput;
-
-/// Branding settings returned by GET /api/v1/branding (`BrandingInfo`).
-///
-/// `logoUrl` is a server-relative path (`/api/v1/branding/logo`) once a
-/// custom logo is uploaded; `hasCustomLogo` tells the two cases apart.
-@freezed
-class BrandingSettings with _$BrandingSettings {
-  const factory BrandingSettings({
-    @Default('') String appName,
-    String? logoUrl,
-    @Default(false) bool hasCustomLogo,
-    @Default([]) List<SupportLink> supportLinks,
-    HelpLinks? helpLinks,
-  }) = _BrandingSettings;
-
-  factory BrandingSettings.fromJson(Map<String, dynamic> json) =>
-      _$BrandingSettingsFromJson(json);
-}
-
-/// A support link entry in BrandingSettings (D-03).
-@freezed
-class SupportLink with _$SupportLink {
-  const factory SupportLink({
-    required String label,
-    required String url,
-    @Default('link') String icon,
-  }) = _SupportLink;
-
-  factory SupportLink.fromJson(Map<String, dynamic> json) =>
-      _$SupportLinkFromJson(json);
-}
-
-/// Help links configuration in BrandingSettings (D-03).
-@freezed
-class HelpLinks with _$HelpLinks {
-  const factory HelpLinks({
-    @Default('') String documentation,
-    @Default('') String reportBug,
-    @Default('') String requestFeature,
-  }) = _HelpLinks;
-
-  factory HelpLinks.fromJson(Map<String, dynamic> json) =>
-      _$HelpLinksFromJson(json);
-}
 
 /// Request body for PUT /api/v1/branding. The backend decodes only
 /// `appName` (`BrandingUpdateBody`); there is no support/privacy URL field.

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/pantry/widgets/pantry_glass.dart';
 import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../_shared/module_definitions.dart';
 import '../../models/food_models.dart';
-import 'food_item_visuals.dart' show foodCardShouldStack;
 
 /// One category in the categories list: icon, name, description, item
 /// count and edit/delete actions (inline on wide rows, a menu on phones),
@@ -120,31 +120,12 @@ class FoodCategoryRow extends StatelessWidget {
                   ],
                 );
 
-          // Phone width + large text: thumb and actions on top, the name gets
-          // the full card width instead of breaking letter by letter.
-          if (foodCardShouldStack(
-            context,
-            constraints.maxWidth - (inlineActions ? 160 : 126),
-          )) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(children: [thumb, const Spacer(), actions]),
-                const SizedBox(height: 6),
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 10),
-                  child: texts,
-                ),
-              ],
-            );
-          }
-          return Row(
-            children: [
-              thumb,
-              const SizedBox(width: 14),
-              Expanded(child: texts),
-              actions,
-            ],
+          return PantryCategoryRowLayout(
+            maxWidth: constraints.maxWidth,
+            actionsWidth: inlineActions ? 160 : 126,
+            thumb: thumb,
+            texts: texts,
+            actions: actions,
           );
         },
       ),

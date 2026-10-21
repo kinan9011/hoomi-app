@@ -9,16 +9,26 @@ import 'package:hoomi_app/core/theme/hoomi_glass.dart';
 import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/widgets/hidden_amount_text.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
+import 'package:hoomi_app/features/expenses/data/money_hub_provider.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
 import 'package:hoomi_app/features/expenses/ui/money_hub_screen.dart';
 import 'package:hoomi_app/features/expenses/ui/widgets/expense_quick_sheet.dart';
+import 'package:hoomi_app/features/settings/controllers/active_group_notifier.dart';
+import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:hoomi_app/features/shell/data/module_nav_tree.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockRepo extends Mock implements ExpensesRepository {}
+
+/// The active collection, without the network.
+class _Group extends ActiveGroupNotifier {
+  _Group(GroupInfo group) {
+    state = group;
+  }
+}
 
 AccountOut _wallet(String id, String name, {String category = 'cash'}) =>
     AccountOut(id: id, name: name, currency: 'EUR', category: category);
@@ -546,4 +556,76 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  group('hero currency (W9)', () {
+    const gbp = AccountOut(id: 'g', name: 'Pounds', currency: 'GBP');
+    final twoCurrencies = TransactionListOut(
+      totalCount: 2,
+      totals: [
+        TransactionCurrencyTotal(currency: 'GBP', expense: '1000'),
+        TransactionCurrencyTotal(currency: 'USD', expense: '2500'),
+      ],
+    );
+
+    Future<MoneyHubData> hub(
+      String? collectionCurrency,
+      List<AccountOut> accounts,
+      TransactionListOut month, {
+      GroupInfo? group,
+    }) async {
+      _stub(repo, accounts: accounts, month: month);
+      final c = ProviderContainer(
+        overrides: [
+          expensesRepositoryProvider.overrideWithValue(repo),
+          if (group != null)
+            // The real source: the active collection's GroupInfo.
+            activeGroupNotifierProvider.overrideWith((ref) => _Group(group))
+          else
+            moneyCollectionCurrencyProvider.overrideWithValue(
+              collectionCurrency,
+            ),
+        ],
+      );
+      addTearDown(c.dispose);
+      final sub = c.listen(moneyHubProvider, (_, _) {});
+      addTearDown(sub.close);
+      return c.read(moneyHubProvider.future);
+    }
+
+    test('moneyHeroCurrency: collection, else first wallet, else EUR', () {
+      expect(moneyHeroCurrency('usd', const [gbp]), 'USD');
+      expect(moneyHeroCurrency(' ', const [gbp]), 'GBP');
+      expect(moneyHeroCurrency(null, const [gbp]), 'GBP');
+      expect(moneyHeroCurrency(null, const []), 'EUR');
+    });
+
+    test('the collection currency picks the month total row', () async {
+      final d = await hub('USD', const [gbp], twoCurrencies);
+      expect(d.currency, 'USD');
+      expect(d.spent, 25);
+    });
+
+    test('the active GroupInfo.currency reaches the hero', () async {
+      final d = await hub(
+        null,
+        const [gbp],
+        twoCurrencies,
+        group: const GroupInfo(id: 'g1', name: 'Home', currency: 'usd'),
+      );
+      expect(d.currency, 'USD');
+      expect(d.spent, 25);
+    });
+
+    test('without a collection currency the first wallet decides', () async {
+      final d = await hub('', const [gbp], twoCurrencies);
+      expect(d.currency, 'GBP');
+      expect(d.spent, 10);
+    });
+
+    test('no collection currency and no wallet falls back to EUR', () async {
+      final d = await hub(null, const [], const TransactionListOut());
+      expect(d.currency, 'EUR');
+      expect(d.spent, isNull);
+    });
+  });
 }

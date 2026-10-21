@@ -474,7 +474,23 @@ void main() {
     expect(find.byType(GlassBottomBar), findsNothing);
   });
 
-  testWidgets('Pantry tab (/pantry/food) keeps the bar and the menu', (
+  testWidgets('Pantry tab (/pantry) keeps the bar and the menu', (
+    tester,
+  ) async {
+    await pumpShellApp(
+      tester,
+      width: 390,
+      initialLocation: Routes.pantryRoot_,
+      settle: false,
+    );
+
+    expect(routerLocation(tester), Routes.pantryRoot_);
+    expect(find.byType(GlassBottomBar), findsOneWidget);
+    expect(find.byTooltip('Open menu'), findsOneWidget);
+    expect(find.byTooltip('Back'), findsNothing);
+  });
+
+  testWidgets('the food list (/pantry/food) is a Pantry sub-page', (
     tester,
   ) async {
     await pumpShellApp(
@@ -485,9 +501,8 @@ void main() {
     );
 
     expect(routerLocation(tester), Routes.pantryFood_);
-    expect(find.byType(GlassBottomBar), findsOneWidget);
-    expect(find.byTooltip('Open menu'), findsOneWidget);
-    expect(find.byTooltip('Back'), findsNothing);
+    expect(find.byType(GlassBottomBar), findsNothing);
+    expect(find.byTooltip('Back'), findsOneWidget);
   });
 
   testWidgets('Android back at a non-Home branch root goes Home', (

@@ -46,16 +46,11 @@ void main() {
       });
     });
 
-    test(
-      'curated colors use valid #RRGGBB values and helper validates input',
-      () {
-        expect(curatedTagColors, isNotEmpty);
-        expect(curatedTagColors.every(isValidTagHexColor), isTrue);
-        expect(isValidTagHexColor('#A1B2C3'), isTrue);
-        expect(isValidTagHexColor('#abc123'), isTrue);
-        expect(isValidTagHexColor('abc123'), isFalse);
-        expect(isValidTagHexColor('#abcd12ef'), isFalse);
-      },
-    );
+    test('helper validates #RRGGBB input', () {
+      expect(isValidTagHexColor('#A1B2C3'), isTrue);
+      expect(isValidTagHexColor('#abc123'), isTrue);
+      expect(isValidTagHexColor('abc123'), isFalse);
+      expect(isValidTagHexColor('#abcd12ef'), isFalse);
+    });
   });
 }

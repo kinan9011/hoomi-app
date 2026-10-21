@@ -264,47 +264,33 @@ class _PrintingInventoryScreenState
   }
 
   Future<void> _showFilterSheet(BuildContext context) async {
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) => PrintingFilterSheet(
-        initialType: _typeFilter,
-        initialStock: _stockFilter,
-        onApply: (type, stock) {
-          setState(() {
-            _typeFilter = type;
-            _stockFilter = stock;
-          });
-          final typeStr = switch (type) {
-            PrintingFilterType.all => null,
-            PrintingFilterType.spools => 'filament',
-            PrintingFilterType.bottles => 'bottle',
-          };
-          ref
-              .read(printingSpoolsControllerProvider.notifier)
-              .setTypeFilter(typeStr);
-        },
-      ),
+    await PrintingFilterSheet.show(
+      context,
+      initialType: _typeFilter,
+      initialStock: _stockFilter,
+      onApply: (type, stock) {
+        setState(() {
+          _typeFilter = type;
+          _stockFilter = stock;
+        });
+        final typeStr = switch (type) {
+          PrintingFilterType.all => null,
+          PrintingFilterType.spools => 'filament',
+          PrintingFilterType.bottles => 'bottle',
+        };
+        ref
+            .read(printingSpoolsControllerProvider.notifier)
+            .setTypeFilter(typeStr);
+      },
     );
   }
 
   Future<void> _showSortSheet() async {
-    final picked =
-        await showModalBottomSheet<({PrintingSortKey key, bool asc})>(
-          context: context,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(HoomiSpacing.radiusXl),
-            ),
-          ),
-          builder: (_) =>
-              PrintingSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
-        );
+    final picked = await PrintingSortSheet.show(
+      context,
+      currentKey: _sortKey,
+      currentAsc: _sortAsc,
+    );
     if (picked != null) {
       setState(() {
         _sortKey = picked.key;
@@ -548,6 +534,8 @@ class _PrintingInventoryScreenState
             ? shellTopBar(
                 context,
                 title: l10n.printingSelectedCount(_selectedIds.length),
+                // A selection mode, not a page: no shell search/bell/Add.
+                showShellActions: false,
                 actions: [
                   HIconButton(
                     icon: Icons.close_rounded,

@@ -107,25 +107,30 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
     // The map sits in a glass card; the points list below is a glass list.
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: GlassCard(
-              padding: EdgeInsets.zero,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(g.radius),
-                child: _mapArea(context, state, controller, g, l10n),
+      // The points list takes at most half the height, so a short body
+      // (landscape, the picker's action card at large text) keeps the map.
+      child: LayoutBuilder(
+        builder: (context, c) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: GlassCard(
+                padding: EdgeInsets.zero,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(g.radius),
+                  child: _mapArea(context, state, controller, g, l10n),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          _PointsList(
-            state: state,
-            l10n: l10n,
-            onOpenExternal: (p) => _openInOsm(p),
-          ),
-        ],
+            const SizedBox(height: 12),
+            _PointsList(
+              state: state,
+              l10n: l10n,
+              onOpenExternal: (p) => _openInOsm(p),
+              maxHeight: math.min(220, math.max(0, (c.maxHeight - 12) / 2)),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -529,11 +534,13 @@ class _PointsList extends StatelessWidget {
     required this.state,
     required this.l10n,
     required this.onOpenExternal,
+    this.maxHeight = 220,
   });
 
   final TransactionsMapState state;
   final AppLocalizations l10n;
   final Future<void> Function(TransactionMapPoint) onOpenExternal;
+  final double maxHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -548,7 +555,7 @@ class _PointsList extends StatelessWidget {
       );
     }
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxHeight: 220),
+      constraints: BoxConstraints(maxHeight: maxHeight),
       child: GlassCard(
         padding: const EdgeInsetsDirectional.fromSTEB(14, 2, 6, 2),
         child: ListView.separated(

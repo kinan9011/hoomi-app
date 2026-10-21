@@ -299,6 +299,47 @@ void main() {
       expect(find.byType(NavigationRail), findsNothing);
     });
 
+    testWidgets('Arabic ≥900 px: the sidebar sits on the right, no overflow', (
+      tester,
+    ) async {
+      for (final width in [900.0, 1280.0]) {
+        await _pump(tester, _stub, width: width, locale: const Locale('ar'));
+        expect(tester.takeException(), isNull, reason: '$width');
+        final l10n = _l10n(tester);
+        expect(l10n.localeName, 'ar');
+        expect(
+          Directionality.of(tester.element(find.byType(AdminShell))),
+          TextDirection.rtl,
+        );
+        expect(find.byType(NavRow), findsNWidgets(11), reason: '$width');
+
+        // Every row sits in the right half; the page content in the left.
+        final users = find.byKey(
+          const ValueKey('adminNav.${Routes.adminUsers_}'),
+        );
+        final rowRect = tester.getRect(users);
+        final page = tester.getRect(find.text('PAGE ${Routes.adminUsers_}'));
+        expect(rowRect.left, greaterThan(width / 2), reason: '$width');
+        expect(rowRect.right, lessThanOrEqualTo(width), reason: '$width');
+        expect(page.right, lessThan(rowRect.left), reason: '$width');
+        for (final route in _menuRoutes) {
+          final r = tester.getRect(find.byKey(ValueKey('adminNav.$route')));
+          expect(r.left, greaterThanOrEqualTo(0), reason: route);
+          expect(r.right, lessThanOrEqualTo(width), reason: route);
+        }
+        // The selected row's label is laid out right-aligned (start in RTL).
+        final label = tester.getRect(
+          find
+              .descendant(of: users, matching: find.text(l10n.adminUsersTitle))
+              .first,
+        );
+        final icon = tester.getRect(
+          find.descendant(of: users, matching: find.byType(Icon)).first,
+        );
+        expect(icon.left, greaterThan(label.left), reason: '$width');
+      }
+    });
+
     testWidgets('unblock badge shows the pending count, capped at 99+', (
       tester,
     ) async {

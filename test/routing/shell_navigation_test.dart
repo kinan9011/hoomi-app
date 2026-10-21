@@ -155,7 +155,7 @@ void main() {
       expect(routes, [
         Routes.dashboard_,
         Routes.locations_,
-        Routes.pantryFood_,
+        Routes.pantryRoot_,
         Routes.shoppingRoot_,
         Routes.more_,
       ]);
@@ -176,15 +176,25 @@ void main() {
       for (final r in all) {
         expect(isTabRoot(r), isTrue, reason: r);
       }
-      // Pantry and Supplies nest under /pantry in the manifest.
-      expect(isBranchRoot(Routes.pantryFood_), isFalse);
-      expect(isTabRoot(Routes.pantryFood_), isTrue);
+      // Supplies nests under /pantry in the manifest; the food list is a
+      // sub-page of the Pantry tab (/pantry).
+      expect(isBranchRoot(Routes.pantrySupplies_), isFalse);
+      expect(isTabRoot(Routes.pantrySupplies_), isTrue);
+      expect(isTabRoot(Routes.pantryRoot_), isTrue);
+      expect(isTabRoot(Routes.pantryFood_), isFalse);
       expect(isTabRoot(Routes.expensesCategories_), isFalse);
     });
 
     test('active tab is the longest route prefix', () {
       final tabs = bottomNavFor(const ['food']);
-      expect(activeDestination(tabs, '/pantry/food/42')?.route, '/pantry/food');
+      expect(activeDestination(tabs, '/pantry/food/42')?.route, '/pantry');
+      expect(activeDestination(tabs, '/pantry/supplies')?.route, '/pantry');
+      final both = bottomNavFor(const ['food', 'supplies']);
+      expect(
+        activeDestination(both, '/pantry/supplies/7')?.route,
+        '/pantry/supplies',
+      );
+      expect(activeDestination(both, '/pantry/food/42')?.route, '/pantry');
       expect(activeDestination(tabs, Routes.dashboard_)?.route, '/dashboard');
       expect(activeDestination(tabs, '/settings'), isNull);
     });

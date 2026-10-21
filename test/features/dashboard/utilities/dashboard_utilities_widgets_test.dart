@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
-import 'package:hoomi_app/features/dashboard/registry.dart';
 import 'package:hoomi_app/features/dashboard/utilities/widget_consumption_trend.dart';
 import 'package:hoomi_app/features/dashboard/utilities/widget_cost_breakdown.dart';
 import 'package:hoomi_app/features/dashboard/utilities/widget_ingestion_health.dart';
@@ -160,30 +159,6 @@ Widget _routerShell(Widget child, _FakeUtilitiesRepository repo) {
 }
 
 void main() {
-  test('utilities dashboard registry mirrors module dashboard block', () {
-    expect(utilitiesDashboardModule.component, 'Dashboard/Utilities.vue');
-    expect(utilitiesDashboardModule.label, 'Energy & Utilities');
-    expect(utilitiesDashboardModule.order, 23);
-    expect(utilitiesDashboardModule.cols, 4);
-    expect(utilitiesDashboardModule.section, 'main');
-    expect(utilitiesDashboardWidgets.map((entry) => entry.id), [
-      'utilities.meterSummary',
-      'utilities.consumptionTrend',
-      'utilities.costBreakdown',
-      'utilities.ingestionHealth',
-    ]);
-    expect(utilitiesDashboardWidgets[0].builder(), isA<WidgetMeterSummary>());
-    expect(
-      utilitiesDashboardWidgets[1].builder(),
-      isA<WidgetConsumptionTrend>(),
-    );
-    expect(utilitiesDashboardWidgets[2].builder(), isA<WidgetCostBreakdown>());
-    expect(
-      utilitiesDashboardWidgets[3].builder(),
-      isA<WidgetIngestionHealth>(),
-    );
-  });
-
   testWidgets('meter summary lists stats and opens meter detail', (
     tester,
   ) async {

@@ -97,7 +97,6 @@ class _SupplyRestockDialogState extends State<SupplyRestockDialog> {
               Text(
                 l10n.pantrySuppliesRestockDialogTitle,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontFamily: 'Roboto',
                   fontSize: 20,
                   fontWeight: FontWeight.w500,
                 ),

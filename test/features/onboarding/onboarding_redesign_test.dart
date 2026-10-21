@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
 import 'package:hoomi_app/core/theme/glass_options.dart';
 import 'package:hoomi_app/core/widgets/glass/glass.dart';
+import 'package:hoomi_app/core/widgets/loading_view.dart';
 import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
 import 'package:hoomi_app/features/_shared/module_definitions.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
@@ -86,6 +88,19 @@ class _FakeActiveGroupNotifier extends ActiveGroupNotifier {
   }
 }
 
+/// Enabled-modules storage whose first read waits on [gate] (a cold-start
+/// deep link: the modules are still loading when replay opens).
+class _GatedModulesStore extends EnabledModulesStore {
+  _GatedModulesStore(this.gate);
+  final Completer<void> gate;
+
+  @override
+  Future<Set<String>> read() async {
+    await gate.future;
+    return super.read();
+  }
+}
+
 /// Enabled modules whose save fails (finish must recover).
 class _FailingModules extends EnabledModulesController {
   _FailingModules() : super(const EnabledModulesStore(), const <String>[]);
@@ -120,6 +135,8 @@ Future<void> _pump(
   double textScale = 1,
   Map<String, Object> prefs = const {},
   List<Override> overrides = const [],
+  ShellLayout? layout,
+  bool settle = true,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -144,7 +161,8 @@ Future<void> _pump(
         sharedPreferencesProvider.overrideWithValue(_prefs),
         preferencesRepositoryProvider.overrideWithValue(_repo),
         shellLayoutControllerProvider.overrideWith(
-          (ref) => ShellLayoutController(_FakeLayoutStore())..load(),
+          (ref) =>
+              ShellLayoutController(_FakeLayoutStore()..saved = layout)..load(),
         ),
         ...overrides,
       ],
@@ -168,7 +186,11 @@ Future<void> _pump(
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
 }
 
 Future<void> _tap(WidgetTester tester, Finder f) async {
@@ -365,6 +387,10 @@ void main() {
     final draft = await const OnboardingDraftStore().read();
     expect(draft, isNotNull);
     expect(draft!.currency, 'GBP');
+    // The currency was chosen by hand; the language was only seeded.
+    expect(await const OnboardingDraftStore().readPicked(), {
+      kDraftPickedCurrency,
+    });
     expect(draft.enabledModules, [
       for (final m in coreModules) m.id,
       'food',
@@ -568,6 +594,128 @@ void main() {
     final draft = await const OnboardingDraftStore().read();
     expect(draft?.locale, 'ar');
   });
+
+  testWidgets('replay over a customised layout asks first; Cancel keeps it', (
+    tester,
+  ) async {
+    const custom = ShellLayout(
+      home: [HomeBlock(id: 'wardrobe', kind: HomeBlockKind.icon)],
+      barSlots: ['wardrobe'],
+      sidebarPins: ['wardrobe'],
+      updatedAt: 1000,
+    );
+    await _pump(
+      tester,
+      location: '${Routes.onboarding_}?replay=1',
+      prefs: {
+        Env.keyEnabledModules: ['wardrobe'],
+        Env.keyOnboardingComplete: true,
+      },
+      layout: custom,
+    );
+    await _tap(tester, _module(HoomiModule.food));
+    await _primary(tester);
+    await _primary(tester);
+
+    expect(find.text(_en.onboardingReplayReplaceTitle), findsWidgets);
+    expect(find.text(_en.onboardingReplayReplaceBody), findsOneWidget);
+    await _tap(tester, find.text(_en.cancel).last);
+
+    // Nothing replaced: still in the wizard, layout and modules untouched.
+    expect(find.text('MORE'), findsNothing);
+    expect(find.byKey(const ValueKey('wizard.look')), findsOneWidget);
+    final c = _c(tester);
+    expect(c.read(shellLayoutControllerProvider), custom);
+    expect(c.read(enabledModulesControllerProvider), isNot(contains('food')));
+    final primary = tester.widget<HButton>(
+      find.byKey(const ValueKey('wizard.primary')),
+    );
+    expect(primary.loading, isFalse);
+    expect(primary.onPressed, isNotNull);
+  });
+
+  testWidgets('replay over a customised layout: Replace applies the picks', (
+    tester,
+  ) async {
+    const custom = ShellLayout(
+      home: [HomeBlock(id: 'wardrobe', kind: HomeBlockKind.icon)],
+      barSlots: ['wardrobe'],
+      sidebarPins: ['wardrobe'],
+      updatedAt: 1000,
+    );
+    await _pump(
+      tester,
+      location: '${Routes.onboarding_}?replay=1',
+      prefs: {
+        Env.keyEnabledModules: ['wardrobe'],
+        Env.keyOnboardingComplete: true,
+      },
+      layout: custom,
+    );
+    await _tap(tester, _module(HoomiModule.food));
+    await _primary(tester);
+    await _primary(tester);
+    await _tap(tester, find.text(_en.onboardingReplayReplaceConfirm).last);
+
+    expect(find.text('MORE'), findsOneWidget);
+    final c = _c(tester);
+    expect(c.read(enabledModulesControllerProvider), contains('food'));
+    expect(c.read(shellLayoutControllerProvider).barSlots, [
+      'locations',
+      'wardrobe',
+      'food',
+    ]);
+  });
+
+  testWidgets('replay over the default layout (only updatedAt set) needs no '
+      'confirm', (tester) async {
+    await _pump(
+      tester,
+      location: '${Routes.onboarding_}?replay=1',
+      prefs: {Env.keyOnboardingComplete: true},
+      layout: defaultShellLayout().copyWith(updatedAt: 42),
+    );
+    await _primary(tester);
+    await _primary(tester);
+
+    expect(find.text(_en.onboardingReplayReplaceTitle), findsNothing);
+    expect(find.text('MORE'), findsOneWidget);
+  });
+
+  testWidgets(
+    'replay cold start: waits for the modules, then seeds from them',
+    (tester) async {
+      final gate = Completer<void>();
+      await _pump(
+        tester,
+        location: '${Routes.onboarding_}?replay=1',
+        prefs: {
+          Env.keyEnabledModules: ['wardrobe', 'food'],
+          Env.keyOnboardingComplete: true,
+        },
+        overrides: [
+          enabledModulesControllerProvider.overrideWith(
+            (ref) => EnabledModulesController(_GatedModulesStore(gate))..load(),
+          ),
+        ],
+        // The loading spinner never settles.
+        settle: false,
+      );
+      // Still loading: no wizard yet (it would seed core only).
+      expect(find.byType(LoadingView), findsOneWidget);
+      expect(find.byKey(const ValueKey('wizard.modules')), findsNothing);
+
+      gate.complete();
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('wizard.modules')), findsOneWidget);
+      expect(find.text('2 of 13 picked'), findsOneWidget);
+      expect(
+        _flowC(tester).read(onboardingFlowProvider).inProgress.enabledModules,
+        containsAll(['wardrobe', 'food']),
+      );
+    },
+  );
 
   testWidgets('replay: back on the first step returns to More', (tester) async {
     await _pump(

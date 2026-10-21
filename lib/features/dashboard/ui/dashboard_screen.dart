@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show kLongPressTimeout;
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -29,6 +30,7 @@ import '../../shopping/data/shopping_list_preview_provider.dart';
 import '../../shopping/data/shopping_lists_controller.dart';
 import '../../subscription_tracker/data/subscription_tracker_stats_provider.dart';
 import '../../wardrobe/controllers/wardrobe_picker_providers.dart';
+import '../../wardrobe/data/wardrobe_dashboard_summary_provider.dart';
 import '../data/dashboard_controller.dart';
 import '../data/dashboard_expenses_provider.dart'
     show expensesDashboardRawProvider;
@@ -208,9 +210,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       ..invalidate(expensesDashboardRawProvider)
       ..invalidate(dashboardLastFetchedAtProvider)
       ..invalidate(wardrobePickableItemsProvider)
+      ..invalidate(wardrobeDashboardSummaryProvider)
       ..invalidate(subscriptionTrackerStatsProvider)
       ..invalidate(dashboardRecentFoodProvider)
-      ..invalidate(dashboardExpiringFoodProvider)
       ..invalidate(dashboardFoodWarningsProvider)
       ..invalidate(dashboardMeterRowsProvider)
       ..invalidate(shoppingListPreviewProvider)
@@ -436,6 +438,19 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
     ref.read(shellLayoutControllerProvider.notifier).reorderHome(order);
   }
 
+  /// Moves [id] [by] places in the order the user sees (screen-reader
+  /// Move earlier / Move later).
+  void _move(String id, int by, Map<String, HomeWidgetSpec> reg) {
+    final order = [for (final b in _visible(reg)) b.id];
+    final from = order.indexOf(id);
+    final to = from + by;
+    if (from < 0 || to < 0 || to >= order.length) return;
+    order
+      ..removeAt(from)
+      ..insert(to, id);
+    ref.read(shellLayoutControllerProvider.notifier).reorderHome(order);
+  }
+
   void _setDragging(String? id) {
     if (id == null) _over = null;
     if (mounted && _dragging != id) setState(() => _dragging = id);
@@ -498,7 +513,7 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
                         onTap: () => showAllApps(context),
                       ),
                     )
-                  : _block(context, b, registry, i, Size(w, h)),
+                  : _block(context, b, registry, i, blocks.length, Size(w, h)),
             ),
           );
         }
@@ -520,6 +535,7 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
     HomeBlock b,
     Map<String, HomeWidgetSpec> registry,
     int index,
+    int count,
     Size size,
   ) {
     final l10n = AppLocalizations.of(context)!;
@@ -557,9 +573,26 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
       type: MaterialType.transparency,
       child: SizedBox.fromSize(size: size, child: content()),
     );
-    final child = Opacity(
-      opacity: _dragging == b.id ? 0.35 : 1,
-      child: content(onTap: onTap),
+    // One button node per block. In edit mode screen readers also get Move
+    // earlier / Move later as actions (dragging needs sight; the block
+    // sheet has the same moves as buttons).
+    final child = Semantics(
+      container: true,
+      button: onTap != null,
+      customSemanticsActions: editing
+          ? {
+              if (index > 0)
+                CustomSemanticsAction(label: l10n.homeMoveEarlier): () =>
+                    _move(b.id, -1, registry),
+              if (index < count - 1)
+                CustomSemanticsAction(label: l10n.homeMoveLater): () =>
+                    _move(b.id, 1, registry),
+            }
+          : null,
+      child: Opacity(
+        opacity: _dragging == b.id ? 0.35 : 1,
+        child: content(onTap: onTap),
+      ),
     );
     // One widget type in both modes. A short hold in edit mode, so a quick
     // swipe still scrolls the page; a long press outside it, which also

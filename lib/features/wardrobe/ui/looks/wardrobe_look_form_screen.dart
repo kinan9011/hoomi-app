@@ -13,11 +13,11 @@ import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_calendar_controller.dart';
 import '../../controllers/wardrobe_look_detail_controller.dart';
 import '../../controllers/wardrobe_looks_controller.dart';
 import '../../models/wardrobe_planning_models.dart';
-import '../widgets/wardrobe_form_top_bar.dart';
 import 'widgets/wardrobe_look_findings.dart';
 import 'widgets/wardrobe_look_meta_form.dart';
 
@@ -99,7 +99,7 @@ class _WardrobeLookFormScreenState
     if (state.status == WardrobeLookDetailStatus.notFound) {
       return Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: WardrobeFormTopBar(title: l10n.wardrobeLookEditTitle),
+        appBar: GlassFormTopBar(title: l10n.wardrobeLookEditTitle),
         body: EmptyStateView(
           icon: Icons.style_outlined,
           title: l10n.wardrobeLookNotFoundTitle,
@@ -114,7 +114,7 @@ class _WardrobeLookFormScreenState
             state.status == WardrobeLookDetailStatus.initial)) {
       return Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: WardrobeFormTopBar(title: l10n.wardrobeLookEditTitle),
+        appBar: GlassFormTopBar(title: l10n.wardrobeLookEditTitle),
         body: LoadingView(
           message: l10n.wardrobeLookEditTitle,
           semanticsLabel: l10n.wardrobeLookEditTitle,
@@ -126,7 +126,7 @@ class _WardrobeLookFormScreenState
         state.meta == null) {
       return Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: WardrobeFormTopBar(title: l10n.wardrobeLookEditTitle),
+        appBar: GlassFormTopBar(title: l10n.wardrobeLookEditTitle),
         body: ErrorView(
           message: l10n.wardrobeLookDetailLoadError,
           retryLabel: l10n.retry,
@@ -151,10 +151,11 @@ class _WardrobeLookFormScreenState
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: WardrobeFormTopBar(
+      appBar: GlassFormTopBar(
         title: l10n.wardrobeLookEditTitle,
         showSave: true,
         onSave: _submitting ? null : _submit,
+        saveLabel: l10n.save,
       ),
       body: SafeArea(
         child: Align(

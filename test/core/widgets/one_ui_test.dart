@@ -173,7 +173,13 @@ void main() {
     Rect rectOf(String label) => tester.getRect(find.text(label));
 
     await pumpAt(400, 1);
-    expect(rectOf('Abbrechen').top, rectOf('Save').top, reason: 'one row');
+    // Centres, not tops: a label that does not fit the slot (the square
+    // test font) wraps to two lines since Wave 12 instead of being cut.
+    expect(
+      rectOf('Abbrechen').center.dy,
+      rectOf('Save').center.dy,
+      reason: 'one row',
+    );
 
     for (final (width, scale) in [(320.0, 1.0), (400.0, 2.0)]) {
       await pumpAt(width, scale);

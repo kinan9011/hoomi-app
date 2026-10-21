@@ -768,14 +768,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.3"
-  flutter_reorderable_grid_view:
-    dependency: "direct main"
-    description:
-      name: flutter_reorderable_grid_view
-      sha256: a7315bec8a8dca15f8c0445ea08dff3a54563d690d6391b113eb875d493b58f2
-      url: "https://pub.dev"
-    source: hosted
-    version: "5.7.0"
   flutter_riverpod:
     dependency: "direct main"
     description:
@@ -1228,14 +1220,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.0"
-  liquid_glass_easy:
-    dependency: "direct main"
-    description:
-      name: liquid_glass_easy
-      sha256: "398df37b0a594fb6f8cb4dbcd7dfe1c107dc7fe9ad56c13b889499464dde5e0f"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.4.0"
   local_auth:
     dependency: "direct main"
     description:

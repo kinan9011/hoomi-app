@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'appearance_notifier.dart';
@@ -156,6 +157,7 @@ class AppTheme {
       // canvas (menus, drawers, Material canvas) stays the opaque bg.
       scaffoldBackgroundColor: Colors.transparent,
       canvasColor: colors.bg,
+      pageTransitionsTheme: glassPageTransitions,
       extensions: [colors, typography, glass],
 
       // Buttons [178-192]
@@ -401,4 +403,201 @@ class AppTheme {
       ),
     );
   }
+}
+
+/// Page transitions for transparent scaffolds.
+///
+/// Every page is see-through (the glass background is painted once behind
+/// the navigator), so during a push the covered page showed through the
+/// incoming one (W2). Each platform keeps its usual transition (and iOS its
+/// swipe back):
+/// - iOS / macOS: the covered page is clipped to the strip the sliding top
+///   page has not covered yet, so a swipe back still peeks at it.
+/// - Android / desktop: the covered page fades out over the first 40 % of a
+///   push (back in over the last 40 % of a pop), and the Zoom /
+///   FadeForwards builders get a transparent background instead of painting
+///   the opaque surface colour over the glass while they run.
+// ponytail: Android drops the predictive-back preview builder. The app
+// targets SDK 36, so Android 16+ uses predictive back by default, but that
+// preview shrinks the top page and would expose the page below through the
+// transparent scaffold; back gestures still pop, with FadeForwards.
+const glassPageTransitions = PageTransitionsTheme(
+  builders: {
+    TargetPlatform.android: CoveredPageFadeTransitionsBuilder(
+      FadeForwardsPageTransitionsBuilder(backgroundColor: Colors.transparent),
+    ),
+    TargetPlatform.iOS: CupertinoUncoveredClipTransitionsBuilder(),
+    TargetPlatform.macOS: CupertinoUncoveredClipTransitionsBuilder(),
+    TargetPlatform.windows: CoveredPageFadeTransitionsBuilder(
+      ZoomPageTransitionsBuilder(backgroundColor: Colors.transparent),
+    ),
+    TargetPlatform.linux: CoveredPageFadeTransitionsBuilder(
+      ZoomPageTransitionsBuilder(backgroundColor: Colors.transparent),
+    ),
+    TargetPlatform.fuchsia: CoveredPageFadeTransitionsBuilder(
+      ZoomPageTransitionsBuilder(backgroundColor: Colors.transparent),
+    ),
+  },
+);
+
+/// [inner]'s transition, plus a fade-out of the page while another page
+/// covers it (driven by the secondary animation).
+class CoveredPageFadeTransitionsBuilder extends PageTransitionsBuilder {
+  const CoveredPageFadeTransitionsBuilder(this.inner);
+
+  final PageTransitionsBuilder inner;
+
+  static final Animatable<double> _coveredOpacity = Tween<double>(
+    begin: 1,
+    end: 0,
+  ).chain(CurveTween(curve: const Interval(0, 0.4, curve: Curves.easeOut)));
+
+  @override
+  Duration get transitionDuration => inner.transitionDuration;
+
+  @override
+  Duration get reverseTransitionDuration => inner.reverseTransitionDuration;
+
+  @override
+  DelegatedTransitionBuilder? get delegatedTransition =>
+      inner.delegatedTransition;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => FadeTransition(
+    opacity: _coveredOpacity.animate(secondaryAnimation),
+    child: inner.buildTransitions(
+      route,
+      context,
+      animation,
+      secondaryAnimation,
+      child,
+    ),
+  );
+}
+
+/// [CupertinoPageTransitionsBuilder], with the covered page clipped to the
+/// strip the incoming page has not slid over yet (W2 without losing the
+/// swipe-back peek).
+class CupertinoUncoveredClipTransitionsBuilder extends PageTransitionsBuilder {
+  const CupertinoUncoveredClipTransitionsBuilder();
+
+  static const _inner = CupertinoPageTransitionsBuilder();
+
+  @override
+  Duration get transitionDuration => _inner.transitionDuration;
+
+  @override
+  Duration get reverseTransitionDuration => _inner.reverseTransitionDuration;
+
+  @override
+  DelegatedTransitionBuilder? get delegatedTransition =>
+      _inner.delegatedTransition;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => _UncoveredClip(
+    secondary: secondaryAnimation,
+    child: _inner.buildTransitions(
+      route,
+      context,
+      animation,
+      secondaryAnimation,
+      child,
+    ),
+  );
+}
+
+class _UncoveredClip extends StatefulWidget {
+  const _UncoveredClip({required this.secondary, required this.child});
+
+  final Animation<double> secondary;
+  final Widget child;
+
+  @override
+  State<_UncoveredClip> createState() => _UncoveredClipState();
+}
+
+class _UncoveredClipState extends State<_UncoveredClip> {
+  // The top page's slide curve (`CupertinoPageTransition`); it runs linear
+  // while a back swipe is in progress.
+  late CurvedAnimation _curved = _curve();
+
+  CurvedAnimation _curve() => CurvedAnimation(
+    parent: widget.secondary,
+    curve: Curves.fastEaseInToSlowEaseOut,
+    reverseCurve: Curves.fastEaseInToSlowEaseOut.flipped,
+  );
+
+  @override
+  void didUpdateWidget(_UncoveredClip old) {
+    super.didUpdateWidget(old);
+    if (old.secondary != widget.secondary) {
+      _curved.dispose();
+      _curved = _curve();
+    }
+  }
+
+  @override
+  void dispose() {
+    _curved.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gesture = Navigator.maybeOf(context)?.userGestureInProgressNotifier;
+    return ClipRect(
+      clipper: CupertinoUncoveredClipper(
+        linear: widget.secondary,
+        curved: _curved,
+        gesture: gesture,
+        textDirection: Directionality.of(context),
+      ),
+      child: widget.child,
+    );
+  }
+}
+
+/// The part of a covered page still visible beside the top page sliding in
+/// from the end edge: `[0, W·(1 − t)]` in LTR, mirrored in RTL. `t` is the
+/// top page's slide progress ([linear] during a back swipe, else [curved]).
+class CupertinoUncoveredClipper extends CustomClipper<Rect> {
+  CupertinoUncoveredClipper({
+    required this.linear,
+    required this.curved,
+    required this.textDirection,
+    this.gesture,
+  }) : super(reclip: Listenable.merge([linear, curved, ?gesture]));
+
+  final Animation<double> linear;
+  final Animation<double> curved;
+  final ValueListenable<bool>? gesture;
+  final TextDirection textDirection;
+
+  @override
+  Rect getClip(Size size) {
+    final t = (gesture?.value ?? false) ? linear.value : curved.value;
+    final visible = size.width * (1 - t.clamp(0.0, 1.0));
+    return textDirection == TextDirection.ltr
+        ? Rect.fromLTWH(0, 0, visible, size.height)
+        : Rect.fromLTRB(size.width - visible, 0, size.width, size.height);
+  }
+
+  @override
+  bool shouldReclip(CupertinoUncoveredClipper old) =>
+      old.linear != linear ||
+      old.curved != curved ||
+      old.gesture != gesture ||
+      old.textDirection != textDirection;
 }

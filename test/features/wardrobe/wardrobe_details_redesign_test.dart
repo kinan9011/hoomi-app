@@ -599,7 +599,7 @@ void main() {
       final l10n = await _l10n(const Locale('en'));
       await tester.tap(find.text(l10n.wardrobeLendOutAction).first);
       await tester.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.text(l10n.wardrobeLendingDueBackLabel), findsOneWidget);
     });
 
     testWidgets('Details facts: worn, last worn, bought, cost per wear', (

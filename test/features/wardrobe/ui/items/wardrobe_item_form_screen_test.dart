@@ -17,7 +17,7 @@ import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart'
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
 import 'package:hoomi_app/features/wardrobe/ui/items/wardrobe_item_form_screen.dart';
 import 'package:hoomi_app/features/wardrobe/ui/items/wardrobe_item_format.dart';
-import 'package:hoomi_app/features/wardrobe/ui/widgets/wardrobe_form_top_bar.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -393,7 +393,7 @@ void main() {
 
       expect(find.text("Couldn't load this item"), findsOneWidget);
       expect(find.text('Save changes'), findsNothing);
-      expect(find.byType(WardrobeFormTopBar), findsOneWidget);
+      expect(find.byType(GlassFormTopBar), findsOneWidget);
     });
 
     testWidgets('renders at 320 px, text scale 2 and RTL without overflow', (

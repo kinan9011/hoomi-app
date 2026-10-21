@@ -9,6 +9,7 @@ import '../../../core/routing/generated/manifest.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/greyed_out.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
 import '../../auth/auth_controller.dart';
@@ -163,7 +164,8 @@ class _AllAppsBodyState extends ConsumerState<_AllAppsBody> {
           for (var i = 0; i < off.length; i++)
             HRow(
               divider: i > 0,
-              leading: _Greyed(child: ModIcon.module(off[i], size: 42)),
+              // Design `filter: grayscale(0.6); opacity: 0.8`.
+              leading: GreyedOut(child: ModIcon.module(off[i], size: 42)),
               title: Text(off[i].shortLabel(l10n)),
               subtitle: Text(off[i].description(l10n)),
               trailing: roleAllows(off[i])
@@ -269,35 +271,6 @@ class _AppTile extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Design `filter: grayscale(0.6); opacity: 0.8` (`hoomi-home.jsx:225`).
-class _Greyed extends StatelessWidget {
-  const _Greyed({required this.child});
-
-  final Widget child;
-
-  // Saturation 0.4 (= 60 % grayscale), Rec. 709 luma.
-  static const double _s = 0.4;
-  static const double _r = 0.2126 * (1 - _s);
-  static const double _g = 0.7152 * (1 - _s);
-  static const double _b = 0.0722 * (1 - _s);
-
-  @override
-  Widget build(BuildContext context) {
-    return Opacity(
-      opacity: 0.8,
-      child: ColorFiltered(
-        colorFilter: const ColorFilter.matrix(<double>[
-          _r + _s, _g, _b, 0, 0, //
-          _r, _g + _s, _b, 0, 0, //
-          _r, _g, _b + _s, 0, 0, //
-          0, 0, 0, 1, 0, //
-        ]),
-        child: child,
       ),
     );
   }

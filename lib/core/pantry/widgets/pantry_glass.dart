@@ -131,3 +131,51 @@ class PantryChipRow extends StatelessWidget {
     );
   }
 }
+
+/// Body of a pantry category card (food and supplies): [thumb], [texts] and
+/// [actions] in a row; at phone width + large text, when the title would get
+/// fewer than ~10 characters, thumb and actions go on top and the texts get
+/// the full card width instead of breaking the name letter by letter.
+/// [actionsWidth] is the room the thumb and actions take beside the texts.
+class PantryCategoryRowLayout extends StatelessWidget {
+  const PantryCategoryRowLayout({
+    super.key,
+    required this.maxWidth,
+    required this.actionsWidth,
+    required this.thumb,
+    required this.texts,
+    required this.actions,
+  });
+
+  final double maxWidth;
+  final double actionsWidth;
+  final Widget thumb;
+  final Widget texts;
+  final Widget actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    if (maxWidth - actionsWidth < 100 * textScale) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [thumb, const Spacer(), actions]),
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 10),
+            child: texts,
+          ),
+        ],
+      );
+    }
+    return Row(
+      children: [
+        thumb,
+        const SizedBox(width: 14),
+        Expanded(child: texts),
+        actions,
+      ],
+    );
+  }
+}

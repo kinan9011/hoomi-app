@@ -53,6 +53,7 @@ class _AdminSearchFieldState extends State<AdminSearchField> {
       controller: _controller,
       hint: widget.hintText,
       icon: Icons.search_rounded,
+      textInputAction: TextInputAction.search,
       onChanged: _onChanged,
       onSubmitted: (value) {
         _debounce?.cancel();

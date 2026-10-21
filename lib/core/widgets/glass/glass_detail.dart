@@ -58,39 +58,44 @@ class HeroBox extends StatelessWidget {
             PositionedDirectional(
               bottom: 12,
               end: 12,
-              child: Semantics(
-                button: onPhoto != null,
-                child: Pressable(
-                  onTap: onPhoto,
-                  borderRadius: BorderRadius.circular(99),
-                  child: GlassSurface(
-                    decoration: g.bar.copyWith(
-                      borderRadius: BorderRadius.circular(99),
-                    ),
-                    blur: g.barBlur,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
+              // The ~30 px pill keeps its corner; the 44 px tap area grows
+              // up / inwards from it.
+              child: HTapTarget(
+                alignment: AlignmentDirectional.bottomEnd,
+                child: Semantics(
+                  button: onPhoto != null,
+                  child: Pressable(
+                    onTap: onPhoto,
+                    borderRadius: BorderRadius.circular(99),
+                    child: GlassSurface(
+                      decoration: g.bar.copyWith(
+                        borderRadius: BorderRadius.circular(99),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.photo_camera_rounded,
-                            size: 16,
-                            color: g.ink,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            photoLabel!,
-                            style: hText(
-                              context,
-                              12.5,
-                              weight: FontWeight.w700,
+                      blur: g.barBlur,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.photo_camera_rounded,
+                              size: 16,
+                              color: g.ink,
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 6),
+                            Text(
+                              photoLabel!,
+                              style: hText(
+                                context,
+                                12.5,
+                                weight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

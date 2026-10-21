@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
@@ -21,6 +22,8 @@ enum TopBarLeading { menu, back, close, none }
 /// The menu button opens the nearest drawer and is left out when none is
 /// reachable (medium and expanded layouts show the sidebar instead). The bar
 /// sizes itself; [preferredSize] is its tallest (desktop) height.
+///
+/// Forms with a Save in the bar use [GlassFormTopBar] instead.
 class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
   const GlassTopBar({
     super.key,
@@ -28,6 +31,7 @@ class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.actions,
     this.onLeading,
+    this.showShellActions,
   });
 
   final TopBarLeading leading;
@@ -36,6 +40,13 @@ class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
 
   /// Overrides the leading tap; back/close default to `Navigator.maybePop`.
   final VoidCallback? onLeading;
+
+  /// The shell's own actions: the phone search button (when [actions] is
+  /// null) and the desktop search pill, bell and Add. Null = shown unless
+  /// [leading] is [TopBarLeading.close] (forms, selection modes).
+  final bool? showShellActions;
+
+  bool get _shellActions => showShellActions ?? leading != TopBarLeading.close;
 
   @override
   Size get preferredSize => const Size.fromHeight(80);
@@ -46,7 +57,7 @@ class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
-    final desk = mq.size.width >= 900;
+    final desk = context.isExpanded;
     final titleText = title == null
         ? null
         : Semantics(
@@ -103,7 +114,7 @@ class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           const SizedBox(width: 10),
-          _gap(actions ?? const [ShellSearchButton()]),
+          _gap(actions ?? [if (_shellActions) const ShellSearchButton()]),
         ],
       ),
     );
@@ -133,24 +144,26 @@ class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
           Expanded(child: titleText ?? const SizedBox(height: 44)),
           if (actions != null && actions!.isNotEmpty) ...[
             _gap(actions!),
-            const SizedBox(width: 10),
+            if (_shellActions) const SizedBox(width: 10),
           ],
           // Shrinks below 280 in narrow desktop windows (900–1000 px).
-          const Flexible(child: ShellSearchPill()),
-          const SizedBox(width: 10),
-          const NotificationBell(),
-          Consumer(
-            builder: (context, ref, _) => quickAddEntries(ref, l10n).isEmpty
-                ? const SizedBox.shrink()
-                : Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 10),
-                    child: HButton(
-                      icon: Icons.add_rounded,
-                      label: l10n.shellAdd,
-                      onPressed: () => showQuickAdd(context),
+          if (_shellActions) ...[
+            const Flexible(child: ShellSearchPill()),
+            const SizedBox(width: 10),
+            const NotificationBell(),
+            Consumer(
+              builder: (context, ref, _) => quickAddEntries(ref, l10n).isEmpty
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 10),
+                      child: HButton(
+                        icon: Icons.add_rounded,
+                        label: l10n.shellAdd,
+                        onPressed: () => showQuickAdd(context),
+                      ),
                     ),
-                  ),
-          ),
+            ),
+          ],
         ],
       ),
     );
@@ -204,12 +217,13 @@ Widget? shellMenuButton(BuildContext context) {
 
 /// [GlassTopBar] for screens that draw their own chrome inside the shell.
 /// [leading] defaults to menu when nothing is below to pop back to (a branch
-/// root), else back.
+/// root), else back. [showShellActions] as on [GlassTopBar].
 PreferredSizeWidget shellTopBar(
   BuildContext context, {
   String? title,
   List<Widget>? actions,
   TopBarLeading? leading,
+  bool? showShellActions,
 }) => GlassTopBar(
   leading:
       leading ??
@@ -218,7 +232,126 @@ PreferredSizeWidget shellTopBar(
           : TopBarLeading.menu),
   title: title == null ? null : Text(title),
   actions: actions,
+  showShellActions: showShellActions,
 );
+
+/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
+/// title (centred on phones, start-aligned 22/800 from 900 px) and a small
+/// primary Save. No shell search / bell / Add.
+///
+/// Close defaults to `Navigator.maybePop`, so it goes through the form's own
+/// `PopScope` and unsaved changes still ask first. The Save slot is, in
+/// order: [action] when given, else a Save button when [showSave] (an
+/// accent check icon on narrow / large-text bars so the title keeps its
+/// room; disabled while [onSave] is null), else a 44 px spacer that keeps
+/// the title centred.
+class GlassFormTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const GlassFormTopBar({
+    super.key,
+    required this.title,
+    this.showSave = false,
+    this.onSave,
+    this.saveLabel,
+    this.action,
+    this.onClose,
+    this.closeEnabled = true,
+    this.closeLabel,
+  });
+
+  final String title;
+
+  /// Loading / error / not-found states leave Save out.
+  final bool showSave;
+
+  /// Null shows Save disabled (e.g. while a save is in flight).
+  final VoidCallback? onSave;
+
+  /// Defaults to `commonSave`.
+  final String? saveLabel;
+
+  /// Replaces the Save slot (e.g. an icon-only check).
+  final Widget? action;
+
+  /// Defaults to `Navigator.maybePop`.
+  final VoidCallback? onClose;
+
+  /// False disables Close (e.g. while saving).
+  final bool closeEnabled;
+
+  /// Defaults to `commonClose`.
+  final String? closeLabel;
+
+  /// Phone 10 + 44 + 10, desktop 22 + 44 + 14 (plus the top safe area).
+  @override
+  Size get preferredSize => const Size.fromHeight(80);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final mq = MediaQuery.of(context);
+    final desk = context.isExpanded;
+    return Material(
+      type: MaterialType.transparency,
+      child: Padding(
+        padding: EdgeInsetsDirectional.fromSTEB(
+          desk ? 32 : 16,
+          mq.padding.top + (desk ? 22 : 10),
+          desk ? 32 : 16,
+          desk ? 14 : 10,
+        ),
+        child: Row(
+          children: [
+            HIconButton(
+              icon: Icons.close_rounded,
+              label: closeLabel ?? l10n.commonClose,
+              onPressed: closeEnabled
+                  ? (onClose ?? () => Navigator.of(context).maybePop())
+                  : null,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: desk ? TextAlign.start : TextAlign.center,
+                  style: hText(
+                    context,
+                    desk ? 22 : 16,
+                    weight: desk ? FontWeight.w800 : FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            action ?? _save(context, l10n),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _save(BuildContext context, AppLocalizations l10n) {
+    if (!showSave) return const SizedBox(width: 44);
+    final label = saveLabel ?? l10n.commonSave;
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    if (MediaQuery.sizeOf(context).width / scale < 400) {
+      return HIconButton(
+        icon: Icons.check_rounded,
+        label: label,
+        accent: true,
+        onPressed: onSave,
+      );
+    }
+    // The small pill is 40; stretch it to the 44 px tap-target floor.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 44),
+      child: HButton(small: true, label: label, onPressed: onSave),
+    );
+  }
+}
 
 /// Round search button (phone top bar default action).
 class ShellSearchButton extends StatelessWidget {

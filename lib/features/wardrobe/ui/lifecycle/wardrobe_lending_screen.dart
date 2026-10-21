@@ -557,24 +557,34 @@ class _ReturnLendingSheetState extends State<_ReturnLendingSheet> {
           style: hText(context, 14.5, color: g.inkSoft),
         ),
         const SizedBox(height: 16),
-        DropdownButtonFormField<String?>(
-          initialValue: _condition,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.wardrobeLendingConditionAfterLabel,
-          ),
-          items: [
-            DropdownMenuItem<String?>(
-              value: null,
-              child: Text(l10n.wardrobeLendingConditionNotRecorded),
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+          child: Text(
+            l10n.wardrobeLendingConditionAfterLabel,
+            style: hText(
+              context,
+              13,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
             ),
-            for (final condition in kWardrobeLendingConditions)
-              DropdownMenuItem<String?>(
-                value: condition,
-                child: Text(wardrobeConditionLabel(l10n, condition)),
+          ),
+        ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final condition in <String?>[
+              null,
+              ...kWardrobeLendingConditions,
+            ])
+              HChip(
+                label: condition == null
+                    ? l10n.wardrobeLendingConditionNotRecorded
+                    : wardrobeConditionLabel(l10n, condition),
+                selected: _condition == condition,
+                onTap: () => setState(() => _condition = condition),
               ),
           ],
-          onChanged: (value) => setState(() => _condition = value),
         ),
         const SizedBox(height: 12),
         TextField(
@@ -587,17 +597,16 @@ class _ReturnLendingSheetState extends State<_ReturnLendingSheet> {
           ),
         ),
         const SizedBox(height: 18),
-        // A FilledButton keeps the sheet's submit reachable by widget type
-        // in the shared planning tests.
-        FilledButton.icon(
+        HButton(
+          full: true,
+          icon: Icons.assignment_return_outlined,
+          label: l10n.wardrobeLendReturnAction,
           onPressed: () => Navigator.of(context).pop((
             _condition,
             _notesController.text.trim().isEmpty
                 ? null
                 : _notesController.text.trim(),
           )),
-          icon: const Icon(Icons.assignment_return_outlined),
-          label: Text(l10n.wardrobeLendReturnAction),
         ),
       ],
     );

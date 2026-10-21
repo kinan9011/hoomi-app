@@ -3,14 +3,29 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_spool_detail_controller.dart';
 import '../../models/printing_models.dart';
 import 'printing_number_input.dart';
 import 'printing_weight_gauge.dart';
 
-/// Modal bottom sheet for recording spool consumption.
+/// Opens [PrintingWeightAdjustSheet] in a glass sheet (a dialog from 900 px).
+Future<void> showPrintingWeightAdjustSheet(
+  BuildContext context, {
+  required String spoolId,
+  required double currentWeight,
+}) => showGlassSheet<void>(
+  context,
+  title: AppLocalizations.of(context)!.printingWeightAdjustTitle,
+  builder: (_) =>
+      PrintingWeightAdjustSheet(spoolId: spoolId, currentWeight: currentWeight),
+);
+
+/// Sheet body for recording spool consumption (open it with
+/// [showPrintingWeightAdjustSheet]).
 ///
 /// 3 tabs (Phase 20 backend contract):
 ///   - By weight (used) — POST /use with useWeightG (delta)
@@ -244,110 +259,83 @@ class _PrintingWeightAdjustSheetState
     final weightUsed = s?.weightUsed ?? 0.0;
     final remaining = (weightTotal - weightUsed).clamp(0.0, weightTotal);
 
-    return SafeArea(
-      // Scrollable so the fixed-height tab body never overflows on short
-      // screens, with the keyboard up, or at large text scales.
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(
-          HoomiSpacing.lg,
-          HoomiSpacing.lg,
-          HoomiSpacing.lg,
-          MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.md,
+    // The title, close button and scrolling come from the glass sheet
+    // ([showPrintingWeightAdjustSheet]).
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.printingWeightAdjustCapacityHint(
+            remaining.toStringAsFixed(0),
+            weightTotal.toStringAsFixed(0),
+            weightUsed.toStringAsFixed(0),
+          ),
+          style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 32,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: colors.surfaceAlt,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-                ),
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              l10n.printingWeightAdjustTitle,
-              style: textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              l10n.printingWeightAdjustCapacityHint(
-                remaining.toStringAsFixed(0),
-                weightTotal.toStringAsFixed(0),
-                weightUsed.toStringAsFixed(0),
-              ),
-              style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            PrintingWeightGauge(remaining: remaining, initial: weightTotal),
-            const SizedBox(height: HoomiSpacing.md),
-            TabBar(
-              controller: _tabController,
-              // Scrollable so long German/Arabic labels keep their width
-              // instead of wrapping letter by letter.
-              isScrollable: true,
-              tabAlignment: TabAlignment.center,
-              labelStyle: textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-              unselectedLabelStyle: textTheme.titleSmall,
-              tabs: [
-                Tab(text: l10n.printingWeightAdjustModeByWeight),
-                Tab(text: l10n.printingWeightAdjustModeByLength),
-                Tab(text: l10n.printingWeightAdjustModeFromScale),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            SizedBox(
-              height: 220,
-              child: TabBarView(
-                controller: _tabController,
-                children: [
-                  _ByWeightTab(
-                    controller: _weightCtrl,
-                    errorText: _weightError,
-                    submitting: _submitting,
-                    onSubmit: _submitByWeight,
-                  ),
-                  _ByLengthTab(
-                    controller: _lengthCtrl,
-                    errorText: _lengthError,
-                    submitting: _submitting,
-                    spool: s,
-                    onSubmit: _submitByLength,
-                  ),
-                  _FromScaleTab(
-                    controller: _grossCtrl,
-                    errorText: _grossError,
-                    submitting: _submitting,
-                    spool: s,
-                    onSubmit: _submitByScale,
-                  ),
-                ],
-              ),
-            ),
-            if (_conflictMessage != null) ...[
-              const SizedBox(height: HoomiSpacing.sm),
-              _InlineErrorChip(
-                message: _conflictMessage!,
-                onRetry: _retryAttempted ? null : _onRetryPressed,
-                retryLabel: l10n.printingWeightAdjustRetry,
-              ),
-            ],
-            const SizedBox(height: HoomiSpacing.sm),
-            OutlinedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(l10n.printingWeightAdjustDismiss),
-            ),
+        const SizedBox(height: HoomiSpacing.md),
+        PrintingWeightGauge(remaining: remaining, initial: weightTotal),
+        const SizedBox(height: HoomiSpacing.md),
+        TabBar(
+          controller: _tabController,
+          // Scrollable so long German/Arabic labels keep their width
+          // instead of wrapping letter by letter.
+          isScrollable: true,
+          tabAlignment: TabAlignment.center,
+          labelStyle: textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+          unselectedLabelStyle: textTheme.titleSmall,
+          tabs: [
+            Tab(text: l10n.printingWeightAdjustModeByWeight),
+            Tab(text: l10n.printingWeightAdjustModeByLength),
+            Tab(text: l10n.printingWeightAdjustModeFromScale),
           ],
         ),
-      ),
+        const SizedBox(height: HoomiSpacing.md),
+        SizedBox(
+          height: 220,
+          child: TabBarView(
+            controller: _tabController,
+            children: [
+              _ByWeightTab(
+                controller: _weightCtrl,
+                errorText: _weightError,
+                submitting: _submitting,
+                onSubmit: _submitByWeight,
+              ),
+              _ByLengthTab(
+                controller: _lengthCtrl,
+                errorText: _lengthError,
+                submitting: _submitting,
+                spool: s,
+                onSubmit: _submitByLength,
+              ),
+              _FromScaleTab(
+                controller: _grossCtrl,
+                errorText: _grossError,
+                submitting: _submitting,
+                spool: s,
+                onSubmit: _submitByScale,
+              ),
+            ],
+          ),
+        ),
+        if (_conflictMessage != null) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          _InlineErrorChip(
+            message: _conflictMessage!,
+            onRetry: _retryAttempted ? null : _onRetryPressed,
+            retryLabel: l10n.printingWeightAdjustRetry,
+          ),
+        ],
+        const SizedBox(height: HoomiSpacing.sm),
+        HButton.glass(
+          full: true,
+          label: l10n.printingWeightAdjustDismiss,
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ],
     );
   }
 }
@@ -386,19 +374,13 @@ class _ByWeightTab extends StatelessWidget {
             style: textTheme.bodyLarge,
           ),
           const SizedBox(height: HoomiSpacing.md),
-          FilledButton(
+          HButton(
+            full: true,
+            label: l10n.printingWeightAdjustSubmitUse(
+              l10n.printingWeightAdjustModeByWeight,
+            ),
+            loading: submitting,
             onPressed: submitting ? null : onSubmit,
-            child: submitting
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(
-                    l10n.printingWeightAdjustSubmitUse(
-                      l10n.printingWeightAdjustModeByWeight,
-                    ),
-                  ),
           ),
         ],
       ),
@@ -454,19 +436,13 @@ class _ByLengthTab extends StatelessWidget {
             ),
           ],
           const SizedBox(height: HoomiSpacing.md),
-          FilledButton(
+          HButton(
+            full: true,
+            label: l10n.printingWeightAdjustSubmitUse(
+              l10n.printingWeightAdjustModeByLength,
+            ),
+            loading: submitting,
             onPressed: submitting ? null : onSubmit,
-            child: submitting
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(
-                    l10n.printingWeightAdjustSubmitUse(
-                      l10n.printingWeightAdjustModeByLength,
-                    ),
-                  ),
           ),
         ],
       ),
@@ -516,15 +492,11 @@ class _FromScaleTab extends StatelessWidget {
             ),
           ],
           const SizedBox(height: HoomiSpacing.md),
-          FilledButton(
+          HButton(
+            full: true,
+            label: l10n.printingWeightAdjustSubmitRecord,
+            loading: submitting,
             onPressed: submitting ? null : onSubmit,
-            child: submitting
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(l10n.printingWeightAdjustSubmitRecord),
           ),
         ],
       ),
@@ -545,36 +517,35 @@ class _InlineErrorChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final danger = context.glass.danger;
     return Container(
       decoration: BoxDecoration(
-        color: colors.error.withValues(alpha: 0.10),
+        color: danger.bg,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        HoomiSpacing.md,
+        HoomiSpacing.xs,
+        HoomiSpacing.xs,
+        HoomiSpacing.xs,
       ),
       child: Row(
         children: [
-          Icon(Icons.error_outline, size: 18, color: colors.error),
+          Icon(Icons.error_outline, size: 18, color: danger.fg),
           const SizedBox(width: HoomiSpacing.xs),
           Expanded(
             child: Text(
               message,
-              style: textTheme.bodySmall?.copyWith(
-                color: colors.error,
-                fontWeight: FontWeight.w600,
+              style: hText(
+                context,
+                13,
+                weight: FontWeight.w600,
+                color: danger.fg,
               ),
             ),
           ),
           if (onRetry != null)
-            TextButton(
-              onPressed: onRetry,
-              style: TextButton.styleFrom(foregroundColor: colors.error),
-              child: Text(retryLabel),
-            ),
+            HButton.ghost(small: true, label: retryLabel, onPressed: onRetry),
         ],
       ),
     );

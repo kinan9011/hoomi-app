@@ -784,7 +784,15 @@ void main() {
 
     final l10n = await AppLocalizations.delegate.load(const Locale('ar'));
     expect(find.text(l10n.wardrobeTodayAction), findsOneWidget);
-    expect(find.byType(GlassCard), findsNWidgets(2));
+    expect(find.byType(GlassCard), findsWidgets);
+    // Wave 12: button labels wrap instead of being cut, so at 2x the second
+    // card sits below the lazy list's cache extent until scrolled to.
+    await tester.scrollUntilVisible(
+      find.text('Blue jeans'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Blue jeans'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

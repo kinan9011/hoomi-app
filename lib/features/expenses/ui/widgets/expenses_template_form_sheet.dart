@@ -468,32 +468,29 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
             onChanged: (v) => _updateForm(_form.copyWith(comment: v)),
           ),
           const SizedBox(height: HoomiSpacing.md),
-          SwitchListTile(
+          _ToggleRow(
             key: const Key('templateForm.autoExecute'),
-            title: Text(l10n.templatesFieldAutoExecute),
+            title: l10n.templatesFieldAutoExecute,
             value: _form.autoExecute,
-            contentPadding: EdgeInsets.zero,
             onChanged: (v) => _updateForm(_form.copyWith(autoExecute: v)),
           ),
-          SwitchListTile(
+          _ToggleRow(
             key: const Key('templateForm.isActive'),
-            title: Text(l10n.templatesFieldIsActive),
+            title: l10n.templatesFieldIsActive,
             value: _form.isActive,
-            contentPadding: EdgeInsets.zero,
             onChanged: (v) => _updateForm(_form.copyWith(isActive: v)),
           ),
-          SwitchListTile(
+          _ToggleRow(
             key: const Key('templateForm.isScheduled'),
-            title: Text(l10n.templatesFieldIsScheduled),
+            title: l10n.templatesFieldIsScheduled,
             // The backend update DTO has no templateType, so the kind
             // cannot change after creation. Flipping it off on a
             // scheduled template used to send interval 0 for a row that
             // stays "scheduled" — which hangs the backend scheduler.
             subtitle: isEdit
-                ? Text(l10n.expensesTemplateTypeLocked)
-                : Text(l10n.expensesTemplateScheduledHint),
+                ? l10n.expensesTemplateTypeLocked
+                : l10n.expensesTemplateScheduledHint,
             value: _isScheduled,
-            contentPadding: EdgeInsets.zero,
             onChanged: isEdit
                 ? null
                 : (v) {
@@ -695,5 +692,47 @@ class _CommaToDotFormatter extends TextInputFormatter {
   ) {
     if (!newValue.text.contains(',')) return newValue;
     return newValue.copyWith(text: newValue.text.replaceAll(',', '.'));
+  }
+}
+
+/// Title (+ help text) and a glass switch; the whole row toggles. A null
+/// [onChanged] locks it (dimmed, announced as disabled).
+class _ToggleRow extends StatelessWidget {
+  const _ToggleRow({
+    super.key,
+    required this.title,
+    required this.value,
+    required this.onChanged,
+    this.subtitle,
+  });
+
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final change = onChanged;
+    // Screen readers: the switch says the title, the help text follows as
+    // the hint ("Title, switch, on, help"), each read once.
+    return MergeSemantics(
+      child: Semantics(
+        hint: subtitle,
+        child: HRow(
+          title: ExcludeSemantics(child: Text(title)),
+          subtitle: subtitle == null
+              ? null
+              : ExcludeSemantics(child: Text(subtitle!)),
+          onTap: change == null ? null : () => change(!value),
+          trailing: HToggle(
+            value: value,
+            semanticLabel: title,
+            enabled: change != null,
+            onChanged: change ?? (_) {},
+          ),
+        ),
+      ),
+    );
   }
 }

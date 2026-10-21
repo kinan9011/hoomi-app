@@ -16,11 +16,27 @@ import 'package:hoomi_app/features/dashboard/home/today_attention_provider.dart'
 import 'package:hoomi_app/features/dashboard/models/analytics_models.dart';
 import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
+import 'package:hoomi_app/core/websocket/websocket_provider.dart';
+import 'package:hoomi_app/features/food/data/food_repository.dart';
 import 'package:hoomi_app/features/food/models/food_models.dart';
 import 'package:hoomi_app/features/maintenance/data/maintenance_repository.dart';
 import 'package:hoomi_app/features/shell/data/module_nav_tree.dart';
 import 'package:hoomi_app/features/subscription_tracker/models/subscription_tracker_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+
+/// `GET /food/items`: [expired] for `expired=true`, else [soon].
+class _PagedFoodRepository extends Fake implements FoodRepository {
+  _PagedFoodRepository(this.expired, this.soon);
+
+  final FoodItemPaginatedResult expired;
+  final FoodItemPaginatedResult soon;
+
+  @override
+  Future<FoodItemPaginatedResult> fetchFoodItems(
+    FoodItemQuery query, {
+    CancelToken? cancelToken,
+  }) async => query.expired == true ? expired : soon;
+}
 
 /// Dashboard controller whose maintenance alerts come from [alerts]; never
 /// touches the network.
@@ -478,5 +494,32 @@ void main() {
     expect(items[1].subtitle, 'Overdue by 2 days');
     expect(items[2].title, 'Eating out is over budget');
     expect(items[4].title, '1 food expires soon');
+  });
+
+  test('food in both the expired and the soon list counts once (W5)', () async {
+    final milk = _food('milk', 'Milk', DateTime(2026, 10, 17));
+    final container = ProviderContainer(
+      overrides: [
+        foodRepositoryProvider.overrideWithValue(
+          _PagedFoodRepository(
+            FoodItemPaginatedResult(
+              items: [milk, _food('bread', 'Bread', DateTime(2026, 10, 18))],
+              total: 2,
+            ),
+            FoodItemPaginatedResult(
+              items: [milk, _food('eggs', 'Eggs', DateTime(2026, 10, 22))],
+              total: 2,
+            ),
+          ),
+        ),
+        wsEventStreamProvider.overrideWith((ref) => const Stream.empty()),
+      ],
+    );
+    addTearDown(container.dispose);
+    final sub = container.listen(attentionFoodProvider, (_, _) {});
+    addTearDown(sub.close);
+    final food = await container.read(attentionFoodProvider.future);
+    expect(food.total, 3);
+    expect(food.items.map((f) => f.id), ['milk', 'bread', 'eggs']);
   });
 }

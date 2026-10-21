@@ -6,6 +6,7 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/trash_row.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
 import '../../shell/widgets/glass_top_bar.dart';
@@ -73,7 +74,8 @@ class TrashBinScreen extends ConsumerWidget {
                 GlassList(
                   children: [
                     for (final item in items)
-                      _TrashRow(
+                      _trashRow(
+                        l10n,
                         name: item.name,
                         subtitle: item.location?.name ?? '',
                         daysLeft: _daysUntilExpiry(item.expiresAt),
@@ -91,6 +93,28 @@ class TrashBinScreen extends ConsumerWidget {
       ),
     );
   }
+
+  /// One trashed item ([TrashRow]) with its location and countdown pill.
+  Widget _trashRow(
+    AppLocalizations l10n, {
+    required String name,
+    required String subtitle,
+    required int? daysLeft,
+    required bool busy,
+    required VoidCallback onRestore,
+    required VoidCallback onDelete,
+  }) => TrashRow(
+    name: name,
+    hue: HoomiModule.inventory.hue,
+    details: subtitle,
+    daysLeft: daysLeft,
+    daysLeftSemantics: daysLeft == null
+        ? null
+        : l10n.itemsListTrashExpiresIn(daysLeft),
+    busy: busy,
+    onRestore: onRestore,
+    onDelete: onDelete,
+  );
 
   int? _daysUntilExpiry(DateTime? expiresAt) {
     if (expiresAt == null) return null;
@@ -173,95 +197,6 @@ class TrashBinScreen extends ConsumerWidget {
       context,
       failed == 0 ? l10n.trashEmpty : l10n.itemsListTrashEmptyPartial(failed),
       icon: failed == 0 ? Icons.check_circle_rounded : Icons.error_rounded,
-    );
-  }
-}
-
-/// One trashed item: thumb, name, [subtitle], countdown pill (warn at two
-/// days or less), then a tonal Restore and Delete forever 8 px apart —
-/// beside the text from 600 px, under it on phones and at large text.
-class _TrashRow extends StatelessWidget {
-  const _TrashRow({
-    required this.name,
-    required this.subtitle,
-    required this.daysLeft,
-    required this.busy,
-    required this.onRestore,
-    required this.onDelete,
-  });
-
-  final String name;
-  final String subtitle;
-  final int? daysLeft;
-  final bool busy;
-  final VoidCallback onRestore;
-  final VoidCallback onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final days = daysLeft;
-    final stacked =
-        MediaQuery.sizeOf(context).width < 600 ||
-        MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    final Widget actions = busy
-        ? const SizedBox.square(
-            dimension: 44,
-            child: Center(
-              child: SizedBox.square(
-                dimension: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ),
-          )
-        : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: HButton.tonal(
-                  label: l10n.trashRestore,
-                  onPressed: onRestore,
-                ),
-              ),
-              const SizedBox(width: 8),
-              HIconButton(
-                icon: Icons.delete_forever_rounded,
-                label: l10n.trashDeleteForever,
-                onPressed: onDelete,
-              ),
-            ],
-          );
-
-    return HRow(
-      leading: HThumb(
-        icon: Icons.inventory_2_rounded,
-        hue: HoomiModule.inventory.hue,
-        size: 44,
-      ),
-      title: Text(name),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (subtitle.isNotEmpty)
-            Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
-          if (days != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Semantics(
-                label: l10n.itemsListTrashExpiresIn(days),
-                excludeSemantics: true,
-                child: HPill(
-                  icon: Icons.schedule_rounded,
-                  label: l10n.trashDaysLeft(days),
-                  tone: days <= 2 ? HTone.warn : HTone.info,
-                ),
-              ),
-            ),
-          if (stacked)
-            Padding(padding: const EdgeInsets.only(top: 10), child: actions),
-        ],
-      ),
-      trailing: stacked ? null : actions,
     );
   }
 }

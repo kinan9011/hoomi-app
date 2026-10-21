@@ -601,16 +601,11 @@ class _ScheduleTile extends StatelessWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Opacity(
-            opacity: busy ? 0.5 : 1,
-            child: IgnorePointer(
-              ignoring: busy,
-              child: HToggle(
-                value: schedule.enabled,
-                semanticLabel: l10n.adminBackupScheduleEnabled,
-                onChanged: onToggle,
-              ),
-            ),
+          HToggle(
+            value: schedule.enabled,
+            semanticLabel: l10n.adminBackupScheduleEnabled,
+            enabled: !busy,
+            onChanged: onToggle,
           ),
           PopupMenuButton<String>(
             tooltip: l10n.moreOptions,

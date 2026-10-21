@@ -293,7 +293,9 @@ class _ContractCard extends ConsumerWidget {
   String _dateRange() {
     final fmt = DateFormat('d MMM yyyy', l10n.localeName);
     if (contract.validUntil == null) {
-      return '${fmt.format(contract.validFrom)} →';
+      // Open-ended: the arrow points along the reading direction.
+      final arrow = Bidi.isRtlLanguage(l10n.localeName) ? '←' : '→';
+      return '${fmt.format(contract.validFrom)} $arrow';
     }
     return '${fmt.format(contract.validFrom)} – ${fmt.format(contract.validUntil!)}';
   }

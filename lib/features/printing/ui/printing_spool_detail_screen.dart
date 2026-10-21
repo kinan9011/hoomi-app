@@ -472,18 +472,10 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
   // ── Sheet helpers ──────────────────────────────────────────────────────────
 
   void _showWeightAdjustSheet(BuildContext context, SpoolOut spool) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) => PrintingWeightAdjustSheet(
-        spoolId: spoolId,
-        currentWeight: spool.weightRemaining,
-      ),
+    showPrintingWeightAdjustSheet(
+      context,
+      spoolId: spoolId,
+      currentWeight: spool.weightRemaining,
     );
   }
 
@@ -685,15 +677,10 @@ class _LowBanner extends ConsumerWidget {
       ),
       actionLabel: canShop ? l10n.printingSpoolBuyMore : null,
       onAction: canShop
-          ? () => showModalBottomSheet<bool>(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              showDragHandle: true,
-              builder: (_) => AddToShoppingListSheet(
-                name: name,
-                unit: PantryUnit.piece.toJson(),
-              ),
+          ? () => AddToShoppingListSheet.show(
+              context,
+              name: name,
+              unit: PantryUnit.piece.toJson(),
             )
           : null,
     );

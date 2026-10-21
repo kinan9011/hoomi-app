@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -422,7 +424,36 @@ void main() {
       expect(find.text('Microsoft Entra'), findsOneWidget);
     });
 
-    testWidgets('hides the passkey card when there are none', (tester) async {
+    testWidgets(
+      '0 passkeys on a passkey platform still offers "Add a passkey"',
+      (tester) async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.android;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+        await _pump(
+          tester,
+          const SecurityScreen(),
+          security: _richSecurityState().copyWith(
+            status: const AsyncData(
+              TwoFactorStatus(
+                totpEnabled: false,
+                webauthnCount: 0,
+                recoveryCodesRemaining: 0,
+              ),
+            ),
+          ),
+        );
+
+        expect(find.text('Passkey / WebAuthn'), findsOneWidget);
+        expect(find.byKey(const Key('security.passkey.add')), findsOneWidget);
+        expect(find.text('Enable 2FA'), findsOneWidget);
+        debugDefaultTargetPlatformOverride = null;
+      },
+    );
+
+    testWidgets('hides the passkey card with 0 passkeys where none can be '
+        'added', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
       await _pump(
         tester,
         const SecurityScreen(),
@@ -438,7 +469,9 @@ void main() {
       );
 
       expect(find.text('Passkey / WebAuthn'), findsNothing);
+      expect(find.byKey(const Key('security.passkey.add')), findsNothing);
       expect(find.text('Enable 2FA'), findsOneWidget);
+      debugDefaultTargetPlatformOverride = null;
     });
 
     testWidgets('TOTP setup shows QR, secret, code entry and can cancel', (

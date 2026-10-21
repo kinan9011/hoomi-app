@@ -76,13 +76,49 @@ class NavRow extends StatelessWidget {
     final radius = BorderRadius.circular(14);
     // One semantics node for icon + label; [trailing] (the expand chevron,
     // the premium lock) keeps its own nodes so screen readers reach it.
-    Widget labelled(Widget child) => Semantics(
+    // The node spans the full row height (≥ 44 px tap target), not just
+    // the icon/label line.
+    final labelled = Semantics(
       button: true,
       selected: selected,
       label: label,
       excludeSemantics: true,
       onTap: onTap,
-      child: child,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: density.minHeight),
+        child: Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(
+            rail ? 0 : 10,
+            4,
+            rail ? 0 : (trailing == null ? 10 : 0),
+            4,
+          ),
+          child: rail
+              ? Center(child: leading)
+              : Row(
+                  children: [
+                    SizedBox(
+                      width: density.box,
+                      child: Center(child: leading),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: hText(
+                          context,
+                          density.font,
+                          weight: FontWeight.w700,
+                          color: color,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+        ),
+      ),
     );
     Widget row = Material(
       type: MaterialType.transparency,
@@ -96,52 +132,19 @@ class NavRow extends StatelessWidget {
             color: selected ? g.accentSoft : Colors.transparent,
             borderRadius: radius,
           ),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: density.minHeight),
-            child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                rail ? 0 : 10,
-                4,
-                rail ? 0 : (trailing == null ? 10 : 0),
-                4,
-              ),
-              child: IconTheme.merge(
-                data: IconThemeData(color: color, size: density.icon),
-                child: rail
-                    ? labelled(Center(child: leading))
-                    : Row(
-                        children: [
-                          Expanded(
-                            child: labelled(
-                              Row(
-                                children: [
-                                  SizedBox(
-                                    width: density.box,
-                                    child: Center(child: leading),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Text(
-                                      label,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: hText(
-                                        context,
-                                        density.font,
-                                        weight: FontWeight.w700,
-                                        color: color,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          ?trailing,
-                        ],
+          child: IconTheme.merge(
+            data: IconThemeData(color: color, size: density.icon),
+            child: trailing == null || rail
+                ? labelled
+                : Row(
+                    children: [
+                      Expanded(child: labelled),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: trailing,
                       ),
-              ),
-            ),
+                    ],
+                  ),
           ),
         ),
       ),

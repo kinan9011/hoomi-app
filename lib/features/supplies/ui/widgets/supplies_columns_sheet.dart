@@ -59,7 +59,6 @@ class _SuppliesColumnsSheetState extends State<SuppliesColumnsSheet> {
                 Text(
                   l10n.columns,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontFamily: 'Roboto',
                     fontSize: 20,
                     fontWeight: FontWeight.w500,
                   ),

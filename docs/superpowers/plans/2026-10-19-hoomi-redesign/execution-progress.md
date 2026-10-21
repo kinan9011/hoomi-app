@@ -20,8 +20,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | 08 | food-and-shopping | done | `494778ae` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5882 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 09 | money | done | `8cfece0e` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6186 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 10 | home-and-hobbies | done | `dbb1afd0` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6501 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 11 | settings-account-onboarding | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6903 ~29 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 12 | polish-and-hardening | pending | | |
+| 11 | settings-account-onboarding | done | `c79b1bb2` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6903 ~29 0 fail; guard 3/3; `flutter build linux --debug` ok |
+| 12 | polish-and-hardening | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +7033 ~29 0 fail; `route_inventory_test` pass; goldens 12/12 stable x2; `flutter build linux --debug` ok |
 | final | verification | pending | | |
 
 ## Orchestrator notes
@@ -539,3 +539,32 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 - **Limitations:**
   - No GUI smoke walk (headless). The smoke script is covered only by widget tests (onboarding in Arabic, picks → layout, Look & feel, Your apps toggle, replay, login server row, admin desktop sidebar).
   - Not device-tested: keyboard insets in glass form sheets, passkeys, SSO, biometrics.
+
+### Wave 12 — polish-and-hardening
+
+- **Process:** 9 slices (S2–S9, S6 split a/b), each implemented, reviewed and fix-rounded; ledger in `.superpowers/sdd/wave-12-polish-and-hardening/` (gitignored). The first session stopped on a usage limit while S8 (goldens) was running; the recovery session fixed the half-applied S8 lib edit (`items_list_screen.dart` `_ItemsHeader` full-width Wrap, which also fixes the centred count/sort row), regenerated the goldens and ran three final read-only reviews (shortcuts + W11 decisions, deferred Wave 12 items, whole wave vs plan). No Critical/Important findings left.
+- **Decisions (rulings):**
+  - R1: a11y tests use `kHoomiTapTargetGuideline` (44 px, Global Constraint), not Android's 48. All a11y matrices now use 44.
+  - R2: no real-device raster profiling (headless). `GlassBlurBudget` (`kGlassBlurBudget` 24) + `RepaintBoundary` were added proactively; raster times not measured.
+  - R3: goldens use Plus Jakarta Sans OFL TTFs shipped as test assets (`test/redesign/goldens/fonts/`, loaded with `FontLoader`); app runtime font loading unchanged.
+  - R4: no push/PR; branch finish limited to the wave commit.
+  - R5: `extendBody` not flipped; the bottom bar keeps its own space (`adaptive_shell.dart` comment updated).
+  - R6: legacy dashboard sections (wardrobe, printing, maintenance, subscriptions) migrate to Wide Home blocks; `upcoming` migrates to Today + a Wide calendar block.
+  - R7: Wide blocks show at most 3 events / 1 alert / 1 item / 2 spools; the rest is one tap away via the block's module root.
+  - Orchestrator decisions applied: "Add a passkey" reachable with 0 passkeys (`security_screen.dart`, hidden only where the platform can't add one); onboarding flush GETs first and does not overwrite an existing account's `enabled_modules`/locale/currency (`onboarding_flush_service.dart`, `preferences_repository.dart` omits empty `enabled_modules`); "Show welcome again" confirms before replacing a non-default layout (`onboarding_screen.dart`, red `ConfirmDeleteSheet` labelled "Replace" — no neutral glass confirm exists).
+  - D4 shortcut audit passed before dead dashboard code was deleted: wardrobe today/lending/item, printing create/spool, maintenance item/task, upcoming event route, subscription root/retry are all one tap from the Wide Home widgets (`lib/features/dashboard/home/widget_bodies.dart`, tests in `test/features/dashboard/home_shortcuts_test.dart`).
+- **Files/APIs for later work:**
+  - Primitives: `HTapTarget` (`pressable.dart`, 44 px hit area around 40/42 px visuals in `HChip`, `HButton.small`, `HIconButton`, `HSeg`); `HToggle(enabled:)`; `HField(textInputAction:, inputFormatters:, enabled:)`; `HButton` labels wrap to 2 lines and shrink long words; `GlassBlurBudget(itemCount:)`.
+  - Shell: `GlassFormTopBar`; close-leading `shellTopBar` drops shell actions (`showShellActions` override); bell skips push on `/notifications`; `HoomiModule.food.rootRoute` = `/pantry`; `glassPageTransitions` in `app_theme.dart` (iOS clips, others fade the covered page).
+  - Core: `core/widgets/glass/glass_footer_sheet.dart` (was `ShoppingSheetFrame`), `core/widgets/trash_row.dart`, `_shared/greyed_out.dart`, `_shared/branding/` (breaks admin↔shell cycle), `HoomiColors.lightAccent` (AA contrast for every hue, grey chroma cutoff 0.005), `HoomiGlass.warnHue`/`dangerHue`, `moneyCollectionCurrencyProvider` (Home + money hub hero use `GroupInfo.currency`), `legacy_dashboard_prefs.dart` (clears old `dashboard_*` keys once `shell_layout_v1` exists).
+  - Tests: `test/redesign/rtl_layout_test.dart` (31), `test/redesign/a11y_test.dart` (27), `test/core/theme/contrast_test.dart` (all hues × both brightnesses), `test/perf/glass_scroll_perf_test.dart`, `test/redesign/goldens/` (12 goldens; update with `flutter test --update-goldens test/redesign/goldens`).
+  - Cleanup: 19 dead lib files (+6 obsolete tests) deleted (old dashboard sections/registry/layout controller, `responsive_scaffold`, `quick_action_card`, `hoomi_shadows`, …); 1151 unused ARB keys removed (en/ar/de); `liquid_glass_easy` and `flutter_reorderable_grid_view` removed from pubspec; `Env.defaultCardStyle` gone; Roboto overrides removed; manifest drawer label `pantryModule` → `moduleShortPantry`. `.claude/CLAUDE.md` updated; `docs/DESIGN_HANDOFF.md` marked superseded.
+- **Tests:** `flutter test -j 2` **+7033, 29 skipped, 0 failed** (+130 vs wave 11); goldens 12/12, two consecutive identical runs; `route_inventory_test` passes; `flutter analyze` 155 info, per-rule/file identical to baseline; `dart format` 0 changed; `flutter build linux --debug` ok.
+- **Limitations / left as is (documented, not done):**
+  - Golden Step 2 (side-by-side with `Hoomi Redesign.html` in a browser) not done; goldens were spot-checked visually.
+  - No GUI smoke walk, no device profiling (headless).
+  - Still Material by choice (slice reports S4/S6a/S6b): budget form fields and dropdowns, some subscription sheets, wardrobe/printing forms, admin subscriptions select-all/bulk dropdown, self-host URL field, join-sheet field.
+  - Quick-add "meter reading" sheet gets no `meters:` list (picker returns only an id), so it can't switch meters; same as before.
+  - Shopping list at 320 px / 2x text: first row below the fold, long quantities cut off.
+  - Calendar day cells ≈37 px at 320 px (grid geometry can't fit 44); maintenance "this week" count covers loaded pages only; "Spent on" excludes subcategories; expense filter Reset/Apply not pinned; Pantry −/+ reloads 7 requests; room-detail bulk bar has no Delete for delete-only users; shared-viewer search lacks `textInputAction`.
+  - Parked minors: `HoomiOneUiViewingHeader` used only by tests; orphan `@utilitiesReadingsReadingsPagination` ARB metadata (pre-existing); `fetchBranding` duplicated (admin keeps its error mapping); nav_rows premium lock paths unreachable while payments are off.

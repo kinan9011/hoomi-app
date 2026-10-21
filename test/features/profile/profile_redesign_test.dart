@@ -6,6 +6,7 @@
 // glass sheets) and the D8 omission (no biometrics control).
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,6 +28,7 @@ import 'package:hoomi_app/features/profile/ui/edit_profile_screen.dart';
 import 'package:hoomi_app/features/profile/ui/profile_screen.dart';
 import 'package:hoomi_app/features/profile/ui/security_screen.dart';
 import 'package:hoomi_app/features/profile/ui/widgets/profile_avatar.dart';
+import 'package:hoomi_app/features/profile/ui/widgets/security_method_card.dart';
 import 'package:hoomi_app/features/profile/ui/widgets/security_totp_section.dart';
 import 'package:hoomi_app/features/settings/controllers/active_group_notifier.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
@@ -398,7 +400,19 @@ void main() {
       );
 
       expect(find.text('Authenticator App'), findsOneWidget);
-      expect(find.widgetWithText(HPill, 'Off'), findsOneWidget);
+      // Scoped to the authenticator card: with 0 passkeys the passkey card
+      // (still offering "Add a passkey") shows its own Off pill.
+      final totpCard = find.ancestor(
+        of: find.text('Authenticator App'),
+        matching: find.byType(SecurityMethodCard),
+      );
+      expect(
+        find.descendant(
+          of: totpCard,
+          matching: find.widgetWithText(HPill, 'Off'),
+        ),
+        findsOneWidget,
+      );
       expect(
         find.text(
           'Two-factor authentication is not enabled. Add an extra layer of '
@@ -580,6 +594,60 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Recovery Codes'), findsOneWidget);
 
+      await tester.tap(find.text("I've saved them"));
+      await tester.pumpAndSettle();
+      expect(find.text('Recovery Codes'), findsNothing);
+    });
+
+    testWidgets('recovery codes: each sheet has its own lock, disposed with '
+        'it (no global state)', (tester) async {
+      await _pump(
+        tester,
+        Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () =>
+                  showRecoveryCodesSheet(context, const ['AAAA-1111']),
+              child: const Text('codes'),
+            ),
+          ),
+        ),
+        pushed: false,
+      );
+      // The sheet header's close button listens to the sheet's lock.
+      ValueListenable<bool> lock() => tester
+          .widget<ValueListenableBuilder<bool>>(
+            find
+                .ancestor(
+                  of: find.byTooltip('Close'),
+                  matching: find.byType(ValueListenableBuilder<bool>),
+                )
+                .first,
+          )
+          .valueListenable;
+
+      await tester.tap(find.text('codes'));
+      await tester.pumpAndSettle();
+      final first = lock();
+      expect(first.value, isFalse);
+      await tester.tap(find.text("I've saved them"));
+      await tester.pumpAndSettle();
+      expect(find.text('Recovery Codes'), findsNothing);
+      // The first sheet's lock went away with it.
+      expect(
+        () => ChangeNotifier.debugAssertNotDisposed(first as ChangeNotifier),
+        throwsFlutterError,
+      );
+
+      // A second sheet gets a fresh lock and is still locked.
+      await tester.tap(find.text('codes'));
+      await tester.pumpAndSettle();
+      final second = lock();
+      expect(identical(first, second), isFalse);
+      expect(second.value, isFalse);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Recovery Codes'), findsOneWidget);
       await tester.tap(find.text("I've saved them"));
       await tester.pumpAndSettle();
       expect(find.text('Recovery Codes'), findsNothing);

@@ -16,6 +16,7 @@ import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/recipe_detail_controller.dart';
 import '../data/recipes_repository.dart';
 import '../models/recipe_models.dart';
@@ -1187,10 +1188,11 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
           child: Column(
             children: [
               if (widget.showAppBar)
-                RecipeFormTopBar(
+                GlassFormTopBar(
                   title: title,
                   closeLabel: l10n.recipeCreateCancel,
-                  onClose: _busy ? null : _onClosePressed,
+                  onClose: _onClosePressed,
+                  closeEnabled: !_busy,
                 )
               else
                 SizedBox(height: MediaQuery.paddingOf(context).top),

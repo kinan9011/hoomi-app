@@ -305,14 +305,7 @@ class _ExpensesCategoryFormScreenState
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: widget.showAppBar
-          ? shellTopBar(
-              context,
-              title: titleText,
-              leading: TopBarLeading.close,
-              actions: const [],
-            )
-          : null,
+      appBar: widget.showAppBar ? GlassFormTopBar(title: titleText) : null,
       bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: _submitting,
         submitLabel: _isEdit

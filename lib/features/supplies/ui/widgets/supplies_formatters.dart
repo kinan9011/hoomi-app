@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../_shared/module_definitions.dart';
 
@@ -70,11 +71,10 @@ HTone? supplyStockTone(num quantity, int lowStockThreshold) {
 
 /// [HBar] hue for a supply's stock [tone] (from [supplyStockTone]), shared
 /// by the list card and the detail screen so both agree. HBar takes a hue,
-/// not a colour: these are the hues of HoomiGlass's danger and warn tones
-/// (`hoomi_glass.dart` `danger: tone(25, …)`, `warn: tone(70, …)`); no tone
-/// is the supplies module hue.
+/// not a colour: these are the hues of HoomiGlass's danger and warn tones;
+/// no tone is the supplies module hue.
 double supplyStockHue(HTone? tone) => switch (tone) {
-  HTone.danger => 25,
-  HTone.warn => 70,
+  HTone.danger => HoomiGlass.dangerHue,
+  HTone.warn => HoomiGlass.warnHue,
   _ => HoomiModule.supplies.hue,
 };

@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import '../../../core/routing/generated/manifest.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/time/hoomi_clock.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/glass/glass.dart';
@@ -43,7 +44,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   @override
   void initState() {
     super.initState();
-    _focusedDay = DateUtils.dateOnly(DateTime.now());
+    _focusedDay = DateUtils.dateOnly(HoomiClock.now());
     _selectedDay = _focusedDay;
     WidgetsBinding.instance.addPostFrameCallback((_) => _loadFocusedMonth());
   }
@@ -77,7 +78,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       if (_selectedDay.year != clamped.year ||
           _selectedDay.month != clamped.month) {
         _selectedDay = _isCurrentMonth(clamped)
-            ? DateUtils.dateOnly(DateTime.now())
+            ? DateUtils.dateOnly(HoomiClock.now())
             : DateTime(clamped.year, clamped.month);
       }
     });
@@ -85,13 +86,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   }
 
   void _goToToday() {
-    final today = DateUtils.dateOnly(DateTime.now());
+    final today = DateUtils.dateOnly(HoomiClock.now());
     _showMonth(today);
     setState(() => _selectedDay = today);
   }
 
   static bool _isCurrentMonth(DateTime month) {
-    final now = DateTime.now();
+    final now = HoomiClock.now();
     return month.year == now.year && month.month == now.month;
   }
 
@@ -133,7 +134,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   /// "Today" / "Tomorrow" / "Monday, 19 October".
   String _dayLabel(DateTime day) {
     final l10n = AppLocalizations.of(context)!;
-    final today = DateUtils.dateOnly(DateTime.now());
+    final today = DateUtils.dateOnly(HoomiClock.now());
     if (DateUtils.isSameDay(day, today)) return l10n.calendarDayToday;
     if (DateUtils.isSameDay(
       day,
@@ -186,12 +187,18 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         calState.status == CalendarLoadStatus.failure && !showFullError;
     final onToday =
         _isCurrentMonth(_focusedDay) &&
-        DateUtils.isSameDay(_selectedDay, DateTime.now());
+        DateUtils.isSameDay(_selectedDay, HoomiClock.now());
     final desk = context.isExpanded;
     final narrowLarge =
         MediaQuery.sizeOf(context).width < 400 &&
         MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
+    // Each cell asks for its count and its dots: filter the day once.
+    final dayEvents = <DateTime, List<CalendarEvent>>{};
+    List<CalendarEvent> eventsOn(DateTime day) => dayEvents.putIfAbsent(
+      DateUtils.dateOnly(day),
+      () => effectiveState.eventsForDay(day),
+    );
     final monthCard = GlassCard(
       padding: const EdgeInsets.all(14),
       child: Column(
@@ -210,9 +217,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               month: _focusedDay,
               selectedDay: _selectedDay,
               rowHeight: desk ? 64 : 46,
-              eventCount: (day) => effectiveState.eventsForDay(day).length,
+              eventCount: (day) => eventsOn(day).length,
               dotColors: (day) => [
-                for (final e in effectiveState.eventsForDay(day))
+                for (final e in eventsOn(day))
                   calendarModuleDotColor(calendarEventModule(e)),
               ],
               onDaySelected: _selectDay,

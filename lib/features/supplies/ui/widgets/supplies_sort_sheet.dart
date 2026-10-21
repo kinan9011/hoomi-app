@@ -58,7 +58,6 @@ class _SuppliesSortSheetState extends State<SuppliesSortSheet> {
                 Text(
                   l10n.sort,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontFamily: 'Roboto',
                     fontSize: 20,
                     fontWeight: FontWeight.w500,
                   ),

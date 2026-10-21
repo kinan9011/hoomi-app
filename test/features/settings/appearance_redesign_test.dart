@@ -278,9 +278,24 @@ void main() {
       _l10n.appearanceHueBlue,
       _l10n.appearanceHueViolet,
     ]) {
-      // One announcement per swatch (the tooltip adds no second label).
+      // One announcement per swatch: exactly one semantics node in the
+      // whole tree carries the name, as its label only (the tooltip adds no
+      // second node, merged label line or tooltip text), and it is a button.
+      final announced = find.semantics.byPredicate(
+        (n) =>
+            n.label.split('\n').contains(name) ||
+            n.tooltip.split('\n').contains(name),
+      );
+      expect(announced, findsOne, reason: name);
+      final semantics = announced.evaluate().single;
+      expect(semantics.label, name, reason: name);
+      expect(semantics.tooltip, isEmpty, reason: name);
+      expect(
+        semantics.getSemanticsData().flagsCollection.isButton,
+        isTrue,
+        reason: name,
+      );
       final node = find.bySemanticsLabel(name);
-      expect(node, findsOneWidget, reason: name);
       final size = tester.getSemantics(node).rect.size;
       expect(size.width, greaterThanOrEqualTo(min.width), reason: name);
       expect(size.height, greaterThanOrEqualTo(min.height), reason: name);

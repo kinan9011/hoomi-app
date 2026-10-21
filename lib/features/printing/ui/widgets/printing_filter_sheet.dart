@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'printing_list_enums.dart';
 
+/// Type and stock filter for spools (the sheet body; open it with [show]).
 class PrintingFilterSheet extends StatefulWidget {
   const PrintingFilterSheet({
     super.key,
@@ -17,6 +19,23 @@ class PrintingFilterSheet extends StatefulWidget {
   final PrintingStockFilter initialStock;
   final void Function(PrintingFilterType type, PrintingStockFilter stock)
   onApply;
+
+  /// Opens the filter in a glass sheet (a dialog from 900 px).
+  static Future<void> show(
+    BuildContext context, {
+    required PrintingFilterType initialType,
+    required PrintingStockFilter initialStock,
+    required void Function(PrintingFilterType type, PrintingStockFilter stock)
+    onApply,
+  }) => showGlassSheet<void>(
+    context,
+    title: AppLocalizations.of(context)!.filter,
+    builder: (_) => PrintingFilterSheet(
+      initialType: initialType,
+      initialStock: initialStock,
+      onApply: onApply,
+    ),
+  );
 
   @override
   State<PrintingFilterSheet> createState() => _PrintingFilterSheetState();
@@ -36,108 +55,58 @@ class _PrintingFilterSheetState extends State<PrintingFilterSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
+    final labelStyle = hText(
+      context,
+      13,
+      weight: FontWeight.w700,
+      color: g.inkMuted,
+    );
 
-    return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    // The title and close button are drawn by the glass sheet ([show]).
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.printingFilamentType, style: labelStyle), // "Type"
+        const SizedBox(height: HoomiSpacing.sm),
+        Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: 4,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.filter,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).closeButtonTooltip,
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
+            for (final t in PrintingFilterType.values)
+              HChip(
+                label: _labelForType(t, l10n),
+                selected: t == _type,
+                onTap: () => setState(() => _type = t),
               ),
-            ),
-            const Divider(height: 1),
-            Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.printingFilamentType, // "Type"
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: colors.inkMuted,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    Wrap(
-                      spacing: HoomiSpacing.sm,
-                      runSpacing: HoomiSpacing.sm,
-                      children: PrintingFilterType.values.map((t) {
-                        final isSelected = t == _type;
-                        return ChoiceChip(
-                          label: Text(_labelForType(t, l10n)),
-                          selected: isSelected,
-                          onSelected: (selected) {
-                            if (selected) setState(() => _type = t);
-                          },
-                        );
-                      }).toList(),
-                    ),
-                    const SizedBox(height: HoomiSpacing.lg),
-                    Text(
-                      l10n.printingInventoryStatLow, // "Low stock"
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: colors.inkMuted,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    Wrap(
-                      spacing: HoomiSpacing.sm,
-                      runSpacing: HoomiSpacing.sm,
-                      children: PrintingStockFilter.values.map((s) {
-                        final isSelected = s == _stock;
-                        return ChoiceChip(
-                          label: Text(_labelForStock(s, l10n)),
-                          selected: isSelected,
-                          onSelected: (selected) {
-                            if (selected) setState(() => _stock = s);
-                          },
-                        );
-                      }).toList(),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: FilledButton(
-                onPressed: () {
-                  widget.onApply(_type, _stock);
-                  Navigator.pop(context);
-                },
-                child: Text(l10n.apply),
-              ),
-            ),
           ],
         ),
-      ),
+        const SizedBox(height: HoomiSpacing.lg),
+        Text(l10n.printingInventoryStatLow, style: labelStyle), // "Low stock"
+        const SizedBox(height: HoomiSpacing.sm),
+        Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: 4,
+          children: [
+            for (final st in PrintingStockFilter.values)
+              HChip(
+                label: _labelForStock(st, l10n),
+                selected: st == _stock,
+                onTap: () => setState(() => _stock = st),
+              ),
+          ],
+        ),
+        const SizedBox(height: HoomiSpacing.lg),
+        HButton(
+          full: true,
+          label: l10n.apply,
+          onPressed: () {
+            widget.onApply(_type, _stock);
+            Navigator.pop(context);
+          },
+        ),
+      ],
     );
   }
 

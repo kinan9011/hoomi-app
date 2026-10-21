@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../expenses/data/expenses_repository.dart';
+import '../../expenses/data/money_hub_provider.dart'
+    show moneyCollectionCurrencyProvider, moneyHeroCurrency;
 import '../../expenses/models/expenses_models.dart';
 import '../../expenses/models/transaction_list_out.dart';
 import '../../expenses/models/transaction_query.dart';
@@ -13,7 +15,6 @@ import '../../settings/controllers/active_group_notifier.dart';
 import '../../settings/data/locale_notifier.dart';
 import '../../../l10n/app_localizations.dart';
 import '../ui/widgets/budget_progress_widget.dart';
-import '../ui/widgets/expenses_dashboard_section.dart';
 import '../ui/widgets/low_balance_alert_widget.dart';
 import '../ui/widgets/recent_transactions_widget.dart';
 
@@ -97,6 +98,7 @@ final expensesDashboardRawProvider =
     FutureProvider.autoDispose<ExpensesDashboardData>((ref) async {
       // Refetch for the new collection after a switch.
       ref.watch(activeGroupIdProvider.select((id) => id));
+      final collectionCurrency = ref.watch(moneyCollectionCurrencyProvider);
       final repo = ref.watch(expensesRepositoryProvider);
       final (monthStart, monthEnd) = currentMonthRange(DateTime.now());
 
@@ -142,9 +144,8 @@ final expensesDashboardRawProvider =
         }),
       );
 
-      final primaryCurrency = accounts.isNotEmpty
-          ? accounts.first.currency
-          : 'EUR';
+      // The same hero currency as the Money hub.
+      final primaryCurrency = moneyHeroCurrency(collectionCurrency, accounts);
       final net = monthNet(monthTotals, primaryCurrency);
 
       return ExpensesDashboardData(
@@ -215,35 +216,6 @@ String _transactionTypeLabel(TransactionType t, AppLocalizations l10n) =>
       TransactionType.modifyBalance =>
         l10n.expensesTransactionTypeModifyBalance,
     };
-
-/// Stats grid: net this month, active budget count, lowest account balance.
-final expensesDashboardProvider =
-    Provider.autoDispose<AsyncValue<ExpensesDashboardStats>>((ref) {
-      final async = ref.watch(expensesDashboardRawProvider);
-      final locale = _l10n(ref).localeName;
-      return async.whenData((d) {
-        var lowestLabel = '';
-        AccountOut? lowest;
-        if (d.accounts.isNotEmpty) {
-          lowest = d.accounts.reduce(
-            (a, b) => a.displayBalance < b.displayBalance ? a : b,
-          );
-          lowestLabel = _money(lowest.displayBalance, lowest.currency, locale);
-        }
-        return ExpensesDashboardStats(
-          netThisMonthLabel: switch (d.netThisMonth) {
-            final net? => _money(net, d.netCurrency, locale),
-            null => '',
-          },
-          activeBudgetsCount: d.budgets.length,
-          lowestBalanceLabel: lowestLabel,
-          netThisMonth: d.netThisMonth,
-          currency: d.netCurrency,
-          lowestBalance: lowest?.displayBalance,
-          lowestBalanceCurrency: lowest?.currency,
-        );
-      });
-    });
 
 /// The 3 budgets closest to (or furthest over) their limit; budgets whose
 /// progress is unknown come last, in server order.

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/greyed_out.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
 import '../../shell/widgets/glass_top_bar.dart';
@@ -62,18 +63,6 @@ class ModulesScreen extends ConsumerWidget {
   }
 }
 
-/// Greyscale 0.7 (CSS `grayscale(.7)`): saturation 0.3, Rec. 709 luma.
-const double _s = 0.3;
-const double _r = 0.2126 * (1 - _s);
-const double _g = 0.7152 * (1 - _s);
-const double _b = 0.0722 * (1 - _s);
-const _greyscale = ColorFilter.matrix(<double>[
-  _r + _s, _g, _b, 0, 0, //
-  _r, _g + _s, _b, 0, 0, //
-  _r, _g, _b + _s, 0, 0, //
-  0, 0, 0, 1, 0, //
-]);
-
 class _ModuleRow extends StatelessWidget {
   const _ModuleRow({
     super.key,
@@ -92,10 +81,8 @@ class _ModuleRow extends StatelessWidget {
     final name = module.shortLabel(l10n);
     Widget icon = ModIcon.module(module, size: 44);
     if (!on) {
-      icon = Opacity(
-        opacity: 0.75,
-        child: ColorFiltered(colorFilter: _greyscale, child: icon),
-      );
+      // CSS `grayscale(.7)`, 75 % opacity.
+      icon = GreyedOut(grayscale: 0.7, opacity: 0.75, child: icon);
     }
     return HRow(
       leading: icon,

@@ -64,12 +64,11 @@ void main() {
     expect(_node(tree, HoomiModule.shopping).children.map((c) => c.route), [
       '/shopping/stores',
     ]);
-    // The food dashboard (/pantry) belongs to no module; it hangs under
-    // Pantry (food) as "Overview", once.
+    // Pantry (food) opens the Pantry screen (/pantry); the food list is
+    // its sub-page. Supplies has its own row, so it is no child.
     final food = _node(tree, HoomiModule.food);
-    expect(food.route, '/pantry/food');
-    expect(food.children.single.route, '/pantry');
-    expect(food.children.single.label(_l10n), 'Overview');
+    expect(food.route, '/pantry');
+    expect(food.children.map((c) => c.route), ['/pantry/food']);
     expect(_node(tree, HoomiModule.supplies).children, isEmpty);
   });
 

@@ -358,66 +358,6 @@ class RecipeFormMessage extends StatelessWidget {
   }
 }
 
-/// Close (x) + title bar of the create/edit form (`ItemNew`,
-/// `hoomi-screens1.jsx:118`). The screen draws its own chrome, so this also
-/// keeps the status-bar inset.
-class RecipeFormTopBar extends StatelessWidget {
-  const RecipeFormTopBar({
-    super.key,
-    required this.title,
-    required this.closeLabel,
-    required this.onClose,
-  });
-
-  final String title;
-  final String closeLabel;
-
-  /// Null while a save is in flight.
-  final VoidCallback? onClose;
-
-  @override
-  Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    final desk = mq.size.width >= 900;
-    return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        desk ? 32 : 16,
-        mq.padding.top + (desk ? 22 : 10),
-        desk ? 32 : 16,
-        desk ? 14 : 10,
-      ),
-      child: Row(
-        children: [
-          HIconButton(
-            icon: Icons.close_rounded,
-            label: closeLabel,
-            onPressed: onClose,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: desk ? TextAlign.start : TextAlign.center,
-                style: hText(
-                  context,
-                  desk ? 22 : 16,
-                  weight: desk ? FontWeight.w800 : FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-          // Keeps the title centred against the close button.
-          const SizedBox(width: 54),
-        ],
-      ),
-    );
-  }
-}
-
 /// `ReorderableListView.proxyDecorator` body for rows inside a glass card.
 /// The rows are transparent there, so a dragged row gets an opaque backing
 /// (the card tint over the theme surface) and does not show the rows below.

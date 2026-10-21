@@ -41,6 +41,31 @@ void main() {
     );
   }
 
+  group('rateTitle', () {
+    for (final (dir, expected) in [
+      (TextDirection.ltr, 'EUR → USD'),
+      (TextDirection.rtl, 'EUR\u200F ← \u200FUSD'),
+    ]) {
+      testWidgets('arrow follows the reading direction (${dir.name})', (
+        tester,
+      ) async {
+        late String title;
+        await tester.pumpWidget(
+          Directionality(
+            textDirection: dir,
+            child: Builder(
+              builder: (context) {
+                title = rateTitle(context, 'EUR', 'USD');
+                return const SizedBox();
+              },
+            ),
+          ),
+        );
+        expect(title, expected);
+      });
+    }
+  });
+
   group('ExpensesExchangeRatesScreen', () {
     testWidgets('renders rows from state', (tester) async {
       final state = ExchangeRatesListState(

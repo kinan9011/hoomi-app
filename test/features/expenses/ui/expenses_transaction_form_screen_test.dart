@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/features/expenses/ui/expenses_transaction_form_screen.dart';
@@ -532,6 +533,124 @@ void main() {
               ).captured.single
               as TransactionCreate;
       expect(body.categoryId, 'food');
+    });
+
+    testWidgets('tag picker: chips toggle, a new tag is created and selected, '
+        'Apply returns the set', (tester) async {
+      registerFallbackValue(const TagCreate(name: 'x', color: '#000000'));
+      when(
+        () => repo.fetchTags(
+          tagGroupId: any(named: 'tagGroupId'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const [
+          TagOut(id: 'tag1', name: 'Work'),
+          TagOut(id: 'tag2', name: 'Home'),
+        ],
+      );
+      when(
+        () => repo.createTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const TagOut(id: 'tag3', name: 'Gym'));
+      when(
+        () => repo.createTransaction(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _tx());
+      when(
+        () => repo.assignTransactionTags(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
+      await pumpForm(tester);
+
+      await tester.tap(find.widgetWithText(HChip, 'Add tag'));
+      await tester.pumpAndSettle();
+      final sheet = find.byType(GlassFooterSheet);
+      expect(sheet, findsOneWidget);
+      expect(
+        find.descendant(of: sheet, matching: find.byType(HField)),
+        findsOneWidget,
+      );
+      expect(find.byType(CheckboxListTile), findsNothing);
+
+      await tester.tap(find.widgetWithText(HChip, 'Work'));
+      await tester.pump();
+      expect(
+        tester.widget<HChip>(find.widgetWithText(HChip, 'Work')).selected,
+        isTrue,
+      );
+      // Toggle Home on and off again.
+      await tester.tap(find.widgetWithText(HChip, 'Home'));
+      await tester.pump();
+      await tester.tap(find.widgetWithText(HChip, 'Home'));
+      await tester.pump();
+
+      // Inline create.
+      await tester.tap(find.widgetWithText(HButton, 'Add new tag…'));
+      await tester.pump();
+      await tester.enterText(
+        find.descendant(of: sheet, matching: find.byType(TextField)).last,
+        'Gym',
+      );
+      await tester.tap(find.widgetWithText(HButton, 'Apply').first);
+      await tester.pumpAndSettle();
+      verify(
+        () => repo.createTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).called(1);
+
+      await tester.tap(find.widgetWithText(HButton, 'Apply').last);
+      await tester.pumpAndSettle();
+      expect(find.byType(GlassFooterSheet), findsNothing);
+
+      await tester.enterText(amountField(), '5');
+      await tester.tap(find.text('Save Transaction'));
+      await tester.pumpAndSettle();
+      final tags =
+          verify(
+                () => repo.assignTransactionTags(
+                  any(),
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as AssignTagsRequest;
+      expect(tags.tagIds.toSet(), {'tag1', 'tag3'});
+    });
+
+    testWidgets('an unknown deep-linked categoryId is sent as no category', (
+      tester,
+    ) async {
+      when(
+        () => repo.fetchCategories(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => const [
+          CategoryOut(id: 'food', name: 'Food', categoryType: 'expense'),
+        ],
+      );
+      when(
+        () => repo.createTransaction(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _tx());
+      await pumpForm(tester, initialCategoryId: 'gone');
+
+      await tester.enterText(amountField(), '5');
+      await tester.tap(find.text('Save Transaction'));
+      await tester.pumpAndSettle();
+      final body =
+          verify(
+                () => repo.createTransaction(
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as TransactionCreate;
+      expect(body.categoryId, isNull);
     });
 
     testWidgets('expense with zero amount is rejected', (tester) async {

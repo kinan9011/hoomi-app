@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -304,7 +304,7 @@ class _RateRow extends StatelessWidget {
             hue: HoomiModule.expenses.hue,
             size: 44,
           ),
-          title: Text('${rate.fromCurrency} → ${rate.toCurrency}'),
+          title: Text(rateTitle(context, rate.fromCurrency, rate.toCurrency)),
           subtitle: Text(
             '${fmt.format(rate.displayRate)} · $sourceLabel$updated',
             maxLines: 2,
@@ -368,7 +368,9 @@ class _HistoryCard extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SecTitle(
-          title: '${l10n.expensesExchangeRateHistoryTitle} · $from → $to',
+          title:
+              '${l10n.expensesExchangeRateHistoryTitle} · '
+              '${rateTitle(context, from, to)}',
         ),
         GlassCard(
           child: Column(
@@ -411,3 +413,11 @@ class _HistoryCard extends ConsumerWidget {
     );
   }
 }
+
+/// "EUR → USD" in the reading direction. In RTL the arrow points left and
+/// right-to-left marks keep the base currency on the reading side (the Latin
+/// codes alone would lay the pair out left to right).
+String rateTitle(BuildContext context, String from, String to) =>
+    Directionality.of(context) == TextDirection.rtl
+    ? '$from\u200F ← \u200F$to'
+    : '$from → $to';

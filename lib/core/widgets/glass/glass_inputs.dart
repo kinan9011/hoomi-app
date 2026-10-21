@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInputFormatter;
 
 import '../../../l10n/app_localizations.dart';
 import '../../theme/hoomi_colors.dart';
@@ -7,7 +8,8 @@ import 'glass_buttons.dart';
 import 'glass_text.dart';
 
 /// Pill text field (`Field`, `hoomi-core.jsx:252`): 52 high, leading [icon],
-/// clear button while it has text.
+/// clear button while it has text (and is [enabled]). [maxLength] limits the
+/// input without showing a counter (the design has none).
 class HField extends StatefulWidget {
   const HField({
     super.key,
@@ -18,6 +20,10 @@ class HField extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.keyboardType,
+    this.textInputAction,
+    this.inputFormatters,
+    this.enabled = true,
+    this.maxLength,
   });
 
   final TextEditingController? controller;
@@ -27,6 +33,10 @@ class HField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final List<TextInputFormatter>? inputFormatters;
+  final bool enabled;
+  final int? maxLength;
 
   @override
   State<HField> createState() => _HFieldState();
@@ -83,6 +93,10 @@ class _HFieldState extends State<HField> {
               controller: _c,
               autofocus: widget.autofocus,
               keyboardType: widget.keyboardType,
+              textInputAction: widget.textInputAction,
+              inputFormatters: widget.inputFormatters,
+              enabled: widget.enabled,
+              maxLength: widget.maxLength,
               onChanged: widget.onChanged,
               onSubmitted: widget.onSubmitted,
               style: hText(context, 16),
@@ -94,6 +108,8 @@ class _HFieldState extends State<HField> {
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                // No counter under the pill when maxLength is set.
+                counterText: '',
                 hintText: widget.hint,
                 hintStyle: hText(
                   context,
@@ -103,7 +119,7 @@ class _HFieldState extends State<HField> {
               ),
             ),
           ),
-          if (_c.text.isNotEmpty)
+          if (_c.text.isNotEmpty && widget.enabled)
             IconButton(
               tooltip: AppLocalizations.of(context)!.commonClear,
               onPressed: () {
@@ -131,7 +147,9 @@ class HSegOption<T> {
   final String? tooltip;
 }
 
-/// Segmented control (`Seg`, `hoomi-core.jsx:239`).
+/// Segmented control (`Seg`, `hoomi-core.jsx:239`). The accent fill is 42
+/// high inside the 50 high pill; each segment's tap target covers the pill's
+/// full height (the 4 px padding included), so it stays ≥ 44.
 class HSeg<T> extends StatelessWidget {
   const HSeg({
     super.key,
@@ -149,7 +167,8 @@ class HSeg<T> extends StatelessWidget {
     final g = context.glass;
     final pill = BorderRadius.circular(999);
     return Container(
-      padding: const EdgeInsets.all(4),
+      // Vertical 4 lives inside each segment, so its tap area spans it.
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       decoration: BoxDecoration(
         color: g.field,
         borderRadius: pill,
@@ -177,35 +196,44 @@ class HSeg<T> extends StatelessWidget {
       onTap: o.label == null ? () => onChanged(o.value) : null,
       excludeSemantics: o.label == null,
       child: Material(
-        color: on ? g.accent : Colors.transparent,
-        borderRadius: pill,
+        type: MaterialType.transparency,
         child: InkWell(
           borderRadius: pill,
           onTap: () => onChanged(o.value),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 42),
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            alignment: Alignment.center,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (o.icon != null) Icon(o.icon, size: 18, color: fg),
-                if (o.icon != null && o.label != null) const SizedBox(width: 6),
-                if (o.label != null)
-                  Flexible(
-                    child: Text(
-                      o.label!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: hText(
-                        context,
-                        13.5,
-                        weight: FontWeight.w700,
-                        color: fg,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Ink(
+              decoration: BoxDecoration(
+                color: on ? g.accent : Colors.transparent,
+                borderRadius: pill,
+              ),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 42),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                alignment: Alignment.center,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (o.icon != null) Icon(o.icon, size: 18, color: fg),
+                    if (o.icon != null && o.label != null)
+                      const SizedBox(width: 6),
+                    if (o.label != null)
+                      Flexible(
+                        child: Text(
+                          o.label!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: hText(
+                            context,
+                            13.5,
+                            weight: FontWeight.w700,
+                            color: fg,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-              ],
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -217,18 +245,21 @@ class HSeg<T> extends StatelessWidget {
 }
 
 /// On/off switch (`Toggle`, `hoomi-core.jsx:230`): 54×32 track, white knob
-/// with a check when on.
+/// with a check when on. When not [enabled] it ignores taps and fades to
+/// 0.38 like Material's disabled controls.
 class HToggle extends StatelessWidget {
   const HToggle({
     super.key,
     required this.value,
     required this.onChanged,
     required this.semanticLabel,
+    this.enabled = true,
   });
 
   final bool value;
   final ValueChanged<bool> onChanged;
   final String semanticLabel;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -239,49 +270,54 @@ class HToggle extends StatelessWidget {
     final off = g.dark
         ? HoomiColors.oklch(1, 0, 0, 0.18)
         : HoomiColors.oklch(0.3, 0.02, 0, 0.16);
+    final VoidCallback? tap = enabled ? () => onChanged(!value) : null;
     return Semantics(
       toggled: value,
+      enabled: enabled,
       label: semanticLabel,
-      onTap: () => onChanged(!value),
+      onTap: tap,
       excludeSemantics: true,
       child: GestureDetector(
-        onTap: () => onChanged(!value),
-        child: SizedBox(
-          // 44 px tall hit area around the 32 px track.
-          height: 44,
-          child: Center(
-            child: AnimatedContainer(
-              duration: dur,
-              width: 54,
-              height: 32,
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                color: value ? g.accent : off,
-                borderRadius: BorderRadius.circular(99),
-              ),
-              child: AnimatedAlign(
+        onTap: tap,
+        child: Opacity(
+          opacity: enabled ? 1 : 0.38,
+          child: SizedBox(
+            // 44 px tall hit area around the 32 px track.
+            height: 44,
+            child: Center(
+              child: AnimatedContainer(
                 duration: dur,
-                curve: Curves.easeOut,
-                alignment: value
-                    ? AlignmentDirectional.centerEnd
-                    : AlignmentDirectional.centerStart,
-                child: Container(
-                  width: 26,
-                  height: 26,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        offset: Offset(0, 1),
-                        blurRadius: 4,
-                        color: Color(0x40000000),
-                      ),
-                    ],
+                width: 54,
+                height: 32,
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  color: value ? g.accent : off,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: AnimatedAlign(
+                  duration: dur,
+                  curve: Curves.easeOut,
+                  alignment: value
+                      ? AlignmentDirectional.centerEnd
+                      : AlignmentDirectional.centerStart,
+                  child: Container(
+                    width: 26,
+                    height: 26,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          offset: Offset(0, 1),
+                          blurRadius: 4,
+                          color: Color(0x40000000),
+                        ),
+                      ],
+                    ),
+                    child: value
+                        ? Icon(Icons.check_rounded, size: 16, color: g.accent)
+                        : null,
                   ),
-                  child: value
-                      ? Icon(Icons.check_rounded, size: 16, color: g.accent)
-                      : null,
                 ),
               ),
             ),
@@ -382,7 +418,8 @@ class HSlider extends StatelessWidget {
 }
 
 /// Quantity stepper pill with − / + (`hoomi-screens1.jsx:151`). Never goes
-/// below [min].
+/// below [min]. The 42 px round buttons get 44 px tap targets
+/// ([HIconButton] pads sizes under 44).
 class HStepper extends StatelessWidget {
   const HStepper({
     super.key,
@@ -392,6 +429,7 @@ class HStepper extends StatelessWidget {
     this.unit,
     this.decLabel,
     this.incLabel,
+    this.semanticLabel,
   });
 
   final num value;
@@ -402,11 +440,49 @@ class HStepper extends StatelessWidget {
   /// Button labels; default to the localized "Decrease / Increase quantity".
   final String? decLabel, incLabel;
 
+  /// What the value is, for screen readers; defaults to "Quantity".
+  final String? semanticLabel;
+
   @override
   Widget build(BuildContext context) {
     final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-    final shown = unit == null ? '$value' : '$value $unit';
+    String show(num v) => unit == null ? '$v' : '$v $unit';
+    final shown = show(value);
+    final canDecrease = value > min;
+    void decrease() {
+      final next = value - 1;
+      onChanged(next < min ? min : next);
+    }
+
+    void increase() => onChanged(value + 1);
+
+    // An adjustable node (value + increase/decrease, like a slider) so
+    // screen readers announce the value; the − / + buttons stay reachable
+    // as its children.
+    return Semantics(
+      container: true,
+      label: semanticLabel ?? l10n.quantity,
+      value: shown,
+      increasedValue: show(value + 1),
+      decreasedValue: canDecrease
+          ? show(value - 1 < min ? min : value - 1)
+          : null,
+      onIncrease: increase,
+      onDecrease: canDecrease ? decrease : null,
+      child: _stepper(context, g, l10n, shown, canDecrease, decrease, increase),
+    );
+  }
+
+  Widget _stepper(
+    BuildContext context,
+    HoomiGlass g,
+    AppLocalizations l10n,
+    String shown,
+    bool canDecrease,
+    VoidCallback decrease,
+    VoidCallback increase,
+  ) {
     return Container(
       constraints: const BoxConstraints(minHeight: 52),
       padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -421,27 +497,25 @@ class HStepper extends StatelessWidget {
             icon: Icons.remove_rounded,
             label: decLabel ?? l10n.decreaseQuantityTooltip,
             size: 42,
-            onPressed: value <= min
-                ? null
-                : () {
-                    final next = value - 1;
-                    onChanged(next < min ? min : next);
-                  },
+            onPressed: canDecrease ? decrease : null,
           ),
           Expanded(
-            child: Text(
-              shown,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: hText(context, 18, weight: FontWeight.w800),
+            // Announced as the node's value.
+            child: ExcludeSemantics(
+              child: Text(
+                shown,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: hText(context, 18, weight: FontWeight.w800),
+              ),
             ),
           ),
           HIconButton(
             icon: Icons.add_rounded,
             label: incLabel ?? l10n.increaseQuantityTooltip,
             size: 42,
-            onPressed: () => onChanged(value + 1),
+            onPressed: increase,
           ),
         ],
       ),

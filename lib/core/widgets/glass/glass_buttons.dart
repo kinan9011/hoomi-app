@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../theme/hoomi_colors.dart';
@@ -9,9 +10,10 @@ import 'pressable.dart';
 
 enum HButtonKind { primary, tonal, glass, ghost, danger }
 
-/// Pill button (`Btn`, `hoomi-core.jsx:178`): 50 high, 40 when [small];
-/// [full] stretches to the available width. Disabled when [onPressed] is
-/// null.
+/// Pill button (`Btn`, `hoomi-core.jsx:178`): 50 high, 40 when [small]
+/// (tap target padded to 44, [HTapTarget]); [full] stretches to the available
+/// width. A label that does not fit wraps to two centred lines (large text),
+/// or scales down when it is one long word, instead of being cut. Disabled when [onPressed] is null.
 class HButton extends StatelessWidget {
   const HButton({
     super.key,
@@ -108,7 +110,11 @@ class HButton extends StatelessWidget {
     Widget content = ConstrainedBox(
       constraints: BoxConstraints(minHeight: small ? 40 : 50, minWidth: 44),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: small ? 14 : 20),
+        // Vertical padding only shows once a wrapped label outgrows minHeight.
+        padding: EdgeInsets.symmetric(
+          horizontal: small ? 14 : 20,
+          vertical: small ? 4 : 6,
+        ),
         child: Row(
           mainAxisSize: full ? MainAxisSize.max : MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -116,20 +122,7 @@ class HButton extends StatelessWidget {
             if (icon != null)
               loading ? spinner : Icon(icon, size: iconSize, color: fg),
             if (icon != null && hasLabel) const SizedBox(width: 8),
-            if (hasLabel)
-              Flexible(
-                child: Text(
-                  label!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: hText(
-                    context,
-                    small ? 14 : 15.5,
-                    weight: FontWeight.w700,
-                    color: fg,
-                  ),
-                ),
-              ),
+            if (hasLabel) Flexible(child: _label(context, fg)),
           ],
         ),
       ),
@@ -168,13 +161,226 @@ class HButton extends StatelessWidget {
         ),
       ),
     );
-    return tooltip == null ? button : Tooltip(message: tooltip!, child: button);
+    return HTapTarget(
+      child: tooltip == null
+          ? button
+          : Tooltip(message: tooltip!, child: button),
+    );
+  }
+
+  /// Label that is never cut: words wrap onto a second centred line, and
+  /// when one word alone is wider than the pill (German at 320 px / 2x) the
+  /// label scales down just enough for that word instead of breaking it
+  /// letter by letter.
+  Widget _label(BuildContext context, Color fg) {
+    final style = hText(
+      context,
+      small ? 14 : 15.5,
+      weight: FontWeight.w700,
+      color: fg,
+    );
+    return _WordSafeLabel(
+      text: label!,
+      // What the Text below renders with: inherited style + locale.
+      style: DefaultTextStyle.of(context).style.merge(style),
+      locale: Localizations.maybeLocaleOf(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      child: Text(
+        label!,
+        maxLines: 2,
+        textAlign: TextAlign.center,
+        overflow: TextOverflow.ellipsis,
+        style: style,
+      ),
+    );
+  }
+}
+
+/// Scales [child] (the label [Text]) down so the widest word of [text] fits
+/// the width; it then wraps between words at that scale. A render object, not
+/// a LayoutBuilder, so intrinsic sizing (AlertDialog actions) keeps working.
+class _WordSafeLabel extends SingleChildRenderObjectWidget {
+  const _WordSafeLabel({
+    required this.text,
+    required this.style,
+    required this.textScaler,
+    required this.locale,
+    required Widget super.child,
+  });
+
+  final String text;
+  final TextStyle style;
+  final TextScaler textScaler;
+  final Locale? locale;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderWordSafeLabel(
+    text,
+    style,
+    textScaler,
+    Directionality.of(context),
+    locale,
+  );
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderWordSafeLabel renderObject,
+  ) {
+    renderObject.update(
+      text,
+      style,
+      textScaler,
+      Directionality.of(context),
+      locale,
+    );
+  }
+}
+
+class _RenderWordSafeLabel extends RenderProxyBox
+    with RelayoutWhenSystemFontsChangeMixin {
+  _RenderWordSafeLabel(
+    this._text,
+    this._style,
+    this._scaler,
+    this._dir,
+    this._locale,
+  );
+
+  String _text;
+  TextStyle _style;
+  TextScaler _scaler;
+  TextDirection _dir;
+  Locale? _locale;
+  double? _widest;
+  double _scale = 1;
+  final _layer = LayerHandle<TransformLayer>();
+
+  void update(
+    String text,
+    TextStyle style,
+    TextScaler scaler,
+    TextDirection d,
+    Locale? locale,
+  ) {
+    if (text == _text &&
+        style == _style &&
+        scaler == _scaler &&
+        d == _dir &&
+        locale == _locale) {
+      return;
+    }
+    _locale = locale;
+    _text = text;
+    _style = style;
+    _scaler = scaler;
+    _dir = d;
+    _widest = null;
+    markNeedsLayout();
+  }
+
+  double get _widestWord => _widest ??= () {
+    var widest = 0.0;
+    for (final word in _text.split(RegExp(r'\s+'))) {
+      if (word.isEmpty) continue;
+      final painter = TextPainter(
+        text: TextSpan(text: word, style: _style),
+        textDirection: _dir,
+        textScaler: _scaler,
+        locale: _locale,
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+      painter.dispose();
+    }
+    return widest;
+  }();
+
+  double _scaleFor(BoxConstraints c) {
+    if (!c.hasBoundedWidth || c.maxWidth <= 0) return 1;
+    final w = _widestWord;
+    return w > c.maxWidth ? c.maxWidth / w : 1;
+  }
+
+  BoxConstraints _inner(BoxConstraints c, double s) => s == 1
+      ? c
+      : BoxConstraints(
+          maxWidth: c.maxWidth / s,
+          maxHeight: c.hasBoundedHeight ? c.maxHeight / s : double.infinity,
+        );
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final c = child;
+    if (c == null) return constraints.smallest;
+    final s = _scaleFor(constraints);
+    return constraints.constrain(c.getDryLayout(_inner(constraints, s)) * s);
+  }
+
+  @override
+  void performLayout() {
+    final c = child;
+    if (c == null) {
+      size = constraints.smallest;
+      return;
+    }
+    _scale = _scaleFor(constraints);
+    c.layout(_inner(constraints, _scale), parentUsesSize: true);
+    size = constraints.constrain(c.size * _scale);
+  }
+
+  // The runtime Google font may land after the first layout: measure again.
+  @override
+  void systemFontsDidChange() {
+    _widest = null;
+    super.systemFontsDidChange();
+  }
+
+  Matrix4 get _transform => Matrix4.diagonal3Values(_scale, _scale, 1);
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    if (child == null || _scale == 1) {
+      _layer.layer = null;
+      super.paint(context, offset);
+      return;
+    }
+    _layer.layer = context.pushTransform(
+      needsCompositing,
+      offset,
+      _transform,
+      super.paint,
+      oldLayer: _layer.layer,
+    );
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
+    if (_scale == 1) return super.hitTestChildren(result, position: position);
+    return result.addWithPaintTransform(
+      transform: _transform,
+      position: position,
+      hitTest: (result, position) =>
+          child?.hitTest(result, position: position) ?? false,
+    );
+  }
+
+  @override
+  void applyPaintTransform(RenderBox child, Matrix4 transform) {
+    if (_scale != 1) transform.multiply(_transform);
+  }
+
+  @override
+  void dispose() {
+    _layer.layer = null;
+    super.dispose();
   }
 }
 
 /// Round icon button (`IconBtn`, `hoomi-core.jsx:194`) with tooltip +
 /// semantics [label], optional red [badge] dot or [badgeCount] bubble, and
-/// the [accent] filled variant.
+/// the [accent] filled variant. Below 44 px [size] the tap target is padded
+/// to 44 × 44 around the visual ([HTapTarget]).
 class HIconButton extends StatelessWidget {
   const HIconButton({
     super.key,
@@ -214,7 +420,7 @@ class HIconButton extends StatelessWidget {
         : g.bar.copyWith(borderRadius: circle);
     final count = badgeCount ?? 0;
     final ring = g.dark ? const Color(0xFF222222) : Colors.white;
-    return Tooltip(
+    final Widget result = Tooltip(
       message: label,
       child: Semantics(
         button: true,
@@ -297,6 +503,7 @@ class HIconButton extends StatelessWidget {
         ),
       ),
     );
+    return size < kHoomiMinTapTarget ? HTapTarget(child: result) : result;
   }
 }
 

@@ -22,7 +22,9 @@ void main() {
   setUp(disableGoogleFontsInTests);
   final g = glassOf();
 
-  testWidgets('HButton small is 40 high and full stretches', (tester) async {
+  testWidgets('HButton small is 40 high (44 tap target) and full stretches', (
+    tester,
+  ) async {
     await pumpGlass(
       tester,
       Column(
@@ -43,7 +45,19 @@ void main() {
         ],
       ),
     );
-    expect(tester.getSize(find.byKey(const Key('s'))).height, 40);
+    // Wave 12: the 40 px pill sits in a 44 px tap target.
+    expect(tester.getSize(find.byKey(const Key('s'))).height, 44);
+    expect(
+      tester
+          .getSize(
+            find.descendant(
+              of: find.byKey(const Key('s')),
+              matching: find.byType(GlassSurface),
+            ),
+          )
+          .height,
+      40,
+    );
     expect(tester.getSize(find.byKey(const Key('n'))).height, 50);
     expect(tester.getSize(find.byKey(const Key('f'))).width, 390);
     expect(tester.getSize(find.byKey(const Key('n'))).width, lessThan(200));
@@ -305,7 +319,19 @@ void main() {
     );
     expect(_fill(tester, find.byKey(const Key('on'))), g.accent);
     expect(_fill(tester, find.byKey(const Key('off'))), isNot(g.accent));
-    expect(tester.getSize(find.byKey(const Key('on'))).height, 40);
+    // Wave 12: the 40 px pill sits in a 44 px tap target.
+    expect(tester.getSize(find.byKey(const Key('on'))).height, 44);
+    expect(
+      tester
+          .getSize(
+            find.descendant(
+              of: find.byKey(const Key('on')),
+              matching: find.byType(GlassSurface),
+            ),
+          )
+          .height,
+      40,
+    );
   });
 
   testWidgets('HPill danger uses danger tone', (tester) async {
@@ -374,6 +400,8 @@ void main() {
         label: 'Dark mode',
         hasToggledState: true,
         isToggled: true,
+        hasEnabledState: true,
+        isEnabled: true,
         hasTapAction: true,
       ),
     );

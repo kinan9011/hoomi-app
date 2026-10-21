@@ -65,7 +65,10 @@ enum HoomiModule {
     HoomiModule.expenses => Routes.expensesRoot_,
     HoomiModule.printing => Routes.printingRoot_,
     HoomiModule.recipes => Routes.recipesRoot_,
-    HoomiModule.food => Routes.pantryFood_,
+    // The Pantry screen (Food | Supplies switch), not the bare food list:
+    // the tab, drawer row, All apps and search open the module's landing
+    // page (W8). `/pantry/supplies` still wins as the longer prefix.
+    HoomiModule.food => Routes.pantryRoot_,
     HoomiModule.supplies => Routes.pantrySupplies_,
     HoomiModule.shopping => Routes.shoppingRoot_,
     HoomiModule.subscriptionTracker => Routes.subscriptionTrackerRoot_,
@@ -207,7 +210,7 @@ enum HoomiModule {
 
   IconData get icon => switch (this) {
     HoomiModule.inventory => Icons.inventory_2_outlined,
-    HoomiModule.locations => Icons.location_on_outlined,
+    HoomiModule.locations => Icons.meeting_room_outlined,
     HoomiModule.tags => Icons.label_outline,
     HoomiModule.scanner => Icons.qr_code_scanner_outlined,
     HoomiModule.maintenance => Icons.build_outlined,

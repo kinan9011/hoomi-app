@@ -913,78 +913,82 @@ class _ItemsHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     // Wrap: at 320dp / 2x text the controls drop below the count instead
-    // of squeezing it to a sliver.
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      runSpacing: 4,
-      children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.only(start: 4),
-          child: Text(
-            resultCountLabel,
-            style: hText(
-              context,
-              14,
-              weight: FontWeight.w700,
-              color: g.inkSoft,
+    // of squeezing it to a sliver. Full width: the AnimatedSwitcher above
+    // loosens the constraints, which centred the shrink-wrapped Wrap.
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        runSpacing: 4,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4),
+            child: Text(
+              resultCountLabel,
+              style: hText(
+                context,
+                14,
+                weight: FontWeight.w700,
+                color: g.inkSoft,
+              ),
             ),
           ),
-        ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ItemsSortButton(
-              tooltip: l10n.itemsSortTooltip,
-              sort: sort,
-              onSelected: onSortSelected,
-            ),
-            HoomiViewToggle<_ItemsView>(
-              showLabels: false,
-              selected: view,
-              onChanged: onViewChanged,
-              options: [
-                HoomiViewOption(
-                  value: _ItemsView.list,
-                  icon: Icons.view_list_rounded,
-                  label: l10n.itemsListViewList,
-                ),
-                HoomiViewOption(
-                  value: _ItemsView.grid,
-                  icon: Icons.grid_view_rounded,
-                  label: l10n.itemsViewToggleGrid,
-                ),
-                if (showTable)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ItemsSortButton(
+                tooltip: l10n.itemsSortTooltip,
+                sort: sort,
+                onSelected: onSortSelected,
+              ),
+              HoomiViewToggle<_ItemsView>(
+                showLabels: false,
+                selected: view,
+                onChanged: onViewChanged,
+                options: [
                   HoomiViewOption(
-                    value: _ItemsView.table,
-                    icon: Icons.table_rows_rounded,
-                    label: l10n.itemsViewToggleTable,
+                    value: _ItemsView.list,
+                    icon: Icons.view_list_rounded,
+                    label: l10n.itemsListViewList,
                   ),
-              ],
-            ),
-            PopupMenuButton<_AppBarAction>(
-              tooltip: l10n.commonMore,
-              icon: Icon(Icons.more_vert_rounded, color: g.ink),
-              onSelected: onMenuAction,
-              itemBuilder: (_) => [
-                if (canImport)
+                  HoomiViewOption(
+                    value: _ItemsView.grid,
+                    icon: Icons.grid_view_rounded,
+                    label: l10n.itemsViewToggleGrid,
+                  ),
+                  if (showTable)
+                    HoomiViewOption(
+                      value: _ItemsView.table,
+                      icon: Icons.table_rows_rounded,
+                      label: l10n.itemsViewToggleTable,
+                    ),
+                ],
+              ),
+              PopupMenuButton<_AppBarAction>(
+                tooltip: l10n.commonMore,
+                icon: Icon(Icons.more_vert_rounded, color: g.ink),
+                onSelected: onMenuAction,
+                itemBuilder: (_) => [
+                  if (canImport)
+                    PopupMenuItem(
+                      value: _AppBarAction.importCsv,
+                      child: Text(l10n.itemsImportCsv),
+                    ),
                   PopupMenuItem(
-                    value: _AppBarAction.importCsv,
-                    child: Text(l10n.itemsImportCsv),
+                    value: _AppBarAction.exportCsv,
+                    child: Text(l10n.itemsExportCsv),
                   ),
-                PopupMenuItem(
-                  value: _AppBarAction.exportCsv,
-                  child: Text(l10n.itemsExportCsv),
-                ),
-                PopupMenuItem(
-                  value: _AppBarAction.trash,
-                  child: Text(l10n.trashTitle),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ],
+                  PopupMenuItem(
+                    value: _AppBarAction.trash,
+                    child: Text(l10n.trashTitle),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

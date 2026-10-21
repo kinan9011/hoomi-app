@@ -104,7 +104,7 @@ void main() {
       PreferencesRepository.patchBody(
         const UserPreferences(locale: '', currency: ''),
       ),
-      {'enabled_modules': <String>[]},
+      <String, dynamic>{},
     );
     expect(
       PreferencesRepository.patchBody(

@@ -62,6 +62,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
             key: const ValueKey('members.search'),
             hint: l10n.membersSearchHint,
             icon: Icons.search_rounded,
+            textInputAction: TextInputAction.search,
             onChanged: notifier.setSearchQuery,
           ),
           const SizedBox(height: 14),

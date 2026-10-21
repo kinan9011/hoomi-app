@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart' show HButton;
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/data/printing_spool_detail_controller.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
@@ -154,8 +155,8 @@ void main() {
 
       // The default tab is "By weight (used)" — the submit button reads
       // l10n.printingWeightAdjustSubmitUse(mode) which interpolates the
-      // tab label string. Tap the FilledButton.
-      await tester.tap(find.byType(FilledButton));
+      // tab label string. Tap the submit HButton.
+      await tester.tap(find.byType(HButton).first);
       await tester.pumpAndSettle();
 
       expect(controller.useSpoolCalls, 1);
@@ -178,7 +179,7 @@ void main() {
 
       await tester.enterText(find.byType(TextField).first, '12,5');
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.byType(HButton).first);
       await tester.pumpAndSettle();
 
       expect(controller.lastUseRequest?.useWeightG, 12.5);
@@ -203,7 +204,7 @@ void main() {
       await tester.enterText(find.byType(TextField).first, '1500');
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.byType(HButton).first);
       await tester.pumpAndSettle();
 
       expect(controller.useSpoolCalls, 1);
@@ -230,7 +231,7 @@ void main() {
       await tester.enterText(find.byType(TextField).first, '850');
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.byType(HButton).first);
       await tester.pumpAndSettle();
 
       expect(controller.measureSpoolCalls, 1);
@@ -256,7 +257,7 @@ void main() {
       await tester.enterText(find.byType(TextField).first, '100');
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.byType(HButton).first);
       await tester.pumpAndSettle();
 
       expect(controller.measureSpoolCalls, 0);
@@ -283,7 +284,7 @@ void main() {
       await tester.enterText(find.byType(TextField).first, '5');
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.byType(HButton).first);
       await tester.pumpAndSettle();
 
       // The flow auto-retries once after the first 409, then shows the

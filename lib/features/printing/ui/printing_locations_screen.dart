@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/generated/manifest.dart';
 import '../../../core/theme/hoomi_glass.dart';
-import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/filter_controls.dart';
@@ -146,30 +145,19 @@ class _PrintingLocationsScreenState
   }
 
   Future<void> _showFilterSheet(BuildContext context) async {
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (BuildContext sheetContext) => PrintingFilterSheet(
-        initialType: _filterType,
-        initialStock: _filterStock,
-        onApply: (PrintingFilterType type, PrintingStockFilter stock) {
-          if (!mounted) {
-            return;
-          }
-          setState(() {
-            _filterType = type;
-            _filterStock = stock;
-          });
-        },
-      ),
+    await PrintingFilterSheet.show(
+      context,
+      initialType: _filterType,
+      initialStock: _filterStock,
+      onApply: (PrintingFilterType type, PrintingStockFilter stock) {
+        if (!mounted) {
+          return;
+        }
+        setState(() {
+          _filterType = type;
+          _filterStock = stock;
+        });
+      },
     );
   }
 

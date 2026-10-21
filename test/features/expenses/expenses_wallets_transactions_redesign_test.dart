@@ -907,6 +907,63 @@ void main() {
     }
   });
 
+  testWidgets('map picker keeps Cancel and Confirm fully visible '
+      '(320x640 2x ar/de, 640x360 1x)', (tester) async {
+    for (final (size, scale, locale) in const [
+      (Size(320, 640), 2.0, Locale('ar')),
+      (Size(320, 640), 2.0, Locale('de')),
+      (Size(640, 360), 1.0, Locale('de')),
+    ]) {
+      final label = '$size ${scale}x $locale';
+      _viewport(tester, size);
+      await tester.pumpWidget(
+        MediaQuery(
+          data: MediaQueryData(
+            size: size,
+            textScaler: TextScaler.linear(scale),
+          ),
+          child: _app(
+            overrides: base(),
+            locale: locale,
+            home: const ExpensesLocationMapPickerScreen(
+              initialLat: 52.5,
+              initialLng: 13.4,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: label);
+      final l10n = await AppLocalizations.delegate.load(locale);
+      for (final text in [
+        l10n.commonCancel,
+        l10n.expensesFormLocationConfirmSelection,
+      ]) {
+        final button = find.ancestor(
+          of: find.text(text),
+          matching: find.byType(HButton),
+        );
+        expect(button, findsOneWidget, reason: '$text $label');
+        final rect = tester.getRect(button);
+        expect(
+          rect.top >= 0 &&
+              rect.left >= 0 &&
+              rect.bottom <= size.height &&
+              rect.right <= size.width,
+          isTrue,
+          reason: '"$text" $rect inside the viewport ($label)',
+        );
+        expect(button.hitTestable(), findsOneWidget, reason: '$text $label');
+        expect(
+          find.ancestor(of: button, matching: find.byType(Scrollable)),
+          findsNothing,
+          reason: '"$text" never scrolls away ($label)',
+        );
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   // ─── Transaction form ──────────────────────────────────────────────────────
 
   group('transaction form keep-list', () {

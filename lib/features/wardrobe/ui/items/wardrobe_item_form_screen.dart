@@ -29,10 +29,10 @@ import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_item_detail_controller.dart';
 import '../../controllers/wardrobe_items_controller.dart';
 import '../../models/wardrobe_core_models.dart';
-import '../widgets/wardrobe_form_top_bar.dart';
 import 'wardrobe_item_detail_screen.dart' show refreshWardrobeListSources;
 import 'wardrobe_item_format.dart';
 
@@ -236,7 +236,7 @@ class _WardrobeItemFormScreenState
         };
         return Scaffold(
           backgroundColor: Colors.transparent,
-          appBar: WardrobeFormTopBar(title: l10n.wardrobeEditItemTitle),
+          appBar: GlassFormTopBar(title: l10n.wardrobeEditItemTitle),
           body: body,
         );
       }
@@ -254,12 +254,13 @@ class _WardrobeItemFormScreenState
       },
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: WardrobeFormTopBar(
+        appBar: GlassFormTopBar(
           title: widget.isEditMode
               ? l10n.wardrobeEditItemTitle
               : l10n.wardrobeCreateTitle,
           showSave: true,
           onSave: _submitting ? null : _submit,
+          saveLabel: l10n.save,
         ),
         body: Form(
           key: _formKey,

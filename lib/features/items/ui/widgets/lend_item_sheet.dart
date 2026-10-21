@@ -3,11 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/api/app_exception.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/lending_tab_controller.dart';
 import '../../models/item_models.dart';
 import 'item_date_field.dart';
 
+/// "Lend this item" form (the sheet body; open it with `showLendItemSheet`).
 class LendItemSheet extends ConsumerStatefulWidget {
   const LendItemSheet({super.key, required this.itemId});
 
@@ -50,107 +53,75 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
     final dateFormat = DateFormat.yMMMd(
       Localizations.localeOf(context).toLanguageTag(),
     );
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.lendingSheetTitle,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).closeButtonTooltip,
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: _borrowerController,
-                autofocus: true,
-                enabled: !_isSubmitting,
-                decoration: InputDecoration(
-                  labelText: l10n.lendingBorrowerNameLabel,
-                  errorText: _borrowerError,
-                  border: const OutlineInputBorder(),
-                ),
-                textCapitalization: TextCapitalization.words,
-                textInputAction: TextInputAction.next,
-                onChanged: (_) {
-                  if (_borrowerError != null) {
-                    setState(() => _borrowerError = null);
-                  }
-                },
-              ),
-              const SizedBox(height: 12),
-              ItemDateField(
-                key: const Key('lendSheetLentDate'),
-                icon: Icons.calendar_today_outlined,
-                label: l10n.lendingLentDateLabel,
-                value: dateFormat.format(_lentDate),
-                onTap: _isSubmitting ? null : _pickLentDate,
-              ),
-              const SizedBox(height: 12),
-              ItemDateField(
-                key: const Key('lendSheetReturnDate'),
-                icon: Icons.event_outlined,
-                label: l10n.lendingExpectedReturnLabel,
-                value: _expectedReturnDate == null
-                    ? null
-                    : dateFormat.format(_expectedReturnDate!),
-                errorText: _returnDateError,
-                onTap: _isSubmitting ? null : _pickExpectedReturnDate,
-                onClear: _expectedReturnDate == null || _isSubmitting
-                    ? null
-                    : () => setState(() {
-                        _expectedReturnDate = null;
-                        _returnDateError = null;
-                      }),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _notesController,
-                enabled: !_isSubmitting,
-                decoration: InputDecoration(
-                  labelText: l10n.lendingNotesLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                maxLines: 3,
-              ),
-              if (_submitError != null) ...[
-                const SizedBox(height: 12),
-                Text(_submitError!, style: TextStyle(color: colorScheme.error)),
-              ],
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: _isSubmitting ? null : _submit,
-                icon: _isSubmitting
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.handshake_outlined),
-                label: Text(l10n.lendingSaveAction),
-              ),
-            ],
+    // The title and close button are drawn by the glass sheet
+    // (`showLendItemSheet`).
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TextField(
+          controller: _borrowerController,
+          autofocus: true,
+          enabled: !_isSubmitting,
+          decoration: InputDecoration(
+            labelText: l10n.lendingBorrowerNameLabel,
+            errorText: _borrowerError,
           ),
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) {
+            if (_borrowerError != null) {
+              setState(() => _borrowerError = null);
+            }
+          },
         ),
-      ),
+        const SizedBox(height: 12),
+        ItemDateField(
+          key: const Key('lendSheetLentDate'),
+          icon: Icons.calendar_today_outlined,
+          label: l10n.lendingLentDateLabel,
+          value: dateFormat.format(_lentDate),
+          onTap: _isSubmitting ? null : _pickLentDate,
+        ),
+        const SizedBox(height: 12),
+        ItemDateField(
+          key: const Key('lendSheetReturnDate'),
+          icon: Icons.event_outlined,
+          label: l10n.lendingExpectedReturnLabel,
+          value: _expectedReturnDate == null
+              ? null
+              : dateFormat.format(_expectedReturnDate!),
+          errorText: _returnDateError,
+          onTap: _isSubmitting ? null : _pickExpectedReturnDate,
+          onClear: _expectedReturnDate == null || _isSubmitting
+              ? null
+              : () => setState(() {
+                  _expectedReturnDate = null;
+                  _returnDateError = null;
+                }),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _notesController,
+          enabled: !_isSubmitting,
+          decoration: InputDecoration(labelText: l10n.lendingNotesLabel),
+          maxLines: 3,
+        ),
+        if (_submitError != null) ...[
+          const SizedBox(height: 12),
+          Text(_submitError!, style: hText(context, 14, color: g.danger.fg)),
+        ],
+        const SizedBox(height: 16),
+        HButton(
+          full: true,
+          icon: Icons.handshake_outlined,
+          label: l10n.lendingSaveAction,
+          loading: _isSubmitting,
+          onPressed: _isSubmitting ? null : _submit,
+        ),
+      ],
     );
   }
 

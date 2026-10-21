@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/time/hoomi_clock.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -160,7 +161,7 @@ class _DayCell extends StatelessWidget {
     final material = MaterialLocalizations.of(context);
     final locale = Localizations.localeOf(context).toString();
     final g = context.glass;
-    final today = DateUtils.isSameDay(day, DateTime.now());
+    final today = DateUtils.isSameDay(day, HoomiClock.now());
     final outside = day.month != month.month || day.year != month.year;
     final radius = BorderRadius.circular(math.min(g.radius * 0.6, 14));
 

@@ -169,14 +169,12 @@ class _SubscriptionTrackerListScreenState
   }
 
   Future<void> _showSortSheet() async {
-    final picked =
-        await showModalBottomSheet<({SubscriptionSortKey key, bool asc})>(
-          context: context,
-          isScrollControlled: true,
-          showDragHandle: true,
-          builder: (_) =>
-              SubscriptionSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
-        );
+    final picked = await showGlassSheet<({SubscriptionSortKey key, bool asc})>(
+      context,
+      title: AppLocalizations.of(context)!.subTrackerSortBy,
+      builder: (_) =>
+          SubscriptionSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
+    );
     if (picked == null || !mounted) return;
     setState(() {
       _sortKey = picked.key;
@@ -189,10 +187,9 @@ class _SubscriptionTrackerListScreenState
   }
 
   Future<void> _showColumnsSheet() async {
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
+    await showGlassSheet<void>(
+      context,
+      title: AppLocalizations.of(context)!.subTrackerColumns,
       builder: (_) => SubscriptionColumnsSheet(
         initialColumns: _visibleColumns,
         onApply: (newCols) {

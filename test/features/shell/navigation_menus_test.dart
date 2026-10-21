@@ -13,6 +13,7 @@ import 'package:hoomi_app/features/shell/data/shell_layout_store.dart';
 import 'package:hoomi_app/features/shell/models/shell_layout.dart';
 import 'package:hoomi_app/features/shell/widgets/desk_sidebar.dart';
 import 'package:hoomi_app/features/shell/widgets/glass_drawer.dart';
+import 'package:hoomi_app/features/shell/widgets/nav_rows.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:dio/dio.dart';
 
@@ -250,9 +251,10 @@ void main() {
     expect(_inDrawer(find.text('Printers')), findsOneWidget);
     await expand('Shopping');
     expect(_inDrawer(find.text('Stores')), findsOneWidget);
-    // `/pantry` (the food dashboard) has no module of its own.
+    // Pantry opens the Pantry screen; the food list is its sub-page.
     await expand('Pantry');
-    expect(_inDrawer(find.text('Overview')), findsOneWidget);
+    expect(_inDrawer(find.text('Food')), findsOneWidget);
+    expect(_inDrawer(find.text('Overview')), findsNothing);
   });
 
   testWidgets('module row opens its root page; chevron only toggles', (
@@ -358,6 +360,27 @@ void main() {
     await tester.tap(inSidebar('Calendar'));
     await tester.pumpAndSettle();
     expect(_location, '/calendar');
+  });
+
+  // NavRow puts `selected` on its Semantics node (asserted for drawer rows
+  // in 'deep route keeps its sub-page highlighted'); the sidebar uses the
+  // same rows.
+  testWidgets('sidebar marks only the active row selected', (tester) async {
+    await _pump(tester, width: 1440, height: 900, initial: '/calendar');
+
+    bool selected(String label) => tester
+        .widget<NavRow>(
+          find.descendant(
+            of: find.byType(DeskSidebar),
+            matching: find.byWidgetPredicate(
+              (w) => w is NavRow && w.label == label,
+            ),
+          ),
+        )
+        .selected;
+    expect(selected('Calendar'), isTrue);
+    expect(selected('Items'), isFalse);
+    expect(selected('Home'), isFalse);
   });
 
   testWidgets('collapsed rail at 700 shows icons with tooltips', (

@@ -159,8 +159,8 @@ final attentionFoodProvider = FutureProvider.autoDispose<AttentionFood>((
   final repo = ref.watch(foodRepositoryProvider);
   Future<FoodItemPaginatedResult> fetch(FoodItemQuery q) =>
       repo.fetchFoodItems(q, cancelToken: cancelToken);
-  // `expired` covers today and earlier, `expiresWithinDays` (today, +3]:
-  // disjoint, so the totals add up.
+  // `expired` covers today and earlier, `expiresWithinDays` (today, +3].
+  // A food with an expired batch and one due soon is in both lists.
   final pages = await Future.wait([
     fetch(
       const FoodItemQuery(
@@ -177,9 +177,18 @@ final attentionFoodProvider = FutureProvider.autoDispose<AttentionFood>((
       ),
     ),
   ]);
+  final expiredIds = {for (final f in pages[0].items) f.id};
+  final soon = [
+    for (final f in pages[1].items)
+      if (!expiredIds.contains(f.id)) f,
+  ];
+  // ponytail: only overlaps among the returned rows (3 per list) are
+  // subtracted; one beyond them still counts twice until the server offers
+  // an "expired or due within N days" filter with a single total.
   return (
-    total: pages[0].total + pages[1].total,
-    items: [...pages[0].items, ...pages[1].items],
+    total:
+        pages[0].total + pages[1].total - (pages[1].items.length - soon.length),
+    items: [...pages[0].items, ...soon],
   );
 });
 
@@ -289,7 +298,7 @@ final todayAttentionProvider = FutureProvider.autoDispose<List<AttentionItem>>((
   final expensesF = on(HoomiModule.expenses)
       ? guard('budgets', () => ref.watch(expensesDashboardRawProvider.future))
       : null;
-  // The alerts `MaintenanceAlertsSection` shows; completing one reloads
+  // The dashboard's maintenance alerts; completing one reloads
   // them, which rebuilds this list. Kept while a reload is in flight.
   var alerts = const <MaintenanceAlert>[];
   if (on(HoomiModule.maintenance)) {

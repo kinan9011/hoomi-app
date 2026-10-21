@@ -58,18 +58,13 @@ class AuthProviderListTile extends ConsumerWidget {
               ),
             )
           else
-            Opacity(
-              opacity: busy ? 0.5 : 1,
-              child: IgnorePointer(
-                ignoring: busy,
-                child: HToggle(
-                  value: provider.enabled,
-                  semanticLabel: l10n.adminAuthToggleSemantics(name),
-                  onChanged: (value) => ref
-                      .read(authProvidersControllerProvider.notifier)
-                      .setEnabled(provider, value),
-                ),
-              ),
+            HToggle(
+              value: provider.enabled,
+              semanticLabel: l10n.adminAuthToggleSemantics(name),
+              enabled: !busy,
+              onChanged: (value) => ref
+                  .read(authProvidersControllerProvider.notifier)
+                  .setEnabled(provider, value),
             ),
           PopupMenuButton<String>(
             tooltip: l10n.moreOptions,

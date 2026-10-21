@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
@@ -184,14 +183,8 @@ class MeterDetailReadingsSectionState
   }
 
   void _importCsv(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
+    showGlassFooterSheet<void>(
+      context,
       builder: (ctx) => UtilitiesCsvImportSheet(meterId: widget.meter.id),
     );
   }
@@ -209,166 +202,150 @@ class MeterDetailReadingsSectionState
     bool submitting = false;
     String? error;
 
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
+    // Glass sheet frame (title + close); not dismissible while saving.
+    final dismissible = ValueNotifier<bool>(true);
+    await showGlassSheet<void>(
+      context,
+      title: l10n.utilitiesReadingEditTitle,
+      dismissible: dismissible,
       builder: (ctx) {
         return StatefulBuilder(
           builder: (ctx, setLocal) {
-            return Padding(
-              padding: EdgeInsets.only(
-                left: HoomiSpacing.lg,
-                right: HoomiSpacing.lg,
-                top: HoomiSpacing.lg,
-                bottom: MediaQuery.of(ctx).viewInsets.bottom + HoomiSpacing.lg,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    l10n.utilitiesReadingEditTitle,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: Theme.of(ctx).extension<HoomiColors>()!.ink,
-                    ),
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
+                  controller: valueController,
+                  enabled: !submitting,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
                   ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  TextField(
-                    controller: valueController,
-                    enabled: !submitting,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: InputDecoration(
-                      labelText: l10n.utilitiesReadingValue,
-                      errorText: error,
-                    ),
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesReadingValue,
+                    errorText: error,
                   ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  InkWell(
-                    onTap: submitting
-                        ? null
-                        : () async {
-                            final now = DateTime.now();
-                            final date = await showDatePicker(
-                              context: ctx,
-                              initialDate: pickedDate,
-                              firstDate: DateTime(2000),
-                              lastDate: now.add(const Duration(days: 1)),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                InkWell(
+                  onTap: submitting
+                      ? null
+                      : () async {
+                          final now = DateTime.now();
+                          final date = await showDatePicker(
+                            context: ctx,
+                            initialDate: pickedDate,
+                            firstDate: DateTime(2000),
+                            lastDate: now.add(const Duration(days: 1)),
+                          );
+                          if (date == null) return;
+                          if (!ctx.mounted) return;
+                          final time = await showTimePicker(
+                            context: ctx,
+                            initialTime: TimeOfDay.fromDateTime(pickedDate),
+                          );
+                          if (time == null) return;
+                          setLocal(() {
+                            pickedDate = DateTime(
+                              date.year,
+                              date.month,
+                              date.day,
+                              time.hour,
+                              time.minute,
                             );
-                            if (date == null) return;
-                            if (!ctx.mounted) return;
-                            final time = await showTimePicker(
-                              context: ctx,
-                              initialTime: TimeOfDay.fromDateTime(pickedDate),
-                            );
-                            if (time == null) return;
-                            setLocal(() {
-                              pickedDate = DateTime(
-                                date.year,
-                                date.month,
-                                date.day,
-                                time.hour,
-                                time.minute,
-                              );
-                            });
-                          },
-                    child: InputDecorator(
-                      decoration: InputDecoration(
-                        labelText: l10n.utilitiesReadingTimestamp,
-                      ),
-                      child: Text(
-                        DateFormat(
-                          'd MMM yyyy, HH:mm',
-                          l10n.localeName,
-                        ).format(pickedDate),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  TextField(
-                    controller: noteController,
-                    enabled: !submitting,
-                    maxLines: 2,
-                    minLines: 1,
-                    textCapitalization: TextCapitalization.sentences,
+                          });
+                        },
+                  child: InputDecorator(
                     decoration: InputDecoration(
-                      labelText: l10n.utilitiesReadingNotes,
-                      hintText: l10n.utilitiesReadingNotesHint,
+                      labelText: l10n.utilitiesReadingTimestamp,
+                    ),
+                    child: Text(
+                      DateFormat(
+                        'd MMM yyyy, HH:mm',
+                        l10n.localeName,
+                      ).format(pickedDate),
                     ),
                   ),
-                  const SizedBox(height: HoomiSpacing.lg),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: submitting
-                              ? null
-                              : () => Navigator.pop(ctx),
-                          child: Text(l10n.utilitiesInlineCancelAction),
-                        ),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                TextField(
+                  controller: noteController,
+                  enabled: !submitting,
+                  maxLines: 2,
+                  minLines: 1,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesReadingNotes,
+                    hintText: l10n.utilitiesReadingNotesHint,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
+                Row(
+                  children: [
+                    Expanded(
+                      child: HButton.glass(
+                        full: true,
+                        label: l10n.utilitiesInlineCancelAction,
+                        onPressed: submitting ? null : () => Navigator.pop(ctx),
                       ),
-                      const SizedBox(width: HoomiSpacing.md),
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: submitting
-                              ? null
-                              : () async {
-                                  final parsed = double.tryParse(
-                                    valueController.text.trim(),
+                    ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    Expanded(
+                      child: HButton(
+                        full: true,
+                        label: l10n.utilitiesReadingSaveChanges,
+                        loading: submitting,
+                        onPressed: submitting
+                            ? null
+                            : () async {
+                                final parsed = double.tryParse(
+                                  valueController.text.trim(),
+                                );
+                                if (parsed == null) {
+                                  setLocal(
+                                    () => error =
+                                        l10n.utilitiesReadingValueRequired,
                                   );
-                                  if (parsed == null) {
-                                    setLocal(
-                                      () => error =
-                                          l10n.utilitiesReadingValueRequired,
-                                    );
-                                    return;
-                                  }
+                                  return;
+                                }
+                                setLocal(() {
+                                  submitting = true;
+                                  error = null;
+                                });
+                                dismissible.value = false;
+                                try {
+                                  await ref
+                                      .read(
+                                        readingEditControllerProvider.notifier,
+                                      )
+                                      .patch(
+                                        widget.meter.id,
+                                        reading.id,
+                                        value: parsed,
+                                        readingAt: pickedDate,
+                                        note: noteController.text.trim(),
+                                      );
+                                  if (!ctx.mounted) return;
+                                  Navigator.pop(ctx);
+                                } catch (_) {
+                                  dismissible.value = true;
                                   setLocal(() {
-                                    submitting = true;
-                                    error = null;
+                                    submitting = false;
+                                    error = l10n.utilitiesReadingEditError;
                                   });
-                                  try {
-                                    await ref
-                                        .read(
-                                          readingEditControllerProvider
-                                              .notifier,
-                                        )
-                                        .patch(
-                                          widget.meter.id,
-                                          reading.id,
-                                          value: parsed,
-                                          readingAt: pickedDate,
-                                          note: noteController.text.trim(),
-                                        );
-                                    if (!ctx.mounted) return;
-                                    Navigator.pop(ctx);
-                                  } catch (_) {
-                                    setLocal(() {
-                                      submitting = false;
-                                      error = l10n.utilitiesReadingEditError;
-                                    });
-                                  }
-                                },
-                          child: Text(l10n.utilitiesReadingSaveChanges),
-                        ),
+                                }
+                              },
                       ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+              ],
             );
           },
         );
       },
     );
+    dismissible.dispose();
     valueController.dispose();
     noteController.dispose();
   }
@@ -379,37 +356,32 @@ class MeterDetailReadingsSectionState
     MeterReadingOut reading,
   ) async {
     final locale = Localizations.localeOf(context).toLanguageTag();
-    await showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheetContext) => ConfirmDeleteSheet(
-        icon: Icons.delete_outline,
-        title: l10n.utilitiesReadingDeleteTitle,
-        description: l10n.utilitiesReadingDeleteBody(
-          reading.value.toString(),
-          DateFormat('d MMM yyyy, HH:mm', locale).format(reading.readingAt),
-        ),
-        destructiveLabel: l10n.utilitiesInlineDeleteTooltip,
-        keepLabel: l10n.utilitiesInlineCancelAction,
-        onConfirm: () async {
-          if (!context.mounted) return;
-          final messenger = ScaffoldMessenger.of(context);
-          try {
-            await ref
-                .read(
-                  readingHistoryControllerProvider(widget.meter.id).notifier,
-                )
-                .deleteReading(widget.meter.id, reading.id);
-            messenger.showSnackBar(
-              SnackBar(content: Text(l10n.utilitiesReadingDeleteSuccess)),
-            );
-          } catch (_) {
-            messenger.showSnackBar(
-              SnackBar(content: Text(l10n.utilitiesReadingDeleteError)),
-            );
-          }
-        },
+    await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.delete_outline,
+      title: l10n.utilitiesReadingDeleteTitle,
+      description: l10n.utilitiesReadingDeleteBody(
+        reading.value.toString(),
+        DateFormat('d MMM yyyy, HH:mm', locale).format(reading.readingAt),
       ),
+      destructiveLabel: l10n.utilitiesInlineDeleteTooltip,
+      keepLabel: l10n.utilitiesInlineCancelAction,
+      onConfirm: () async {
+        if (!context.mounted) return;
+        final messenger = ScaffoldMessenger.of(context);
+        try {
+          await ref
+              .read(readingHistoryControllerProvider(widget.meter.id).notifier)
+              .deleteReading(widget.meter.id, reading.id);
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.utilitiesReadingDeleteSuccess)),
+          );
+        } catch (_) {
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.utilitiesReadingDeleteError)),
+          );
+        }
+      },
     );
   }
 }

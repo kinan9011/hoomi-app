@@ -10,6 +10,7 @@ import 'package:hoomi_app/features/payments/data/subscription_status_notifier.da
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 import 'package:hoomi_app/features/payments/ui/screens/paywall_screen.dart';
 import 'package:hoomi_app/features/payments/ui/widgets/tier_card.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
@@ -64,15 +65,20 @@ void main() {
     expect(find.text('Get Self-Host'), findsOneWidget);
   });
 
-  testWidgets('loading state keeps an AppBar (Back reachable)', (tester) async {
+  testWidgets('loading state keeps the glass bar (Back reachable)', (
+    tester,
+  ) async {
     await pump(tester, const AsyncLoading(), settle: false);
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
+    expect(find.byType(AppBar), findsNothing);
     expect(find.text('Loading plans...'), findsOneWidget);
   });
 
-  testWidgets('error state keeps an AppBar and retries', (tester) async {
+  testWidgets('error state keeps the glass bar and retries', (tester) async {
     await pump(tester, AsyncError(Exception('x'), StackTrace.empty));
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
+    // A purchase flow: no shell search / bell / Add.
+    expect(find.byType(ShellSearchButton), findsNothing);
     await tester.tap(find.text('Retry'));
     expect(status.refreshes, 1);
   });

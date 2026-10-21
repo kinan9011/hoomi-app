@@ -202,18 +202,6 @@ abstract class AppLocalizations {
   /// **'Search...'**
   String get actionSearch;
 
-  /// Empty state for active shopping list widget
-  ///
-  /// In en, this message translates to:
-  /// **'No active shopping list'**
-  String get activeShoppingListEmpty;
-
-  /// Title for active shopping list widget
-  ///
-  /// In en, this message translates to:
-  /// **'Shopping List'**
-  String get activeShoppingListTitle;
-
   /// No description provided for @activityAllLoaded.
   ///
   /// In en, this message translates to:
@@ -262,12 +250,6 @@ abstract class AppLocalizations {
   /// **'Hoomi could not load activity. Check the connection and try again.'**
   String get activityLoadError;
 
-  /// No description provided for @activityLoadingMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading more activity...'**
-  String get activityLoadingMore;
-
   /// No description provided for @activityLoadMoreAction.
   ///
   /// In en, this message translates to:
@@ -304,12 +286,6 @@ abstract class AppLocalizations {
   /// **'Add Item Photo'**
   String get addItemPhoto;
 
-  /// Tooltip for the add-photo button on the item detail view.
-  ///
-  /// In en, this message translates to:
-  /// **'Add photo'**
-  String get addItemPhotoTooltip;
-
   /// No description provided for @addSupplyCategory.
   ///
   /// In en, this message translates to:
@@ -322,23 +298,11 @@ abstract class AppLocalizations {
   /// **'Add supply category'**
   String get addSupplyCategoryTooltip;
 
-  /// No description provided for @addSupplyItemTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Add supply item'**
-  String get addSupplyItemTooltip;
-
   /// No description provided for @adminAddTier.
   ///
   /// In en, this message translates to:
   /// **'Add Tier'**
   String get adminAddTier;
-
-  /// No description provided for @adminAiLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load AI config.'**
-  String get adminAiLoadError;
 
   /// No description provided for @adminAiTitle.
   ///
@@ -364,18 +328,6 @@ abstract class AppLocalizations {
   /// **'Approve'**
   String get adminApprove;
 
-  /// No description provided for @adminAssign.
-  ///
-  /// In en, this message translates to:
-  /// **'Assign'**
-  String get adminAssign;
-
-  /// No description provided for @adminAssignRoleTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Assign role'**
-  String get adminAssignRoleTitle;
-
   /// No description provided for @adminAssignTier.
   ///
   /// In en, this message translates to:
@@ -393,12 +345,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This will remove the OIDC provider. Users who signed in via this provider will not be able to log in.'**
   String get adminAuthDeleteBody;
-
-  /// No description provided for @adminAuthDeleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete provider?'**
-  String get adminAuthDeleteTitle;
 
   /// No description provided for @adminAuthEditProvider.
   ///
@@ -562,29 +508,11 @@ abstract class AppLocalizations {
   /// **'Block'**
   String get adminBlock;
 
-  /// No description provided for @adminBlockUserBody.
-  ///
-  /// In en, this message translates to:
-  /// **'They will lose access until unblocked.'**
-  String get adminBlockUserBody;
-
-  /// No description provided for @adminBlockUserTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Block this user?'**
-  String get adminBlockUserTitle;
-
   /// No description provided for @adminBrandingTitle.
   ///
   /// In en, this message translates to:
   /// **'Branding'**
   String get adminBrandingTitle;
-
-  /// No description provided for @adminBulkAssign.
-  ///
-  /// In en, this message translates to:
-  /// **'Bulk assign'**
-  String get adminBulkAssign;
 
   /// No description provided for @adminCollectionsEmptyBody.
   ///
@@ -634,24 +562,6 @@ abstract class AppLocalizations {
   /// **'Delete tier'**
   String get adminDeleteTier;
 
-  /// No description provided for @adminDeleteTierConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'This tier will be permanently removed.'**
-  String get adminDeleteTierConfirm;
-
-  /// No description provided for @adminDeleteUserBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This action cannot be undone.'**
-  String get adminDeleteUserBody;
-
-  /// No description provided for @adminDeleteUserTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this user?'**
-  String get adminDeleteUserTitle;
-
   /// No description provided for @adminDeny.
   ///
   /// In en, this message translates to:
@@ -669,12 +579,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discard'**
   String get adminDiscard;
-
-  /// No description provided for @adminDrawerLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin'**
-  String get adminDrawerLabel;
 
   /// No description provided for @adminEditTier.
   ///
@@ -754,12 +658,6 @@ abstract class AppLocalizations {
   /// **'Instance'**
   String get adminShellGroupInstance;
 
-  /// No description provided for @adminPrivacyUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy URL'**
-  String get adminPrivacyUrl;
-
   /// No description provided for @adminSave.
   ///
   /// In en, this message translates to:
@@ -777,18 +675,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscriptions'**
   String get adminSubscriptionsTitle;
-
-  /// No description provided for @adminSupportUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Support URL'**
-  String get adminSupportUrl;
-
-  /// No description provided for @adminTierLimits.
-  ///
-  /// In en, this message translates to:
-  /// **'Limits (JSON)'**
-  String get adminTierLimits;
 
   /// No description provided for @adminTierName.
   ///
@@ -934,18 +820,6 @@ abstract class AppLocalizations {
   /// **'All food'**
   String get allFood;
 
-  /// No description provided for @allModules.
-  ///
-  /// In en, this message translates to:
-  /// **'All Modules'**
-  String get allModules;
-
-  /// No description provided for @alreadyHaveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Already have an account?'**
-  String get alreadyHaveAccount;
-
   /// No description provided for @alreadyHaveAccountPrompt.
   ///
   /// In en, this message translates to:
@@ -1030,24 +904,6 @@ abstract class AppLocalizations {
   /// **'All'**
   String get analyticsPeriodAll;
 
-  /// No description provided for @analyticsPlaceholderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Charts and inventory insights will appear here after the analytics work is ready.'**
-  String get analyticsPlaceholderBody;
-
-  /// No description provided for @analyticsPlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Analytics Coming Next'**
-  String get analyticsPlaceholderTitle;
-
-  /// No description provided for @analyticsRefreshing.
-  ///
-  /// In en, this message translates to:
-  /// **'Refreshing analytics'**
-  String get analyticsRefreshing;
-
   /// No description provided for @analyticsSectionError.
   ///
   /// In en, this message translates to:
@@ -1059,12 +915,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get analyticsSectionRetry;
-
-  /// No description provided for @analyticsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Analytics'**
-  String get analyticsTitle;
 
   /// No description provided for @analyticsTopItemsEmpty.
   ///
@@ -1114,12 +964,6 @@ abstract class AppLocalizations {
   /// **'Expiring within 30 days'**
   String get analyticsWarrantyExpiringSubtitle;
 
-  /// No description provided for @analyticsWarrantyExpiringTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Upcoming Warranties'**
-  String get analyticsWarrantyExpiringTitle;
-
   /// No description provided for @apiKeyCopiedHint.
   ///
   /// In en, this message translates to:
@@ -1150,12 +994,6 @@ abstract class AppLocalizations {
   /// **'API Key Created'**
   String get apiKeyCreatedTitle;
 
-  /// No description provided for @apiKeyCreateError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not create API key. Try again.'**
-  String get apiKeyCreateError;
-
   /// No description provided for @apiKeyCreateTitle.
   ///
   /// In en, this message translates to:
@@ -1173,12 +1011,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get apiKeyDeleteConfirm;
-
-  /// No description provided for @apiKeyDeleteError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not delete this key. Try again.'**
-  String get apiKeyDeleteError;
 
   /// No description provided for @apiKeyDeleteTitle.
   ///
@@ -1258,83 +1090,11 @@ abstract class AppLocalizations {
   /// **'Appearance'**
   String get appearance;
 
-  /// No description provided for @appearanceAccentPalette.
-  ///
-  /// In en, this message translates to:
-  /// **'Accent Color'**
-  String get appearanceAccentPalette;
-
-  /// No description provided for @appearanceCardElevated.
-  ///
-  /// In en, this message translates to:
-  /// **'Elevated'**
-  String get appearanceCardElevated;
-
-  /// No description provided for @appearanceCardFlat.
-  ///
-  /// In en, this message translates to:
-  /// **'Flat'**
-  String get appearanceCardFlat;
-
-  /// No description provided for @appearanceCardOutlined.
-  ///
-  /// In en, this message translates to:
-  /// **'Outlined'**
-  String get appearanceCardOutlined;
-
-  /// No description provided for @appearanceCardStyle.
-  ///
-  /// In en, this message translates to:
-  /// **'Card Style'**
-  String get appearanceCardStyle;
-
-  /// No description provided for @appearanceBottomBarStyle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bottom Bar Style'**
-  String get appearanceBottomBarStyle;
-
-  /// No description provided for @appearanceBottomBarNotched.
-  ///
-  /// In en, this message translates to:
-  /// **'Notched'**
-  String get appearanceBottomBarNotched;
-
-  /// No description provided for @appearanceBottomBarFlat.
-  ///
-  /// In en, this message translates to:
-  /// **'Flat'**
-  String get appearanceBottomBarFlat;
-
-  /// No description provided for @appearanceBottomBarLiquidGlass.
-  ///
-  /// In en, this message translates to:
-  /// **'Liquid Glass'**
-  String get appearanceBottomBarLiquidGlass;
-
-  /// No description provided for @appearanceCustomAccentDefault.
-  ///
-  /// In en, this message translates to:
-  /// **'Default palette'**
-  String get appearanceCustomAccentDefault;
-
   /// No description provided for @appearanceCustomAccentReset.
   ///
   /// In en, this message translates to:
   /// **'Reset'**
   String get appearanceCustomAccentReset;
-
-  /// No description provided for @appearanceCustomAccentTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom accent color'**
-  String get appearanceCustomAccentTitle;
-
-  /// No description provided for @appearanceDensity.
-  ///
-  /// In en, this message translates to:
-  /// **'Density'**
-  String get appearanceDensity;
 
   /// No description provided for @appearanceDensityComfortable.
   ///
@@ -1353,36 +1113,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cozy'**
   String get appearanceDensityCozy;
-
-  /// No description provided for @appearancePaletteForest.
-  ///
-  /// In en, this message translates to:
-  /// **'Forest'**
-  String get appearancePaletteForest;
-
-  /// No description provided for @appearancePaletteGraphite.
-  ///
-  /// In en, this message translates to:
-  /// **'Graphite'**
-  String get appearancePaletteGraphite;
-
-  /// No description provided for @appearancePaletteIndigo.
-  ///
-  /// In en, this message translates to:
-  /// **'Indigo'**
-  String get appearancePaletteIndigo;
-
-  /// No description provided for @appearancePaletteTan.
-  ///
-  /// In en, this message translates to:
-  /// **'Tan'**
-  String get appearancePaletteTan;
-
-  /// No description provided for @appearancePaletteTerracotta.
-  ///
-  /// In en, this message translates to:
-  /// **'Terracotta'**
-  String get appearancePaletteTerracotta;
 
   /// No description provided for @appearanceHuePink.
   ///
@@ -1816,12 +1546,6 @@ abstract class AppLocalizations {
   /// **'Attachment removed.'**
   String get attachmentRemovedSnackbar;
 
-  /// No description provided for @attachmentRemovedUndo.
-  ///
-  /// In en, this message translates to:
-  /// **'Undo'**
-  String get attachmentRemovedUndo;
-
   /// No description provided for @attachmentRenameError.
   ///
   /// In en, this message translates to:
@@ -1852,12 +1576,6 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get attachmentSectionOther;
 
-  /// No description provided for @attachmentSectionPhotos.
-  ///
-  /// In en, this message translates to:
-  /// **'Photos'**
-  String get attachmentSectionPhotos;
-
   /// No description provided for @attachmentSectionReceipts.
   ///
   /// In en, this message translates to:
@@ -1875,12 +1593,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add Attachment from the item form or detail media actions.'**
   String get attachmentsEmptyBody;
-
-  /// No description provided for @attachmentsEmptySection.
-  ///
-  /// In en, this message translates to:
-  /// **'No attachments yet. Tap \"Add attachment\" to upload photos, receipts, or documents.'**
-  String get attachmentsEmptySection;
 
   /// No description provided for @attachmentSourceCamera.
   ///
@@ -1918,12 +1630,6 @@ abstract class AppLocalizations {
   /// **'Attachments'**
   String get attachmentsTitle;
 
-  /// No description provided for @attachmentUploadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t upload {filename}. Tap to retry.'**
-  String attachmentUploadError(String filename);
-
   /// No description provided for @attachmentUploadFailedHint.
   ///
   /// In en, this message translates to:
@@ -1935,18 +1641,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Audit log'**
   String get auditLog;
-
-  /// No description provided for @authenticatedBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your Hoomi account is connected. Inventory screens will arrive in the next phase.'**
-  String get authenticatedBody;
-
-  /// No description provided for @authenticatedHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re signed in'**
-  String get authenticatedHeading;
 
   /// Sign-in button label while a cooldown after failed attempts is running.
   ///
@@ -2050,12 +1744,6 @@ abstract class AppLocalizations {
   /// **'Optional. Paste an invite token to join an existing collection.'**
   String get authGroupTokenHelper;
 
-  /// No description provided for @backupsModule.
-  ///
-  /// In en, this message translates to:
-  /// **'Backups'**
-  String get backupsModule;
-
   /// No description provided for @blockedBody.
   ///
   /// In en, this message translates to:
@@ -2122,18 +1810,6 @@ abstract class AppLocalizations {
   /// **'Submitting…'**
   String get blockedSubmitting;
 
-  /// No description provided for @blockedSuccessBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your unblock request has been sent. The administrator will review it.'**
-  String get blockedSuccessBody;
-
-  /// No description provided for @blockedSuccessTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Request submitted'**
-  String get blockedSuccessTitle;
-
   /// Staleness pill shown on dashboard/reports when offline with cached data (Phase 162 / OFFREAD-06)
   ///
   /// In en, this message translates to:
@@ -2163,12 +1839,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheduled'**
   String get calendarEventScheduled;
-
-  /// No description provided for @calendarEventsForDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Events for {date}'**
-  String calendarEventsForDay(String date);
 
   /// No description provided for @calendarLoadError.
   ///
@@ -2350,18 +2020,6 @@ abstract class AppLocalizations {
   /// **'Category'**
   String get category;
 
-  /// No description provided for @changeItemPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'Change Item Photo'**
-  String get changeItemPhoto;
-
-  /// No description provided for @changePasswordAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Change Password'**
-  String get changePasswordAction;
-
   /// No description provided for @changePasswordError.
   ///
   /// In en, this message translates to:
@@ -2385,12 +2043,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check Server Connection'**
   String get checkServerConnection;
-
-  /// No description provided for @choresModule.
-  ///
-  /// In en, this message translates to:
-  /// **'Chores'**
-  String get choresModule;
 
   /// No description provided for @closeAttachments.
   ///
@@ -2446,12 +2098,6 @@ abstract class AppLocalizations {
   /// **'Collection settings saved.'**
   String get collectionSaveSuccess;
 
-  /// No description provided for @collectionSettingsTile.
-  ///
-  /// In en, this message translates to:
-  /// **'Collection'**
-  String get collectionSettingsTile;
-
   /// No description provided for @collectionSettingsTitle.
   ///
   /// In en, this message translates to:
@@ -2463,12 +2109,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a number from 0 to 365.'**
   String get collectionWarrantyDaysRange;
-
-  /// No description provided for @collectionsModule.
-  ///
-  /// In en, this message translates to:
-  /// **'Collections'**
-  String get collectionsModule;
 
   /// No description provided for @currencyAed.
   ///
@@ -2716,35 +2356,11 @@ abstract class AppLocalizations {
   /// **'Conflict resolved'**
   String get conflictResolvedBadge;
 
-  /// No description provided for @conflictReviewLocalLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Local'**
-  String get conflictReviewLocalLabel;
-
   /// Per-row CTA on each conflict review row.
   ///
   /// In en, this message translates to:
   /// **'Mark reviewed'**
   String get conflictReviewMarkReviewed;
-
-  /// No description provided for @conflictReviewOutboxKeyLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Outbox key'**
-  String get conflictReviewOutboxKeyLabel;
-
-  /// No description provided for @conflictReviewResolvedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Resolved'**
-  String get conflictReviewResolvedLabel;
-
-  /// No description provided for @conflictReviewServerLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Server'**
-  String get conflictReviewServerLabel;
 
   /// Empty-state body copy for the conflict review sheet.
   ///
@@ -2770,24 +2386,6 @@ abstract class AppLocalizations {
   /// **'Conflict review'**
   String get conflictReviewSheetTitle;
 
-  /// No description provided for @conflictReviewShowMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Show more'**
-  String get conflictReviewShowMore;
-
-  /// No description provided for @conflictReviewSnapshotDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Conflict trace'**
-  String get conflictReviewSnapshotDialogTitle;
-
-  /// No description provided for @conflictReviewWinnerLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Winner'**
-  String get conflictReviewWinnerLabel;
-
   /// No description provided for @connected.
   ///
   /// In en, this message translates to:
@@ -2799,18 +2397,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking server connection...'**
   String get connectionChecking;
-
-  /// No description provided for @copyItemLinkTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy item link'**
-  String get copyItemLinkTooltip;
-
-  /// Error when calendar events fail to load
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load calendar events. Pull to refresh.'**
-  String get couldNotLoadCalendarEvents;
 
   /// Error when a single location fails to load
   ///
@@ -2884,18 +2470,6 @@ abstract class AppLocalizations {
   /// **'Dashboard'**
   String get dashboard;
 
-  /// Section header for 3D printing on the dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'3D Printing'**
-  String get dashboard3dPrinting;
-
-  /// No description provided for @dashboardComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming Soon'**
-  String get dashboardComingSoon;
-
   /// No description provided for @dashboardError.
   ///
   /// In en, this message translates to:
@@ -2913,12 +2487,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Good morning, {firstName}'**
   String dashboardGreetingWithUser(String firstName);
-
-  /// No description provided for @dashboardHomeInventory.
-  ///
-  /// In en, this message translates to:
-  /// **'Home inventory'**
-  String get dashboardHomeInventory;
 
   /// No description provided for @dashboardHomePulse.
   ///
@@ -2962,12 +2530,6 @@ abstract class AppLocalizations {
   /// **'Locations'**
   String get dashboardLocations;
 
-  /// Semantics label for the maintenance alert list row
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance alert for {itemName}. Status: {status}.'**
-  String dashboardMaintenanceAlertSemantics(String itemName, String status);
-
   /// Label for the maintenance costs stat tile on the dashboard
   ///
   /// In en, this message translates to:
@@ -2980,47 +2542,17 @@ abstract class AppLocalizations {
   /// **'Maintenance Due'**
   String get dashboardMaintenanceDue;
 
-  /// No description provided for @dashboardMaintenanceEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Items with upcoming maintenance will appear here when they need attention.'**
-  String get dashboardMaintenanceEmptyBody;
-
   /// No description provided for @dashboardMaintenanceEmptyTitle.
   ///
   /// In en, this message translates to:
   /// **'No maintenance due'**
   String get dashboardMaintenanceEmptyTitle;
 
-  /// No description provided for @dashboardMaintenanceError.
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance alerts could not load. Try refreshing this section.'**
-  String get dashboardMaintenanceError;
-
-  /// No description provided for @dashboardMaintenanceRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Reload Maintenance Alerts'**
-  String get dashboardMaintenanceRetry;
-
   /// Status text for overdue maintenance alerts
   ///
   /// In en, this message translates to:
   /// **'Overdue'**
   String get dashboardMaintenanceStatusOverdue;
-
-  /// Status text for upcoming maintenance alerts
-  ///
-  /// In en, this message translates to:
-  /// **'Upcoming'**
-  String get dashboardMaintenanceStatusUpcoming;
-
-  /// Section header for the maintenance alerts widget on the dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance Alerts'**
-  String get dashboardMaintenanceTitle;
 
   /// No description provided for @dashboardMoreActions.
   ///
@@ -3034,53 +2566,11 @@ abstract class AppLocalizations {
   /// **'No active shopping list'**
   String get dashboardNoActiveShoppingList;
 
-  /// Pantry expiry dashboard card when no food is expired or expiring within 7 days
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing expires in the next 7 days'**
-  String get dashboardPantryExpiryEmpty;
-
-  /// Progress of the active shopping list on the dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'{checked} of {total} items checked'**
-  String dashboardShoppingProgress(int checked, int total);
-
-  /// Hint of the quick-add field in the dashboard shopping list card
-  ///
-  /// In en, this message translates to:
-  /// **'Add an item…'**
-  String get dashboardShoppingQuickAddHint;
-
   /// When a meter was last read, on the dashboard ingestion health card
   ///
   /// In en, this message translates to:
   /// **'Last reading: {date}'**
   String dashboardUtilitiesLastReading(String date);
-
-  /// Title for the dashboard pantry expiry widget section
-  ///
-  /// In en, this message translates to:
-  /// **'Pantry Expiry'**
-  String get dashboardPantryExpiryTitle;
-
-  /// Section header for pantry snapshot on the dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Pantry Snapshot'**
-  String get dashboardPantrySnapshot;
-
-  /// No description provided for @dashboardPlaceholderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your home inventory overview will appear here after the dashboard phase.'**
-  String get dashboardPlaceholderBody;
-
-  /// No description provided for @dashboardPlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Dashboard Coming Next'**
-  String get dashboardPlaceholderTitle;
 
   /// No description provided for @dashboardRecentEmptyBody.
   ///
@@ -3111,12 +2601,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reload Recent Items'**
   String get dashboardRecentRetry;
-
-  /// No description provided for @dashboardRefresh.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh Dashboard'**
-  String get dashboardRefresh;
 
   /// No description provided for @dashboardRefreshing.
   ///
@@ -3212,23 +2696,11 @@ abstract class AppLocalizations {
   /// **'Due back {date}'**
   String dashboardLentDueBack(String date);
 
-  /// Shown in the maintenance due chip when the task has no scheduled date
-  ///
-  /// In en, this message translates to:
-  /// **'No date'**
-  String get dashboardMaintenanceNoDate;
-
   /// No description provided for @dashboardRetry.
   ///
   /// In en, this message translates to:
   /// **'Reload Dashboard'**
   String get dashboardRetry;
-
-  /// Item count summary under the active shopping list widget
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
-  String dashboardShoppingListItemsCount(int count);
 
   /// No description provided for @dashboardStatsError.
   ///
@@ -3260,12 +2732,6 @@ abstract class AppLocalizations {
   /// **'Total Items'**
   String get dashboardTotalItems;
 
-  /// No description provided for @dashboardTotalValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Value'**
-  String get dashboardTotalValue;
-
   /// Label for the upcoming maintenance stat tile on the dashboard
   ///
   /// In en, this message translates to:
@@ -3277,12 +2743,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Warranty Pulse'**
   String get dashboardWarrantyPulse;
-
-  /// No description provided for @dashboardWelcomeBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome back'**
-  String get dashboardWelcomeBack;
 
   /// No description provided for @days.
   ///
@@ -3308,29 +2768,11 @@ abstract class AppLocalizations {
   /// **'Delete Attachment'**
   String get deleteAttachment;
 
-  /// No description provided for @deleteItemAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Item'**
-  String get deleteItemAction;
-
-  /// No description provided for @deleteItemBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this item from your inventory? This action cannot be undone.'**
-  String get deleteItemBody;
-
   /// No description provided for @deleteItemError.
   ///
   /// In en, this message translates to:
   /// **'Could not delete item'**
   String get deleteItemError;
-
-  /// No description provided for @deleteItemSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Item deleted'**
-  String get deleteItemSuccess;
 
   /// No description provided for @deleteItemTitle.
   ///
@@ -3355,12 +2797,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a barcode or QR value to continue.'**
   String get desktopLookupEmptyValidation;
-
-  /// No description provided for @desktopLookupNoMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'No item matched that code.'**
-  String get desktopLookupNoMatch;
 
   /// No description provided for @desktopScannerBody.
   ///
@@ -3410,77 +2846,17 @@ abstract class AppLocalizations {
   /// **'Categories'**
   String get drawerSubCategories;
 
-  /// No description provided for @drawerSubExpensesSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Expenses'**
-  String get drawerSubExpensesSub;
-
   /// No description provided for @drawerSubFormat.
   ///
   /// In en, this message translates to:
   /// **'Format'**
   String get drawerSubFormat;
 
-  /// No description provided for @drawerSubLocations.
-  ///
-  /// In en, this message translates to:
-  /// **'Locations'**
-  String get drawerSubLocations;
-
-  /// No description provided for @drawerSubManufacturers.
-  ///
-  /// In en, this message translates to:
-  /// **'Manufacturers'**
-  String get drawerSubManufacturers;
-
-  /// No description provided for @drawerSubMap.
-  ///
-  /// In en, this message translates to:
-  /// **'Map'**
-  String get drawerSubMap;
-
-  /// No description provided for @drawerSubMaterials.
-  ///
-  /// In en, this message translates to:
-  /// **'Materials'**
-  String get drawerSubMaterials;
-
-  /// No description provided for @drawerSubOverview.
-  ///
-  /// In en, this message translates to:
-  /// **'Overview'**
-  String get drawerSubOverview;
-
   /// No description provided for @drawerSubPrinters.
   ///
   /// In en, this message translates to:
   /// **'Printers'**
   String get drawerSubPrinters;
-
-  /// No description provided for @drawerSubSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get drawerSubSettings;
-
-  /// No description provided for @drawerSubSpools.
-  ///
-  /// In en, this message translates to:
-  /// **'Spools / Bottles'**
-  String get drawerSubSpools;
-
-  /// No description provided for @drawerSubStatistics.
-  ///
-  /// In en, this message translates to:
-  /// **'Statistics'**
-  String get drawerSubStatistics;
-
-  /// No description provided for @drawerSubSubscriptions.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscriptions'**
-  String get drawerSubSubscriptions;
 
   /// No description provided for @drawerSubTags.
   ///
@@ -3512,12 +2888,6 @@ abstract class AppLocalizations {
   /// **'Copy attachments'**
   String get duplicateItemCopyAttachments;
 
-  /// No description provided for @duplicateItemCopyChildren.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy sub-items'**
-  String get duplicateItemCopyChildren;
-
   /// No description provided for @duplicateItemCopyCustomFields.
   ///
   /// In en, this message translates to:
@@ -3542,41 +2912,11 @@ abstract class AppLocalizations {
   /// **'Duplicate Item'**
   String get duplicateItemDialogTitle;
 
-  /// No description provided for @duplicateItemKeepOriginal.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep original'**
-  String get duplicateItemKeepOriginal;
-
   /// No description provided for @duplicateItemMenuLabel.
   ///
   /// In en, this message translates to:
   /// **'Duplicate Item'**
   String get duplicateItemMenuLabel;
-
-  /// No description provided for @duplicateItemNameSuffix.
-  ///
-  /// In en, this message translates to:
-  /// **'Name suffix'**
-  String get duplicateItemNameSuffix;
-
-  /// No description provided for @duplicateItemQuantityBehavior.
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity behavior'**
-  String get duplicateItemQuantityBehavior;
-
-  /// No description provided for @duplicateItemQuantityKeep.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep original quantity'**
-  String get duplicateItemQuantityKeep;
-
-  /// No description provided for @duplicateItemQuantityReset.
-  ///
-  /// In en, this message translates to:
-  /// **'Set to 1'**
-  String get duplicateItemQuantityReset;
 
   /// No description provided for @edit.
   ///
@@ -3620,24 +2960,6 @@ abstract class AppLocalizations {
   /// **'Enter a valid email address'**
   String get emailInvalidFormat;
 
-  /// No description provided for @emptyInventoryScreensBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The foundation is ready. Feature screens will appear in the next phases.'**
-  String get emptyInventoryScreensBody;
-
-  /// No description provided for @emptyInventoryScreensTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No inventory screens yet'**
-  String get emptyInventoryScreensTitle;
-
-  /// No description provided for @equipmentModule.
-  ///
-  /// In en, this message translates to:
-  /// **'Equipment'**
-  String get equipmentModule;
-
   /// No description provided for @error.
   ///
   /// In en, this message translates to:
@@ -3655,12 +2977,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add Category'**
   String get expensesAddCategoryTitle;
-
-  /// No description provided for @expensesAddCategoryTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Add category'**
-  String get expensesAddCategoryTooltip;
 
   /// FAB / button label to create a new explorer
   ///
@@ -3680,12 +2996,6 @@ abstract class AppLocalizations {
   /// **'Add Group'**
   String get expensesAddTagGroupCta;
 
-  /// Add template CTA
-  ///
-  /// In en, this message translates to:
-  /// **'Add Template'**
-  String get expensesAddTemplateCta;
-
   /// No description provided for @expensesAddWalletCta.
   ///
   /// In en, this message translates to:
@@ -3703,12 +3013,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add wallet'**
   String get expensesAddWalletTooltip;
-
-  /// No description provided for @expensesArchivedBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Archived'**
-  String get expensesArchivedBadge;
 
   /// No description provided for @expensesArchiveWalletBody.
   ///
@@ -3752,18 +3056,6 @@ abstract class AppLocalizations {
   /// **'New Budget'**
   String get expensesBudgetAddTitle;
 
-  /// No description provided for @expensesBudgetAlertThresholdHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. 0.75 for 75%'**
-  String get expensesBudgetAlertThresholdHint;
-
-  /// No description provided for @expensesBudgetAlertThresholdLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Alert at'**
-  String get expensesBudgetAlertThresholdLabel;
-
   /// No description provided for @expensesBudgetAmountInvalid.
   ///
   /// In en, this message translates to:
@@ -3781,12 +3073,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get expensesBudgetCategoryLabel;
-
-  /// No description provided for @expensesBudgetCategoryRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a category'**
-  String get expensesBudgetCategoryRequired;
 
   /// No description provided for @expensesBudgetCurrencyLabel.
   ///
@@ -3842,23 +3128,11 @@ abstract class AppLocalizations {
   /// **'End Date'**
   String get expensesBudgetEndDateLabel;
 
-  /// No description provided for @expensesBudgetLimitInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid positive amount'**
-  String get expensesBudgetLimitInvalid;
-
   /// No description provided for @expensesBudgetLimitLabel.
   ///
   /// In en, this message translates to:
   /// **'Spending Limit'**
   String get expensesBudgetLimitLabel;
-
-  /// No description provided for @expensesBudgetLimitRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Spending limit is required'**
-  String get expensesBudgetLimitRequired;
 
   /// No description provided for @expensesBudgetListEmpty.
   ///
@@ -3896,12 +3170,6 @@ abstract class AppLocalizations {
   /// **'Custom'**
   String get expensesBudgetPeriodCustom;
 
-  /// No description provided for @expensesBudgetPeriodEndLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Period End (YYYY-MM-DD)'**
-  String get expensesBudgetPeriodEndLabel;
-
   /// No description provided for @expensesBudgetPeriodLabel.
   ///
   /// In en, this message translates to:
@@ -3913,12 +3181,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly'**
   String get expensesBudgetPeriodMonthly;
-
-  /// No description provided for @expensesBudgetPeriodStartLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Period Start (YYYY-MM-DD)'**
-  String get expensesBudgetPeriodStartLabel;
 
   /// No description provided for @expensesBudgetPeriodWeekly.
   ///
@@ -4010,12 +3272,6 @@ abstract class AppLocalizations {
   /// **'Use Result'**
   String get expensesCalculatorConfirm;
 
-  /// No description provided for @expensesCalculatorTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Calculator'**
-  String get expensesCalculatorTitle;
-
   /// No description provided for @expensesCategoriesEmpty.
   ///
   /// In en, this message translates to:
@@ -4057,12 +3313,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Icon'**
   String get expensesCategoryIconLabel;
-
-  /// No description provided for @expensesCategoryInvalidParent.
-  ///
-  /// In en, this message translates to:
-  /// **'Cannot set this category as its own parent'**
-  String get expensesCategoryInvalidParent;
 
   /// No description provided for @expensesCategoryNameHint.
   ///
@@ -4112,12 +3362,6 @@ abstract class AppLocalizations {
   /// **'Reset to defaults'**
   String get expensesCategoryResetDefaults;
 
-  /// No description provided for @expensesCategoryResetDefaultsConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'This will replace all categories with the default set. Continue?'**
-  String get expensesCategoryResetDefaultsConfirm;
-
   /// No description provided for @expensesCategorySave.
   ///
   /// In en, this message translates to:
@@ -4148,30 +3392,6 @@ abstract class AppLocalizations {
   /// **'Changes saved'**
   String get expensesCategoryUpdatedSuccess;
 
-  /// Active budgets stat label
-  ///
-  /// In en, this message translates to:
-  /// **'Budgets'**
-  String get expensesDashboardActiveBudgets;
-
-  /// Empty state copy for expenses dashboard section
-  ///
-  /// In en, this message translates to:
-  /// **'No expenses yet — tap + to add a transaction.'**
-  String get expensesDashboardEmpty;
-
-  /// Lowest account balance stat label
-  ///
-  /// In en, this message translates to:
-  /// **'Lowest balance'**
-  String get expensesDashboardLowestBalance;
-
-  /// Net this month stat label
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get expensesDashboardNetThisMonth;
-
   /// Retry button on expenses dashboard inline error
   ///
   /// In en, this message translates to:
@@ -4190,233 +3410,11 @@ abstract class AppLocalizations {
   /// **'Expenses'**
   String get expensesDashboardTitle;
 
-  /// No description provided for @expensesDebtAddTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'New Debt'**
-  String get expensesDebtAddTitle;
-
-  /// No description provided for @expensesDebtAmountInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid positive amount'**
-  String get expensesDebtAmountInvalid;
-
-  /// No description provided for @expensesDebtAmountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount'**
-  String get expensesDebtAmountLabel;
-
-  /// No description provided for @expensesDebtAmountRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount is required'**
-  String get expensesDebtAmountRequired;
-
-  /// No description provided for @expensesDebtCounterpartyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Name of person or organisation'**
-  String get expensesDebtCounterpartyHint;
-
-  /// No description provided for @expensesDebtCounterpartyLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Counterparty'**
-  String get expensesDebtCounterpartyLabel;
-
-  /// No description provided for @expensesDebtCounterpartyRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Counterparty name is required'**
-  String get expensesDebtCounterpartyRequired;
-
-  /// No description provided for @expensesDebtCurrencyLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Currency'**
-  String get expensesDebtCurrencyLabel;
-
-  /// No description provided for @expensesDebtCurrencyRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Currency is required'**
-  String get expensesDebtCurrencyRequired;
-
-  /// No description provided for @expensesDebtDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This will permanently remove the debt record.'**
-  String get expensesDebtDeleteBody;
-
-  /// No description provided for @expensesDebtDeleteConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get expensesDebtDeleteConfirm;
-
-  /// No description provided for @expensesDebtDeletedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Debt deleted'**
-  String get expensesDebtDeletedSuccess;
-
-  /// No description provided for @expensesDebtDeleteError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not delete debt. Try again.'**
-  String get expensesDebtDeleteError;
-
-  /// No description provided for @expensesDebtDeleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Debt'**
-  String get expensesDebtDeleteTitle;
-
-  /// No description provided for @expensesDebtDirectionIOwe.
-  ///
-  /// In en, this message translates to:
-  /// **'I Owe'**
-  String get expensesDebtDirectionIOwe;
-
-  /// No description provided for @expensesDebtDirectionLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Direction'**
-  String get expensesDebtDirectionLabel;
-
-  /// No description provided for @expensesDebtDirectionOwedToMe.
-  ///
-  /// In en, this message translates to:
-  /// **'Owed to Me'**
-  String get expensesDebtDirectionOwedToMe;
-
-  /// No description provided for @expensesDebtDueDateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Due Date'**
-  String get expensesDebtDueDateLabel;
-
-  /// No description provided for @expensesDebtEditTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Debt'**
-  String get expensesDebtEditTitle;
-
-  /// No description provided for @expensesDebtListEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No debts recorded'**
-  String get expensesDebtListEmpty;
-
-  /// No description provided for @expensesDebtListEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Track money you owe or are owed.'**
-  String get expensesDebtListEmptyBody;
-
-  /// No description provided for @expensesDebtListLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load debts. Try again.'**
-  String get expensesDebtListLoadError;
-
-  /// No description provided for @expensesDebtNotesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes'**
-  String get expensesDebtNotesLabel;
-
-  /// No description provided for @expensesDebtSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Debt'**
-  String get expensesDebtSave;
-
-  /// No description provided for @expensesDebtSavedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Debt saved'**
-  String get expensesDebtSavedSuccess;
-
-  /// No description provided for @expensesDebtSaveError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save debt. Try again.'**
-  String get expensesDebtSaveError;
-
-  /// No description provided for @expensesDebtSettleBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm that this debt has been settled.'**
-  String get expensesDebtSettleBody;
-
-  /// No description provided for @expensesDebtSettleCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get expensesDebtSettleCancel;
-
-  /// No description provided for @expensesDebtSettleConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Settle'**
-  String get expensesDebtSettleConfirm;
-
-  /// No description provided for @expensesDebtSettledSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Debt marked as settled'**
-  String get expensesDebtSettledSuccess;
-
-  /// No description provided for @expensesDebtSettleError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not settle debt. Try again.'**
-  String get expensesDebtSettleError;
-
-  /// No description provided for @expensesDebtSettleTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark as Settled'**
-  String get expensesDebtSettleTitle;
-
-  /// No description provided for @expensesDebtStatusOutstanding.
-  ///
-  /// In en, this message translates to:
-  /// **'Outstanding'**
-  String get expensesDebtStatusOutstanding;
-
-  /// No description provided for @expensesDebtStatusSettled.
-  ///
-  /// In en, this message translates to:
-  /// **'Settled'**
-  String get expensesDebtStatusSettled;
-
-  /// No description provided for @expensesDebtTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Debts'**
-  String get expensesDebtTitle;
-
-  /// No description provided for @expensesDebtUpdatedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Debt updated'**
-  String get expensesDebtUpdatedSuccess;
-
   /// No description provided for @expensesDeleteCategoryBody.
   ///
   /// In en, this message translates to:
   /// **'This cannot be undone.'**
   String get expensesDeleteCategoryBody;
-
-  /// No description provided for @expensesDeleteCategoryBodyWithTransactions.
-  ///
-  /// In en, this message translates to:
-  /// **'This cannot be undone. Existing transactions will become uncategorized.'**
-  String get expensesDeleteCategoryBodyWithTransactions;
 
   /// No description provided for @expensesDeleteCategoryCancel.
   ///
@@ -4526,12 +3524,6 @@ abstract class AppLocalizations {
   /// **'Edit Category'**
   String get expensesEditCategoryTitle;
 
-  /// Edit template CTA
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Template'**
-  String get expensesEditTemplateCta;
-
   /// No description provided for @expensesEditWalletTitle.
   ///
   /// In en, this message translates to:
@@ -4543,180 +3535,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit wallet'**
   String get expensesEditWalletTooltip;
-
-  /// No description provided for @expensesEventAddTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'New Event'**
-  String get expensesEventAddTitle;
-
-  /// No description provided for @expensesEventDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This will remove the event. Linked transactions are not deleted.'**
-  String get expensesEventDeleteBody;
-
-  /// No description provided for @expensesEventDeleteConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get expensesEventDeleteConfirm;
-
-  /// No description provided for @expensesEventDeletedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Event deleted'**
-  String get expensesEventDeletedSuccess;
-
-  /// No description provided for @expensesEventDeleteError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not delete event. Try again.'**
-  String get expensesEventDeleteError;
-
-  /// No description provided for @expensesEventDeleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Event'**
-  String get expensesEventDeleteTitle;
-
-  /// No description provided for @expensesEventDescriptionLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Description'**
-  String get expensesEventDescriptionLabel;
-
-  /// No description provided for @expensesEventEditTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Event'**
-  String get expensesEventEditTitle;
-
-  /// No description provided for @expensesEventEndDateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'End Date'**
-  String get expensesEventEndDateLabel;
-
-  /// No description provided for @expensesEventLinkedTransactionsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No transactions linked yet'**
-  String get expensesEventLinkedTransactionsEmpty;
-
-  /// No description provided for @expensesEventLinkedTransactionsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Linked Transactions'**
-  String get expensesEventLinkedTransactionsLabel;
-
-  /// No description provided for @expensesEventLinkError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not link transaction. Try again.'**
-  String get expensesEventLinkError;
-
-  /// No description provided for @expensesEventLinkSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Transaction linked'**
-  String get expensesEventLinkSuccess;
-
-  /// No description provided for @expensesEventLinkTransactionsDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get expensesEventLinkTransactionsDone;
-
-  /// No description provided for @expensesEventLinkTransactionsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Link Transactions'**
-  String get expensesEventLinkTransactionsTitle;
-
-  /// No description provided for @expensesEventListEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No events yet'**
-  String get expensesEventListEmpty;
-
-  /// No description provided for @expensesEventListEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Create an event to group related transactions.'**
-  String get expensesEventListEmptyBody;
-
-  /// No description provided for @expensesEventListLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load events. Try again.'**
-  String get expensesEventListLoadError;
-
-  /// No description provided for @expensesEventNameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Event Name'**
-  String get expensesEventNameLabel;
-
-  /// No description provided for @expensesEventNameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Event name is required'**
-  String get expensesEventNameRequired;
-
-  /// No description provided for @expensesEventSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Event'**
-  String get expensesEventSave;
-
-  /// No description provided for @expensesEventSavedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Event saved'**
-  String get expensesEventSavedSuccess;
-
-  /// No description provided for @expensesEventSaveError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save event. Try again.'**
-  String get expensesEventSaveError;
-
-  /// No description provided for @expensesEventStartDateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Start Date'**
-  String get expensesEventStartDateLabel;
-
-  /// No description provided for @expensesEventTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Finance Events'**
-  String get expensesEventTitle;
-
-  /// No description provided for @expensesEventTotalSpendLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Spend'**
-  String get expensesEventTotalSpendLabel;
-
-  /// No description provided for @expensesEventUnlinkError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not unlink transaction. Try again.'**
-  String get expensesEventUnlinkError;
-
-  /// No description provided for @expensesEventUnlinkSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Transaction unlinked'**
-  String get expensesEventUnlinkSuccess;
-
-  /// No description provided for @expensesEventUpdatedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Event updated'**
-  String get expensesEventUpdatedSuccess;
 
   /// Per-row action to view history chart
   ///
@@ -4784,23 +3602,11 @@ abstract class AppLocalizations {
   /// **'Could not refresh from the central-bank feed. Try again later.'**
   String get expensesExchangeRateRefreshError;
 
-  /// Snackbar after refresh; pluralised by # sources
-  ///
-  /// In en, this message translates to:
-  /// **'Refreshed from {count} source{s}'**
-  String expensesExchangeRateRefreshSuccess(int count, String s);
-
   /// Exchange rates empty state title
   ///
   /// In en, this message translates to:
   /// **'No exchange rates yet'**
   String get expensesExchangeRatesEmpty;
-
-  /// Exchange rates empty state body
-  ///
-  /// In en, this message translates to:
-  /// **'Pull to refresh once you\'ve added accounts in multiple currencies.'**
-  String get expensesExchangeRatesEmptyBody;
 
   /// Cancel-rate button
   ///
@@ -4837,12 +3643,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rate'**
   String get expensesExchangeRateSetRateLabel;
-
-  /// Validator message when fields empty
-  ///
-  /// In en, this message translates to:
-  /// **'From, to, and rate are required.'**
-  String get expensesExchangeRateSetRequired;
 
   /// Save-rate button
   ///
@@ -4993,12 +3793,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Count'**
   String get expensesExplorerResultsColumnCount;
-
-  /// DataTable column header for the dimension name
-  ///
-  /// In en, this message translates to:
-  /// **'Dimension'**
-  String get expensesExplorerResultsColumnDimension;
 
   /// DataTable column header for total expense
   ///
@@ -5222,12 +4016,6 @@ abstract class AppLocalizations {
   /// **'Canonical name is required'**
   String get expensesClusterAcceptCanonicalNameRequired;
 
-  /// v8.1 Phase 23 — label for the optional category picker on accept
-  ///
-  /// In en, this message translates to:
-  /// **'Category id (optional)'**
-  String get expensesClusterAcceptCategoryOptional;
-
   /// v8.1 Phase 23 — caption showing the cluster's member + transaction counts
   ///
   /// In en, this message translates to:
@@ -5318,12 +4106,6 @@ abstract class AppLocalizations {
   /// **'New envelope'**
   String get expensesEnvelopesAdd;
 
-  /// v8.1 Phase 24 — label for the active/completed/archived filter chips
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get expensesEnvelopeStatusFilter;
-
   /// v8.1 Phase 24 — toggle label for showing archived envelopes
   ///
   /// In en, this message translates to:
@@ -5366,23 +4148,11 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get expensesEnvelopeFormNameLabel;
 
-  /// v8.1 Phase 24 — form field label (cents string)
-  ///
-  /// In en, this message translates to:
-  /// **'Target amount (cents)'**
-  String get expensesEnvelopeFormTargetLabel;
-
   /// v8.1 Phase 24 — form field label
   ///
   /// In en, this message translates to:
   /// **'Currency (ISO 4217)'**
   String get expensesEnvelopeFormCurrencyLabel;
-
-  /// v8.1 Phase 24 — form field label
-  ///
-  /// In en, this message translates to:
-  /// **'Funding account id'**
-  String get expensesEnvelopeFormFundingAccountLabel;
 
   /// v8.1 Phase 24 — form field label
   ///
@@ -5513,12 +4283,6 @@ abstract class AppLocalizations {
   /// UI-14
   ///
   /// In en, this message translates to:
-  /// **'10'**
-  String get expensesFormatNegativeNone;
-
-  /// UI-14
-  ///
-  /// In en, this message translates to:
   /// **'(10)'**
   String get expensesFormatNegativeParens;
 
@@ -5624,12 +4388,6 @@ abstract class AppLocalizations {
   /// **'Reset draft'**
   String get expensesFormatReset;
 
-  /// UI-14 — preset chips label
-  ///
-  /// In en, this message translates to:
-  /// **'Common presets'**
-  String get expensesFormatPresetsLabel;
-
   /// UI-14 — retry button label
   ///
   /// In en, this message translates to:
@@ -5714,53 +4472,11 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get expensesSettingsTitle;
 
-  /// UI-15 — settings > tags tab label
-  ///
-  /// In en, this message translates to:
-  /// **'Tags'**
-  String get expensesSettingsTabTags;
-
-  /// UI-15 — settings > templates tab label
-  ///
-  /// In en, this message translates to:
-  /// **'Templates'**
-  String get expensesSettingsTabTemplates;
-
-  /// UI-15 — settings > exchange rates tab label
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange rates'**
-  String get expensesSettingsTabExchangeRates;
-
-  /// UI-15 — settings > explorer tab label
-  ///
-  /// In en, this message translates to:
-  /// **'Explorer'**
-  String get expensesSettingsTabExplorer;
-
-  /// UI-15 — settings > import tab label
-  ///
-  /// In en, this message translates to:
-  /// **'Import'**
-  String get expensesSettingsTabImport;
-
-  /// UI-15 — settings > preferences tab label
-  ///
-  /// In en, this message translates to:
-  /// **'Preferences'**
-  String get expensesSettingsTabPreferences;
-
   /// UI-15 — save button label when embedded in the settings tab
   ///
   /// In en, this message translates to:
   /// **'Save'**
   String get expensesSettingsSaveCta;
-
-  /// Account id text-field label
-  ///
-  /// In en, this message translates to:
-  /// **'Account id'**
-  String get expensesImportAccountIdLabel;
 
   /// Empty state for the batches tab
   ///
@@ -5809,16 +4525,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not preview the file.'**
   String get expensesImportPreviewError;
-
-  /// Snackbar after import confirm
-  ///
-  /// In en, this message translates to:
-  /// **'Imported {inserted}, skipped {skipped}, failed {failed}'**
-  String expensesImportResultSummary(
-    Object failed,
-    Object inserted,
-    Object skipped,
-  );
 
   /// v8.1 Phase 22 — status banner for a freshly enqueued async import job
   ///
@@ -5897,12 +4603,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get expensesImportRuleCancel;
-
-  /// Category text-field label
-  ///
-  /// In en, this message translates to:
-  /// **'Category id (optional)'**
-  String get expensesImportRuleCategoryLabel;
 
   /// Delete rule CTA
   ///
@@ -5993,12 +4693,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Batches'**
   String get expensesImportTabBatches;
-
-  /// Tab label for the import preview tab
-  ///
-  /// In en, this message translates to:
-  /// **'Preview'**
-  String get expensesImportTabPreview;
 
   /// Tab label for the import rules tab
   ///
@@ -6132,12 +4826,6 @@ abstract class AppLocalizations {
   /// **'Amount'**
   String get expensesImportColumnAmount;
 
-  /// Preview table column header for Currency
-  ///
-  /// In en, this message translates to:
-  /// **'Cur'**
-  String get expensesImportColumnCurrency;
-
   /// Preview table column header for Description
   ///
   /// In en, this message translates to:
@@ -6190,35 +4878,17 @@ abstract class AppLocalizations {
   /// **'Category: {category} · Priority {priority}'**
   String expensesImportRuleDetails(String category, int priority);
 
-  /// Snackbar message when CSV template is fetched
-  ///
-  /// In en, this message translates to:
-  /// **'Template ready ({length} chars)'**
-  String expensesImportTemplateReady(int length);
-
   /// Snackbar message when CSV template is empty
   ///
   /// In en, this message translates to:
   /// **'Empty template'**
   String get expensesImportTemplateEmpty;
 
-  /// Snackbar message when import batch rollback completes
-  ///
-  /// In en, this message translates to:
-  /// **'Import batch rolled back'**
-  String get expensesImportRollbackSuccess;
-
   /// Dismiss CTA for error banner
   ///
   /// In en, this message translates to:
   /// **'Dismiss'**
   String get expensesImportDismiss;
-
-  /// Retry CTA for error banner
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get expensesImportRetry;
 
   /// Subtitle description of the expense settings screen
   ///
@@ -6423,228 +5093,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent'**
   String get expensesRecentTitle;
-
-  /// No description provided for @expensesRecurringAddTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'New Rule'**
-  String get expensesRecurringAddTitle;
-
-  /// No description provided for @expensesRecurringAmountInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid positive amount'**
-  String get expensesRecurringAmountInvalid;
-
-  /// No description provided for @expensesRecurringAmountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount'**
-  String get expensesRecurringAmountLabel;
-
-  /// No description provided for @expensesRecurringAmountRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount is required'**
-  String get expensesRecurringAmountRequired;
-
-  /// No description provided for @expensesRecurringCategoryLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get expensesRecurringCategoryLabel;
-
-  /// No description provided for @expensesRecurringDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This will remove the recurring rule permanently.'**
-  String get expensesRecurringDeleteBody;
-
-  /// No description provided for @expensesRecurringDeleteConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get expensesRecurringDeleteConfirm;
-
-  /// No description provided for @expensesRecurringDeletedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Rule deleted'**
-  String get expensesRecurringDeletedSuccess;
-
-  /// No description provided for @expensesRecurringDeleteError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not delete rule. Try again.'**
-  String get expensesRecurringDeleteError;
-
-  /// No description provided for @expensesRecurringDeleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Rule'**
-  String get expensesRecurringDeleteTitle;
-
-  /// No description provided for @expensesRecurringEditTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Rule'**
-  String get expensesRecurringEditTitle;
-
-  /// No description provided for @expensesRecurringListEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No recurring rules yet'**
-  String get expensesRecurringListEmpty;
-
-  /// No description provided for @expensesRecurringListEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Set up a rule to auto-post transactions on a schedule.'**
-  String get expensesRecurringListEmptyBody;
-
-  /// No description provided for @expensesRecurringListLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load recurring rules. Try again.'**
-  String get expensesRecurringListLoadError;
-
-  /// No description provided for @expensesRecurringNextRunLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Next Run'**
-  String get expensesRecurringNextRunLabel;
-
-  /// No description provided for @expensesRecurringNotesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes'**
-  String get expensesRecurringNotesLabel;
-
-  /// No description provided for @expensesRecurringPause.
-  ///
-  /// In en, this message translates to:
-  /// **'Pause'**
-  String get expensesRecurringPause;
-
-  /// No description provided for @expensesRecurringPausedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Rule paused'**
-  String get expensesRecurringPausedSuccess;
-
-  /// No description provided for @expensesRecurringPauseError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not update rule status. Try again.'**
-  String get expensesRecurringPauseError;
-
-  /// No description provided for @expensesRecurringPayeeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Payee'**
-  String get expensesRecurringPayeeLabel;
-
-  /// No description provided for @expensesRecurringResume.
-  ///
-  /// In en, this message translates to:
-  /// **'Resume'**
-  String get expensesRecurringResume;
-
-  /// No description provided for @expensesRecurringResumedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Rule resumed'**
-  String get expensesRecurringResumedSuccess;
-
-  /// No description provided for @expensesRecurringSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Rule'**
-  String get expensesRecurringSave;
-
-  /// No description provided for @expensesRecurringSavedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Rule saved'**
-  String get expensesRecurringSavedSuccess;
-
-  /// No description provided for @expensesRecurringSaveError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save rule. Try again.'**
-  String get expensesRecurringSaveError;
-
-  /// No description provided for @expensesRecurringScheduleDaily.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily'**
-  String get expensesRecurringScheduleDaily;
-
-  /// No description provided for @expensesRecurringScheduleLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Schedule'**
-  String get expensesRecurringScheduleLabel;
-
-  /// No description provided for @expensesRecurringScheduleMonthly.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly'**
-  String get expensesRecurringScheduleMonthly;
-
-  /// No description provided for @expensesRecurringScheduleWeekly.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly'**
-  String get expensesRecurringScheduleWeekly;
-
-  /// No description provided for @expensesRecurringScheduleYearly.
-  ///
-  /// In en, this message translates to:
-  /// **'Yearly'**
-  String get expensesRecurringScheduleYearly;
-
-  /// No description provided for @expensesRecurringStatusActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Active'**
-  String get expensesRecurringStatusActive;
-
-  /// No description provided for @expensesRecurringStatusPaused.
-  ///
-  /// In en, this message translates to:
-  /// **'Paused'**
-  String get expensesRecurringStatusPaused;
-
-  /// No description provided for @expensesRecurringTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Recurring Rules'**
-  String get expensesRecurringTitle;
-
-  /// No description provided for @expensesRecurringTypeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Transaction Type'**
-  String get expensesRecurringTypeLabel;
-
-  /// No description provided for @expensesRecurringUpdatedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Rule updated'**
-  String get expensesRecurringUpdatedSuccess;
-
-  /// No description provided for @expensesRecurringWalletLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Wallet'**
-  String get expensesRecurringWalletLabel;
-
-  /// No description provided for @expensesRecurringWalletRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a wallet'**
-  String get expensesRecurringWalletRequired;
 
   /// Empty state for the amounts chart
   ///
@@ -6892,48 +5340,6 @@ abstract class AppLocalizations {
   /// **'Tags'**
   String get expensesTagsTitle;
 
-  /// Template amount field label
-  ///
-  /// In en, this message translates to:
-  /// **'Amount'**
-  String get expensesTemplateAmountLabel;
-
-  /// Template comment field label
-  ///
-  /// In en, this message translates to:
-  /// **'Comment'**
-  String get expensesTemplateCommentLabel;
-
-  /// Delete template cancel CTA
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get expensesTemplateDeleteCancel;
-
-  /// Delete template confirmation CTA
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get expensesTemplateDeleteConfirm;
-
-  /// Delete template confirmation title
-  ///
-  /// In en, this message translates to:
-  /// **'Delete template?'**
-  String get expensesTemplateDeleteTitle;
-
-  /// Template interval placeholder
-  ///
-  /// In en, this message translates to:
-  /// **'Every N {unit}'**
-  String expensesTemplateIntervalLabel(String unit);
-
-  /// Templates load error
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load templates. Try again.'**
-  String get expensesTemplateLoadError;
-
   /// Match dialog no-results state
   ///
   /// In en, this message translates to:
@@ -6957,48 +5363,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Match Template'**
   String get expensesTemplateMatchTitle;
-
-  /// Template name field label
-  ///
-  /// In en, this message translates to:
-  /// **'Template name'**
-  String get expensesTemplateNameLabel;
-
-  /// Template name required validator
-  ///
-  /// In en, this message translates to:
-  /// **'Template name is required'**
-  String get expensesTemplateNameRequired;
-
-  /// Template form save CTA
-  ///
-  /// In en, this message translates to:
-  /// **'Save Template'**
-  String get expensesTemplateSave;
-
-  /// Template saved snackbar
-  ///
-  /// In en, this message translates to:
-  /// **'Template saved'**
-  String get expensesTemplateSaved;
-
-  /// Template save error snackbar
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save template. Try again.'**
-  String get expensesTemplateSaveError;
-
-  /// Template schedule dropdown label
-  ///
-  /// In en, this message translates to:
-  /// **'Schedule'**
-  String get expensesTemplateScheduleLabel;
-
-  /// Templates empty state title
-  ///
-  /// In en, this message translates to:
-  /// **'No templates yet'**
-  String get expensesTemplatesEmpty;
 
   /// Templates empty state body
   ///
@@ -7036,12 +5400,6 @@ abstract class AppLocalizations {
   /// **'Amount is required'**
   String get expensesTransactionAmountRequired;
 
-  /// No description provided for @expensesTransactionAttachmentDeleteConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove Attachment'**
-  String get expensesTransactionAttachmentDeleteConfirm;
-
   /// No description provided for @expensesTransactionAttachmentLabel.
   ///
   /// In en, this message translates to:
@@ -7054,29 +5412,11 @@ abstract class AppLocalizations {
   /// **'Take Photo'**
   String get expensesTransactionAttachmentPickCamera;
 
-  /// No description provided for @expensesTransactionAttachmentPickFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick Document'**
-  String get expensesTransactionAttachmentPickFile;
-
   /// No description provided for @expensesTransactionAttachmentPickImage.
   ///
   /// In en, this message translates to:
   /// **'Pick from Gallery'**
   String get expensesTransactionAttachmentPickImage;
-
-  /// No description provided for @expensesTransactionAttachmentUploadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not upload attachment. Try again.'**
-  String get expensesTransactionAttachmentUploadError;
-
-  /// No description provided for @expensesTransactionAttachmentUploading.
-  ///
-  /// In en, this message translates to:
-  /// **'Uploading receipt…'**
-  String get expensesTransactionAttachmentUploading;
 
   /// No description provided for @expensesTransactionCategoryLabel.
   ///
@@ -7089,12 +5429,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category (optional)'**
   String get expensesTransactionCategoryOptional;
-
-  /// No description provided for @expensesTransactionDateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get expensesTransactionDateLabel;
 
   /// No description provided for @expensesTransactionDeleteBody.
   ///
@@ -7143,12 +5477,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select a destination wallet'**
   String get expensesTransactionDestWalletRequired;
-
-  /// No description provided for @expensesTransactionDetailTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Transaction Detail'**
-  String get expensesTransactionDetailTitle;
 
   /// No description provided for @txDetailDetails.
   ///
@@ -7216,76 +5544,6 @@ abstract class AppLocalizations {
   /// **'Edit Transaction'**
   String get expensesTransactionEditTitle;
 
-  /// No description provided for @expensesTransactionFxAddTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cross-Currency Transfer'**
-  String get expensesTransactionFxAddTitle;
-
-  /// No description provided for @expensesTransactionFxDestAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Destination Amount'**
-  String get expensesTransactionFxDestAmount;
-
-  /// No description provided for @expensesTransactionFxRateDisplay.
-  ///
-  /// In en, this message translates to:
-  /// **'1 {source} = {rate} {dest}'**
-  String expensesTransactionFxRateDisplay(
-    String source,
-    String rate,
-    String dest,
-  );
-
-  /// No description provided for @expensesTransactionFxRateHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. 3.67'**
-  String get expensesTransactionFxRateHint;
-
-  /// No description provided for @expensesTransactionFxRateInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid positive rate'**
-  String get expensesTransactionFxRateInvalid;
-
-  /// No description provided for @expensesTransactionFxRateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'FX Rate'**
-  String get expensesTransactionFxRateLabel;
-
-  /// No description provided for @expensesTransactionFxRateRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'FX rate is required'**
-  String get expensesTransactionFxRateRequired;
-
-  /// No description provided for @expensesTransactionFxSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Create FX Transfer'**
-  String get expensesTransactionFxSave;
-
-  /// No description provided for @expensesTransactionFxSavedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'FX transfer created'**
-  String get expensesTransactionFxSavedSuccess;
-
-  /// No description provided for @expensesTransactionFxSaveError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not create FX transfer. Try again.'**
-  String get expensesTransactionFxSaveError;
-
-  /// No description provided for @expensesTransactionFxSourceAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Source Amount'**
-  String get expensesTransactionFxSourceAmount;
-
   /// No description provided for @expensesTransactionListEmpty.
   ///
   /// In en, this message translates to:
@@ -7322,18 +5580,6 @@ abstract class AppLocalizations {
   /// **'Notes'**
   String get expensesTransactionNotesLabel;
 
-  /// No description provided for @expensesTransactionPayeeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who paid or received?'**
-  String get expensesTransactionPayeeHint;
-
-  /// No description provided for @expensesTransactionPayeeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Payee'**
-  String get expensesTransactionPayeeLabel;
-
   /// No description provided for @expensesTransactionSave.
   ///
   /// In en, this message translates to:
@@ -7364,12 +5610,6 @@ abstract class AppLocalizations {
   /// **'All Transactions'**
   String get expensesTransactionsTitle;
 
-  /// No description provided for @expensesTransactionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Transactions'**
-  String get expensesTransactionTitle;
-
   /// No description provided for @expensesTransactionToday.
   ///
   /// In en, this message translates to:
@@ -7381,12 +5621,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expense'**
   String get expensesTransactionTypeExpense;
-
-  /// No description provided for @expensesTransactionTypeFxTransfer.
-  ///
-  /// In en, this message translates to:
-  /// **'FX Transfer'**
-  String get expensesTransactionTypeFxTransfer;
 
   /// No description provided for @expensesTransactionTypeIncome.
   ///
@@ -7459,18 +5693,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wallet archived'**
   String get expensesWalletArchivedSuccess;
-
-  /// No description provided for @expensesWalletAccountTypeSingle.
-  ///
-  /// In en, this message translates to:
-  /// **'Single account'**
-  String get expensesWalletAccountTypeSingle;
-
-  /// No description provided for @expensesWalletAccountTypeMulti.
-  ///
-  /// In en, this message translates to:
-  /// **'Account with sub-accounts'**
-  String get expensesWalletAccountTypeMulti;
 
   /// No description provided for @expensesWalletBalanceLabel.
   ///
@@ -7688,12 +5910,6 @@ abstract class AppLocalizations {
   /// **'Search wallets…'**
   String get expensesWalletsSearchHint;
 
-  /// No description provided for @expensesWalletsSearchTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Search wallets'**
-  String get expensesWalletsSearchTooltip;
-
   /// No description provided for @expensesWalletsSummaryTotal.
   ///
   /// In en, this message translates to:
@@ -7766,18 +5982,6 @@ abstract class AppLocalizations {
   /// **'Filter'**
   String get filter;
 
-  /// No description provided for @foodActiveFiltersCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 active filter} other{{count} active filters}}'**
-  String foodActiveFiltersCount(int count);
-
-  /// No description provided for @foodAddBatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Batch'**
-  String get foodAddBatch;
-
   /// No description provided for @foodAddItem.
   ///
   /// In en, this message translates to:
@@ -7825,12 +6029,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updated'**
   String get foodAuditActionUpdated;
-
-  /// By location menu item on dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'By location'**
-  String get foodAuditByLocation;
 
   /// No description provided for @foodAuditClearFilters.
   ///
@@ -7896,12 +6094,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time period'**
   String get foodAuditFilterPeriod;
-
-  /// Audit log menu item on dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Audit log'**
-  String get foodAuditGlobal;
 
   /// No description provided for @foodAuditHideFilters.
   ///
@@ -7974,12 +6166,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The audit log could not be refreshed. Previously loaded entries are still shown.'**
   String get foodAuditRefreshError;
-
-  /// No description provided for @foodAuditRefreshTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh audit log'**
-  String get foodAuditRefreshTooltip;
 
   /// Number of audit entries visible after local search and filters.
   ///
@@ -8131,23 +6317,11 @@ abstract class AppLocalizations {
   /// **'Switch camera'**
   String get foodBarcodeScannerSwitchCamera;
 
-  /// No description provided for @foodBarcodeScanning.
-  ///
-  /// In en, this message translates to:
-  /// **'Point camera at barcode'**
-  String get foodBarcodeScanning;
-
   /// No description provided for @foodBatchConsumed.
   ///
   /// In en, this message translates to:
   /// **'Consumed'**
   String get foodBatchConsumed;
-
-  /// No description provided for @foodBatchesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Batches'**
-  String get foodBatchesTitle;
 
   /// No description provided for @foodBatchExpired.
   ///
@@ -8281,24 +6455,6 @@ abstract class AppLocalizations {
   /// **'Could not load locations.'**
   String get foodByLocationError;
 
-  /// Filter showing all food locations
-  ///
-  /// In en, this message translates to:
-  /// **'All locations'**
-  String get foodByLocationFilterAll;
-
-  /// Filter showing assigned food locations
-  ///
-  /// In en, this message translates to:
-  /// **'With location'**
-  String get foodByLocationFilterAssigned;
-
-  /// Filter showing food without a location
-  ///
-  /// In en, this message translates to:
-  /// **'Without location'**
-  String get foodByLocationFilterUnassigned;
-
   /// Number of food items in a location
   ///
   /// In en, this message translates to:
@@ -8340,12 +6496,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matching locations'**
   String get foodByLocationNoResultsTitle;
-
-  /// Tooltip for opening a food location
-  ///
-  /// In en, this message translates to:
-  /// **'Open location'**
-  String get foodByLocationOpen;
 
   /// Tooltip for refreshing food locations
   ///
@@ -8515,12 +6665,6 @@ abstract class AppLocalizations {
   /// **'Sort A to Z'**
   String get foodCategoriesSortAscending;
 
-  /// No description provided for @foodCategoriesSortByName.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort by name'**
-  String get foodCategoriesSortByName;
-
   /// No description provided for @foodCategoriesSortDescending.
   ///
   /// In en, this message translates to:
@@ -8653,53 +6797,17 @@ abstract class AppLocalizations {
   /// **'Table columns'**
   String get foodColumnsTitle;
 
-  /// No description provided for @foodConsumeAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Consume'**
-  String get foodConsumeAction;
-
-  /// No description provided for @foodConsumeCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep batch'**
-  String get foodConsumeCancel;
-
-  /// No description provided for @foodConsumeCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm Consumption'**
-  String get foodConsumeCta;
-
   /// No description provided for @foodConsumeError.
   ///
   /// In en, this message translates to:
   /// **'Could not record consumption. Try again.'**
   String get foodConsumeError;
 
-  /// No description provided for @foodConsumeQuantityLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity to consume'**
-  String get foodConsumeQuantityLabel;
-
   /// No description provided for @foodConsumeSuccess.
   ///
   /// In en, this message translates to:
   /// **'Batch consumed'**
   String get foodConsumeSuccess;
-
-  /// No description provided for @foodConsumeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Consume Batch'**
-  String get foodConsumeTitle;
-
-  /// No description provided for @foodConsumeValidationError.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a quantity between 1 and {available}.'**
-  String foodConsumeValidationError(num available);
 
   /// No description provided for @foodCreateBatchSection.
   ///
@@ -8731,35 +6839,17 @@ abstract class AppLocalizations {
   /// **'Add any details that help identify or use this item.'**
   String get foodCreateNotesSectionBody;
 
-  /// No description provided for @foodCreateNotesSectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes'**
-  String get foodCreateNotesSectionTitle;
-
   /// No description provided for @foodCreateProductSectionBody.
   ///
   /// In en, this message translates to:
   /// **'Add the name, barcode, image, and description.'**
   String get foodCreateProductSectionBody;
 
-  /// No description provided for @foodCreateProductSectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Item details'**
-  String get foodCreateProductSectionTitle;
-
   /// No description provided for @foodCreateStorageSectionBody.
   ///
   /// In en, this message translates to:
   /// **'Choose where the item belongs and when low-stock alerts should appear.'**
   String get foodCreateStorageSectionBody;
-
-  /// No description provided for @foodCreateStorageSectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Storage and stock'**
-  String get foodCreateStorageSectionTitle;
 
   /// No description provided for @foodCreateSuccess.
   ///
@@ -8815,12 +6905,6 @@ abstract class AppLocalizations {
   /// **'Refreshing pantry'**
   String get foodDashboardRefreshing;
 
-  /// No description provided for @foodDashboardSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Track stock, expiry dates, locations, and food safety in one place.'**
-  String get foodDashboardSubtitle;
-
   /// No description provided for @foodDashboardTitle.
   ///
   /// In en, this message translates to:
@@ -8844,12 +6928,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this food item and all its batches? This cannot be undone.'**
   String get foodDeleteItemDescription;
-
-  /// No description provided for @foodDeleteItemMenu.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete item'**
-  String get foodDeleteItemMenu;
 
   /// No description provided for @foodDeleteItemTitle.
   ///
@@ -8898,12 +6976,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not delete batch. Try again.'**
   String get foodDetailBatchDeleteError;
-
-  /// No description provided for @foodDetailBatchesSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Batches'**
-  String get foodDetailBatchesSection;
 
   /// No description provided for @foodDetailBatchSaveError.
   ///
@@ -9013,12 +7085,6 @@ abstract class AppLocalizations {
   /// **'Price History'**
   String get foodDetailPriceHistory;
 
-  /// No description provided for @foodDetailQuantityLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity'**
-  String get foodDetailQuantityLabel;
-
   /// No description provided for @foodDetailQuantityRequired.
   ///
   /// In en, this message translates to:
@@ -9036,12 +7102,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not refresh item. Pull to try again.'**
   String get foodDetailRefreshError;
-
-  /// No description provided for @foodDetailStockActionsSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Stock actions'**
-  String get foodDetailStockActionsSection;
 
   /// No description provided for @foodDetailStockThreshold.
   ///
@@ -9289,24 +7349,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 month} other{{count} months}}'**
   String pantryExpiryMonths(int count);
 
-  /// No description provided for @foodExpiringSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Expiring Soon'**
-  String get foodExpiringSoon;
-
-  /// No description provided for @foodExpiringWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Expiring soon'**
-  String get foodExpiringWarning;
-
-  /// No description provided for @foodExpiryLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Expiry date'**
-  String get foodExpiryLabel;
-
   /// Expired count chip
   ///
   /// In en, this message translates to:
@@ -9330,12 +7372,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All locations'**
   String get foodFilterAllLocations;
-
-  /// No description provided for @foodFilterAllStatuses.
-  ///
-  /// In en, this message translates to:
-  /// **'All statuses'**
-  String get foodFilterAllStatuses;
 
   /// No description provided for @foodFilterApply.
   ///
@@ -9372,18 +7408,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expiring Soon'**
   String get foodFilterExpiringSoon;
-
-  /// No description provided for @foodFilterFresh.
-  ///
-  /// In en, this message translates to:
-  /// **'Fresh'**
-  String get foodFilterFresh;
-
-  /// No description provided for @foodFilterItemsTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Filter food items'**
-  String get foodFilterItemsTooltip;
 
   /// No description provided for @foodFilterLocation.
   ///
@@ -9451,18 +7475,6 @@ abstract class AppLocalizations {
   /// **'Item options'**
   String get foodItemOptions;
 
-  /// No description provided for @foodInventorySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Search, filter, sort, and switch views without leaving the dashboard.'**
-  String get foodInventorySubtitle;
-
-  /// No description provided for @foodInventoryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pantry inventory'**
-  String get foodInventoryTitle;
-
   /// No description provided for @foodItemsEmpty.
   ///
   /// In en, this message translates to:
@@ -9517,12 +7529,6 @@ abstract class AppLocalizations {
   /// **'Showing {shown} of {total}'**
   String foodItemsShowingCount(int shown, int total);
 
-  /// No description provided for @foodItemsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Find, filter, and manage your pantry inventory.'**
-  String get foodItemsSubtitle;
-
   /// No description provided for @foodItemsTitle.
   ///
   /// In en, this message translates to:
@@ -9540,12 +7546,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No foods at home} =1{1 food at home} other{{count} foods at home}}'**
   String foodListSubtitle(int count);
-
-  /// No description provided for @foodItemsVisibleCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} visible'**
-  String foodItemsVisibleCount(int count);
 
   /// No description provided for @foodLocationNone.
   ///
@@ -9613,12 +7613,6 @@ abstract class AppLocalizations {
   /// **'Food'**
   String get foodModule;
 
-  /// No description provided for @foodModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Track your food inventory, expiry dates, and consumption'**
-  String get foodModuleDescription;
-
   /// No description provided for @foodNameLabel.
   ///
   /// In en, this message translates to:
@@ -9642,18 +7636,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No expiry date'**
   String get foodNoExpiry;
-
-  /// No description provided for @foodNoExpiryDate.
-  ///
-  /// In en, this message translates to:
-  /// **'No expiry date'**
-  String get foodNoExpiryDate;
-
-  /// No description provided for @foodNoExpiryItems.
-  ///
-  /// In en, this message translates to:
-  /// **'No food items with an expiry date.'**
-  String get foodNoExpiryItems;
 
   /// No description provided for @foodNoPrice.
   ///
@@ -9690,18 +7672,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refresh food items'**
   String get foodRefreshTooltip;
-
-  /// Tooltip for refresh warnings button
-  ///
-  /// In en, this message translates to:
-  /// **'Re-check warnings'**
-  String get foodRefreshWarnings;
-
-  /// Refresh warnings failure
-  ///
-  /// In en, this message translates to:
-  /// **'Could not refresh warnings.'**
-  String get foodRefreshWarningsFailed;
 
   /// No description provided for @foodSaveChanges.
   ///
@@ -9750,12 +7720,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ascending'**
   String get foodSortAscending;
-
-  /// No description provided for @foodSortBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort food items'**
-  String get foodSortBy;
 
   /// No description provided for @foodSortDescending.
   ///
@@ -9823,12 +7787,6 @@ abstract class AppLocalizations {
   /// **'Grid'**
   String get foodViewGrid;
 
-  /// Button to view item audit history
-  ///
-  /// In en, this message translates to:
-  /// **'View history'**
-  String get foodViewHistory;
-
   /// No description provided for @foodViewList.
   ///
   /// In en, this message translates to:
@@ -9883,30 +7841,6 @@ abstract class AppLocalizations {
   /// **'Forgot Password?'**
   String get forgotPassword;
 
-  /// No description provided for @forgotPasswordBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your email address and we\'\'ll send you a reset link.'**
-  String get forgotPasswordBody;
-
-  /// No description provided for @forgotPasswordEmailInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid email address'**
-  String get forgotPasswordEmailInvalid;
-
-  /// No description provided for @forgotPasswordEmailRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Email is required'**
-  String get forgotPasswordEmailRequired;
-
-  /// No description provided for @forgotPasswordError.
-  ///
-  /// In en, this message translates to:
-  /// **'Hoomi could not send the reset link. Check your connection and try again.'**
-  String get forgotPasswordError;
-
   /// No description provided for @forgotPasswordHeading.
   ///
   /// In en, this message translates to:
@@ -9918,36 +7852,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password reset is not available yet. Contact an administrator to reset your password.'**
   String get forgotPasswordUnavailable;
-
-  /// No description provided for @forgotPasswordSendAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Send again'**
-  String get forgotPasswordSendAgain;
-
-  /// No description provided for @forgotPasswordSubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Send Reset Link'**
-  String get forgotPasswordSubmit;
-
-  /// No description provided for @forgotPasswordSubmitting.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending…'**
-  String get forgotPasswordSubmitting;
-
-  /// No description provided for @forgotPasswordSuccessBody.
-  ///
-  /// In en, this message translates to:
-  /// **'If an account exists for that address, a reset link has been sent.'**
-  String get forgotPasswordSuccessBody;
-
-  /// No description provided for @forgotPasswordSuccessTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Check your email'**
-  String get forgotPasswordSuccessTitle;
 
   /// No description provided for @generateQrLabel.
   ///
@@ -9967,35 +7871,11 @@ abstract class AppLocalizations {
   /// **'Could not load results. Try again.'**
   String get globalSearchError;
 
-  /// No description provided for @globalSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search everything'**
-  String get globalSearchHint;
-
-  /// No description provided for @globalSearchHintBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Find items, pantry, shopping, expenses, screens and more'**
-  String get globalSearchHintBody;
-
   /// No description provided for @globalSearchNoResults.
   ///
   /// In en, this message translates to:
   /// **'No results'**
   String get globalSearchNoResults;
-
-  /// No description provided for @globalSearchNoResultsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Try a different search term'**
-  String get globalSearchNoResultsBody;
-
-  /// No description provided for @globalSearchPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Search…'**
-  String get globalSearchPlaceholder;
 
   /// No description provided for @globalSearchRecent.
   ///
@@ -10033,12 +7913,6 @@ abstract class AppLocalizations {
   /// **'You\'re offline. Connect to the internet to search.'**
   String get searchOfflineError;
 
-  /// No description provided for @searchPartialError.
-  ///
-  /// In en, this message translates to:
-  /// **'Some results couldn\'t be loaded.'**
-  String get searchPartialError;
-
   /// No description provided for @groupLoadError.
   ///
   /// In en, this message translates to:
@@ -10063,23 +7937,11 @@ abstract class AppLocalizations {
   /// **'Switch Collection'**
   String get groupSwitcherTitle;
 
-  /// No description provided for @groupTokenHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional invitation token from your household.'**
-  String get groupTokenHelper;
-
   /// No description provided for @groupTokenLabel.
   ///
   /// In en, this message translates to:
   /// **'Group Token'**
   String get groupTokenLabel;
-
-  /// No description provided for @hideEmptyFieldsTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide empty fields'**
-  String get hideEmptyFieldsTooltip;
 
   /// No description provided for @hidePassword.
   ///
@@ -10092,12 +7954,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Home'**
   String get home;
-
-  /// No description provided for @homeSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Home Settings'**
-  String get homeSettings;
 
   /// Tooltip for the close button on the fullscreen image viewer
   ///
@@ -10297,12 +8153,6 @@ abstract class AppLocalizations {
   /// **'Create Invitation'**
   String get inviteCreate;
 
-  /// No description provided for @inviteCreateDiscard.
-  ///
-  /// In en, this message translates to:
-  /// **'Discard'**
-  String get inviteCreateDiscard;
-
   /// No description provided for @inviteCreateTitle.
   ///
   /// In en, this message translates to:
@@ -10315,23 +8165,11 @@ abstract class AppLocalizations {
   /// **'Expired'**
   String get inviteExpired;
 
-  /// No description provided for @inviteExpiresIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Expires in {days} days'**
-  String inviteExpiresIn(int days);
-
   /// No description provided for @inviteLinkCopied.
   ///
   /// In en, this message translates to:
   /// **'Invitation link copied.'**
   String get inviteLinkCopied;
-
-  /// No description provided for @inviteRole.
-  ///
-  /// In en, this message translates to:
-  /// **'Role (optional)'**
-  String get inviteRole;
 
   /// No description provided for @invitesEmpty.
   ///
@@ -10339,23 +8177,11 @@ abstract class AppLocalizations {
   /// **'No active invitations.'**
   String get invitesEmpty;
 
-  /// No description provided for @invitesTile.
-  ///
-  /// In en, this message translates to:
-  /// **'Invitations'**
-  String get invitesTile;
-
   /// No description provided for @invitesTitle.
   ///
   /// In en, this message translates to:
   /// **'Invitations'**
   String get invitesTitle;
-
-  /// No description provided for @itemAssetId.
-  ///
-  /// In en, this message translates to:
-  /// **'Asset ID: {assetId}'**
-  String itemAssetId(String assetId);
 
   /// No description provided for @itemBackToInventory.
   ///
@@ -10386,12 +8212,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Poor'**
   String get itemConditionPoor;
-
-  /// No description provided for @itemCreatedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Created {dateTime}'**
-  String itemCreatedAt(String dateTime);
 
   /// No description provided for @itemDeleteTooltip.
   ///
@@ -10435,35 +8255,11 @@ abstract class AppLocalizations {
   /// **'No location'**
   String get itemDetailsNoLocation;
 
-  /// No description provided for @itemDetailsNoValue.
-  ///
-  /// In en, this message translates to:
-  /// **'No value'**
-  String get itemDetailsNoValue;
-
   /// No description provided for @itemDetailStaleWarning.
   ///
   /// In en, this message translates to:
   /// **'Item details may be out of date. Pull to refresh again.'**
   String get itemDetailStaleWarning;
-
-  /// No description provided for @itemEditTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Item'**
-  String get itemEditTooltip;
-
-  /// No description provided for @itemForm409Conflict.
-  ///
-  /// In en, this message translates to:
-  /// **'An item with this asset ID already exists.'**
-  String get itemForm409Conflict;
-
-  /// No description provided for @itemForm409ViewItem.
-  ///
-  /// In en, this message translates to:
-  /// **'View Item'**
-  String get itemForm409ViewItem;
 
   /// No description provided for @itemFormAddAttachment.
   ///
@@ -10489,23 +8285,11 @@ abstract class AppLocalizations {
   /// **'Hide this item from active inventory'**
   String get itemFormArchivedSubtitle;
 
-  /// No description provided for @itemFormAssetIdHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. SN-00123'**
-  String get itemFormAssetIdHint;
-
   /// No description provided for @itemFormAssetIdLabel.
   ///
   /// In en, this message translates to:
   /// **'Asset ID'**
   String get itemFormAssetIdLabel;
-
-  /// No description provided for @itemFormAttachmentsHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Attachments open from the detail media sheet.'**
-  String get itemFormAttachmentsHelp;
 
   /// No description provided for @itemFormBarcodeLabel.
   ///
@@ -10543,12 +8327,6 @@ abstract class AppLocalizations {
   /// **'Coverage Start'**
   String get itemFormCoverageStartLabel;
 
-  /// No description provided for @itemFormCustomFieldEditingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom field editing will appear here.'**
-  String get itemFormCustomFieldEditingSoon;
-
   /// No description provided for @itemFormCustomFieldRemoved.
   ///
   /// In en, this message translates to:
@@ -10560,12 +8338,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No custom fields yet.'**
   String get itemFormCustomFieldsEmpty;
-
-  /// No description provided for @itemFormCustomFieldsSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom Fields'**
-  String get itemFormCustomFieldsSection;
 
   /// No description provided for @itemFormCustomFieldUndo.
   ///
@@ -10710,12 +8482,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Model Number'**
   String get itemFormModelNumberLabel;
-
-  /// No description provided for @itemFormNoLocationSelected.
-  ///
-  /// In en, this message translates to:
-  /// **'No location selected'**
-  String get itemFormNoLocationSelected;
 
   /// No description provided for @itemFormNoTagsSelected.
   ///
@@ -10903,18 +8669,6 @@ abstract class AppLocalizations {
   /// **'Tags'**
   String get itemFormTagsLabel;
 
-  /// No description provided for @itemFormTitleCreate.
-  ///
-  /// In en, this message translates to:
-  /// **'Create Item'**
-  String get itemFormTitleCreate;
-
-  /// No description provided for @itemFormTitleEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Item'**
-  String get itemFormTitleEdit;
-
   /// No description provided for @itemFormTypeConsumable.
   ///
   /// In en, this message translates to:
@@ -10932,18 +8686,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item Type'**
   String get itemFormTypeLabel;
-
-  /// No description provided for @itemFormTypeNone.
-  ///
-  /// In en, this message translates to:
-  /// **'None'**
-  String get itemFormTypeNone;
-
-  /// No description provided for @itemFormValueLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Value'**
-  String get itemFormValueLabel;
 
   /// No description provided for @itemFormWarrantyDetailsLabel.
   ///
@@ -10969,41 +8711,11 @@ abstract class AppLocalizations {
   /// **'Item Information'**
   String get itemInformationSection;
 
-  /// No description provided for @itemInsuranceCoverageLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Coverage: {value}'**
-  String itemInsuranceCoverageLabel(String value);
-
-  /// No description provided for @itemInsuranceProviderLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Provider: {value}'**
-  String itemInsuranceProviderLabel(String value);
-
-  /// No description provided for @itemLocationSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Item Location'**
-  String get itemLocationSection;
-
-  /// No description provided for @itemManufacturerLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Manufacturer: {value}'**
-  String itemManufacturerLabel(String value);
-
   /// No description provided for @itemMediaMutationFailure.
   ///
   /// In en, this message translates to:
   /// **'Media changes failed. The saved item details are still visible.'**
   String get itemMediaMutationFailure;
-
-  /// No description provided for @itemModelLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Model: {value}'**
-  String itemModelLabel(String value);
 
   /// No description provided for @itemNameLabel.
   ///
@@ -11017,36 +8729,6 @@ abstract class AppLocalizations {
   /// **'The item was saved, but some media still needs attention.'**
   String get itemPartialMediaFailure;
 
-  /// No description provided for @itemPhotosQueued.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1 {1 photo queued} other {{count} photos queued}}'**
-  String itemPhotosQueued(int count);
-
-  /// No description provided for @itemPhotosSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Item Photos'**
-  String get itemPhotosSection;
-
-  /// No description provided for @itemPurchaseFromLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'From: {value}'**
-  String itemPurchaseFromLabel(String value);
-
-  /// No description provided for @itemQrCardPrintButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Print'**
-  String get itemQrCardPrintButton;
-
-  /// No description provided for @itemQuantityChip.
-  ///
-  /// In en, this message translates to:
-  /// **'Qty {count}'**
-  String itemQuantityChip(int count);
-
   /// No description provided for @items.
   ///
   /// In en, this message translates to:
@@ -11058,18 +8740,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add field filter'**
   String get itemsAddCustomFieldFilter;
-
-  /// No description provided for @itemsAddFilterValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get itemsAddFilterValue;
-
-  /// No description provided for @itemsAllShown.
-  ///
-  /// In en, this message translates to:
-  /// **'All matching inventory items are shown'**
-  String get itemsAllShown;
 
   /// No description provided for @itemsAppendError.
   ///
@@ -11088,12 +8758,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No item found with asset ID #{id}'**
   String itemsAssetIdNotFound(String id);
-
-  /// No description provided for @itemSaveFailure.
-  ///
-  /// In en, this message translates to:
-  /// **'The item could not be saved. Your changes are still here.'**
-  String get itemSaveFailure;
 
   /// No description provided for @itemsBulkActionTitle.
   ///
@@ -11179,12 +8843,6 @@ abstract class AppLocalizations {
   /// **'Clear Item Search'**
   String get itemsClearSearch;
 
-  /// No description provided for @itemsClearSelection.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear Item Selection'**
-  String get itemsClearSelection;
-
   /// No description provided for @itemsCustomFieldName.
   ///
   /// In en, this message translates to:
@@ -11208,12 +8866,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No inventory yet'**
   String get itemsEmptyTitle;
-
-  /// No description provided for @itemSerialLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Serial: {value}'**
-  String itemSerialLabel(String value);
 
   /// No description provided for @itemsError.
   ///
@@ -11263,12 +8915,6 @@ abstract class AppLocalizations {
   /// **'Open Item Filters'**
   String get itemsFilterTooltip;
 
-  /// No description provided for @itemShareTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Share Item'**
-  String get itemShareTooltip;
-
   /// No description provided for @itemStatusLentTo.
   ///
   /// In en, this message translates to:
@@ -11311,29 +8957,11 @@ abstract class AppLocalizations {
   /// **'Importing…'**
   String get itemsImporting;
 
-  /// Success message after importing items.
-  ///
-  /// In en, this message translates to:
-  /// **'Import complete — {count} items added'**
-  String itemsImportSuccess(int count);
-
   /// No description provided for @itemsIncludeArchived.
   ///
   /// In en, this message translates to:
   /// **'Include Archived Items'**
   String get itemsIncludeArchived;
-
-  /// No description provided for @itemsInvalidId.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid ID before adding this filter.'**
-  String get itemsInvalidId;
-
-  /// No description provided for @itemsInventoryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Inventory'**
-  String get itemsInventoryTitle;
 
   /// No description provided for @itemsLoading.
   ///
@@ -11365,12 +8993,6 @@ abstract class AppLocalizations {
   /// **'Locations'**
   String get itemsLocationIdsLabel;
 
-  /// No description provided for @itemsNoLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'No location'**
-  String get itemsNoLocation;
-
   /// No description provided for @itemsNoLocations.
   ///
   /// In en, this message translates to:
@@ -11394,12 +9016,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No tags'**
   String get itemsNoTags;
-
-  /// No description provided for @itemsNoValue.
-  ///
-  /// In en, this message translates to:
-  /// **'No value'**
-  String get itemsNoValue;
 
   /// No description provided for @itemsPerPageLabel.
   ///
@@ -11425,35 +9041,11 @@ abstract class AppLocalizations {
   /// **'Has Photos'**
   String get itemsPhotoFilterLabel;
 
-  /// No description provided for @itemsPlaceholderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Search, filters, and inventory lists will appear here after the items phase.'**
-  String get itemsPlaceholderBody;
-
-  /// No description provided for @itemsPlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Items Coming Next'**
-  String get itemsPlaceholderTitle;
-
-  /// No description provided for @itemsQuantityFieldHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Set Custom Field only supports quantity in Phase 5.'**
-  String get itemsQuantityFieldHelper;
-
   /// No description provided for @itemsQuantityFieldLabel.
   ///
   /// In en, this message translates to:
   /// **'Quantity'**
   String get itemsQuantityFieldLabel;
-
-  /// No description provided for @itemsQuantityValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity: {count}'**
-  String itemsQuantityValue(int count);
 
   /// No description provided for @itemsQueryError.
   ///
@@ -11478,12 +9070,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry Loading More Items'**
   String get itemsRetryLoadMore;
-
-  /// No description provided for @itemsSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search items, tags, locations'**
-  String get itemsSearchHint;
 
   /// Search tip: asset ID lookup.
   ///
@@ -11629,12 +9215,6 @@ abstract class AppLocalizations {
   /// **'Item Tags'**
   String get itemTagsSection;
 
-  /// No description provided for @itemUpdatedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated {dateTime}'**
-  String itemUpdatedAt(String dateTime);
-
   /// No description provided for @itemValidationLocationRequired.
   ///
   /// In en, this message translates to:
@@ -11653,29 +9233,11 @@ abstract class AppLocalizations {
   /// **'Enter a quantity before saving this item.'**
   String get itemValidationQuantityRequired;
 
-  /// No description provided for @itemValidationValueRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a value before saving this item.'**
-  String get itemValidationValueRequired;
-
-  /// No description provided for @itemValueLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Value: {value}'**
-  String itemValueLabel(String value);
-
   /// No description provided for @keepMeSignedIn.
   ///
   /// In en, this message translates to:
   /// **'Keep me signed in'**
   String get keepMeSignedIn;
-
-  /// No description provided for @labelMakerDialogDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview the label, then download or print.'**
-  String get labelMakerDialogDescription;
 
   /// No description provided for @labelMakerDialogTitle.
   ///
@@ -11707,35 +9269,11 @@ abstract class AppLocalizations {
   /// **'Could not load label.'**
   String get labelMakerLoadError;
 
-  /// No description provided for @labelMakerLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading label…'**
-  String get labelMakerLoading;
-
   /// No description provided for @labelMakerPrintAction.
   ///
   /// In en, this message translates to:
   /// **'Print'**
   String get labelMakerPrintAction;
-
-  /// No description provided for @labelMakerServerPrintAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Send to printer'**
-  String get labelMakerServerPrintAction;
-
-  /// No description provided for @labelMakerServerPrintError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not send to printer.'**
-  String get labelMakerServerPrintError;
-
-  /// No description provided for @labelMakerServerPrintSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Sent to printer.'**
-  String get labelMakerServerPrintSuccess;
 
   /// No description provided for @labelTabLabel.
   ///
@@ -11832,12 +9370,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lend Date'**
   String get lendingLentDateLabel;
-
-  /// No description provided for @lendingLentDateRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a lend date before saving.'**
-  String get lendingLentDateRequired;
 
   /// No description provided for @lendingLoadError.
   ///
@@ -11941,12 +9473,6 @@ abstract class AppLocalizations {
   /// **'Location'**
   String get location;
 
-  /// No description provided for @locationBreadcrumbLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Path'**
-  String get locationBreadcrumbLabel;
-
   /// No description provided for @locationBulkCancel.
   ///
   /// In en, this message translates to:
@@ -11976,24 +9502,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duplicate {count} items'**
   String locationBulkDuplicateApply(int count);
-
-  /// No description provided for @locationBulkDuplicateCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'How many copies per item?'**
-  String get locationBulkDuplicateCountLabel;
-
-  /// No description provided for @locationBulkDuplicateDefaultSuffix.
-  ///
-  /// In en, this message translates to:
-  /// **' (Copy)'**
-  String get locationBulkDuplicateDefaultSuffix;
-
-  /// No description provided for @locationBulkDuplicateSuffixLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Name suffix (optional)'**
-  String get locationBulkDuplicateSuffixLabel;
 
   /// No description provided for @locationBulkDuplicateTitle.
   ///
@@ -12114,24 +9622,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Catalog unavailable'**
   String get locationsCatalogEmptyHint;
-
-  /// Reset label for clearing the catalog filter
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get locationsCatalogFilterAllLabel;
-
-  /// Tooltip / a11y label on the item-type filter chips
-  ///
-  /// In en, this message translates to:
-  /// **'Filter by item type'**
-  String get locationsCatalogFilterItemTypesLabel;
-
-  /// Tooltip / a11y label on the assigned-module filter chips
-  ///
-  /// In en, this message translates to:
-  /// **'Filter by module'**
-  String get locationsCatalogFilterModulesLabel;
 
   /// Section label above the item-type chip row in the catalog filter
   ///
@@ -12349,12 +9839,6 @@ abstract class AppLocalizations {
   /// **'Remove marker?'**
   String get locationsRemoveMarkerTitle;
 
-  /// No description provided for @locationsShowItems.
-  ///
-  /// In en, this message translates to:
-  /// **'Show Items'**
-  String get locationsShowItems;
-
   /// No description provided for @locationsUploadFloorPlan.
   ///
   /// In en, this message translates to:
@@ -12384,12 +9868,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in to your Hoomi server. Your data stays where you host it.'**
   String get loginBody;
-
-  /// No description provided for @loginEmailInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid email address'**
-  String get loginEmailInvalid;
 
   /// No description provided for @loginEmailRequired.
   ///
@@ -12541,12 +10019,6 @@ abstract class AppLocalizations {
   /// **'No maintenance records yet'**
   String get maintenanceEmptyTitle;
 
-  /// No description provided for @maintenanceHistoryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance History'**
-  String get maintenanceHistoryTitle;
-
   /// No description provided for @maintenanceLoadError.
   ///
   /// In en, this message translates to:
@@ -12667,12 +10139,6 @@ abstract class AppLocalizations {
   /// **'Completed'**
   String get maintenanceStatusCompleted;
 
-  /// No description provided for @maintenanceStatusPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending'**
-  String get maintenanceStatusPending;
-
   /// No description provided for @maintenanceStatusScheduled.
   ///
   /// In en, this message translates to:
@@ -12697,29 +10163,11 @@ abstract class AppLocalizations {
   /// **'Mark Consumed'**
   String get markConsumed;
 
-  /// No description provided for @mcpConfigAccessAdmin.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin'**
-  String get mcpConfigAccessAdmin;
-
   /// No description provided for @mcpConfigAccessLevel.
   ///
   /// In en, this message translates to:
   /// **'Access Level'**
   String get mcpConfigAccessLevel;
-
-  /// No description provided for @mcpConfigAccessRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Read'**
-  String get mcpConfigAccessRead;
-
-  /// No description provided for @mcpConfigAccessWrite.
-  ///
-  /// In en, this message translates to:
-  /// **'Write'**
-  String get mcpConfigAccessWrite;
 
   /// No description provided for @mcpConfigAdminOperations.
   ///
@@ -12745,12 +10193,6 @@ abstract class AppLocalizations {
   /// **'MCP configuration saved'**
   String get mcpConfigSaved;
 
-  /// Phase 118
-  ///
-  /// In en, this message translates to:
-  /// **'MCP Configuration'**
-  String get mcpConfigTitle;
-
   /// No description provided for @mealPlanAddToShoppingButton.
   ///
   /// In en, this message translates to:
@@ -12768,18 +10210,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meal added to the plan.'**
   String get mealPlanAssignSuccess;
-
-  /// Explanation of the bulk add-to-shopping-list behavior.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a date range. Each recipe is added once.'**
-  String get mealPlanBulkBody;
-
-  /// No description provided for @mealPlanBulkDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Added {count} recipe(s) ({created} items, {skipped} skipped)'**
-  String mealPlanBulkDone(int count, int created, int skipped);
 
   /// Additional warning when one or more recipe requests fail.
   ///
@@ -12913,18 +10343,6 @@ abstract class AppLocalizations {
   /// **'Notes (optional)'**
   String get mealPlanNotesLabel;
 
-  /// Tooltip for choosing the bulk-action end date.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose end date'**
-  String get mealPlanPickEndDate;
-
-  /// Tooltip for choosing the bulk-action start date.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose start date'**
-  String get mealPlanPickStartDate;
-
   /// Heading above meals already assigned to a day.
   ///
   /// In en, this message translates to:
@@ -12936,18 +10354,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous month'**
   String get mealPlanPreviousMonth;
-
-  /// Label for the start of the meal-plan date range.
-  ///
-  /// In en, this message translates to:
-  /// **'From'**
-  String get mealPlanRangeFrom;
-
-  /// Label for the end of the meal-plan date range.
-  ///
-  /// In en, this message translates to:
-  /// **'To'**
-  String get mealPlanRangeTo;
 
   /// Label for the recipe selector.
   ///
@@ -12985,35 +10391,11 @@ abstract class AppLocalizations {
   /// **'Remove meal'**
   String get mealPlanRemoveAction;
 
-  /// Confirmation text naming the recipe to remove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove {recipeName} from this day?'**
-  String mealPlanRemoveBody(String recipeName);
-
   /// Failure message when a planned meal cannot be removed.
   ///
   /// In en, this message translates to:
   /// **'Couldn\'t remove the meal. Try again.'**
   String get mealPlanRemoveFailure;
-
-  /// Confirmation after a planned meal is removed.
-  ///
-  /// In en, this message translates to:
-  /// **'Meal removed from the plan.'**
-  String get mealPlanRemoveSuccess;
-
-  /// Title of the confirmation dialog for removing a planned meal.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove planned meal?'**
-  String get mealPlanRemoveTitle;
-
-  /// Tooltip for removing a named planned recipe.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove {recipeName}'**
-  String mealPlanRemoveTooltip(String recipeName);
 
   /// Retry action for meal-plan loading failures.
   ///
@@ -13201,23 +10583,11 @@ abstract class AppLocalizations {
   /// **'Couldn\'t add the recipes. Try again.'**
   String get mealPlanBulkAllFailed;
 
-  /// No description provided for @memberRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove Member'**
-  String get memberRemove;
-
   /// No description provided for @memberRemoveBody.
   ///
   /// In en, this message translates to:
   /// **'This member will lose access to the collection.'**
   String get memberRemoveBody;
-
-  /// No description provided for @memberRemoveCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Discard'**
-  String get memberRemoveCancel;
 
   /// No description provided for @memberRemoveConfirm.
   ///
@@ -13272,12 +10642,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This module route is ready now. Its full workflow will arrive in a later phase.'**
   String get modulePlaceholderBody;
-
-  /// No description provided for @modulePlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Module Coming Next'**
-  String get modulePlaceholderTitle;
 
   /// No description provided for @more.
   ///
@@ -13351,10 +10715,10 @@ abstract class AppLocalizations {
   /// **'Access & data'**
   String get moreAccessData;
 
-  /// More hub Notifications row subtitle: unread count.
+  /// More hub Notifications row subtitle: unread count (ICU plural).
   ///
   /// In en, this message translates to:
-  /// **'{count} new'**
+  /// **'{count, plural, =0{Nothing new} one{{count} new} other{{count} new}}'**
   String moreNotificationsNew(int count);
 
   /// No description provided for @moreNotificationsNone.
@@ -13471,12 +10835,6 @@ abstract class AppLocalizations {
   /// **'New to Hoomi?'**
   String get newToHoomi;
 
-  /// No description provided for @noAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t have an account?'**
-  String get noAccount;
-
   /// No description provided for @noAttachments.
   ///
   /// In en, this message translates to:
@@ -13489,47 +10847,17 @@ abstract class AppLocalizations {
   /// **'No custom fields'**
   String get noCustomFields;
 
-  /// No description provided for @noDate.
-  ///
-  /// In en, this message translates to:
-  /// **'No date'**
-  String get noDate;
-
   /// No description provided for @noItemPhotosYet.
   ///
   /// In en, this message translates to:
   /// **'No item photos yet'**
   String get noItemPhotosYet;
 
-  /// No description provided for @noMaintenanceHistoryBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance records for this item will appear here.'**
-  String get noMaintenanceHistoryBody;
-
-  /// No description provided for @noMaintenanceHistoryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No maintenance history yet'**
-  String get noMaintenanceHistoryTitle;
-
   /// No description provided for @noResults.
   ///
   /// In en, this message translates to:
   /// **'No Results'**
   String get noResults;
-
-  /// No description provided for @noSubItems.
-  ///
-  /// In en, this message translates to:
-  /// **'No sub-items'**
-  String get noSubItems;
-
-  /// No description provided for @notesAttachmentsSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes & Attachments'**
-  String get notesAttachmentsSection;
 
   /// Tooltip for notification bell icon button
   ///
@@ -13626,12 +10954,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry Failed'**
   String get notificationLogRetryFailed;
-
-  /// No description provided for @notificationsModule.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications'**
-  String get notificationsModule;
 
   /// No description provided for @notificationsToggleDescription.
   ///
@@ -13735,12 +11057,6 @@ abstract class AppLocalizations {
   /// **'Shoutrrr URL'**
   String get notifierUrl;
 
-  /// No description provided for @notifierUrlHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. ntfy://topic'**
-  String get notifierUrlHint;
-
   /// No description provided for @notifLoadError.
   ///
   /// In en, this message translates to:
@@ -13759,12 +11075,6 @@ abstract class AppLocalizations {
   /// **'Could not mark all as read. Try again.'**
   String get notifMarkAllReadError;
 
-  /// No description provided for @notifPrefEmailLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Email notifications'**
-  String get notifPrefEmailLabel;
-
   /// No description provided for @notifPreferencesTitle.
   ///
   /// In en, this message translates to:
@@ -13776,12 +11086,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In-app notifications'**
   String get notifPrefInAppLabel;
-
-  /// No description provided for @notifPrefPushLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Push notifications'**
-  String get notifPrefPushLabel;
 
   /// No description provided for @notifScreenTitle.
   ///
@@ -13843,71 +11147,11 @@ abstract class AppLocalizations {
   /// **'Back'**
   String get onboardingCommonBack;
 
-  /// No description provided for @onboardingCommonFinish.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish'**
-  String get onboardingCommonFinish;
-
-  /// No description provided for @onboardingCommonNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get onboardingCommonNext;
-
-  /// No description provided for @onboardingStepCurrencySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Used for prices and reports.'**
-  String get onboardingStepCurrencySubtitle;
-
   /// No description provided for @onboardingStepCurrencyTitle.
   ///
   /// In en, this message translates to:
   /// **'Choose your currency'**
   String get onboardingStepCurrencyTitle;
-
-  /// No description provided for @onboardingStepDashboardBody.
-  ///
-  /// In en, this message translates to:
-  /// **'We\'ll pick widgets based on what you chose.'**
-  String get onboardingStepDashboardBody;
-
-  /// No description provided for @onboardingStepDashboardCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Use defaults'**
-  String get onboardingStepDashboardCta;
-
-  /// No description provided for @onboardingStepDashboardSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get onboardingStepDashboardSkip;
-
-  /// No description provided for @onboardingStepDashboardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your dashboard'**
-  String get onboardingStepDashboardTitle;
-
-  /// No description provided for @onboardingStepDashboardWhereToFind.
-  ///
-  /// In en, this message translates to:
-  /// **'Find them in the menu or in More › Modules.'**
-  String get onboardingStepDashboardWhereToFind;
-
-  /// No description provided for @onboardingStepLanguageSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'We\'ll translate the whole app.'**
-  String get onboardingStepLanguageSubtitle;
-
-  /// No description provided for @onboardingStepLanguageTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose your language'**
-  String get onboardingStepLanguageTitle;
 
   /// No description provided for @onboardingStepModulesClear.
   ///
@@ -13932,24 +11176,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select optional'**
   String get onboardingStepModulesSelectAll;
-
-  /// No description provided for @onboardingStepModulesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn off anything you don\'t need — change anytime.'**
-  String get onboardingStepModulesSubtitle;
-
-  /// No description provided for @onboardingStepModulesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick what you\'ll track'**
-  String get onboardingStepModulesTitle;
-
-  /// No description provided for @onboardingWelcomeBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your home, organized your way.'**
-  String get onboardingWelcomeBody;
 
   /// No description provided for @onboardingWelcomeCta.
   ///
@@ -14041,6 +11267,24 @@ abstract class AppLocalizations {
   /// **'Couldn\'t finish setup. Please try again.'**
   String get onboardingFinishError;
 
+  /// Confirm before 'Show welcome again' replaces a customised layout.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your Home, bar and sidebar?'**
+  String get onboardingReplayReplaceTitle;
+
+  /// No description provided for @onboardingReplayReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Home, bottom bar and sidebar will be set up again from the apps you picked. Your current arrangement will be replaced.'**
+  String get onboardingReplayReplaceBody;
+
+  /// No description provided for @onboardingReplayReplaceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get onboardingReplayReplaceConfirm;
+
   /// No description provided for @onboardingSkip.
   ///
   /// In en, this message translates to:
@@ -14065,23 +11309,11 @@ abstract class AppLocalizations {
   /// **'your home, organised.'**
   String get splashTagline;
 
-  /// No description provided for @openModuleDrawer.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Module Drawer'**
-  String get openModuleDrawer;
-
   /// No description provided for @openSourceLicensesLabel.
   ///
   /// In en, this message translates to:
   /// **'Open Source Licenses'**
   String get openSourceLicensesLabel;
-
-  /// No description provided for @orContinueWith.
-  ///
-  /// In en, this message translates to:
-  /// **'Or continue with'**
-  String get orContinueWith;
 
   /// No description provided for @pantryAddToShoppingListAction.
   ///
@@ -14395,12 +11627,6 @@ abstract class AppLocalizations {
   /// **'Not set'**
   String get pantryBatchExpiryDateNotSet;
 
-  /// No description provided for @pantryBatchFormAddTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add restock'**
-  String get pantryBatchFormAddTitle;
-
   /// No description provided for @pantryBatchFormEditTitle.
   ///
   /// In en, this message translates to:
@@ -14527,12 +11753,6 @@ abstract class AppLocalizations {
   /// **'Search categories'**
   String get pantryCategoriesSearchHint;
 
-  /// No description provided for @pantryCategoriesSortByName.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort by name'**
-  String get pantryCategoriesSortByName;
-
   /// No description provided for @pantryCategoriesTitle.
   ///
   /// In en, this message translates to:
@@ -14563,113 +11783,11 @@ abstract class AppLocalizations {
   /// **'Edit category'**
   String get pantryCategoryEdit;
 
-  /// Empty state for pantry expiry widget
-  ///
-  /// In en, this message translates to:
-  /// **'No items expiring soon'**
-  String get pantryExpiryEmpty;
-
-  /// Title for food expiry widget
-  ///
-  /// In en, this message translates to:
-  /// **'Expiring Soon'**
-  String get pantryExpiryWidgetTitle;
-
-  /// No description provided for @pantryModule.
-  ///
-  /// In en, this message translates to:
-  /// **'Pantry'**
-  String get pantryModule;
-
-  /// Section header for pantry snapshot on dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Pantry Snapshot'**
-  String get pantrySnapshotTitle;
-
   /// No description provided for @pantrySuppliesActiveFilters.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 active filter} other{{count} active filters}}'**
   String pantrySuppliesActiveFilters(int count);
-
-  /// No description provided for @pantrySuppliesBatchesEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a batch to track quantities, prices, lots, and manufacturers.'**
-  String get pantrySuppliesBatchesEmptyBody;
-
-  /// No description provided for @pantrySuppliesBatchesEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No supply batches yet'**
-  String get pantrySuppliesBatchesEmptyTitle;
-
-  /// No description provided for @pantrySuppliesBatchesFilterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get pantrySuppliesBatchesFilterAll;
-
-  /// No description provided for @pantrySuppliesBatchesFilterPriced.
-  ///
-  /// In en, this message translates to:
-  /// **'With price'**
-  String get pantrySuppliesBatchesFilterPriced;
-
-  /// No description provided for @pantrySuppliesBatchesFilterUnpriced.
-  ///
-  /// In en, this message translates to:
-  /// **'Without price'**
-  String get pantrySuppliesBatchesFilterUnpriced;
-
-  /// No description provided for @pantrySuppliesBatchesFilterWithLot.
-  ///
-  /// In en, this message translates to:
-  /// **'With lot number'**
-  String get pantrySuppliesBatchesFilterWithLot;
-
-  /// No description provided for @pantrySuppliesBatchesFilterWithManufacturer.
-  ///
-  /// In en, this message translates to:
-  /// **'With manufacturer'**
-  String get pantrySuppliesBatchesFilterWithManufacturer;
-
-  /// No description provided for @pantrySuppliesBatchesSummaryPriced.
-  ///
-  /// In en, this message translates to:
-  /// **'Priced batches'**
-  String get pantrySuppliesBatchesSummaryPriced;
-
-  /// No description provided for @pantrySuppliesBatchesSummaryTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Total batches'**
-  String get pantrySuppliesBatchesSummaryTotal;
-
-  /// No description provided for @pantrySuppliesBatchesSummaryWithLot.
-  ///
-  /// In en, this message translates to:
-  /// **'With lot number'**
-  String get pantrySuppliesBatchesSummaryWithLot;
-
-  /// No description provided for @pantrySuppliesBatchesSummaryWithManufacturer.
-  ///
-  /// In en, this message translates to:
-  /// **'With manufacturer'**
-  String get pantrySuppliesBatchesSummaryWithManufacturer;
-
-  /// No description provided for @pantrySuppliesBatchSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}, quantity {quantity}'**
-  String pantrySuppliesBatchSemantics(String name, String quantity);
-
-  /// No description provided for @pantrySuppliesBatchUnnamed.
-  ///
-  /// In en, this message translates to:
-  /// **'Unnamed batch'**
-  String get pantrySuppliesBatchUnnamed;
 
   /// No description provided for @pantrySuppliesCategoriesAction.
   ///
@@ -14833,12 +11951,6 @@ abstract class AppLocalizations {
   /// **'Stock consumed'**
   String get pantrySuppliesConsumeSuccess;
 
-  /// No description provided for @pantrySuppliesCreateBatchSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Add initial stock (optional)'**
-  String get pantrySuppliesCreateBatchSection;
-
   /// No description provided for @pantrySuppliesCreateCta.
   ///
   /// In en, this message translates to:
@@ -14851,23 +11963,11 @@ abstract class AppLocalizations {
   /// **'Could not save supply. Please try again.'**
   String get pantrySuppliesCreateError;
 
-  /// No description provided for @pantrySuppliesCreateItemSectionBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Name the item and add the details that help identify it.'**
-  String get pantrySuppliesCreateItemSectionBody;
-
   /// No description provided for @pantrySuppliesCreateItemSectionTitle.
   ///
   /// In en, this message translates to:
   /// **'Supply details'**
   String get pantrySuppliesCreateItemSectionTitle;
-
-  /// No description provided for @pantrySuppliesCreateNotesSectionBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Add purchasing, usage, or storage details for your household.'**
-  String get pantrySuppliesCreateNotesSectionBody;
 
   /// No description provided for @pantrySuppliesCreateNotesSectionTitle.
   ///
@@ -14875,23 +11975,11 @@ abstract class AppLocalizations {
   /// **'Notes'**
   String get pantrySuppliesCreateNotesSectionTitle;
 
-  /// No description provided for @pantrySuppliesCreateStockHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Stock is added from the item detail screen after you create it.'**
-  String get pantrySuppliesCreateStockHint;
-
   /// No description provided for @pantrySuppliesCreateStockSectionTitle.
   ///
   /// In en, this message translates to:
   /// **'Opening stock'**
   String get pantrySuppliesCreateStockSectionTitle;
-
-  /// No description provided for @pantrySuppliesCreateStorageSectionBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose where the item belongs and when low-stock warnings should appear.'**
-  String get pantrySuppliesCreateStorageSectionBody;
 
   /// No description provided for @pantrySuppliesCreateStorageSectionTitle.
   ///
@@ -14971,29 +12059,11 @@ abstract class AppLocalizations {
   /// **'Go back'**
   String get pantrySuppliesDetailGoBack;
 
-  /// No description provided for @pantrySuppliesDetailLastConsumed.
-  ///
-  /// In en, this message translates to:
-  /// **'Last consumed'**
-  String get pantrySuppliesDetailLastConsumed;
-
-  /// No description provided for @pantrySuppliesDetailLastRestocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Last restocked'**
-  String get pantrySuppliesDetailLastRestocked;
-
   /// No description provided for @pantrySuppliesDetailLoading.
   ///
   /// In en, this message translates to:
   /// **'Loading supply details…'**
   String get pantrySuppliesDetailLoading;
-
-  /// No description provided for @pantrySuppliesDetailNever.
-  ///
-  /// In en, this message translates to:
-  /// **'Never'**
-  String get pantrySuppliesDetailNever;
 
   /// No description provided for @pantrySuppliesDetailNoBatches.
   ///
@@ -15049,12 +12119,6 @@ abstract class AppLocalizations {
   /// **'{name} is used up'**
   String supplyDetailUsedUp(String name);
 
-  /// No description provided for @pantrySuppliesDetailNoNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'No notes'**
-  String get pantrySuppliesDetailNoNotes;
-
   /// No description provided for @pantrySuppliesDetailNotFound.
   ///
   /// In en, this message translates to:
@@ -15066,18 +12130,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This item may have been deleted.'**
   String get pantrySuppliesDetailNotFoundBody;
-
-  /// No description provided for @pantrySuppliesDetailRefresh.
-  ///
-  /// In en, this message translates to:
-  /// **'Refreshing supply details'**
-  String get pantrySuppliesDetailRefresh;
-
-  /// No description provided for @pantrySuppliesDetailStockActionsSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Stock actions'**
-  String get pantrySuppliesDetailStockActionsSection;
 
   /// No description provided for @pantrySuppliesDetailStockThreshold.
   ///
@@ -15126,12 +12178,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load supplies. Please try again.'**
   String get pantrySuppliesError;
-
-  /// No description provided for @pantrySuppliesExpiryLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Expiry'**
-  String get pantrySuppliesExpiryLabel;
 
   /// No description provided for @pantrySuppliesFilterApply.
   ///
@@ -15187,59 +12233,11 @@ abstract class AppLocalizations {
   /// **'Reset filters'**
   String get pantrySuppliesFilterReset;
 
-  /// No description provided for @pantrySuppliesFilterSortBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort by'**
-  String get pantrySuppliesFilterSortBy;
-
-  /// No description provided for @pantrySuppliesFilterSortCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get pantrySuppliesFilterSortCategory;
-
-  /// No description provided for @pantrySuppliesFilterSortExpiry.
-  ///
-  /// In en, this message translates to:
-  /// **'Expiry'**
-  String get pantrySuppliesFilterSortExpiry;
-
-  /// No description provided for @pantrySuppliesFilterSortLastRestocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Last restocked'**
-  String get pantrySuppliesFilterSortLastRestocked;
-
-  /// No description provided for @pantrySuppliesFilterSortName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get pantrySuppliesFilterSortName;
-
-  /// No description provided for @pantrySuppliesFilterSortPrice.
-  ///
-  /// In en, this message translates to:
-  /// **'Price'**
-  String get pantrySuppliesFilterSortPrice;
-
-  /// No description provided for @pantrySuppliesFilterSortQuantity.
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity'**
-  String get pantrySuppliesFilterSortQuantity;
-
   /// No description provided for @pantrySuppliesFilterTitle.
   ///
   /// In en, this message translates to:
   /// **'Filters'**
   String get pantrySuppliesFilterTitle;
-
-  /// No description provided for @pantrySuppliesFilterTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Filter supplies'**
-  String get pantrySuppliesFilterTooltip;
 
   /// No description provided for @pantrySuppliesIconOption.
   ///
@@ -15313,12 +12311,6 @@ abstract class AppLocalizations {
   /// **'No locations available'**
   String get pantrySuppliesNoLocations;
 
-  /// No description provided for @pantrySuppliesNoStockToConsume.
-  ///
-  /// In en, this message translates to:
-  /// **'There is no stock available to consume.'**
-  String get pantrySuppliesNoStockToConsume;
-
   /// No description provided for @pantrySuppliesNotesLabel.
   ///
   /// In en, this message translates to:
@@ -15330,12 +12322,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Price'**
   String get pantrySuppliesPriceLabel;
-
-  /// No description provided for @pantrySuppliesQuantityLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity'**
-  String get pantrySuppliesQuantityLabel;
 
   /// No description provided for @pantrySuppliesQuantityWithUnit.
   ///
@@ -15397,18 +12383,6 @@ abstract class AppLocalizations {
   /// **'Select supply icon'**
   String get pantrySuppliesSelectIcon;
 
-  /// No description provided for @pantrySuppliesStatsLowStockLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} low'**
-  String pantrySuppliesStatsLowStockLabel(int count);
-
-  /// No description provided for @pantrySuppliesStatsTotalLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} items'**
-  String pantrySuppliesStatsTotalLabel(int count);
-
   /// No description provided for @pantrySuppliesSubtitle.
   ///
   /// In en, this message translates to:
@@ -15468,12 +12442,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None'**
   String get pantrySuppliesTotalCategoryNone;
-
-  /// No description provided for @pantrySuppliesTotalStock.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Stock'**
-  String get pantrySuppliesTotalStock;
 
   /// No description provided for @pantrySuppliesUnitLabel.
   ///
@@ -15679,12 +12647,6 @@ abstract class AppLocalizations {
   /// **'Current Plan'**
   String get payTierCtaCurrentPlan;
 
-  /// No description provided for @payTierCtaFreeGetStarted.
-  ///
-  /// In en, this message translates to:
-  /// **'Get Started'**
-  String get payTierCtaFreeGetStarted;
-
   /// No description provided for @payTierCtaPremiumGet.
   ///
   /// In en, this message translates to:
@@ -15853,18 +12815,6 @@ abstract class AppLocalizations {
   /// **'Self-Host Setup'**
   String get payWizardTitle;
 
-  /// No description provided for @peopleAndRoles.
-  ///
-  /// In en, this message translates to:
-  /// **'People & Roles'**
-  String get peopleAndRoles;
-
-  /// No description provided for @pinnedModules.
-  ///
-  /// In en, this message translates to:
-  /// **'Pinned Modules'**
-  String get pinnedModules;
-
   /// No description provided for @previewAttachment.
   ///
   /// In en, this message translates to:
@@ -15882,12 +12832,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Primary Photo'**
   String get primaryPhoto;
-
-  /// No description provided for @primaryPhotoAlreadySet.
-  ///
-  /// In en, this message translates to:
-  /// **'Already primary photo'**
-  String get primaryPhotoAlreadySet;
 
   /// No description provided for @primaryPhotoTooltip.
   ///
@@ -15907,12 +12851,6 @@ abstract class AppLocalizations {
   /// **'Add Print Job'**
   String get printingAddJob;
 
-  /// Tooltip for add job icon button
-  ///
-  /// In en, this message translates to:
-  /// **'Add job'**
-  String get printingAddJobTooltip;
-
   /// Tooltip for FAB on Materials screen
   ///
   /// In en, this message translates to:
@@ -15931,23 +12869,11 @@ abstract class AppLocalizations {
   /// **'Add spool'**
   String get printingAddSpoolTooltip;
 
-  /// No description provided for @printingAdjustWeight.
-  ///
-  /// In en, this message translates to:
-  /// **'Adjust Weight'**
-  String get printingAdjustWeight;
-
   /// Tooltip for adjust weight icon in Spool Detail AppBar
   ///
   /// In en, this message translates to:
   /// **'Adjust weight'**
   String get printingAdjustWeightTooltip;
-
-  /// No description provided for @printingAnalytics.
-  ///
-  /// In en, this message translates to:
-  /// **'Analytics'**
-  String get printingAnalytics;
 
   /// Generic label used as the unit for materials in analytics chart semantics
   ///
@@ -16105,12 +13031,6 @@ abstract class AppLocalizations {
   /// **'Backup & Restore'**
   String get printingBackupSettingsSheetEntry;
 
-  /// Title of the printing backup screen (Phase 92)
-  ///
-  /// In en, this message translates to:
-  /// **'Backup'**
-  String get printingBackupTitle;
-
   /// Button label to add a new row in the batch create form
   ///
   /// In en, this message translates to:
@@ -16231,12 +13151,6 @@ abstract class AppLocalizations {
   /// **'{action} {affected} spool(s).'**
   String printingBulkActionResultAll(String action, int affected);
 
-  /// No description provided for @printingBulkActionsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Actions ({count})'**
-  String printingBulkActionsCount(int count);
-
   /// No description provided for @printingBulkActionUnarchive.
   ///
   /// In en, this message translates to:
@@ -16344,12 +13258,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear selection'**
   String get printingCatalogClearSelection;
-
-  /// Label for columns sheet button
-  ///
-  /// In en, this message translates to:
-  /// **'Columns'**
-  String get printingCatalogColumns;
 
   /// Label for any diameter option
   ///
@@ -16495,12 +13403,6 @@ abstract class AppLocalizations {
   /// **'Loading catalog…'**
   String get printingCatalogLoading;
 
-  /// Label when no filters are active
-  ///
-  /// In en, this message translates to:
-  /// **'No filters active'**
-  String get printingCatalogNoFilters;
-
   /// No description provided for @printingCatalogOptInBody.
   ///
   /// In en, this message translates to:
@@ -16603,29 +13505,11 @@ abstract class AppLocalizations {
   /// **'Table view'**
   String get printingCatalogViewTable;
 
-  /// No description provided for @printingCompletedJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get printingCompletedJobs;
-
-  /// No description provided for @printingConsumption.
-  ///
-  /// In en, this message translates to:
-  /// **'Consumption'**
-  String get printingConsumption;
-
   /// Semantics label for consumption chart
   ///
   /// In en, this message translates to:
   /// **'Monthly filament consumption bar chart'**
   String get printingConsumptionChartSemantics;
-
-  /// Title for monthly consumption bar chart
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly Consumption (g)'**
-  String get printingConsumptionChartTitle;
 
   /// Label for the firstUsedAt timestamp on spool detail screen
   ///
@@ -16651,18 +13535,6 @@ abstract class AppLocalizations {
   /// **'Consumption'**
   String get printingConsumptionSection;
 
-  /// No description provided for @printingCreateSpool.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Spool'**
-  String get printingCreateSpool;
-
-  /// No description provided for @printingDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Printing Dashboard'**
-  String get printingDashboard;
-
   /// Error-state message for the dashboard-config screen
   ///
   /// In en, this message translates to:
@@ -16680,24 +13552,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save layout. Try again.'**
   String get printingDashboardConfigSaveError;
-
-  /// Title of the per-user dashboard-config screen
-  ///
-  /// In en, this message translates to:
-  /// **'Dashboard widgets'**
-  String get printingDashboardConfigTitle;
-
-  /// Supporting text displayed in the printing dashboard overview card.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage spool inventory, monitor material usage, and access printing tools from one place.'**
-  String get printingDashboardOverviewDescription;
-
-  /// AppBar title for the Printing Dashboard screen
-  ///
-  /// In en, this message translates to:
-  /// **'3D Printing'**
-  String get printingDashboardTitle;
 
   /// Confirmation message for filament deletion
   ///
@@ -16717,42 +13571,6 @@ abstract class AppLocalizations {
   /// **'Delete spool'**
   String get printingDeleteSpoolMenu;
 
-  /// Detail field label for initial weight
-  ///
-  /// In en, this message translates to:
-  /// **'Initial'**
-  String get printingDetailInitial;
-
-  /// Detail field label for location
-  ///
-  /// In en, this message translates to:
-  /// **'Location'**
-  String get printingDetailLocation;
-
-  /// Detail field label for opened date
-  ///
-  /// In en, this message translates to:
-  /// **'Opened'**
-  String get printingDetailOpened;
-
-  /// Detail field label for price
-  ///
-  /// In en, this message translates to:
-  /// **'Price'**
-  String get printingDetailPrice;
-
-  /// Detail field label for purchase date
-  ///
-  /// In en, this message translates to:
-  /// **'Purchased'**
-  String get printingDetailPurchased;
-
-  /// Detail field label for remaining weight
-  ///
-  /// In en, this message translates to:
-  /// **'Remaining'**
-  String get printingDetailRemaining;
-
   /// No description provided for @printingEditLocation.
   ///
   /// In en, this message translates to:
@@ -16764,12 +13582,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit Spool'**
   String get printingEditSpoolTitle;
-
-  /// Tooltip for edit spool icon in Spool Detail AppBar
-  ///
-  /// In en, this message translates to:
-  /// **'Edit spool'**
-  String get printingEditSpoolTooltip;
 
   /// Empty state body when no spools exist
   ///
@@ -16801,30 +13613,6 @@ abstract class AppLocalizations {
   /// **'Could not load printing data. Pull to refresh.'**
   String get printingErrorState;
 
-  /// Notification body for the printing.spool.empty WS event
-  ///
-  /// In en, this message translates to:
-  /// **'{name} is empty'**
-  String printingEventSpoolEmptyBody(String name);
-
-  /// Notification title for the printing.spool.empty WS event (Phase 92)
-  ///
-  /// In en, this message translates to:
-  /// **'Spool empty'**
-  String get printingEventSpoolEmptyTitle;
-
-  /// Notification body for the printing.spool.low WS event
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: {percent}% remaining'**
-  String printingEventSpoolLowBody(String name, String percent);
-
-  /// Notification title for the printing.spool.low WS event (Phase 92)
-  ///
-  /// In en, this message translates to:
-  /// **'Spool low'**
-  String get printingEventSpoolLowTitle;
-
   /// No description provided for @printingExposureTime.
   ///
   /// In en, this message translates to:
@@ -16836,12 +13624,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'External ID'**
   String get printingExternalId;
-
-  /// No description provided for @printingExternalIdDuplicate.
-  ///
-  /// In en, this message translates to:
-  /// **'Already used in this group'**
-  String get printingExternalIdDuplicate;
 
   /// No description provided for @printingExternalIdHint.
   ///
@@ -16951,29 +13733,11 @@ abstract class AppLocalizations {
   /// **'No custom fields'**
   String get printingExtraFieldsNoDataTitle;
 
-  /// Tooltip for the FAB on Printing Dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Add spool'**
-  String get printingFabTooltip;
-
-  /// No description provided for @printingFailedJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed'**
-  String get printingFailedJobs;
-
   /// No description provided for @printingFilamentColor.
   ///
   /// In en, this message translates to:
   /// **'Color'**
   String get printingFilamentColor;
-
-  /// No description provided for @printingFilamentColorHex.
-  ///
-  /// In en, this message translates to:
-  /// **'Color Hex'**
-  String get printingFilamentColorHex;
 
   /// Success snackbar after filament deletion
   ///
@@ -16999,12 +13763,6 @@ abstract class AppLocalizations {
   /// **'Dismiss'**
   String get printingFilamentFormCancel;
 
-  /// Color field label in filament form
-  ///
-  /// In en, this message translates to:
-  /// **'Color (optional)'**
-  String get printingFilamentFormColorLabel;
-
   /// Primary CTA in filament form dialog (create mode)
   ///
   /// In en, this message translates to:
@@ -17028,18 +13786,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manufacturer (optional)'**
   String get printingFilamentFormManufacturerLabel;
-
-  /// Material type field label in filament form
-  ///
-  /// In en, this message translates to:
-  /// **'Material type (e.g. PLA, ABS)'**
-  String get printingFilamentFormMaterialLabel;
-
-  /// Name field label in filament form dialog
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get printingFilamentFormNameLabel;
 
   /// Notes field label in filament form
   ///
@@ -17160,12 +13906,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Glow'**
   String get printingGlow;
-
-  /// Inline banner CTA for the duplicate-import case
-  ///
-  /// In en, this message translates to:
-  /// **'View existing material'**
-  String get printingImportDuplicateCta;
 
   /// Inline banner title when an import is rejected as duplicate (422)
   ///
@@ -17365,23 +14105,11 @@ abstract class AppLocalizations {
   /// **'Search spools, materials, notes…'**
   String get printingInventorySearchHint;
 
-  /// No description provided for @printingInventoryStatActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Active'**
-  String get printingInventoryStatActive;
-
   /// No description provided for @printingInventoryStatLow.
   ///
   /// In en, this message translates to:
   /// **'Low'**
   String get printingInventoryStatLow;
-
-  /// No description provided for @printingInventoryStatTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Total'**
-  String get printingInventoryStatTotal;
 
   /// No description provided for @printingInventoryStatWeight.
   ///
@@ -17460,12 +14188,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete job'**
   String get printingJobDeleteMenu;
-
-  /// No description provided for @printingJobDuration.
-  ///
-  /// In en, this message translates to:
-  /// **'Duration (min)'**
-  String get printingJobDuration;
 
   /// Edit job option in job tile popup menu
   ///
@@ -17557,30 +14279,6 @@ abstract class AppLocalizations {
   /// **'Weight used (g)'**
   String get printingJobFormWeightLabel;
 
-  /// No description provided for @printingJobName.
-  ///
-  /// In en, this message translates to:
-  /// **'Job Name'**
-  String get printingJobName;
-
-  /// No description provided for @printingJobPrintedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Printed At'**
-  String get printingJobPrintedAt;
-
-  /// No description provided for @printingJobPrinterName.
-  ///
-  /// In en, this message translates to:
-  /// **'Printer Name'**
-  String get printingJobPrinterName;
-
-  /// No description provided for @printingJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Print Jobs'**
-  String get printingJobs;
-
   /// No description provided for @printingJobStatus.
   ///
   /// In en, this message translates to:
@@ -17611,23 +14309,11 @@ abstract class AppLocalizations {
   /// **'In Progress'**
   String get printingJobStatusInProgress;
 
-  /// No description provided for @printingJobWeight.
-  ///
-  /// In en, this message translates to:
-  /// **'Weight Used (g)'**
-  String get printingJobWeight;
-
   /// No description provided for @printingKanbanFilter.
   ///
   /// In en, this message translates to:
   /// **'Filter'**
   String get printingKanbanFilter;
-
-  /// No description provided for @printingKanbanSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search locations and items...'**
-  String get printingKanbanSearchHint;
 
   /// Form label for the column count
   ///
@@ -17791,23 +14477,11 @@ abstract class AppLocalizations {
   /// **'Couldn\'t save preset.'**
   String get printingLabelPresetSaveError;
 
-  /// Snackbar message after a successful preset creation
-  ///
-  /// In en, this message translates to:
-  /// **'Preset created.'**
-  String get printingLabelPresetsCreated;
-
   /// Subtitle under the label presets title: how many presets exist
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 preset} other{{count} presets}}'**
   String printingLabelPresetsCount(int count);
-
-  /// Snackbar message after a successful preset delete
-  ///
-  /// In en, this message translates to:
-  /// **'Preset deleted.'**
-  String get printingLabelPresetsDeleted;
 
   /// Empty-state message shown when no presets exist for the group
   ///
@@ -17839,23 +14513,11 @@ abstract class AppLocalizations {
   /// **'Label presets'**
   String get printingLabelPresetsTitle;
 
-  /// Snackbar message after a successful preset update
-  ///
-  /// In en, this message translates to:
-  /// **'Preset updated.'**
-  String get printingLabelPresetsUpdated;
-
   /// Form label for the template name field
   ///
   /// In en, this message translates to:
   /// **'Template'**
   String get printingLabelPresetTemplate;
-
-  /// Validator message when the template name exceeds 50 characters
-  ///
-  /// In en, this message translates to:
-  /// **'Template must be 50 characters or fewer.'**
-  String get printingLabelPresetTemplateTooLong;
 
   /// Form label for the custom paper width (mm)
   ///
@@ -17959,12 +14621,6 @@ abstract class AppLocalizations {
   /// **'Reset'**
   String get printingLocationResetCustomization;
 
-  /// No description provided for @printingLocationsBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get printingLocationsBack;
-
   /// No description provided for @printingLocationsClearFilters.
   ///
   /// In en, this message translates to:
@@ -18036,12 +14692,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search locations and materials'**
   String get printingLocationsSearchLabel;
-
-  /// No description provided for @printingLocationsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Organize printing materials by location and move them when needed.'**
-  String get printingLocationsSubtitle;
 
   /// No description provided for @printingLocationsTitle.
   ///
@@ -18223,24 +14873,6 @@ abstract class AppLocalizations {
   /// **'No manufacturers yet'**
   String get printingManufacturersEmptyStateTitle;
 
-  /// Actions column header
-  ///
-  /// In en, this message translates to:
-  /// **'Actions'**
-  String get printingManufacturersHeaderActions;
-
-  /// Comment column header
-  ///
-  /// In en, this message translates to:
-  /// **'Comment'**
-  String get printingManufacturersHeaderComment;
-
-  /// Name column header
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get printingManufacturersHeaderName;
-
   /// Error message when loading fails
   ///
   /// In en, this message translates to:
@@ -18276,18 +14908,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'List view'**
   String get printingManufacturersViewList;
-
-  /// Tooltip/Label for table view mode
-  ///
-  /// In en, this message translates to:
-  /// **'Table view'**
-  String get printingManufacturersViewTable;
-
-  /// No description provided for @printingMaterialBreakdown.
-  ///
-  /// In en, this message translates to:
-  /// **'Material Breakdown'**
-  String get printingMaterialBreakdown;
 
   /// No description provided for @printingMaterialDonutGramsTotal.
   ///
@@ -18396,12 +15016,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Materials'**
   String get printingMaterialsTitle;
-
-  /// Tooltip for the Materials icon button in Printing Dashboard AppBar
-  ///
-  /// In en, this message translates to:
-  /// **'Materials'**
-  String get printingMaterialsTooltip;
 
   /// Tooltip or label for grid view mode
   ///
@@ -18559,12 +15173,6 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get printingPrinterDeleteTooltip;
 
-  /// Fallback AppBar title for printer detail screen
-  ///
-  /// In en, this message translates to:
-  /// **'Printer Detail'**
-  String get printingPrinterDetailFallbackTitle;
-
   /// Tooltip for the edit printer icon button
   ///
   /// In en, this message translates to:
@@ -18672,12 +15280,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save printer. Try again.'**
   String get printingPrinterSaveErrorSnackbar;
-
-  /// Section header for actions section on printer detail
-  ///
-  /// In en, this message translates to:
-  /// **'Actions'**
-  String get printingPrinterSectionActions;
 
   /// Section header for active spool section on printer detail
   ///
@@ -18811,12 +15413,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 filament} other{{count} filaments}}'**
   String printingCatalogCount(int count);
 
-  /// Tooltip for Printers icon button on the Printing Dashboard AppBar
-  ///
-  /// In en, this message translates to:
-  /// **'Printers'**
-  String get printingPrintersTooltip;
-
   /// Inline test-connection button label
   ///
   /// In en, this message translates to:
@@ -18840,12 +15436,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connected successfully'**
   String get printingPrinterTestSuccessNoVersion;
-
-  /// Tooltip for the test connection icon button
-  ///
-  /// In en, this message translates to:
-  /// **'Test connection'**
-  String get printingPrinterTestTooltip;
 
   /// Snackbar when toggle mutation fails
   ///
@@ -18883,18 +15473,6 @@ abstract class AppLocalizations {
   /// **'URL is required'**
   String get printingPrinterUrlRequired;
 
-  /// Section header for print jobs on spool detail
-  ///
-  /// In en, this message translates to:
-  /// **'Print Jobs'**
-  String get printingPrintJobsSection;
-
-  /// No description provided for @printingPrintLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Print Label'**
-  String get printingPrintLabel;
-
   /// No description provided for @printingPrintTempMax.
   ///
   /// In en, this message translates to:
@@ -18918,18 +15496,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Configure server URL in Settings to render this QR.'**
   String get printingQrMissingBaseUrl;
-
-  /// Section heading for printing dashboard shortcuts.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick actions'**
-  String get printingQuickActionsSection;
-
-  /// Tooltip and accessibility label for refreshing the printing dashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh printing dashboard'**
-  String get printingRefreshTooltip;
 
   /// No description provided for @printingRemaining.
   ///
@@ -18961,30 +15527,6 @@ abstract class AppLocalizations {
   /// **'Close scanner'**
   String get printingScanSpoolCloseSemantic;
 
-  /// Helper text shown on the desktop manual spool lookup view
-  ///
-  /// In en, this message translates to:
-  /// **'Paste a Hoomi spool QR payload — `WEB+HOOMI:S-{id}` or a /printing/spools/{id} URL'**
-  String printingScanSpoolDesktopHelper(Object id);
-
-  /// Title of the desktop manual spool lookup view
-  ///
-  /// In en, this message translates to:
-  /// **'Manual spool lookup'**
-  String get printingScanSpoolDesktopTitle;
-
-  /// Tooltip for the printing-dashboard scan-spool FAB
-  ///
-  /// In en, this message translates to:
-  /// **'Scan spool'**
-  String get printingScanSpoolFabTooltip;
-
-  /// Secondary action label that opens the printing scanner from the generic scanner/manual lookup surfaces
-  ///
-  /// In en, this message translates to:
-  /// **'Look up a Hoomi spool'**
-  String get printingScanSpoolFallbackAction;
-
   /// Bottom-strip instruction text on the printing QR scanner screen
   ///
   /// In en, this message translates to:
@@ -18996,12 +15538,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This code doesn\'t point to a Hoomi spool'**
   String get printingScanSpoolInvalidCode;
-
-  /// CTA on the invalid-code sheet to resume scanning
-  ///
-  /// In en, this message translates to:
-  /// **'Scan another spool'**
-  String get printingScanSpoolInvalidCta;
 
   /// Hint text for the manual spool-lookup field
   ///
@@ -19369,23 +15905,11 @@ abstract class AppLocalizations {
   /// **'Module settings'**
   String get printingSettingsSheetSettingsEntry;
 
-  /// Title of the settings entry sheet on the Printing dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Printing settings'**
-  String get printingSettingsSheetTitle;
-
   /// Title of the Printing settings screen
   ///
   /// In en, this message translates to:
   /// **'Printing settings'**
   String get printingSettingsTitle;
-
-  /// Tooltip for the Settings entry icon in the Printing dashboard AppBar
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get printingSettingsTooltip;
 
   /// Banner shown at the top of the general settings tab when there are unsaved changes
   ///
@@ -19399,23 +15923,11 @@ abstract class AppLocalizations {
   /// **'Discard'**
   String get printingSettingsUnsavedDiscard;
 
-  /// No description provided for @printingSpendByQuarter.
-  ///
-  /// In en, this message translates to:
-  /// **'Spend by Quarter'**
-  String get printingSpendByQuarter;
-
   /// Semantics label for spend chart
   ///
   /// In en, this message translates to:
   /// **'Quarterly spend line chart'**
   String get printingSpendChartSemantics;
-
-  /// Title for quarterly spend line chart
-  ///
-  /// In en, this message translates to:
-  /// **'Quarterly Spend'**
-  String get printingSpendChartTitle;
 
   /// Section header for spend chart
   ///
@@ -19428,12 +15940,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spool added'**
   String get printingSpoolAddedSnackbar;
-
-  /// No description provided for @printingSpoolArchived.
-  ///
-  /// In en, this message translates to:
-  /// **'Archived'**
-  String get printingSpoolArchived;
 
   /// Snackbar surfaced when a spool flips to autoArchived
   ///
@@ -19495,12 +16001,6 @@ abstract class AppLocalizations {
   /// **'Edit Spool'**
   String get printingSpoolEditMenu;
 
-  /// No description provided for @printingSpoolEditTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit this spool'**
-  String get printingSpoolEditTooltip;
-
   /// Error state when fetching the label image fails
   ///
   /// In en, this message translates to:
@@ -19560,18 +16060,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Location'**
   String get printingSpoolLocation;
-
-  /// No description provided for @printingSpoolLotNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Lot Number'**
-  String get printingSpoolLotNumber;
-
-  /// No description provided for @printingSpoolLowStock.
-  ///
-  /// In en, this message translates to:
-  /// **'Low Stock'**
-  String get printingSpoolLowStock;
 
   /// No description provided for @printingNotifSpoolLowTitle.
   ///
@@ -19639,12 +16127,6 @@ abstract class AppLocalizations {
   /// **'Opened Date'**
   String get printingSpoolOpenedAt;
 
-  /// No description provided for @printingSpoolPercentRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Remaining'**
-  String get printingSpoolPercentRemaining;
-
   /// No description provided for @printingSpoolPrice.
   ///
   /// In en, this message translates to:
@@ -19657,41 +16139,11 @@ abstract class AppLocalizations {
   /// **'Purchase Date'**
   String get printingSpoolPurchaseDate;
 
-  /// No description provided for @printingSpools.
-  ///
-  /// In en, this message translates to:
-  /// **'Spools'**
-  String get printingSpools;
-
   /// Error snackbar when spool save fails
   ///
   /// In en, this message translates to:
   /// **'Could not save spool. Try again.'**
   String get printingSpoolSaveErrorSnackbar;
-
-  /// Empty state for PrintingSpoolsWidget
-  ///
-  /// In en, this message translates to:
-  /// **'No active spools.'**
-  String get printingSpoolsWidgetEmpty;
-
-  /// Error banner message in PrintingSpoolsWidget
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load active spools. Tap to try again.'**
-  String get printingSpoolsWidgetError;
-
-  /// Header for PrintingSpoolsWidget on dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'3D Printing'**
-  String get printingSpoolsWidgetHeader;
-
-  /// View all action in PrintingSpoolsWidget
-  ///
-  /// In en, this message translates to:
-  /// **'View all'**
-  String get printingSpoolsWidgetViewAll;
 
   /// No description provided for @printingSpoolUnknownFilament.
   ///
@@ -19705,29 +16157,11 @@ abstract class AppLocalizations {
   /// **'Spool updated'**
   String get printingSpoolUpdatedSnackbar;
 
-  /// No description provided for @printingSpoolVolume.
-  ///
-  /// In en, this message translates to:
-  /// **'Volume (ml)'**
-  String get printingSpoolVolume;
-
   /// No description provided for @printingSpoolWeight.
   ///
   /// In en, this message translates to:
   /// **'Total Weight (g)'**
   String get printingSpoolWeight;
-
-  /// No description provided for @printingSpoolWeightRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Weight Remaining (g)'**
-  String get printingSpoolWeightRemaining;
-
-  /// No description provided for @printingSpoolWeightUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Weight Used (g)'**
-  String get printingSpoolWeightUsed;
 
   /// Stat card label for active spools count
   ///
@@ -19758,24 +16192,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weight Used'**
   String get printingStatsWeightUsed;
-
-  /// No description provided for @printingSuccessRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Success Rate'**
-  String get printingSuccessRate;
-
-  /// No description provided for @printingTotalJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Jobs'**
-  String get printingTotalJobs;
-
-  /// No description provided for @printingTotalSpend.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Spend'**
-  String get printingTotalSpend;
 
   /// No description provided for @printingTranslucent.
   ///
@@ -19865,12 +16281,6 @@ abstract class AppLocalizations {
   /// **'Gross weight must exceed empty spool weight'**
   String get printingWeightAdjustErrorBelowTare;
 
-  /// Inline error when both weight and length fields are supplied
-  ///
-  /// In en, this message translates to:
-  /// **'Choose one of: weight or length'**
-  String get printingWeightAdjustErrorChooseOne;
-
   /// Inline error surfaced when the server returns HTTP 409 (optimistic-concurrency retry exhaustion). Retry button rendered next to the message.
   ///
   /// In en, this message translates to:
@@ -19900,12 +16310,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gross weight (g)'**
   String get printingWeightAdjustFieldGrossWeight;
-
-  /// Field label for weight in weight adjust sheet
-  ///
-  /// In en, this message translates to:
-  /// **'New weight (g)'**
-  String get printingWeightAdjustFieldLabel;
 
   /// Label for the length-used field in by-length tab
   ///
@@ -19949,29 +16353,11 @@ abstract class AppLocalizations {
   /// **'From scale'**
   String get printingWeightAdjustModeFromScale;
 
-  /// Notes field label in weight adjust sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Notes (optional)'**
-  String get printingWeightAdjustNotesLabel;
-
-  /// Snackbar shown when submit is attempted with input over the cap
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum remaining weight is {max} g'**
-  String printingWeightAdjustOverCapSnackbar(String max);
-
   /// Label for the retry button shown on a 409 conflict
   ///
   /// In en, this message translates to:
   /// **'Retry'**
   String get printingWeightAdjustRetry;
-
-  /// Save button in weight adjust sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Save weight'**
-  String get printingWeightAdjustSave;
 
   /// Submit button label for from-scale tab
   ///
@@ -19997,27 +16383,11 @@ abstract class AppLocalizations {
   /// **'Adjust Weight'**
   String get printingWeightAdjustTitle;
 
-  /// Validator when input exceeds remaining capacity
-  ///
-  /// In en, this message translates to:
-  /// **'Max {max} g (used {used} of {total})'**
-  String printingWeightAdjustValidationCap(
-    String max,
-    String used,
-    String total,
-  );
-
   /// Validator when input is not a non-negative number
   ///
   /// In en, this message translates to:
   /// **'Enter a positive number'**
   String get printingWeightAdjustValidationPositive;
-
-  /// Validator when input is empty in weight adjust sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a weight'**
-  String get printingWeightAdjustValidationRequired;
 
   /// Semantics label for weight gauge widget
   ///
@@ -20151,12 +16521,6 @@ abstract class AppLocalizations {
   /// **'Print label'**
   String get printLabelTooltip;
 
-  /// No description provided for @printQrTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Print QR label'**
-  String get printQrTooltip;
-
   /// No description provided for @privacyPolicyLabel.
   ///
   /// In en, this message translates to:
@@ -20180,18 +16544,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading profile...'**
   String get profileLoading;
-
-  /// No description provided for @profilePlaceholderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile details and account controls will appear here after the profile phase.'**
-  String get profilePlaceholderBody;
-
-  /// No description provided for @profilePlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile Coming Next'**
-  String get profilePlaceholderTitle;
 
   /// No description provided for @profileRetry.
   ///
@@ -20277,95 +16629,11 @@ abstract class AppLocalizations {
   /// **'Quantity'**
   String get quantity;
 
-  /// No description provided for @quantityPatchError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not update quantity. Changes reverted.'**
-  String get quantityPatchError;
-
-  /// No description provided for @quickActionsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick actions'**
-  String get quickActionsTitle;
-
   /// No description provided for @quickCreateItem.
   ///
   /// In en, this message translates to:
   /// **'New Item'**
   String get quickCreateItem;
-
-  /// No description provided for @quickCreateLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'New Location'**
-  String get quickCreateLocation;
-
-  /// No description provided for @quickCreateMeterReading.
-  ///
-  /// In en, this message translates to:
-  /// **'New Meter Reading'**
-  String get quickCreateMeterReading;
-
-  /// No description provided for @quickCreatePantryFood.
-  ///
-  /// In en, this message translates to:
-  /// **'New Pantry Food'**
-  String get quickCreatePantryFood;
-
-  /// No description provided for @quickCreatePantrySupplies.
-  ///
-  /// In en, this message translates to:
-  /// **'New Pantry Supplies'**
-  String get quickCreatePantrySupplies;
-
-  /// No description provided for @quickCreateRecipe.
-  ///
-  /// In en, this message translates to:
-  /// **'New Recipe'**
-  String get quickCreateRecipe;
-
-  /// No description provided for @quickCreateShoppingList.
-  ///
-  /// In en, this message translates to:
-  /// **'New Shopping List'**
-  String get quickCreateShoppingList;
-
-  /// No description provided for @quickCreateSpool.
-  ///
-  /// In en, this message translates to:
-  /// **'New Spool'**
-  String get quickCreateSpool;
-
-  /// No description provided for @quickCreateSubscription.
-  ///
-  /// In en, this message translates to:
-  /// **'New Subscription'**
-  String get quickCreateSubscription;
-
-  /// No description provided for @quickCreateTag.
-  ///
-  /// In en, this message translates to:
-  /// **'New Tag'**
-  String get quickCreateTag;
-
-  /// No description provided for @quickCreateTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Create New'**
-  String get quickCreateTitle;
-
-  /// No description provided for @quickCreateTransaction.
-  ///
-  /// In en, this message translates to:
-  /// **'New Transaction'**
-  String get quickCreateTransaction;
-
-  /// No description provided for @quickCreateWardrobeItem.
-  ///
-  /// In en, this message translates to:
-  /// **'New Wardrobe Item'**
-  String get quickCreateWardrobeItem;
 
   /// No description provided for @recipeAddToListAction.
   ///
@@ -20384,12 +16652,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not add the ingredients. Review the values and try again.'**
   String get recipeAddToListFailure;
-
-  /// No description provided for @recipeAddToListIngredientsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Ingredients'**
-  String get recipeAddToListIngredientsLabel;
 
   /// No description provided for @recipeAddToListMissing.
   ///
@@ -20576,12 +16838,6 @@ abstract class AppLocalizations {
   /// **'Edit step'**
   String get recipeCreateEditStepTooltip;
 
-  /// No description provided for @recipeCreateEditSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Update the recipe details and manage its ingredients, steps, and photos.'**
-  String get recipeCreateEditSubtitle;
-
   /// No description provided for @recipeCreateEditSuccess.
   ///
   /// In en, this message translates to:
@@ -20665,12 +16921,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get recipeCreateFieldName;
-
-  /// No description provided for @recipeCreateFieldNoCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'No category'**
-  String get recipeCreateFieldNoCategory;
 
   /// No description provided for @recipeCreateFieldNotes.
   ///
@@ -20792,12 +17042,6 @@ abstract class AppLocalizations {
   /// **'Unit'**
   String get recipeCreateIngredientUnit;
 
-  /// No description provided for @recipeCreateInstructionsRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Instructions are required'**
-  String get recipeCreateInstructionsRequired;
-
   /// No description provided for @recipeCreateJsonEmpty.
   ///
   /// In en, this message translates to:
@@ -20833,12 +17077,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep'**
   String get recipeCreateKeep;
-
-  /// No description provided for @recipeCreateMoreActions.
-  ///
-  /// In en, this message translates to:
-  /// **'More actions'**
-  String get recipeCreateMoreActions;
 
   /// No description provided for @recipeCreatePickIngredient.
   ///
@@ -20918,30 +17156,6 @@ abstract class AppLocalizations {
   /// **'Recipe details'**
   String get recipeCreateSectionBasics;
 
-  /// No description provided for @recipeCreateSectionBasicsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Add the name, description, and cooking instructions.'**
-  String get recipeCreateSectionBasicsBody;
-
-  /// No description provided for @recipeCreateSectionClassification.
-  ///
-  /// In en, this message translates to:
-  /// **'Classification'**
-  String get recipeCreateSectionClassification;
-
-  /// No description provided for @recipeCreateSectionClassificationBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Organize the recipe by category and cuisine.'**
-  String get recipeCreateSectionClassificationBody;
-
-  /// No description provided for @recipeCreateSectionDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Recipe details'**
-  String get recipeCreateSectionDetails;
-
   /// No description provided for @recipeCreateSectionNotesBody.
   ///
   /// In en, this message translates to:
@@ -20959,12 +17173,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Servings and timing'**
   String get recipeCreateSectionTiming;
-
-  /// No description provided for @recipeCreateSectionTimingBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Set the number of servings and the preparation and cooking times.'**
-  String get recipeCreateSectionTimingBody;
 
   /// No description provided for @recipeCreateStepsEmpty.
   ///
@@ -21020,18 +17228,6 @@ abstract class AppLocalizations {
   /// **'New Recipe'**
   String get recipeCreateTitle;
 
-  /// No description provided for @recipeCreateUpdatedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Recipe updated.'**
-  String get recipeCreateUpdatedSuccess;
-
-  /// No description provided for @recipeCreateUrlInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid HTTP or HTTPS URL.'**
-  String get recipeCreateUrlInvalid;
-
   /// No description provided for @recipeCreateUrlSectionBody.
   ///
   /// In en, this message translates to:
@@ -21068,23 +17264,11 @@ abstract class AppLocalizations {
   /// **'Enter a valid number.'**
   String get recipeCreateValidationNumber;
 
-  /// No description provided for @recipeCreateValidationPositive.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a number greater than zero.'**
-  String get recipeCreateValidationPositive;
-
   /// No description provided for @recipeCreateValidationPositiveWholeNumber.
   ///
   /// In en, this message translates to:
   /// **'Enter a whole number greater than 0.'**
   String get recipeCreateValidationPositiveWholeNumber;
-
-  /// No description provided for @recipeCreateValidationWholeNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a whole number.'**
-  String get recipeCreateValidationWholeNumber;
 
   /// No description provided for @recipeFormDiscardTitle.
   ///
@@ -21260,18 +17444,6 @@ abstract class AppLocalizations {
   /// **'Carbs (g)'**
   String get recipeDetailCarbs;
 
-  /// No description provided for @recipeDetailCook.
-  ///
-  /// In en, this message translates to:
-  /// **'Cook'**
-  String get recipeDetailCook;
-
-  /// No description provided for @recipeDetailCoverPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'No cover photo'**
-  String get recipeDetailCoverPlaceholder;
-
   /// No description provided for @recipeDetailDelete.
   ///
   /// In en, this message translates to:
@@ -21307,12 +17479,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete “{name}”?'**
   String recipeDetailDeleteIngredientTitle(String name);
-
-  /// No description provided for @recipeDetailDeleteIngredientTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete {name}'**
-  String recipeDetailDeleteIngredientTooltip(String name);
 
   /// No description provided for @recipeDetailDeleteRecipe.
   ///
@@ -21356,12 +17522,6 @@ abstract class AppLocalizations {
   /// **'Delete step {number}?'**
   String recipeDetailDeleteStepTitle(int number);
 
-  /// No description provided for @recipeDetailDeleteStepTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete step {number}'**
-  String recipeDetailDeleteStepTooltip(int number);
-
   /// No description provided for @recipeDetailDragStep.
   ///
   /// In en, this message translates to:
@@ -21385,12 +17545,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit notes'**
   String get recipeDetailEditNotes;
-
-  /// No description provided for @recipeDetailEditStepTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit step {number}'**
-  String recipeDetailEditStepTooltip(int number);
 
   /// No description provided for @recipeDetailError.
   ///
@@ -21421,24 +17575,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fiber (g)'**
   String get recipeDetailFiber;
-
-  /// No description provided for @recipeDetailIngredientAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Available'**
-  String get recipeDetailIngredientAvailable;
-
-  /// No description provided for @recipeDetailIngredientLinkFood.
-  ///
-  /// In en, this message translates to:
-  /// **'Linked to food'**
-  String get recipeDetailIngredientLinkFood;
-
-  /// No description provided for @recipeDetailIngredientLinkSupplies.
-  ///
-  /// In en, this message translates to:
-  /// **'Linked to supplies'**
-  String get recipeDetailIngredientLinkSupplies;
 
   /// No description provided for @recipeDetailIngredientMissing.
   ///
@@ -21560,12 +17696,6 @@ abstract class AppLocalizations {
   /// **'Open photo for step {number}'**
   String recipeDetailOpenStepPhoto(int number);
 
-  /// No description provided for @recipeDetailPrep.
-  ///
-  /// In en, this message translates to:
-  /// **'Prep'**
-  String get recipeDetailPrep;
-
   /// No description provided for @recipeDetailProtein.
   ///
   /// In en, this message translates to:
@@ -21596,12 +17726,6 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get recipeDetailRetry;
 
-  /// No description provided for @recipeDetailSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get recipeDetailSave;
-
   /// No description provided for @recipeDetailSaveNotes.
   ///
   /// In en, this message translates to:
@@ -21626,12 +17750,6 @@ abstract class AppLocalizations {
   /// **'Imported'**
   String get recipeDetailSourceImported;
 
-  /// No description provided for @recipeDetailSourceManual.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual'**
-  String get recipeDetailSourceManual;
-
   /// No description provided for @recipeDetailSourceUrl.
   ///
   /// In en, this message translates to:
@@ -21643,18 +17761,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'kcal'**
   String get recipeDetailStatCalories;
-
-  /// No description provided for @recipeDetailStatCuisine.
-  ///
-  /// In en, this message translates to:
-  /// **'Cuisine'**
-  String get recipeDetailStatCuisine;
-
-  /// No description provided for @recipeDetailStatTotalTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Time'**
-  String get recipeDetailStatTotalTime;
 
   /// No description provided for @recipeDetailStepNumber.
   ///
@@ -21679,12 +17785,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sugar (g)'**
   String get recipeDetailSugar;
-
-  /// No description provided for @recipeDetailTags.
-  ///
-  /// In en, this message translates to:
-  /// **'Tags'**
-  String get recipeDetailTags;
 
   /// No description provided for @recipeDetailIngredientUnitMismatch.
   ///
@@ -21848,23 +17948,11 @@ abstract class AppLocalizations {
   /// **'This unit can\'t be used on shopping lists'**
   String get recipeDetailAddToListUnsupportedUnit;
 
-  /// No description provided for @recipeEditSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Update the recipe details and manage its ingredients, steps, and gallery.'**
-  String get recipeEditSubtitle;
-
   /// No description provided for @recipeEditTitle.
   ///
   /// In en, this message translates to:
   /// **'Edit Recipe'**
   String get recipeEditTitle;
-
-  /// No description provided for @recipeFavoriteAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Favourite'**
-  String get recipeFavoriteAction;
 
   /// No description provided for @recipeGalleryAdd.
   ///
@@ -21926,18 +18014,6 @@ abstract class AppLocalizations {
   /// **'Edit caption'**
   String get recipeGalleryEditCaption;
 
-  /// No description provided for @recipeGalleryMoveEarlier.
-  ///
-  /// In en, this message translates to:
-  /// **'Move earlier'**
-  String get recipeGalleryMoveEarlier;
-
-  /// No description provided for @recipeGalleryMoveLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Move later'**
-  String get recipeGalleryMoveLater;
-
   /// No description provided for @recipeGalleryMoveNext.
   ///
   /// In en, this message translates to:
@@ -21961,18 +18037,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recipe photo {number}'**
   String recipeGalleryPhotoLabel(int number);
-
-  /// Screen-reader label for a recipe gallery photo.
-  ///
-  /// In en, this message translates to:
-  /// **'Recipe photo {index}'**
-  String recipeGalleryPhotoSemantics(int index);
-
-  /// No description provided for @recipeGalleryReorderHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Use each photo menu to reorder or edit it.'**
-  String get recipeGalleryReorderHint;
 
   /// No description provided for @recipeGalleryReplaceFailed.
   ///
@@ -22040,24 +18104,6 @@ abstract class AppLocalizations {
   /// **'Add ingredient'**
   String get recipeIngredientAddTitle;
 
-  /// No description provided for @recipeIngredientAvailabilityAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Available'**
-  String get recipeIngredientAvailabilityAvailable;
-
-  /// No description provided for @recipeIngredientAvailabilityMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'Missing'**
-  String get recipeIngredientAvailabilityMissing;
-
-  /// No description provided for @recipeIngredientAvailabilityPartial.
-  ///
-  /// In en, this message translates to:
-  /// **'Partially available'**
-  String get recipeIngredientAvailabilityPartial;
-
   /// No description provided for @recipeIngredientChangeLink.
   ///
   /// In en, this message translates to:
@@ -22070,59 +18116,11 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get recipeIngredientEditCancel;
 
-  /// No description provided for @recipeIngredientEditChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get recipeIngredientEditChange;
-
-  /// No description provided for @recipeIngredientEditClearSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear search'**
-  String get recipeIngredientEditClearSearch;
-
   /// No description provided for @recipeIngredientEditFood.
   ///
   /// In en, this message translates to:
   /// **'Food'**
   String get recipeIngredientEditFood;
-
-  /// No description provided for @recipeIngredientEditLinkFoodTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Link food item'**
-  String get recipeIngredientEditLinkFoodTitle;
-
-  /// No description provided for @recipeIngredientEditLinkSuppliesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Link supply item'**
-  String get recipeIngredientEditLinkSuppliesTitle;
-
-  /// No description provided for @recipeIngredientEditLinkTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Link to pantry'**
-  String get recipeIngredientEditLinkTitle;
-
-  /// No description provided for @recipeIngredientEditName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get recipeIngredientEditName;
-
-  /// No description provided for @recipeIngredientEditNoItemSelected.
-  ///
-  /// In en, this message translates to:
-  /// **'No item selected'**
-  String get recipeIngredientEditNoItemSelected;
-
-  /// No description provided for @recipeIngredientEditNoMatches.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching items found.'**
-  String get recipeIngredientEditNoMatches;
 
   /// No description provided for @recipeIngredientEditNone.
   ///
@@ -22136,59 +18134,11 @@ abstract class AppLocalizations {
   /// **'Optional'**
   String get recipeIngredientEditOptional;
 
-  /// No description provided for @recipeIngredientEditPick.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick'**
-  String get recipeIngredientEditPick;
-
-  /// No description provided for @recipeIngredientEditQuantity.
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity'**
-  String get recipeIngredientEditQuantity;
-
-  /// No description provided for @recipeIngredientEditQuantityInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a quantity greater than 0.'**
-  String get recipeIngredientEditQuantityInvalid;
-
   /// No description provided for @recipeIngredientEditSaveAndAddAnother.
   ///
   /// In en, this message translates to:
   /// **'Save & add another'**
   String get recipeIngredientEditSaveAndAddAnother;
-
-  /// No description provided for @recipeIngredientEditSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save the ingredient. Try again.'**
-  String get recipeIngredientEditSaveFailed;
-
-  /// No description provided for @recipeIngredientEditSearchFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not search pantry items.'**
-  String get recipeIngredientEditSearchFailed;
-
-  /// No description provided for @recipeIngredientEditSearchFoodHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search food items…'**
-  String get recipeIngredientEditSearchFoodHint;
-
-  /// No description provided for @recipeIngredientEditSearchPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a name to search pantry items.'**
-  String get recipeIngredientEditSearchPrompt;
-
-  /// No description provided for @recipeIngredientEditSearchSuppliesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search supplies…'**
-  String get recipeIngredientEditSearchSuppliesHint;
 
   /// No description provided for @recipeIngredientEditSupplies.
   ///
@@ -22202,35 +18152,11 @@ abstract class AppLocalizations {
   /// **'Edit ingredient'**
   String get recipeIngredientEditTitle;
 
-  /// No description provided for @recipeIngredientEditTitleAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add ingredient'**
-  String get recipeIngredientEditTitleAdd;
-
-  /// No description provided for @recipeIngredientEditTitleEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit ingredient'**
-  String get recipeIngredientEditTitleEdit;
-
-  /// No description provided for @recipeIngredientEditUnit.
-  ///
-  /// In en, this message translates to:
-  /// **'Unit'**
-  String get recipeIngredientEditUnit;
-
   /// No description provided for @recipeIngredientEditUnlink.
   ///
   /// In en, this message translates to:
   /// **'Unlink'**
   String get recipeIngredientEditUnlink;
-
-  /// No description provided for @recipeIngredientEditUnlinkedHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Not linked. Recipe readiness will indicate that linking is needed.'**
-  String get recipeIngredientEditUnlinkedHelp;
 
   /// No description provided for @recipeIngredientLinkFoodTitle.
   ///
@@ -22333,12 +18259,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search supplies…'**
   String get recipeIngredientSearchSuppliesHint;
-
-  /// No description provided for @recipeIngredientsShort.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} items'**
-  String recipeIngredientsShort(int n);
 
   /// No description provided for @recipeIngredientsTitle.
   ///
@@ -22598,12 +18518,6 @@ abstract class AppLocalizations {
   /// **'Open meal plan'**
   String get recipeListMealPlanTooltip;
 
-  /// No description provided for @recipeListQueryFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The search or filters could not be updated.'**
-  String get recipeListQueryFailed;
-
   /// No description provided for @recipeListRefreshFailed.
   ///
   /// In en, this message translates to:
@@ -22784,12 +18698,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{None missing} =1{1 missing} other{{count} missing}}'**
   String recipeMissingLabel(int count);
 
-  /// No description provided for @recipePhotosTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Photos'**
-  String get recipePhotosTitle;
-
   /// No description provided for @recipeReadinessBadgeText.
   ///
   /// In en, this message translates to:
@@ -22826,24 +18734,6 @@ abstract class AppLocalizations {
   /// **'Recipe Categories'**
   String get recipesCategoriesTitle;
 
-  /// No description provided for @recipeScrapePartialWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Partial scrape — review carefully'**
-  String get recipeScrapePartialWarning;
-
-  /// No description provided for @recipeScrapeSaveButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Recipe'**
-  String get recipeScrapeSaveButton;
-
-  /// No description provided for @recipeServingsShort.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} serv'**
-  String recipeServingsShort(int n);
-
   /// No description provided for @recipesModule.
   ///
   /// In en, this message translates to:
@@ -22855,24 +18745,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New Recipe'**
   String get recipesNew;
-
-  /// No description provided for @recipeSourceImport.
-  ///
-  /// In en, this message translates to:
-  /// **'Imported'**
-  String get recipeSourceImport;
-
-  /// No description provided for @recipeSourceManual.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual'**
-  String get recipeSourceManual;
-
-  /// No description provided for @recipeSourceUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'From URL'**
-  String get recipeSourceUrl;
 
   /// No description provided for @recipesTagsTitle.
   ///
@@ -22916,53 +18788,11 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get recipeStepEditCancel;
 
-  /// No description provided for @recipeStepEditDuration.
-  ///
-  /// In en, this message translates to:
-  /// **'Duration (minutes)'**
-  String get recipeStepEditDuration;
-
-  /// No description provided for @recipeStepEditInstructions.
-  ///
-  /// In en, this message translates to:
-  /// **'Instructions or sub-steps'**
-  String get recipeStepEditInstructions;
-
-  /// No description provided for @recipeStepEditNoPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'No step photo attached.'**
-  String get recipeStepEditNoPhoto;
-
-  /// No description provided for @recipeStepEditPhotoAttached.
-  ///
-  /// In en, this message translates to:
-  /// **'Step photo attached.'**
-  String get recipeStepEditPhotoAttached;
-
-  /// No description provided for @recipeStepEditPhotoUploaded.
-  ///
-  /// In en, this message translates to:
-  /// **'Step photo uploaded.'**
-  String get recipeStepEditPhotoUploaded;
-
-  /// No description provided for @recipeStepEditPhotoUploadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not upload the step photo.'**
-  String get recipeStepEditPhotoUploadFailed;
-
   /// No description provided for @recipeStepEditProvideInstructions.
   ///
   /// In en, this message translates to:
   /// **'Provide instructions or sub-steps'**
   String get recipeStepEditProvideInstructions;
-
-  /// No description provided for @recipeStepEditRemoveSubStep.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove sub-step'**
-  String get recipeStepEditRemoveSubStep;
 
   /// No description provided for @recipeStepEditSaveAndAddAnother.
   ///
@@ -22970,47 +18800,11 @@ abstract class AppLocalizations {
   /// **'Save & add another'**
   String get recipeStepEditSaveAndAddAnother;
 
-  /// No description provided for @recipeStepEditSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save the step. Try again.'**
-  String get recipeStepEditSaveFailed;
-
-  /// No description provided for @recipeStepEditSubSteps.
-  ///
-  /// In en, this message translates to:
-  /// **'Sub-steps'**
-  String get recipeStepEditSubSteps;
-
-  /// No description provided for @recipeStepEditSubStepsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No sub-steps added.'**
-  String get recipeStepEditSubStepsEmpty;
-
   /// No description provided for @recipeStepEditTitle.
   ///
   /// In en, this message translates to:
   /// **'Edit step'**
   String get recipeStepEditTitle;
-
-  /// No description provided for @recipeStepEditTitleAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add step'**
-  String get recipeStepEditTitleAdd;
-
-  /// No description provided for @recipeStepEditTitleEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit step'**
-  String get recipeStepEditTitleEdit;
-
-  /// No description provided for @recipeStepEditTitleOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Title (optional)'**
-  String get recipeStepEditTitleOptional;
 
   /// No description provided for @recipeStepInstructionsHelp.
   ///
@@ -23060,23 +18854,11 @@ abstract class AppLocalizations {
   /// **'Could not save the step. Try again.'**
   String get recipeStepSaveFailed;
 
-  /// No description provided for @recipeStepsShort.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} steps'**
-  String recipeStepsShort(int n);
-
   /// No description provided for @recipeStepsTitle.
   ///
   /// In en, this message translates to:
   /// **'Steps'**
   String get recipeStepsTitle;
-
-  /// No description provided for @recipeStepSubStepHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Sub-step text'**
-  String get recipeStepSubStepHint;
 
   /// No description provided for @recipeStepSubStepNumber.
   ///
@@ -23101,12 +18883,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upload photo'**
   String get recipeStepUploadPhoto;
-
-  /// No description provided for @recipesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Recipes'**
-  String get recipesTitle;
 
   /// Primary action to create a recipe tag
   ///
@@ -23324,12 +19100,6 @@ abstract class AppLocalizations {
   /// **'Please confirm your password'**
   String get registerConfirmPasswordRequired;
 
-  /// No description provided for @registerEmailInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid email address'**
-  String get registerEmailInvalid;
-
   /// No description provided for @registerEmailRequired.
   ///
   /// In en, this message translates to:
@@ -23341,12 +19111,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create your Hoomi account'**
   String get registerHeading;
-
-  /// No description provided for @registerLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Creating account...'**
-  String get registerLoading;
 
   /// No description provided for @registerNameRequired.
   ///
@@ -23378,23 +19142,11 @@ abstract class AppLocalizations {
   /// **'I agree to the Terms of Service'**
   String get registerTermsLabel;
 
-  /// No description provided for @registerTermsPrefix.
-  ///
-  /// In en, this message translates to:
-  /// **'I agree to the '**
-  String get registerTermsPrefix;
-
   /// No description provided for @registerTermsRequired.
   ///
   /// In en, this message translates to:
   /// **'You must accept the Terms of Service to continue'**
   String get registerTermsRequired;
-
-  /// Hint shown when an existing label will be replaced to apply new branding
-  ///
-  /// In en, this message translates to:
-  /// **'Replace the existing label to update its branding.'**
-  String get replaceLabelBrandingHint;
 
   /// Snackbar shown when user attempts to generate a report while offline (Phase 162 / ROLLOUT-04)
   ///
@@ -23600,23 +19352,11 @@ abstract class AppLocalizations {
   /// **'Connection required'**
   String get requiresConnectionTitle;
 
-  /// No description provided for @resetPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset Password'**
-  String get resetPassword;
-
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
-
-  /// No description provided for @returnToDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Return to Dashboard'**
-  String get returnToDashboard;
 
   /// No description provided for @roleCreate.
   ///
@@ -23708,24 +19448,6 @@ abstract class AppLocalizations {
   /// **'Roles'**
   String get rolesTitle;
 
-  /// No description provided for @routeOpenError.
-  ///
-  /// In en, this message translates to:
-  /// **'Hoomi could not open that route right now.'**
-  String get routeOpenError;
-
-  /// Subtitle shown when async data fetch fails; instructs the user to retry.
-  ///
-  /// In en, this message translates to:
-  /// **'Pull down to retry.'**
-  String get safeAsyncBoundaryErrorSubtitle;
-
-  /// Title shown when async data fetch fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t load this section'**
-  String get safeAsyncBoundaryErrorTitle;
-
   /// No description provided for @save.
   ///
   /// In en, this message translates to:
@@ -23762,12 +19484,6 @@ abstract class AppLocalizations {
   /// **'Save Item Changes'**
   String get saveItemChanges;
 
-  /// No description provided for @saveItemToUploadMedia.
-  ///
-  /// In en, this message translates to:
-  /// **'Save the item to upload queued media.'**
-  String get saveItemToUploadMedia;
-
   /// No description provided for @saveProfileChanges.
   ///
   /// In en, this message translates to:
@@ -23779,12 +19495,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan'**
   String get scan;
-
-  /// No description provided for @scanAddItemButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Item'**
-  String get scanAddItemButton;
 
   /// No description provided for @scanBarcode.
   ///
@@ -23809,36 +19519,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look up'**
   String get scannerManualEntrySubmit;
-
-  /// No description provided for @scannerPlaceholderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Barcode and QR scanning will appear here after the scanner phase.'**
-  String get scannerPlaceholderBody;
-
-  /// No description provided for @scannerPlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanner Coming Next'**
-  String get scannerPlaceholderTitle;
-
-  /// No description provided for @scanNotFoundBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Hoomi could not match this code to an existing item.'**
-  String get scanNotFoundBody;
-
-  /// No description provided for @scanNotFoundScannedCodeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanned code'**
-  String get scanNotFoundScannedCodeLabel;
-
-  /// No description provided for @scanNotFoundTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Item Not Found'**
-  String get scanNotFoundTitle;
 
   /// No description provided for @scanTitle.
   ///
@@ -23888,12 +19568,6 @@ abstract class AppLocalizations {
   /// **'Danger Zone'**
   String get securityDangerZone;
 
-  /// No description provided for @securityDaysAgo.
-  ///
-  /// In en, this message translates to:
-  /// **'{days}d ago'**
-  String securityDaysAgo(int days);
-
   /// No description provided for @securityDeleteAccount.
   ///
   /// In en, this message translates to:
@@ -23942,18 +19616,6 @@ abstract class AppLocalizations {
   /// **'Failed to load sessions'**
   String get securityFailedToLoadSessions;
 
-  /// No description provided for @securityHoursAgo.
-  ///
-  /// In en, this message translates to:
-  /// **'{hours}h ago'**
-  String securityHoursAgo(int hours);
-
-  /// No description provided for @securityLinkedAccountsAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Account'**
-  String get securityLinkedAccountsAdd;
-
   /// No description provided for @securityLinkedAccountsNone.
   ///
   /// In en, this message translates to:
@@ -23996,35 +19658,11 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get securityLoadRetry;
 
-  /// No description provided for @securityManagePasskeys.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage passkeys'**
-  String get securityManagePasskeys;
-
-  /// No description provided for @securityManagePasskeysComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Individual passkey management requires listing credentials — full support coming in a future release.'**
-  String get securityManagePasskeysComingSoon;
-
-  /// No description provided for @securityMinutesAgo.
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes}m ago'**
-  String securityMinutesAgo(int minutes);
-
   /// No description provided for @securityNoActiveSessions.
   ///
   /// In en, this message translates to:
   /// **'No active sessions found.'**
   String get securityNoActiveSessions;
-
-  /// No description provided for @securityNoPasskeys.
-  ///
-  /// In en, this message translates to:
-  /// **'No passkeys registered.'**
-  String get securityNoPasskeys;
 
   /// No description provided for @securityNoRecentEvents.
   ///
@@ -24049,18 +19687,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent Security Events'**
   String get securityRecentEvents;
-
-  /// No description provided for @securityRegisterPasskey.
-  ///
-  /// In en, this message translates to:
-  /// **'Register passkey'**
-  String get securityRegisterPasskey;
-
-  /// No description provided for @securityRegisterPasskeyComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Passkey registration requires device biometrics — full support coming in a future release.'**
-  String get securityRegisterPasskeyComingSoon;
 
   /// No description provided for @securityRemoveAuthenticator.
   ///
@@ -24098,29 +19724,11 @@ abstract class AppLocalizations {
   /// **'Copy All'**
   String get securityTotpCopyAll;
 
-  /// No description provided for @securityTotpCopyCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy code'**
-  String get securityTotpCopyCode;
-
-  /// No description provided for @securityTotpDisable.
-  ///
-  /// In en, this message translates to:
-  /// **'Disable 2FA'**
-  String get securityTotpDisable;
-
   /// No description provided for @securityTotpDisabledBody.
   ///
   /// In en, this message translates to:
   /// **'Two-factor authentication is not enabled. Add an extra layer of security to your account.'**
   String get securityTotpDisabledBody;
-
-  /// No description provided for @securityTotpEnable.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter Code'**
-  String get securityTotpEnable;
 
   /// No description provided for @securityTotpEnabled.
   ///
@@ -24176,24 +19784,6 @@ abstract class AppLocalizations {
   /// **'Unknown device'**
   String get securityUnknownDevice;
 
-  /// No description provided for @securityWebAuthnComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'WebAuthn registration coming soon'**
-  String get securityWebAuthnComingSoon;
-
-  /// No description provided for @securityWebAuthnCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} registered keys'**
-  String securityWebAuthnCount(Object count);
-
-  /// No description provided for @securityWebAuthnSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Security Keys (WebAuthn)'**
-  String get securityWebAuthnSection;
-
   /// Semantic label for the add-spool-material button
   ///
   /// In en, this message translates to:
@@ -24218,23 +19808,11 @@ abstract class AppLocalizations {
   /// **'Line chart'**
   String get semanticsLineChart;
 
-  /// Semantic label for opening the active shopping list
-  ///
-  /// In en, this message translates to:
-  /// **'Open active shopping list'**
-  String get semanticsOpenActiveShoppingList;
-
   /// Semantic label for opening a calendar event
   ///
   /// In en, this message translates to:
   /// **'Open calendar event'**
   String get semanticsOpenCalendarEvent;
-
-  /// Semantic label for opening a maintenance entry
-  ///
-  /// In en, this message translates to:
-  /// **'Open maintenance entry'**
-  String get semanticsOpenMaintenanceEntry;
 
   /// Semantic label for opening a recent item
   ///
@@ -24242,41 +19820,11 @@ abstract class AppLocalizations {
   /// **'Open recent item'**
   String get semanticsOpenRecentItem;
 
-  /// Semantic label for opening a shopping item
-  ///
-  /// In en, this message translates to:
-  /// **'Open shopping item'**
-  String get semanticsOpenShoppingItem;
-
-  /// Semantic label for opening a shopping template
-  ///
-  /// In en, this message translates to:
-  /// **'Open shopping template'**
-  String get semanticsOpenShoppingTemplate;
-
   /// Semantic label for opening a stat card
   ///
   /// In en, this message translates to:
   /// **'Open stat card'**
   String get semanticsOpenStatCard;
-
-  /// Semantic label for opening a subscription
-  ///
-  /// In en, this message translates to:
-  /// **'Open subscription'**
-  String get semanticsOpenSubscription;
-
-  /// Semantic label for the pause-subscription action
-  ///
-  /// In en, this message translates to:
-  /// **'Pause subscription'**
-  String get semanticsPauseSubscription;
-
-  /// Semantic label for a tag chip
-  ///
-  /// In en, this message translates to:
-  /// **'Select tag'**
-  String get semanticsSelectTag;
 
   /// Semantic label for the collection switcher
   ///
@@ -24295,12 +19843,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Server URL'**
   String get serverUrl;
-
-  /// No description provided for @serverUrlHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Use your Hoomi cloud or self-hosted server URL.'**
-  String get serverUrlHelper;
 
   /// No description provided for @serverUrlInvalidFormat.
   ///
@@ -24344,12 +19886,6 @@ abstract class AppLocalizations {
   /// **'The action could not be completed. Try again.'**
   String get settingsActionError;
 
-  /// No description provided for @settingsMenuModules.
-  ///
-  /// In en, this message translates to:
-  /// **'Modules'**
-  String get settingsMenuModules;
-
   /// No description provided for @settingsMenuNotificationChannels.
   ///
   /// In en, this message translates to:
@@ -24361,36 +19897,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notification Log'**
   String get settingsMenuNotificationLog;
-
-  /// No description provided for @settingsModulesRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get settingsModulesRetry;
-
-  /// No description provided for @settingsModulesSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t save. Pull to retry.'**
-  String get settingsModulesSaveFailed;
-
-  /// No description provided for @settingsModulesSaveSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved'**
-  String get settingsModulesSaveSuccess;
-
-  /// No description provided for @settingsModulesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn modules on or off. Core modules are always on.'**
-  String get settingsModulesSubtitle;
-
-  /// No description provided for @settingsModulesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Modules'**
-  String get settingsModulesTitle;
 
   /// No description provided for @modulesYourAppsTitle.
   ///
@@ -24416,59 +19922,17 @@ abstract class AppLocalizations {
   /// **'{name} turned off'**
   String modulesTurnedOff(String name);
 
-  /// No description provided for @settingsPlaceholderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'App settings and account preferences will appear here after the settings phase.'**
-  String get settingsPlaceholderBody;
-
-  /// No description provided for @settingsPlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings Coming Next'**
-  String get settingsPlaceholderTitle;
-
-  /// No description provided for @settingsSectionAccessControl.
-  ///
-  /// In en, this message translates to:
-  /// **'Access Control'**
-  String get settingsSectionAccessControl;
-
   /// No description provided for @settingsSectionAccount.
   ///
   /// In en, this message translates to:
   /// **'Account'**
   String get settingsSectionAccount;
 
-  /// No description provided for @settingsSectionAppearance.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance'**
-  String get settingsSectionAppearance;
-
   /// No description provided for @settingsSectionCollection.
   ///
   /// In en, this message translates to:
   /// **'Collection'**
   String get settingsSectionCollection;
-
-  /// Settings screen data section header
-  ///
-  /// In en, this message translates to:
-  /// **'Data'**
-  String get settingsSectionData;
-
-  /// No description provided for @settingsSectionNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications'**
-  String get settingsSectionNotifications;
-
-  /// No description provided for @settingsSectionServer.
-  ///
-  /// In en, this message translates to:
-  /// **'Server'**
-  String get settingsSectionServer;
 
   /// No description provided for @settingsStorageUsed.
   ///
@@ -24482,12 +19946,6 @@ abstract class AppLocalizations {
   /// **'Storage: {used} MB / {limit} MB'**
   String settingsStorageUsage(String used, String limit);
 
-  /// No description provided for @settingsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Configure your account, collection, and app preferences.'**
-  String get settingsSubtitle;
-
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:
@@ -24499,36 +19957,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'German'**
   String get languageGerman;
-
-  /// No description provided for @settingUpHoomi.
-  ///
-  /// In en, this message translates to:
-  /// **'Setting up Hoomi...'**
-  String get settingUpHoomi;
-
-  /// No description provided for @setupCompleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The app foundation is set up. Inventory features will appear as they are added.'**
-  String get setupCompleteBody;
-
-  /// No description provided for @setupCompleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Hoomi is ready'**
-  String get setupCompleteTitle;
-
-  /// No description provided for @setupScreenError.
-  ///
-  /// In en, this message translates to:
-  /// **'Hoomi could not load the setup screen. Try again.'**
-  String get setupScreenError;
-
-  /// No description provided for @setupStatusAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Check Setup Status'**
-  String get setupStatusAction;
 
   /// No description provided for @shareCreate.
   ///
@@ -24542,23 +19970,11 @@ abstract class AppLocalizations {
   /// **'Expired'**
   String get shareExpired;
 
-  /// No description provided for @shareExpiresIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Expires in {days} days'**
-  String shareExpiresIn(int days);
-
   /// No description provided for @shareLinkCopied.
   ///
   /// In en, this message translates to:
   /// **'Link copied to clipboard.'**
   String get shareLinkCopied;
-
-  /// No description provided for @shareRevoke.
-  ///
-  /// In en, this message translates to:
-  /// **'Revoke'**
-  String get shareRevoke;
 
   /// No description provided for @sharesEmpty.
   ///
@@ -24595,12 +20011,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get shoppingActionDelete;
-
-  /// No description provided for @shoppingActionRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get shoppingActionRetry;
 
   /// No description provided for @shoppingActiveListsSummary.
   ///
@@ -24644,53 +20054,17 @@ abstract class AppLocalizations {
   /// **'Add Item'**
   String get shoppingAddItem;
 
-  /// Tooltip for the FAB that opens the add-item sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Add item'**
-  String get shoppingAddItemTooltip;
-
-  /// No description provided for @shoppingAddressLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Address'**
-  String get shoppingAddressLabel;
-
   /// No description provided for @shoppingAddStore.
   ///
   /// In en, this message translates to:
   /// **'Add store'**
   String get shoppingAddStore;
 
-  /// Edit mapping button
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get shoppingAisleCategoryMapEdit;
-
   /// Empty state for aisle category map editor
   ///
   /// In en, this message translates to:
   /// **'No categories to map. Add some first.'**
   String get shoppingAisleCategoryMapEmpty;
-
-  /// No aisle mapped
-  ///
-  /// In en, this message translates to:
-  /// **'(none)'**
-  String get shoppingAisleCategoryMapNone;
-
-  /// Save aisle mapping
-  ///
-  /// In en, this message translates to:
-  /// **'Save mapping'**
-  String get shoppingAisleCategoryMapSave;
-
-  /// Title for aisle category mapping editor
-  ///
-  /// In en, this message translates to:
-  /// **'Category ↔ Aisle mapping'**
-  String get shoppingAisleCategoryMapTitle;
 
   /// No description provided for @shoppingAisleDeleted.
   ///
@@ -24757,12 +20131,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Aisles'**
   String get shoppingAislesTitle;
-
-  /// No description provided for @shoppingAnalyticsAverageDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Every {days} days on average'**
-  String shoppingAnalyticsAverageDays(String days);
 
   /// No description provided for @shoppingAnalyticsDonutChartLabel.
   ///
@@ -25137,12 +20505,6 @@ abstract class AppLocalizations {
   /// **'Skip'**
   String get shoppingCaptureSkip;
 
-  /// No description provided for @shoppingCategoriesLoadFailure.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load categories. Try again.'**
-  String get shoppingCategoriesLoadFailure;
-
   /// No description provided for @shoppingCategoryFood.
   ///
   /// In en, this message translates to:
@@ -25160,18 +20522,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplies'**
   String get shoppingCategorySupplies;
-
-  /// No description provided for @shoppingChooseStoreSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a store to group items by aisle.'**
-  String get shoppingChooseStoreSubtitle;
-
-  /// No description provided for @shoppingChooseStoreTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a store'**
-  String get shoppingChooseStoreTitle;
 
   /// No description provided for @shoppingClearFilters.
   ///
@@ -25197,29 +20547,11 @@ abstract class AppLocalizations {
   /// **'Color'**
   String get shoppingColorLabel;
 
-  /// No description provided for @shoppingCompleteAnyway.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete anyway'**
-  String get shoppingCompleteAnyway;
-
   /// Popup menu action that completes the current shopping list
   ///
   /// In en, this message translates to:
   /// **'Complete list'**
   String get shoppingCompleteListAction;
-
-  /// No description provided for @shoppingCompleteListReady.
-  ///
-  /// In en, this message translates to:
-  /// **'All items are checked. This list is ready to complete.'**
-  String get shoppingCompleteListReady;
-
-  /// No description provided for @shoppingCompleteListUncheckedWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 item is still unchecked. Completing now will leave it unchecked.} other{{count} items are still unchecked. Completing now will leave them unchecked.}}'**
-  String shoppingCompleteListUncheckedWarning(int count);
 
   /// No description provided for @shoppingCompletionTitle.
   ///
@@ -25449,12 +20781,6 @@ abstract class AppLocalizations {
   /// **'Quantity'**
   String get shoppingFilterSortQty;
 
-  /// No description provided for @shoppingFilterStore.
-  ///
-  /// In en, this message translates to:
-  /// **'Store'**
-  String get shoppingFilterStore;
-
   /// No description provided for @shoppingGoBack.
   ///
   /// In en, this message translates to:
@@ -25574,18 +20900,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get shoppingItemCategoryLabel;
-
-  /// No description provided for @shoppingItemDeleteConfirmBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This removes the item from the list.'**
-  String get shoppingItemDeleteConfirmBody;
-
-  /// No description provided for @shoppingItemDeleteConfirmTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete \"{itemName}\"?'**
-  String shoppingItemDeleteConfirmTitle(String itemName);
 
   /// No description provided for @shoppingItemDeleted.
   ///
@@ -25892,18 +21206,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
   String shoppingListItemsCount(int count);
 
-  /// No description provided for @shoppingListItemsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'List Items'**
-  String get shoppingListItemsTitle;
-
-  /// No description provided for @shoppingListMarkedComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'List marked complete'**
-  String get shoppingListMarkedComplete;
-
   /// No description provided for @shoppingListNameHint.
   ///
   /// In en, this message translates to:
@@ -26018,12 +21320,6 @@ abstract class AppLocalizations {
   /// **'Loading list…'**
   String get shoppingLoadingList;
 
-  /// No description provided for @shoppingLoadingRecipes.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading recipes…'**
-  String get shoppingLoadingRecipes;
-
   /// No description provided for @shoppingLoadingStore.
   ///
   /// In en, this message translates to:
@@ -26084,18 +21380,6 @@ abstract class AppLocalizations {
   /// **'More actions'**
   String get shoppingMoreActions;
 
-  /// Tag for current list in move picker
-  ///
-  /// In en, this message translates to:
-  /// **'Current'**
-  String get shoppingMoveCurrentList;
-
-  /// No description provided for @shoppingMoveDown.
-  ///
-  /// In en, this message translates to:
-  /// **'Move down'**
-  String get shoppingMoveDown;
-
   /// No description provided for @shoppingMovedToList.
   ///
   /// In en, this message translates to:
@@ -26120,23 +21404,11 @@ abstract class AppLocalizations {
   /// **'Move to list'**
   String get shoppingMoveToList;
 
-  /// No description provided for @shoppingMoveUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Move up'**
-  String get shoppingMoveUp;
-
   /// Body for new-items sheet
   ///
   /// In en, this message translates to:
   /// **'These items weren\'t on the original template. Sync them back?'**
   String get shoppingNewItemsBody;
-
-  /// Snackbar showing count of new items
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No new items} =1{1 new item since template} other{{count} new items since template}}'**
-  String shoppingNewItemsSnackbar(int count);
 
   /// Sync selected items back to source template
   ///
@@ -26173,12 +21445,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No active lists'**
   String get shoppingNoActiveListsTitle;
-
-  /// No description provided for @shoppingNoAislesEditMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No aisles. Tap \"Add\" to create one.'**
-  String get shoppingNoAislesEditMessage;
 
   /// No description provided for @shoppingNoAislesMessage.
   ///
@@ -26276,12 +21542,6 @@ abstract class AppLocalizations {
   /// **'No supplies items found.'**
   String get shoppingNoSuppliesItemsFound;
 
-  /// No description provided for @shoppingNotesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes'**
-  String get shoppingNotesLabel;
-
   /// No description provided for @shoppingNotesOptionalLabel.
   ///
   /// In en, this message translates to:
@@ -26377,12 +21637,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replace photo'**
   String get shoppingReplacePhoto;
-
-  /// No description provided for @shoppingRequiredField.
-  ///
-  /// In en, this message translates to:
-  /// **'Required'**
-  String get shoppingRequiredField;
 
   /// No description provided for @shoppingResolveAddToFood.
   ///
@@ -26504,12 +21758,6 @@ abstract class AppLocalizations {
   /// **'Copy as JSON'**
   String get shoppingShareJson;
 
-  /// No description provided for @shoppingShareReady.
-  ///
-  /// In en, this message translates to:
-  /// **'{format} ready ({chars} chars)'**
-  String shoppingShareReady(String format, int chars);
-
   /// No description provided for @shoppingShareText.
   ///
   /// In en, this message translates to:
@@ -26522,12 +21770,6 @@ abstract class AppLocalizations {
   /// **'Shop at {storeName}'**
   String shoppingShopAtStore(String storeName);
 
-  /// SSE indicator status while stream is opening
-  ///
-  /// In en, this message translates to:
-  /// **'Connecting'**
-  String get shoppingSseConnecting;
-
   /// SSE indicator status when stream is connected
   ///
   /// In en, this message translates to:
@@ -26539,12 +21781,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} online'**
   String shoppingSseOnline(int count);
-
-  /// No description provided for @shoppingSseStatusConnecting.
-  ///
-  /// In en, this message translates to:
-  /// **'Live updates are connecting'**
-  String get shoppingSseStatusConnecting;
 
   /// No description provided for @shoppingSseStatusLive.
   ///
@@ -26575,12 +21811,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add'**
   String get shoppingStoreAddAisle;
-
-  /// No description provided for @shoppingStoreAddress.
-  ///
-  /// In en, this message translates to:
-  /// **'Address'**
-  String get shoppingStoreAddress;
 
   /// No description provided for @shoppingStoreAddressHint.
   ///
@@ -26671,12 +21901,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g. Carrefour'**
   String get shoppingStoreNameHint;
-
-  /// No description provided for @shoppingStoreNameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Store name'**
-  String get shoppingStoreNameLabel;
 
   /// No description provided for @shoppingStoreNew.
   ///
@@ -27122,12 +22346,6 @@ abstract class AppLocalizations {
   /// **'Unit'**
   String get shoppingUnitLabel;
 
-  /// No description provided for @shoppingUnitRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a unit.'**
-  String get shoppingUnitRequired;
-
   /// Body for unlinked-items sheet
   ///
   /// In en, this message translates to:
@@ -27157,12 +22375,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upload photo'**
   String get shoppingUploadPhoto;
-
-  /// No description provided for @shortcutsClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get shortcutsClose;
 
   /// No description provided for @shortcutsEscape.
   ///
@@ -27248,12 +22460,6 @@ abstract class AppLocalizations {
   /// **'Sign Out of Hoomi'**
   String get signOutOfHoomi;
 
-  /// No description provided for @signUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign Up'**
-  String get signUp;
-
   /// No description provided for @soldDateLabel.
   ///
   /// In en, this message translates to:
@@ -27302,24 +22508,6 @@ abstract class AppLocalizations {
   /// **'Active'**
   String get subscriptionActive;
 
-  /// No description provided for @subscriptionBillingEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No billing history.'**
-  String get subscriptionBillingEmpty;
-
-  /// No description provided for @subscriptionBillingSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Billing History'**
-  String get subscriptionBillingSection;
-
-  /// No description provided for @subscriptionBillingViewAll.
-  ///
-  /// In en, this message translates to:
-  /// **'View all'**
-  String get subscriptionBillingViewAll;
-
   /// No description provided for @subscriptionCancelBody.
   ///
   /// In en, this message translates to:
@@ -27337,12 +22525,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not cancel subscription. Try again.'**
   String get subscriptionCancelError;
-
-  /// No description provided for @subscriptionCancelledLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancelled'**
-  String get subscriptionCancelledLabel;
 
   /// No description provided for @subscriptionCancelSuccess.
   ///
@@ -27410,12 +22592,6 @@ abstract class AppLocalizations {
   /// **'Renews'**
   String get subscriptionRenewsLabel;
 
-  /// No description provided for @subscriptionRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get subscriptionRetry;
-
   /// Add subscription
   ///
   /// In en, this message translates to:
@@ -27433,12 +22609,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Track recurring payments, renewals, and monthly spending.'**
   String get subscriptionsDashboardSubtitle;
-
-  /// Track your recurring payments in one place.
-  ///
-  /// In en, this message translates to:
-  /// **'Track your recurring payments in one place.'**
-  String get subscriptionsEmptySubtitle;
 
   /// No subscriptions yet
   ///
@@ -27464,12 +22634,6 @@ abstract class AppLocalizations {
   /// **'Loading subscriptions...'**
   String get subscriptionsLoading;
 
-  /// No description provided for @subscriptionsModule.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscriptions'**
-  String get subscriptionsModule;
-
   /// Heading above monthly subscription totals grouped by currency.
   ///
   /// In en, this message translates to:
@@ -27494,18 +22658,6 @@ abstract class AppLocalizations {
   /// **'Subscription overview'**
   String get subscriptionsOverviewSemantics;
 
-  /// Title for a non-blocking partial data loading error.
-  ///
-  /// In en, this message translates to:
-  /// **'Some data could not be loaded'**
-  String get subscriptionsPartialErrorTitle;
-
-  /// Heading above the subscription dashboard action shortcuts.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick actions'**
-  String get subscriptionsQuickActions;
-
   /// Label and tooltip for refreshing subscription tracker data.
   ///
   /// In en, this message translates to:
@@ -27524,35 +22676,17 @@ abstract class AppLocalizations {
   /// **'Spending by category chart'**
   String get subscriptionsSpendChartSemantics;
 
-  /// active
-  ///
-  /// In en, this message translates to:
-  /// **'active'**
-  String get subscriptionStatusActive;
-
   /// cancelled
   ///
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get subscriptionStatusCancelled;
 
-  /// paused
-  ///
-  /// In en, this message translates to:
-  /// **'paused'**
-  String get subscriptionStatusPaused;
-
   /// Subscriptions
   ///
   /// In en, this message translates to:
   /// **'Subscriptions'**
   String get subscriptionsTitle;
-
-  /// Upcoming Renewals
-  ///
-  /// In en, this message translates to:
-  /// **'Upcoming Renewals'**
-  String get subscriptionsUpcomingRenewals;
 
   /// Screen-reader label for the upcoming renewals section.
   ///
@@ -27584,29 +22718,11 @@ abstract class AppLocalizations {
   /// **'Upgrade Plan'**
   String get subscriptionUpgradeCta;
 
-  /// No description provided for @subscriptionUsageItems.
-  ///
-  /// In en, this message translates to:
-  /// **'Items'**
-  String get subscriptionUsageItems;
-
-  /// No description provided for @subscriptionUsageMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Members'**
-  String get subscriptionUsageMembers;
-
   /// No description provided for @subscriptionUsageSection.
   ///
   /// In en, this message translates to:
   /// **'Usage'**
   String get subscriptionUsageSection;
-
-  /// No description provided for @subscriptionUsageStorage.
-  ///
-  /// In en, this message translates to:
-  /// **'Storage'**
-  String get subscriptionUsageStorage;
 
   /// No description provided for @subscriptionUsageUnlimited.
   ///
@@ -27619,12 +22735,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{used} / {max}'**
   String subscriptionUsageValue(Object used, Object max);
-
-  /// No description provided for @subTrackerActionsHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'Actions'**
-  String get subTrackerActionsHeader;
 
   /// No description provided for @subTrackerActiveCount.
   ///
@@ -27650,12 +22760,6 @@ abstract class AppLocalizations {
   /// **'Add Document'**
   String get subTrackerAddDocument;
 
-  /// No description provided for @subTrackerAdditionalInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'Additional Information'**
-  String get subTrackerAdditionalInfo;
-
   /// No description provided for @subTrackerAddSubscription.
   ///
   /// In en, this message translates to:
@@ -27674,12 +22778,6 @@ abstract class AppLocalizations {
   /// **'Amount'**
   String get subTrackerAmount;
 
-  /// No description provided for @subTrackerAnnualProjection.
-  ///
-  /// In en, this message translates to:
-  /// **'Annual projection:'**
-  String get subTrackerAnnualProjection;
-
   /// No description provided for @subTrackerAutoRenew.
   ///
   /// In en, this message translates to:
@@ -27691,12 +22789,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Billing Cycle'**
   String get subTrackerBillingCycle;
-
-  /// No description provided for @subTrackerBillingDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Billing Details'**
-  String get subTrackerBillingDetails;
 
   /// No description provided for @subTrackerBudgetAdd.
   ///
@@ -27734,53 +22826,11 @@ abstract class AppLocalizations {
   /// **'No budgets yet'**
   String get subTrackerBudgetsEmpty;
 
-  /// No description provided for @subTrackerBudgetSet.
-  ///
-  /// In en, this message translates to:
-  /// **'Set Budget'**
-  String get subTrackerBudgetSet;
-
-  /// No description provided for @subTrackerBudgetSpent.
-  ///
-  /// In en, this message translates to:
-  /// **'Spent'**
-  String get subTrackerBudgetSpent;
-
   /// No description provided for @subTrackerBudgetsTitle.
   ///
   /// In en, this message translates to:
   /// **'Budgets'**
   String get subTrackerBudgetsTitle;
-
-  /// No description provided for @subTrackerBulkReminderApply.
-  ///
-  /// In en, this message translates to:
-  /// **'Stamp reminder'**
-  String get subTrackerBulkReminderApply;
-
-  /// No description provided for @subTrackerBulkReminderNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Note (optional)'**
-  String get subTrackerBulkReminderNote;
-
-  /// No description provided for @subTrackerBulkReminderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bulk Reminder'**
-  String get subTrackerBulkReminderTitle;
-
-  /// No description provided for @subTrackerByCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'By Currency'**
-  String get subTrackerByCurrency;
-
-  /// No description provided for @subTrackerCalendarEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No renewals this month'**
-  String get subTrackerCalendarEmpty;
 
   /// No description provided for @subTrackerCalendarItems.
   ///
@@ -27805,12 +22855,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Renewal Calendar'**
   String get subTrackerCalendarTitle;
-
-  /// No description provided for @subTrackerCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel Subscription'**
-  String get subTrackerCancel;
 
   /// No description provided for @subTrackerCancelBy.
   ///
@@ -27896,12 +22940,6 @@ abstract class AppLocalizations {
   /// **'Utilities'**
   String get subTrackerCategoryUtilities;
 
-  /// No description provided for @subTrackerClearCustomDaysNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Switching off custom cycle — change billing cycle too'**
-  String get subTrackerClearCustomDaysNote;
-
   /// No description provided for @subTrackerClearFilters.
   ///
   /// In en, this message translates to:
@@ -27944,12 +22982,6 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get subTrackerColumnStatus;
 
-  /// No description provided for @subTrackerConfirmCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to cancel this subscription?'**
-  String get subTrackerConfirmCancel;
-
   /// No description provided for @subTrackerConfirmDelete.
   ///
   /// In en, this message translates to:
@@ -27974,18 +23006,6 @@ abstract class AppLocalizations {
   /// **'Contract Duration'**
   String get subTrackerContractDuration;
 
-  /// No description provided for @subTrackerContractDurationOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Contract duration (optional)'**
-  String get subTrackerContractDurationOptional;
-
-  /// No description provided for @subTrackerContractsEndingHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'Contracts Ending'**
-  String get subTrackerContractsEndingHeader;
-
   /// No description provided for @subTrackerCreateTitle.
   ///
   /// In en, this message translates to:
@@ -27997,66 +23017,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency'**
   String get subTrackerCurrency;
-
-  /// No description provided for @subTrackerCurrencyAED.
-  ///
-  /// In en, this message translates to:
-  /// **'AED — UAE Dirham'**
-  String get subTrackerCurrencyAED;
-
-  /// No description provided for @subTrackerCurrencyCNY.
-  ///
-  /// In en, this message translates to:
-  /// **'CNY — Chinese Yuan'**
-  String get subTrackerCurrencyCNY;
-
-  /// No description provided for @subTrackerCurrencyEGP.
-  ///
-  /// In en, this message translates to:
-  /// **'EGP — Egyptian Pound'**
-  String get subTrackerCurrencyEGP;
-
-  /// No description provided for @subTrackerCurrencyEUR.
-  ///
-  /// In en, this message translates to:
-  /// **'EUR — Euro'**
-  String get subTrackerCurrencyEUR;
-
-  /// No description provided for @subTrackerCurrencyGBP.
-  ///
-  /// In en, this message translates to:
-  /// **'GBP — British Pound'**
-  String get subTrackerCurrencyGBP;
-
-  /// No description provided for @subTrackerCurrencyINR.
-  ///
-  /// In en, this message translates to:
-  /// **'INR — Indian Rupee'**
-  String get subTrackerCurrencyINR;
-
-  /// No description provided for @subTrackerCurrencyJPY.
-  ///
-  /// In en, this message translates to:
-  /// **'JPY — Japanese Yen'**
-  String get subTrackerCurrencyJPY;
-
-  /// No description provided for @subTrackerCurrencySAR.
-  ///
-  /// In en, this message translates to:
-  /// **'SAR — Saudi Riyal'**
-  String get subTrackerCurrencySAR;
-
-  /// No description provided for @subTrackerCurrencyTRY.
-  ///
-  /// In en, this message translates to:
-  /// **'TRY — Turkish Lira'**
-  String get subTrackerCurrencyTRY;
-
-  /// No description provided for @subTrackerCurrencyUSD.
-  ///
-  /// In en, this message translates to:
-  /// **'USD — US Dollar'**
-  String get subTrackerCurrencyUSD;
 
   /// No description provided for @subTrackerCycleCustom.
   ///
@@ -28088,12 +23048,6 @@ abstract class AppLocalizations {
   /// **'Yearly'**
   String get subTrackerCycleYearly;
 
-  /// No description provided for @subTrackerDashboardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscriptions'**
-  String get subTrackerDashboardTitle;
-
   /// No description provided for @subTrackerDelete.
   ///
   /// In en, this message translates to:
@@ -28111,18 +23065,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscription deleted'**
   String get subTrackerDeletedSuccess;
-
-  /// No description provided for @subTrackerDeleteTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get subTrackerDeleteTooltip;
-
-  /// No description provided for @subTrackerDetailTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscription Details'**
-  String get subTrackerDetailTitle;
 
   /// No description provided for @subTrackerDismiss.
   ///
@@ -28160,29 +23102,11 @@ abstract class AppLocalizations {
   /// **'URL'**
   String get subTrackerDocumentUrl;
 
-  /// No description provided for @subTrackerDue.
-  ///
-  /// In en, this message translates to:
-  /// **'Due'**
-  String get subTrackerDue;
-
-  /// No description provided for @subTrackerDue30d.
-  ///
-  /// In en, this message translates to:
-  /// **'Next 30 days'**
-  String get subTrackerDue30d;
-
   /// No description provided for @subTrackerDue7d.
   ///
   /// In en, this message translates to:
   /// **'Next 7 days'**
   String get subTrackerDue7d;
-
-  /// No description provided for @subTrackerDueNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Any time'**
-  String get subTrackerDueNone;
 
   /// No description provided for @subTrackerEditTitle.
   ///
@@ -28195,18 +23119,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit'**
   String get subTrackerEditTooltip;
-
-  /// No description provided for @subTrackerEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Track your recurring payments in one place.'**
-  String get subTrackerEmptyBody;
-
-  /// No description provided for @subTrackerEmptyBodyFiltered.
-  ///
-  /// In en, this message translates to:
-  /// **'Try adjusting your filters.'**
-  String get subTrackerEmptyBodyFiltered;
 
   /// No description provided for @subTrackerEmptyBodyList.
   ///
@@ -28226,12 +23138,6 @@ abstract class AppLocalizations {
   /// **'No expense data yet'**
   String get subTrackerEmptyExpensesTitle;
 
-  /// No description provided for @subTrackerErrorDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load subscriptions. Pull to refresh.'**
-  String get subTrackerErrorDashboard;
-
   /// No description provided for @subTrackerErrorDetail.
   ///
   /// In en, this message translates to:
@@ -28243,12 +23149,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load expenses. Try again.'**
   String get subTrackerErrorExpenses;
-
-  /// No description provided for @subTrackerErrorInvalidNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid number'**
-  String get subTrackerErrorInvalidNumber;
 
   /// No description provided for @subTrackerErrorList.
   ///
@@ -28280,59 +23180,11 @@ abstract class AppLocalizations {
   /// **'Export CSV'**
   String get subTrackerExportCsv;
 
-  /// No description provided for @subTrackerExportFormat.
-  ///
-  /// In en, this message translates to:
-  /// **'Format'**
-  String get subTrackerExportFormat;
-
   /// No description provided for @subTrackerExportJson.
   ///
   /// In en, this message translates to:
   /// **'Export JSON'**
   String get subTrackerExportJson;
-
-  /// No description provided for @subTrackerExportPdf.
-  ///
-  /// In en, this message translates to:
-  /// **'Export PDF'**
-  String get subTrackerExportPdf;
-
-  /// No description provided for @subTrackerExportScope.
-  ///
-  /// In en, this message translates to:
-  /// **'Scope'**
-  String get subTrackerExportScope;
-
-  /// No description provided for @subTrackerExportScopeAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All (unbounded)'**
-  String get subTrackerExportScopeAll;
-
-  /// No description provided for @subTrackerExportScopeCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'Current view'**
-  String get subTrackerExportScopeCurrent;
-
-  /// No description provided for @subTrackerExportScopeSelected.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected'**
-  String get subTrackerExportScopeSelected;
-
-  /// No description provided for @subTrackerExportShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Share file'**
-  String get subTrackerExportShare;
-
-  /// No description provided for @subTrackerExportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Export'**
-  String get subTrackerExportTitle;
 
   /// No description provided for @subTrackerExportTooltip.
   ///
@@ -28382,35 +23234,11 @@ abstract class AppLocalizations {
   /// **'Filter subscriptions'**
   String get subTrackerFilterTooltip;
 
-  /// No description provided for @subTrackerGeneralInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'General Information'**
-  String get subTrackerGeneralInfo;
-
-  /// No description provided for @subTrackerImportCommit.
-  ///
-  /// In en, this message translates to:
-  /// **'Commit import'**
-  String get subTrackerImportCommit;
-
-  /// No description provided for @subTrackerImportFieldRow.
-  ///
-  /// In en, this message translates to:
-  /// **'Field'**
-  String get subTrackerImportFieldRow;
-
   /// No description provided for @subTrackerImportFileTooLarge.
   ///
   /// In en, this message translates to:
   /// **'File exceeds 5 MB'**
   String get subTrackerImportFileTooLarge;
-
-  /// No description provided for @subTrackerImportHeaderRow.
-  ///
-  /// In en, this message translates to:
-  /// **'CSV column'**
-  String get subTrackerImportHeaderRow;
 
   /// No description provided for @subTrackerImportPickFile.
   ///
@@ -28436,35 +23264,11 @@ abstract class AppLocalizations {
   /// **'Import CSV'**
   String get subTrackerImportTitle;
 
-  /// No description provided for @subTrackerInsightsHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'Insights'**
-  String get subTrackerInsightsHeader;
-
   /// No description provided for @subTrackerInsightsLabel.
   ///
   /// In en, this message translates to:
   /// **'Insights'**
   String get subTrackerInsightsLabel;
-
-  /// No description provided for @subTrackerLastMonthsChart.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 12 months'**
-  String get subTrackerLastMonthsChart;
-
-  /// No description provided for @subTrackerLastMonthTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Last Month'**
-  String get subTrackerLastMonthTotal;
-
-  /// No description provided for @subTrackerListTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'All subscriptions'**
-  String get subTrackerListTooltip;
 
   /// No description provided for @subTrackerLoadingDetail.
   ///
@@ -28495,12 +23299,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscription Tracker'**
   String get subTrackerModule;
-
-  /// No description provided for @subTrackerMonthlyExpensesHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly Expenses'**
-  String get subTrackerMonthlyExpensesHeader;
 
   /// No description provided for @subTrackerMonthlyHistory.
   ///
@@ -28538,12 +23336,6 @@ abstract class AppLocalizations {
   /// **'Next Billing Date'**
   String get subTrackerNextBilling;
 
-  /// No description provided for @subTrackerNextPaymentLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Next:'**
-  String get subTrackerNextPaymentLabel;
-
   /// No description provided for @subTrackerNoMatchesBody.
   ///
   /// In en, this message translates to:
@@ -28556,12 +23348,6 @@ abstract class AppLocalizations {
   /// **'No subscriptions found'**
   String get subTrackerNoMatchesTitle;
 
-  /// No description provided for @subTrackerNoResults.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching subscriptions'**
-  String get subTrackerNoResults;
-
   /// No description provided for @subTrackerNoSubscriptions.
   ///
   /// In en, this message translates to:
@@ -28573,24 +23359,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes'**
   String get subTrackerNotes;
-
-  /// No description provided for @subTrackerNotesOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes (optional)'**
-  String get subTrackerNotesOptional;
-
-  /// No description provided for @subTrackerNoUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'No upcoming renewals'**
-  String get subTrackerNoUpcoming;
-
-  /// No description provided for @subTrackerOpenTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get subTrackerOpenTooltip;
 
   /// No description provided for @subTrackerPause.
   ///
@@ -28621,12 +23389,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscription paused'**
   String get subTrackerPauseSuccess;
-
-  /// No description provided for @subTrackerPauseUntil.
-  ///
-  /// In en, this message translates to:
-  /// **'Pause Until'**
-  String get subTrackerPauseUntil;
 
   /// No description provided for @subTrackerPauseUntilToggle.
   ///
@@ -28670,12 +23432,6 @@ abstract class AppLocalizations {
   /// **'/mo'**
   String get subTrackerPerMonth;
 
-  /// No description provided for @subTrackerPerMonthFull.
-  ///
-  /// In en, this message translates to:
-  /// **'/ month'**
-  String get subTrackerPerMonthFull;
-
   /// No description provided for @subTrackerPriceHistoryCurrency.
   ///
   /// In en, this message translates to:
@@ -28700,18 +23456,6 @@ abstract class AppLocalizations {
   /// **'e.g. Netflix Inc.'**
   String get subTrackerProviderHint;
 
-  /// No description provided for @subTrackerProviderOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Provider (optional)'**
-  String get subTrackerProviderOptional;
-
-  /// No description provided for @subTrackerReactivate.
-  ///
-  /// In en, this message translates to:
-  /// **'Reactivate'**
-  String get subTrackerReactivate;
-
   /// No description provided for @subTrackerReactivateButton.
   ///
   /// In en, this message translates to:
@@ -28729,18 +23473,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} / month'**
   String subTrackerRenewalAmount(String amount);
-
-  /// No description provided for @subTrackerRenewalInDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Renewal in {days} days'**
-  String subTrackerRenewalInDays(int days);
-
-  /// No description provided for @subTrackerResume.
-  ///
-  /// In en, this message translates to:
-  /// **'Resume'**
-  String get subTrackerResume;
 
   /// No description provided for @subTrackerResumeButton.
   ///
@@ -28771,24 +23503,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscription updated'**
   String get subTrackerSavedEdit;
-
-  /// No description provided for @subTrackerSavedViewsApply.
-  ///
-  /// In en, this message translates to:
-  /// **'Apply'**
-  String get subTrackerSavedViewsApply;
-
-  /// No description provided for @subTrackerSavedViewsSaveAs.
-  ///
-  /// In en, this message translates to:
-  /// **'Save current as…'**
-  String get subTrackerSavedViewsSaveAs;
-
-  /// No description provided for @subTrackerSavedViewsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved Views'**
-  String get subTrackerSavedViewsTitle;
 
   /// No description provided for @subTrackerSaveError.
   ///
@@ -28832,18 +23546,6 @@ abstract class AppLocalizations {
   /// **'Next billing'**
   String get subTrackerSortNextBilling;
 
-  /// No description provided for @subTrackerSpendByCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'Spend by Category'**
-  String get subTrackerSpendByCategory;
-
-  /// No description provided for @subTrackerStartedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Started Date'**
-  String get subTrackerStartedAt;
-
   /// No description provided for @subTrackerStatusActive.
   ///
   /// In en, this message translates to:
@@ -28868,24 +23570,6 @@ abstract class AppLocalizations {
   /// **'Subscriptions'**
   String get subTrackerSubscriptionsHeader;
 
-  /// No description provided for @subTrackerTagAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add tag'**
-  String get subTrackerTagAdd;
-
-  /// No description provided for @subTrackerTags.
-  ///
-  /// In en, this message translates to:
-  /// **'Tags'**
-  String get subTrackerTags;
-
-  /// No description provided for @subTrackerUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'Upcoming Renewals'**
-  String get subTrackerUpcoming;
-
   /// No description provided for @subTrackerUrl.
   ///
   /// In en, this message translates to:
@@ -28897,42 +23581,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'URL must start with http:// or https://'**
   String get subTrackerUrlInvalid;
-
-  /// No description provided for @subTrackerViewAll.
-  ///
-  /// In en, this message translates to:
-  /// **'View All'**
-  String get subTrackerViewAll;
-
-  /// No description provided for @subTrackerViewMode.
-  ///
-  /// In en, this message translates to:
-  /// **'View Mode'**
-  String get subTrackerViewMode;
-
-  /// No description provided for @subTrackerVisibilityHidden.
-  ///
-  /// In en, this message translates to:
-  /// **'Hidden'**
-  String get subTrackerVisibilityHidden;
-
-  /// No description provided for @subTrackerVisibilityHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Home'**
-  String get subTrackerVisibilityHome;
-
-  /// No description provided for @subTrackerVisibilityShared.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared'**
-  String get subTrackerVisibilityShared;
-
-  /// No description provided for @subTrackerWidgetTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscriptions'**
-  String get subTrackerWidgetTitle;
 
   /// No description provided for @subTrackerYearlyTotal.
   ///
@@ -28946,29 +23594,11 @@ abstract class AppLocalizations {
   /// **'Add Supplies Item'**
   String get suppliesAddItem;
 
-  /// No description provided for @suppliesCategoriesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Supplies Categories'**
-  String get suppliesCategoriesTitle;
-
-  /// No description provided for @suppliesItemsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Supplies Items'**
-  String get suppliesItemsTitle;
-
   /// No description provided for @suppliesModule.
   ///
   /// In en, this message translates to:
   /// **'Supplies'**
   String get suppliesModule;
-
-  /// No description provided for @suppliesModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage non-food consumables and household supplies'**
-  String get suppliesModuleDescription;
 
   /// No description provided for @suppliesRestockAction.
   ///
@@ -29071,12 +23701,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every day'**
   String get templatesCardScheduleDaily;
-
-  /// No description provided for @templatesCardScheduleEveryN.
-  ///
-  /// In en, this message translates to:
-  /// **'Every {n} days'**
-  String templatesCardScheduleEveryN(int n);
 
   /// No description provided for @templatesCardScheduleMonthly.
   ///
@@ -29324,12 +23948,6 @@ abstract class AppLocalizations {
   /// **'Import'**
   String get templatesImportAction;
 
-  /// No description provided for @templatesImportFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Import failed. Check the JSON format.'**
-  String get templatesImportFailed;
-
   /// No description provided for @templatesImportInvalidJson.
   ///
   /// In en, this message translates to:
@@ -29431,12 +24049,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type'**
   String get templatesSortTransactionType;
-
-  /// No description provided for @templatesStatAutoExecute.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto-execute'**
-  String get templatesStatAutoExecute;
 
   /// No description provided for @templatesStatNormal.
   ///
@@ -29552,18 +24164,6 @@ abstract class AppLocalizations {
   /// **'Schedule type'**
   String get templatesFieldScheduleType;
 
-  /// No description provided for @templatesFieldInterval.
-  ///
-  /// In en, this message translates to:
-  /// **'Interval'**
-  String get templatesFieldInterval;
-
-  /// No description provided for @templatesFieldEveryNHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeat every N days'**
-  String get templatesFieldEveryNHelper;
-
   /// No description provided for @templatesFieldDaysOfWeek.
   ///
   /// In en, this message translates to:
@@ -29576,47 +24176,11 @@ abstract class AppLocalizations {
   /// **'Day of month'**
   String get templatesFieldDayOfMonth;
 
-  /// No description provided for @templatesFieldMonthAnchor.
-  ///
-  /// In en, this message translates to:
-  /// **'Month anchor'**
-  String get templatesFieldMonthAnchor;
-
-  /// No description provided for @templatesFieldDayAnchor.
-  ///
-  /// In en, this message translates to:
-  /// **'Day anchor'**
-  String get templatesFieldDayAnchor;
-
   /// No description provided for @templatesFieldTimezone.
   ///
   /// In en, this message translates to:
   /// **'Timezone'**
   String get templatesFieldTimezone;
-
-  /// No description provided for @templatesFieldStartDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Start date (epoch ms)'**
-  String get templatesFieldStartDate;
-
-  /// No description provided for @templatesFieldEndDate.
-  ///
-  /// In en, this message translates to:
-  /// **'End date (epoch ms)'**
-  String get templatesFieldEndDate;
-
-  /// No description provided for @templatesFieldOccurrenceCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Occurrence count'**
-  String get templatesFieldOccurrenceCount;
-
-  /// No description provided for @templatesFieldNextTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Next run (epoch ms)'**
-  String get templatesFieldNextTime;
 
   /// No description provided for @templatesFieldNextTimeRequired.
   ///
@@ -29684,12 +24248,6 @@ abstract class AppLocalizations {
   /// **'Every {n} days'**
   String templatesFieldTypeEveryN(int n);
 
-  /// No description provided for @templatesErrorAmountMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount is required'**
-  String get templatesErrorAmountMissing;
-
   /// No description provided for @templatesErrorAmountNumeric.
   ///
   /// In en, this message translates to:
@@ -29726,48 +24284,6 @@ abstract class AppLocalizations {
   /// **'Schedule preview'**
   String get templatesFormPreview;
 
-  /// No description provided for @templatesWeekdayMon.
-  ///
-  /// In en, this message translates to:
-  /// **'Mon'**
-  String get templatesWeekdayMon;
-
-  /// No description provided for @templatesWeekdayTue.
-  ///
-  /// In en, this message translates to:
-  /// **'Tue'**
-  String get templatesWeekdayTue;
-
-  /// No description provided for @templatesWeekdayWed.
-  ///
-  /// In en, this message translates to:
-  /// **'Wed'**
-  String get templatesWeekdayWed;
-
-  /// No description provided for @templatesWeekdayThu.
-  ///
-  /// In en, this message translates to:
-  /// **'Thu'**
-  String get templatesWeekdayThu;
-
-  /// No description provided for @templatesWeekdayFri.
-  ///
-  /// In en, this message translates to:
-  /// **'Fri'**
-  String get templatesWeekdayFri;
-
-  /// No description provided for @templatesWeekdaySat.
-  ///
-  /// In en, this message translates to:
-  /// **'Sat'**
-  String get templatesWeekdaySat;
-
-  /// No description provided for @templatesWeekdaySun.
-  ///
-  /// In en, this message translates to:
-  /// **'Sun'**
-  String get templatesWeekdaySun;
-
   /// No description provided for @templatesTagsUngrouped.
   ///
   /// In en, this message translates to:
@@ -29779,12 +24295,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} selected'**
   String templatesTagsSelectedCount(int n);
-
-  /// No description provided for @termsOfServiceLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms of Service'**
-  String get termsOfServiceLabel;
 
   /// No description provided for @themeDark.
   ///
@@ -29816,185 +24326,17 @@ abstract class AppLocalizations {
   /// **'3D Printing'**
   String get threeDPrintingModule;
 
-  /// No description provided for @toastModuleDisabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Module disabled in Settings → Modules'**
-  String get toastModuleDisabled;
-
-  /// No description provided for @toolsBackupExport.
-  ///
-  /// In en, this message translates to:
-  /// **'Export Backup'**
-  String get toolsBackupExport;
-
-  /// No description provided for @toolsBackupExportError.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup export failed. Try again.'**
-  String get toolsBackupExportError;
-
-  /// No description provided for @toolsBackupExportFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup export failed.'**
-  String get toolsBackupExportFailed;
-
-  /// No description provided for @toolsBackupExporting.
-  ///
-  /// In en, this message translates to:
-  /// **'Exporting backup…'**
-  String get toolsBackupExporting;
-
-  /// No description provided for @toolsBackupExportSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup exported.'**
-  String get toolsBackupExportSuccess;
-
-  /// No description provided for @toolsBackupImport.
-  ///
-  /// In en, this message translates to:
-  /// **'Import Backup'**
-  String get toolsBackupImport;
-
-  /// No description provided for @toolsBackupImportCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Import'**
-  String get toolsBackupImportCta;
-
-  /// No description provided for @toolsBackupImportError.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup import failed. Try again.'**
-  String get toolsBackupImportError;
-
-  /// No description provided for @toolsBackupImporting.
-  ///
-  /// In en, this message translates to:
-  /// **'Importing backup…'**
-  String get toolsBackupImporting;
-
-  /// No description provided for @toolsBackupImportStrategy.
-  ///
-  /// In en, this message translates to:
-  /// **'Import strategy'**
-  String get toolsBackupImportStrategy;
-
-  /// No description provided for @toolsBackupImportSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup imported.'**
-  String get toolsBackupImportSuccess;
-
-  /// No description provided for @toolsBackupSelectAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Select All'**
-  String get toolsBackupSelectAll;
-
-  /// No description provided for @toolsBackupSelectModules.
-  ///
-  /// In en, this message translates to:
-  /// **'Select modules to export'**
-  String get toolsBackupSelectModules;
-
-  /// No description provided for @toolsBackupStrategyMerge.
-  ///
-  /// In en, this message translates to:
-  /// **'Merge (add new, keep existing)'**
-  String get toolsBackupStrategyMerge;
-
-  /// No description provided for @toolsBackupStrategyReplace.
-  ///
-  /// In en, this message translates to:
-  /// **'Replace (overwrite existing)'**
-  String get toolsBackupStrategyReplace;
-
-  /// No description provided for @toolsBackupStrategySkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip duplicates'**
-  String get toolsBackupStrategySkip;
-
-  /// No description provided for @toolsContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get toolsContinue;
-
   /// Snackbar shown after a CSV file is imported successfully from Tools.
   ///
   /// In en, this message translates to:
   /// **'CSV file imported.'**
   String get toolsCsvImportSuccess;
 
-  /// No description provided for @toolsDeselectAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Deselect All'**
-  String get toolsDeselectAll;
-
-  /// No description provided for @toolsExport.
-  ///
-  /// In en, this message translates to:
-  /// **'Export'**
-  String get toolsExport;
-
-  /// No description provided for @toolsImportFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Import failed.'**
-  String get toolsImportFailed;
-
-  /// No description provided for @toolsImportStrategy.
-  ///
-  /// In en, this message translates to:
-  /// **'Import Strategy'**
-  String get toolsImportStrategy;
-
-  /// No description provided for @toolsImportStrategyMerge.
-  ///
-  /// In en, this message translates to:
-  /// **'Merge — add new, keep existing'**
-  String get toolsImportStrategyMerge;
-
-  /// No description provided for @toolsImportStrategyReplace.
-  ///
-  /// In en, this message translates to:
-  /// **'Replace — overwrite all data'**
-  String get toolsImportStrategyReplace;
-
-  /// No description provided for @toolsImportStrategySkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip duplicates — only add new'**
-  String get toolsImportStrategySkip;
-
-  /// No description provided for @toolsOperationDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done.'**
-  String get toolsOperationDone;
-
   /// No description provided for @toolsOperationFailed.
   ///
   /// In en, this message translates to:
   /// **'Operation failed.'**
   String get toolsOperationFailed;
-
-  /// No description provided for @toolsSectionBackup.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup'**
-  String get toolsSectionBackup;
-
-  /// No description provided for @toolsSectionCsv.
-  ///
-  /// In en, this message translates to:
-  /// **'CSV Import / Export'**
-  String get toolsSectionCsv;
 
   /// No description provided for @toolsSectionDangerZone.
   ///
@@ -30008,29 +24350,11 @@ abstract class AppLocalizations {
   /// **'Utilities'**
   String get toolsSectionUtilities;
 
-  /// No description provided for @toolsSelectAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Select All'**
-  String get toolsSelectAll;
-
-  /// No description provided for @toolsSelectModules.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Modules'**
-  String get toolsSelectModules;
-
   /// Settings screen tools tile label
   ///
   /// In en, this message translates to:
   /// **'Tools'**
   String get toolsTile;
-
-  /// No description provided for @toolsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Tools'**
-  String get toolsTitle;
 
   /// No description provided for @toolsUtilityCreateThumbnails.
   ///
@@ -30044,29 +24368,11 @@ abstract class AppLocalizations {
   /// **'Ensure Asset IDs'**
   String get toolsUtilityEnsureAssetIds;
 
-  /// No description provided for @toolsUtilityError.
-  ///
-  /// In en, this message translates to:
-  /// **'Utility failed. Try again.'**
-  String get toolsUtilityError;
-
-  /// No description provided for @toolsUtilityRunning.
-  ///
-  /// In en, this message translates to:
-  /// **'Running…'**
-  String get toolsUtilityRunning;
-
   /// No description provided for @toolsUtilitySetPrimaryPhotos.
   ///
   /// In en, this message translates to:
   /// **'Set Primary Photos'**
   String get toolsUtilitySetPrimaryPhotos;
-
-  /// No description provided for @toolsUtilitySuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Utility completed.'**
-  String get toolsUtilitySuccess;
 
   /// No description provided for @toolsUtilityZeroDatetimes.
   ///
@@ -30092,30 +24398,6 @@ abstract class AppLocalizations {
   /// **'Type DELETE to confirm'**
   String get toolsWipeConfirmLabel;
 
-  /// No description provided for @toolsWipeError.
-  ///
-  /// In en, this message translates to:
-  /// **'Wipe failed. Try again.'**
-  String get toolsWipeError;
-
-  /// No description provided for @toolsWipeFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Wipe failed.'**
-  String get toolsWipeFailed;
-
-  /// No description provided for @toolsWipeInventory.
-  ///
-  /// In en, this message translates to:
-  /// **'Inventory wiped.'**
-  String get toolsWipeInventory;
-
-  /// No description provided for @toolsWipeSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Inventory wiped.'**
-  String get toolsWipeSuccess;
-
   /// No description provided for @toolsWipeTitle.
   ///
   /// In en, this message translates to:
@@ -30139,12 +24421,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0 {No items} =1 {1 item} other {{count} items}}'**
   String totalItems(int count);
-
-  /// No description provided for @totalValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Total value: {value}'**
-  String totalValue(String value);
 
   /// No description provided for @trashDeleteForever.
   ///
@@ -30266,12 +24542,6 @@ abstract class AppLocalizations {
   /// **'Trash'**
   String get trashTitle;
 
-  /// No description provided for @trashViewBin.
-  ///
-  /// In en, this message translates to:
-  /// **'View Trash'**
-  String get trashViewBin;
-
   /// No description provided for @tryLoadingAgain.
   ///
   /// In en, this message translates to:
@@ -30337,18 +24607,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upgrade to unlock'**
   String get upgradeToUnlock;
-
-  /// No description provided for @useAuthenticatorCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Use Authenticator Code'**
-  String get useAuthenticatorCode;
-
-  /// No description provided for @useRecoveryCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Use Recovery Code'**
-  String get useRecoveryCode;
 
   /// Label for the Utilities module in the app drawer / module list
   ///
@@ -30722,12 +24980,6 @@ abstract class AppLocalizations {
   /// **'Pick a Color'**
   String get utilitiesColorPickerTitle;
 
-  /// Numeric delta vs prior period rendered with explicit sign (caller formats).
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}'**
-  String utilitiesComparisonDelta(Object percent);
-
   /// Badge shown on the currently-active contract in the list
   ///
   /// In en, this message translates to:
@@ -30743,30 +24995,6 @@ abstract class AppLocalizations {
     String billingModel,
     String cycle,
   );
-
-  /// Label for the allowance amount field
-  ///
-  /// In en, this message translates to:
-  /// **'Allowance'**
-  String get utilitiesContractAllowanceAmount;
-
-  /// Validator error for allowance amount
-  ///
-  /// In en, this message translates to:
-  /// **'Enter an allowance amount'**
-  String get utilitiesContractAllowanceAmountRequired;
-
-  /// Hint for the allowance field
-  ///
-  /// In en, this message translates to:
-  /// **'Units included in the contract (e.g. kWh, m³)'**
-  String get utilitiesContractAllowanceHint;
-
-  /// Label for the allowance unit dropdown
-  ///
-  /// In en, this message translates to:
-  /// **'Unit'**
-  String get utilitiesContractAllowanceUnit;
 
   /// Helper text under the allowance warning slider
   ///
@@ -30816,24 +25044,6 @@ abstract class AppLocalizations {
   /// **'Annual'**
   String get utilitiesContractBillingAnnual;
 
-  /// Billing cycle option: custom
-  ///
-  /// In en, this message translates to:
-  /// **'Custom'**
-  String get utilitiesContractBillingCustom;
-
-  /// Label for the billing cycle selector
-  ///
-  /// In en, this message translates to:
-  /// **'Billing cycle'**
-  String get utilitiesContractBillingCycle;
-
-  /// Validator error for billing cycle
-  ///
-  /// In en, this message translates to:
-  /// **'Select a billing cycle'**
-  String get utilitiesContractBillingCycleRequired;
-
   /// Label for the billing model dropdown
   ///
   /// In en, this message translates to:
@@ -30863,12 +25073,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get utilitiesContractCancel;
-
-  /// Label for the cost tier rules editor
-  ///
-  /// In en, this message translates to:
-  /// **'Cost tier rules'**
-  String get utilitiesContractCostTierRules;
 
   /// Label for the contract currency field
   ///
@@ -30917,18 +25121,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'USD — US Dollar'**
   String get utilitiesContractCurrencyUsd;
-
-  /// Label for the contract end date
-  ///
-  /// In en, this message translates to:
-  /// **'End date'**
-  String get utilitiesContractEndDate;
-
-  /// Validator error for end date
-  ///
-  /// In en, this message translates to:
-  /// **'End date must be after the start date'**
-  String get utilitiesContractEndDateInvalid;
 
   /// No description provided for @utilitiesContractFieldHelpTitle.
   ///
@@ -31132,12 +25324,6 @@ abstract class AppLocalizations {
   /// **'Could not save contract. Try again.'**
   String get utilitiesContractSaveError;
 
-  /// Submitting indicator on the contract form
-  ///
-  /// In en, this message translates to:
-  /// **'Saving…'**
-  String get utilitiesContractSaving;
-
   ///
   ///
   /// In en, this message translates to:
@@ -31204,12 +25390,6 @@ abstract class AppLocalizations {
   /// **'No contract selected — adjustments and payments are unavailable until you attach a contract.'**
   String get utilitiesContractsNoContractSelected;
 
-  /// Row label that opens the contracts list for a meter
-  ///
-  /// In en, this message translates to:
-  /// **'Contracts'**
-  String get utilitiesContractsRowLabel;
-
   /// Section header for the contract list on the detail screen
   ///
   /// In en, this message translates to:
@@ -31246,18 +25426,6 @@ abstract class AppLocalizations {
   /// **'A fixed fee you pay just to have the service active, regardless of how much you actually use. It\'s like a basic subscription or connection fee for the meter. Example: A fixed charge of 0.50 per day or 15 per month.'**
   String get utilitiesContractStandingChargeHelp;
 
-  /// Validator error for standing charge
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a non-negative standing charge'**
-  String get utilitiesContractStandingChargeInvalid;
-
-  /// Label for the contract start date
-  ///
-  /// In en, this message translates to:
-  /// **'Start date'**
-  String get utilitiesContractStartDate;
-
   /// AppBar title for the contracts list screen
   ///
   /// In en, this message translates to:
@@ -31293,12 +25461,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Valid from'**
   String get utilitiesContractValidFrom;
-
-  /// Validation error when validFrom is later than today
-  ///
-  /// In en, this message translates to:
-  /// **'Cannot be in the future'**
-  String get utilitiesContractValidFromFutureError;
 
   /// No description provided for @utilitiesContractValidFromHelp.
   ///
@@ -31353,54 +25515,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total'**
   String get utilitiesCostBreakdownTotal;
-
-  /// Label for the consumed amount on the cost engine
-  ///
-  /// In en, this message translates to:
-  /// **'Consumed'**
-  String get utilitiesCostEngineConsumed;
-
-  /// Label for the cost on the cost engine
-  ///
-  /// In en, this message translates to:
-  /// **'Cost'**
-  String get utilitiesCostEngineCost;
-
-  /// Days remaining label on the cost engine
-  ///
-  /// In en, this message translates to:
-  /// **'~{days} days remaining'**
-  String utilitiesCostEngineDaysRemaining(int days);
-
-  /// Error state on the cost engine screen
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load cost engine. Pull to refresh.'**
-  String get utilitiesCostEngineLoadError;
-
-  /// Label for the prepay balance on the cost engine
-  ///
-  /// In en, this message translates to:
-  /// **'Prepay balance'**
-  String get utilitiesCostEnginePrepayBalance;
-
-  /// Label for the projected total on the cost engine
-  ///
-  /// In en, this message translates to:
-  /// **'Projected'**
-  String get utilitiesCostEngineProjection;
-
-  /// Row label that opens the cost engine screen for a meter
-  ///
-  /// In en, this message translates to:
-  /// **'Cost engine'**
-  String get utilitiesCostEngineRowLabel;
-
-  /// AppBar title for the cost engine screen
-  ///
-  /// In en, this message translates to:
-  /// **'Cost engine'**
-  String get utilitiesCostEngineTitle;
 
   /// No description provided for @utilitiesCreateAddAnother.
   ///
@@ -31503,12 +25617,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Import'**
   String get utilitiesCsvImportSubmitAction;
-
-  /// Loading label while the import POST is in-flight
-  ///
-  /// In en, this message translates to:
-  /// **'Importing…'**
-  String get utilitiesCsvImportSubmitting;
 
   /// Snackbar after a successful CSV import
   ///
@@ -31618,12 +25726,6 @@ abstract class AppLocalizations {
   /// **'Delete meter'**
   String get utilitiesDeleteMeterTooltip;
 
-  /// Loading label inside a section on the meter detail screen
-  ///
-  /// In en, this message translates to:
-  /// **'Loading…'**
-  String get utilitiesDetailLoading;
-
   /// Switch label for the device active toggle
   ///
   /// In en, this message translates to:
@@ -31665,30 +25767,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a device name'**
   String get utilitiesDeviceNameRequired;
-
-  /// Hint for the device notes field
-  ///
-  /// In en, this message translates to:
-  /// **'Anything worth remembering about this device'**
-  String get utilitiesDeviceNotesHint;
-
-  /// Label for the device notes field
-  ///
-  /// In en, this message translates to:
-  /// **'Notes (optional)'**
-  String get utilitiesDeviceNotesLabel;
-
-  /// Hint for the device power field
-  ///
-  /// In en, this message translates to:
-  /// **'Typical power draw in watts'**
-  String get utilitiesDevicePowerHint;
-
-  /// Label for the device power field
-  ///
-  /// In en, this message translates to:
-  /// **'Power (W)'**
-  String get utilitiesDevicePowerLabel;
 
   /// Dialog title for the rename-device form
   ///
@@ -31732,12 +25810,6 @@ abstract class AppLocalizations {
   /// **'Could not load devices. Pull to refresh.'**
   String get utilitiesDevicesLoadError;
 
-  /// Row label that opens the devices list for a meter
-  ///
-  /// In en, this message translates to:
-  /// **'Devices'**
-  String get utilitiesDevicesRowLabel;
-
   /// Section header for the device breakdown list on the detail screen
   ///
   /// In en, this message translates to:
@@ -31774,12 +25846,6 @@ abstract class AppLocalizations {
   /// **'Edit Meter'**
   String get utilitiesEditMeterTitle;
 
-  /// Tooltip for the edit-meter action
-  ///
-  /// In en, this message translates to:
-  /// **'Edit meter'**
-  String get utilitiesEditMeterTooltip;
-
   /// Empty state body on the Utilities dashboard
   ///
   /// In en, this message translates to:
@@ -31815,18 +25881,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filter Utilities'**
   String get utilitiesFilterTooltip;
-
-  /// Section header for the Home Assistant integration on the meter detail screen
-  ///
-  /// In en, this message translates to:
-  /// **'Home Assistant'**
-  String get utilitiesHaSectionTitle;
-
-  /// No description provided for @utilitiesIconOverrideHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Emoji or icon key'**
-  String get utilitiesIconOverrideHint;
 
   /// No description provided for @utilitiesIconOverrideLabel.
   ///
@@ -31882,12 +25936,6 @@ abstract class AppLocalizations {
   /// **'Note'**
   String get utilitiesInlineNoteLabel;
 
-  /// Loading message on the Utilities dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Loading meters…'**
-  String get utilitiesLoadingMeters;
-
   /// Semantics label for the meter card
   ///
   /// In en, this message translates to:
@@ -31898,23 +25946,11 @@ abstract class AppLocalizations {
     String meterUnit,
   );
 
-  /// No description provided for @utilitiesMeterColorLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Meter Color'**
-  String get utilitiesMeterColorLabel;
-
   /// Body of the meter delete confirm sheet
   ///
   /// In en, this message translates to:
   /// **'This permanently removes the meter and all its readings, contracts, devices, prepayments, and payments.'**
   String get utilitiesMeterDeleteBody;
-
-  /// No description provided for @utilitiesMeterEmojiPickerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick an Emoji'**
-  String get utilitiesMeterEmojiPickerTitle;
 
   /// Tooltip + button label that opens the meter deletion confirm sheet
   ///
@@ -31927,12 +25963,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete {name}?'**
   String utilitiesMeterHeaderDeleteTitle(String name);
-
-  /// Detail row label for the meter type
-  ///
-  /// In en, this message translates to:
-  /// **'Type'**
-  String get utilitiesMeterIconDetailLabel;
 
   /// No description provided for @utilitiesMeterIconHelp.
   ///
@@ -31957,12 +25987,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a meter name'**
   String get utilitiesMeterNameRequired;
-
-  /// Detail row label for notes
-  ///
-  /// In en, this message translates to:
-  /// **'Notes'**
-  String get utilitiesMeterNotesDetailLabel;
 
   /// Hint for the meter notes field
   ///
@@ -32035,12 +26059,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select a meter type'**
   String get utilitiesMeterTypeRequired;
-
-  /// Detail row label for the unit
-  ///
-  /// In en, this message translates to:
-  /// **'Unit'**
-  String get utilitiesMeterUnitDetailLabel;
 
   /// Hint for the meter unit field
   ///
@@ -32342,30 +26360,6 @@ abstract class AppLocalizations {
   /// **'Manual'**
   String get utilitiesReadingSourceManual;
 
-  /// Next-page button on the readings pagination control
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get utilitiesReadingsPageNext;
-
-  /// Previous-page button on the readings pagination control
-  ///
-  /// In en, this message translates to:
-  /// **'Previous'**
-  String get utilitiesReadingsPagePrev;
-
-  /// No description provided for @utilitiesReadingsPagination.
-  ///
-  /// In en, this message translates to:
-  /// **'Page {page} of {pages}'**
-  String utilitiesReadingsPagination(Object page, Object pages);
-
-  /// Row label that opens the readings list for a meter
-  ///
-  /// In en, this message translates to:
-  /// **'Readings'**
-  String get utilitiesReadingsRowLabel;
-
   /// Section header for the readings list on the detail screen
   ///
   /// In en, this message translates to:
@@ -32414,12 +26408,6 @@ abstract class AppLocalizations {
   /// **'Enter a value'**
   String get utilitiesReadingValueRequired;
 
-  /// No description provided for @utilitiesRefreshAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh Utilities'**
-  String get utilitiesRefreshAction;
-
   /// Refresh error snackbar on the Utilities dashboard
   ///
   /// In en, this message translates to:
@@ -32443,36 +26431,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search meters'**
   String get utilitiesSearchHint;
-
-  /// Section header for electricity meters
-  ///
-  /// In en, this message translates to:
-  /// **'Electricity'**
-  String get utilitiesSectionElectricity;
-
-  /// Section header for gas meters
-  ///
-  /// In en, this message translates to:
-  /// **'Gas'**
-  String get utilitiesSectionGas;
-
-  /// Section header for heating meters
-  ///
-  /// In en, this message translates to:
-  /// **'Heating'**
-  String get utilitiesSectionHeating;
-
-  /// Section header for other meters
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get utilitiesSectionOther;
-
-  /// Section header for water meters
-  ///
-  /// In en, this message translates to:
-  /// **'Water'**
-  String get utilitiesSectionWater;
 
   /// Label for ascending sort toggle in utilities
   ///
@@ -32558,12 +26516,6 @@ abstract class AppLocalizations {
   /// **'Apply'**
   String get utilitiesStatsCustomApply;
 
-  /// Label for the from-date field in custom range dialog
-  ///
-  /// In en, this message translates to:
-  /// **'From'**
-  String get utilitiesStatsCustomFrom;
-
   /// Validation error for custom range dialog
   ///
   /// In en, this message translates to:
@@ -32575,12 +26527,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom date range'**
   String get utilitiesStatsCustomRangeTitle;
-
-  /// Label for the to-date field in custom range dialog
-  ///
-  /// In en, this message translates to:
-  /// **'To'**
-  String get utilitiesStatsCustomTo;
 
   /// Label for the consumption delta strip in prior-period comparison
   ///
@@ -32792,12 +26738,6 @@ abstract class AppLocalizations {
   /// **'Projected settlement'**
   String get utilitiesStatsProjectionTile;
 
-  /// Row label that opens the stats screen for a meter
-  ///
-  /// In en, this message translates to:
-  /// **'Stats'**
-  String get utilitiesStatsRowLabel;
-
   /// Section header for the stats summary tiles on the meter detail screen
   ///
   /// In en, this message translates to:
@@ -32924,23 +26864,11 @@ abstract class AppLocalizations {
   /// **'Ingestion Health'**
   String get utilitiesWidgetHealthTitle;
 
-  /// Label for a meter's last reading timestamp in the ingestion health widget
-  ///
-  /// In en, this message translates to:
-  /// **'Last reading'**
-  String get utilitiesWidgetLastReading;
-
   /// Empty state text for utility dashboard widgets with no chart data
   ///
   /// In en, this message translates to:
   /// **'No data'**
   String get utilitiesWidgetNoData;
-
-  /// Section header for the Utilities widget on the dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Utilities'**
-  String get utilitiesWidgetSectionHeader;
 
   /// Badge for meters with no reading in the last 24 hours
   ///
@@ -32960,47 +26888,17 @@ abstract class AppLocalizations {
   /// **'Consumption Trend'**
   String get utilitiesWidgetTrendTitle;
 
-  /// No description provided for @verifyCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify Code'**
-  String get verifyCode;
-
   /// No description provided for @verifyLoginCode.
   ///
   /// In en, this message translates to:
   /// **'Verify Login Code'**
   String get verifyLoginCode;
 
-  /// No description provided for @viewAllFoodItems.
-  ///
-  /// In en, this message translates to:
-  /// **'View all food items'**
-  String get viewAllFoodItems;
-
   /// No description provided for @wardrobeModule.
   ///
   /// In en, this message translates to:
   /// **'Wardrobe'**
   String get wardrobeModule;
-
-  /// No description provided for @wardrobeHomeSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Track what you own, what you\'re wearing, and what\'s on loan.'**
-  String get wardrobeHomeSubtitle;
-
-  /// No description provided for @wardrobeHomeStatusHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Wardrobe overview'**
-  String get wardrobeHomeStatusHeading;
-
-  /// No description provided for @wardrobeHomeStatusBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This is your Wardrobe home. Use the quick actions and destinations below to get around — the full item, look, and calendar workflows arrive in upcoming phases.'**
-  String get wardrobeHomeStatusBody;
 
   /// No description provided for @wardrobeReadOnlyNotice.
   ///
@@ -33019,12 +26917,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit Item'**
   String get wardrobeEditItemTitle;
-
-  /// No description provided for @wardrobeItemDetailTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Item'**
-  String get wardrobeItemDetailTitle;
 
   /// No description provided for @wardrobeTodayAction.
   ///
@@ -33068,54 +26960,6 @@ abstract class AppLocalizations {
   /// **'Reports'**
   String get wardrobeReportsAction;
 
-  /// No description provided for @wardrobeDestinationsHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Browse Wardrobe'**
-  String get wardrobeDestinationsHeading;
-
-  /// No description provided for @wardrobeItemsDestinationLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Items'**
-  String get wardrobeItemsDestinationLabel;
-
-  /// No description provided for @wardrobeItemsDestinationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your first item — full browsing arrives in a later phase.'**
-  String get wardrobeItemsDestinationSubtitle;
-
-  /// No description provided for @wardrobeLooksDestinationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan outfits from the items you own.'**
-  String get wardrobeLooksDestinationSubtitle;
-
-  /// No description provided for @wardrobeCalendarDestinationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'See what you planned to wear, by day.'**
-  String get wardrobeCalendarDestinationSubtitle;
-
-  /// No description provided for @wardrobeLendingDestinationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Track items you lent out or borrowed.'**
-  String get wardrobeLendingDestinationSubtitle;
-
-  /// No description provided for @wardrobeReportsDestinationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep, repair, sell, donate, replace, or buy — at a glance.'**
-  String get wardrobeReportsDestinationSubtitle;
-
-  /// No description provided for @wardrobeItemCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} items in your wardrobe'**
-  String wardrobeItemCountLabel(int count);
-
   /// No description provided for @wardrobeTodayWornCountLabel.
   ///
   /// In en, this message translates to:
@@ -33128,29 +26972,11 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load your wardrobe overview'**
   String get wardrobeDashboardLoadError;
 
-  /// No description provided for @wardrobeYourItemsHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Your items'**
-  String get wardrobeYourItemsHeading;
-
-  /// No description provided for @wardrobeUnknownLocationBannerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} items need a location'**
-  String wardrobeUnknownLocationBannerTitle(int count);
-
   /// No description provided for @wardrobeUnknownLocationBannerBody.
   ///
   /// In en, this message translates to:
   /// **'Some of your items don\'t have a place yet.'**
   String get wardrobeUnknownLocationBannerBody;
-
-  /// No description provided for @wardrobeUnknownLocationResolveAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Resolve'**
-  String get wardrobeUnknownLocationResolveAction;
 
   /// No description provided for @wardrobeItemsEmptyTitle.
   ///
@@ -33187,18 +27013,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search items'**
   String get wardrobeSearchLabel;
-
-  /// No description provided for @wardrobeSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search by name, type, or color'**
-  String get wardrobeSearchHint;
-
-  /// No description provided for @wardrobeSearchClearTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear search'**
-  String get wardrobeSearchClearTooltip;
 
   /// No description provided for @wardrobeSearchNoResultsTitle.
   ///
@@ -33242,12 +27056,6 @@ abstract class AppLocalizations {
   /// **'Grid'**
   String get wardrobeViewGrid;
 
-  /// No description provided for @wardrobeViewTable.
-  ///
-  /// In en, this message translates to:
-  /// **'Table'**
-  String get wardrobeViewTable;
-
   /// No description provided for @wardrobeSavedViewsHeading.
   ///
   /// In en, this message translates to:
@@ -33265,12 +27073,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View name'**
   String get wardrobeSavedViewNameLabel;
-
-  /// No description provided for @wardrobeSavedViewNameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a name for this view'**
-  String get wardrobeSavedViewNameRequired;
 
   /// No description provided for @wardrobeSavedViewSaveSuccess.
   ///
@@ -33434,12 +27236,6 @@ abstract class AppLocalizations {
   /// **'Undone'**
   String get wardrobeBulkUndoSuccess;
 
-  /// No description provided for @wardrobeRefreshError.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t refresh your wardrobe'**
-  String get wardrobeRefreshError;
-
   /// No description provided for @wardrobeTypeClothing.
   ///
   /// In en, this message translates to:
@@ -33511,12 +27307,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type'**
   String get wardrobeFormTypeLabel;
-
-  /// No description provided for @wardrobeFormTypeRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a type'**
-  String get wardrobeFormTypeRequired;
 
   /// No description provided for @wardrobeFormAttributesSectionTitle.
   ///
@@ -33806,12 +27596,6 @@ abstract class AppLocalizations {
   /// **'Move item'**
   String get wardrobeDetailLocationMoveAction;
 
-  /// No description provided for @wardrobeDetailLocationNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Note'**
-  String get wardrobeDetailLocationNote;
-
   /// No description provided for @wardrobeDetailPhotosSection.
   ///
   /// In en, this message translates to:
@@ -33841,12 +27625,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No photos yet'**
   String get wardrobeDetailPhotosEmpty;
-
-  /// No description provided for @wardrobeDetailPhotosStorageNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'Uploaded photos aren\'t viewable yet — this environment\'s backend doesn\'t store image files.'**
-  String get wardrobeDetailPhotosStorageNotice;
 
   /// No description provided for @wardrobeDetailPhotoCover.
   ///
@@ -34046,12 +27824,6 @@ abstract class AppLocalizations {
   /// **'Specific location'**
   String get wardrobeDetailMoveLocationOption;
 
-  /// No description provided for @wardrobeDetailMovePseudoNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No specific location'**
-  String get wardrobeDetailMovePseudoNone;
-
   /// No description provided for @wardrobeDetailMovePseudoLaundry.
   ///
   /// In en, this message translates to:
@@ -34159,18 +27931,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rating (1-5)'**
   String get wardrobeDetailWearRatingLabel;
-
-  /// No description provided for @wardrobeTodayEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing logged yet'**
-  String get wardrobeTodayEmptyTitle;
-
-  /// No description provided for @wardrobeTodayEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Items you wear today will show up here.'**
-  String get wardrobeTodayEmptyBody;
 
   /// No description provided for @wardrobeTodayLoadError.
   ///
@@ -34753,12 +28513,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pack for a trip'**
   String get wardrobeLookDetailPackForTrip;
-
-  /// No description provided for @wardrobeLookItemsHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Items in this look'**
-  String get wardrobeLookItemsHeading;
 
   /// No description provided for @wardrobeLookItemsEmptyTitle.
   ///
@@ -35372,12 +29126,6 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get wardrobeImportTryAgain;
 
-  /// No description provided for @wardrobeImportNoSourcesAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'No import sources are available right now.'**
-  String get wardrobeImportNoSourcesAvailable;
-
   /// No description provided for @wardrobeImportNothingStaged.
   ///
   /// In en, this message translates to:
@@ -35527,12 +29275,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who is this for?'**
   String get wardrobeShareRecipientLabel;
-
-  /// No description provided for @wardrobeShareNoExpiry.
-  ///
-  /// In en, this message translates to:
-  /// **'No expiry'**
-  String get wardrobeShareNoExpiry;
 
   /// No description provided for @wardrobeShareShowDateAdded.
   ///
@@ -36080,12 +29822,6 @@ abstract class AppLocalizations {
   /// **'Trips'**
   String get wardrobeTripsAction;
 
-  /// No description provided for @wardrobeTripsDestinationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pack and plan outfits for upcoming trips.'**
-  String get wardrobeTripsDestinationSubtitle;
-
   /// No description provided for @wardrobeTripsTitle.
   ///
   /// In en, this message translates to:
@@ -36325,12 +30061,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wishlist'**
   String get wardrobeWishlistAction;
-
-  /// No description provided for @wardrobeWishlistDestinationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Track items you want to buy, price trends, and advice.'**
-  String get wardrobeWishlistDestinationSubtitle;
 
   /// No description provided for @wardrobeWishlistTitle.
   ///
@@ -36572,12 +30302,6 @@ abstract class AppLocalizations {
   /// **'Mark Fulfilled'**
   String get wardrobeWishlistFulfillAction;
 
-  /// No description provided for @wardrobeWishlistFulfillTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Fulfill Wishlist Item'**
-  String get wardrobeWishlistFulfillTitle;
-
   /// No description provided for @wardrobeWishlistFulfillBody.
   ///
   /// In en, this message translates to:
@@ -36626,12 +30350,6 @@ abstract class AppLocalizations {
   /// **'Create resale listing'**
   String get wardrobeResaleCreateAction;
 
-  /// No description provided for @wardrobeResaleEditAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit listing'**
-  String get wardrobeResaleEditAction;
-
   /// No description provided for @wardrobeResaleTitleLabel.
   ///
   /// In en, this message translates to:
@@ -36649,12 +30367,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Platform'**
   String get wardrobeResalePlatformLabel;
-
-  /// No description provided for @wardrobeResaleUrlLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Listing URL'**
-  String get wardrobeResaleUrlLabel;
 
   /// No description provided for @wardrobeResaleAskingPriceLabel.
   ///
@@ -36721,12 +30433,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tracking number'**
   String get wardrobeResaleTrackingLabel;
-
-  /// No description provided for @wardrobeResalePaymentStatusLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment status'**
-  String get wardrobeResalePaymentStatusLabel;
 
   /// No description provided for @wardrobeResaleBelowFloorWarningTitle.
   ///
@@ -36956,12 +30662,6 @@ abstract class AppLocalizations {
   /// **'Warranty'**
   String get warrantySection;
 
-  /// No description provided for @wsConnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected'**
-  String get wsConnected;
-
   /// No description provided for @wsDisconnected.
   ///
   /// In en, this message translates to:
@@ -36997,30 +30697,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{spent} spent of {limit}'**
   String subTrackerBudgetSpentOf(String spent, String limit);
-
-  /// No description provided for @subTrackerGeneralInfoDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Name the subscription and choose the category used for reporting.'**
-  String get subTrackerGeneralInfoDescription;
-
-  /// No description provided for @subTrackerBillingDetailsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the recurring amount, currency, cycle, and next billing date.'**
-  String get subTrackerBillingDetailsDescription;
-
-  /// No description provided for @subTrackerAdditionalInfoDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Add optional notes that help identify this subscription.'**
-  String get subTrackerAdditionalInfoDescription;
-
-  /// No description provided for @subTrackerSelectNextBillingDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Select next billing date'**
-  String get subTrackerSelectNextBillingDate;
 
   /// No description provided for @subTrackerMutationError.
   ///
@@ -37106,18 +30782,6 @@ abstract class AppLocalizations {
   /// **'The CSV preview could not be created. Check the file and try again.'**
   String get subTrackerImportPreviewError;
 
-  /// No description provided for @subTrackerImportPreviewIncomplete.
-  ///
-  /// In en, this message translates to:
-  /// **'The preview does not contain every row, so it cannot be imported safely.'**
-  String get subTrackerImportPreviewIncomplete;
-
-  /// No description provided for @subTrackerImportMappingIncomplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Every row must map a valid name, category, positive amount, currency, billing cycle, next billing date, and start date.'**
-  String get subTrackerImportMappingIncomplete;
-
   /// No description provided for @subTrackerImportCommitError.
   ///
   /// In en, this message translates to:
@@ -37178,23 +30842,11 @@ abstract class AppLocalizations {
   /// **'Documents could not be loaded.'**
   String get subTrackerDocumentsError;
 
-  /// No description provided for @subTrackerExportReady.
-  ///
-  /// In en, this message translates to:
-  /// **'{filename} is ready to share.'**
-  String subTrackerExportReady(String filename);
-
   /// No description provided for @adminAddSupportLink.
   ///
   /// In en, this message translates to:
   /// **'Add link'**
   String get adminAddSupportLink;
-
-  /// No description provided for @adminAuthCallbackUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Callback URL'**
-  String get adminAuthCallbackUrl;
 
   /// No description provided for @adminAuthClientId.
   ///
@@ -37213,18 +30865,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Provider name'**
   String get adminAuthProviderName;
-
-  /// No description provided for @adminBackupCronExpression.
-  ///
-  /// In en, this message translates to:
-  /// **'Cron expression'**
-  String get adminBackupCronExpression;
-
-  /// No description provided for @adminBackupCronHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For example, 0 2 * * *'**
-  String get adminBackupCronHint;
 
   /// No description provided for @adminBackupExportConfirmBody.
   ///
@@ -37261,12 +30901,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'App identity'**
   String get adminBrandingIdentitySection;
-
-  /// No description provided for @adminBrandingLinksDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Provide secure links for support and privacy information.'**
-  String get adminBrandingLinksDescription;
 
   /// No description provided for @adminBrandingLoadError.
   ///
@@ -37448,18 +31082,6 @@ abstract class AppLocalizations {
   /// **'Maximum members per collection'**
   String get adminMaxMembersPerCollection;
 
-  /// No description provided for @adminMcpAccessSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'MCP access settings'**
-  String get adminMcpAccessSettings;
-
-  /// No description provided for @adminMcpAccessSettingsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Configure the server-provided MCP options for this instance.'**
-  String get adminMcpAccessSettingsDescription;
-
   /// No description provided for @adminMcpConfigurationTitle.
   ///
   /// In en, this message translates to:
@@ -37471,12 +31093,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{email} · {role}'**
   String adminMemberEmailRole(String email, String role);
-
-  /// No description provided for @adminNoConfigurableSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'No configurable settings are available.'**
-  String get adminNoConfigurableSettings;
 
   /// No description provided for @adminOwnerRoleManagementEnabled.
   ///
@@ -37580,24 +31196,6 @@ abstract class AppLocalizations {
   /// **'Support links'**
   String get adminSupportLinksTitle;
 
-  /// No description provided for @adminTierLimitsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Example: itemLimit 100, memberLimit 5'**
-  String get adminTierLimitsHint;
-
-  /// No description provided for @adminTierLimitsJsonError.
-  ///
-  /// In en, this message translates to:
-  /// **'Invalid JSON. Check the entered limits.'**
-  String get adminTierLimitsJsonError;
-
-  /// No description provided for @adminTierLimitsObjectError.
-  ///
-  /// In en, this message translates to:
-  /// **'Limits must be a JSON object.'**
-  String get adminTierLimitsObjectError;
-
   /// No description provided for @adminTiersLoadError.
   ///
   /// In en, this message translates to:
@@ -37627,18 +31225,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Created {date} · {lastUsed}'**
   String apiKeyCreatedMetadata(String date, String lastUsed);
-
-  /// No description provided for @appearanceGeneralSection.
-  ///
-  /// In en, this message translates to:
-  /// **'General'**
-  String get appearanceGeneralSection;
-
-  /// No description provided for @comingSoonMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'This feature is coming in a future update.'**
-  String get comingSoonMessage;
 
   /// No description provided for @copyLinkTooltip.
   ///
@@ -37700,30 +31286,6 @@ abstract class AppLocalizations {
   /// **'Invitation link'**
   String get invitationLinkLabel;
 
-  /// No description provided for @inviteRoleDefault.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the default role'**
-  String get inviteRoleDefault;
-
-  /// No description provided for @inviteRoleEditor.
-  ///
-  /// In en, this message translates to:
-  /// **'Editor'**
-  String get inviteRoleEditor;
-
-  /// No description provided for @inviteRoleOwner.
-  ///
-  /// In en, this message translates to:
-  /// **'Owner'**
-  String get inviteRoleOwner;
-
-  /// No description provided for @inviteRoleViewer.
-  ///
-  /// In en, this message translates to:
-  /// **'Viewer'**
-  String get inviteRoleViewer;
-
   /// No description provided for @invitesEmptyAction.
   ///
   /// In en, this message translates to:
@@ -37741,12 +31303,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'MCP configuration could not be saved.'**
   String get mcpConfigSaveError;
-
-  /// No description provided for @memberDefaultRole.
-  ///
-  /// In en, this message translates to:
-  /// **'Member'**
-  String get memberDefaultRole;
 
   /// No description provided for @nonNegativeIntegerError.
   ///
@@ -37994,12 +31550,6 @@ abstract class AppLocalizations {
   /// **'Delete role'**
   String get roleDeleteTooltip;
 
-  /// No description provided for @roleEditTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit role'**
-  String get roleEditTooltip;
-
   /// No description provided for @roleMemberCount.
   ///
   /// In en, this message translates to:
@@ -38011,12 +31561,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System'**
   String get roleSystemLabel;
-
-  /// No description provided for @securityRevokeSessionBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This device will be signed out of your account.'**
-  String get securityRevokeSessionBody;
 
   /// No description provided for @securityRevokeSessionDeviceBody.
   ///
@@ -38120,35 +31664,11 @@ abstract class AppLocalizations {
   /// **'Download all data as a backup file.'**
   String get toolsBackupExportDescription;
 
-  /// No description provided for @toolsBackupImportDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore data from a backup file.'**
-  String get toolsBackupImportDescription;
-
-  /// No description provided for @toolsCsvExport.
-  ///
-  /// In en, this message translates to:
-  /// **'Export as CSV'**
-  String get toolsCsvExport;
-
   /// No description provided for @toolsCsvExportDescription.
   ///
   /// In en, this message translates to:
   /// **'Download items as a spreadsheet.'**
   String get toolsCsvExportDescription;
-
-  /// No description provided for @toolsCsvImport.
-  ///
-  /// In en, this message translates to:
-  /// **'Import from CSV'**
-  String get toolsCsvImport;
-
-  /// No description provided for @toolsCsvImportDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload a CSV file to add items.'**
-  String get toolsCsvImportDescription;
 
   /// No description provided for @toolsUtilityEnsureImportReferences.
   ///
@@ -38528,12 +32048,6 @@ abstract class AppLocalizations {
   /// **'PayPal'**
   String get adminSupportIconPaypal;
 
-  /// No description provided for @adminAiSaveError.
-  ///
-  /// In en, this message translates to:
-  /// **'The AI configuration could not be saved.'**
-  String get adminAiSaveError;
-
   /// No description provided for @adminAiSubtitle.
   ///
   /// In en, this message translates to:
@@ -38581,12 +32095,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backup files could not be loaded.'**
   String get adminBackupLoadError;
-
-  /// No description provided for @adminBackupNoNextRun.
-  ///
-  /// In en, this message translates to:
-  /// **'No next run scheduled'**
-  String get adminBackupNoNextRun;
 
   /// No description provided for @adminBackupSchedulesEmptyBody.
   ///
@@ -38744,12 +32252,6 @@ abstract class AppLocalizations {
   /// **'Allow MCP clients to request instance administration operations.'**
   String get adminMcpAdminOperationsDescription;
 
-  /// No description provided for @adminMcpConfigurationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Control runtime access for the instance MCP service.'**
-  String get adminMcpConfigurationSubtitle;
-
   /// No description provided for @adminMcpRuntimeDescription.
   ///
   /// In en, this message translates to:
@@ -38833,12 +32335,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support links saved.'**
   String get adminSupportLinksSaved;
-
-  /// No description provided for @adminSupportLinksSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage help and support destinations for this instance.'**
-  String get adminSupportLinksSubtitle;
 
   /// No description provided for @adminAuthAllowedDomains.
   ///
@@ -39518,12 +33014,6 @@ abstract class AppLocalizations {
   /// **'The subscription tier change could not be completed.'**
   String get adminTierActionError;
 
-  /// No description provided for @adminTierMonthlyPrice.
-  ///
-  /// In en, this message translates to:
-  /// **'{price} per month'**
-  String adminTierMonthlyPrice(String price);
-
   /// No description provided for @adminUnblockActionError.
   ///
   /// In en, this message translates to:
@@ -39541,12 +33031,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The user account change could not be completed.'**
   String get adminUserActionError;
-
-  /// No description provided for @adminUserMetadata.
-  ///
-  /// In en, this message translates to:
-  /// **'{email} · {role}'**
-  String adminUserMetadata(String email, String role);
 
   /// No description provided for @adminUserSubscriptionActionError.
   ///
@@ -39956,12 +33440,6 @@ abstract class AppLocalizations {
   /// **'Trial length (days)'**
   String get adminTierTrialDays;
 
-  /// No description provided for @adminTierSectionDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Details'**
-  String get adminTierSectionDetails;
-
   /// No description provided for @adminTierSectionPricing.
   ///
   /// In en, this message translates to:
@@ -40178,12 +33656,6 @@ abstract class AppLocalizations {
   /// **'Expiry date'**
   String get adminExpiryDate;
 
-  /// No description provided for @adminChooseExpiryDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose date'**
-  String get adminChooseExpiryDate;
-
   /// No description provided for @adminQuickAdd30Days.
   ///
   /// In en, this message translates to:
@@ -40357,12 +33829,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Security activity'**
   String get securityEventUnknown;
-
-  /// No description provided for @securityPasskeyUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Passkey management is not available in this app yet.'**
-  String get securityPasskeyUnavailable;
 
   /// No description provided for @authSocialDivider.
   ///
@@ -40724,12 +34190,6 @@ abstract class AppLocalizations {
   /// **'Date & time'**
   String get expensesFormDateTimeLabel;
 
-  /// Label for the time picker step
-  ///
-  /// In en, this message translates to:
-  /// **'Time'**
-  String get expensesFormTimeLabel;
-
   /// Label for the tags section
   ///
   /// In en, this message translates to:
@@ -40760,18 +34220,6 @@ abstract class AppLocalizations {
   /// **'Location set'**
   String get expensesFormLocationSet;
 
-  /// Label for the latitude input
-  ///
-  /// In en, this message translates to:
-  /// **'Latitude'**
-  String get expensesFormLocationLatitudeLabel;
-
-  /// Label for the longitude input
-  ///
-  /// In en, this message translates to:
-  /// **'Longitude'**
-  String get expensesFormLocationLongitudeLabel;
-
   /// Label for the location name input
   ///
   /// In en, this message translates to:
@@ -40783,12 +34231,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear location'**
   String get expensesFormLocationClear;
-
-  /// Character counter for the comment field
-  ///
-  /// In en, this message translates to:
-  /// **'{count}/1000'**
-  String expensesFormCommentCounter(int count);
 
   /// Toggle to enable split-transaction mode
   ///
@@ -40861,12 +34303,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a valid transaction date and time.'**
   String get expensesFormErrorDateInvalid;
-
-  /// No description provided for @expensesCategoryTypeBoth.
-  ///
-  /// In en, this message translates to:
-  /// **'Both'**
-  String get expensesCategoryTypeBoth;
 
   /// No description provided for @expensesCategoryTypeIncome.
   ///
@@ -40976,12 +34412,6 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get expensesTransactionsAllClear;
 
-  /// No description provided for @expensesTransactionsAllDateRangeError.
-  ///
-  /// In en, this message translates to:
-  /// **'End date must be after start date. Date filter is not applied until fixed.'**
-  String get expensesTransactionsAllDateRangeError;
-
   /// No description provided for @expensesTransactionsAllDeleteBody.
   ///
   /// In en, this message translates to:
@@ -41036,12 +34466,6 @@ abstract class AppLocalizations {
   /// **'+{count} more'**
   String expensesTagPickerMore(int count);
 
-  /// No description provided for @expensesTransactionsAllFilteredNet.
-  ///
-  /// In en, this message translates to:
-  /// **'Filtered net'**
-  String get expensesTransactionsAllFilteredNet;
-
   /// No description provided for @expensesTransactionsAllFiltersTitle.
   ///
   /// In en, this message translates to:
@@ -41077,12 +34501,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} selected'**
   String expensesTransactionsAllSelected(int count);
-
-  /// No description provided for @expensesTransactionsAllSelectedCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected'**
-  String get expensesTransactionsAllSelectedCount;
 
   /// No description provided for @expensesTransactionsAllShowing.
   ///
@@ -41288,12 +34706,6 @@ abstract class AppLocalizations {
   /// **'Payee pattern'**
   String get templatesToolsRulePatternLabel;
 
-  /// No description provided for @templatesToolsRulePatternHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. *amazon*'**
-  String get templatesToolsRulePatternHint;
-
   /// No description provided for @templatesToolsRulePatternRequired.
   ///
   /// In en, this message translates to:
@@ -41474,77 +34886,11 @@ abstract class AppLocalizations {
   /// **'Turn on'**
   String get moduleOffTurnOn;
 
-  /// No description provided for @inventoryModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Catalog and track everything you own, room by room.'**
-  String get inventoryModuleDescription;
-
-  /// No description provided for @locationsModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Organize storage spaces, rooms, and containers.'**
-  String get locationsModuleDescription;
-
-  /// No description provided for @tagsModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Label and group items for fast filtering.'**
-  String get tagsModuleDescription;
-
   /// No description provided for @scannerModuleDescription.
   ///
   /// In en, this message translates to:
   /// **'Scan barcodes to add items in seconds.'**
   String get scannerModuleDescription;
-
-  /// No description provided for @maintenanceModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Track upkeep tasks and service reminders for your belongings.'**
-  String get maintenanceModuleDescription;
-
-  /// No description provided for @calendarModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'See maintenance, subscriptions, and other due dates in one place.'**
-  String get calendarModuleDescription;
-
-  /// No description provided for @reportsModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Generate insurance, bill-of-materials, and label reports.'**
-  String get reportsModuleDescription;
-
-  /// No description provided for @utilitiesModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Log meter readings and track utility costs over time.'**
-  String get utilitiesModuleDescription;
-
-  /// No description provided for @expensesModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Track transactions, budgets, and spending across accounts.'**
-  String get expensesModuleDescription;
-
-  /// No description provided for @printingModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage 3D printers, filament spools, and print jobs.'**
-  String get printingModuleDescription;
-
-  /// No description provided for @recipesModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan meals and organize your recipe collection.'**
-  String get recipesModuleDescription;
-
-  /// No description provided for @shoppingModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Build shopping lists and track store trips.'**
-  String get shoppingModuleDescription;
 
   /// No description provided for @shoppingStoreAddAisleFailed.
   ///
@@ -41600,113 +34946,17 @@ abstract class AppLocalizations {
   /// **'Sort stores'**
   String get shoppingStoresSortTooltip;
 
-  /// No description provided for @subscriptionTrackerModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Track recurring subscriptions and upcoming renewals.'**
-  String get subscriptionTrackerModuleDescription;
-
-  /// No description provided for @templatesModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Reuse item templates to speed up data entry.'**
-  String get templatesModuleDescription;
-
-  /// No description provided for @wardrobeModuleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Organize your closet, plan outfits, and track wear.'**
-  String get wardrobeModuleDescription;
-
-  /// No description provided for @wardrobeDashboardWidgetWornToday.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} worn today'**
-  String wardrobeDashboardWidgetWornToday(int count);
-
-  /// No description provided for @wardrobeDashboardWidgetLendingDue.
-  ///
-  /// In en, this message translates to:
-  /// **'Lending due'**
-  String get wardrobeDashboardWidgetLendingDue;
-
-  /// No description provided for @wardrobeDashboardWidgetTopCostPerWear.
-  ///
-  /// In en, this message translates to:
-  /// **'Best cost per wear'**
-  String get wardrobeDashboardWidgetTopCostPerWear;
-
-  /// No description provided for @wardrobeDashboardWidgetEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Log a wear or lend an item to see it here'**
-  String get wardrobeDashboardWidgetEmpty;
-
-  /// No description provided for @dashboardUpcomingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Upcoming'**
-  String get dashboardUpcomingTitle;
-
   /// No description provided for @dashboardUpcomingEmpty.
   ///
   /// In en, this message translates to:
   /// **'Nothing due in the next 7 days'**
   String get dashboardUpcomingEmpty;
 
-  /// No description provided for @dashboardUpcomingViewCalendar.
-  ///
-  /// In en, this message translates to:
-  /// **'Calendar'**
-  String get dashboardUpcomingViewCalendar;
-
-  /// No description provided for @dashboardCustomizeTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Customize dashboard'**
-  String get dashboardCustomizeTooltip;
-
-  /// No description provided for @dashboardCustomizeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Customize dashboard'**
-  String get dashboardCustomizeTitle;
-
   /// No description provided for @dashboardCustomizeReset.
   ///
   /// In en, this message translates to:
   /// **'Reset to default'**
   String get dashboardCustomizeReset;
-
-  /// No description provided for @dashboardCustomizeDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get dashboardCustomizeDone;
-
-  /// No description provided for @dashboardDiscoverTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Discover more modules'**
-  String get dashboardDiscoverTitle;
-
-  /// No description provided for @dashboardDiscoverBody.
-  ///
-  /// In en, this message translates to:
-  /// **'You have {count} more modules available to turn on.'**
-  String dashboardDiscoverBody(int count);
-
-  /// No description provided for @dashboardDiscoverBrowse.
-  ///
-  /// In en, this message translates to:
-  /// **'Browse modules'**
-  String get dashboardDiscoverBrowse;
-
-  /// Chip on the discover-modules card counting disabled modules not listed as chips
-  ///
-  /// In en, this message translates to:
-  /// **'+{count} more'**
-  String dashboardDiscoverMoreCount(int count);
 
   /// No description provided for @dashboardGreetingAfternoonWithUser.
   ///
@@ -41738,18 +34988,6 @@ abstract class AppLocalizations {
   /// **'Loading'**
   String get dashboardStatLoading;
 
-  /// No description provided for @dashboardNoHomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No home found'**
-  String get dashboardNoHomeTitle;
-
-  /// No description provided for @dashboardNoHomeBody.
-  ///
-  /// In en, this message translates to:
-  /// **'You aren\'t a member of any home yet. Create your own, or join one with an invite from someone in your household.'**
-  String get dashboardNoHomeBody;
-
   /// No description provided for @dashboardNoHomeCreateAction.
   ///
   /// In en, this message translates to:
@@ -41761,12 +34999,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join with invite code'**
   String get dashboardNoHomeJoinAction;
-
-  /// No description provided for @dashboardNoHomeNameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Home name'**
-  String get dashboardNoHomeNameLabel;
 
   /// No description provided for @dashboardNoHomeNameHint.
   ///
@@ -41923,30 +35155,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get dashboardSignOut;
-
-  /// No description provided for @dashboardCustomizeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag to reorder. Switch off the sections you don\'t need.'**
-  String get dashboardCustomizeHint;
-
-  /// No description provided for @dashboardCustomizeDragHandle.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag to reorder {section}'**
-  String dashboardCustomizeDragHandle(String section);
-
-  /// No description provided for @dashboardAllHiddenTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your dashboard is empty'**
-  String get dashboardAllHiddenTitle;
-
-  /// No description provided for @dashboardAllHiddenBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Every section is hidden. Choose what to show here.'**
-  String get dashboardAllHiddenBody;
 
   /// No description provided for @dashboardUpcomingToday.
   ///
@@ -42251,12 +35459,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search categories…'**
   String get expensesCategoriesSearchHint;
-
-  /// No description provided for @expensesClearSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear search'**
-  String get expensesClearSearch;
 
   /// No description provided for @expensesCategoryFilterAll.
   ///
@@ -43338,12 +36540,6 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get notificationsSectionToday;
 
-  /// No description provided for @notificationsSectionYesterday.
-  ///
-  /// In en, this message translates to:
-  /// **'Yesterday'**
-  String get notificationsSectionYesterday;
-
   /// No description provided for @notificationsSectionEarlier.
   ///
   /// In en, this message translates to:
@@ -43853,18 +37049,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep editing'**
   String get itemFormKeepEditing;
-
-  /// Item form: basic info section header
-  ///
-  /// In en, this message translates to:
-  /// **'Basic info'**
-  String get itemFormSectionBasics;
-
-  /// Item form: location/tags section header
-  ///
-  /// In en, this message translates to:
-  /// **'Location & tags'**
-  String get itemFormSectionPlacement;
 
   /// Item form: identification (asset ID, barcode, serial) section
   ///
@@ -44470,12 +37654,6 @@ abstract class AppLocalizations {
   /// **'Nothing added yet'**
   String get itemDetailSectionEmpty;
 
-  /// Snackbar after a CSV import succeeds (backend returns no count)
-  ///
-  /// In en, this message translates to:
-  /// **'Import complete. Your items list is up to date.'**
-  String get itemsListImportDone;
-
   /// Label for the prefix added before each duplicated item's name
   ///
   /// In en, this message translates to:
@@ -44590,12 +37768,6 @@ abstract class AppLocalizations {
   /// **'Clear search'**
   String get locationsUiClearSearch;
 
-  /// No description provided for @locationsUiRefreshPartial.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved, but the list could not be refreshed.'**
-  String get locationsUiRefreshPartial;
-
   /// No description provided for @locationsUiFormCreateTitle.
   ///
   /// In en, this message translates to:
@@ -44643,12 +37815,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hoomi could not save this location. Check the connection and try again.'**
   String get locationsUiFormUpdateError;
-
-  /// No description provided for @locationsUiFormDetailsLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'The current description could not be loaded. Saving will replace it with what is shown here.'**
-  String get locationsUiFormDetailsLoadError;
 
   /// No description provided for @locationsUiFormCreateAction.
   ///
@@ -44722,12 +37888,6 @@ abstract class AppLocalizations {
   /// **'Delete “{name}”?'**
   String locationsUiDeleteTitle(String name);
 
-  /// Location delete warning. Backend cascades item deletion for items directly in the location.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0 {Any items stored directly in this location will be permanently deleted.} =1 {The 1 item stored directly in this location will be permanently deleted.} other {The {count} items stored directly in this location will be permanently deleted.}}'**
-  String locationsUiDeleteItemsWarning(int count);
-
   /// No description provided for @locationsUiDeleteChildrenNote.
   ///
   /// In en, this message translates to:
@@ -44751,12 +37911,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add item here'**
   String get locationsUiAddItemHere;
-
-  /// No description provided for @locationsUiSubLocations.
-  ///
-  /// In en, this message translates to:
-  /// **'Sub-locations'**
-  String get locationsUiSubLocations;
 
   /// No description provided for @locationsUiInParent.
   ///
@@ -44793,12 +37947,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a whole number of 0 or more.'**
   String get locationsUiBulkQuantityInvalid;
-
-  /// No description provided for @locationsUiBulkContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get locationsUiBulkContinue;
 
   /// No description provided for @locationsUiCostInvalid.
   ///
@@ -45207,12 +38355,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 item} other{{count} items}}'**
   String taxonomyPickerItemCount(int count);
-
-  /// No description provided for @taxonomyPickerRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove {label}'**
-  String taxonomyPickerRemove(String label);
 
   /// No description provided for @itemSearchSheetError.
   ///
@@ -45688,12 +38830,6 @@ abstract class AppLocalizations {
   /// **'The export could not be created. Try again.'**
   String get stFormExportError;
 
-  /// No description provided for @stFormMixedCurrencies.
-  ///
-  /// In en, this message translates to:
-  /// **'Totals per currency'**
-  String get stFormMixedCurrencies;
-
   /// No description provided for @stFormImportMapsTo.
   ///
   /// In en, this message translates to:
@@ -45981,12 +39117,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I cancelled this'**
   String get subsCancelledThis;
-
-  /// No description provided for @maintenanceStatusOverdue.
-  ///
-  /// In en, this message translates to:
-  /// **'Overdue'**
-  String get maintenanceStatusOverdue;
 
   /// No description provided for @maintenanceFilterAll.
   ///
@@ -46870,12 +40000,6 @@ abstract class AppLocalizations {
   /// **'Weight used exceeds what is left on the spool ({grams} g)'**
   String printingJobFormExceedsRemaining(String grams);
 
-  /// Helper text on job form fields the server does not allow editing
-  ///
-  /// In en, this message translates to:
-  /// **'Can\'t be changed after the job is created'**
-  String get printingJobFormLockedHelper;
-
   /// Validation error for a malformed or negative price
   ///
   /// In en, this message translates to:
@@ -46929,12 +40053,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export'**
   String get reportsExportsHeader;
-
-  /// No description provided for @reportsInsightsHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'Insights'**
-  String get reportsInsightsHeader;
 
   /// No description provided for @reportsGlassSubtitle.
   ///
@@ -48118,12 +41236,6 @@ abstract class AppLocalizations {
   /// **'Saved view: {name}'**
   String wardrobeHomeAppliedView(String name);
 
-  /// No description provided for @wardrobeHomeItemCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No items yet} =1{1 item} other{{count} items}}'**
-  String wardrobeHomeItemCount(int count);
-
   /// No description provided for @wardrobeHomeUnknownCount.
   ///
   /// In en, this message translates to:
@@ -48273,18 +41385,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open the camera'**
   String get wardrobeTodayCameraError;
-
-  /// No description provided for @wardrobeDashboardWidgetOpenTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Wardrobe'**
-  String get wardrobeDashboardWidgetOpenTooltip;
-
-  /// No description provided for @wardrobeDashboardWidgetUnknownItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Unnamed item'**
-  String get wardrobeDashboardWidgetUnknownItem;
 
   /// No description provided for @wardrobeLookOccasionAny.
   ///

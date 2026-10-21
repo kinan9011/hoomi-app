@@ -7,6 +7,7 @@ export 'glass_card.dart';
 export 'glass_chips.dart';
 export 'glass_data.dart';
 export 'glass_detail.dart';
+export 'glass_footer_sheet.dart';
 export 'glass_inputs.dart';
 export 'glass_rows.dart';
 export 'glass_sheet.dart';

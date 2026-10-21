@@ -8,6 +8,7 @@ import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/subscription_tiers_controller.dart';
 import '../../models/admin_models.dart';
 import 'admin_feedback.dart';
@@ -246,14 +247,11 @@ class _AdminTierFormState extends ConsumerState<AdminTierForm> {
     );
 
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          tooltip: l10n.cancel,
-          onPressed: isSubmitting ? null : () => Navigator.pop(context, false),
-        ),
-        title: Text(_isEdit ? l10n.adminEditTier : l10n.adminAddTier),
+      appBar: GlassFormTopBar(
+        title: _isEdit ? l10n.adminEditTier : l10n.adminAddTier,
+        closeLabel: l10n.cancel,
+        closeEnabled: !isSubmitting,
+        onClose: () => Navigator.pop(context, false),
       ),
       body: Form(
         key: _formKey,

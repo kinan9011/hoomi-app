@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +27,8 @@ import 'package:hoomi_app/features/shell/data/module_nav_tree.dart';
 import 'package:hoomi_app/features/shell/data/shell_layout_controller.dart';
 import 'package:hoomi_app/features/shell/data/shell_layout_store.dart';
 import 'package:hoomi_app/features/shell/models/shell_layout.dart';
+import 'package:hoomi_app/features/subscription_tracker/data/subscription_tracker_stats_provider.dart';
+import 'package:hoomi_app/features/subscription_tracker/models/subscription_tracker_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -175,6 +179,7 @@ Future<_CountingLayout> _pump(
   String name = 'Anna Maria',
   Size size = const Size(390, 1200),
   List<Override> overrides = const [],
+  List<RouteBase> routes = const [],
 }) async {
   SharedPreferences.setMockInitialValues(const {});
   final prefs = await SharedPreferences.getInstance();
@@ -207,6 +212,7 @@ Future<_CountingLayout> _pump(
         path: Routes.dashboard_,
         builder: (context, state) => const DashboardScreen(),
       ),
+      ...routes,
     ],
   );
   await tester.pumpWidget(
@@ -526,6 +532,34 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('the subscriptions block opens the module (D4 audit)', (
+    tester,
+  ) async {
+    // The old dashboard widget's one action was "open Subscriptions"; the
+    // block itself does that now.
+    final id = HoomiModule.subscriptionTracker.id;
+    await _pump(
+      tester,
+      home: [HomeBlock.widget(id, HomeBlockSize.wide)],
+      usable: {id},
+      overrides: [
+        subscriptionTrackerStatsProvider.overrideWith(
+          (ref) => Completer<SubscriptionTrackerStats>().future,
+        ),
+      ],
+      routes: [
+        GoRoute(
+          path: Routes.subscriptionTrackerRoot_,
+          builder: (context, state) => const Text('at:subscriptions'),
+        ),
+      ],
+    );
+
+    await tester.tap(find.text(_label(HoomiModule.subscriptionTracker)));
+    await tester.pumpAndSettle();
+    expect(find.text('at:subscriptions'), findsOneWidget);
   });
 
   testWidgets('disabled module block is not rendered', (tester) async {

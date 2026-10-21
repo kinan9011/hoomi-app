@@ -12,7 +12,6 @@ import '../../../food/data/food_repository.dart';
 import '../../../food/models/food_models.dart';
 import '../../data/shopping_stores_controller.dart';
 import '../../models/shopping_models.dart';
-import 'shopping_store_form_sheet.dart' show ShoppingSheetFrame;
 
 class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
   const StoreAisleCategoryMapSheet({super.key, required this.store});
@@ -139,7 +138,7 @@ class _StoreAisleCategoryMapSheetState
     final canSave =
         !(_submitting || _loading || _loadFailed || _aisles.isEmpty);
 
-    return ShoppingSheetFrame(
+    return GlassFooterSheet(
       maxWidth: 760,
       title: l10n.shoppingAisleMappingTitle,
       subtitle: l10n.shoppingAisleMappingDescription,

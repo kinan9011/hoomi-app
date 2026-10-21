@@ -5,13 +5,23 @@ import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_expenses_provider.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
+import 'package:hoomi_app/features/expenses/data/money_hub_provider.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
+import 'package:hoomi_app/features/settings/controllers/active_group_notifier.dart';
+import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockExpensesRepository extends Mock implements ExpensesRepository {}
+
+/// The active collection, without the network.
+class _Group extends ActiveGroupNotifier {
+  _Group(GroupInfo group) {
+    state = group;
+  }
+}
 
 BudgetOut _budget(String id) => BudgetOut(
   id: id,
@@ -164,6 +174,71 @@ void main() {
     registerFallbackValue(TransactionQuery.empty());
   });
 
+  group('hero currency (W9)', () {
+    const gbp = AccountOut(id: 'g', name: 'Pounds', currency: 'GBP');
+
+    Future<ExpensesDashboardData> load(
+      String? collectionCurrency,
+      List<AccountOut> accounts, {
+      GroupInfo? group,
+    }) async {
+      final repo = _MockExpensesRepository();
+      when(() => repo.fetchAccounts()).thenAnswer((_) async => accounts);
+      when(() => repo.fetchBudgets()).thenAnswer((_) async => const []);
+      when(() => repo.fetchTransactions(any())).thenAnswer((inv) async {
+        final q = inv.positionalArguments.first as TransactionQuery;
+        return q.startTime == null
+            ? const TransactionListOut()
+            : TransactionListOut(
+                totalCount: 2,
+                totals: [
+                  TransactionCurrencyTotal(currency: 'GBP', expense: '1000'),
+                  TransactionCurrencyTotal(currency: 'USD', expense: '2500'),
+                ],
+              );
+      });
+      final container = ProviderContainer(
+        overrides: [
+          expensesRepositoryProvider.overrideWithValue(repo),
+          if (group != null)
+            // The real source: the active collection's GroupInfo.
+            activeGroupNotifierProvider.overrideWith((ref) => _Group(group))
+          else
+            moneyCollectionCurrencyProvider.overrideWithValue(
+              collectionCurrency,
+            ),
+        ],
+      );
+      addTearDown(container.dispose);
+      final sub = container.listen(expensesDashboardRawProvider, (_, _) {});
+      addTearDown(sub.close);
+      return container.read(expensesDashboardRawProvider.future);
+    }
+
+    test('Home money uses the collection currency when set', () async {
+      final d = await load('USD', const [gbp]);
+      expect(d.primaryCurrency, 'USD');
+      expect(d.netCurrency, 'USD');
+      expect(d.spentThisMonth, 25);
+    });
+
+    test('the active GroupInfo.currency reaches Home money', () async {
+      final d = await load(null, const [
+        gbp,
+      ], group: const GroupInfo(id: 'g1', name: 'Home', currency: 'usd'));
+      expect(d.netCurrency, 'USD');
+      expect(d.spentThisMonth, 25);
+    });
+
+    test('then the first wallet, then EUR', () async {
+      final wallet = await load(null, const [gbp]);
+      expect(wallet.netCurrency, 'GBP');
+      expect(wallet.spentThisMonth, 10);
+      final none = await load('', const []);
+      expect(none.primaryCurrency, 'EUR');
+    });
+  });
+
   group('derived providers', () {
     TransactionOut tx(String id, String accountId, TransactionType type) =>
         TransactionOut(
@@ -214,27 +289,6 @@ void main() {
       name: 'JP',
       currency: 'JPY',
       balance: '90000',
-    );
-
-    test(
-      'stats carry raw values; no movement this month leaves net null',
-      () async {
-        final c = containerFor(
-          ExpensesDashboardData(
-            accounts: [usd, jpy],
-            budgets: const [],
-            budgetProgress: const {},
-            recentTransactions: const [],
-            netThisMonth: null,
-            primaryCurrency: 'USD',
-          ),
-        );
-        final stats = await read(c, expensesDashboardProvider);
-        expect(stats.netThisMonth, isNull);
-        expect(stats.netThisMonthLabel, isEmpty);
-        expect(stats.lowestBalance, -5);
-        expect(stats.lowestBalanceCurrency, 'USD');
-      },
     );
 
     test('recent rows use their own account currency and raw values', () async {

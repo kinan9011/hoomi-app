@@ -8,6 +8,14 @@ import '../../../core/logging/logs.dart';
 import '../../_shared/module_definitions.dart';
 import '../../preferences/models/user_preferences.dart';
 
+/// Draft fields the user chose in the wizard (see [OnboardingDraftStore.save]).
+const kDraftPickedLocale = 'locale';
+const kDraftPickedCurrency = 'currency';
+
+/// Key inside the draft JSON listing the picked fields (not a
+/// `UserPreferences` field, so `fromJson` ignores it).
+const _pickedKey = '_picked';
+
 /// Local persistence for the onboarding preferences draft.
 ///
 /// The wizard collects `UserPreferences` before the user has authenticated, so
@@ -22,12 +30,20 @@ import '../../preferences/models/user_preferences.dart';
 class OnboardingDraftStore {
   const OnboardingDraftStore();
 
-  /// Serializes [prefs] to JSON and writes it. Failures are logged and
-  /// swallowed — a failed draft save must never block onboarding completion.
-  Future<void> save(UserPreferences prefs) async {
+  /// Serializes [prefs] to JSON and writes it, with the fields the user
+  /// [picked] (an existing account only takes those; the rest are seeded
+  /// defaults). Failures are logged and swallowed — a failed draft save must
+  /// never block onboarding completion.
+  Future<void> save(
+    UserPreferences prefs, {
+    Set<String> picked = const <String>{},
+  }) async {
     try {
       final sp = await SharedPreferences.getInstance();
-      await sp.setString(Env.keyOnboardingDraft, jsonEncode(prefs.toJson()));
+      await sp.setString(
+        Env.keyOnboardingDraft,
+        jsonEncode({...prefs.toJson(), _pickedKey: picked.toList()..sort()}),
+      );
       // ponytail: modules are device-local UI state; mirror them to the
       // dedicated key on every wizard change so the settings page and route
       // gating see them even if sign-in never completes.
@@ -51,6 +67,22 @@ class OnboardingDraftStore {
       return UserPreferences.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (e) {
       printLog('[OnboardingDraftStore] read failed: $e');
+      return null;
+    }
+  }
+
+  /// The fields the user picked in the wizard, or null when unknown (no
+  /// draft, unreadable, or a draft saved before picks were recorded).
+  Future<Set<String>?> readPicked() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      final raw = sp.getString(Env.keyOnboardingDraft);
+      if (raw == null || raw.isEmpty) return null;
+      final picked = (jsonDecode(raw) as Map<String, dynamic>)[_pickedKey];
+      if (picked is! List) return null;
+      return {for (final f in picked) f.toString()};
+    } catch (e) {
+      printLog('[OnboardingDraftStore] readPicked failed: $e');
       return null;
     }
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/one_ui.dart';
+
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'subscription_list_enums.dart';
 
@@ -44,64 +43,35 @@ class _SubscriptionColumnsSheetState extends State<SubscriptionColumnsSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    // Shown in a [showGlassSheet] frame (title + close come from it).
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.subTrackerColumns,
-                style: HoomiOneUi.title(context),
+            for (final col in SubscriptionTableColumn.values)
+              HChip(
+                icon: subscriptionColumnIcon(col),
+                label: subscriptionColumnLabel(l10n, col),
+                selected: _selected.contains(col),
+                onTap: () => _toggleColumn(col),
               ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Wrap(
-              spacing: HoomiSpacing.xs,
-              runSpacing: HoomiSpacing.xs,
-              children: SubscriptionTableColumn.values.map((col) {
-                final isSelected = _selected.contains(col);
-                return FilterChip(
-                  selected: isSelected,
-                  showCheckmark: false,
-                  label: Text(subscriptionColumnLabel(l10n, col)),
-                  avatar: Icon(
-                    subscriptionColumnIcon(col),
-                    size: 16,
-                    color: isSelected ? colors.accentInk : colors.inkMuted,
-                  ),
-                  onSelected: (_) => _toggleColumn(col),
-                  selectedColor: colors.accent,
-                  backgroundColor: colors.surface,
-                  labelStyle: TextStyle(
-                    color: isSelected ? colors.accentInk : colors.ink,
-                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-                    side: BorderSide(
-                      color: isSelected ? colors.accent : colors.hairlineSoft,
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-            const SizedBox(height: HoomiSpacing.xl),
-            FilledButton(
-              onPressed: () {
-                widget.onApply(_selected);
-                Navigator.pop(context);
-              },
-              child: Text(l10n.subTrackerApplyColumns),
-            ),
           ],
         ),
-      ),
+        const SizedBox(height: 18),
+        HButton(
+          full: true,
+          icon: Icons.check_rounded,
+          label: l10n.subTrackerApplyColumns,
+          onPressed: () {
+            widget.onApply(_selected);
+            Navigator.pop(context);
+          },
+        ),
+      ],
     );
   }
 }

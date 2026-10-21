@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Directory Structure
 - **`lib/core/`** – Shared infrastructure: API clients (Dio), auth, routing (GoRouter + manifest-based), theme, logging, WebSocket, Riverpod providers, notifications, biometric auth, background tasks
+- **`lib/core/widgets/glass/`** – The glass design-system primitives (`GlassScreen`, `GlassCard`, buttons, chips, inputs, rows, sheets, toast, background). Import `glass.dart`; read tokens with `context.glass` (`HoomiGlass` theme extension in `lib/core/theme/hoomi_glass.dart`)
 - **`lib/features/`** – 20+ feature modules (auth, dashboard, items, expenses, payments, calendar, printing, admin, etc.) each with models/ → data/ → ui/ pattern
 - **`lib/l10n/`** – Localization (ARB files): English, Arabic, German; generates AppLocalizations
 - **`lib/generated/`** – Build-time generated code (freezed, riverpod, localization)
@@ -128,11 +129,13 @@ routes:
 ### Routing & Navigation
 - **Navigate by name**: `GoRouter.of(context).pushNamed('itemsDetail', pathParameters: {'id': itemId})`
 - **Deep linking**: App Links auto-route URIs via manifest; test with `adb shell am start -a android.intent.action.VIEW -d "hoomi://items/123"`
-- **Chrome flags** (manifest.yaml):
+- **Chrome flags** (manifest.yaml). The shell chrome is the glass top bar (`GlassTopBar`, `lib/features/shell/widgets/glass_top_bar.dart`), not a Material `AppBar`:
   - `show_in_drawer: true` – Route appears in module drawer menu
-  - `show_drawer: true` – The **shell** draws an AppBar with the menu button. Only for branch roots whose screen has **no** AppBar of its own
-  - `show_back_button: true` – The **shell** draws an AppBar with a back button. Only for deeper pages whose screen has **no** AppBar of its own
-  - Screen draws its own AppBar → set both to `false`, or you get two app bars. At a branch root, give that AppBar `leading: shellLeading(context)` (from `adaptive_shell.dart`) so the menu button shows. Deeper pages get Back automatically. Keep an AppBar in loading/error/empty states too, or the user is stuck
+  - `show_drawer: true` – The **shell** draws a `GlassTopBar` with the menu button. Only for branch roots whose screen has **no** top bar of its own
+  - `show_back_button: true` – The **shell** draws a `GlassTopBar` with a Back button. Only for deeper pages whose screen has **no** top bar of its own
+  - Screen draws its own top bar → set both to `false`, or you get two bars. Use `shellTopBar(context, title: ..., actions: ...)` (from `glass_top_bar.dart`): it picks menu at a branch root and Back below it. A screen that still builds a Material `AppBar` at a branch root gives it `leading: shellLeading(context)` (from `adaptive_shell.dart`) so the menu button shows. Keep a top bar in loading/error/empty states too, or the user is stuck
+  - **Forms and selection modes** use `GlassFormTopBar` (close + title + Save) or `shellTopBar(leading: TopBarLeading.close)`. A close-leading bar drops the shell actions (phone search button, desktop search pill, bell, Add) by default; pass `showShellActions: true/false` to override
+  - **Bottom bar** (`GlassBottomBar`, decision D2): Home + up to 3 user shortcuts (`kMaxBarSlots`) + More, plus the Scan button. Shown at tab roots on compact windows only (`atBranchRoot` in `adaptive_shell.dart`); hidden on `/scan` and `/notifications` (`_noBarRoutes`) and on every page below a root. Medium uses a collapsed `DeskSidebar` (76 px rail), wide an expanded one
   - `primary: true` – Route is its own shell branch (module root). Every screen route must be under a primary root or registered in `standalone_routes.dart`. `test/routing/shell_navigation_test.dart` fails otherwise
 
 ### Background Tasks
@@ -144,6 +147,11 @@ routes:
 - Defined in `lib/core/websocket/` with auto-reconnect logic
 - Use WebSocket controller (Riverpod provider) to subscribe to events
 - Handles network interruption + backoff automatically
+
+### Glass UI, Shell Customization & Blur Budget
+- **Primitives**: `lib/core/widgets/glass/` (barrel `glass.dart`). Screens are built on `GlassScreen` + glass rows/cards/sheets, never raw Material cards. Theme tokens come from `context.glass` (`HoomiGlass`); appearance axes (accent hue, background, card style glass/solid/outline, blur 0-40, card cover, tint, radius, text size, bar style floating/docked, density) live in `appearance_notifier.dart`
+- **Customization model**: `ShellLayout` (`lib/features/shell/models/shell_layout.dart`) is the per-user layout: bottom-bar shortcuts (max 3), sidebar/drawer pins, order and hidden apps, Home blocks. It is persisted device-local in SharedPreferences under `shell_layout_v1` (`Env.keyShellLayout`) and mirrored best-effort to the server at `preferences.dashboard_layout['shell_v1']` (D5): the newer copy wins (server newer: adopt it; local newer: push it; a fresh install with a server copy takes the server's). It is per user, not per collection; rendering filters by the collection's enabled modules. The legacy `dashboard_*` keys are removed once `shell_layout_v1` exists (`legacy_dashboard_prefs.dart`); `accent_palette` is removed after the palette-to-hue migration
+- **Blur budget**: every blurring glass surface is a `BackdropFilter`, so wrap long lists/grids of glass cards in `GlassBlurBudget(itemCount: ...)`. Over `kGlassBlurBudget` (24) cards, `GlassCard` drops the per-card blur and keeps the tinted fill and rim. Group blurs with `BackdropGroup` (see `GlassScreen`). Blur 0 or solid/outline card style also skip the filter
 
 ## Architecture Decisions
 
@@ -172,6 +180,11 @@ Features depend on core only, never on each other. Admin feature depends on auth
 | `lib/core/env.dart` | All app-wide constants + --dart-define config |
 | `lib/core/api/` | Dio client, auth interceptors, error mapping, API paths |
 | `lib/core/theme/app_theme.dart` | Material theme + dark mode toggle |
+| `lib/core/theme/hoomi_glass.dart` | `HoomiGlass` theme extension (`context.glass`): accent, blur, card cover, radius, text scale |
+| `lib/core/widgets/glass/` | Glass primitives (`GlassScreen`, `GlassCard`, `HButton`, sheets, toast, background) |
+| `lib/features/shell/models/shell_layout.dart` | `ShellLayout` (bottom-bar shortcuts, sidebar pins/order/hidden, Home blocks) |
+| `lib/features/shell/data/shell_layout_controller.dart` | Loads/saves the layout (`shell_layout_v1`) and mirrors it to the server |
+| `lib/features/shell/widgets/glass_top_bar.dart` | `GlassTopBar`, `shellTopBar`, `GlassFormTopBar` |
 | `lib/core/theme/hoomi_colors.dart` | Design tokens (colors, shadows, radius, spacing) |
 | `lib/features/auth/auth_controller.dart` | Auth state machine + token/user store |
 | `lib/features/payments/` | IAP + subscription gating; gates other premium features |

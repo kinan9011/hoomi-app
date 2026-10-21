@@ -133,43 +133,60 @@ class _ModuleTile extends StatelessWidget {
         ),
     ];
 
+    // With the switch shown it says the name, and the description and
+    // notes follow as the hint, each read once. While toggling (spinner) the
+    // row reads its own text.
+    final hint = [
+      module.description,
+      if (module.critical) l10n.adminModuleRequired,
+      if (!module.allowed) l10n.adminModuleNotInPlan,
+    ].where((s) => s.isNotEmpty).join('\n');
+    final readBySwitch = !isToggling;
     return MergeSemantics(
-      child: HRow(
-        leading: Opacity(
-          opacity: module.enabled ? 1 : 0.55,
-          child: ModIcon(hue: g.hue, icon: Icons.extension_outlined, size: 40),
-        ),
-        title: Text(module.name),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (module.description.isNotEmpty) Text(module.description),
-            if (notes.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Wrap(spacing: 8, runSpacing: 6, children: notes),
-            ],
-          ],
-        ),
-        onTap: canToggle ? () => onChanged(!module.enabled) : null,
-        trailing: isToggling
-            ? const SizedBox.square(
-                dimension: 44,
-                child: Padding(
-                  padding: EdgeInsets.all(10),
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-              )
-            : Opacity(
-                opacity: canToggle ? 1 : 0.5,
-                child: IgnorePointer(
-                  ignoring: !canToggle,
-                  child: HToggle(
-                    value: module.enabled,
-                    semanticLabel: module.name,
-                    onChanged: canToggle ? onChanged : (_) {},
+      child: Semantics(
+        hint: readBySwitch && hint.isNotEmpty ? hint : null,
+        child: HRow(
+          leading: Opacity(
+            opacity: module.enabled ? 1 : 0.55,
+            child: ModIcon(
+              hue: g.hue,
+              icon: Icons.extension_outlined,
+              size: 40,
+            ),
+          ),
+          title: ExcludeSemantics(
+            excluding: readBySwitch,
+            child: Text(module.name),
+          ),
+          subtitle: ExcludeSemantics(
+            excluding: readBySwitch,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (module.description.isNotEmpty) Text(module.description),
+                if (notes.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Wrap(spacing: 8, runSpacing: 6, children: notes),
+                ],
+              ],
+            ),
+          ),
+          onTap: canToggle ? () => onChanged(!module.enabled) : null,
+          trailing: isToggling
+              ? const SizedBox.square(
+                  dimension: 44,
+                  child: Padding(
+                    padding: EdgeInsets.all(10),
+                    child: CircularProgressIndicator(strokeWidth: 2),
                   ),
+                )
+              : HToggle(
+                  value: module.enabled,
+                  semanticLabel: module.name,
+                  enabled: canToggle,
+                  onChanged: onChanged,
                 ),
-              ),
+        ),
       ),
     );
   }
