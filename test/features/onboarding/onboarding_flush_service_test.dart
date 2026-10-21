@@ -114,7 +114,13 @@ class _MemoryLayoutStore implements ShellLayoutStore {
   readLegacyDashboard() async => null;
 }
 
-ProviderContainer _container(_FakeStore store, _FakeRepo repo) {
+/// With [listenToggles], module toggles edit the layout like the real
+/// provider does.
+ProviderContainer _container(
+  _FakeStore store,
+  _FakeRepo repo, {
+  bool listenToggles = false,
+}) {
   SharedPreferences.setMockInitialValues({});
   final c = ProviderContainer(
     overrides: [
@@ -129,6 +135,17 @@ ProviderContainer _container(_FakeStore store, _FakeRepo repo) {
             c.onServerPrefs(next.dashboardLayout);
           }
         }, fireImmediately: true);
+        if (listenToggles) {
+          final toggles = ref
+              .watch(enabledModulesControllerProvider.notifier)
+              .userToggles
+              .listen(
+                (t) => t.enabled
+                    ? c.onModuleEnabled(t.id)
+                    : c.onModuleDisabled(t.id),
+              );
+          ref.onDispose(toggles.cancel);
+        }
         c.load();
         return c;
       }),
@@ -190,6 +207,36 @@ void main() {
       'utilities',
     });
     expect(store.clearCount, 1);
+  });
+
+  test('adopting the server modules does not edit the synced layout', () async {
+    // Final verification: `setAll` used to send user toggles here, which
+    // added a Food icon, stamped the layout newer and pushed it back (D5).
+    const server = ShellLayout(
+      home: [HomeBlock(id: 'wardrobe', kind: HomeBlockKind.icon)],
+      barSlots: ['wardrobe'],
+      sidebarPins: ['wardrobe'],
+      updatedAt: 1000,
+    );
+    final store = _FakeStore(_draft);
+    final repo = _FakeRepo(
+      serverModules: const ['wardrobe', 'food'],
+      serverLayout: {
+        kShellLayoutServerKey: jsonDecode(jsonEncode(server.toJson())),
+      },
+    );
+    final c = _container(store, repo, listenToggles: true);
+    await c.read(shellLayoutControllerProvider.notifier).load();
+
+    await c.read(onboardingFlushServiceProvider).flushIfPending();
+    await pumpEventQueue();
+
+    expect(c.read(shellLayoutControllerProvider), server);
+    expect(c.read(enabledModulesControllerProvider), {
+      for (final m in coreModules) m.id,
+      'wardrobe',
+      'food',
+    });
   });
 
   test('without a synced layout the onboarding layout is set up', () async {

@@ -131,10 +131,12 @@ class EnabledModulesController extends StateNotifier<Set<String>> {
     await _store.write(_optional(next));
   }
 
-  Future<void> setAll(Iterable<String> ids) async {
+  /// With [notify] false the change is not a [userToggles] event (the
+  /// shell layout keeps its blocks, bar and pins as they are).
+  Future<void> setAll(Iterable<String> ids, {bool notify = true}) async {
     await load();
     final next = <String>{for (final m in coreModules) m.id, ...ids};
-    _emitChanges(state, next);
+    if (notify) _emitChanges(state, next);
     state = next;
     _hasLocalState = true;
     await _store.write(_optional(next));

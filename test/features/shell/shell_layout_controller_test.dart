@@ -299,6 +299,16 @@ void main() {
     },
   );
 
+  test('visibleBarSlots never shows more than kMaxBarSlots', () {
+    // An oversized copy (server or old local) is not trimmed in storage.
+    const l = ShellLayout(barSlots: ['food', 'shopping', 'items', 'recipes']);
+    expect(visibleBarSlots(l, {'food', 'shopping', 'items', 'recipes'}), [
+      'food',
+      'shopping',
+      'items',
+    ]);
+  });
+
   test('visibleHome shows today, usable modules and registered widgets', () {
     final l = ShellLayout(
       home: [

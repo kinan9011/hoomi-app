@@ -2,17 +2,20 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
+import 'package:hoomi_app/core/env.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/offline_database_provider.dart';
 import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
+import 'package:hoomi_app/features/dashboard/data/legacy_dashboard_prefs.dart';
 import 'package:hoomi_app/features/onboarding/data/onboarding_draft_store.dart';
 import 'package:hoomi_app/features/preferences/data/preferences_controller.dart';
 import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
 import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -153,6 +156,36 @@ void main() {
           AuthStatus.unauthenticated,
           reason: 'logout emits unauthenticated state',
         );
+      },
+    );
+
+    test(
+      'logout() drops the shell layout and the old dashboard keys',
+      () async {
+        // Final verification: with only the layout removed, the next user's
+        // first load migrated this user's old dashboard sections.
+        SharedPreferences.setMockInitialValues({
+          Env.keyShellLayout: '{}',
+          for (final key in kLegacyDashboardPrefKeys) key: 'x',
+        });
+        when(() => tokenStore.clearToken()).thenAnswer((_) async {});
+        when(() => repository.logout()).thenAnswer((_) async {});
+        final controller = AuthController(
+          read: container.read,
+          tokenStore: tokenStore,
+        );
+        controller.state = AuthState(
+          status: AuthStatus.authenticated,
+          user: user,
+        );
+
+        await controller.logout();
+
+        final sp = await SharedPreferences.getInstance();
+        expect(sp.containsKey(Env.keyShellLayout), isFalse);
+        for (final key in kLegacyDashboardPrefKeys) {
+          expect(sp.containsKey(key), isFalse, reason: key);
+        }
       },
     );
 

@@ -15,6 +15,8 @@ import '../../core/env.dart';
 import '../../core/logging/logs.dart';
 import '../../core/notifications/notification_service.dart';
 import '../_shared/enabled_modules_store.dart';
+import '../dashboard/data/legacy_dashboard_prefs.dart'
+    show kLegacyDashboardPrefKeys;
 import '../preferences/data/preferences_controller.dart';
 import 'data/auth_repository.dart';
 import 'data/social_login.dart';
@@ -702,6 +704,10 @@ class AuthController extends StateNotifier<AuthState> {
       read(preferencesControllerProvider.notifier).clear();
       final sp = await SharedPreferences.getInstance();
       await sp.remove(Env.keyShellLayout);
+      // Else the next user's first load migrates this user's old dashboard.
+      for (final key in kLegacyDashboardPrefKeys) {
+        await sp.remove(key);
+      }
     } catch (e) {
       printLog('[AuthController] _clearSession prefs/layout reset: $e');
     }

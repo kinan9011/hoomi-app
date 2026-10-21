@@ -33,14 +33,16 @@ ShellLayout onboardingLayout(Iterable<String> enabledModules) {
 /// ([EnabledModulesController.setAll]), then, with [replaceLayout], the
 /// [onboardingLayout] ([ShellLayoutController.replaceAll]). The layout goes
 /// last so the per-module side effects of `setAll` don't reorder it. Without
-/// [replaceLayout] the current layout stays (an account's synced copy).
+/// [replaceLayout] the current layout stays (an account's synced copy): the
+/// module changes then send no user toggles, which would edit it, stamp it
+/// newer and mirror it over the server copy (D5).
 Future<void> applyOnboardingModules(
   EnabledModulesController modules,
   ShellLayoutController layout,
   List<String> enabledModules, {
   bool replaceLayout = true,
 }) async {
-  await modules.setAll(enabledModules);
+  await modules.setAll(enabledModules, notify: replaceLayout);
   if (replaceLayout) layout.replaceAll(onboardingLayout(enabledModules));
 }
 

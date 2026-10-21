@@ -378,11 +378,12 @@ ShellLayout migrateFromDashboardSections(
 
 // ── selectors (pure, used by the shell UI) ──
 
-/// Bar shortcuts the user can open right now; storage keeps the rest.
+/// Bar shortcuts the user can open right now (at most [kMaxBarSlots], also
+/// for an oversized server copy); storage keeps the rest.
 List<String> visibleBarSlots(ShellLayout l, Set<String> usable) => [
   for (final id in l.barSlots)
     if (usable.contains(id)) id,
-];
+].take(kMaxBarSlots).toList();
 
 /// Home blocks to render: Today, usable modules, and registered legacy
 /// widgets (`module.widget`) whose module is usable. Unknown ids stay stored.

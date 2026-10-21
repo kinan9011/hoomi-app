@@ -106,7 +106,7 @@ class _FailingModules extends EnabledModulesController {
   _FailingModules() : super(const EnabledModulesStore(), const <String>[]);
 
   @override
-  Future<void> setAll(Iterable<String> ids) async =>
+  Future<void> setAll(Iterable<String> ids, {bool notify = true}) async =>
       throw StateError('disk full');
 }
 
