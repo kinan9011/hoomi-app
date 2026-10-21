@@ -1696,7 +1696,7 @@
     "description": "Tooltip/label for switching to table view."
   },
   "itemsWithoutPhotos": "بدون صور",
-  "itemTagsSection": "Item Tags",
+  "itemTagsSection": "وسوم العنصر",
   "itemValidationLocationRequired": "اختر موقعًا قبل حفظ هذا العنصر.",
   "itemValidationNameRequired": "أدخل اسم العنصر قبل الحفظ.",
   "itemValidationQuantityRequired": "أدخل كمية قبل حفظ هذا العنصر.",
@@ -3161,7 +3161,7 @@
   "printingSpoolLoad": "حمّل",
   "printingSpoolLoadTitle": "حمّل في طابعة",
   "printingSpoolLoaded": "حُمّلت في {printer}",
-  "printingSpoolLoadError": "تعذّر تحميل البكرة. حاول مجدداً.",
+  "printingSpoolLoadIntoPrinterError": "تعذّر تحميل البكرة. حاول مجدداً.",
   "printingSpoolPrintSettings": "إعدادات الطباعة",
   "printingSpoolNozzle": "الفوهة",
   "printingSpoolBed": "السرير",
@@ -4393,7 +4393,7 @@
   },
   "shoppingCreateListSubtitle": "سمِّ القائمة وحدد ميزانية اختيارية أو ابدأ من قالب.",
   "shoppingCreateListTitle": "قائمة تسوق جديدة",
-  "shoppingCreateListTooltip": "Create list",
+  "shoppingCreateListTooltip": "إنشاء قائمة",
   "shoppingDefaultCategoryLabel": "فئة العناصر الافتراضية (اختياري)",
   "shoppingDelete": "حذف",
   "shoppingDeleteAisleContent": "لن تُجمع العناصر المرتبطة بهذا الممر هنا بعد الآن. لا يمكن التراجع عن هذا الإجراء.",
@@ -4614,8 +4614,8 @@
       }
     }
   },
-  "shoppingListsLoadFailure": "Could not load lists. Check your connection and try again.",
-  "shoppingListsLoading": "Loading lists…",
+  "shoppingListsLoadFailure": "تعذّر تحميل القوائم. تحقق من الاتصال وحاول مرة أخرى.",
+  "shoppingListsLoading": "جارٍ تحميل القوائم…",
   "shoppingListsShowingCachedData": "تعذر تحديث القوائم. يتم عرض آخر بيانات تم تحميلها.",
   "shoppingListsTitle": "قوائم التسوق",
   "shoppingListSyncFailure": "تعذر تحميل العناصر الجديدة. حاول مرة أخرى.",
@@ -4680,14 +4680,14 @@
   "@shoppingNewItemsTitle": {
     "description": "Title for new-items sheet"
   },
-  "shoppingNoActiveListsSubtitle": "Create a shopping list to get started.",
-  "shoppingNoActiveListsTitle": "No active lists",
+  "shoppingNoActiveListsSubtitle": "أنشئ قائمة تسوق للبدء.",
+  "shoppingNoActiveListsTitle": "لا توجد قوائم نشطة",
   "shoppingNoAislesMessage": "لا توجد ممرات بعد. أضف ممرًا لتجميع العناصر حسب موقعها.",
   "shoppingNoAislesToMap": "لا توجد ممرات للربط. أضف ممرات أولًا.",
-  "shoppingNoArchivedListsSubtitle": "Archived lists will appear here.",
-  "shoppingNoArchivedListsTitle": "No archived lists",
-  "shoppingNoCompletedListsSubtitle": "Completed lists will appear here.",
-  "shoppingNoCompletedListsTitle": "No completed lists",
+  "shoppingNoArchivedListsSubtitle": "ستظهر القوائم المؤرشفة هنا.",
+  "shoppingNoArchivedListsTitle": "لا توجد قوائم مؤرشفة",
+  "shoppingNoCompletedListsSubtitle": "ستظهر القوائم المكتملة هنا.",
+  "shoppingNoCompletedListsTitle": "لا توجد قوائم مكتملة",
   "shoppingNoFoodItemsFound": "لم يتم العثور على عناصر طعام.",
   "shoppingNoItemsMatchFilters": "لا توجد عناصر تطابق عوامل التصفية",
   "shoppingNoItemsMatchFiltersSubtitle": "امسح عامل تصفية واحدًا أو أكثر لرؤية بقية القائمة.",
@@ -9547,5 +9547,6 @@
     }
   },
   "searchNothingFoundBody": "تحقق من الإملاء أو جرّب كلمة أخرى.",
-  "searchEsc": "Esc"
+  "searchEsc": "Esc",
+  "shellShortcutCtrlK": "Ctrl K"
 }

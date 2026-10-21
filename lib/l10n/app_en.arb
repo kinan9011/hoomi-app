@@ -6374,7 +6374,7 @@
       "printer": {"type": "String"}
     }
   },
-  "printingSpoolLoadError": "Could not load the spool. Try again.",
+  "printingSpoolLoadIntoPrinterError": "Could not load the spool. Try again.",
   "printingSpoolPrintSettings": "Print settings",
   "printingSpoolNozzle": "Nozzle",
   "printingSpoolBed": "Bed",
@@ -17544,5 +17544,7 @@
     }
   },
   "searchNothingFoundBody": "Check the spelling or try another word.",
-  "searchEsc": "Esc"
+  "searchEsc": "Esc",
+  "shellShortcutCtrlK": "Ctrl K",
+  "@shellShortcutCtrlK": {"description": "Keyboard shortcut hint shown in the desktop search pill (modifier key + K)."}
 }

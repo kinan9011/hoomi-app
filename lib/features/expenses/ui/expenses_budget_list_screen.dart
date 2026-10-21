@@ -128,13 +128,18 @@ class BudgetProgressSummary extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                l10n.expensesBudgetProgressLabel(percentText),
-                style: hText(
-                  context,
-                  13,
-                  weight: FontWeight.w700,
-                  color: over ? g.danger.fg : g.inkSoft,
+              // Flexible: "{percent} % verbraucht" at 2x text outgrows 320 px.
+              Flexible(
+                child: Text(
+                  l10n.expensesBudgetProgressLabel(percentText),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: hText(
+                    context,
+                    13,
+                    weight: FontWeight.w700,
+                    color: over ? g.danger.fg : g.inkSoft,
+                  ),
                 ),
               ),
             ],

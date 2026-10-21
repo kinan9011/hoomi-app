@@ -15677,11 +15677,11 @@ abstract class AppLocalizations {
   /// **'Loaded into {printer}'**
   String printingSpoolLoaded(String printer);
 
-  /// Error shown when the spool detail fails to load (not a 404)
+  /// No description provided for @printingSpoolLoadIntoPrinterError.
   ///
   /// In en, this message translates to:
-  /// **'Could not load this spool. Check your connection and try again.'**
-  String get printingSpoolLoadError;
+  /// **'Could not load the spool. Try again.'**
+  String get printingSpoolLoadIntoPrinterError;
 
   /// No description provided for @printingSpoolPrintSettings.
   ///
@@ -39946,6 +39946,12 @@ abstract class AppLocalizations {
   /// **'Open location {name}'**
   String printingSpoolOpenLocationSemantics(String name);
 
+  /// Error shown when the spool detail fails to load (not a 404)
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this spool. Check your connection and try again.'**
+  String get printingSpoolLoadError;
+
   /// Snackbar when deleting a spool fails
   ///
   /// In en, this message translates to:
@@ -46419,6 +46425,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Esc'**
   String get searchEsc;
+
+  /// Keyboard shortcut hint shown in the desktop search pill (modifier key + K).
+  ///
+  /// In en, this message translates to:
+  /// **'Ctrl K'**
+  String get shellShortcutCtrlK;
 }
 
 class _AppLocalizationsDelegate

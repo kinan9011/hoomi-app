@@ -392,7 +392,9 @@ class ShellSearchPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-    final kbd = defaultTargetPlatform == TargetPlatform.macOS ? '⌘K' : 'Ctrl K';
+    final kbd = defaultTargetPlatform == TargetPlatform.macOS
+        ? '⌘K'
+        : l10n.shellShortcutCtrlK;
     final pill = BorderRadius.circular(999);
     return Semantics(
       button: true,

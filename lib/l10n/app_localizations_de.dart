@@ -398,7 +398,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get adminUsersTitle => 'Benutzer';
 
   @override
-  String get all => 'All';
+  String get all => 'Alle';
 
   @override
   String get allFood => 'Alle Lebensmittel';
@@ -1154,7 +1154,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get columns => 'Spalten';
 
   @override
-  String get comingSoon => 'Coming Soon';
+  String get comingSoon => 'Demnächst verfügbar';
 
   @override
   String get commonCancel => 'Abbrechen';
@@ -1226,44 +1226,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String get confirmPasswordLabel => 'Passwort bestätigen';
 
   @override
-  String get conflictKindAdditiveMerge => 'Additive merge';
+  String get conflictKindAdditiveMerge => 'Additive Zusammenführung';
 
   @override
-  String get conflictKindIdempotencyConflict => 'Sync recorded differently';
+  String get conflictKindIdempotencyConflict =>
+      'Synchronisierung anders erfasst';
 
   @override
   String get conflictKindLocalDeletedServerEdited =>
-      'Local deleted, server edited';
+      'Lokal gelöscht, auf dem Server bearbeitet';
 
   @override
-  String get conflictKindLwwLocalNewer => 'Local was newer';
+  String get conflictKindLwwLocalNewer => 'Lokale Version war neuer';
 
   @override
-  String get conflictKindLwwServerNewer => 'Server was newer';
+  String get conflictKindLwwServerNewer => 'Server-Version war neuer';
 
   @override
   String get conflictKindServerDeletedLocalEdited =>
-      'Server deleted, local edited';
+      'Auf dem Server gelöscht, lokal bearbeitet';
 
   @override
-  String get conflictResolvedBadge => 'Conflict resolved';
+  String get conflictResolvedBadge => 'Konflikt gelöst';
 
   @override
-  String get conflictReviewMarkReviewed => 'Mark reviewed';
+  String get conflictReviewMarkReviewed => 'Als geprüft markieren';
 
   @override
   String get conflictReviewSheetEmptyBody =>
-      'Sync is up to date. You\'re all caught up.';
+      'Die Synchronisierung ist aktuell. Alles erledigt.';
 
   @override
-  String get conflictReviewSheetEmptyTitle => 'No unreviewed conflicts';
+  String get conflictReviewSheetEmptyTitle => 'Keine ungeprüften Konflikte';
 
   @override
   String get conflictReviewSheetError =>
-      'Could not load conflicts. Reopen to retry.';
+      'Konflikte konnten nicht geladen werden. Zum Wiederholen erneut öffnen.';
 
   @override
-  String get conflictReviewSheetTitle => 'Conflict review';
+  String get conflictReviewSheetTitle => 'Konfliktprüfung';
 
   @override
   String get connected => 'Verbunden';
@@ -1273,7 +1274,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get couldNotLoadLocation =>
-      'Could not load location. Pull to refresh.';
+      'Ort konnte nicht geladen werden. Zum Aktualisieren ziehen.';
 
   @override
   String get couldNotLoadTags =>
@@ -1614,22 +1615,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get emailInvalidFormat => 'Gib eine gültige E-Mail-Adresse ein';
 
   @override
-  String get error => 'Error';
+  String get error => 'Fehler';
 
   @override
-  String get expensesAddCategoryCta => 'Add Category';
+  String get expensesAddCategoryCta => 'Kategorie hinzufügen';
 
   @override
-  String get expensesAddCategoryTitle => 'Add Category';
+  String get expensesAddCategoryTitle => 'Kategorie hinzufügen';
 
   @override
-  String get expensesAddExplorerCta => 'New explorer';
+  String get expensesAddExplorerCta => 'Neue Auswertung';
 
   @override
-  String get expensesAddTagCta => 'Add Tag';
+  String get expensesAddTagCta => 'Tag hinzufügen';
 
   @override
-  String get expensesAddTagGroupCta => 'Add Group';
+  String get expensesAddTagGroupCta => 'Gruppe hinzufügen';
 
   @override
   String get expensesAddWalletCta => 'Geldbörse hinzufügen';
@@ -1661,110 +1662,112 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesArchiveWalletTooltip => 'Geldbörse archivieren';
 
   @override
-  String get expensesBudgetAddTitle => 'New Budget';
+  String get expensesBudgetAddTitle => 'Neues Budget';
 
   @override
-  String get expensesBudgetAmountInvalid => 'Enter a valid positive amount';
+  String get expensesBudgetAmountInvalid =>
+      'Gib einen gültigen positiven Betrag ein';
 
   @override
-  String get expensesBudgetAmountLabel => 'Amount';
+  String get expensesBudgetAmountLabel => 'Betrag';
 
   @override
-  String get expensesBudgetCategoryLabel => 'Category';
+  String get expensesBudgetCategoryLabel => 'Kategorie';
 
   @override
-  String get expensesBudgetCurrencyLabel => 'Currency';
+  String get expensesBudgetCurrencyLabel => 'Währung';
 
   @override
-  String get expensesBudgetDeleteBody =>
-      'This will permanently remove the budget.';
+  String get expensesBudgetDeleteBody => 'Das Budget wird dauerhaft entfernt.';
 
   @override
-  String get expensesBudgetDeleteCancel => 'Keep';
+  String get expensesBudgetDeleteCancel => 'Behalten';
 
   @override
-  String get expensesBudgetDeleteConfirm => 'Delete';
+  String get expensesBudgetDeleteConfirm => 'Löschen';
 
   @override
-  String get expensesBudgetDeletedSuccess => 'Budget deleted';
+  String get expensesBudgetDeletedSuccess => 'Budget gelöscht';
 
   @override
-  String get expensesBudgetDeleteError => 'Could not delete budget. Try again.';
+  String get expensesBudgetDeleteError =>
+      'Budget konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get expensesBudgetDeleteTitle => 'Delete Budget';
+  String get expensesBudgetDeleteTitle => 'Budget löschen';
 
   @override
-  String get expensesBudgetEditTitle => 'Edit Budget';
+  String get expensesBudgetEditTitle => 'Budget bearbeiten';
 
   @override
-  String get expensesBudgetEndDateLabel => 'End Date';
+  String get expensesBudgetEndDateLabel => 'Enddatum';
 
   @override
-  String get expensesBudgetLimitLabel => 'Spending Limit';
+  String get expensesBudgetLimitLabel => 'Ausgabenlimit';
 
   @override
-  String get expensesBudgetListEmpty => 'No budgets yet';
+  String get expensesBudgetListEmpty => 'Noch keine Budgets';
 
   @override
   String get expensesBudgetListEmptyBody =>
-      'Create a budget to start tracking your spending.';
+      'Erstelle ein Budget, um deine Ausgaben zu verfolgen.';
 
   @override
   String get expensesBudgetListLoadError =>
-      'Could not load budgets. Try again.';
+      'Budgets konnten nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get expensesBudgetNameLabel => 'Budget Name';
+  String get expensesBudgetNameLabel => 'Budgetname';
 
   @override
-  String get expensesBudgetNameRequired => 'Name is required';
+  String get expensesBudgetNameRequired => 'Name ist erforderlich';
 
   @override
-  String get expensesBudgetPeriodCustom => 'Custom';
+  String get expensesBudgetPeriodCustom => 'Benutzerdefiniert';
 
   @override
-  String get expensesBudgetPeriodLabel => 'Period';
+  String get expensesBudgetPeriodLabel => 'Zeitraum';
 
   @override
-  String get expensesBudgetPeriodMonthly => 'Monthly';
+  String get expensesBudgetPeriodMonthly => 'Monatlich';
 
   @override
-  String get expensesBudgetPeriodWeekly => 'Weekly';
+  String get expensesBudgetPeriodWeekly => 'Wöchentlich';
 
   @override
   String expensesBudgetProgressLabel(String percent) {
-    return '$percent% used';
+    return '$percent % verbraucht';
   }
 
   @override
   String expensesBudgetProgressOf(String current, String limit) {
-    return '$current of $limit';
+    return '$current von $limit';
   }
 
   @override
-  String get expensesBudgetRepeatCycleLabel => 'Repeat';
+  String get expensesBudgetRepeatCycleLabel => 'Wiederholen';
 
   @override
-  String get expensesBudgetRolloverLabel => 'Roll over unused budget';
+  String get expensesBudgetRolloverLabel => 'Nicht genutztes Budget übertragen';
 
   @override
-  String get expensesBudgetSave => 'Save Budget';
+  String get expensesBudgetSave => 'Budget speichern';
 
   @override
-  String get expensesBudgetSavedSuccess => 'Budget saved';
+  String get expensesBudgetSavedSuccess => 'Budget gespeichert';
 
   @override
-  String get expensesBudgetSaveError => 'Could not save budget. Try again.';
+  String get expensesBudgetSaveError =>
+      'Budget konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get expensesBudgetsEmpty => 'No active budgets.';
+  String get expensesBudgetsEmpty => 'Keine aktiven Budgets.';
 
   @override
-  String get expensesBudgetsManage => 'Manage';
+  String get expensesBudgetsManage => 'Verwalten';
 
   @override
-  String get expensesBudgetStartDateLabel => 'Start Date';
+  String get expensesBudgetStartDateLabel => 'Startdatum';
 
   @override
   String get expensesBudgetsTitle => 'Budgets';
@@ -1773,130 +1776,132 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesBudgetTitle => 'Budgets';
 
   @override
-  String get expensesBudgetUpdatedSuccess => 'Budget updated';
+  String get expensesBudgetUpdatedSuccess => 'Budget aktualisiert';
 
   @override
   String get expensesCalculatorConfirm => 'Ergebnis übernehmen';
 
   @override
-  String get expensesCategoriesEmpty => 'No categories yet';
+  String get expensesCategoriesEmpty => 'Noch keine Kategorien';
 
   @override
   String get expensesCategoriesEmptyBody =>
-      'Add categories to organize your expenses.';
+      'Füge Kategorien hinzu, um deine Ausgaben zu ordnen.';
 
   @override
   String get expensesCategoriesLoadError =>
-      'Could not load categories. Try again.';
+      'Kategorien konnten nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get expensesCategoriesTitle => 'Categories';
+  String get expensesCategoriesTitle => 'Kategorien';
 
   @override
   String expensesCategoryChildCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count subcategories',
-      one: '1 subcategory',
+      other: '$count Unterkategorien',
+      one: '1 Unterkategorie',
     );
     return '$_temp0';
   }
 
   @override
-  String get expensesCategoryColorLabel => 'Color';
+  String get expensesCategoryColorLabel => 'Farbe';
 
   @override
-  String get expensesCategoryIconLabel => 'Icon';
+  String get expensesCategoryIconLabel => 'Symbol';
 
   @override
-  String get expensesCategoryNameHint => 'e.g. Groceries';
+  String get expensesCategoryNameHint => 'z. B. Lebensmittel';
 
   @override
   String get expensesCategoryNameLabel => 'Name';
 
   @override
-  String get expensesCategoryNameRequired => 'Name is required';
+  String get expensesCategoryNameRequired => 'Name ist erforderlich';
 
   @override
-  String get expensesCategoryNoParent => 'None (top-level)';
+  String get expensesCategoryNoParent => 'Keine (oberste Ebene)';
 
   @override
-  String get expensesCategoryParentLabel => 'Parent category';
+  String get expensesCategoryParentLabel => 'Übergeordnete Kategorie';
 
   @override
-  String get expensesCategoryReorderEmpty => 'No categories to reorder';
+  String get expensesCategoryReorderEmpty => 'Keine Kategorien zum Sortieren';
 
   @override
-  String get expensesCategoryReorderTitle => 'Reorder Categories';
+  String get expensesCategoryReorderTitle => 'Kategorien sortieren';
 
   @override
-  String get expensesCategoryResetDefaults => 'Reset to defaults';
+  String get expensesCategoryResetDefaults => 'Auf Standard zurücksetzen';
 
   @override
-  String get expensesCategorySave => 'Save Category';
+  String get expensesCategorySave => 'Kategorie speichern';
 
   @override
-  String get expensesCategorySaveChanges => 'Save Changes';
+  String get expensesCategorySaveChanges => 'Änderungen speichern';
 
   @override
-  String get expensesCategorySavedSuccess => 'Category saved';
+  String get expensesCategorySavedSuccess => 'Kategorie gespeichert';
 
   @override
-  String get expensesCategorySaveError => 'Could not save category. Try again.';
+  String get expensesCategorySaveError =>
+      'Kategorie konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get expensesCategoryUpdatedSuccess => 'Changes saved';
+  String get expensesCategoryUpdatedSuccess => 'Änderungen gespeichert';
 
   @override
-  String get expensesDashboardRetry => 'Retry';
+  String get expensesDashboardRetry => 'Erneut versuchen';
 
   @override
-  String get expensesDashboardSeeAll => 'See all';
+  String get expensesDashboardSeeAll => 'Alle anzeigen';
 
   @override
-  String get expensesDashboardTitle => 'Expenses';
+  String get expensesDashboardTitle => 'Ausgaben';
 
   @override
-  String get expensesDeleteCategoryBody => 'This cannot be undone.';
+  String get expensesDeleteCategoryBody =>
+      'Dies kann nicht rückgängig gemacht werden.';
 
   @override
-  String get expensesDeleteCategoryCancel => 'Keep Category';
+  String get expensesDeleteCategoryCancel => 'Kategorie behalten';
 
   @override
-  String get expensesDeleteCategoryConfirm => 'Delete Category';
+  String get expensesDeleteCategoryConfirm => 'Kategorie löschen';
 
   @override
   String get expensesDeleteCategoryError =>
-      'Could not delete category. Try again.';
+      'Kategorie konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get expensesDeleteCategorySuccess => 'Category deleted';
+  String get expensesDeleteCategorySuccess => 'Kategorie gelöscht';
 
   @override
-  String get expensesDeleteCategoryTitle => 'Delete category?';
+  String get expensesDeleteCategoryTitle => 'Kategorie löschen?';
 
   @override
-  String get expensesDeleteTagCancel => 'Keep Tag';
+  String get expensesDeleteTagCancel => 'Tag behalten';
 
   @override
-  String get expensesDeleteTagConfirm => 'Delete Tag';
+  String get expensesDeleteTagConfirm => 'Tag löschen';
 
   @override
   String get expensesDeleteTagGroupBody =>
-      'Tags inside the group will be preserved but orphaned.';
+      'Die Tags der Gruppe bleiben erhalten, sind aber keiner Gruppe mehr zugeordnet.';
 
   @override
-  String get expensesDeleteTagGroupCancel => 'Keep Group';
+  String get expensesDeleteTagGroupCancel => 'Gruppe behalten';
 
   @override
-  String get expensesDeleteTagGroupConfirm => 'Delete Group';
+  String get expensesDeleteTagGroupConfirm => 'Gruppe löschen';
 
   @override
-  String get expensesDeleteTagGroupTitle => 'Delete tag group?';
+  String get expensesDeleteTagGroupTitle => 'Tag-Gruppe löschen?';
 
   @override
-  String get expensesDeleteTagTitle => 'Delete tag?';
+  String get expensesDeleteTagTitle => 'Tag löschen?';
 
   @override
   String get expensesDeleteWalletBody =>
@@ -1915,7 +1920,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesDeleteWalletTooltip => 'Geldbörse löschen';
 
   @override
-  String get expensesEditCategoryTitle => 'Edit Category';
+  String get expensesEditCategoryTitle => 'Kategorie bearbeiten';
 
   @override
   String get expensesEditWalletTitle => 'Geldbörse bearbeiten';
@@ -1999,112 +2004,115 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesExchangeRatesTitle => 'Wechselkurse';
 
   @override
-  String get expensesExplorerCancel => 'Cancel';
+  String get expensesExplorerCancel => 'Abbrechen';
 
   @override
-  String get expensesExplorerChartTypeAsset => 'Asset trends';
+  String get expensesExplorerChartTypeAsset => 'Vermögensverlauf';
 
   @override
-  String get expensesExplorerChartTypeCategory => 'Category breakdown';
+  String get expensesExplorerChartTypeCategory => 'Aufteilung nach Kategorie';
 
   @override
-  String get expensesExplorerChartTypeHeatmap => 'Activity heatmap';
+  String get expensesExplorerChartTypeHeatmap => 'Aktivitäts-Heatmap';
 
   @override
-  String get expensesExplorerChartTypeLabel => 'Chart type';
+  String get expensesExplorerChartTypeLabel => 'Diagrammtyp';
 
   @override
-  String get expensesExplorerChartTypeSankey => 'Income → expense flow';
+  String get expensesExplorerChartTypeSankey => 'Fluss Einnahmen → Ausgaben';
 
   @override
-  String get expensesExplorerChartTypeTrend => 'Monthly trend';
+  String get expensesExplorerChartTypeTrend => 'Monatlicher Verlauf';
 
   @override
   String get expensesExplorerDeleteConfirmBody =>
-      'This will permanently remove the explorer and its results.';
+      'Die Auswertung und ihre Ergebnisse werden dauerhaft entfernt.';
 
   @override
-  String get expensesExplorerDeleteConfirmTitle => 'Delete explorer?';
+  String get expensesExplorerDeleteConfirmTitle => 'Auswertung löschen?';
 
   @override
-  String get expensesExplorerDeleteCta => 'Delete';
+  String get expensesExplorerDeleteCta => 'Löschen';
 
   @override
-  String get expensesExplorerDescriptionLabel => 'Description (optional)';
+  String get expensesExplorerDescriptionLabel => 'Beschreibung (optional)';
 
   @override
-  String get expensesExplorerDisplayOrderLabel => 'Display order';
+  String get expensesExplorerDisplayOrderLabel => 'Anzeigereihenfolge';
 
   @override
-  String get expensesExplorerEndTimeLabel => 'End date';
+  String get expensesExplorerEndTimeLabel => 'Enddatum';
 
   @override
-  String get expensesExplorerFavoriteLabel => 'Mark as favorite';
+  String get expensesExplorerFavoriteLabel => 'Als Favorit markieren';
 
   @override
-  String get expensesExplorerFormCreateTitle => 'New explorer';
+  String get expensesExplorerFormCreateTitle => 'Neue Auswertung';
 
   @override
-  String get expensesExplorerFormEditTitle => 'Edit explorer';
+  String get expensesExplorerFormEditTitle => 'Auswertung bearbeiten';
 
   @override
   String get expensesExplorerNameLabel => 'Name';
 
   @override
-  String get expensesExplorerPinnedLabel => 'Pin to top';
+  String get expensesExplorerPinnedLabel => 'Oben anheften';
 
   @override
-  String get expensesExplorerResultsColumnCount => 'Count';
+  String get expensesExplorerResultsColumnCount => 'Anzahl';
 
   @override
-  String get expensesExplorerResultsColumnExpense => 'Expense';
+  String get expensesExplorerResultsColumnExpense => 'Ausgabe';
 
   @override
-  String get expensesExplorerResultsColumnIncome => 'Income';
+  String get expensesExplorerResultsColumnIncome => 'Einnahme';
 
   @override
-  String get expensesExplorerResultsColumnNet => 'Net';
+  String get expensesExplorerResultsColumnNet => 'Netto';
 
   @override
-  String get expensesExplorerResultsEmpty => 'No results yet';
+  String get expensesExplorerResultsEmpty => 'Noch keine Ergebnisse';
 
   @override
   String get expensesExplorerResultsEmptyBody =>
-      'Re-run this explorer to populate rows.';
+      'Führe diese Auswertung erneut aus, um Zeilen zu erhalten.';
 
   @override
-  String get expensesExplorerResultsLoadError => 'Could not load results.';
+  String get expensesExplorerResultsLoadError =>
+      'Ergebnisse konnten nicht geladen werden.';
 
   @override
-  String get expensesExplorerResultsRerun => 'Re-run';
+  String get expensesExplorerResultsRerun => 'Erneut ausführen';
 
   @override
-  String get expensesExplorerResultsTitle => 'Explorer results';
+  String get expensesExplorerResultsTitle => 'Auswertungsergebnisse';
 
   @override
-  String get expensesExplorerSave => 'Save';
+  String get expensesExplorerSave => 'Speichern';
 
   @override
-  String get expensesExplorerSaveError => 'Could not save the explorer.';
+  String get expensesExplorerSaveError =>
+      'Auswertung konnte nicht gespeichert werden.';
 
   @override
-  String get expensesExplorersEmpty => 'No explorers yet';
+  String get expensesExplorersEmpty => 'Noch keine Auswertungen';
 
   @override
   String get expensesExplorersEmptyBody =>
-      'Save a statistics query as an explorer and re-run it any time from here.';
+      'Speichere eine Statistikabfrage als Auswertung und führe sie hier jederzeit erneut aus.';
 
   @override
-  String get expensesExplorersLoadError => 'Could not load explorers.';
+  String get expensesExplorersLoadError =>
+      'Auswertungen konnten nicht geladen werden.';
 
   @override
-  String get expensesExplorerStartTimeLabel => 'Start date';
+  String get expensesExplorerStartTimeLabel => 'Startdatum';
 
   @override
   String get expensesExplorersTitle => 'Explorer';
 
   @override
-  String get expensesExplorerTypeLabel => 'Transaction type';
+  String get expensesExplorerTypeLabel => 'Buchungsart';
 
   @override
   String get expensesFormatCalendarGregorian => 'Gregorianisch';
@@ -2439,30 +2447,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesSettingsSaveCta => 'Speichern';
 
   @override
-  String get expensesImportBatchesEmpty => 'No import batches yet.';
+  String get expensesImportBatchesEmpty => 'Noch keine Importvorgänge.';
 
   @override
-  String get expensesImportBatchesLoadError => 'Could not load import batches.';
+  String get expensesImportBatchesLoadError =>
+      'Importvorgänge konnten nicht geladen werden.';
 
   @override
-  String get expensesImportConfirmError => 'Could not commit the import.';
+  String get expensesImportConfirmError =>
+      'Import konnte nicht übernommen werden.';
 
   @override
   String get expensesImportEmptyPreview =>
-      'No preview yet. Pick a file and tap Preview.';
+      'Noch keine Vorschau. Wähle eine Datei und tippe auf Vorschau.';
 
   @override
   String get expensesImportFormatLabel => 'Format';
 
   @override
-  String get expensesImportPickFile => 'Choose file';
+  String get expensesImportPickFile => 'Datei auswählen';
 
   @override
   String get expensesImportPickFileHint =>
-      'Pick a CSV / OFX / QIF file from your device.';
+      'Wähle eine CSV-, OFX- oder QIF-Datei von deinem Gerät.';
 
   @override
-  String get expensesImportPreviewError => 'Could not preview the file.';
+  String get expensesImportPreviewError => 'Vorschau der Datei nicht möglich.';
 
   @override
   String get expensesImportJobQueued => 'Import eingereiht';
@@ -2506,59 +2516,61 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String expensesImportRollbackDone(Object count) {
-    return 'Rolled back $count transaction(s).';
+    return '$count Buchung(en) zurückgesetzt.';
   }
 
   @override
-  String get expensesImportRuleCancel => 'Cancel';
+  String get expensesImportRuleCancel => 'Abbrechen';
 
   @override
-  String get expensesImportRuleDelete => 'Delete';
+  String get expensesImportRuleDelete => 'Löschen';
 
   @override
-  String get expensesImportRuleDeleted => 'Rule deleted';
+  String get expensesImportRuleDeleted => 'Regel gelöscht';
 
   @override
-  String get expensesImportRuleEdit => 'Edit rule';
+  String get expensesImportRuleEdit => 'Regel bearbeiten';
 
   @override
-  String get expensesImportRuleNew => 'New rule';
+  String get expensesImportRuleNew => 'Neue Regel';
 
   @override
-  String get expensesImportRulePatternHint => 'e.g. *amazon*';
+  String get expensesImportRulePatternHint => 'z. B. *amazon*';
 
   @override
-  String get expensesImportRulePatternLabel => 'Payee pattern';
+  String get expensesImportRulePatternLabel => 'Empfängermuster';
 
   @override
-  String get expensesImportRulePriorityLabel => 'Priority';
+  String get expensesImportRulePriorityLabel => 'Priorität';
 
   @override
-  String get expensesImportRuleSave => 'Save';
+  String get expensesImportRuleSave => 'Speichern';
 
   @override
-  String get expensesImportRuleSaved => 'Rule saved';
+  String get expensesImportRuleSaved => 'Regel gespeichert';
 
   @override
-  String get expensesImportRuleSaveError => 'Could not save the rule.';
+  String get expensesImportRuleSaveError =>
+      'Regel konnte nicht gespeichert werden.';
 
   @override
-  String get expensesImportRulesEmpty => 'No import rules yet.';
+  String get expensesImportRulesEmpty => 'Noch keine Importregeln.';
 
   @override
-  String get expensesImportRulesLoadError => 'Could not load import rules.';
+  String get expensesImportRulesLoadError =>
+      'Importregeln konnten nicht geladen werden.';
 
   @override
-  String get expensesImportRunConfirm => 'Confirm import';
+  String get expensesImportRunConfirm => 'Import bestätigen';
 
   @override
-  String get expensesImportRunPreview => 'Preview';
+  String get expensesImportRunPreview => 'Vorschau';
 
   @override
-  String get expensesImportTabBatches => 'Batches';
+  String get expensesImportTabBatches => 'Vorgänge';
 
   @override
-  String get expensesImportTabRules => 'Rules';
+  String get expensesImportTabRules => 'Regeln';
 
   @override
   String get expensesImportTabClusters => 'Cluster';
@@ -2613,7 +2625,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Cluster abgelehnt — keine Normalisierungsregel erstellt.';
 
   @override
-  String get expensesImportTemplateDownload => 'Download CSV template';
+  String get expensesImportTemplateDownload => 'CSV-Vorlage herunterladen';
 
   @override
   String get expensesImportTitle => 'Import';
@@ -2677,7 +2689,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Verwalte Ausgabeneinstellungen, Schlagwörter, Vorlagen, Wechselkurse, Explorer und Importoptionen.';
 
   @override
-  String get expensesLowBalanceTitle => 'Low balance';
+  String get expensesLowBalanceTitle => 'Niedriger Kontostand';
 
   @override
   String get expensesMapLoadError =>
@@ -2728,39 +2740,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesPictureDeleteBody =>
-      'This picture will be permanently deleted.';
+      'Dieses Bild wird dauerhaft gelöscht.';
 
   @override
-  String get expensesPictureDeleteCancel => 'Cancel';
+  String get expensesPictureDeleteCancel => 'Abbrechen';
 
   @override
-  String get expensesPictureDeleteConfirm => 'Delete';
+  String get expensesPictureDeleteConfirm => 'Löschen';
 
   @override
   String get expensesPictureDeleteError =>
-      'Could not delete picture. Try again.';
+      'Bild konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get expensesPictureDeleteTitle => 'Remove Picture';
+  String get expensesPictureDeleteTitle => 'Bild entfernen';
 
   @override
-  String get expensesPicturesAddCamera => 'Take Photo';
+  String get expensesPicturesAddCamera => 'Foto aufnehmen';
 
   @override
-  String get expensesPicturesAddGallery => 'Add from Gallery';
+  String get expensesPicturesAddGallery => 'Aus Galerie hinzufügen';
 
   @override
-  String get expensesPicturesEmpty => 'No pictures yet';
+  String get expensesPicturesEmpty => 'Noch keine Bilder';
 
   @override
-  String get expensesPicturesLoadError => 'Could not load pictures. Try again.';
+  String get expensesPicturesLoadError =>
+      'Bilder konnten nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get expensesPicturesTitle => 'Pictures';
+  String get expensesPicturesTitle => 'Bilder';
 
   @override
   String get expensesPictureUploadError =>
-      'Could not upload picture. Try again.';
+      'Bild konnte nicht hochgeladen werden. Versuche es erneut.';
 
   @override
   String get expensesReceiptScan => 'Beleg scannen';
@@ -2776,166 +2789,172 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesReceiptScanning => 'Beleg wird gelesen…';
 
   @override
-  String get expensesRecentEmpty => 'No transactions yet.';
+  String get expensesRecentEmpty => 'Noch keine Buchungen.';
 
   @override
-  String get expensesRecentTitle => 'Recent';
+  String get expensesRecentTitle => 'Neueste';
 
   @override
   String get expensesStatisticsAmountsEmpty =>
-      'No amount data for this filter.';
+      'Keine Betragsdaten für diesen Filter.';
 
   @override
-  String get expensesStatisticsAmountsTitle => 'Amounts';
+  String get expensesStatisticsAmountsTitle => 'Beträge';
 
   @override
   String get expensesStatisticsAssetTrendsEmpty =>
-      'No asset-trend data for this filter.';
+      'Keine Vermögensdaten für diesen Filter.';
 
   @override
-  String get expensesStatisticsAssetTrendsTitle => 'Asset trends';
+  String get expensesStatisticsAssetTrendsTitle => 'Vermögensverlauf';
 
   @override
   String get expensesStatisticsCategoriesEmpty =>
-      'No category data for this filter.';
+      'Keine Kategoriedaten für diesen Filter.';
 
   @override
-  String get expensesStatisticsCategoriesTitle => 'By category';
+  String get expensesStatisticsCategoriesTitle => 'Nach Kategorie';
 
   @override
-  String get expensesStatisticsGroupByAccount => 'By account';
+  String get expensesStatisticsGroupByAccount => 'Nach Konto';
 
   @override
-  String get expensesStatisticsGroupByCategory => 'By category';
+  String get expensesStatisticsGroupByCategory => 'Nach Kategorie';
 
   @override
-  String get expensesStatisticsGroupByTag => 'By tag';
+  String get expensesStatisticsGroupByTag => 'Nach Tag';
 
   @override
   String get expensesStatisticsHeatmapEmpty =>
-      'No activity data for this filter.';
+      'Keine Aktivitätsdaten für diesen Filter.';
 
   @override
-  String get expensesStatisticsHeatmapTitle => 'Activity heatmap';
+  String get expensesStatisticsHeatmapTitle => 'Aktivitäts-Heatmap';
 
   @override
-  String get expensesStatisticsLoadError => 'Could not load statistics.';
+  String get expensesStatisticsLoadError =>
+      'Statistiken konnten nicht geladen werden.';
 
   @override
   String get expensesStatisticsMonthlyEmpty =>
-      'No monthly data for this filter.';
+      'Keine Monatsdaten für diesen Filter.';
 
   @override
-  String get expensesStatisticsMonthlyLegendExpense => 'Expense';
+  String get expensesStatisticsMonthlyLegendExpense => 'Ausgabe';
 
   @override
-  String get expensesStatisticsMonthlyLegendIncome => 'Income';
+  String get expensesStatisticsMonthlyLegendIncome => 'Einnahme';
 
   @override
-  String get expensesStatisticsMonthlyTitle => 'Monthly trend';
+  String get expensesStatisticsMonthlyTitle => 'Monatlicher Verlauf';
 
   @override
-  String get expensesStatisticsSankeyEmpty => 'No flow data for this filter.';
+  String get expensesStatisticsSankeyEmpty =>
+      'Keine Flussdaten für diesen Filter.';
 
   @override
-  String get expensesStatisticsSankeyTitle => 'Income → expense flow';
+  String get expensesStatisticsSankeyTitle => 'Fluss Einnahmen → Ausgaben';
 
   @override
-  String get expensesStatisticsTitle => 'Statistics';
+  String get expensesStatisticsTitle => 'Statistiken';
 
   @override
-  String get expensesStatisticsTypeAll => 'All types';
+  String get expensesStatisticsTypeAll => 'Alle Arten';
 
   @override
-  String get expensesStatisticsTypeExpense => 'Expenses';
+  String get expensesStatisticsTypeExpense => 'Ausgaben';
 
   @override
-  String get expensesStatisticsTypeIncome => 'Income';
+  String get expensesStatisticsTypeIncome => 'Einnahmen';
 
   @override
-  String get expensesStatisticsTypeTransfer => 'Transfers';
+  String get expensesStatisticsTypeTransfer => 'Umbuchungen';
 
   @override
-  String get expensesTagColorLabel => 'Color';
+  String get expensesTagColorLabel => 'Farbe';
 
   @override
   String expensesTagCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count tags',
-      one: '1 tag',
+      other: '$count Tags',
+      one: '1 Tag',
     );
     return '$_temp0';
   }
 
   @override
-  String get expensesTagGroupNameLabel => 'Group name';
+  String get expensesTagGroupNameLabel => 'Gruppenname';
 
   @override
-  String get expensesTagGroupNameRequired => 'Group name is required';
+  String get expensesTagGroupNameRequired => 'Gruppenname ist erforderlich';
 
   @override
-  String get expensesTagGroupSaved => 'Tag group saved';
+  String get expensesTagGroupSaved => 'Tag-Gruppe gespeichert';
 
   @override
   String get expensesTagGroupSaveError =>
-      'Could not save tag group. Try again.';
+      'Tag-Gruppe konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get expensesTagGroupsEmpty => 'No tag groups yet';
+  String get expensesTagGroupsEmpty => 'Noch keine Tag-Gruppen';
 
   @override
   String get expensesTagGroupsEmptyBody =>
-      'Group related tags together for easier filtering.';
+      'Fasse zusammengehörige Tags in Gruppen zusammen, um einfacher zu filtern.';
 
   @override
   String get expensesTagGroupsLoadError =>
-      'Could not load tag groups. Try again.';
+      'Tag-Gruppen konnten nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get expensesTagGroupsTitle => 'Tag Groups';
+  String get expensesTagGroupsTitle => 'Tag-Gruppen';
 
   @override
-  String get expensesTagNameLabel => 'Tag name';
+  String get expensesTagNameLabel => 'Tag-Name';
 
   @override
-  String get expensesTagNameRequired => 'Tag name is required';
+  String get expensesTagNameRequired => 'Tag-Name ist erforderlich';
 
   @override
-  String get expensesTagSaved => 'Tag saved';
+  String get expensesTagSaved => 'Tag gespeichert';
 
   @override
-  String get expensesTagSaveError => 'Could not save tag. Try again.';
+  String get expensesTagSaveError =>
+      'Tag konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get expensesTagsEmpty => 'No tags yet';
+  String get expensesTagsEmpty => 'Noch keine Tags';
 
   @override
   String get expensesTagsEmptyBody =>
-      'Add tags to organize and filter your transactions.';
+      'Füge Tags hinzu, um deine Transaktionen zu ordnen und zu filtern.';
 
   @override
-  String get expensesTagsLoadError => 'Could not load tags. Try again.';
+  String get expensesTagsLoadError =>
+      'Tags konnten nicht geladen werden. Versuche es erneut.';
 
   @override
   String get expensesTagsTitle => 'Schlagwörter';
 
   @override
-  String get expensesTemplateMatchEmpty => 'No templates match';
+  String get expensesTemplateMatchEmpty => 'Keine passenden Vorlagen';
 
   @override
-  String get expensesTemplateMatchHint => 'Paste a payee or description';
+  String get expensesTemplateMatchHint =>
+      'Empfänger oder Beschreibung einfügen';
 
   @override
-  String get expensesTemplateMatchLoadError => 'Could not search templates.';
+  String get expensesTemplateMatchLoadError =>
+      'Vorlagen konnten nicht durchsucht werden.';
 
   @override
-  String get expensesTemplateMatchTitle => 'Match Template';
+  String get expensesTemplateMatchTitle => 'Vorlage zuordnen';
 
   @override
   String get expensesTemplatesEmptyBody =>
-      'Templates autofill transactions for recurring payees like rent or salary.';
+      'Vorlagen füllen Transaktionen für wiederkehrende Empfänger wie Miete oder Gehalt automatisch aus.';
 
   @override
   String get expensesTemplatesTitle => 'Vorlagen';
@@ -2989,7 +3008,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionDeleteTitle => 'Transaktion löschen';
 
   @override
-  String get expensesTransactionDestWalletLabel => 'Destination Wallet';
+  String get expensesTransactionDestWalletLabel => 'Zielkonto';
 
   @override
   String get expensesTransactionDestWalletRequired => 'Wähle ein Zielkonto';
@@ -3257,7 +3276,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expiry => 'Ablaufdatum';
 
   @override
-  String get featureComingNext => 'Feature Coming Next';
+  String get featureComingNext => 'Funktion folgt in Kürze';
 
   @override
   String get fileTooLargeAttachment =>
@@ -3265,7 +3284,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fileTooLargeCsv =>
-      'CSV file is too large. Try splitting it into smaller files.';
+      'Die CSV-Datei ist zu groß. Teile sie in kleinere Dateien auf.';
 
   @override
   String get filter => 'Filter';
@@ -4493,22 +4512,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get home => 'Start';
 
   @override
-  String get imageViewerCloseTooltip => 'Close';
+  String get imageViewerCloseTooltip => 'Schließen';
 
   @override
-  String get imageViewerDownloaded => 'Saved to gallery';
+  String get imageViewerDownloaded => 'In der Galerie gespeichert';
 
   @override
-  String get imageViewerDownloadFailed => 'Couldn’t save image';
+  String get imageViewerDownloadFailed =>
+      'Bild konnte nicht gespeichert werden';
 
   @override
-  String get imageViewerDownloadTooltip => 'Save to device';
+  String get imageViewerDownloadTooltip => 'Auf dem Gerät speichern';
 
   @override
-  String get imageViewerEditConfirm => 'Done';
+  String get imageViewerEditConfirm => 'Fertig';
 
   @override
-  String get imageViewerEditFailed => 'Couldn’t open editor';
+  String get imageViewerEditFailed => 'Editor konnte nicht geöffnet werden';
 
   @override
   String get imageViewerEditSynced => 'Bildänderungen gespeichert';
@@ -4518,11 +4538,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bildänderungen konnten nicht gespeichert werden';
 
   @override
-  String get imageViewerEditTooltip => 'Crop / rotate';
+  String get imageViewerEditTooltip => 'Zuschneiden / drehen';
 
   @override
   String imageViewerPageLabel(int index, int total) {
-    return 'Image $index of $total';
+    return 'Bild $index von $total';
   }
 
   @override
@@ -4916,106 +4936,107 @@ class AppLocalizationsDe extends AppLocalizations {
   String get items => 'Artikel';
 
   @override
-  String get itemsAddCustomFieldFilter => 'Add field filter';
+  String get itemsAddCustomFieldFilter => 'Feldfilter hinzufügen';
 
   @override
   String get itemsAppendError =>
-      'More inventory items could not load. The current results are still available.';
+      'Weitere Gegenstände konnten nicht geladen werden. Die aktuellen Ergebnisse sind weiterhin verfügbar.';
 
   @override
-  String get itemsApplyFilters => 'Apply Item Filters';
+  String get itemsApplyFilters => 'Filter anwenden';
 
   @override
   String itemsAssetIdNotFound(String id) {
-    return 'No item found with asset ID #$id';
+    return 'Kein Gegenstand mit Inventarnummer #$id gefunden';
   }
 
   @override
-  String get itemsBulkActionTitle => 'Bulk Edit Items';
+  String get itemsBulkActionTitle => 'Gegenstände gemeinsam bearbeiten';
 
   @override
-  String get itemsBulkAddTags => 'Add Tags to Items';
+  String get itemsBulkAddTags => 'Tags zu Gegenständen hinzufügen';
 
   @override
-  String get itemsBulkApply => 'Apply Bulk Edit';
+  String get itemsBulkApply => 'Änderungen anwenden';
 
   @override
-  String get itemsBulkChooseAction => 'Choose Bulk Edit Action';
+  String get itemsBulkChooseAction => 'Aktion für Mehrfachbearbeitung wählen';
 
   @override
-  String get itemsBulkExportSelected => 'Export selected';
+  String get itemsBulkExportSelected => 'Auswahl exportieren';
 
   @override
-  String get itemsBulkFailure => 'Bulk edit could not be completed.';
+  String get itemsBulkFailure =>
+      'Mehrfachbearbeitung konnte nicht abgeschlossen werden.';
 
   @override
   String itemsBulkPartialSuccess(int updatedCount) {
     String _temp0 = intl.Intl.pluralLogic(
       updatedCount,
       locale: localeName,
-      other: '$updatedCount items updated with some errors',
-      one: '1 item updated with some errors',
-      zero: 'Bulk edit completed with errors',
+      other: '$updatedCount Gegenstände mit einigen Fehlern aktualisiert',
+      one: '1 Gegenstand mit einigen Fehlern aktualisiert',
+      zero: 'Mehrfachbearbeitung mit Fehlern abgeschlossen',
     );
     return '$_temp0';
   }
 
   @override
-  String get itemsBulkRemoveTags => 'Remove Tags from Items';
+  String get itemsBulkRemoveTags => 'Tags von Gegenständen entfernen';
 
   @override
-  String get itemsBulkSetField => 'Set Custom Field';
+  String get itemsBulkSetField => 'Benutzerdefiniertes Feld setzen';
 
   @override
-  String get itemsBulkSetLocation => 'Set Item Location';
+  String get itemsBulkSetLocation => 'Ort festlegen';
 
   @override
-  String get itemsBulkSubmitting => 'Applying bulk edit...';
+  String get itemsBulkSubmitting => 'Änderungen werden angewendet...';
 
   @override
   String itemsBulkSuccess(int updatedCount) {
     String _temp0 = intl.Intl.pluralLogic(
       updatedCount,
       locale: localeName,
-      other: '$updatedCount items updated successfully',
-      one: '1 item updated successfully',
-      zero: 'No items were updated',
+      other: '$updatedCount Gegenstände erfolgreich aktualisiert',
+      one: '1 Gegenstand erfolgreich aktualisiert',
+      zero: 'Keine Gegenstände aktualisiert',
     );
     return '$_temp0';
   }
 
   @override
-  String get itemsClearAllFilters => 'Clear All';
+  String get itemsClearAllFilters => 'Alle zurücksetzen';
 
   @override
-  String get itemsClearSearch => 'Clear Item Search';
+  String get itemsClearSearch => 'Suche löschen';
 
   @override
-  String get itemsCustomFieldName => 'Custom field';
+  String get itemsCustomFieldName => 'Benutzerdefiniertes Feld';
 
   @override
-  String get itemsCustomFieldValue => 'Value';
+  String get itemsCustomFieldValue => 'Wert';
 
   @override
   String get itemsEmptyBody =>
-      'Inventory items will appear here after they are added.';
+      'Gegenstände erscheinen hier, sobald sie hinzugefügt wurden.';
 
   @override
-  String get itemsEmptyTitle => 'No inventory yet';
+  String get itemsEmptyTitle => 'Noch kein Inventar';
 
   @override
   String get itemsError =>
-      'Hoomi could not load your inventory. Check the connection and try again.';
+      'Hoomi konnte dein Inventar nicht laden. Prüfe die Verbindung und versuche es erneut.';
 
   @override
-  String get itemsExcludeSelectedTags => 'Exclude selected tags';
+  String get itemsExcludeSelectedTags => 'Ausgewählte Tags ausschließen';
 
   @override
-  String get itemsExportCsv => 'Export CSV';
+  String get itemsExportCsv => 'CSV exportieren';
 
   @override
   String get itemsExportError =>
-      'Export failed. Check your connection and try again.';
+      'Export fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
   String get itemsFilterAssignedModulesLabel => 'Module';
@@ -5024,10 +5045,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemsFilterItemTypesLabel => 'Elementtypen';
 
   @override
-  String get itemsFilterTitle => 'Apply Item Filters';
+  String get itemsFilterTitle => 'Filter anwenden';
 
   @override
-  String get itemsFilterTooltip => 'Open Item Filters';
+  String get itemsFilterTooltip => 'Filter öffnen';
 
   @override
   String itemStatusLentTo(String name) {
@@ -5041,143 +5062,143 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemStatusWarrantySoon => 'Garantie endet bald';
 
   @override
-  String get itemsHasPhotos => 'Has Photos';
+  String get itemsHasPhotos => 'Mit Fotos';
 
   @override
-  String get itemsImportCsv => 'Import CSV';
+  String get itemsImportCsv => 'CSV importieren';
 
   @override
   String get itemsImportError =>
-      'Import failed. Check CSV format and try again.';
+      'Import fehlgeschlagen. Prüfe das CSV-Format und versuche es erneut.';
 
   @override
-  String get itemsImporting => 'Importing…';
+  String get itemsImporting => 'Wird importiert…';
 
   @override
-  String get itemsIncludeArchived => 'Include Archived Items';
+  String get itemsIncludeArchived => 'Archivierte Gegenstände einbeziehen';
 
   @override
-  String get itemsLoading => 'Loading your inventory...';
+  String get itemsLoading => 'Dein Inventar wird geladen...';
 
   @override
-  String get itemsLoadingMore => 'Loading more inventory items...';
+  String get itemsLoadingMore => 'Weitere Gegenstände werden geladen...';
 
   @override
-  String get itemsLoadMore => 'Load More Items';
+  String get itemsLoadMore => 'Mehr laden';
 
   @override
-  String get itemsLocationChipPrefix => 'Location';
+  String get itemsLocationChipPrefix => 'Ort';
 
   @override
-  String get itemsLocationIdsLabel => 'Locations';
+  String get itemsLocationIdsLabel => 'Orte';
 
   @override
-  String get itemsNoLocations => 'No locations selected';
+  String get itemsNoLocations => 'Keine Orte ausgewählt';
 
   @override
   String get itemsNoResultsBody =>
-      'Try changing the search, filters, or sorting to see more inventory.';
+      'Ändere Suche, Filter oder Sortierung, um mehr zu sehen.';
 
   @override
-  String get itemsNoResultsTitle => 'No matching inventory items';
+  String get itemsNoResultsTitle => 'Keine passenden Gegenstände';
 
   @override
-  String get itemsNoTags => 'No tags';
+  String get itemsNoTags => 'Keine Tags';
 
   @override
-  String get itemsPerPageLabel => 'Items Per Page';
+  String get itemsPerPageLabel => 'Einträge pro Seite';
 
   @override
   String itemsPerPageValue(int count) {
-    return '$count per page';
+    return '$count pro Seite';
   }
 
   @override
-  String get itemsPhotoFilterAny => 'Any';
+  String get itemsPhotoFilterAny => 'Beliebig';
 
   @override
-  String get itemsPhotoFilterLabel => 'Has Photos';
+  String get itemsPhotoFilterLabel => 'Mit Fotos';
 
   @override
-  String get itemsQuantityFieldLabel => 'Quantity';
+  String get itemsQuantityFieldLabel => 'Menge';
 
   @override
   String get itemsQueryError =>
-      'Inventory results could not refresh. The current results are still available.';
+      'Die Ergebnisse konnten nicht aktualisiert werden. Die aktuellen Ergebnisse sind weiterhin verfügbar.';
 
   @override
-  String get itemsRefreshing => 'Refreshing inventory';
+  String get itemsRefreshing => 'Inventar wird aktualisiert';
 
   @override
-  String get itemsRetry => 'Reload Inventory';
+  String get itemsRetry => 'Inventar neu laden';
 
   @override
-  String get itemsRetryLoadMore => 'Retry Loading More Items';
+  String get itemsRetryLoadMore => 'Erneut versuchen, mehr zu laden';
 
   @override
   String get itemsSearchTipsAssetId =>
-      'Start with # to jump directly to an item by asset ID — e.g. #ABC-001';
+      'Beginne mit #, um direkt per Inventarnummer zu einem Gegenstand zu springen – z. B. #ABC-001';
 
   @override
   String get itemsSearchTipsFilter =>
-      'Tap the filter icon to narrow by location, category, or tag';
+      'Tippe auf das Filtersymbol, um nach Ort, Kategorie oder Tag einzugrenzen';
 
   @override
   String get itemsSearchTipsKeyword =>
-      'Type any word to search by name, notes, or description';
+      'Gib ein beliebiges Wort ein, um nach Name, Notizen oder Beschreibung zu suchen';
 
   @override
-  String get itemsSearchTipsTitle => 'Search Tips';
+  String get itemsSearchTipsTitle => 'Suchtipps';
 
   @override
   String itemsSelectedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items selected',
-      one: '1 item selected',
-      zero: 'No items selected',
+      other: '$count Gegenstände ausgewählt',
+      one: '1 Gegenstand ausgewählt',
+      zero: 'Keine Gegenstände ausgewählt',
     );
     return '$_temp0';
   }
 
   @override
   String itemsShownCount(int shownCount, int totalCount) {
-    return '$shownCount of $totalCount items shown';
+    return '$shownCount von $totalCount Gegenständen angezeigt';
   }
 
   @override
   String get itemsSortName => 'Name';
 
   @override
-  String get itemsSortNewest => 'Newest Items';
+  String get itemsSortNewest => 'Neueste zuerst';
 
   @override
-  String get itemsSortTooltip => 'Sort Inventory Results';
+  String get itemsSortTooltip => 'Ergebnisse sortieren';
 
   @override
-  String get itemsSortUpdated => 'Recently Updated';
+  String get itemsSortUpdated => 'Zuletzt aktualisiert';
 
   @override
-  String get itemsSortValueHigh => 'Price: High to Low';
+  String get itemsSortValueHigh => 'Preis: absteigend';
 
   @override
-  String get itemsSortValueLow => 'Price: Low to High';
+  String get itemsSortValueLow => 'Preis: aufsteigend';
 
   @override
-  String get itemsTableColCategory => 'Category';
+  String get itemsTableColCategory => 'Kategorie';
 
   @override
-  String get itemsTableColCondition => 'Condition';
+  String get itemsTableColCondition => 'Zustand';
 
   @override
-  String get itemsTableColLocation => 'Location';
+  String get itemsTableColLocation => 'Ort';
 
   @override
   String get itemsTableColName => 'Name';
 
   @override
-  String get itemsTableColValue => 'Price';
+  String get itemsTableColValue => 'Preis';
 
   @override
   String get itemsTagChipPrefix => 'Tag';
@@ -5187,16 +5208,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemsTaxonomyFiltersUpdated =>
-      'Some saved taxonomy filters were removed because they no longer exist.';
+      'Einige gespeicherte Kategoriefilter wurden entfernt, da sie nicht mehr existieren.';
 
   @override
-  String get itemsViewToggleGrid => 'Grid view';
+  String get itemsViewToggleGrid => 'Rasteransicht';
 
   @override
-  String get itemsViewToggleTable => 'Table view';
+  String get itemsViewToggleTable => 'Tabellenansicht';
 
   @override
-  String get itemsWithoutPhotos => 'Without Photos';
+  String get itemsWithoutPhotos => 'Ohne Fotos';
 
   @override
   String get itemTagsSection => 'Schlagwörter';
@@ -5343,110 +5364,111 @@ class AppLocalizationsDe extends AppLocalizations {
   String get location => 'Ort';
 
   @override
-  String get locationBulkCancel => 'Cancel';
+  String get locationBulkCancel => 'Abbrechen';
 
   @override
   String locationBulkDeleteConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Delete $count items?',
-      one: 'Delete 1 item?',
+      other: '$count Gegenstände löschen?',
+      one: '1 Gegenstand löschen?',
     );
     return '$_temp0';
   }
 
   @override
   String get locationBulkDeleteDescription =>
-      'This permanently removes the selected items.';
+      'Die ausgewählten Gegenstände werden dauerhaft entfernt.';
 
   @override
   String locationBulkDone(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items processed',
-      one: '1 item processed',
+      other: '$count Gegenstände verarbeitet',
+      one: '1 Gegenstand verarbeitet',
     );
     return '$_temp0';
   }
 
   @override
   String locationBulkDuplicateApply(int count) {
-    return 'Duplicate $count items';
+    return '$count Gegenstände duplizieren';
   }
 
   @override
-  String get locationBulkDuplicateTitle => 'Duplicate items';
+  String get locationBulkDuplicateTitle => 'Gegenstände duplizieren';
 
   @override
-  String get locationBulkFailed => 'Bulk action could not be completed.';
+  String get locationBulkFailed =>
+      'Die Sammelaktion konnte nicht abgeschlossen werden.';
 
   @override
   String locationBulkMaintenanceApply(int count) {
-    return 'Apply to $count items';
+    return 'Auf $count Gegenstände anwenden';
   }
 
   @override
-  String get locationBulkMaintenanceCost => 'Cost';
+  String get locationBulkMaintenanceCost => 'Kosten';
 
   @override
-  String get locationBulkMaintenanceName => 'Task name';
+  String get locationBulkMaintenanceName => 'Aufgabenname';
 
   @override
-  String get locationBulkMaintenanceNotes => 'Notes';
+  String get locationBulkMaintenanceNotes => 'Notizen';
 
   @override
-  String get locationBulkMaintenanceScheduled => 'Scheduled date';
+  String get locationBulkMaintenanceScheduled => 'Geplantes Datum';
 
   @override
-  String get locationBulkMaintenanceTitle => 'Create maintenance entry';
+  String get locationBulkMaintenanceTitle => 'Wartungseintrag erstellen';
 
   @override
   String locationBulkPartial(int done, int failed) {
-    return '$done succeeded, $failed failed';
+    return '$done erfolgreich, $failed fehlgeschlagen';
   }
 
   @override
   String locationBulkProgressLabel(int done, int total) {
-    return '$done of $total';
+    return '$done von $total';
   }
 
   @override
-  String get locationFilterTooltip => 'Filter';
+  String get locationFilterTooltip => 'Filtern';
 
   @override
   String locationItemCountLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count Gegenstände',
+      one: '1 Gegenstand',
+      zero: 'Keine Gegenstände',
     );
     return '$_temp0';
   }
 
   @override
-  String get locationLabelAction => 'Print location label';
+  String get locationLabelAction => 'Ortsetikett drucken';
 
   @override
-  String get locationLabelDialogTitle => 'Location label';
+  String get locationLabelDialogTitle => 'Ortsetikett';
 
   @override
-  String get locationLabelPrintAction => 'Print';
+  String get locationLabelPrintAction => 'Drucken';
 
   @override
-  String get locationLabelShareAction => 'Share';
+  String get locationLabelShareAction => 'Teilen';
 
   @override
   String get locations => 'Lagerorte';
 
   @override
-  String get locationsAddMarker => 'Add Marker';
+  String get locationsAddMarker => 'Markierung hinzufügen';
 
   @override
-  String get locationsAddTooltip => 'Add Location';
+  String get locationsAddTooltip => 'Ort hinzufügen';
 
   @override
   String get locationsCatalogEmptyHint => 'Katalog nicht verfügbar';
@@ -5467,69 +5489,69 @@ class AppLocalizationsDe extends AppLocalizations {
   String get locationsCatalogUsedByLabel => 'Verwendet von Modulen';
 
   @override
-  String get locationsCollapseAll => 'Collapse All';
+  String get locationsCollapseAll => 'Alle einklappen';
 
   @override
-  String get locationsDeleteFloorPlan => 'Delete Floor Plan';
+  String get locationsDeleteFloorPlan => 'Grundriss löschen';
 
   @override
   String get locationsDeleteFloorPlanBody =>
-      'This will permanently delete the floor plan image and all markers.';
+      'Das Grundrissbild und alle Markierungen werden dauerhaft gelöscht.';
 
   @override
-  String get locationsDeleteFloorPlanConfirm => 'Delete';
+  String get locationsDeleteFloorPlanConfirm => 'Löschen';
 
   @override
-  String get locationsDeleteFloorPlanDismiss => 'Keep Floor Plan';
+  String get locationsDeleteFloorPlanDismiss => 'Grundriss behalten';
 
   @override
-  String get locationsDeleteFloorPlanTitle => 'Delete floor plan?';
+  String get locationsDeleteFloorPlanTitle => 'Grundriss löschen?';
 
   @override
-  String get locationSearchHint => 'Search items at this location';
+  String get locationSearchHint => 'Gegenstände an diesem Ort suchen';
 
   @override
-  String get locationsExpandAll => 'Expand All';
+  String get locationsExpandAll => 'Alle ausklappen';
 
   @override
-  String get locationsFloorPlan => 'Floor Plan';
+  String get locationsFloorPlan => 'Grundriss';
 
   @override
-  String get locationsFloorPlanEmpty => 'No floor plan yet';
+  String get locationsFloorPlanEmpty => 'Noch kein Grundriss';
 
   @override
   String get locationsFloorPlanEmptyBody =>
-      'Upload an image to map where items live in this location.';
+      'Lade ein Bild hoch, um festzuhalten, wo sich Gegenstände an diesem Ort befinden.';
 
   @override
-  String get locationsFloorPlanFallbackTitle => 'Floor Plan';
+  String get locationsFloorPlanFallbackTitle => 'Grundriss';
 
   @override
   String get locationsFloorPlanLoadError =>
-      'Hoomi could not load the floor plan. Check the connection and try again.';
+      'Hoomi konnte den Grundriss nicht laden. Prüfe die Verbindung und versuche es erneut.';
 
   @override
   String get locationsFloorPlanSaveError =>
-      'Hoomi could not save marker changes. Try again.';
+      'Hoomi konnte die Markierungen nicht speichern. Versuche es erneut.';
 
   @override
   String locationsFloorPlanTitle(String locationName) {
-    return '$locationName — Floor Plan';
+    return '$locationName – Grundriss';
   }
 
   @override
   String get locationsFloorPlanUploadError =>
-      'Hoomi could not upload the floor plan. Check the connection and try again.';
+      'Hoomi konnte den Grundriss nicht hochladen. Prüfe die Verbindung und versuche es erneut.';
 
   @override
   String get locationsItemSearchEmpty =>
-      'No items match your search — try a different term.';
+      'Keine Gegenstände entsprechen deiner Suche – versuche einen anderen Begriff.';
 
   @override
-  String get locationsItemSearchHint => 'Search items...';
+  String get locationsItemSearchHint => 'Gegenstände suchen...';
 
   @override
-  String get locationsItemSearchTitle => 'Select Item';
+  String get locationsItemSearchTitle => 'Gegenstand auswählen';
 
   @override
   String get locationsLoadError =>
@@ -5540,46 +5562,46 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get locationsMarkerPlacementHint =>
-      'Tap anywhere on the floor plan to place a marker.';
+      'Tippe auf eine beliebige Stelle im Grundriss, um eine Markierung zu setzen.';
 
   @override
   String get locationsModule => 'Standorte';
 
   @override
-  String get locationsMoreOptions => 'More options';
+  String get locationsMoreOptions => 'Weitere Optionen';
 
   @override
-  String get locationSortTooltip => 'Sort';
+  String get locationSortTooltip => 'Sortieren';
 
   @override
   String get locationsRefreshError =>
-      'Failed to refresh locations. Check your connection.';
+      'Orte konnten nicht aktualisiert werden. Prüfe deine Verbindung.';
 
   @override
   String get locationsReloadAction => 'Standorte neu laden';
 
   @override
   String locationsRemoveMarkerBody(String itemName) {
-    return 'This will remove the \"$itemName\" marker from the floor plan.';
+    return 'Die Markierung „$itemName“ wird aus dem Grundriss entfernt.';
   }
 
   @override
-  String get locationsRemoveMarkerConfirm => 'Remove';
+  String get locationsRemoveMarkerConfirm => 'Entfernen';
 
   @override
-  String get locationsRemoveMarkerDismiss => 'Keep Marker';
+  String get locationsRemoveMarkerDismiss => 'Markierung behalten';
 
   @override
-  String get locationsRemoveMarkerTitle => 'Remove marker?';
+  String get locationsRemoveMarkerTitle => 'Markierung entfernen?';
 
   @override
-  String get locationsUploadFloorPlan => 'Upload Floor Plan';
+  String get locationsUploadFloorPlan => 'Grundriss hochladen';
 
   @override
-  String get locationViewToggleGrid => 'Grid view';
+  String get locationViewToggleGrid => 'Rasteransicht';
 
   @override
-  String get locationViewToggleTable => 'Table view';
+  String get locationViewToggleTable => 'Tabellenansicht';
 
   @override
   String get loginBackendError =>
@@ -6068,7 +6090,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get modulePlaceholderBody =>
-      'This module route is ready now. Its full workflow will arrive in a later phase.';
+      'Diese Modulseite ist bereits verfügbar. Der vollständige Ablauf folgt in einer späteren Phase.';
 
   @override
   String get more => 'Mehr';
@@ -6187,7 +6209,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noItemPhotosYet => 'Noch keine Fotos';
 
   @override
-  String get noResults => 'No Results';
+  String get noResults => 'Keine Ergebnisse';
 
   @override
   String get notifBell => 'Benachrichtigungen';
@@ -7052,7 +7074,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantrySuppliesNotesLabel => 'Notizen';
 
   @override
-  String get pantrySuppliesPriceLabel => 'Price';
+  String get pantrySuppliesPriceLabel => 'Preis';
 
   @override
   String pantrySuppliesQuantityWithUnit(String quantity, String unit) {
@@ -7334,7 +7356,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get price => 'Preis';
 
   @override
-  String get primaryPhoto => 'Primary Photo';
+  String get primaryPhoto => 'Hauptfoto';
 
   @override
   String get primaryPhotoTooltip => 'Hauptfoto';
@@ -9041,8 +9063,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get printingSpoolLoadError =>
-      'Diese Spule konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
+  String get printingSpoolLoadIntoPrinterError =>
+      'Spule konnte nicht eingelegt werden. Versuche es erneut.';
 
   @override
   String get printingSpoolPrintSettings => 'Druckeinstellungen';
@@ -9536,7 +9558,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get privacyPolicyLabel => 'Datenschutzerklärung';
 
   @override
-  String get profile => 'Profile';
+  String get profile => 'Profil';
 
   @override
   String get profileError =>
@@ -11312,7 +11334,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanUnknownCode => 'Unbekannter Code – kein Hoomi-Artikel';
 
   @override
-  String get search => 'Search';
+  String get search => 'Suchen';
 
   @override
   String get securityActiveSessions => 'Aktive Sitzungen';
@@ -11468,16 +11490,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get securityUnknownDevice => 'Unbekanntes Gerät';
 
   @override
-  String get semanticsAddSpoolMaterial => 'Add spool material';
+  String get semanticsAddSpoolMaterial => 'Spulenmaterial hinzufügen';
 
   @override
   String get semanticsBarChart => 'Balkendiagramm';
 
   @override
-  String get semanticsDonutChart => 'Donut chart';
+  String get semanticsDonutChart => 'Ringdiagramm';
 
   @override
-  String get semanticsLineChart => 'Line chart';
+  String get semanticsLineChart => 'Liniendiagramm';
 
   @override
   String get semanticsOpenCalendarEvent => 'Kalendertermin öffnen';
@@ -11509,13 +11531,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erfordert den Self-Hosting-Tarif. Führe ein Upgrade durch, um einen eigenen Server einzurichten.';
 
   @override
-  String get sessionLoading => 'Checking your Hoomi session...';
+  String get sessionLoading => 'Deine Hoomi-Sitzung wird geprüft...';
 
   @override
   String get setPrimaryPhotoTooltip => 'Als Hauptfoto festlegen';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Einstellungen';
 
   @override
   String get settingsActionError =>
@@ -11994,7 +12016,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingCreateListTitle => 'Neue Einkaufsliste';
 
   @override
-  String get shoppingCreateListTooltip => 'Create list';
+  String get shoppingCreateListTooltip => 'Liste erstellen';
 
   @override
   String get shoppingDefaultCategoryLabel =>
@@ -12406,10 +12428,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingListsLoadFailure =>
-      'Could not load lists. Check your connection and try again.';
+      'Listen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
-  String get shoppingListsLoading => 'Loading lists…';
+  String get shoppingListsLoading => 'Listen werden geladen…';
 
   @override
   String get shoppingListsShowingCachedData =>
@@ -12526,10 +12548,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingNoActiveListsSubtitle =>
-      'Create a shopping list to get started.';
+      'Erstelle eine Einkaufsliste, um loszulegen.';
 
   @override
-  String get shoppingNoActiveListsTitle => 'No active lists';
+  String get shoppingNoActiveListsTitle => 'Keine aktiven Listen';
 
   @override
   String get shoppingNoAislesMessage =>
@@ -12541,17 +12563,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingNoArchivedListsSubtitle =>
-      'Archived lists will appear here.';
+      'Archivierte Listen erscheinen hier.';
 
   @override
-  String get shoppingNoArchivedListsTitle => 'No archived lists';
+  String get shoppingNoArchivedListsTitle => 'Keine archivierten Listen';
 
   @override
   String get shoppingNoCompletedListsSubtitle =>
-      'Completed lists will appear here.';
+      'Abgeschlossene Listen erscheinen hier.';
 
   @override
-  String get shoppingNoCompletedListsTitle => 'No completed lists';
+  String get shoppingNoCompletedListsTitle => 'Keine abgeschlossenen Listen';
 
   @override
   String get shoppingNoFoodItemsFound => 'Keine Lebensmittel gefunden.';
@@ -13526,7 +13548,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerDocumentUrl => 'URL';
 
   @override
-  String get subTrackerDue7d => 'Next 7 days';
+  String get subTrackerDue7d => 'Nächste 7 Tage';
 
   @override
   String get subTrackerEditTitle => 'Abonnement bearbeiten';
@@ -13564,7 +13586,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerExpenses => 'Ausgaben';
 
   @override
-  String get subTrackerExpensesTooltip => 'Expenses';
+  String get subTrackerExpensesTooltip => 'Ausgaben';
 
   @override
   String get subTrackerExportCsv => 'CSV exportieren';
@@ -13607,7 +13629,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String subTrackerImportRowError(int row, String message) {
-    return 'Row $row: $message';
+    return 'Zeile $row: $message';
   }
 
   @override
@@ -13623,7 +13645,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerLoadingExpenses => 'Ausgaben werden geladen …';
 
   @override
-  String get subTrackerLoadingSubscriptions => 'Loading subscriptions...';
+  String get subTrackerLoadingSubscriptions => 'Abonnements werden geladen...';
 
   @override
   String get subTrackerLogExpenseTooltip => 'Als Ausgabe erfassen';
@@ -13641,10 +13663,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerName => 'Name';
 
   @override
-  String get subTrackerNameHint => 'e.g. Netflix';
+  String get subTrackerNameHint => 'z. B. Netflix';
 
   @override
-  String get subTrackerNameLabel => 'Subscription name';
+  String get subTrackerNameLabel => 'Name des Abonnements';
 
   @override
   String get subTrackerNextBilling => 'Nächstes Abrechnungsdatum';
@@ -13697,7 +13719,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerPeriod6m => '6 Monate';
 
   @override
-  String get subTrackerPerMonth => '/mo';
+  String get subTrackerPerMonth => '/Monat';
 
   @override
   String subTrackerPriceHistoryCurrency(String cycle, String currency) {
@@ -13714,7 +13736,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerProviderHint => 'z. B. Netflix GmbH';
 
   @override
-  String get subTrackerReactivateButton => 'Reactivate Subscription';
+  String get subTrackerReactivateButton => 'Abonnement reaktivieren';
 
   @override
   String get subTrackerReactivatedSuccess => 'Abonnement reaktiviert';
@@ -13725,7 +13747,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get subTrackerResumeButton => 'Resume Subscription';
+  String get subTrackerResumeButton => 'Abonnement fortsetzen';
 
   @override
   String get subTrackerResumeDate => 'Fortsetzen am';
@@ -13774,7 +13796,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerSubscriptionsHeader => 'Abonnements';
 
   @override
-  String get subTrackerUrl => 'Website URL';
+  String get subTrackerUrl => 'Website-URL';
 
   @override
   String get subTrackerUrlInvalid =>
@@ -14243,9 +14265,9 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count Gegenstände',
+      one: '1 Gegenstand',
+      zero: 'Keine Gegenstände',
     );
     return '$_temp0';
   }
@@ -14254,20 +14276,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get trashDeleteForever => 'Endgültig löschen';
 
   @override
-  String get trashDeleteForeverConfirm => 'Delete Forever';
+  String get trashDeleteForeverConfirm => 'Endgültig löschen';
 
   @override
   String get trashDeleteForeverConfirmBody =>
-      'This item will be permanently deleted and cannot be recovered.';
+      'Dieser Gegenstand wird dauerhaft gelöscht und kann nicht wiederhergestellt werden.';
 
   @override
-  String get trashDeleteForeverConfirmTitle => 'Delete Forever?';
+  String get trashDeleteForeverConfirmTitle => 'Endgültig löschen?';
 
   @override
-  String get trashDeleteForeverError => 'Could not delete item. Try again.';
+  String get trashDeleteForeverError =>
+      'Gegenstand konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get trashDeleteForeverSuccess => 'Item permanently deleted.';
+  String get trashDeleteForeverSuccess => 'Gegenstand endgültig gelöscht.';
 
   @override
   String get trashEmpty => 'Der Papierkorb ist leer.';
@@ -14352,8 +14375,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count unreviewed conflicts',
-      one: '1 unreviewed conflict',
+      other: '$count ungeprüfte Konflikte',
+      one: '1 ungeprüfter Konflikt',
     );
     return '$_temp0';
   }
@@ -14368,19 +14391,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get upgradeToUnlock => 'Upgrade zum Freischalten';
 
   @override
-  String get utilities => 'Utilities';
+  String get utilities => 'Nebenkosten';
 
   @override
-  String get utilitiesAddContractCta => 'Add Contract';
+  String get utilitiesAddContractCta => 'Vertrag hinzufügen';
 
   @override
-  String get utilitiesAddContractTitle => 'Add Contract';
+  String get utilitiesAddContractTitle => 'Vertrag hinzufügen';
 
   @override
-  String get utilitiesAddDeviceTooltip => 'Add device';
+  String get utilitiesAddDeviceTooltip => 'Gerät hinzufügen';
 
   @override
-  String get utilitiesAddMeterTitle => 'Add Meter';
+  String get utilitiesAddMeterTitle => 'Zähler hinzufügen';
 
   @override
   String get utilitiesAddFirstReading => 'Ersten Zählerstand erfassen';
@@ -14519,50 +14542,51 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erfassen Sie einen ersten Zählerstand oder fügen Sie einen Vertrag hinzu, um die Einrichtung fortzusetzen.';
 
   @override
-  String get utilitiesAddMeterTooltip => 'Add meter';
+  String get utilitiesAddMeterTooltip => 'Zähler hinzufügen';
 
   @override
-  String get utilitiesAddReadingTitle => 'Add reading';
+  String get utilitiesAddReadingTitle => 'Zählerstand erfassen';
 
   @override
-  String get utilitiesAddReadingTooltip => 'Add reading';
+  String get utilitiesAddReadingTooltip => 'Zählerstand erfassen';
 
   @override
-  String get utilitiesBillingModelAllowance => 'Allowance';
+  String get utilitiesBillingModelAllowance => 'Freimenge';
 
   @override
   String get utilitiesBillingModelAllowanceDesc =>
-      'Fixed allowance with overage above the included units.';
+      'Feste Freimenge, Mehrverbrauch über den enthaltenen Einheiten wird berechnet.';
 
   @override
-  String get utilitiesBillingModelFlatRate => 'Flat rate';
+  String get utilitiesBillingModelFlatRate => 'Pauschale';
 
   @override
   String get utilitiesBillingModelFlatRateDesc =>
-      'Single flat price for the whole period.';
+      'Ein Pauschalpreis für den gesamten Zeitraum.';
 
   @override
-  String get utilitiesBillingModelPerUnit => 'Per unit';
+  String get utilitiesBillingModelPerUnit => 'Pro Einheit';
 
   @override
-  String get utilitiesBillingModelPerUnitDesc => 'Charge per unit consumed.';
+  String get utilitiesBillingModelPerUnitDesc =>
+      'Abrechnung pro verbrauchter Einheit.';
 
   @override
   String utilitiesCardBalance(String value) {
-    return 'Balance $value';
+    return 'Saldo $value';
   }
 
   @override
-  String get utilitiesCardBalanceOk => 'On track';
+  String get utilitiesCardBalanceOk => 'Im Plan';
 
   @override
-  String get utilitiesCardBalanceShortfall => 'Shortfall';
+  String get utilitiesCardBalanceShortfall => 'Nachzahlung';
 
   @override
   String get utilitiesCardBalanceUnknown => '—';
 
   @override
-  String get utilitiesCardBalanceWarning => 'Low';
+  String get utilitiesCardBalanceWarning => 'Knapp';
 
   @override
   String utilitiesCardConsumed(String value, String unit) {
@@ -14571,23 +14595,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String utilitiesCardCostToDate(String value) {
-    return 'Cost $value';
+    return 'Kosten $value';
   }
 
   @override
-  String get utilitiesCardLoadingStats => 'Loading stats…';
+  String get utilitiesCardLoadingStats => 'Statistiken werden geladen…';
 
   @override
-  String get utilitiesClearFilters => 'Clear filters';
+  String get utilitiesClearFilters => 'Filter zurücksetzen';
 
   @override
-  String get utilitiesClearSearchTooltip => 'Clear search';
+  String get utilitiesClearSearchTooltip => 'Suche löschen';
 
   @override
-  String get utilitiesColorPickerTitle => 'Pick a Color';
+  String get utilitiesColorPickerTitle => 'Farbe wählen';
 
   @override
-  String get utilitiesContractActive => 'Active';
+  String get utilitiesContractActive => 'Aktiv';
 
   @override
   String utilitiesContractActiveBadgeSemantics(
@@ -14595,83 +14619,85 @@ class AppLocalizationsDe extends AppLocalizations {
     String billingModel,
     String cycle,
   ) {
-    return '$provider, $billingModel, $cycle, active';
+    return '$provider, $billingModel, $cycle, aktiv';
   }
 
   @override
   String utilitiesContractAllowanceWarnDesc(int percent) {
-    return 'Warn when $percent% of the allowance is used.';
+    return 'Warnen, wenn $percent % der Freimenge verbraucht sind.';
   }
 
   @override
-  String get utilitiesContractAllowanceWarnPercent => 'Allowance warning %';
+  String get utilitiesContractAllowanceWarnPercent => 'Freimengen-Warnung %';
 
   @override
-  String get utilitiesContractAutoRenew => 'Auto-renew';
+  String get utilitiesContractAutoRenew => 'Automatisch verlängern';
 
   @override
   String get utilitiesContractAutoRenewHelp =>
       'Legt fest, ob sich dieser Vertrag nach Ablauf automatisch verlängert. Beispiel: Prüfen Sie, ob er automatisch um ein weiteres Jahr verlängert wird.';
 
   @override
-  String get utilitiesContractBasePrice => 'Base price';
+  String get utilitiesContractBasePrice => 'Grundpreis';
 
   @override
   String get utilitiesContractBasePriceDesc =>
-      'Recurring base price for this contract.';
+      'Wiederkehrender Grundpreis für diesen Vertrag.';
 
   @override
   String get utilitiesContractBasePriceHelp =>
       'Der feste Grundpreis pro Abrechnungszeitraum, unabhängig vom Verbrauch. Beispiel: 10 USD Grundpreis pro Monat.';
 
   @override
-  String get utilitiesContractBillingAnnual => 'Annual';
+  String get utilitiesContractBillingAnnual => 'Jährlich';
 
   @override
-  String get utilitiesContractBillingModel => 'Billing model';
+  String get utilitiesContractBillingModel => 'Abrechnungsmodell';
 
   @override
-  String get utilitiesContractBillingModelRequired => 'Select a billing model';
+  String get utilitiesContractBillingModelRequired =>
+      'Wähle ein Abrechnungsmodell';
 
   @override
-  String get utilitiesContractBillingMonthly => 'Monthly';
+  String get utilitiesContractBillingMonthly => 'Monatlich';
 
   @override
-  String get utilitiesContractBillingQuarterly => 'Quarterly';
+  String get utilitiesContractBillingQuarterly => 'Vierteljährlich';
 
   @override
-  String get utilitiesContractCancel => 'Cancel';
+  String get utilitiesContractCancel => 'Abbrechen';
 
   @override
-  String get utilitiesContractCurrency => 'Currency';
+  String get utilitiesContractCurrency => 'Währung';
 
   @override
-  String get utilitiesContractCurrencyChf => 'CHF — Swiss Franc';
+  String get utilitiesContractCurrencyChf => 'CHF — Schweizer Franken';
 
   @override
-  String get utilitiesContractCurrencyCustom => 'Other — enter a 3-letter code';
+  String get utilitiesContractCurrencyCustom =>
+      'Andere — 3-stelligen Code eingeben';
 
   @override
   String get utilitiesContractCurrencyEur => 'EUR — Euro';
 
   @override
-  String get utilitiesContractCurrencyGbp => 'GBP — British Pound';
+  String get utilitiesContractCurrencyGbp => 'GBP — Britisches Pfund';
 
   @override
   String get utilitiesContractCurrencyHelp =>
       'Die für die Abrechnung verwendete Währung. Beispiel: „USD“ oder „EUR“.';
 
   @override
-  String get utilitiesContractCurrencyRequired => 'Enter a currency code';
+  String get utilitiesContractCurrencyRequired => 'Gib einen Währungscode ein';
 
   @override
-  String get utilitiesContractCurrencyUsd => 'USD — US Dollar';
+  String get utilitiesContractCurrencyUsd => 'USD — US-Dollar';
 
   @override
   String get utilitiesContractFieldHelpTitle => 'Hilfe';
 
   @override
-  String get utilitiesContractInactive => 'Inactive';
+  String get utilitiesContractInactive => 'Inaktiv';
 
   @override
   String utilitiesContractInactiveBadgeSemantics(
@@ -14679,15 +14705,15 @@ class AppLocalizationsDe extends AppLocalizations {
     String billingModel,
     String cycle,
   ) {
-    return '$provider, $billingModel, $cycle, inactive';
+    return '$provider, $billingModel, $cycle, inaktiv';
   }
 
   @override
-  String get utilitiesContractIncludedUnits => 'Included units';
+  String get utilitiesContractIncludedUnits => 'Enthaltene Einheiten';
 
   @override
   String get utilitiesContractIncludedUnitsDesc =>
-      'Units included before overage kicks in.';
+      'Einheiten, die enthalten sind, bevor Mehrverbrauch berechnet wird.';
 
   @override
   String get utilitiesContractIncludedUnitsHelp =>
@@ -14695,47 +14721,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractLoadError =>
-      'Could not load contracts. Pull to refresh.';
+      'Verträge konnten nicht geladen werden. Zum Aktualisieren ziehen.';
 
   @override
-  String get utilitiesContractNotes => 'Notes';
+  String get utilitiesContractNotes => 'Notizen';
 
   @override
   String get utilitiesContractNotesHelp =>
       'Zusätzliche Informationen oder Erinnerungen zu diesem Vertrag. Beispiel: „Vor der Verlängerung beim Kundenservice nach einem Rabatt fragen“.';
 
   @override
-  String get utilitiesContractNotesTooLong => 'Maximum 500 characters';
+  String get utilitiesContractNotesTooLong => 'Maximal 500 Zeichen';
 
   @override
-  String get utilitiesContractNumber => 'Contract number';
+  String get utilitiesContractNumber => 'Vertragsnummer';
 
   @override
   String get utilitiesContractNumberHelp =>
       'Ihre Kunden- oder Vertragsnummer für diesen Versorgungsvertrag. Beispiel: „ACC-123456789“.';
 
   @override
-  String get utilitiesContractNumberTooLong => 'Maximum 64 characters';
+  String get utilitiesContractNumberTooLong => 'Maximal 64 Zeichen';
 
   @override
-  String get utilitiesContractOverageRate => 'Overage rate';
+  String get utilitiesContractOverageRate => 'Preis für Mehrverbrauch';
 
   @override
   String get utilitiesContractOverageRateHelp =>
       'Der Preis pro Einheit, der erst nach Überschreiten der enthaltenen Menge gilt. Beispiel: 0,20 pro kWh nach den ersten 100 kWh.';
 
   @override
-  String get utilitiesContractPeriodKind => 'Billing period';
+  String get utilitiesContractPeriodKind => 'Abrechnungszeitraum';
 
   @override
   String get utilitiesContractPeriodKindHelp =>
       'Wie häufig die Abrechnung erfolgt. Beispiel: monatlich, vierteljährlich oder jährlich.';
 
   @override
-  String get utilitiesContractPeriodKindRequired => 'Select a billing period';
+  String get utilitiesContractPeriodKindRequired =>
+      'Wähle einen Abrechnungszeitraum';
 
   @override
-  String get utilitiesContractPeriodStart => 'Period start';
+  String get utilitiesContractPeriodStart => 'Beginn des Zeitraums';
 
   @override
   String get utilitiesContractPeriodStartHelp =>
@@ -14743,13 +14770,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractPeriodStartRequired =>
-      'Select a period start date';
+      'Wähle ein Startdatum für den Zeitraum';
 
   @override
-  String get utilitiesContractPrepayment => 'Prepayment';
+  String get utilitiesContractPrepayment => 'Abschlag';
 
   @override
-  String get utilitiesContractPrepaymentCycle => 'Prepayment cycle';
+  String get utilitiesContractPrepaymentCycle => 'Abschlagsrhythmus';
 
   @override
   String get utilitiesContractPrepaymentCycleHelp =>
@@ -14757,34 +14784,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractPrepaymentDesc =>
-      'Installment amount (Abschlag) paid each cycle.';
+      'Abschlagsbetrag, der in jedem Zyklus gezahlt wird.';
 
   @override
   String get utilitiesContractPrepaymentHelp =>
       'Der geschätzte Betrag, den Sie pro Zeitraum im Voraus zahlen. Beispiel: 50 USD pro Monat.';
 
   @override
-  String get utilitiesContractProvider => 'Provider';
+  String get utilitiesContractProvider => 'Anbieter';
 
   @override
   String get utilitiesContractProviderHelp =>
       'Der Name des Versorgungsunternehmens. Beispiel: „Stadtwerke“ oder „Vodafone“.';
 
   @override
-  String get utilitiesContractProviderRequired => 'Enter a provider name';
+  String get utilitiesContractProviderRequired => 'Gib einen Anbieternamen ein';
 
   @override
-  String get utilitiesContractSave => 'Save';
+  String get utilitiesContractSave => 'Speichern';
 
   @override
-  String get utilitiesContractSaveChanges => 'Save Changes';
+  String get utilitiesContractSaveChanges => 'Änderungen speichern';
 
   @override
-  String get utilitiesContractSavedSuccess => 'Contract saved';
+  String get utilitiesContractSavedSuccess => 'Vertrag gespeichert';
 
   @override
   String get utilitiesContractSaveError =>
-      'Could not save contract. Try again.';
+      'Vertrag konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
   String get utilitiesContractSearchEmpty =>
@@ -14807,31 +14834,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesContractSectionRates => 'Preise und Freimengen';
 
   @override
-  String get utilitiesContractsEmpty => 'No contracts yet';
+  String get utilitiesContractsEmpty => 'Noch keine Verträge';
 
   @override
   String get utilitiesContractsEmptyBody =>
-      'Add a contract to track rates, allowances, and standing charges for this meter.';
+      'Füge einen Vertrag hinzu, um Preise, Freimengen und Grundgebühren für diesen Zähler zu verfolgen.';
 
   @override
   String get utilitiesContractsEmptyInline =>
-      'No contracts attached to this meter.';
+      'Diesem Zähler sind keine Verträge zugeordnet.';
 
   @override
-  String get utilitiesContractsManageCta => 'Manage contracts';
+  String get utilitiesContractsManageCta => 'Verträge verwalten';
 
   @override
   String get utilitiesContractsNoContractSelected =>
-      'No contract selected — adjustments and payments are unavailable until you attach a contract.';
+      'Kein Vertrag ausgewählt – Anpassungen und Zahlungen sind erst verfügbar, wenn du einen Vertrag zuordnest.';
 
   @override
-  String get utilitiesContractsSectionTitle => 'Contracts';
+  String get utilitiesContractsSectionTitle => 'Verträge';
 
   @override
-  String get utilitiesContractStandingCharge => 'Standing charge';
+  String get utilitiesContractStandingCharge => 'Grundgebühr';
 
   @override
-  String get utilitiesContractStandingChargeCycle => 'Standing charge cycle';
+  String get utilitiesContractStandingChargeCycle => 'Rhythmus der Grundgebühr';
 
   @override
   String get utilitiesContractStandingChargeCycleHelp =>
@@ -14839,41 +14866,41 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractStandingChargeDesc =>
-      'Recurring fixed fee charged by the provider.';
+      'Wiederkehrende feste Gebühr des Anbieters.';
 
   @override
   String get utilitiesContractStandingChargeHelp =>
       'Eine feste Gebühr für die Bereitstellung des Anschlusses, unabhängig vom tatsächlichen Verbrauch. Beispiel: 0,50 pro Tag oder 15 pro Monat.';
 
   @override
-  String get utilitiesContractsTitle => 'Contracts';
+  String get utilitiesContractsTitle => 'Verträge';
 
   @override
-  String get utilitiesContractUnitRate => 'Unit rate';
+  String get utilitiesContractUnitRate => 'Arbeitspreis';
 
   @override
   String get utilitiesContractUnitRateDesc =>
-      'Cost per additional unit (above the allowance).';
+      'Kosten pro zusätzlicher Einheit (über der Freimenge).';
 
   @override
   String get utilitiesContractUnitRateHelp =>
       'Der Preis pro verbrauchter Einheit. Beispiel: 0,15 pro kWh.';
 
   @override
-  String get utilitiesContractUpdatedSuccess => 'Contract updated';
+  String get utilitiesContractUpdatedSuccess => 'Vertrag aktualisiert';
 
   @override
-  String get utilitiesContractValidFrom => 'Valid from';
+  String get utilitiesContractValidFrom => 'Gültig ab';
 
   @override
   String get utilitiesContractValidFromHelp =>
       'Das Datum, ab dem der Vertrag gilt. Beispiel: der Tag der Inbetriebnahme.';
 
   @override
-  String get utilitiesContractValidFromRequired => 'Select a valid-from date';
+  String get utilitiesContractValidFromRequired => 'Wähle ein Gültig-ab-Datum';
 
   @override
-  String get utilitiesContractValidUntil => 'Valid until';
+  String get utilitiesContractValidUntil => 'Gültig bis';
 
   @override
   String get utilitiesContractValidUntilHelp =>
@@ -14881,7 +14908,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractValidUntilInPastError =>
-      'Cannot be earlier than valid from';
+      'Darf nicht vor „Gültig ab“ liegen';
 
   @override
   String get utilitiesCostBreakdownBase => 'Grundpreis';
@@ -14899,52 +14926,54 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesCreateAddAnother => 'Erstellen und weiteren hinzufügen';
 
   @override
-  String get utilitiesCsvExportAction => 'Export CSV';
+  String get utilitiesCsvExportAction => 'CSV exportieren';
 
   @override
-  String get utilitiesCsvExportError => 'Could not export CSV. Try again.';
+  String get utilitiesCsvExportError =>
+      'CSV konnte nicht exportiert werden. Versuche es erneut.';
 
   @override
-  String get utilitiesCsvImportCancelAction => 'Cancel';
+  String get utilitiesCsvImportCancelAction => 'Abbrechen';
 
   @override
-  String get utilitiesCsvImportDownloadTemplate => 'Download template';
+  String get utilitiesCsvImportDownloadTemplate => 'Vorlage herunterladen';
 
   @override
-  String get utilitiesCsvImportFailure => 'Could not import CSV. Try again.';
+  String get utilitiesCsvImportFailure =>
+      'CSV konnte nicht importiert werden. Versuche es erneut.';
 
   @override
   String utilitiesCsvImportHeaderMissing(String columns) {
-    return 'Header is missing required column(s): $columns';
+    return 'In der Kopfzeile fehlen erforderliche Spalten: $columns';
   }
 
   @override
-  String get utilitiesCsvImportHeaderValid => 'Header looks good';
+  String get utilitiesCsvImportHeaderValid => 'Kopfzeile ist in Ordnung';
 
   @override
   String get utilitiesCsvImportHint =>
-      'Paste CSV with header row: readingAt,value,readingType,source,deviceId,note';
+      'CSV mit Kopfzeile einfügen: readingAt,value,readingType,source,deviceId,note';
 
   @override
-  String get utilitiesCsvImportParsing => 'Validating…';
+  String get utilitiesCsvImportParsing => 'Wird geprüft…';
 
   @override
-  String get utilitiesCsvImportPasteLabel => 'Paste CSV';
+  String get utilitiesCsvImportPasteLabel => 'CSV einfügen';
 
   @override
-  String get utilitiesCsvImportPreviewTitle => 'Preview (first 10 rows)';
+  String get utilitiesCsvImportPreviewTitle => 'Vorschau (erste 10 Zeilen)';
 
   @override
-  String get utilitiesCsvImportResultErrorsTitle => 'Errors';
+  String get utilitiesCsvImportResultErrorsTitle => 'Fehler';
 
   @override
   String utilitiesCsvImportResultFailed(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count failed rows',
-      one: '1 failed row',
-      zero: 'No failures',
+      other: '$count fehlerhafte Zeilen',
+      one: '1 fehlerhafte Zeile',
+      zero: 'Keine Fehler',
     );
     return '$_temp0';
   }
@@ -14954,9 +14983,9 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count rows imported',
-      one: '1 row imported',
-      zero: 'No rows imported',
+      other: '$count Zeilen importiert',
+      one: '1 Zeile importiert',
+      zero: 'Keine Zeilen importiert',
     );
     return '$_temp0';
   }
@@ -14966,185 +14995,187 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       total,
       locale: localeName,
-      other: '$total rows',
-      one: '1 row',
-      zero: 'No rows',
+      other: '$total Zeilen',
+      one: '1 Zeile',
+      zero: 'Keine Zeilen',
     );
     return '$_temp0';
   }
 
   @override
-  String get utilitiesCsvImportSubmitAction => 'Import';
+  String get utilitiesCsvImportSubmitAction => 'Importieren';
 
   @override
-  String get utilitiesCsvImportSuccess => 'Readings imported';
+  String get utilitiesCsvImportSuccess => 'Zählerstände importiert';
 
   @override
-  String get utilitiesCsvImportTitle => 'Import CSV readings';
+  String get utilitiesCsvImportTitle => 'Zählerstände aus CSV importieren';
 
   @override
   String get utilitiesDeleteContractBody =>
-      'This contract will be permanently removed.';
+      'Dieser Vertrag wird dauerhaft entfernt.';
 
   @override
-  String get utilitiesDeleteContractCancel => 'Keep contract';
+  String get utilitiesDeleteContractCancel => 'Vertrag behalten';
 
   @override
-  String get utilitiesDeleteContractConfirm => 'Delete contract';
+  String get utilitiesDeleteContractConfirm => 'Vertrag löschen';
 
   @override
   String get utilitiesDeleteContractError =>
-      'Could not delete contract. Try again.';
+      'Vertrag konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get utilitiesDeleteContractTitle => 'Delete contract?';
+  String get utilitiesDeleteContractTitle => 'Vertrag löschen?';
 
   @override
   String get utilitiesDeleteDeviceBody =>
-      'This device will be permanently removed.';
+      'Dieses Gerät wird dauerhaft entfernt.';
 
   @override
-  String get utilitiesDeleteDeviceCancel => 'Keep device';
+  String get utilitiesDeleteDeviceCancel => 'Gerät behalten';
 
   @override
-  String get utilitiesDeleteDeviceConfirm => 'Delete device';
+  String get utilitiesDeleteDeviceConfirm => 'Gerät löschen';
 
   @override
   String get utilitiesDeleteDeviceError =>
-      'Could not delete device. Try again.';
+      'Gerät konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get utilitiesDeleteDeviceTitle => 'Delete device?';
+  String get utilitiesDeleteDeviceTitle => 'Gerät löschen?';
 
   @override
   String get utilitiesDeleteMeterBody =>
-      'This meter and all its readings, devices, and contracts will be permanently removed. This cannot be undone.';
+      'Dieser Zähler und alle zugehörigen Zählerstände, Geräte und Verträge werden dauerhaft entfernt. Dies kann nicht rückgängig gemacht werden.';
 
   @override
-  String get utilitiesDeleteMeterCancel => 'Keep meter';
+  String get utilitiesDeleteMeterCancel => 'Zähler behalten';
 
   @override
-  String get utilitiesDeleteMeterConfirm => 'Delete meter';
+  String get utilitiesDeleteMeterConfirm => 'Zähler löschen';
 
   @override
-  String get utilitiesDeleteMeterError => 'Could not delete meter. Try again.';
+  String get utilitiesDeleteMeterError =>
+      'Zähler konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get utilitiesDeleteMeterSuccess => 'Meter deleted';
+  String get utilitiesDeleteMeterSuccess => 'Zähler gelöscht';
 
   @override
-  String get utilitiesDeleteMeterTooltip => 'Delete meter';
+  String get utilitiesDeleteMeterTooltip => 'Zähler löschen';
 
   @override
-  String get utilitiesDeviceActiveLabel => 'Active';
+  String get utilitiesDeviceActiveLabel => 'Aktiv';
 
   @override
-  String get utilitiesDeviceAddTitle => 'Add device';
+  String get utilitiesDeviceAddTitle => 'Gerät hinzufügen';
 
   @override
   String get utilitiesDeviceExternalIdHint =>
-      'Optional HomeAssistant entity id or similar';
+      'Optionale Home-Assistant-Entitäts-ID o. Ä.';
 
   @override
-  String get utilitiesDeviceExternalIdLabel => 'External ID';
+  String get utilitiesDeviceExternalIdLabel => 'Externe ID';
 
   @override
-  String get utilitiesDeviceNameHint => 'e.g. Fridge';
+  String get utilitiesDeviceNameHint => 'z. B. Kühlschrank';
 
   @override
   String get utilitiesDeviceNameLabel => 'Name';
 
   @override
-  String get utilitiesDeviceNameRequired => 'Enter a device name';
+  String get utilitiesDeviceNameRequired => 'Gib einen Gerätenamen ein';
 
   @override
-  String get utilitiesDeviceRenameTitle => 'Rename device';
+  String get utilitiesDeviceRenameTitle => 'Gerät umbenennen';
 
   @override
-  String get utilitiesDeviceSave => 'Save';
+  String get utilitiesDeviceSave => 'Speichern';
 
   @override
-  String get utilitiesDeviceSaveError => 'Could not save device. Try again.';
+  String get utilitiesDeviceSaveError =>
+      'Gerät konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get utilitiesDevicesEmpty => 'No devices yet';
+  String get utilitiesDevicesEmpty => 'Noch keine Geräte';
 
   @override
   String get utilitiesDevicesEmptyBody =>
-      'Add devices attached to this meter to track their power draw.';
+      'Füge Geräte an diesem Zähler hinzu, um ihren Stromverbrauch zu verfolgen.';
 
   @override
   String get utilitiesDevicesEmptyInline =>
-      'No devices yet — devices will appear once added.';
+      'Noch keine Geräte – sie erscheinen hier, sobald sie hinzugefügt wurden.';
 
   @override
   String get utilitiesDevicesLoadError =>
-      'Could not load devices. Pull to refresh.';
+      'Geräte konnten nicht geladen werden. Zum Aktualisieren ziehen.';
 
   @override
-  String get utilitiesDevicesSectionTitle => 'Devices';
+  String get utilitiesDevicesSectionTitle => 'Geräte';
 
   @override
-  String get utilitiesDevicesTitle => 'Devices';
+  String get utilitiesDevicesTitle => 'Geräte';
 
   @override
-  String get utilitiesDownloadCsvAction => 'Download CSV';
+  String get utilitiesDownloadCsvAction => 'CSV herunterladen';
 
   @override
-  String get utilitiesEditContractTitle => 'Edit Contract';
+  String get utilitiesEditContractTitle => 'Vertrag bearbeiten';
 
   @override
-  String get utilitiesEditMeterLabel => 'Edit';
+  String get utilitiesEditMeterLabel => 'Bearbeiten';
 
   @override
-  String get utilitiesEditMeterTitle => 'Edit Meter';
+  String get utilitiesEditMeterTitle => 'Zähler bearbeiten';
 
   @override
   String get utilitiesEmptyBody =>
-      'Add a meter to start tracking your electricity, gas, water, and heating usage.';
+      'Füge einen Zähler hinzu, um deinen Strom-, Gas-, Wasser- und Heizverbrauch zu verfolgen.';
 
   @override
-  String get utilitiesEmptyCta => 'Add Meter';
+  String get utilitiesEmptyCta => 'Zähler hinzufügen';
 
   @override
-  String get utilitiesEmptyHeading => 'No meters yet';
+  String get utilitiesEmptyHeading => 'Noch keine Zähler';
 
   @override
   String get utilitiesErrorState =>
-      'Could not load utilities. Pull to refresh.';
+      'Nebenkosten konnten nicht geladen werden. Zum Aktualisieren ziehen.';
 
   @override
-  String get utilitiesFilterByType => 'Filter by type';
+  String get utilitiesFilterByType => 'Nach Typ filtern';
 
   @override
-  String get utilitiesFilterTooltip => 'Filter Utilities';
+  String get utilitiesFilterTooltip => 'Zähler filtern';
 
   @override
-  String get utilitiesIconOverrideLabel => 'Icon Override';
+  String get utilitiesIconOverrideLabel => 'Eigenes Symbol';
 
   @override
-  String get utilitiesImportCsvAction => 'Import CSV';
+  String get utilitiesImportCsvAction => 'CSV importieren';
 
   @override
-  String get utilitiesInlineAddAction => 'Add';
+  String get utilitiesInlineAddAction => 'Hinzufügen';
 
   @override
-  String get utilitiesInlineAmountLabel => 'Amount';
+  String get utilitiesInlineAmountLabel => 'Betrag';
 
   @override
-  String get utilitiesInlineCancelAction => 'Cancel';
+  String get utilitiesInlineCancelAction => 'Abbrechen';
 
   @override
-  String get utilitiesInlineDateLabel => 'Date';
+  String get utilitiesInlineDateLabel => 'Datum';
 
   @override
-  String get utilitiesInlineDeleteTooltip => 'Delete';
+  String get utilitiesInlineDeleteTooltip => 'Löschen';
 
   @override
-  String get utilitiesInlineEditTooltip => 'Edit';
+  String get utilitiesInlineEditTooltip => 'Bearbeiten';
 
   @override
-  String get utilitiesInlineNoteLabel => 'Note';
+  String get utilitiesInlineNoteLabel => 'Notiz';
 
   @override
   String utilitiesMeterCardSemantics(
@@ -15157,174 +15188,179 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesMeterDeleteBody =>
-      'This permanently removes the meter and all its readings, contracts, devices, prepayments, and payments.';
+      'Der Zähler und alle zugehörigen Zählerstände, Verträge, Geräte, Abschläge und Zahlungen werden dauerhaft entfernt.';
 
   @override
-  String get utilitiesMeterHeaderDelete => 'Delete meter';
+  String get utilitiesMeterHeaderDelete => 'Zähler löschen';
 
   @override
   String utilitiesMeterHeaderDeleteTitle(String name) {
-    return 'Delete $name?';
+    return '$name löschen?';
   }
 
   @override
-  String get utilitiesMeterIconHelp => 'Choose an icon or emoji for this meter';
+  String get utilitiesMeterIconHelp =>
+      'Wähle ein Symbol oder Emoji für diesen Zähler';
 
   @override
-  String get utilitiesMeterNameHint => 'e.g. Kitchen electricity';
+  String get utilitiesMeterNameHint => 'z. B. Strom Küche';
 
   @override
   String get utilitiesMeterNameLabel => 'Name';
 
   @override
-  String get utilitiesMeterNameRequired => 'Enter a meter name';
+  String get utilitiesMeterNameRequired => 'Gib einen Zählernamen ein';
 
   @override
   String get utilitiesMeterNotesHint =>
-      'Anything worth remembering about this meter';
+      'Alles, was du dir zu diesem Zähler merken möchtest';
 
   @override
-  String get utilitiesMeterNotesLabel => 'Notes (optional)';
+  String get utilitiesMeterNotesLabel => 'Notizen (optional)';
 
   @override
   String get utilitiesMeterNumberErrorLength =>
-      'Meter number must be 64 characters or less';
+      'Die Zählernummer darf höchstens 64 Zeichen lang sein';
 
   @override
-  String get utilitiesMeterNumberHint => 'e.g. E-123456';
+  String get utilitiesMeterNumberHint => 'z. B. E-123456';
 
   @override
-  String get utilitiesMeterNumberLabel => 'Meter number';
+  String get utilitiesMeterNumberLabel => 'Zählernummer';
 
   @override
-  String get utilitiesMeterPickerEmpty => 'No meters yet — add one first.';
+  String get utilitiesMeterPickerEmpty =>
+      'Noch keine Zähler – füge zuerst einen hinzu.';
 
   @override
-  String get utilitiesMeterPickerTitle => 'Select a meter';
+  String get utilitiesMeterPickerTitle => 'Zähler auswählen';
 
   @override
-  String get utilitiesMeterSavedSuccess => 'Meter saved';
+  String get utilitiesMeterSavedSuccess => 'Zähler gespeichert';
 
   @override
-  String get utilitiesMeterSaveError => 'Could not save meter. Try again.';
+  String get utilitiesMeterSaveError =>
+      'Zähler konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get utilitiesMeterSelectColor => 'Select Color';
+  String get utilitiesMeterSelectColor => 'Farbe wählen';
 
   @override
-  String get utilitiesMeterSelectIcon => 'Select Icon';
+  String get utilitiesMeterSelectIcon => 'Symbol wählen';
 
   @override
-  String get utilitiesMeterTypeRequired => 'Select a meter type';
+  String get utilitiesMeterTypeRequired => 'Wähle einen Zählertyp';
 
   @override
-  String get utilitiesMeterUnitHint => 'e.g. kWh, m³, L';
+  String get utilitiesMeterUnitHint => 'z. B. kWh, m³, l';
 
   @override
-  String get utilitiesMeterUnitLabel => 'Unit';
+  String get utilitiesMeterUnitLabel => 'Einheit';
 
   @override
-  String get utilitiesMeterUnitRequired => 'Enter a unit';
+  String get utilitiesMeterUnitRequired => 'Gib eine Einheit ein';
 
   @override
-  String get utilitiesMeterUpdatedSuccess => 'Meter updated';
+  String get utilitiesMeterUpdatedSuccess => 'Zähler aktualisiert';
 
   @override
   String get utilitiesNever => 'Nie';
 
   @override
   String get utilitiesNoMatchesBody =>
-      'Try clearing filters or adjusting your search.';
+      'Setze die Filter zurück oder passe deine Suche an.';
 
   @override
-  String get utilitiesNoMatchesTitle => 'No matching meters';
+  String get utilitiesNoMatchesTitle => 'Keine passenden Zähler';
 
   @override
-  String get utilitiesPaymentAddCta => 'Add payment';
+  String get utilitiesPaymentAddCta => 'Zahlung hinzufügen';
 
   @override
-  String get utilitiesPaymentAddError => 'Could not add payment. Try again.';
+  String get utilitiesPaymentAddError =>
+      'Zahlung konnte nicht hinzugefügt werden. Versuche es erneut.';
 
   @override
   String get utilitiesPaymentDeleteError =>
-      'Could not remove payment. Try again.';
+      'Zahlung konnte nicht entfernt werden. Versuche es erneut.';
 
   @override
-  String get utilitiesPaymentDeleteSuccess => 'Payment removed';
+  String get utilitiesPaymentDeleteSuccess => 'Zahlung entfernt';
 
   @override
-  String get utilitiesPaymentEmptyInline => 'No manual payments yet.';
+  String get utilitiesPaymentEmptyInline => 'Noch keine manuellen Zahlungen.';
 
   @override
-  String get utilitiesPaymentLogExpenseTooltip => 'Log as expense';
+  String get utilitiesPaymentLogExpenseTooltip => 'Als Ausgabe erfassen';
 
   @override
-  String get utilitiesPaymentSectionTitle => 'Manual payments';
+  String get utilitiesPaymentSectionTitle => 'Manuelle Zahlungen';
 
   @override
-  String get utilitiesPaymentTotalLabel => 'Total';
+  String get utilitiesPaymentTotalLabel => 'Gesamt';
 
   @override
   String get utilitiesPaymentUpdateError =>
-      'Could not update payment. Try again.';
+      'Zahlung konnte nicht aktualisiert werden. Versuche es erneut.';
 
   @override
-  String get utilitiesPrepaymentAddCta => 'Add adjustment';
+  String get utilitiesPrepaymentAddCta => 'Anpassung hinzufügen';
 
   @override
   String get utilitiesPrepaymentAddError =>
-      'Could not add adjustment. Try again.';
+      'Anpassung konnte nicht hinzugefügt werden. Versuche es erneut.';
 
   @override
   String get utilitiesPrepaymentDeleteError =>
-      'Could not remove adjustment. Try again.';
+      'Anpassung konnte nicht entfernt werden. Versuche es erneut.';
 
   @override
-  String get utilitiesPrepaymentDeleteSuccess => 'Adjustment removed';
+  String get utilitiesPrepaymentDeleteSuccess => 'Anpassung entfernt';
 
   @override
-  String get utilitiesPrepaymentEmptyInline => 'No prepayment adjustments yet.';
+  String get utilitiesPrepaymentEmptyInline =>
+      'Noch keine Abschlagsanpassungen.';
 
   @override
-  String get utilitiesPrepaymentSectionTitle => 'Prepayment adjustments';
+  String get utilitiesPrepaymentSectionTitle => 'Abschlagsanpassungen';
 
   @override
   String get utilitiesPrepaymentUpdateError =>
-      'Could not update adjustment. Try again.';
+      'Anpassung konnte nicht aktualisiert werden. Versuche es erneut.';
 
   @override
-  String get utilitiesPriorPeriodStripTitle => 'vs prior period';
+  String get utilitiesPriorPeriodStripTitle => 'ggü. Vorzeitraum';
 
   @override
   String utilitiesReadingDeleteBody(String value, String date) {
-    return 'Reading value $value on $date will be removed permanently.';
+    return 'Der Zählerstand $value vom $date wird dauerhaft entfernt.';
   }
 
   @override
   String get utilitiesReadingDeleteError =>
-      'Could not delete reading. Try again.';
+      'Zählerstand konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get utilitiesReadingDeleteSuccess => 'Reading deleted';
+  String get utilitiesReadingDeleteSuccess => 'Zählerstand gelöscht';
 
   @override
-  String get utilitiesReadingDeleteTitle => 'Delete this reading?';
+  String get utilitiesReadingDeleteTitle => 'Diesen Zählerstand löschen?';
 
   @override
   String get utilitiesReadingEditError =>
-      'Could not update reading. Try again.';
+      'Zählerstand konnte nicht aktualisiert werden. Versuche es erneut.';
 
   @override
-  String get utilitiesReadingEditTitle => 'Edit reading';
+  String get utilitiesReadingEditTitle => 'Zählerstand bearbeiten';
 
   @override
-  String get utilitiesReadingMode => 'Mode';
+  String get utilitiesReadingMode => 'Modus';
 
   @override
-  String get utilitiesReadingModeCumulative => 'Cumulative';
+  String get utilitiesReadingModeCumulative => 'Kumuliert';
 
   @override
-  String get utilitiesReadingModeDelta => 'Delta';
+  String get utilitiesReadingModeDelta => 'Differenz';
 
   @override
   String get utilitiesReadingNotes => 'Notizen (optional)';
@@ -15334,40 +15370,41 @@ class AppLocalizationsDe extends AppLocalizations {
       'Alles Wissenswerte zu diesem Zählerstand';
 
   @override
-  String get utilitiesReadingRowDeleteTooltip => 'Delete reading';
+  String get utilitiesReadingRowDeleteTooltip => 'Zählerstand löschen';
 
   @override
-  String get utilitiesReadingRowEditTooltip => 'Edit reading';
+  String get utilitiesReadingRowEditTooltip => 'Zählerstand bearbeiten';
 
   @override
-  String get utilitiesReadingSave => 'Save reading';
+  String get utilitiesReadingSave => 'Zählerstand speichern';
 
   @override
-  String get utilitiesReadingSaveChanges => 'Save changes';
+  String get utilitiesReadingSaveChanges => 'Änderungen speichern';
 
   @override
-  String get utilitiesReadingSaveError => 'Could not save reading. Try again.';
+  String get utilitiesReadingSaveError =>
+      'Zählerstand konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get utilitiesReadingsEmpty => 'No readings yet';
+  String get utilitiesReadingsEmpty => 'Noch keine Zählerstände';
 
   @override
   String get utilitiesReadingsEmptyBody =>
-      'Record your first reading to start tracking consumption for this meter.';
+      'Erfasse deinen ersten Zählerstand, um den Verbrauch dieses Zählers zu verfolgen.';
 
   @override
   String get utilitiesReadingsEmptyInline =>
-      'No readings recorded yet for this meter.';
+      'Für diesen Zähler wurden noch keine Zählerstände erfasst.';
 
   @override
   String get utilitiesReadingsLoadError =>
-      'Could not load readings. Pull to refresh.';
+      'Zählerstände konnten nicht geladen werden. Zum Aktualisieren ziehen.';
 
   @override
-  String get utilitiesReadingsLoadingMore => 'Load more';
+  String get utilitiesReadingsLoadingMore => 'Mehr laden';
 
   @override
-  String get utilitiesReadingSource => 'Source';
+  String get utilitiesReadingSource => 'Quelle';
 
   @override
   String get utilitiesReadingSourceApi => 'API';
@@ -15379,22 +15416,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesReadingSourceImport => 'Import';
 
   @override
-  String get utilitiesReadingSourceManual => 'Manual';
+  String get utilitiesReadingSourceManual => 'Manuell';
 
   @override
-  String get utilitiesReadingsSectionTitle => 'Readings';
+  String get utilitiesReadingsSectionTitle => 'Zählerstände';
 
   @override
-  String get utilitiesReadingsTitle => 'Readings';
+  String get utilitiesReadingsTitle => 'Zählerstände';
 
   @override
-  String get utilitiesReadingTimestamp => 'Date & time';
+  String get utilitiesReadingTimestamp => 'Datum & Uhrzeit';
 
   @override
-  String get utilitiesReadingValue => 'Value';
+  String get utilitiesReadingValue => 'Wert';
 
   @override
-  String get utilitiesReadingValueHint => '0.00';
+  String get utilitiesReadingValueHint => '0,00';
 
   @override
   String get utilitiesReadingScan => 'Zähler mit Kamera scannen';
@@ -15404,46 +15441,47 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine Zahl im Foto gefunden. Bitte Wert eintippen.';
 
   @override
-  String get utilitiesReadingValueRequired => 'Enter a value';
+  String get utilitiesReadingValueRequired => 'Gib einen Wert ein';
 
   @override
-  String get utilitiesRefreshError => 'Could not refresh utilities. Try again.';
+  String get utilitiesRefreshError =>
+      'Nebenkosten konnten nicht aktualisiert werden. Versuche es erneut.';
 
   @override
-  String get utilitiesSaveChanges => 'Save Changes';
+  String get utilitiesSaveChanges => 'Änderungen speichern';
 
   @override
-  String get utilitiesSaveMeter => 'Add Meter';
+  String get utilitiesSaveMeter => 'Zähler hinzufügen';
 
   @override
-  String get utilitiesSearchHint => 'Search meters';
+  String get utilitiesSearchHint => 'Zähler suchen';
 
   @override
-  String get utilitiesSortAscending => 'Ascending';
+  String get utilitiesSortAscending => 'Aufsteigend';
 
   @override
-  String get utilitiesSortBy => 'Sort Utilities';
+  String get utilitiesSortBy => 'Zähler sortieren';
 
   @override
-  String get utilitiesStandingChargeCycleDaily => 'Daily';
+  String get utilitiesStandingChargeCycleDaily => 'Täglich';
 
   @override
-  String get utilitiesStandingChargeCycleNone => 'None';
+  String get utilitiesStandingChargeCycleNone => 'Keine';
 
   @override
   String utilitiesStatsAnomaliesBadge(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count anomalies',
-      one: '1 anomaly',
-      zero: 'No anomalies',
+      other: '$count Auffälligkeiten',
+      one: '1 Auffälligkeit',
+      zero: 'Keine Auffälligkeiten',
     );
     return '$_temp0';
   }
 
   @override
-  String get utilitiesStatsAnomaliesHeading => 'Anomalies';
+  String get utilitiesStatsAnomaliesHeading => 'Auffälligkeiten';
 
   @override
   String get utilitiesStatsAnomalyPlusMinus => '±';
@@ -15452,210 +15490,211 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesStatsAnomalySigma => 'σ';
 
   @override
-  String get utilitiesStatsAverageBucket => 'Average per bucket';
+  String get utilitiesStatsAverageBucket => 'Durchschnitt pro Intervall';
 
   @override
-  String get utilitiesStatsBalanceTile => 'Prepayment balance';
+  String get utilitiesStatsBalanceTile => 'Abschlagssaldo';
 
   @override
   String utilitiesStatsBucketCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count buckets',
-      one: '1 bucket',
-      zero: 'No buckets',
+      other: '$count Intervalle',
+      one: '1 Intervall',
+      zero: 'Keine Intervalle',
     );
     return '$_temp0';
   }
 
   @override
-  String get utilitiesStatsComparePrior => 'Compare to prior period';
+  String get utilitiesStatsComparePrior => 'Mit Vorzeitraum vergleichen';
 
   @override
-  String get utilitiesStatsConsumedTile => 'Consumed';
+  String get utilitiesStatsConsumedTile => 'Verbraucht';
 
   @override
-  String get utilitiesStatsCustomApply => 'Apply';
+  String get utilitiesStatsCustomApply => 'Anwenden';
 
   @override
   String get utilitiesStatsCustomInvalid =>
-      'From must be before To and not in the future';
+      '„Von“ muss vor „Bis“ liegen und darf nicht in der Zukunft sein';
 
   @override
-  String get utilitiesStatsCustomRangeTitle => 'Custom date range';
+  String get utilitiesStatsCustomRangeTitle => 'Eigener Zeitraum';
 
   @override
-  String get utilitiesStatsDeltaConsumption => 'Consumption vs prior';
+  String get utilitiesStatsDeltaConsumption => 'Verbrauch ggü. Vorzeitraum';
 
   @override
-  String get utilitiesStatsDeltaCost => 'Cost vs prior';
+  String get utilitiesStatsDeltaCost => 'Kosten ggü. Vorzeitraum';
 
   @override
-  String get utilitiesStatsDeviceBreakdown => 'Device breakdown';
+  String get utilitiesStatsDeviceBreakdown => 'Aufteilung nach Gerät';
 
   @override
-  String get utilitiesStatsEmpty => 'No readings in this period';
+  String get utilitiesStatsEmpty => 'Keine Zählerstände in diesem Zeitraum';
 
   @override
-  String get utilitiesStatsFilterTitle => 'Chart Settings';
+  String get utilitiesStatsFilterTitle => 'Diagrammeinstellungen';
 
   @override
-  String get utilitiesStatsGranularityAuto => 'Auto';
+  String get utilitiesStatsGranularityAuto => 'Automatisch';
 
   @override
-  String get utilitiesStatsGranularityDay => 'Day';
+  String get utilitiesStatsGranularityDay => 'Tag';
 
   @override
   String utilitiesStatsGranularityLabel(String value) {
-    return 'Granularity: $value';
+    return 'Auflösung: $value';
   }
 
   @override
-  String get utilitiesStatsGranularityMonth => 'Month';
+  String get utilitiesStatsGranularityMonth => 'Monat';
 
   @override
-  String get utilitiesStatsGranularityQuarter => 'Quarter';
+  String get utilitiesStatsGranularityQuarter => 'Quartal';
 
   @override
-  String get utilitiesStatsGranularityWeek => 'Week';
+  String get utilitiesStatsGranularityWeek => 'Woche';
 
   @override
-  String get utilitiesStatsGranularityYear => 'Year';
+  String get utilitiesStatsGranularityYear => 'Jahr';
 
   @override
   String get utilitiesStatsInstructionCompare =>
-      'Enable \'Compare to prior period\' to see how your current consumption and costs stack up against the preceding date range.';
+      'Aktiviere „Mit Vorzeitraum vergleichen“, um deinen aktuellen Verbrauch und deine Kosten mit dem vorherigen Zeitraum zu vergleichen.';
 
   @override
   String get utilitiesStatsInstructionCost =>
-      'Enable \'Show cost\' to display your estimated monetary cost alongside your consumption usage.';
+      'Aktiviere „Kosten anzeigen“, um die geschätzten Kosten neben deinem Verbrauch anzuzeigen.';
 
   @override
   String get utilitiesStatsInstructionCumulative =>
-      'Show a running total that always goes up, instead of delta spikes.';
+      'Zeigt eine stetig steigende Gesamtsumme statt einzelner Verbrauchsspitzen.';
 
   @override
   String get utilitiesStatsInstructionGranularity =>
-      'Configure your chart\'s period and data grouping (granularity). Adjusting granularity changes how the data is grouped (e.g. daily vs monthly bars).';
+      'Lege Zeitraum und Gruppierung (Auflösung) des Diagramms fest. Die Auflösung bestimmt, wie die Daten gruppiert werden (z. B. Tages- oder Monatsbalken).';
 
   @override
-  String get utilitiesStatsIsCumulative => 'Cumulative Chart';
+  String get utilitiesStatsIsCumulative => 'Kumuliertes Diagramm';
 
   @override
-  String get utilitiesStatsLoadError => 'Could not load meter stats.';
+  String get utilitiesStatsLoadError =>
+      'Zählerstatistiken konnten nicht geladen werden.';
 
   @override
-  String get utilitiesStatsMtdCostTile => 'MTD cost';
+  String get utilitiesStatsMtdCostTile => 'Kosten seit Monatsbeginn';
 
   @override
   String get utilitiesStatsNoAnomalies =>
-      'No anomalies detected in this period';
+      'Keine Auffälligkeiten in diesem Zeitraum';
 
   @override
-  String get utilitiesStatsNoDevices => 'No device breakdown available';
+  String get utilitiesStatsNoDevices => 'Keine Aufteilung nach Gerät verfügbar';
 
   @override
   String utilitiesStatsPeakOn(String value, String date) {
-    return 'Peak: $value on $date';
+    return 'Spitze: $value am $date';
   }
 
   @override
-  String get utilitiesStatsPeakUsage => 'Peak usage';
+  String get utilitiesStatsPeakUsage => 'Spitzenverbrauch';
 
   @override
-  String get utilitiesStatsPeriod1d => '1D';
+  String get utilitiesStatsPeriod1d => '1T';
 
   @override
   String get utilitiesStatsPeriod1m => '1M';
 
   @override
-  String get utilitiesStatsPeriod1y => '1Y';
+  String get utilitiesStatsPeriod1y => '1J';
 
   @override
   String get utilitiesStatsPeriod3m => '3M';
 
   @override
-  String get utilitiesStatsPeriod7d => '7D';
+  String get utilitiesStatsPeriod7d => '7T';
 
   @override
-  String get utilitiesStatsPeriodCustom => 'Custom';
+  String get utilitiesStatsPeriodCustom => 'Eigener';
 
   @override
-  String get utilitiesStatsPeriodMax => 'Max';
+  String get utilitiesStatsPeriodMax => 'Max.';
 
   @override
   String utilitiesStatsPeriodTabSemantics(String label) {
-    return '$label period';
+    return 'Zeitraum $label';
   }
 
   @override
-  String get utilitiesStatsPeriodTabsSemantics => 'Period selector';
+  String get utilitiesStatsPeriodTabsSemantics => 'Zeitraumauswahl';
 
   @override
-  String get utilitiesStatsPeriodYear => 'Year';
+  String get utilitiesStatsPeriodYear => 'Jahr';
 
   @override
-  String get utilitiesStatsPrepaidTile => 'Prepaid-to-date';
+  String get utilitiesStatsPrepaidTile => 'Bisher gezahlte Abschläge';
 
   @override
-  String get utilitiesStatsProjectionTile => 'Projected settlement';
+  String get utilitiesStatsProjectionTile => 'Voraussichtliche Abrechnung';
 
   @override
-  String get utilitiesStatsSectionTitle => 'Stats';
+  String get utilitiesStatsSectionTitle => 'Statistik';
 
   @override
-  String get utilitiesStatsShowCost => 'Show cost';
+  String get utilitiesStatsShowCost => 'Kosten anzeigen';
 
   @override
-  String get utilitiesStatsTitle => 'Stats';
+  String get utilitiesStatsTitle => 'Statistik';
 
   @override
-  String get utilitiesStatsTotalUsage => 'Total usage';
+  String get utilitiesStatsTotalUsage => 'Gesamtverbrauch';
 
   @override
-  String get utilitiesTableBalance => 'Balance';
+  String get utilitiesTableBalance => 'Saldo';
 
   @override
-  String get utilitiesTableConsumed => 'Consumed';
+  String get utilitiesTableConsumed => 'Verbraucht';
 
   @override
-  String get utilitiesTableCost => 'Cost';
+  String get utilitiesTableCost => 'Kosten';
 
   @override
   String get utilitiesTitle => 'Nebenkosten';
 
   @override
-  String get utilitiesTypeElectricity => 'Electricity';
+  String get utilitiesTypeElectricity => 'Strom';
 
   @override
   String get utilitiesTypeGas => 'Gas';
 
   @override
-  String get utilitiesTypeHeat => 'Heat';
+  String get utilitiesTypeHeat => 'Wärme';
 
   @override
-  String get utilitiesTypeHeating => 'Heating';
+  String get utilitiesTypeHeating => 'Heizung';
 
   @override
   String utilitiesTypeIconSemantics(String meterType) {
-    return '$meterType meter';
+    return '$meterType-Zähler';
   }
 
   @override
-  String get utilitiesTypeLabel => 'Type';
+  String get utilitiesTypeLabel => 'Typ';
 
   @override
-  String get utilitiesTypeOther => 'Other';
+  String get utilitiesTypeOther => 'Sonstiges';
 
   @override
-  String get utilitiesTypeSolar => 'Solar';
+  String get utilitiesTypeSolar => 'Solarstrom';
 
   @override
-  String get utilitiesTypeWater => 'Water';
+  String get utilitiesTypeWater => 'Wasser';
 
   @override
-  String get utilitiesUsageSectionTitle => 'Usage';
+  String get utilitiesUsageSectionTitle => 'Verbrauch';
 
   @override
   String get utilitiesWidgetBreakdownTitle => 'Kostenaufschlüsselung';
@@ -17842,13 +17881,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get warrantySection => 'Garantie';
 
   @override
-  String get wsDisconnected => 'Connection lost. Data may be outdated.';
+  String get wsDisconnected =>
+      'Verbindung unterbrochen. Daten sind möglicherweise veraltet.';
 
   @override
-  String get wsReconnecting => 'Reconnecting...';
+  String get wsReconnecting => 'Verbindung wird wiederhergestellt...';
 
   @override
-  String get wsRetry => 'Retry';
+  String get wsRetry => 'Erneut versuchen';
 
   @override
   String get subTrackerBudgetEmptyBody =>
@@ -23740,6 +23780,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get printingSpoolLoadError =>
+      'Diese Spule konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
   String get printingSpoolDeleteError =>
       'Spule konnte nicht gelöscht werden. Versuche es erneut.';
 
@@ -27816,4 +27860,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchEsc => 'Esc';
+
+  @override
+  String get shellShortcutCtrlK => 'Strg K';
 }

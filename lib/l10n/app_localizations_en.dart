@@ -8928,8 +8928,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get printingSpoolLoadError =>
-      'Could not load this spool. Check your connection and try again.';
+  String get printingSpoolLoadIntoPrinterError =>
+      'Could not load the spool. Try again.';
 
   @override
   String get printingSpoolPrintSettings => 'Print settings';
@@ -23370,6 +23370,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get printingSpoolLoadError =>
+      'Could not load this spool. Check your connection and try again.';
+
+  @override
   String get printingSpoolDeleteError => 'Could not delete spool. Try again.';
 
   @override
@@ -27394,4 +27398,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchEsc => 'Esc';
+
+  @override
+  String get shellShortcutCtrlK => 'Ctrl K';
 }

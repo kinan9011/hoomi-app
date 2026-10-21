@@ -5183,7 +5183,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsWithoutPhotos => 'بدون صور';
 
   @override
-  String get itemTagsSection => 'Item Tags';
+  String get itemTagsSection => 'وسوم العنصر';
 
   @override
   String get itemValidationLocationRequired =>
@@ -9021,8 +9021,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get printingSpoolLoadError =>
-      'تعذّر تحميل هذه البكرة. تحقّق من الاتصال وحاول مرة أخرى.';
+  String get printingSpoolLoadIntoPrinterError =>
+      'تعذّر تحميل البكرة. حاول مجدداً.';
 
   @override
   String get printingSpoolPrintSettings => 'إعدادات الطباعة';
@@ -11948,7 +11948,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingCreateListTitle => 'قائمة تسوق جديدة';
 
   @override
-  String get shoppingCreateListTooltip => 'Create list';
+  String get shoppingCreateListTooltip => 'إنشاء قائمة';
 
   @override
   String get shoppingDefaultCategoryLabel => 'فئة العناصر الافتراضية (اختياري)';
@@ -12354,10 +12354,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingListsLoadFailure =>
-      'Could not load lists. Check your connection and try again.';
+      'تعذّر تحميل القوائم. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
-  String get shoppingListsLoading => 'Loading lists…';
+  String get shoppingListsLoading => 'جارٍ تحميل القوائم…';
 
   @override
   String get shoppingListsShowingCachedData =>
@@ -12474,11 +12474,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingNewItemsTitle => 'عناصر جديدة منذ القالب';
 
   @override
-  String get shoppingNoActiveListsSubtitle =>
-      'Create a shopping list to get started.';
+  String get shoppingNoActiveListsSubtitle => 'أنشئ قائمة تسوق للبدء.';
 
   @override
-  String get shoppingNoActiveListsTitle => 'No active lists';
+  String get shoppingNoActiveListsTitle => 'لا توجد قوائم نشطة';
 
   @override
   String get shoppingNoAislesMessage =>
@@ -12488,18 +12487,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingNoAislesToMap => 'لا توجد ممرات للربط. أضف ممرات أولًا.';
 
   @override
-  String get shoppingNoArchivedListsSubtitle =>
-      'Archived lists will appear here.';
+  String get shoppingNoArchivedListsSubtitle => 'ستظهر القوائم المؤرشفة هنا.';
 
   @override
-  String get shoppingNoArchivedListsTitle => 'No archived lists';
+  String get shoppingNoArchivedListsTitle => 'لا توجد قوائم مؤرشفة';
 
   @override
-  String get shoppingNoCompletedListsSubtitle =>
-      'Completed lists will appear here.';
+  String get shoppingNoCompletedListsSubtitle => 'ستظهر القوائم المكتملة هنا.';
 
   @override
-  String get shoppingNoCompletedListsTitle => 'No completed lists';
+  String get shoppingNoCompletedListsTitle => 'لا توجد قوائم مكتملة';
 
   @override
   String get shoppingNoFoodItemsFound => 'لم يتم العثور على عناصر طعام.';
@@ -23635,6 +23632,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get printingSpoolLoadError =>
+      'تعذّر تحميل هذه البكرة. تحقّق من الاتصال وحاول مرة أخرى.';
+
+  @override
   String get printingSpoolDeleteError => 'تعذّر حذف البكرة. حاول مرة أخرى.';
 
   @override
@@ -27763,4 +27764,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get searchEsc => 'Esc';
+
+  @override
+  String get shellShortcutCtrlK => 'Ctrl K';
 }

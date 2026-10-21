@@ -405,7 +405,11 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
       printers = await repo.fetchPrinters();
     } catch (_) {
       if (context.mounted) {
-        showHToast(context, l10n.printingSpoolLoadError, icon: Icons.error);
+        showHToast(
+          context,
+          l10n.printingSpoolLoadIntoPrinterError,
+          icon: Icons.error,
+        );
       }
       return;
     }
@@ -464,7 +468,11 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
       }
     } catch (_) {
       if (context.mounted) {
-        showHToast(context, l10n.printingSpoolLoadError, icon: Icons.error);
+        showHToast(
+          context,
+          l10n.printingSpoolLoadIntoPrinterError,
+          icon: Icons.error,
+        );
       }
     }
   }
