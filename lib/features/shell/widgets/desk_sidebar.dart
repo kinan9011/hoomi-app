@@ -65,9 +65,15 @@ class DeskSidebar extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final tree = ref.watch(moduleNavTreeProvider);
     final byId = {for (final n in tree) n.module.id: n};
+    final layout = ref.watch(shellLayoutControllerProvider);
+    final childByPath = {
+      for (final n in tree)
+        for (final c in n.children) c.route: c,
+    };
     final sections = sidebarSections(
-      ref.watch(shellLayoutControllerProvider),
+      layout,
       ref.watch(shellModulesProvider),
+      tree: tree,
     );
     final selected = navSelectedPath(
       currentRoute,
@@ -87,11 +93,24 @@ class DeskSidebar extends ConsumerWidget {
         );
 
     Widget module(String id) {
+      if (childByPath[id] case final c?) {
+        return PromotedNavRow(
+          key: ValueKey('sidebar.$id'),
+          child: c,
+          selectedPath: selected,
+          onNavigate: go,
+          density: density,
+        );
+      }
       final node = byId[id];
       if (node == null) return const SizedBox.shrink();
       return ModuleNavRow(
         key: ValueKey('sidebar.$id'),
-        node: node,
+        node: ModuleNavNode(
+          module: node.module,
+          route: node.route,
+          children: visibleChildren(node, layout),
+        ),
         selectedPath: selected,
         onNavigate: go,
         density: density,

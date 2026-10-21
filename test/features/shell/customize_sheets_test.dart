@@ -268,6 +268,44 @@ void main() {
     await _drain(tester);
   });
 
+  testWidgets('editor hides, promotes and demotes a sub-page', (tester) async {
+    await _pump(tester);
+    await _open(tester, 'editor');
+    final node = _container
+        .read(moduleNavTreeProvider)
+        .firstWhere((n) => n.module == HoomiModule.expenses);
+    final page = node.children.first;
+    final pageName = page.label(_l10n);
+    final parentName = _name(HoomiModule.expenses);
+
+    await tester.tap(find.byTooltip(_l10n.shellShowSubpages(parentName)));
+    await tester.pump();
+    await tester.tap(find.byTooltip(_l10n.shellHideApp(pageName)));
+    await tester.pump();
+    expect(_layout.sidebarChildHidden, [page.route]);
+    await tester.tap(find.byTooltip(_l10n.shellShowApp(pageName)));
+    await tester.pump();
+    expect(_layout.sidebarChildHidden, isEmpty);
+
+    await tester.tap(find.byTooltip(_l10n.shellMoveToMain(pageName)));
+    await tester.pump();
+    expect(_layout.sidebarPromoted, [page.route]);
+    final usable = _container.read(shellModulesProvider);
+    final tree = _container.read(moduleNavTreeProvider);
+    final rest = sidebarSections(_layout, usable, tree: tree).rest;
+    expect(rest[rest.indexOf('expenses') + 1], page.route);
+    expect(find.text(_l10n.shellInModule(parentName)), findsOneWidget);
+
+    final back = find.byTooltip(_l10n.shellMoveUnder(pageName, parentName));
+    await tester.ensureVisible(back);
+    await tester.pump();
+    await tester.tap(back);
+    await tester.pump();
+    expect(_layout.sidebarPromoted, isEmpty);
+    expect(find.text(_l10n.shellInModule(parentName)), findsNothing);
+    await _drain(tester);
+  });
+
   testWidgets('hide removes from drawer', (tester) async {
     await _pump(tester);
     await _open(tester, 'editor');

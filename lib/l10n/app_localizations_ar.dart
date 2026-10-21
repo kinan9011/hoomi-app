@@ -27074,6 +27074,31 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String shellMoveToMain(String name) {
+    return 'نقل $name إلى القائمة الرئيسية';
+  }
+
+  @override
+  String shellMoveUnder(String name, String parent) {
+    return 'إعادة $name تحت $parent';
+  }
+
+  @override
+  String shellInModule(String parent) {
+    return 'في $parent';
+  }
+
+  @override
+  String shellShowSubpages(String name) {
+    return 'إظهار صفحات $name';
+  }
+
+  @override
+  String shellHideSubpages(String name) {
+    return 'إخفاء صفحات $name';
+  }
+
+  @override
   String get shellReset => 'إعادة تعيين';
 
   @override

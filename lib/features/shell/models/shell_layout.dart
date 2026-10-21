@@ -67,6 +67,14 @@ class ShellLayout with _$ShellLayout {
     @Default(<String>[]) List<String> sidebarOrder,
     @Default(<String>[]) List<String> sidebarHidden,
 
+    /// Module sub-page routes hidden from under their parent row.
+    @Default(<String>[]) List<String> sidebarChildHidden,
+
+    /// Module sub-page routes shown as their own top-level row. Their paths
+    /// (always `/…`, so never a module id) also appear in [sidebarOrder],
+    /// [sidebarPins] and [sidebarHidden].
+    @Default(<String>[]) List<String> sidebarPromoted,
+
     /// Last edit, ms since epoch. 0 = never edited (defaults); the newer of
     /// the local and server copies wins.
     @Default(0) int updatedAt,

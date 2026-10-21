@@ -27200,6 +27200,31 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String shellMoveToMain(String name) {
+    return '$name ins Hauptmenü verschieben';
+  }
+
+  @override
+  String shellMoveUnder(String name, String parent) {
+    return '$name zurück unter $parent verschieben';
+  }
+
+  @override
+  String shellInModule(String parent) {
+    return 'in $parent';
+  }
+
+  @override
+  String shellShowSubpages(String name) {
+    return 'Seiten von $name anzeigen';
+  }
+
+  @override
+  String shellHideSubpages(String name) {
+    return 'Seiten von $name ausblenden';
+  }
+
+  @override
   String get shellReset => 'Zurücksetzen';
 
   @override

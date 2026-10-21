@@ -37,9 +37,15 @@ class GlassDrawer extends ConsumerWidget {
     final mq = MediaQuery.of(context);
     final tree = ref.watch(moduleNavTreeProvider);
     final byId = {for (final n in tree) n.module.id: n};
+    final layout = ref.watch(shellLayoutControllerProvider);
+    final childByPath = {
+      for (final n in tree)
+        for (final c in n.children) c.route: c,
+    };
     final sections = sidebarSections(
-      ref.watch(shellLayoutControllerProvider),
+      layout,
       ref.watch(shellModulesProvider),
+      tree: tree,
     );
     final selected = navSelectedPath(
       currentRoute,
@@ -114,10 +120,21 @@ class GlassDrawer extends ConsumerWidget {
                     ),
                     NavSectionLabel(l10n.shellYourApps),
                     for (final id in [...sections.pins, ...sections.rest])
-                      if (byId[id] case final node?)
+                      if (childByPath[id] case final c?)
+                        PromotedNavRow(
+                          key: ValueKey('drawer.$id'),
+                          child: c,
+                          selectedPath: selected,
+                          onNavigate: go,
+                        )
+                      else if (byId[id] case final node?)
                         ModuleNavRow(
                           key: ValueKey('drawer.${node.module.id}'),
-                          node: node,
+                          node: ModuleNavNode(
+                            module: node.module,
+                            route: node.route,
+                            children: visibleChildren(node, layout),
+                          ),
                           selectedPath: selected,
                           onNavigate: go,
                         ),

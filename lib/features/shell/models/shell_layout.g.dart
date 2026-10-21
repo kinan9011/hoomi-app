@@ -65,6 +65,16 @@ _$ShellLayoutImpl _$$ShellLayoutImplFromJson(Map<String, dynamic> json) =>
               ?.map((e) => e as String)
               .toList() ??
           const <String>[],
+      sidebarChildHidden:
+          (json['sidebarChildHidden'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      sidebarPromoted:
+          (json['sidebarPromoted'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
       updatedAt: (json['updatedAt'] as num?)?.toInt() ?? 0,
     );
 
@@ -75,5 +85,7 @@ Map<String, dynamic> _$$ShellLayoutImplToJson(_$ShellLayoutImpl instance) =>
       'sidebarPins': instance.sidebarPins,
       'sidebarOrder': instance.sidebarOrder,
       'sidebarHidden': instance.sidebarHidden,
+      'sidebarChildHidden': instance.sidebarChildHidden,
+      'sidebarPromoted': instance.sidebarPromoted,
       'updatedAt': instance.updatedAt,
     };

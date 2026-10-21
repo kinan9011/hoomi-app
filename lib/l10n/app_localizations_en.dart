@@ -26744,6 +26744,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String shellMoveToMain(String name) {
+    return 'Move $name to the main menu';
+  }
+
+  @override
+  String shellMoveUnder(String name, String parent) {
+    return 'Move $name back under $parent';
+  }
+
+  @override
+  String shellInModule(String parent) {
+    return 'in $parent';
+  }
+
+  @override
+  String shellShowSubpages(String name) {
+    return 'Show pages of $name';
+  }
+
+  @override
+  String shellHideSubpages(String name) {
+    return 'Hide pages of $name';
+  }
+
+  @override
   String get shellReset => 'Reset';
 
   @override

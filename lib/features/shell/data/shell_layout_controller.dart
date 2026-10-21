@@ -8,6 +8,7 @@ import '../../auth/auth_controller.dart';
 import '../../_shared/module_definitions.dart';
 import '../../preferences/data/preferences_controller.dart';
 import '../models/shell_layout.dart';
+import 'module_nav_tree.dart';
 import 'shell_layout_store.dart';
 
 /// Key of the layout inside server `preferences.dashboard_layout` (D5).
@@ -216,12 +217,42 @@ class ShellLayoutController extends StateNotifier<ShellLayout> {
     ),
   );
 
-  /// Pins = bar shortcuts, default order, nothing hidden.
+  /// Hides/shows the sub-page [path] under its parent row.
+  void setChildHidden(String path, bool hidden) => _edit(
+    (s) => s.copyWith(
+      sidebarChildHidden: [
+        ...s.sidebarChildHidden.where((p) => p != path),
+        if (hidden) path,
+      ],
+    ),
+  );
+
+  /// Lifts the sub-page [path] to its own top-level row, or puts it back
+  /// under its parent (dropping its place, pin and hidden flag).
+  void setChildPromoted(String path, bool promoted) => _edit(
+    (s) => promoted
+        ? s.copyWith(
+            sidebarPromoted: [
+              ...s.sidebarPromoted.where((p) => p != path),
+              path,
+            ],
+          )
+        : s.copyWith(
+            sidebarPromoted: [...s.sidebarPromoted.where((p) => p != path)],
+            sidebarOrder: [...s.sidebarOrder.where((p) => p != path)],
+            sidebarPins: [...s.sidebarPins.where((p) => p != path)],
+            sidebarHidden: [...s.sidebarHidden.where((p) => p != path)],
+          ),
+  );
+
+  /// Pins = bar shortcuts, default order, nothing hidden or promoted.
   void resetSidebar() => _edit(
     (s) => s.copyWith(
       sidebarPins: s.barSlots,
       sidebarOrder: const <String>[],
       sidebarHidden: const <String>[],
+      sidebarChildHidden: const <String>[],
+      sidebarPromoted: const <String>[],
     ),
   );
 
@@ -418,27 +449,64 @@ bool _blockVisible(String id, Set<String> usable, Set<String> registered) {
   return HoomiModule.fromId(owner) == null || usable.contains(owner);
 }
 
-/// Sidebar/drawer sections below the fixed Items and Rooms rows. `rest`
-/// follows `sidebarOrder` (missing modules appended in [HoomiModule] order)
-/// and excludes pins, hidden apps and the scanner.
+/// Top-level ids the sidebar/drawer can list below the fixed Items and Rooms
+/// rows: module ids and, for the sub-pages in `sidebarPromoted`, their route
+/// paths. Follows `sidebarOrder`; missing modules follow in [HoomiModule]
+/// order, each followed by its promoted sub-pages not placed yet. Hidden ids
+/// are included; the scanner is not.
+List<String> sidebarCandidates(
+  ShellLayout l,
+  Set<String> usable, {
+  List<ModuleNavNode> tree = const [],
+}) {
+  const fixed = {'inventory', 'locations'};
+  final promoted = l.sidebarPromoted.toSet();
+  final parentOf = {
+    for (final n in tree)
+      for (final c in n.children)
+        if (promoted.contains(c.route)) c.route: n.module.id,
+  };
+  bool listable(String id) => id.startsWith('/')
+      ? usable.contains(parentOf[id]) && !fixed.contains(parentOf[id])
+      : usable.contains(id) &&
+            !fixed.contains(id) &&
+            HoomiModule.fromId(id)?.group != null;
+  final order = {
+    ...l.sidebarOrder,
+    for (final m in HoomiModule.values) ...[
+      m.id,
+      for (final e in parentOf.entries)
+        if (e.value == m.id) e.key,
+    ],
+  };
+  return [
+    for (final id in order)
+      if (listable(id) && (!id.startsWith('/') || promoted.contains(id))) id,
+  ];
+}
+
+/// Sidebar/drawer sections below the fixed Items and Rooms rows: the
+/// [sidebarCandidates] minus hidden ones, split into pins and the rest.
 ({List<String> pins, List<String> rest}) sidebarSections(
   ShellLayout l,
-  Set<String> usable,
-) {
-  const fixed = {'inventory', 'locations'};
-  bool listable(String id) =>
-      usable.contains(id) &&
-      !fixed.contains(id) &&
-      !l.sidebarHidden.contains(id) &&
-      HoomiModule.fromId(id)?.group != null;
-  final pins = [...l.sidebarPins.toSet().where(listable)];
-  final order = {...l.sidebarOrder, for (final m in HoomiModule.values) m.id};
-  final rest = [
-    for (final id in order)
-      if (listable(id) && !pins.contains(id)) id,
+  Set<String> usable, {
+  List<ModuleNavNode> tree = const [],
+}) {
+  final shown = [
+    for (final id in sidebarCandidates(l, usable, tree: tree))
+      if (!l.sidebarHidden.contains(id)) id,
   ];
-  return (pins: pins, rest: rest);
+  final pins = [...l.sidebarPins.toSet().where(shown.contains)];
+  return (pins: pins, rest: [...shown.where((id) => !pins.contains(id))]);
 }
+
+/// [n]'s sub-pages that stay under its row.
+List<ModuleNavChild> visibleChildren(ModuleNavNode n, ShellLayout l) => [
+  for (final c in n.children)
+    if (!l.sidebarChildHidden.contains(c.route) &&
+        !l.sidebarPromoted.contains(c.route))
+      c,
+];
 
 final shellLayoutStoreProvider = Provider<ShellLayoutStore>(
   (ref) => const ShellLayoutStore(),

@@ -210,6 +210,36 @@ Widget _premiumGuard(BuildContext context, bool premium, Widget child) {
   );
 }
 
+/// A module sub-page the user promoted to its own top-level row.
+class PromotedNavRow extends StatelessWidget {
+  const PromotedNavRow({
+    super.key,
+    required this.child,
+    required this.selectedPath,
+    required this.onNavigate,
+    this.density = NavDensity.drawer,
+  });
+
+  final ModuleNavChild child;
+  final String? selectedPath;
+  final ValueChanged<String> onNavigate;
+  final NavDensity density;
+
+  @override
+  Widget build(BuildContext context) => _premiumGuard(
+    context,
+    child.premium,
+    NavRow(
+      density: density,
+      leading: Icon(child.icon),
+      label: child.label(AppLocalizations.of(context)!),
+      selected: selectedPath == child.route,
+      trailing: _premiumLock(context, child.premium),
+      onTap: () => onNavigate(child.route),
+    ),
+  );
+}
+
 /// A module row (D3): tap opens the module root, the chevron reveals its
 /// sub-pages (indented 44, 40 high, outlined 20 px icons). In the rail the
 /// row is the module icon only; sub-pages live in the full drawer there.

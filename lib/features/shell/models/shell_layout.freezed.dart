@@ -321,6 +321,14 @@ mixin _$ShellLayout {
   List<String> get sidebarOrder => throw _privateConstructorUsedError;
   List<String> get sidebarHidden => throw _privateConstructorUsedError;
 
+  /// Module sub-page routes hidden from under their parent row.
+  List<String> get sidebarChildHidden => throw _privateConstructorUsedError;
+
+  /// Module sub-page routes shown as their own top-level row. Their paths
+  /// (always `/…`, so never a module id) also appear in [sidebarOrder],
+  /// [sidebarPins] and [sidebarHidden].
+  List<String> get sidebarPromoted => throw _privateConstructorUsedError;
+
   /// Last edit, ms since epoch. 0 = never edited (defaults); the newer of
   /// the local and server copies wins.
   int get updatedAt => throw _privateConstructorUsedError;
@@ -348,6 +356,8 @@ abstract class $ShellLayoutCopyWith<$Res> {
     List<String> sidebarPins,
     List<String> sidebarOrder,
     List<String> sidebarHidden,
+    List<String> sidebarChildHidden,
+    List<String> sidebarPromoted,
     int updatedAt,
   });
 }
@@ -372,6 +382,8 @@ class _$ShellLayoutCopyWithImpl<$Res, $Val extends ShellLayout>
     Object? sidebarPins = null,
     Object? sidebarOrder = null,
     Object? sidebarHidden = null,
+    Object? sidebarChildHidden = null,
+    Object? sidebarPromoted = null,
     Object? updatedAt = null,
   }) {
     return _then(
@@ -395,6 +407,14 @@ class _$ShellLayoutCopyWithImpl<$Res, $Val extends ShellLayout>
             sidebarHidden: null == sidebarHidden
                 ? _value.sidebarHidden
                 : sidebarHidden // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            sidebarChildHidden: null == sidebarChildHidden
+                ? _value.sidebarChildHidden
+                : sidebarChildHidden // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            sidebarPromoted: null == sidebarPromoted
+                ? _value.sidebarPromoted
+                : sidebarPromoted // ignore: cast_nullable_to_non_nullable
                       as List<String>,
             updatedAt: null == updatedAt
                 ? _value.updatedAt
@@ -421,6 +441,8 @@ abstract class _$$ShellLayoutImplCopyWith<$Res>
     List<String> sidebarPins,
     List<String> sidebarOrder,
     List<String> sidebarHidden,
+    List<String> sidebarChildHidden,
+    List<String> sidebarPromoted,
     int updatedAt,
   });
 }
@@ -444,6 +466,8 @@ class __$$ShellLayoutImplCopyWithImpl<$Res>
     Object? sidebarPins = null,
     Object? sidebarOrder = null,
     Object? sidebarHidden = null,
+    Object? sidebarChildHidden = null,
+    Object? sidebarPromoted = null,
     Object? updatedAt = null,
   }) {
     return _then(
@@ -468,6 +492,14 @@ class __$$ShellLayoutImplCopyWithImpl<$Res>
             ? _value._sidebarHidden
             : sidebarHidden // ignore: cast_nullable_to_non_nullable
                   as List<String>,
+        sidebarChildHidden: null == sidebarChildHidden
+            ? _value._sidebarChildHidden
+            : sidebarChildHidden // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        sidebarPromoted: null == sidebarPromoted
+            ? _value._sidebarPromoted
+            : sidebarPromoted // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
         updatedAt: null == updatedAt
             ? _value.updatedAt
             : updatedAt // ignore: cast_nullable_to_non_nullable
@@ -488,12 +520,16 @@ class _$ShellLayoutImpl implements _ShellLayout {
     final List<String> sidebarPins = const <String>[],
     final List<String> sidebarOrder = const <String>[],
     final List<String> sidebarHidden = const <String>[],
+    final List<String> sidebarChildHidden = const <String>[],
+    final List<String> sidebarPromoted = const <String>[],
     this.updatedAt = 0,
   }) : _barSlots = barSlots,
        _home = home,
        _sidebarPins = sidebarPins,
        _sidebarOrder = sidebarOrder,
-       _sidebarHidden = sidebarHidden;
+       _sidebarHidden = sidebarHidden,
+       _sidebarChildHidden = sidebarChildHidden,
+       _sidebarPromoted = sidebarPromoted;
 
   factory _$ShellLayoutImpl.fromJson(Map<String, dynamic> json) =>
       _$$ShellLayoutImplFromJson(json);
@@ -549,6 +585,35 @@ class _$ShellLayoutImpl implements _ShellLayout {
     return EqualUnmodifiableListView(_sidebarHidden);
   }
 
+  /// Module sub-page routes hidden from under their parent row.
+  final List<String> _sidebarChildHidden;
+
+  /// Module sub-page routes hidden from under their parent row.
+  @override
+  @JsonKey()
+  List<String> get sidebarChildHidden {
+    if (_sidebarChildHidden is EqualUnmodifiableListView)
+      return _sidebarChildHidden;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_sidebarChildHidden);
+  }
+
+  /// Module sub-page routes shown as their own top-level row. Their paths
+  /// (always `/…`, so never a module id) also appear in [sidebarOrder],
+  /// [sidebarPins] and [sidebarHidden].
+  final List<String> _sidebarPromoted;
+
+  /// Module sub-page routes shown as their own top-level row. Their paths
+  /// (always `/…`, so never a module id) also appear in [sidebarOrder],
+  /// [sidebarPins] and [sidebarHidden].
+  @override
+  @JsonKey()
+  List<String> get sidebarPromoted {
+    if (_sidebarPromoted is EqualUnmodifiableListView) return _sidebarPromoted;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_sidebarPromoted);
+  }
+
   /// Last edit, ms since epoch. 0 = never edited (defaults); the newer of
   /// the local and server copies wins.
   @override
@@ -557,7 +622,7 @@ class _$ShellLayoutImpl implements _ShellLayout {
 
   @override
   String toString() {
-    return 'ShellLayout(barSlots: $barSlots, home: $home, sidebarPins: $sidebarPins, sidebarOrder: $sidebarOrder, sidebarHidden: $sidebarHidden, updatedAt: $updatedAt)';
+    return 'ShellLayout(barSlots: $barSlots, home: $home, sidebarPins: $sidebarPins, sidebarOrder: $sidebarOrder, sidebarHidden: $sidebarHidden, sidebarChildHidden: $sidebarChildHidden, sidebarPromoted: $sidebarPromoted, updatedAt: $updatedAt)';
   }
 
   @override
@@ -579,6 +644,14 @@ class _$ShellLayoutImpl implements _ShellLayout {
               other._sidebarHidden,
               _sidebarHidden,
             ) &&
+            const DeepCollectionEquality().equals(
+              other._sidebarChildHidden,
+              _sidebarChildHidden,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._sidebarPromoted,
+              _sidebarPromoted,
+            ) &&
             (identical(other.updatedAt, updatedAt) ||
                 other.updatedAt == updatedAt));
   }
@@ -592,6 +665,8 @@ class _$ShellLayoutImpl implements _ShellLayout {
     const DeepCollectionEquality().hash(_sidebarPins),
     const DeepCollectionEquality().hash(_sidebarOrder),
     const DeepCollectionEquality().hash(_sidebarHidden),
+    const DeepCollectionEquality().hash(_sidebarChildHidden),
+    const DeepCollectionEquality().hash(_sidebarPromoted),
     updatedAt,
   );
 
@@ -616,6 +691,8 @@ abstract class _ShellLayout implements ShellLayout {
     final List<String> sidebarPins,
     final List<String> sidebarOrder,
     final List<String> sidebarHidden,
+    final List<String> sidebarChildHidden,
+    final List<String> sidebarPromoted,
     final int updatedAt,
   }) = _$ShellLayoutImpl;
 
@@ -636,6 +713,16 @@ abstract class _ShellLayout implements ShellLayout {
   List<String> get sidebarOrder;
   @override
   List<String> get sidebarHidden;
+
+  /// Module sub-page routes hidden from under their parent row.
+  @override
+  List<String> get sidebarChildHidden;
+
+  /// Module sub-page routes shown as their own top-level row. Their paths
+  /// (always `/…`, so never a module id) also appear in [sidebarOrder],
+  /// [sidebarPins] and [sidebarHidden].
+  @override
+  List<String> get sidebarPromoted;
 
   /// Last edit, ms since epoch. 0 = never edited (defaults); the newer of
   /// the local and server copies wins.

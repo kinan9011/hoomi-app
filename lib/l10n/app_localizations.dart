@@ -45484,6 +45484,36 @@ abstract class AppLocalizations {
   /// **'Show {name}'**
   String shellShowApp(String name);
 
+  /// No description provided for @shellMoveToMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} to the main menu'**
+  String shellMoveToMain(String name);
+
+  /// No description provided for @shellMoveUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} back under {parent}'**
+  String shellMoveUnder(String name, String parent);
+
+  /// No description provided for @shellInModule.
+  ///
+  /// In en, this message translates to:
+  /// **'in {parent}'**
+  String shellInModule(String parent);
+
+  /// No description provided for @shellShowSubpages.
+  ///
+  /// In en, this message translates to:
+  /// **'Show pages of {name}'**
+  String shellShowSubpages(String name);
+
+  /// No description provided for @shellHideSubpages.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide pages of {name}'**
+  String shellHideSubpages(String name);
+
   /// No description provided for @shellReset.
   ///
   /// In en, this message translates to:

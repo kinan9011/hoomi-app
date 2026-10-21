@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart' show Icons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:hoomi_app/features/_shared/module_definitions.dart';
 import 'package:hoomi_app/features/preferences/data/preferences_controller.dart';
 import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
 import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
+import 'package:hoomi_app/features/shell/data/module_nav_tree.dart';
 import 'package:hoomi_app/features/shell/data/shell_layout_controller.dart';
 import 'package:hoomi_app/features/shell/data/shell_layout_store.dart';
 import 'package:hoomi_app/features/shell/models/shell_layout.dart';
@@ -262,6 +264,73 @@ void main() {
         expect(s.rest, contains('templates'));
       },
     );
+
+    group('sub-pages', () {
+      ModuleNavChild page(String route) =>
+          ModuleNavChild(route: route, label: (_) => route, icon: Icons.circle);
+      final tree = [
+        ModuleNavNode(
+          module: HoomiModule.food,
+          route: '/food',
+          children: [page('/food/a'), page('/food/b'), page('/food/c')],
+        ),
+      ];
+      final usable = {for (final m in HoomiModule.values) m.id};
+
+      test(
+        'promoted page lands after its parent, then follows sidebarOrder',
+        () {
+          const base = ShellLayout(sidebarPromoted: ['/food/b', '/gone/x']);
+          final rest = sidebarSections(base, usable, tree: tree).rest;
+          expect(rest[rest.indexOf('food') + 1], '/food/b');
+          expect(rest, isNot(contains('/gone/x')));
+          final moved = sidebarSections(
+            base.copyWith(sidebarOrder: ['/food/b', 'tags']),
+            usable,
+            tree: tree,
+          ).rest;
+          expect(moved.take(2), ['/food/b', 'tags']);
+          expect(moved.where((id) => id == '/food/b'), hasLength(1));
+          final hidden = sidebarSections(
+            base.copyWith(sidebarHidden: ['/food/b']),
+            usable,
+            tree: tree,
+          );
+          expect(hidden.rest, isNot(contains('/food/b')));
+        },
+      );
+
+      test('visibleChildren drops hidden and promoted pages', () {
+        const l = ShellLayout(
+          sidebarChildHidden: ['/food/a'],
+          sidebarPromoted: ['/food/b'],
+        );
+        expect(
+          [for (final c in visibleChildren(tree.single, l)) c.route],
+          ['/food/c'],
+        );
+      });
+
+      test('setters, demote cleanup and reset', () async {
+        final c = await make();
+        c.setChildHidden('/food/a', true);
+        c.setChildHidden('/food/a', true);
+        expect(c.state.sidebarChildHidden, ['/food/a']);
+        c.setChildPromoted('/food/b', true);
+        c.togglePin('/food/b');
+        c.reorderSidebar(['/food/b', 'tags']);
+        c.setHidden('/food/b', true);
+        c.setChildPromoted('/food/b', false);
+        expect(c.state.sidebarPromoted, isEmpty);
+        expect(c.state.sidebarPins, isNot(contains('/food/b')));
+        expect(c.state.sidebarOrder, ['tags']);
+        expect(c.state.sidebarHidden, isEmpty);
+        c.setChildPromoted('/food/c', true);
+        c.resetSidebar();
+        expect(c.state.sidebarChildHidden, isEmpty);
+        expect(c.state.sidebarPromoted, isEmpty);
+      });
+    });
 
     test('pins, order, hidden and reset', () async {
       final c = await make();
