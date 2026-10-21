@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/subscription_models.dart';
 import 'feature_row.dart';
@@ -10,6 +10,8 @@ import 'tier_badge.dart';
 
 typedef TierFeature = ({String label, bool included});
 
+/// One plan as a glass card. The recommended plan wears the accent wash and
+/// the filled CTA; the others take the quieter glass pill.
 class TierCard extends StatelessWidget {
   const TierCard({
     super.key,
@@ -34,86 +36,83 @@ class TierCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-
     final label = tierLabel(l10n, tier);
-
-    final decoration = switch (tier) {
-      SubscriptionTier.free => BoxDecoration(
-        color: colors.surface,
-        border: Border.all(color: colors.hairlineSoft),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      SubscriptionTier.premium => BoxDecoration(
-        color: colors.accentSoft,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      SubscriptionTier.selfHost => BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-    };
 
     return Semantics(
       container: true,
       label: '$label, $price',
-      child: DecoratedBox(
-        decoration: decoration,
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Wrap, not Row: a long tier name and the badge share a
-              // narrow card without squeezing either to a letter per line.
-              Wrap(
-                spacing: HoomiSpacing.sm,
-                runSpacing: HoomiSpacing.xs,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(label, style: theme.textTheme.headlineSmall),
-                  if (recommendedLabel != null)
-                    Chip(
-                      label: Text(recommendedLabel!),
-                      backgroundColor: colors.accent,
-                      side: BorderSide.none,
-                      labelStyle: theme.textTheme.labelMedium?.copyWith(
-                        color: colors.accentInk,
-                      ),
-                      visualDensity: VisualDensity.compact,
-                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      child: GlassCard(
+        padding: const EdgeInsets.all(20),
+        tintHue: recommendedLabel == null ? null : g.hue,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Wrap, not Row: a long tier name and the pill share a narrow
+            // card without squeezing either to a letter per line.
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(label, style: hText(context, 20, weight: FontWeight.w800)),
+                if (recommendedLabel != null)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
                     ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              // Sized by the card, not the screen: three cards side by side on a
-              // wide screen are each still narrow.
-              Text(price, style: theme.textTheme.headlineMedium),
-              const SizedBox(height: HoomiSpacing.md),
-              ...features.map(
-                (feature) => Padding(
-                  padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                  child: FeatureRow(
-                    label: feature.label,
-                    included: feature.included,
+                    decoration: BoxDecoration(
+                      color: g.accent,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      recommendedLabel!,
+                      style: hText(
+                        context,
+                        12.5,
+                        weight: FontWeight.w700,
+                        color: g.accentInk,
+                      ),
+                    ),
                   ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            // Sized by the card, not the screen: three cards side by side on
+            // a wide screen are each still narrow.
+            Text(
+              price,
+              style: hText(
+                context,
+                26,
+                weight: FontWeight.w800,
+                letterSpacing: -0.4,
+                height: 1.15,
+              ),
+            ),
+            const SizedBox(height: 16),
+            for (final feature in features)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: FeatureRow(
+                  label: feature.label,
+                  included: feature.included,
                 ),
               ),
-              // A plan you can't switch to from here (Free while paying) has
-              // no action, so no dead button.
-              if (isCurrent || onTap != null) ...[
-                const SizedBox(height: HoomiSpacing.md),
-                PurchaseLoadingButton(
-                  label: ctaLabel,
-                  isLoading: isLoading,
-                  onPressed: isCurrent ? null : onTap,
-                  outlined: recommendedLabel == null,
-                ),
-              ],
+            // A plan you can't switch to from here (Free while paying) has
+            // no action, so no dead button.
+            if (isCurrent || onTap != null) ...[
+              const SizedBox(height: 6),
+              PurchaseLoadingButton(
+                label: ctaLabel,
+                isLoading: isLoading,
+                onPressed: isCurrent ? null : onTap,
+                outlined: recommendedLabel == null,
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );

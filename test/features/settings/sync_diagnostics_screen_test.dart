@@ -22,9 +22,11 @@ import 'package:hoomi_app/core/offline/outbox_operation.dart';
 import 'package:hoomi_app/core/offline/sync_engine.dart';
 import 'package:hoomi_app/core/offline/sync_engine_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/settings/ui/sync_diagnostics_screen.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -307,6 +309,47 @@ void main() {
     expect(find.text('Online'), findsOneWidget);
     expect(find.text('Idle'), findsOneWidget);
     expect(find.text('Not synced yet'), findsOneWidget);
+  });
+
+  testWidgets('glass chrome: one glass top bar with refresh, no AppBar', (
+    tester,
+  ) async {
+    final container = buildContainer();
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(_wrap(const SyncDiagnosticsScreen(), container));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GlassTopBar), findsOneWidget);
+    expect(find.byType(AppBar), findsNothing);
+    expect(find.byType(GlassScreen), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('sync_diagnostics.refresh')),
+      findsOneWidget,
+    );
+    expect(find.widgetWithText(HButton, 'Sync now'), findsOneWidget);
+  });
+
+  testWidgets('renders at 320 px, 2x text, German, without overflow', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await seedConflict(id: 'cr-1', entityId: 'item-1');
+    final container = buildContainer();
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      _wrap(
+        const SyncDiagnosticsScreen(),
+        container,
+        locale: const Locale('de'),
+        textScale: 2,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('shows pending changes section with no destructive action', (

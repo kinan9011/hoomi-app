@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/user_subscriptions_controller.dart';
@@ -28,9 +29,8 @@ class UserTierListTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final hoomiColors = theme.extension<HoomiColors>();
+    final colorScheme = Theme.of(context).colorScheme;
+    final hoomiColors = Theme.of(context).extension<HoomiColors>();
     final selected = ref.watch(
       userSubscriptionsControllerProvider.select(
         (state) => state.selectedUserIds.contains(userSub.userId),
@@ -90,75 +90,51 @@ class UserTierListTile extends ConsumerWidget {
         ),
     ];
 
-    return InkWell(
+    return HRow(
       onTap: busy ? null : onManage,
-      child: Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          vertical: HoomiSpacing.sm,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Checkbox(
-              value: selected,
-              semanticLabel: l10n.adminSelectUser(name),
-              onChanged: busy
-                  ? null
-                  : (_) => ref
-                        .read(userSubscriptionsControllerProvider.notifier)
-                        .toggleSelect(userSub.userId),
-            ),
-            const SizedBox(width: HoomiSpacing.xs),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(top: HoomiSpacing.sm),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyLarge,
-                    ),
-                    if (name != userSub.userEmail)
-                      Text(
-                        userSub.userEmail,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Wrap(
-                      spacing: HoomiSpacing.xs,
-                      runSpacing: HoomiSpacing.xs,
-                      children: pills,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            if (assigning)
-              const SizedBox.square(
-                dimension: 48,
-                child: Center(
-                  child: SizedBox.square(
-                    dimension: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
-                ),
-              )
-            else
-              IconButton(
-                tooltip: l10n.adminManageSubscription,
-                icon: const Icon(Icons.manage_accounts_outlined),
-                onPressed: busy ? null : onManage,
-              ),
-          ],
-        ),
+      leading: Checkbox(
+        value: selected,
+        semanticLabel: l10n.adminSelectUser(name),
+        onChanged: busy
+            ? null
+            : (_) => ref
+                  .read(userSubscriptionsControllerProvider.notifier)
+                  .toggleSelect(userSub.userId),
       ),
+      title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (name != userSub.userEmail)
+            Text(
+              userSub.userEmail,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Wrap(
+            spacing: HoomiSpacing.xs,
+            runSpacing: HoomiSpacing.xs,
+            children: pills,
+          ),
+        ],
+      ),
+      trailing: assigning
+          ? const SizedBox.square(
+              dimension: 48,
+              child: Center(
+                child: SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
+            )
+          : HIconButton(
+              label: l10n.adminManageSubscription,
+              icon: Icons.manage_accounts_outlined,
+              onPressed: busy ? null : onManage,
+            ),
     );
   }
 

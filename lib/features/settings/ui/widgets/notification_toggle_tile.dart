@@ -3,10 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/env.dart';
 import '../../../../core/logging/logs.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../features/settings/data/theme_mode_notifier.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../notifications/ui/widgets/notification_settings_parts.dart'
+    show NotificationIconSquare;
 
-/// Settings switch for in-app notification banners. Persists to
+/// Hub row (`HRow` + `HToggle`) for in-app notification banners. Persists to
 /// SharedPreferences ([Env.keyNotificationsEnabled]); `NotificationService`
 /// skips the foreground banner while it is off. Local only: the OS still
 /// shows pushes that arrive while the app is in the background.
@@ -69,12 +72,21 @@ class _NotificationToggleTileState
       return const SizedBox.shrink();
     }
 
-    return SwitchListTile(
-      secondary: const Icon(Icons.notifications_active_outlined),
-      title: Text(l10n.notificationsToggleLabel),
-      subtitle: Text(l10n.notificationsToggleDescription),
-      value: _enabled,
-      onChanged: _toggle,
+    // One screen-reader node for the whole row (also its tap target).
+    return MergeSemantics(
+      child: HRow(
+        leading: const NotificationIconSquare(
+          icon: Icons.notifications_active_rounded,
+        ),
+        title: Text(l10n.notificationsToggleLabel),
+        subtitle: Text(l10n.notificationsToggleDescription),
+        onTap: () => _toggle(!_enabled),
+        trailing: HToggle(
+          value: _enabled,
+          semanticLabel: l10n.notificationsToggleLabel,
+          onChanged: _toggle,
+        ),
+      ),
     );
   }
 }

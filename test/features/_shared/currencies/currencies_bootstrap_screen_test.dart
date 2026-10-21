@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/routing/generated/manifest.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_bootstrap_screen.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
@@ -82,10 +83,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(
-        find.byKey(const Key('currencies.bootstrap.retry')),
-        findsOneWidget,
-      );
+      // ErrorView's Retry (it has no key of its own).
+      final retry = find.widgetWithText(HButton, 'Retry');
+      expect(retry, findsOneWidget);
+      expect(find.textContaining('Could not load currencies'), findsOneWidget);
       // A dead server must not trap the user: sign out reaches the login
       // screen's server URL field.
       expect(
@@ -98,7 +99,7 @@ void main() {
           CurrencyDto(code: 'EUR', name: 'Euro', symbol: '€'),
         ],
       );
-      await tester.tap(find.byKey(const Key('currencies.bootstrap.retry')));
+      await tester.tap(retry);
       await tester.pumpAndSettle();
 
       expect(find.text('DASH'), findsOneWidget);

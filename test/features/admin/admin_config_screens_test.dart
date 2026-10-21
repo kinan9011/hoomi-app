@@ -10,6 +10,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/dio_provider.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/admin/data/admin_repository.dart';
 import 'package:hoomi_app/features/admin/ui/admin_ai_screen.dart';
 import 'package:hoomi_app/features/admin/ui/admin_auth_screen.dart';
@@ -297,9 +298,8 @@ void main() {
         overrides: overrides,
       );
 
-      FilledButton saveButton() => tester.widget<FilledButton>(
-        find.widgetWithText(FilledButton, 'Save changes'),
-      );
+      HButton saveButton() =>
+          tester.widget<HButton>(find.widgetWithText(HButton, 'Save changes'));
       expect(saveButton().onPressed, isNull);
 
       await tester.enterText(
@@ -309,7 +309,7 @@ void main() {
       await tester.pump();
       expect(saveButton().onPressed, isNotNull);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Save changes'));
+      await tester.tap(find.widgetWithText(HButton, 'Save changes'));
       await tester.pumpAndSettle();
 
       expect(server.sent['PUT /api/v1/branding'], {'appName': 'Renamed'});
@@ -352,7 +352,7 @@ void main() {
 
       await tester.tap(find.text('Standard layout'));
       await tester.pump();
-      await tester.tap(find.widgetWithText(FilledButton, 'Save changes'));
+      await tester.tap(find.widgetWithText(HButton, 'Save changes'));
       await tester.pumpAndSettle();
 
       final body = server.sent['PUT /api/v1/admin/landing-page']! as Map;
@@ -371,7 +371,7 @@ void main() {
         overrides: overrides,
       );
 
-      await tester.tap(find.byType(Switch));
+      await tester.tap(find.byType(HToggle));
       await tester.pumpAndSettle();
 
       final body =
@@ -395,7 +395,7 @@ void main() {
         locale: const MatrixLocale(Locale('de'), 1.3),
       );
 
-      await tester.tap(find.byType(FloatingActionButton));
+      await tester.tap(find.byType(HFab));
       await tester.pumpAndSettle();
 
       expect(find.byType(Dialog), findsOneWidget);
@@ -416,7 +416,7 @@ void main() {
 
       await tester.tap(find.text('Full access'));
       await tester.pump();
-      await tester.tap(find.widgetWithText(FilledButton, 'Save changes'));
+      await tester.tap(find.widgetWithText(HButton, 'Save changes'));
       await tester.pumpAndSettle();
 
       final body = server.sent['PUT /api/v1/mcp/config']! as Map;
@@ -427,18 +427,24 @@ void main() {
 
   group('modules', () {
     testWidgets('critical modules cannot be switched off', (tester) async {
-      final (overrides, _) = _backend();
+      final (overrides, server) = _backend();
       await pumpScreenAt(
         tester,
         screenBuilder: () => const AdminModulesScreen(),
         overrides: overrides,
       );
 
-      final tiles = tester
-          .widgetList<SwitchListTile>(find.byType(SwitchListTile))
-          .toList();
-      expect(tiles.first.onChanged, isNull);
-      expect(tiles.last.onChanged, isNotNull);
+      // Critical modules ignore taps; the other one PUTs.
+      final toggles = find.byType(HToggle);
+      expect(toggles, findsNWidgets(2));
+      await tester.tap(toggles.first, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(server.calls.where((c) => c.startsWith('PUT')), isEmpty);
+      await tester.tap(toggles.last);
+      await tester.pumpAndSettle();
+      expect(server.calls.where((c) => c.startsWith('PUT')), [
+        'PUT /api/v1/admin/modules/pantry',
+      ]);
       expect(find.text('Required'), findsOneWidget);
       expect(find.text('Not included in the current plan'), findsOneWidget);
     });
@@ -457,9 +463,8 @@ void main() {
         height: 3200,
       );
 
-      FilledButton saveButton() => tester.widget<FilledButton>(
-        find.widgetWithText(FilledButton, 'Save changes'),
-      );
+      HButton saveButton() =>
+          tester.widget<HButton>(find.widgetWithText(HButton, 'Save changes'));
       expect(saveButton().onPressed, isNull);
 
       final time = find.widgetWithText(TextFormField, 'Start time (UTC)');
@@ -469,13 +474,13 @@ void main() {
         find.text('Use 24-hour HH:MM, for example 02:00.'),
         findsOneWidget,
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Save changes'));
+      await tester.tap(find.widgetWithText(HButton, 'Save changes'));
       await tester.pumpAndSettle();
       expect(server.calls, isNot(contains('PUT /api/v1/admin/settings')));
 
       await tester.enterText(time, '03:15');
       await tester.pump();
-      await tester.tap(find.widgetWithText(FilledButton, 'Save changes'));
+      await tester.tap(find.widgetWithText(HButton, 'Save changes'));
       await tester.pumpAndSettle();
 
       final body = server.sent['PUT /api/v1/admin/settings']! as Map;
@@ -514,9 +519,10 @@ void main() {
           tester,
           locale,
           open: () async {
-            await tester.ensureVisible(find.byType(Tab).last);
+            final schedules = find.byIcon(Icons.event_repeat_outlined);
+            await tester.ensureVisible(schedules);
             await tester.pumpAndSettle();
-            await tester.tap(find.byType(Tab).last);
+            await tester.tap(schedules);
             await tester.pumpAndSettle();
             await tester.ensureVisible(find.byIcon(Icons.add).first);
             await tester.pumpAndSettle();

@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/dio_provider.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/auth_providers_controller.dart';
@@ -220,21 +222,14 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
       child: _buildFields(context, l10n, state, submitting),
     );
 
-    final cancel = TextButton(
+    final cancel = HButton.ghost(
+      label: l10n.cancel,
       onPressed: submitting ? null : () => Navigator.pop(context, false),
-      child: Text(l10n.cancel),
     );
-    final save = FilledButton(
-      onPressed: submitting ? null : _save,
-      child: submitting
-          ? Semantics(
-              label: l10n.adminSave,
-              child: const SizedBox.square(
-                dimension: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            )
-          : Text(l10n.adminSave),
+    final save = HButton(
+      label: l10n.adminSave,
+      loading: submitting,
+      onPressed: _save,
     );
 
     if (widget.fullscreen) {
@@ -251,9 +246,11 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
           // Bottom, not the app bar: a long localized label would squeeze
           // the title to one letter per line on a 320 px phone.
           bottomNavigationBar: HoomiOneUiBottomActionBar(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48),
-              child: save,
+            child: HButton(
+              full: true,
+              label: l10n.adminSave,
+              loading: submitting,
+              onPressed: _save,
             ),
           ),
           body: SafeArea(
@@ -280,7 +277,7 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
     AuthProvidersState state,
     bool submitting,
   ) {
-    final theme = Theme.of(context);
+    final g = context.glass;
     const gap = SizedBox(height: HoomiSpacing.md);
     final redirectUrl = _redirectUrl();
 
@@ -432,25 +429,24 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
           textInputAction: TextInputAction.done,
         ),
         const SizedBox(height: HoomiSpacing.sm),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.adminAuthEnabled),
+        AdminToggleRow(
+          title: l10n.adminAuthEnabled,
           value: _enabled,
           onChanged: submitting ? null : (v) => setState(() => _enabled = v),
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.adminAuthAutoRegister),
-          subtitle: Text(l10n.adminAuthAutoRegisterHelper),
+        AdminToggleRow(
+          divider: true,
+          title: l10n.adminAuthAutoRegister,
+          subtitle: l10n.adminAuthAutoRegisterHelper,
           value: _autoRegister,
           onChanged: submitting
               ? null
               : (v) => setState(() => _autoRegister = v),
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.adminAuthAutoRedirect),
-          subtitle: Text(l10n.adminAuthAutoRedirectHelper),
+        AdminToggleRow(
+          divider: true,
+          title: l10n.adminAuthAutoRedirect,
+          subtitle: l10n.adminAuthAutoRedirectHelper,
           value: _autoRedirect,
           onChanged: submitting
               ? null
@@ -470,9 +466,7 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
                 state.sectionError,
                 l10n.adminAuthActionError,
               ),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.error,
-              ),
+              style: hText(context, 14, color: g.danger.fg),
             ),
           ),
         ],
@@ -520,14 +514,15 @@ class _RedirectUrlTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
+        color: g.field,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: g.hair),
       ),
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 4, 8),
         child: Row(
           children: [
             Expanded(
@@ -536,29 +531,25 @@ class _RedirectUrlTile extends StatelessWidget {
                 children: [
                   Text(
                     l10n.adminAuthRedirectUrl,
-                    style: theme.textTheme.labelLarge,
+                    style: hText(context, 14, weight: FontWeight.w700),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     l10n.adminAuthRedirectUrlHelper,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                    style: hText(context, 13, color: g.inkSoft),
                   ),
                   const SizedBox(height: 4),
                   SelectableText(
                     url,
                     textDirection: TextDirection.ltr,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontFamily: 'monospace',
-                    ),
+                    style: hText(context, 13).copyWith(fontFamily: 'monospace'),
                   ),
                 ],
               ),
             ),
-            IconButton(
-              tooltip: l10n.commonCopy,
-              icon: const Icon(Icons.copy_outlined),
+            HIconButton(
+              icon: Icons.copy_rounded,
+              label: l10n.commonCopy,
               onPressed: () async {
                 await Clipboard.setData(ClipboardData(text: url));
                 if (context.mounted) showAdminSnack(context, l10n.commonCopied);

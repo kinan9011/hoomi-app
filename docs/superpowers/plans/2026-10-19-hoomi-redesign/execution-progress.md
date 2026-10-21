@@ -19,8 +19,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | 07 | inventory-core | done | `66ae7a57` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5612 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 08 | food-and-shopping | done | `494778ae` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5882 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 09 | money | done | `8cfece0e` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6186 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 10 | home-and-hobbies | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6501 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 11 | settings-account-onboarding | pending | | |
+| 10 | home-and-hobbies | done | `dbb1afd0` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6501 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
+| 11 | settings-account-onboarding | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6903 ~29 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 12 | polish-and-hardening | pending | | |
 | final | verification | pending | | |
 
@@ -497,3 +497,45 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
   - No GUI smoke walk (headless); the smoke script is covered only by widget tests.
   - Not device-tested: scanning a spool label, photo upload on the clothing hero, and the calendar plan → main calendar round trip.
   - A usage-limit stop hit all 10 implementers early; they were resumed with no lost work.
+
+### Wave 11 — settings-account-onboarding
+
+- **Decisions:**
+  - **More (11.1):** Hub with profile card, groups, and a collapsed "Advanced" group (Server URL + debug-only Force offline). Per-module rows were replaced by one "All apps" row (`showAllApps`), so every module is 2 taps away. Admin rows show for superusers only. "Help & tips" reads the public branding GET; the row hides on error. Support links open only `http`/`https`/`mailto` (others show the `aboutLinkError` toast). "Show welcome again" opens `/onboarding?replay=1`.
+  - **Your apps (11.2):** toggles go only through `EnabledModulesController`. The Wave 3 `userToggles` stream removes the module from bar, pins and Home, then a toast says "{name} turned off". Core modules show "Always on". Scanner isn't listed (it is never toggleable). D8: instance-disabled state omitted (skip + companion test).
+  - **Look & feel (11.3):** `PresetCards` (`settings/ui/widgets/preset_cards.dart`), the bar shortcuts editor (`bar_shortcuts_editor.dart`), and `HSlider.onChangeEnd` (additive Wave 2 change). Sliders apply live and persist on drag end. "Reset to default" also resets the sidebar. The bottom-bar section hides when the screen isn't compact. `showAllApps(pinMode:)` is additive.
+  - **Onboarding (11.4):** 4 steps: Welcome, Language & currency (old currency step merged in), Apps, Look. `dashboard_prompt_step` is deleted; Home blocks supersede it. The config's old `dashboard` id now places the Look step. The language seeds from the saved or device locale and switches the app locale immediately. Look applies appearance live (device-local), so it isn't flushed.
+  - **Flush (11.4):** after a successful prefs PATCH only. `applyOnboardingModules` sets enabled = core + picks, and `ShellLayoutController.replaceAll(onboardingLayout(picks))` when the server has no `shell_v1`, so D5 server-wins holds. Replay (`?replay=1`, logged in) shows steps 3–4 only, applies immediately (layout replaced), then goes to `/more`. `auth_redirect.dart` is unchanged (logged-in users already reach it). The final CTA reads "Continue to sign in".
+  - **No-collections and splash (11.4):** no-collections has "Name your home" `HField` + Create, a glass invite card + tonal Join, and keeps the `no_home_sheets.dart` API. Splash and currencies bootstrap are glass, with Sign out.
+  - **Auth (11.5):** cooldown, passkey, SSO, server row with check pill and HTTP warning are all kept. Auth links are full-height `HButton`s. Pinput cursor animation stays off.
+  - **Profile, security, settings (11.6):** profile header = enlarged More card; `ProfileAvatar` is accent-filled. D8: biometrics toggle omitted (no setting). All 16 settings children have their own `shellTopBar` inside `GlassScreen` in every state. Create actions are `HFab` (no in-button spinner) or a top-bar `HButton`. Sheets are glass; deletes use `ConfirmDeleteSheet`. `SettingsChoiceChips` renders `HChip`. Collection Save is clamped to 1.3x text so it fits the 320 px bar.
+  - **Admin (11.7):** `AdminShell` = glass `NavRow` sidebar ≥900 px, glass drawer below. On phone `/admin` opens Users (no sections hub page). 11 pages in 3 groups plus 2 aliases; the dirty guard is kept. New form helpers in `admin_form_helpers.dart`: `AdminToggleRow`, `AdminChoiceRow`, `AdminTabSwitch` (48 px `HoomiViewToggle`, icon-only when narrow); `AdminSaveBar` and the confirm dialogs use `HButton`. Admin text fields stay themed `TextFormField` (`HField` has no validator). No admin screen has a wide data table. Three pre-existing `.value`→`.valueOrNull` crash fixes (admin auth, branding, landing page on a failed first load).
+  - **Payments and shared viewer (11.7):** paywall plans are `GlassCard`s, Premium gets the primary CTA, and plans sit in a lazy list. `SubscriptionUpgradePrompt` and `SubscriptionLockOverlay` are public `@visibleForTesting`. The shared viewer (no auth, no shell chrome) gained a read-only item Detail page (HeroBox, HeroTitle, HFacts), built from existing `SharedItem` fields.
+  - **Process:** 11 slices (S1–S10, with S7 and S8 split into a/b), each task-reviewed. The first session stopped on a usage limit, and the recovery session finished S4, S7a, S7b and S8a and ran S8b, S9 and S10. A whole-wave review found 11 must-fix items: greyscale matrix, 44 px swatches, admin RTL padding, imports Back while busy, link scheme allow-list, replay restart, stuck finish spinner, locale seed, D5 layout overwrite, splash fallbacks, and 2 weak tests. One fix wave followed, with a clean scoped re-review. About 101 new ARB keys in en/ar/de (incl. `onboardingFinishError`).
+- **For later waves:**
+  - Smoke tables `test/features/settings/settings_screens_smoke_test.dart` (21 ids: settings + children, profile*, apiKeys, syncDiagnostics) and `test/features/admin/admin_screens_smoke_test.dart` (14 admin ids) fail on manifest drift, so add new ids there.
+  - Instance settings sits behind `BiometricGate`; tests mock the `local_auth` channel.
+  - **Wave 12 polish:**
+    - **Tap targets:** `HSeg` is 42 px, and `HChip` / `HButton.small` are 40 px (backup cancel-job, shared viewer "Open Hoomi"). Fix in the primitives with a 44 px hit area.
+    - **`HToggle`:** needs an `enabled` state. 4 admin sites fake it with `Opacity` + `IgnorePointer`, and screen readers still announce them as actionable.
+    - **Text and inputs:** `HButton` labels are single-line with ellipsis at 2x. `HField` needs `textInputAction` / `inputFormatters` / `enabled` (members search, shared search, create-home 255 limit).
+    - **Duplicate filter:** the greyed filter is duplicated in `modules_screen` and `all_apps_sheet._Greyed`.
+    - **Still Material:** admin subscriptions select-all/bulk dropdown/dialog fields, the auth-provider fullscreen dialog, the join sheet field, the self-host URL field, and the paywall/self-host/shared-viewer Material `AppBar` (should become `GlassTopBar`).
+    - **Unused ARB keys (≈18):** `settingsModules*`, `onboardingWelcomeBody`, `dashboardNoHome*`, …
+    - **Feature import cycle admin↔shell:** More imports `admin_repository` for the branding fetch. Move it to `core/` or `_shared/`.
+    - **`moreNotificationsNew`:** not an ICU plural.
+    - **`security_totp_section`:** global `_locked` notifier.
+    - **Weak or missing tests:** the swatch single-announcement assertion is vacuous; no RTL test for the admin sidebar; the replay cold-start branch is untested.
+  - **Product questions:**
+    - Replay "Show welcome again" replaces a customised Home, bar and sidebar outright. Add a confirm or merge?
+    - The draft PATCH's `enabled_modules` overwrites an existing account's server modules on a new device.
+    - "Add a passkey" is unreachable with 0 passkeys (pre-existing `hasPasskeys` gate).
+- **Tests:**
+  - Final full run: `flutter test -j 2` **+6903, 29 skipped, 0 failed**. That is +402 vs wave 10; the 1 new skip is the D8 instance-disabled Your apps test.
+  - An earlier full run (before the fix wave) was +6895 ~29, 0 failed.
+  - `route_inventory_test` passes.
+  - `flutter analyze`: 155 info, per-rule identical to baseline. `dart format`: 0 changed.
+  - `flutter build linux --debug`: ok.
+- **Limitations:**
+  - No GUI smoke walk (headless). The smoke script is covered only by widget tests (onboarding in Arabic, picks → layout, Look & feel, Your apps toggle, replay, login server row, admin desktop sidebar).
+  - Not device-tested: keyboard insets in glass form sheets, passkeys, SSO, biometrics.

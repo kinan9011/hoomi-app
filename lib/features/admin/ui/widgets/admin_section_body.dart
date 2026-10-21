@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/one_ui.dart';
 
@@ -45,11 +47,7 @@ class AdminSectionBody extends StatelessWidget {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
         SliverToBoxAdapter(
-          child: HoomiOneUiViewingHeader(
-            title: title,
-            subtitle: subtitle,
-            action: action,
-          ),
+          child: _AdminHeader(title: title, subtitle: subtitle, action: action),
         ),
         if (errorMessage != null && retryLabel != null && onRetry != null) ...[
           SliverToBoxAdapter(
@@ -77,6 +75,89 @@ class AdminSectionBody extends StatelessWidget {
         child: onRefresh == null
             ? scrollView
             : RefreshIndicator(onRefresh: onRefresh!, child: scrollView),
+      ),
+    );
+  }
+}
+
+/// Page title (`BigTitle`) with an optional action. At phone widths and large
+/// text the action sits below the title: beside it the title would wrap a
+/// letter per line.
+class _AdminHeader extends StatelessWidget {
+  const _AdminHeader({
+    required this.title,
+    required this.subtitle,
+    required this.action,
+  });
+
+  final String title;
+  final String subtitle;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final heading = BigTitle(title: title, subtitle: subtitle);
+    final a = action;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: a == null
+          ? heading
+          : LayoutBuilder(
+              builder: (context, c) {
+                if (HoomiOneUi.isLargeText(context) || c.maxWidth < 480) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      heading,
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: 4,
+                          bottom: 16,
+                        ),
+                        child: a,
+                      ),
+                    ],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: heading),
+                    const SizedBox(width: 16),
+                    Padding(padding: const EdgeInsets.only(top: 6), child: a),
+                  ],
+                );
+              },
+            ),
+    );
+  }
+}
+
+/// A lazy list of rows inside one glass card with hair dividers (the sliver
+/// twin of `GlassList`), so long admin lists build only what is on screen.
+class AdminCardSliver extends StatelessWidget {
+  const AdminCardSliver({
+    super.key,
+    required this.itemCount,
+    required this.itemBuilder,
+  });
+
+  final int itemCount;
+  final IndexedWidgetBuilder itemBuilder;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return DecoratedSliver(
+      decoration: g.card(radius: g.radius),
+      sliver: SliverPadding(
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 2, 14, 2),
+        sliver: SliverList.separated(
+          itemCount: itemCount,
+          itemBuilder: itemBuilder,
+          separatorBuilder: (_, _) =>
+              Divider(height: 1, thickness: 1, color: g.hair),
+        ),
       ),
     );
   }

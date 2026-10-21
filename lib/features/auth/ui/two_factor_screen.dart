@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pinput/pinput.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
 import 'auth_error_banner.dart';
@@ -37,7 +38,7 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final authState = ref.watch(authControllerProvider);
     final isSubmitting = authState.status == AuthStatus.authenticating;
     final showBackendError = authState.errorMessage == 'twoFactor';
@@ -81,8 +82,8 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
                 enableSuggestions: false,
                 textCapitalization: TextCapitalization.characters,
                 textInputAction: TextInputAction.done,
-                style: TextStyle(fontSize: 14, color: colors.ink),
-                decoration: authInputDecoration(colors),
+                style: authFieldStyle(context),
+                decoration: authFieldDecoration(context),
                 onFieldSubmitted: (_) => _submit(),
                 validator: (v) => (v == null || v.trim().isEmpty)
                     ? l10n.twoFactorCodeRequired
@@ -92,8 +93,8 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
               AuthFieldLabel(l10n.twoFactorCodeLabel),
               LayoutBuilder(
                 builder: (context, constraints) {
-                  // Six boxes must fit a 320dp phone: shrink them, never
-                  // overflow.
+                  // Six `field` pills that must fit a 320dp phone: shrink
+                  // them, never overflow.
                   final size =
                       ((constraints.maxWidth - (_codeLength - 1) * _pinGap) /
                               _codeLength)
@@ -102,16 +103,10 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
                       PinTheme(
                         width: size,
                         height: size + 4,
-                        textStyle: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          color: colors.ink,
-                        ),
+                        textStyle: hText(context, 22, weight: FontWeight.w800),
                         decoration: BoxDecoration(
-                          color: colors.surfaceAlt,
-                          borderRadius: BorderRadius.circular(
-                            HoomiSpacing.radiusLg,
-                          ),
+                          color: g.field,
+                          borderRadius: BorderRadius.circular(999),
                           border: Border.all(color: border, width: width),
                         ),
                       );
@@ -128,9 +123,9 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
                       isCursorAnimationEnabled: false,
                       separatorBuilder: (_) => const SizedBox(width: _pinGap),
                       autofillHints: const [AutofillHints.oneTimeCode],
-                      defaultPinTheme: pinTheme(colors.hairlineSoft),
-                      focusedPinTheme: pinTheme(colors.accent, 1.5),
-                      errorPinTheme: pinTheme(colors.danger),
+                      defaultPinTheme: pinTheme(g.hair),
+                      focusedPinTheme: pinTheme(g.accent, 1.5),
+                      errorPinTheme: pinTheme(g.danger.fg, 1.5),
                       forceErrorState: _totpError != null,
                       onChanged: (_) {
                         if (_totpError != null) {
@@ -144,49 +139,53 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
               ),
               if (_totpError != null) ...[
                 const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  _totpError!,
-                  style: TextStyle(color: colors.danger, fontSize: 12),
+                Padding(
+                  padding: const EdgeInsetsDirectional.symmetric(horizontal: 4),
+                  child: Text(
+                    _totpError!,
+                    style: hText(
+                      context,
+                      13,
+                      weight: FontWeight.w700,
+                      color: g.danger.fg,
+                    ),
+                  ),
                 ),
               ],
             ],
             const SizedBox(height: HoomiSpacing.lg),
-            FilledButton(
+            HButton(
               key: const Key('twoFactor.submit'),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
-              ),
+              full: true,
               onPressed: isSubmitting ? null : _submit,
-              child: Text(
-                isSubmitting ? l10n.twoFactorLoading : l10n.verifyLoginCode,
-                textAlign: TextAlign.center,
-              ),
+              label: isSubmitting
+                  ? l10n.twoFactorLoading
+                  : l10n.verifyLoginCode,
             ),
             const SizedBox(height: HoomiSpacing.sm),
-            TextButton(
+            HButton.ghost(
               key: const Key('twoFactor.toggleMode'),
+              full: true,
               onPressed: isSubmitting
                   ? null
                   : () => setState(() {
                       _useRecoveryCode = !_useRecoveryCode;
                       _totpError = null;
                     }),
-              child: Text(
-                _useRecoveryCode
-                    ? l10n.authTwoFactorUseAuthenticator
-                    : l10n.authTwoFactorUseRecovery,
-                textAlign: TextAlign.center,
-              ),
+              label: _useRecoveryCode
+                  ? l10n.authTwoFactorUseAuthenticator
+                  : l10n.authTwoFactorUseRecovery,
             ),
-            TextButton.icon(
+            HButton.ghost(
               key: const Key('twoFactor.cancel'),
+              full: true,
+              icon: Icons.arrow_back_rounded,
               onPressed: isSubmitting
                   ? null
                   : () => ref
                         .read(authControllerProvider.notifier)
                         .cancelTwoFactor(),
-              icon: const Icon(Icons.arrow_back),
-              label: Text(l10n.authBackToSignIn, textAlign: TextAlign.center),
+              label: l10n.authBackToSignIn,
             ),
           ],
         ),

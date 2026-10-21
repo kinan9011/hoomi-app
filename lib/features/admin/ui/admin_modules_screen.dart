@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/modules_controller.dart';
 import '../models/admin_models.dart';
@@ -71,34 +71,29 @@ class AdminModulesScreen extends ConsumerWidget {
               : [
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsetsDirectional.only(
+                        start: 4,
+                        bottom: 12,
+                      ),
                       child: Text(
                         l10n.adminScopeActiveCollection,
-                        style: HoomiOneUi.subList(context)?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
+                        style: hText(context, 14, color: context.glass.inkSoft),
                       ),
                     ),
                   ),
                   SliverToBoxAdapter(
-                    child: HoomiOneUiInteractionBlock(
-                      padding: EdgeInsets.zero,
-                      child: Column(
-                        children: [
-                          for (var i = 0; i < modules.length; i++) ...[
-                            _ModuleTile(
-                              key: ValueKey(modules[i].id),
-                              module: modules[i],
-                              isToggling: state.actionId == modules[i].id,
-                              locked: state.actionId != null,
-                              onChanged: (enabled) =>
-                                  notifier.toggleModule(modules[i].id, enabled),
-                            ),
-                            if (i != modules.length - 1)
-                              const Divider(height: 1),
-                          ],
-                        ],
-                      ),
+                    child: GlassList(
+                      children: [
+                        for (final module in modules)
+                          _ModuleTile(
+                            key: ValueKey(module.id),
+                            module: module,
+                            isToggling: state.actionId == module.id,
+                            locked: state.actionId != null,
+                            onChanged: (enabled) =>
+                                notifier.toggleModule(module.id, enabled),
+                          ),
+                      ],
                     ),
                   ),
                 ],
@@ -125,86 +120,57 @@ class _ModuleTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final warningColor =
-        theme.extension<HoomiColors>()?.warning ?? colorScheme.tertiary;
+    final g = context.glass;
+    final canToggle = !module.critical && !locked;
     final notes = <Widget>[
       if (module.critical)
-        _Badge(
-          icon: Icons.lock_outline,
-          label: l10n.adminModuleRequired,
-          color: colorScheme.onSurfaceVariant,
-        ),
+        HPill(label: l10n.adminModuleRequired, icon: Icons.lock_outline),
       if (!module.allowed)
-        _Badge(
-          icon: Icons.info_outline,
+        HPill(
           label: l10n.adminModuleNotInPlan,
-          color: module.warning ? warningColor : colorScheme.onSurfaceVariant,
+          icon: Icons.info_outline,
+          tone: module.warning ? HTone.warn : HTone.info,
         ),
     ];
 
     return MergeSemantics(
-      child: SwitchListTile(
-        isThreeLine: notes.isNotEmpty && module.description.isNotEmpty,
-        title: Text(module.name, style: HoomiOneUi.mainList(context)),
+      child: HRow(
+        leading: Opacity(
+          opacity: module.enabled ? 1 : 0.55,
+          child: ModIcon(hue: g.hue, icon: Icons.extension_outlined, size: 40),
+        ),
+        title: Text(module.name),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (module.description.isNotEmpty)
-              Text(
-                module.description,
-                style: HoomiOneUi.subList(
-                  context,
-                )?.copyWith(color: colorScheme.onSurfaceVariant),
-              ),
+            if (module.description.isNotEmpty) Text(module.description),
             if (notes.isNotEmpty) ...[
-              const SizedBox(height: 4),
-              Wrap(spacing: 12, runSpacing: 4, children: notes),
+              const SizedBox(height: 6),
+              Wrap(spacing: 8, runSpacing: 6, children: notes),
             ],
           ],
         ),
-        secondary: isToggling
+        onTap: canToggle ? () => onChanged(!module.enabled) : null,
+        trailing: isToggling
             ? const SizedBox.square(
-                dimension: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
+                dimension: 44,
+                child: Padding(
+                  padding: EdgeInsets.all(10),
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
               )
-            : Icon(
-                Icons.extension_outlined,
-                color: module.enabled
-                    ? colorScheme.primary
-                    : colorScheme.onSurfaceVariant,
+            : Opacity(
+                opacity: canToggle ? 1 : 0.5,
+                child: IgnorePointer(
+                  ignoring: !canToggle,
+                  child: HToggle(
+                    value: module.enabled,
+                    semanticLabel: module.name,
+                    onChanged: canToggle ? onChanged : (_) {},
+                  ),
+                ),
               ),
-        value: module.enabled,
-        onChanged: module.critical || locked ? null : onChanged,
       ),
-    );
-  }
-}
-
-class _Badge extends StatelessWidget {
-  const _Badge({required this.icon, required this.label, required this.color});
-
-  final IconData icon;
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 16, color: color),
-        const SizedBox(width: 4),
-        Flexible(
-          child: Text(
-            label,
-            style: Theme.of(
-              context,
-            ).textTheme.labelMedium?.copyWith(color: color),
-          ),
-        ),
-      ],
     );
   }
 }

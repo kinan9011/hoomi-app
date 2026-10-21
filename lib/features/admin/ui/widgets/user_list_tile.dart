@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/users_controller.dart';
@@ -64,47 +66,37 @@ class UserListTile extends ConsumerWidget {
         ),
     ];
 
-    return ListTile(
-      contentPadding: const EdgeInsetsDirectional.only(start: 0, end: 0),
+    final g = context.glass;
+    final avatarTone = user.isBlocked ? g.danger : null;
+    return HRow(
       leading: ExcludeSemantics(
-        child: CircleAvatar(
-          radius: 20,
-          backgroundColor: user.isBlocked
-              ? colorScheme.errorContainer
-              : colorScheme.primaryContainer,
-          foregroundColor: user.isBlocked
-              ? colorScheme.onErrorContainer
-              : colorScheme.onPrimaryContainer,
-          child: Text(_initials(user.name, user.email)),
+        child: Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: avatarTone?.bg ?? g.accentSoft,
+          ),
+          child: Text(
+            _initials(user.name, user.email),
+            style: hText(
+              context,
+              15,
+              weight: FontWeight.w800,
+              color: avatarTone?.fg ?? g.accentText,
+            ),
+          ),
         ),
       ),
-      title: Text(
-        _displayName,
-        overflow: TextOverflow.ellipsis,
-        maxLines: 1,
-        style: theme.textTheme.bodyLarge,
-      ),
+      title: Text(_displayName, overflow: TextOverflow.ellipsis, maxLines: 1),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           if (user.name.trim().isNotEmpty)
-            Text(
-              user.email,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 1,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-            ),
-          Text(
-            memberships,
-            overflow: TextOverflow.ellipsis,
-            maxLines: 2,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
+            Text(user.email, overflow: TextOverflow.ellipsis, maxLines: 1),
+          Text(memberships, overflow: TextOverflow.ellipsis, maxLines: 2),
           if (pills.isNotEmpty) ...[
             const SizedBox(height: HoomiSpacing.xs),
             Wrap(
@@ -115,7 +107,6 @@ class UserListTile extends ConsumerWidget {
           ],
         ],
       ),
-      isThreeLine: true,
       trailing: isActioning
           ? const SizedBox.square(
               dimension: 48,

@@ -122,7 +122,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('AUTHENTICATION CODE'), findsOneWidget);
+    expect(find.text('Authentication Code'), findsOneWidget);
     await tester.enterText(find.byType(EditableText).first, '123456');
     await tester.tap(find.text('Verify Login Code'));
     await tester.pumpAndSettle();

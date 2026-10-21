@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/auth_providers_controller.dart';
 import '../../models/admin_models.dart';
@@ -20,8 +21,7 @@ class AuthProviderListTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(authProvidersControllerProvider);
     final isDeleting = state.deletingSlug == provider.slug;
@@ -31,22 +31,16 @@ class AuthProviderListTile extends ConsumerWidget {
         ? provider.slug
         : provider.displayName;
 
-    return ListTile(
-      minVerticalPadding: 12,
-      leading: Icon(
-        _iconFor(provider),
-        color: provider.enabled
-            ? colorScheme.primary
-            : colorScheme.onSurfaceVariant,
+    return HRow(
+      leading: Opacity(
+        opacity: provider.enabled ? 1 : 0.55,
+        child: ModIcon(hue: g.hue, icon: _iconFor(provider), size: 40),
       ),
       title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text(
         l10n.adminAuthProviderMetadata(
           authProviderTypeLabel(l10n, provider.preset, provider.type),
           provider.slug,
-        ),
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurfaceVariant,
         ),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
@@ -56,23 +50,25 @@ class AuthProviderListTile extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (isToggling || isDeleting)
-            const Padding(
-              padding: EdgeInsets.all(12),
-              child: SizedBox.square(
-                dimension: 24,
+            const SizedBox.square(
+              dimension: 44,
+              child: Padding(
+                padding: EdgeInsets.all(10),
                 child: CircularProgressIndicator(strokeWidth: 2),
               ),
             )
           else
-            Semantics(
-              label: l10n.adminAuthToggleSemantics(name),
-              child: Switch(
-                value: provider.enabled,
-                onChanged: busy
-                    ? null
-                    : (value) => ref
-                          .read(authProvidersControllerProvider.notifier)
-                          .setEnabled(provider, value),
+            Opacity(
+              opacity: busy ? 0.5 : 1,
+              child: IgnorePointer(
+                ignoring: busy,
+                child: HToggle(
+                  value: provider.enabled,
+                  semanticLabel: l10n.adminAuthToggleSemantics(name),
+                  onChanged: (value) => ref
+                      .read(authProvidersControllerProvider.notifier)
+                      .setEnabled(provider, value),
+                ),
               ),
             ),
           PopupMenuButton<String>(
@@ -83,7 +79,7 @@ class AuthProviderListTile extends ConsumerWidget {
               'edit' => onEdit(),
               _ => _delete(context, ref, l10n, name),
             },
-            itemBuilder: (_) => _buildItems(theme, l10n),
+            itemBuilder: (_) => _buildItems(g, l10n),
           ),
         ],
       ),
@@ -91,11 +87,10 @@ class AuthProviderListTile extends ConsumerWidget {
   }
 
   List<PopupMenuEntry<String>> _buildItems(
-    ThemeData theme,
+    HoomiGlass g,
     AppLocalizations l10n,
   ) {
-    final danger =
-        theme.extension<HoomiColors>()?.danger ?? theme.colorScheme.error;
+    final danger = g.danger.fg;
     return [
       PopupMenuItem<String>(
         value: 'edit',

@@ -7,10 +7,13 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/glass/glass.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../items/data/items_controller.dart';
-import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
+import '../../shell/widgets/glass_top_bar.dart';
+import 'widgets/settings_row_icon.dart';
 
 class ImportsScreen extends ConsumerStatefulWidget {
   const ImportsScreen({super.key});
@@ -25,42 +28,41 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
 
-    return ResponsiveScaffold(
-      appBar: AppBar(title: Text(l10n.importsTitle)),
-      body: AbsorbPointer(
-        absorbing: _busy,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            _SectionCard(
-              icon: Icons.download_outlined,
-              title: l10n.importsExportTitle,
-              description: l10n.importsExportDescription,
-              actionLabel: l10n.importsExportAction,
-              actionIcon: Icons.download_outlined,
-              onPressed: _onExport,
-            ),
-            const SizedBox(height: 12),
-            _SectionCard(
-              icon: Icons.upload_file_outlined,
-              title: l10n.importsImportTitle,
-              description: l10n.importsImportDescription,
-              actionLabel: l10n.importsImportAction,
-              actionIcon: Icons.upload_outlined,
-              onPressed: _onImport,
-            ),
-            if (_busy) ...[const SizedBox(height: 24), const LoadingView()],
-            const SizedBox(height: 12),
-            Text(
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        children: [
+          BigTitle(title: l10n.importsTitle),
+          _SectionCard(
+            icon: Icons.download_outlined,
+            title: l10n.importsExportTitle,
+            description: l10n.importsExportDescription,
+            actionLabel: l10n.importsExportAction,
+            actionIcon: Icons.download_outlined,
+            onPressed: _busy ? null : _onExport,
+          ),
+          const SizedBox(height: 12),
+          _SectionCard(
+            icon: Icons.upload_file_outlined,
+            title: l10n.importsImportTitle,
+            description: l10n.importsImportDescription,
+            actionLabel: l10n.importsImportAction,
+            actionIcon: Icons.upload_outlined,
+            onPressed: _busy ? null : _onImport,
+          ),
+          if (_busy) ...[const SizedBox(height: 24), const LoadingView()],
+          const SizedBox(height: 14),
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 4),
+            child: Text(
               l10n.importsHint,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+              style: hText(context, 13.5, color: g.inkSoft),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -80,15 +82,11 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
       if (!mounted) return;
       await Share.shareXFiles([XFile(exportFile.path)]);
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.importsExportSuccess)));
+      showHToast(context, l10n.importsExportSuccess);
     } catch (e) {
       printLog('[ImportsScreen] _onExport: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.importsExportError)));
+      showHToast(context, l10n.importsExportError, icon: Icons.error_rounded);
     } finally {
       try {
         await exportFile?.delete();
@@ -118,21 +116,18 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
           .importItems(File(path));
       if (!mounted) return;
       ref.read(itemsControllerProvider.notifier).refresh();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.importsImportSuccess(count))));
+      showHToast(context, l10n.importsImportSuccess(count));
     } catch (e) {
       printLog('[ImportsScreen] _onImport: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.importsImportError)));
+      showHToast(context, l10n.importsImportError, icon: Icons.error_rounded);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 }
 
+/// Glass card: icon square + title, description, tonal action.
 class _SectionCard extends StatelessWidget {
   const _SectionCard({
     required this.icon,
@@ -148,47 +143,42 @@ class _SectionCard extends StatelessWidget {
   final String description;
   final String actionLabel;
   final IconData actionIcon;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Icon(icon, color: theme.colorScheme.primary),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      title,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+    final g = context.glass;
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              ExcludeSemantics(child: SettingsRowIcon(icon)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: hText(context, 17, weight: FontWeight.w800),
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(description, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 12),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: FilledButton.tonalIcon(
-                onPressed: onPressed,
-                icon: Icon(actionIcon),
-                label: Text(actionLabel),
               ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(description, style: hText(context, 14.5, color: g.inkSoft)),
+          const SizedBox(height: 14),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: HButton.tonal(
+              icon: actionIcon,
+              label: actionLabel,
+              onPressed: onPressed,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

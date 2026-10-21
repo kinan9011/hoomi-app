@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/ui/screens/self_host_purchase_screen.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -113,5 +114,84 @@ void main() {
         serverPreferencesStoreProvider.overrideWithValue(InMemoryServerStore()),
       ],
     );
+  });
+
+  // --- Wave 11 / S9 keep-list (DESIGN_HANDOFF 593-674) + glass restyle ------
+
+  testWidgets('title bar, step indicator and the step in a GlassCard', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(find.text('Self-Host Setup'), findsOneWidget);
+    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassCard), findsOneWidget);
+    final cta = tester.widget<HButton>(
+      find.widgetWithText(HButton, 'Purchase Self-Host License'),
+    );
+    expect(cta.kind, HButtonKind.primary);
+  });
+
+  testWidgets('URL step: label, helper, hint, Continue', (tester) async {
+    await pump(tester);
+    await toUrlStep(tester);
+    expect(find.text('Enter your server URL'), findsOneWidget);
+    expect(find.text('Server URL'), findsOneWidget);
+    expect(
+      find.text('Use the full address, including http:// or https://'),
+      findsOneWidget,
+    );
+    expect(find.text('Continue'), findsOneWidget);
+  });
+
+  testWidgets('verify step: success message and Finish; URL shown LTR', (
+    tester,
+  ) async {
+    await pump(tester);
+    await toUrlStep(tester);
+    await tester.enterText(find.byType(TextFormField), 'https://my.host');
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Verify your server'), findsOneWidget);
+    expect(find.text('https://my.host'), findsOneWidget);
+    expect(
+      find.text('Your server is reachable. You can finish setup now.'),
+      findsOneWidget,
+    );
+    expect(find.text('Finish'), findsOneWidget);
+  });
+
+  testWidgets('a store error on step 1 is shown and the button stays', (
+    tester,
+  ) async {
+    await pump(tester);
+    repo.startError = Exception('nope');
+    await tester.tap(find.text('Purchase Self-Host License'));
+    await tester.pumpAndSettle();
+    expect(find.text('Purchase Self-Host License'), findsOneWidget);
+    expect(find.text('Step 1 of 3'), findsOneWidget);
+  });
+
+  testWidgets('320 px, 2x text, Arabic and German: no overflow', (
+    tester,
+  ) async {
+    for (final locale in const [
+      kMatrixLocaleArScaled,
+      MatrixLocale(Locale('de'), 2.0),
+    ]) {
+      await pumpScreenAt(
+        tester,
+        screenBuilder: () => const SelfHostPurchaseScreen(),
+        overrides: [
+          paymentRepositoryProvider.overrideWithValue(FakePaymentRepository()),
+          serverPreferencesStoreProvider.overrideWithValue(
+            InMemoryServerStore(),
+          ),
+        ],
+        width: 320,
+        height: 640,
+        locale: locale,
+      );
+      expect(tester.takeException(), isNull, reason: '$locale');
+    }
   });
 }

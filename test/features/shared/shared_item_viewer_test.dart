@@ -9,7 +9,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
+import 'package:hoomi_app/core/theme/app_theme.dart';
+import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/shared/data/shared_view_repository.dart';
 import 'package:hoomi_app/features/shared/models/shared_item.dart';
 import 'package:hoomi_app/features/shared/ui/shared_item_viewer_screen.dart';
@@ -328,6 +332,225 @@ void main() {
         Directionality.of(tester.element(find.byType(SharedItemViewerScreen))),
         TextDirection.rtl,
       );
+    });
+
+    // --- Wave 11 / S9 keep-list (DESIGN_HANDOFF 483-489) + glass restyle ----
+
+    /// The real route shape: `/shared/:token` outside the shell, no auth
+    /// provider overridden, a `/` to land on from "Open Hoomi".
+    Future<GoRouter> pumpRouted(
+      WidgetTester tester, {
+      Locale locale = const Locale('en'),
+      double width = 390,
+      double height = 844,
+      double textScale = 1,
+    }) async {
+      tester.view.physicalSize = Size(width, height);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final router = GoRouter(
+        initialLocation: '/shared/tok',
+        routes: [
+          GoRoute(path: '/', builder: (_, _) => const Text('home')),
+          GoRoute(
+            path: '/shared/:token',
+            builder: (_, state) =>
+                SharedItemViewerScreen(token: state.pathParameters['token']!),
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [sharedViewRepositoryProvider.overrideWithValue(repo)],
+          child: MaterialApp.router(
+            theme: AppTheme.buildTheme(
+              state: AppearanceState(),
+              brightness: Brightness.light,
+            ),
+            locale: locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(textScale)),
+              child: child!,
+            ),
+            routerConfig: router,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return router;
+    }
+
+    testWidgets('renders with no auth session and without shell chrome', (
+      tester,
+    ) async {
+      repo.all = items(2);
+      repo.share = const SharedInfo(collectionName: 'Our flat');
+      await pumpRouted(tester);
+      expect(find.text('Item 0'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(NavigationRail), findsNothing);
+      expect(find.byType(BottomNavigationBar), findsNothing);
+      expect(find.byType(Drawer), findsNothing);
+      expect(find.byTooltip('Open navigation menu'), findsNothing);
+      // No back arrow either: the page has no history to return to.
+      expect(find.byType(BackButton), findsNothing);
+    });
+
+    testWidgets('Open Hoomi leads to the app root', (tester) async {
+      repo.all = items(1);
+      final router = await pumpRouted(tester);
+      await tester.tap(find.text('Open Hoomi'));
+      await tester.pumpAndSettle();
+      expect(router.routeInformationProvider.value.uri.path, '/');
+      expect(find.text('home'), findsOneWidget);
+    });
+
+    testWidgets(
+      'cards are glass: thumbnail icon, qty, asset id, location, tags',
+      (tester) async {
+        repo.all = [
+          SharedItem.fromJson(
+            _summary(
+              'Drill',
+              assetId: '000-123',
+              location: 'Garage',
+              tags: ['Tools'],
+              quantity: 3,
+              description: 'Cordless',
+            ),
+          ),
+        ];
+        await pumpRouted(tester);
+        expect(find.byType(GlassCard), findsOneWidget);
+        expect(find.byIcon(Icons.inventory_2_outlined), findsWidgets);
+        expect(find.text('Qty 3'), findsOneWidget);
+        expect(find.text('#000-123'), findsOneWidget);
+        expect(find.text('Garage'), findsOneWidget);
+        expect(find.text('Cordless'), findsOneWidget);
+        expect(find.text('Tools'), findsOneWidget);
+      },
+    );
+
+    testWidgets('tapping an item opens its Detail page, back returns', (
+      tester,
+    ) async {
+      repo.all = [
+        SharedItem.fromJson(
+          _summary(
+            'Drill',
+            assetId: '000-123',
+            location: 'Garage',
+            tags: ['Tools'],
+            quantity: 3,
+            description: 'Cordless drill with two batteries',
+          ),
+        ),
+      ];
+      await pumpRouted(tester);
+      await tester.tap(find.text('Drill'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DetailScreen), findsOneWidget);
+      expect(find.byType(HeroBox), findsOneWidget);
+      expect(find.byType(HeroTitle), findsOneWidget);
+      expect(find.byType(HFacts), findsOneWidget);
+      expect(find.text('Drill'), findsOneWidget);
+      expect(find.text('3'), findsOneWidget);
+      expect(find.text('000-123'), findsOneWidget);
+      expect(find.text('Garage'), findsOneWidget);
+      expect(find.text('Cordless drill with two batteries'), findsOneWidget);
+      expect(find.text('Tools'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DetailScreen), findsNothing);
+      expect(find.text('Drill'), findsOneWidget);
+    });
+
+    testWidgets('search clear (X) empties the query and asks the server', (
+      tester,
+    ) async {
+      repo.all = items(8);
+      await pumpRouted(tester);
+      await tester.enterText(find.byType(TextField), 'item 1');
+      await tester.pumpAndSettle(const Duration(milliseconds: 300));
+      expect(find.text('Item 0'), findsNothing);
+      await tester.tap(find.byTooltip('Clear'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 300));
+      expect(repo.queries.last, '');
+      expect(find.text('Item 0'), findsOneWidget);
+    });
+
+    testWidgets('empty share keeps Open Hoomi', (tester) async {
+      repo.all = const [];
+      await pumpRouted(tester);
+      expect(find.text('No items in this share'), findsOneWidget);
+      expect(find.text('Open Hoomi'), findsOneWidget);
+    });
+
+    testWidgets('not found keeps Open Hoomi and has no retry', (tester) async {
+      repo.error = const NotFoundException(message: 'gone');
+      await pumpRouted(tester);
+      expect(find.text('Link not found'), findsOneWidget);
+      expect(
+        find.text('It may have been removed, or the link is incomplete.'),
+        findsOneWidget,
+      );
+      expect(find.text('Open Hoomi'), findsOneWidget);
+      expect(find.text('Retry'), findsNothing);
+    });
+
+    testWidgets('expired keeps Open Hoomi', (tester) async {
+      repo.error = const SharedLinkExpiredException();
+      await pumpRouted(tester);
+      expect(find.text('Ask the owner to share a new link.'), findsOneWidget);
+      expect(find.text('Open Hoomi'), findsOneWidget);
+    });
+
+    testWidgets('pull to refresh reloads the first page', (tester) async {
+      repo.all = items(3);
+      await pumpRouted(tester);
+      final before = repo.pages.length;
+      await tester.fling(find.text('Item 0'), const Offset(0, 400), 1000);
+      await tester.pumpAndSettle();
+      expect(repo.pages.length, greaterThan(before));
+    });
+
+    testWidgets('320 px, 2x text, German: no overflow incl. the Detail page', (
+      tester,
+    ) async {
+      repo.all = [
+        SharedItem.fromJson(
+          _summary(
+            'Akkuschrauber mit sehr langem Produktnamen',
+            assetId: '000-123',
+            location: 'Hinterer Garagenschrank neben dem Gartenhaus',
+            tags: ['Werkzeug', 'Elektrowerkzeug'],
+            quantity: 3,
+            description: 'Beschreibung ' * 12,
+          ),
+        ),
+      ];
+      repo.share = const SharedInfo(
+        collectionName: 'Unsere gemeinsame Wohnung',
+        ownerName: 'Samantha',
+      );
+      await pumpRouted(
+        tester,
+        locale: const Locale('de'),
+        width: 320,
+        height: 640,
+        textScale: 2,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.textContaining('Akkuschrauber'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(DetailScreen), findsOneWidget);
     });
   });
 }

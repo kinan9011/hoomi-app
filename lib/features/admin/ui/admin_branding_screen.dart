@@ -4,7 +4,9 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
@@ -77,7 +79,7 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
     // Text controllers are synced outside build: writing `.text` during build
     // would rebuild mounted fields mid-frame.
     ref.listenManual(
-      brandingControllerProvider.select((s) => s.branding.value?.appName),
+      brandingControllerProvider.select((s) => s.branding.valueOrNull?.appName),
       (_, next) => _applyAppName(next),
       fireImmediately: true,
     );
@@ -208,14 +210,14 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
           onRefresh: isIdentityTab ? _refreshIdentity : _refreshLinks,
           slivers: [
             SliverToBoxAdapter(
-              child: TabBar(
-                controller: _tabController,
-                isScrollable: true,
-                tabAlignment: TabAlignment.start,
-                tabs: [
-                  Tab(text: l10n.adminBrandingIdentitySection),
-                  Tab(text: l10n.adminSupportLinksTitle),
+              child: AdminTabSwitch(
+                labels: [
+                  l10n.adminBrandingIdentitySection,
+                  l10n.adminSupportLinksTitle,
                 ],
+                icons: const [Icons.badge_outlined, Icons.link_rounded],
+                selected: _tabController.index,
+                onSelect: (i) => _tabController.index = i,
               ),
             ),
             const SliverToBoxAdapter(
@@ -321,7 +323,7 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
     BrandingSettings settings,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
     final pending = state.pendingLogo;
     final Uint8List? shown = pending?.bytes ?? state.logoBytes;
     final hasLogo = pending != null || settings.hasCustomLogo;
@@ -334,9 +336,9 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
           width: 112,
           height: 112,
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest,
+            color: g.field,
             borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
-            border: Border.all(color: colorScheme.outlineVariant),
+            border: Border.all(color: g.hair),
           ),
           clipBehavior: Clip.antiAlias,
           padding: const EdgeInsets.all(12),
@@ -345,16 +347,10 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
                   shown,
                   fit: BoxFit.contain,
                   gaplessPlayback: true,
-                  errorBuilder: (_, _, _) => Icon(
-                    Icons.broken_image_outlined,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
+                  errorBuilder: (_, _, _) =>
+                      Icon(Icons.broken_image_outlined, color: g.inkMuted),
                 )
-              : Icon(
-                  Icons.image_outlined,
-                  size: 40,
-                  color: colorScheme.onSurfaceVariant,
-                ),
+              : Icon(Icons.image_outlined, size: 40, color: g.inkMuted),
         ),
       ),
     );
@@ -363,23 +359,16 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
       spacing: 8,
       runSpacing: 8,
       children: [
-        OutlinedButton.icon(
-          icon: const Icon(Icons.upload_outlined),
-          label: Text(hasLogo ? l10n.adminReplaceLogo : l10n.adminUploadLogo),
+        HButton.glass(
+          icon: Icons.upload_rounded,
+          label: hasLogo ? l10n.adminReplaceLogo : l10n.adminUploadLogo,
           onPressed: state.isBusy ? null : _pickLogo,
         ),
         if (hasLogo)
-          TextButton.icon(
-            icon: state.isDeletingLogo
-                ? const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.delete_outline),
-            label: Text(
-              pending != null ? l10n.adminDiscard : l10n.adminDeleteLogo,
-            ),
-            style: TextButton.styleFrom(foregroundColor: colorScheme.error),
+          HButton.danger(
+            icon: Icons.delete_outline_rounded,
+            label: pending != null ? l10n.adminDiscard : l10n.adminDeleteLogo,
+            loading: state.isDeletingLogo,
             onPressed: state.isBusy ? null : _removeLogo,
           ),
       ],
@@ -392,9 +381,7 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
           pending != null
               ? l10n.adminBrandingLogoReady
               : l10n.adminBrandingLogoFormats,
-          style: HoomiOneUi.subList(
-            context,
-          )?.copyWith(color: colorScheme.onSurfaceVariant),
+          style: hText(context, 14, color: g.inkSoft),
         ),
         const SizedBox(height: 12),
         actions,
@@ -560,9 +547,7 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Text(
                       l10n.adminSupportLinksEmpty,
-                      style: HoomiOneUi.body(context)?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
+                      style: hText(context, 14, color: context.glass.inkSoft),
                     ),
                   ),
                 for (
@@ -576,9 +561,9 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
                 ],
                 Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: OutlinedButton.icon(
-                    icon: const Icon(Icons.add),
-                    label: Text(l10n.adminAddSupportLink),
+                  child: HButton.glass(
+                    icon: Icons.add_rounded,
+                    label: l10n.adminAddSupportLink,
                     onPressed: enabled ? _addLink : null,
                   ),
                 ),
@@ -683,13 +668,13 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
                   header: true,
                   child: Text(
                     l10n.adminSupportLinkNumber(index + 1),
-                    style: HoomiOneUi.mainList(context),
+                    style: hText(context, 16, weight: FontWeight.w700),
                   ),
                 ),
               ),
-              IconButton(
-                icon: const Icon(Icons.delete_outline),
-                tooltip: l10n.adminRemoveSupportLink,
+              HIconButton(
+                icon: Icons.delete_outline_rounded,
+                label: l10n.adminRemoveSupportLink,
                 onPressed: enabled ? () => _removeLink(index) : null,
               ),
             ],

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import 'auth_form_shell.dart';
 
@@ -30,7 +31,7 @@ class ForgotPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     return AuthFormShell(
       title: l10n.forgotPasswordHeading,
@@ -40,19 +41,28 @@ class ForgotPasswordScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ExcludeSemantics(
-            child: Icon(
-              Icons.admin_panel_settings_outlined,
-              size: 64,
-              color: colors.accent,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: g.accentSoft,
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                child: Icon(
+                  Icons.admin_panel_settings_rounded,
+                  size: 40,
+                  color: g.accentText,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: HoomiSpacing.lg),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(48),
-            ),
+          HButton(
+            full: true,
             onPressed: () => _backToSignIn(context),
-            child: Text(l10n.authBackToSignIn, textAlign: TextAlign.center),
+            label: l10n.authBackToSignIn,
           ),
         ],
       ),

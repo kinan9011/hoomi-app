@@ -7,10 +7,10 @@ import '../../../core/offline/diagnostics_provider.dart';
 import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';
 import '../../../core/offline/sync_engine.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 
 /// "Sync diagnostics" screen reachable from the app-wide banner's pending
 /// /error states and from Settings. Renders an operational view of the
@@ -39,32 +39,53 @@ class _SyncDiagnosticsScreenState extends ConsumerState<SyncDiagnosticsScreen> {
     final l10n = AppLocalizations.of(context)!;
     final controller = ref.watch(syncDiagnosticsControllerProvider);
     final state = controller.state;
-    return ResponsiveScaffold(
-      appBar: AppBar(
-        title: Text(l10n.syncDiagnosticsTitle),
-        actions: [
-          IconButton(
-            key: const ValueKey('sync_diagnostics.refresh'),
-            tooltip: l10n.syncDiagnosticsRefresh,
-            icon: const Icon(Icons.refresh),
-            onPressed: () => controller.refresh(),
-          ),
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(
+          context,
+          actions: [
+            HIconButton(
+              key: const ValueKey('sync_diagnostics.refresh'),
+              icon: Icons.refresh_rounded,
+              label: l10n.syncDiagnosticsRefresh,
+              onPressed: () => controller.refresh(),
+            ),
+          ],
+        ),
+        children: [
+          BigTitle(title: l10n.syncDiagnosticsTitle),
+          _StatusCard(state: state, controller: controller),
+          _ChangesSection(state: state, controller: controller),
+          _AttachmentsSection(state: state),
+          _ConflictsSection(state: state, controller: controller),
+          _ModulesSection(state: state),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        children: [
-          _StatusCard(state: state, controller: controller),
-          const SizedBox(height: HoomiSpacing.lg),
-          _ChangesSection(state: state, controller: controller),
-          const SizedBox(height: HoomiSpacing.lg),
-          _AttachmentsSection(state: state),
-          const SizedBox(height: HoomiSpacing.lg),
-          _ConflictsSection(state: state, controller: controller),
-          const SizedBox(height: HoomiSpacing.lg),
-          _ModulesSection(state: state),
-          const SizedBox(height: HoomiSpacing.xl),
-        ],
+    );
+  }
+}
+
+/// Row icon square: accent-soft by default, or a status [tone].
+class _IconSquare extends StatelessWidget {
+  const _IconSquare(this.icon, {this.tone});
+
+  final IconData icon;
+  final HTone? tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final t = tone == null ? null : g.tone(tone!);
+    return ExcludeSemantics(
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: t?.bg ?? g.accentSoft,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, size: 22, color: t?.fg ?? g.accentText),
       ),
     );
   }
@@ -79,7 +100,7 @@ class _StatusCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final connectivity = state.isOnline
         ? l10n.syncDiagnosticsOnline
         : l10n.syncDiagnosticsOffline;
@@ -89,116 +110,87 @@ class _StatusCard extends StatelessWidget {
       SyncEngineState.pulling => l10n.syncDiagnosticsPulling,
       SyncEngineState.error => l10n.syncDiagnosticsError,
     };
-    final tone = _toneFor(colors, state);
+    final tone = _toneFor(state);
 
-    return Card(
+    return GlassCard(
       key: const ValueKey('sync_diagnostics.status_card'),
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        side: BorderSide(color: colors.hairlineSoft),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Wrap(
-              spacing: HoomiSpacing.sm,
-              runSpacing: HoomiSpacing.xs,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Icon(_iconFor(state), color: tone, size: 20),
-                Text(
-                  connectivity,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: tone,
-                  ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              _IconSquare(_iconFor(state), tone: tone),
+              Text(
+                connectivity,
+                style: hText(
+                  context,
+                  20,
+                  weight: FontWeight.w800,
+                  color: tone == HTone.ok ? g.ink : g.tone(tone).fg,
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.sm,
-                    vertical: HoomiSpacing.xs,
+              ),
+              HPill(label: syncLabel, tone: tone),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _LabeledRow(
+            label: l10n.syncDiagnosticsLastSuccessful,
+            value: state.lastSuccessfulSync == null
+                ? l10n.syncDiagnosticsNotSyncedYet
+                : l10n.syncDiagnosticsLastSynced(
+                    _formatRelative(context, state.lastSuccessfulSync!),
                   ),
-                  decoration: BoxDecoration(
-                    color: colors.hairlineSoft,
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-                  ),
-                  child: Text(
-                    syncLabel,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.inkSoft,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
+          ),
+          if (state.lastError != null) ...[
+            const SizedBox(height: 4),
             _LabeledRow(
-              label: l10n.syncDiagnosticsLastSuccessful,
-              value: state.lastSuccessfulSync == null
-                  ? l10n.syncDiagnosticsNotSyncedYet
-                  : l10n.syncDiagnosticsLastSynced(
-                      _formatRelative(context, state.lastSuccessfulSync!),
-                    ),
+              label: l10n.syncDiagnosticsLastError,
+              value: _summarizeError(l10n, state.lastError!),
+              valueColor: g.danger.fg,
             ),
-            if (state.lastError != null) ...[
-              const SizedBox(height: HoomiSpacing.xs),
-              _LabeledRow(
-                label: l10n.syncDiagnosticsLastError,
-                value: _summarizeError(l10n, state.lastError!),
-                valueColor: colors.danger,
-              ),
-            ],
-            const SizedBox(height: HoomiSpacing.md),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                key: const ValueKey('sync_diagnostics.sync_now'),
-                onPressed: state.isResyncRunning
-                    ? null
-                    : () => controller.runResync(),
-                icon: state.isResyncRunning
-                    ? const SizedBox.square(
-                        dimension: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.sync),
-                label: Text(l10n.syncDiagnosticsSyncNow),
-              ),
-            ),
-            if (state.hasAnyFailures) ...[
-              const SizedBox(height: HoomiSpacing.sm),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  key: const ValueKey('sync_diagnostics.retry_failed'),
-                  onPressed: state.isResyncRunning
-                      ? null
-                      : () => controller.retryAll(),
-                  icon: const Icon(Icons.refresh),
-                  label: Text(l10n.syncDiagnosticsRetryFailed),
-                ),
-              ),
-            ],
           ],
-        ),
+          const SizedBox(height: 16),
+          HButton(
+            key: const ValueKey('sync_diagnostics.sync_now'),
+            full: true,
+            icon: Icons.sync_rounded,
+            loading: state.isResyncRunning,
+            label: l10n.syncDiagnosticsSyncNow,
+            onPressed: state.isResyncRunning
+                ? null
+                : () => controller.runResync(),
+          ),
+          if (state.hasAnyFailures) ...[
+            const SizedBox(height: 8),
+            HButton.glass(
+              key: const ValueKey('sync_diagnostics.retry_failed'),
+              full: true,
+              icon: Icons.refresh_rounded,
+              label: l10n.syncDiagnosticsRetryFailed,
+              onPressed: state.isResyncRunning
+                  ? null
+                  : () => controller.retryAll(),
+            ),
+          ],
+        ],
       ),
     );
   }
 
-  Color _toneFor(HoomiColors colors, SyncDiagnosticsState state) {
+  /// Danger on failures, info while syncing, warn offline, ok otherwise.
+  HTone _toneFor(SyncDiagnosticsState state) {
     if (state.hasAnyFailures || state.engineState == SyncEngineState.error) {
-      return colors.danger;
+      return HTone.danger;
     }
     if (state.engineState == SyncEngineState.flushing ||
         state.engineState == SyncEngineState.pulling) {
-      return colors.accent;
+      return HTone.info;
     }
-    if (!state.isOnline) return colors.warning;
-    return colors.accent;
+    if (!state.isOnline) return HTone.warn;
+    return HTone.ok;
   }
 
   IconData _iconFor(SyncDiagnosticsState state) {
@@ -208,7 +200,7 @@ class _StatusCard extends StatelessWidget {
     if (state.engineState == SyncEngineState.flushing ||
         state.engineState == SyncEngineState.pulling ||
         state.attachmentsActive) {
-      return Icons.sync;
+      return Icons.sync_rounded;
     }
     if (!state.isOnline) return Icons.cloud_off_outlined;
     return Icons.cloud_done_outlined;
@@ -240,35 +232,32 @@ class _ChangesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final total = state.pendingMutations.length + state.failedMutations.length;
-    final empty = total == 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SectionHeading(label: l10n.syncDiagnosticsChanges, count: total),
-        const SizedBox(height: HoomiSpacing.sm),
-        if (empty)
-          _EmptyHint(
-            label: l10n.syncDiagnosticsChangesEmpty,
-            color: colors.inkSoft,
-          )
-        else ...[
-          for (final record in state.failedMutations)
-            _MutationRow(
-              key: ValueKey('change.failed.${record.id}'),
-              record: record,
-              status: _MutationStatus.failed,
-              onRetry: () => controller.retryOne(record.id),
-            ),
-          for (final record in state.pendingMutations)
-            _MutationRow(
-              key: ValueKey('change.pending.${record.id}'),
-              record: record,
-              status: _MutationStatus.pending,
-              onRetry: null,
-            ),
-        ],
+        if (total == 0)
+          _EmptyHint(label: l10n.syncDiagnosticsChangesEmpty)
+        else
+          GlassList(
+            children: [
+              for (final record in state.failedMutations)
+                _MutationRow(
+                  key: ValueKey('change.failed.${record.id}'),
+                  record: record,
+                  status: _MutationStatus.failed,
+                  onRetry: () => controller.retryOne(record.id),
+                ),
+              for (final record in state.pendingMutations)
+                _MutationRow(
+                  key: ValueKey('change.pending.${record.id}'),
+                  record: record,
+                  status: _MutationStatus.pending,
+                  onRetry: null,
+                ),
+            ],
+          ),
       ],
     );
   }
@@ -282,19 +271,14 @@ class _AttachmentsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final total = state.pendingAttachments + state.failedAttachments;
     final empty = total == 0 && !state.attachmentsActive;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SectionHeading(label: l10n.syncDiagnosticsAttachments, count: total),
-        const SizedBox(height: HoomiSpacing.sm),
         if (empty)
-          _EmptyHint(
-            label: l10n.syncDiagnosticsAttachmentsEmpty,
-            color: colors.inkSoft,
-          )
+          _EmptyHint(label: l10n.syncDiagnosticsAttachmentsEmpty)
         else ...[
           if (state.attachmentsActive)
             _AttachmentRow(
@@ -331,25 +315,25 @@ class _ConflictsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final count = state.unreviewedConflicts.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SectionHeading(label: l10n.syncDiagnosticsConflicts, count: count),
-        const SizedBox(height: HoomiSpacing.sm),
         if (count == 0)
-          _EmptyHint(
-            label: l10n.syncDiagnosticsConflictsEmpty,
-            color: colors.inkSoft,
-          )
+          _EmptyHint(label: l10n.syncDiagnosticsConflictsEmpty)
         else
-          for (final record in state.unreviewedConflicts)
-            _ConflictRow(
-              key: ValueKey('conflict.${record.id}'),
-              record: record,
-              onMarkReviewed: () => controller.markConflictReviewed(record.id),
-            ),
+          GlassList(
+            children: [
+              for (final record in state.unreviewedConflicts)
+                _ConflictRow(
+                  key: ValueKey('conflict.${record.id}'),
+                  record: record,
+                  onMarkReviewed: () =>
+                      controller.markConflictReviewed(record.id),
+                ),
+            ],
+          ),
       ],
     );
   }
@@ -363,7 +347,6 @@ class _ModulesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final entries = state.moduleTimestamps.entries.toList()
       ..sort((a, b) => a.key.compareTo(b.key));
     return Column(
@@ -373,36 +356,21 @@ class _ModulesSection extends StatelessWidget {
           label: l10n.syncDiagnosticsModules,
           count: entries.length,
         ),
-        const SizedBox(height: HoomiSpacing.sm),
         if (entries.isEmpty)
-          _EmptyHint(
-            label: l10n.syncDiagnosticsModulesEmpty,
-            color: colors.inkSoft,
-          )
+          _EmptyHint(label: l10n.syncDiagnosticsModulesEmpty)
         else
-          Card(
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              side: BorderSide(color: colors.hairlineSoft),
-            ),
-            child: Column(
-              children: [
-                for (var i = 0; i < entries.length; i++) ...[
-                  if (i > 0) const Divider(height: 1),
-                  _ModuleRow(
-                    entityType: entries[i].key,
-                    timestamp: entries[i].value,
-                  ),
-                ],
-              ],
-            ),
+          GlassList(
+            children: [
+              for (final e in entries)
+                _ModuleRow(entityType: e.key, timestamp: e.value),
+            ],
           ),
       ],
     );
   }
 }
 
+/// Section title with its item count (the [SecTitle] look plus a pill).
 class _SectionHeading extends StatelessWidget {
   const _SectionHeading({required this.label, required this.count});
 
@@ -411,54 +379,47 @@ class _SectionHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            label,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-          ),
-        ),
-        const SizedBox(width: HoomiSpacing.sm),
-        Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.sm,
-            vertical: HoomiSpacing.xs,
-          ),
-          decoration: BoxDecoration(
-            color: colors.hairlineSoft,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-          ),
-          child: Text(
-            '$count',
-            key: ValueKey('sync_diagnostics.section_count.$label'),
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: colors.inkSoft,
-              fontWeight: FontWeight.w600,
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 26, 4, 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                label,
+                style: hText(
+                  context,
+                  18,
+                  weight: FontWeight.w800,
+                  letterSpacing: -0.2,
+                ),
+              ),
             ),
           ),
-        ),
-      ],
+          const SizedBox(width: 10),
+          HPill(
+            key: ValueKey('sync_diagnostics.section_count.$label'),
+            label: '$count',
+          ),
+        ],
+      ),
     );
   }
 }
 
 class _EmptyHint extends StatelessWidget {
-  const _EmptyHint({required this.label, required this.color});
+  const _EmptyHint({required this.label});
 
   final String label;
-  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 4),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: color),
+        style: hText(context, 14.5, color: context.glass.inkSoft),
       ),
     );
   }
@@ -477,40 +438,36 @@ class _LabeledRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final labelWidget = Text(
             label,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: colors.inkSoft,
-              fontWeight: FontWeight.w500,
+            style: hText(
+              context,
+              13.5,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
             ),
           );
           final valueWidget = Text(
             value,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: valueColor ?? colors.ink),
+            style: hText(context, 15, color: valueColor ?? g.ink),
           );
           if (constraints.maxWidth < 360 ||
               MediaQuery.textScalerOf(context).scale(1) >= 1.5) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                labelWidget,
-                const SizedBox(height: HoomiSpacing.xs),
-                valueWidget,
-              ],
+              children: [labelWidget, const SizedBox(height: 4), valueWidget],
             );
           }
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(flex: 2, child: labelWidget),
-              const SizedBox(width: HoomiSpacing.sm),
+              const SizedBox(width: 10),
               Expanded(flex: 3, child: valueWidget),
             ],
           );
@@ -537,48 +494,22 @@ class _MutationRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final tone = status == _MutationStatus.failed
-        ? colors.danger
-        : colors.accent;
-    final label = _describeMutation(l10n, record);
-    return Card(
-      elevation: 0,
-      margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        side: BorderSide(color: colors.hairlineSoft),
+    final failed = status == _MutationStatus.failed;
+    return HRow(
+      leading: _IconSquare(
+        failed ? Icons.error_outline_rounded : Icons.cloud_upload_outlined,
+        tone: failed ? HTone.danger : null,
       ),
-      child: ListTile(
-        leading: Icon(
-          status == _MutationStatus.failed
-              ? Icons.error_outline
-              : Icons.cloud_upload_outlined,
-          color: tone,
-        ),
-        title: Text(
-          label,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
-        ),
-        subtitle: Text(
-          _describeMutationSubtitle(context, record, status),
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-        ),
-        trailing: status == _MutationStatus.failed
-            ? IconButton(
-                key: ValueKey('change.retry.${record.id}'),
-                tooltip: l10n.syncDiagnosticsRetry,
-                icon: const Icon(Icons.refresh),
-                onPressed: onRetry,
-              )
-            : null,
-      ),
+      title: Text(_describeMutation(l10n, record)),
+      subtitle: Text(_describeMutationSubtitle(context, record, status)),
+      trailing: failed
+          ? HIconButton(
+              key: ValueKey('change.retry.${record.id}'),
+              icon: Icons.refresh_rounded,
+              label: l10n.syncDiagnosticsRetry,
+              onPressed: onRetry,
+            )
+          : null,
     );
   }
 }
@@ -599,12 +530,6 @@ class _AttachmentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final tone = switch (status) {
-      _AttachmentStatus.active => colors.accent,
-      _AttachmentStatus.queued => colors.warning,
-      _AttachmentStatus.failed => colors.danger,
-    };
     final progress = state.totalAttachments > 0
         ? (state.completedAttachments / state.totalAttachments).clamp(0.0, 1.0)
         : 0.0;
@@ -620,47 +545,42 @@ class _AttachmentRow extends StatelessWidget {
         state.failedAttachments,
       ),
     };
-    return Card(
-      elevation: 0,
-      margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        side: BorderSide(color: colors.hairlineSoft),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: GlassCard(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               children: [
-                Icon(_attachmentIcon(status), color: tone),
-                const SizedBox(width: HoomiSpacing.sm),
+                _IconSquare(
+                  _attachmentIcon(status),
+                  tone: switch (status) {
+                    _AttachmentStatus.active => null,
+                    _AttachmentStatus.queued => HTone.warn,
+                    _AttachmentStatus.failed => HTone.danger,
+                  },
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     title,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: hText(context, 15, weight: FontWeight.w700),
                   ),
                 ),
                 if (status == _AttachmentStatus.failed && onRetry != null)
-                  IconButton(
-                    tooltip: l10n.syncDiagnosticsRetry,
-                    icon: const Icon(Icons.refresh),
+                  HIconButton(
+                    icon: Icons.refresh_rounded,
+                    label: l10n.syncDiagnosticsRetry,
                     onPressed: onRetry,
                   ),
               ],
             ),
-            const SizedBox(height: HoomiSpacing.xs),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-              child: LinearProgressIndicator(
-                value: status == _AttachmentStatus.failed ? 0 : progress,
-                color: tone,
-                backgroundColor: colors.hairlineSoft,
-                minHeight: HoomiSpacing.xs,
-              ),
+            const SizedBox(height: 12),
+            HBar(
+              value: status == _AttachmentStatus.failed ? 0 : progress,
+              height: 8,
+              semanticLabel: title,
             ),
           ],
         ),
@@ -671,7 +591,7 @@ class _AttachmentRow extends StatelessWidget {
   IconData _attachmentIcon(_AttachmentStatus status) => switch (status) {
     _AttachmentStatus.active => Icons.cloud_upload_outlined,
     _AttachmentStatus.queued => Icons.schedule_outlined,
-    _AttachmentStatus.failed => Icons.error_outline,
+    _AttachmentStatus.failed => Icons.error_outline_rounded,
   };
 }
 
@@ -688,36 +608,17 @@ class _ConflictRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final entityLabel = _describeEntity(l10n, record);
-    return Card(
-      elevation: 0,
-      margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        side: BorderSide(color: colors.hairlineSoft),
+    return HRow(
+      leading: const _IconSquare(
+        Icons.compare_arrows_outlined,
+        tone: HTone.warn,
       ),
-      child: ListTile(
-        leading: Icon(Icons.compare_arrows_outlined, color: colors.warning),
-        title: Text(
-          entityLabel,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
-        ),
-        subtitle: Text(
-          _describeConflict(context, record),
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-        ),
-        trailing: IconButton(
-          tooltip: l10n.syncDiagnosticsMarkReviewed,
-          icon: const Icon(Icons.check_circle_outline),
-          onPressed: onMarkReviewed,
-        ),
+      title: Text(_describeEntity(l10n, record)),
+      subtitle: Text(_describeConflict(context, record)),
+      trailing: HIconButton(
+        icon: Icons.check_circle_outline,
+        label: l10n.syncDiagnosticsMarkReviewed,
+        onPressed: onMarkReviewed,
       ),
     );
   }
@@ -732,20 +633,12 @@ class _ModuleRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return ListTile(
-      leading: Icon(Icons.storage_outlined, color: colors.inkSoft),
-      title: Text(
-        _describeEntityType(l10n, entityType),
-        style: Theme.of(
-          context,
-        ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
-      ),
+    return HRow(
+      leading: const _IconSquare(Icons.storage_outlined),
+      title: Text(_describeEntityType(l10n, entityType)),
       trailing: Text(
         _formatRelative(context, timestamp),
-        style: Theme.of(
-          context,
-        ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+        style: hText(context, 13.5, color: context.glass.inkSoft),
       ),
     );
   }

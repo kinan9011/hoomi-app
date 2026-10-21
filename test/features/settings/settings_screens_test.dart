@@ -454,7 +454,7 @@ void main() {
       tester,
       const AppearanceScreen(),
       locale: const Locale('de'),
-      height: 2400,
+      height: 5000,
     );
     for (final label in [
       'Bequem',
@@ -495,12 +495,13 @@ void main() {
   testWidgets('creating an invitation shows its one-time link', (tester) async {
     await pump(tester, const InvitesScreen());
     expect(find.text('3 uses left'), findsOneWidget);
-    await tester.tap(find.text('Create Invitation'));
+    expect(find.byTooltip('Delete invitation'), findsOneWidget);
+    await tester.tap(find.byType(HFab));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, '5'));
-    await tester.tap(find.widgetWithText(ChoiceChip, '30 days'));
+    await tester.tap(find.widgetWithText(HChip, '5'));
+    await tester.tap(find.widgetWithText(HChip, '30 days'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Create Invitation'));
+    await tester.tap(find.widgetWithText(HButton, 'Create Invitation'));
     await tester.pumpAndSettle();
 
     expect(repo.calls, contains('invite:5:30'));
@@ -509,8 +510,10 @@ void main() {
 
   testWidgets('without users:invite there is no create button', (tester) async {
     await pump(tester, const InvitesScreen(), permissions: const []);
+    // The seeded invitation is listed, just without a delete button.
+    expect(find.text('3 uses left'), findsOneWidget);
     expect(find.text('Create Invitation'), findsNothing);
-    expect(find.byIcon(Icons.delete_outline), findsNothing);
+    expect(find.byTooltip('Delete invitation'), findsNothing);
   });
 
   testWidgets('member role change sends the picked role id', (tester) async {
@@ -537,9 +540,9 @@ void main() {
 
   testWidgets('share creation shows the public link', (tester) async {
     await pump(tester, const SharesScreen());
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byType(HFab));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Create'));
+    await tester.tap(find.widgetWithText(HButton, 'Create'));
     await tester.pumpAndSettle();
     expect(repo.calls, contains('share'));
     expect(find.text('https://hoomi.example/shared/newtok'), findsOneWidget);
@@ -597,11 +600,9 @@ void main() {
   testWidgets('notification log offers the server topics and reports '
       'retry successes', (tester) async {
     await pump(tester, const NotificationLogScreen());
-    await tester.tap(find.text('All topics'));
-    await tester.pumpAndSettle();
-    expect(find.text('pantry.batch.expiring'), findsWidgets);
-    await tester.tap(find.text('All topics').last);
-    await tester.pumpAndSettle();
+    // The topic filter is a chip row: every server topic is a chip.
+    expect(find.text('All topics'), findsOneWidget);
+    expect(find.widgetWithText(HChip, 'pantry.batch.expiring'), findsOneWidget);
 
     await tester.tap(_popupMenus.first);
     await tester.pumpAndSettle();
@@ -627,7 +628,7 @@ void main() {
     await tester.tap(find.text('Set Primary Photos'));
     await tester.pumpAndSettle();
     expect(repo.calls, isEmpty);
-    await tester.tap(find.widgetWithText(FilledButton, 'Run'));
+    await tester.tap(find.widgetWithText(HButton, 'Run'));
     await tester.pumpAndSettle();
     expect(repo.calls, contains('primaryPhotos'));
     expect(find.text('Done. 4 items updated.'), findsOneWidget);

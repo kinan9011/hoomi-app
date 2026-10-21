@@ -72,7 +72,7 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
       requiredTier: SubscriptionTier.selfHost,
       featureName: l10n.payFeatureServerUrl,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
         child: TextFormField(
           controller: _controller,
           enabled: true,

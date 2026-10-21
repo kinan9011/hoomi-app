@@ -4,13 +4,13 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/loading_view.dart';
-import '../../../../core/widgets/one_ui.dart';
-import '../../../../core/widgets/settings_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
 import '../../models/security_models.dart';
+import 'security_method_card.dart';
 
 class SecurityEventsSection extends ConsumerStatefulWidget {
   const SecurityEventsSection({super.key});
@@ -58,70 +58,68 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
       securityControllerProvider.select((state) => state.hasMoreEvents),
     );
 
-    return SettingsCard(
-      children: [
-        ExpansionTile(
-          leading: const Icon(Icons.history_outlined),
-          title: Text(
-            l10n.securityRecentEvents,
-            style: HoomiOneUi.mainList(
-              context,
-            )?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          onExpansionChanged: _onExpansionChanged,
-          children: [
-            events.when(
-              loading: () => const Padding(
-                padding: EdgeInsets.all(HoomiSpacing.lg),
-                child: LoadingView(),
-              ),
-              error: (_, _) => Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: HoomiInlineErrorBanner(
-                  message: l10n.securityFailedToLoadEvents,
-                  retryLabel: l10n.securityEventsRetry,
-                  onRetry: () => ref
-                      .read(securityControllerProvider.notifier)
-                      .loadSecurityEvents(),
-                ),
-              ),
-              data: (items) {
-                if (items.isEmpty) {
-                  return EmptyStateView(
-                    icon: Icons.shield_outlined,
-                    title: l10n.securityNoRecentEvents,
-                  );
-                }
-                return Column(
-                  children: [
-                    for (final event in items)
-                      _EventTile(key: ValueKey(event.id), event: event),
-                    if (hasMore)
-                      Padding(
-                        padding: const EdgeInsets.all(HoomiSpacing.sm),
-                        child: _loadingMore
-                            ? const LoadingView()
-                            : TextButton(
-                                key: const Key('security.events.more'),
-                                onPressed: _loadMore,
-                                child: Text(l10n.profileEventsShowMore),
-                              ),
-                      ),
-                  ],
-                );
-              },
-            ),
-          ],
+    return SecurityExpandable(
+      icon: Icons.history_outlined,
+      title: l10n.securityRecentEvents,
+      onExpansionChanged: _onExpansionChanged,
+      child: events.when(
+        loading: () => const Padding(
+          padding: EdgeInsets.all(HoomiSpacing.lg),
+          child: LoadingView(),
         ),
-      ],
+        error: (_, _) => Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: HoomiInlineErrorBanner(
+            message: l10n.securityFailedToLoadEvents,
+            retryLabel: l10n.securityEventsRetry,
+            onRetry: () => ref
+                .read(securityControllerProvider.notifier)
+                .loadSecurityEvents(),
+          ),
+        ),
+        data: (items) {
+          if (items.isEmpty) {
+            return EmptyStateView(
+              icon: Icons.shield_outlined,
+              title: l10n.securityNoRecentEvents,
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, event) in items.indexed)
+                _EventTile(
+                  key: ValueKey(event.id),
+                  event: event,
+                  divider: i > 0,
+                ),
+              if (hasMore)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: HoomiSpacing.sm,
+                  ),
+                  child: _loadingMore
+                      ? const LoadingView()
+                      : HButton.ghost(
+                          key: const Key('security.events.more'),
+                          label: l10n.profileEventsShowMore,
+                          full: true,
+                          onPressed: _loadMore,
+                        ),
+                ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
 
 class _EventTile extends StatelessWidget {
-  const _EventTile({super.key, required this.event});
+  const _EventTile({super.key, required this.event, this.divider = false});
 
   final SecurityEvent event;
+  final bool divider;
 
   @override
   Widget build(BuildContext context) {
@@ -134,11 +132,9 @@ class _EventTile extends StatelessWidget {
     ];
 
     final (icon, label) = _describe(event.eventType, l10n);
-    return ListTile(
-      contentPadding: const EdgeInsetsDirectional.symmetric(
-        horizontal: HoomiSpacing.md,
-      ),
-      leading: Icon(icon),
+    return HRow(
+      divider: divider,
+      leading: ProfileIconSquare(icon),
       title: Text(label),
       subtitle: Text(metadata.join(' · ')),
     );

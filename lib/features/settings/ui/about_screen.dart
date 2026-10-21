@@ -4,11 +4,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
-import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
-import '../../../core/widgets/settings_card.dart';
-import '../../../core/widgets/settings_tile.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/glass/glass.dart';
+import '../../../core/widgets/hoomi_mark.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
+import 'widgets/settings_row_icon.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
@@ -51,8 +52,10 @@ class _AboutScreenState extends State<AboutScreen> {
       printLog('[AboutScreen] _openPrivacyPolicy: $e');
     }
     if (!opened && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.aboutLinkError)),
+      showHToast(
+        context,
+        AppLocalizations.of(context)!.aboutLinkError,
+        icon: Icons.error_rounded,
       );
     }
   }
@@ -60,38 +63,55 @@ class _AboutScreenState extends State<AboutScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
 
-    return ResponsiveScaffold(
-      appBar: AppBar(title: Text(l10n.aboutTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(context),
         children: [
-          SettingsCard(
-            children: [
-              SettingsTile(
-                title: l10n.appVersionLabel,
-                icon: Icons.info_outline,
-                trailing: Text(
-                  _appVersion.isEmpty ? '…' : _appVersion,
-                  style: theme.textTheme.bodyMedium,
+          BigTitle(title: l10n.aboutTitle),
+          // Brand header: the logo mark over the app name.
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            child: Column(
+              children: [
+                const ExcludeSemantics(child: HoomiMark(size: 72)),
+                const SizedBox(height: 12),
+                Text(
+                  Env.appName,
+                  style: hText(context, 24, weight: FontWeight.w800),
                 ),
+              ],
+            ),
+          ),
+          GlassList(
+            children: [
+              HRow(
+                leading: const SettingsRowIcon(Icons.info_outline_rounded),
+                title: Text(l10n.appVersionLabel),
+                subtitle: Text(_appVersion.isEmpty ? '…' : _appVersion),
               ),
-              SettingsTile(
-                title: l10n.openSourceLicensesLabel,
-                icon: Icons.code,
+              HRow(
+                leading: const SettingsRowIcon(Icons.code_rounded),
+                title: Text(l10n.openSourceLicensesLabel),
+                trailing: ExcludeSemantics(
+                  child: Icon(Icons.chevron_right_rounded, color: g.inkMuted),
+                ),
                 onTap: () => showLicensePage(
                   context: context,
                   applicationName: Env.appName,
                   applicationVersion: _appVersion,
                 ),
               ),
-              // ponytail: no terms-of-service URL exists yet; add a tile
+              // ponytail: no terms-of-service URL exists yet; add a row
               // here once Env carries one.
-              SettingsTile(
-                title: l10n.privacyPolicyLabel,
-                icon: Icons.privacy_tip_outlined,
-                trailing: const Icon(Icons.open_in_new, size: 20),
+              HRow(
+                leading: const SettingsRowIcon(Icons.privacy_tip_outlined),
+                title: Text(l10n.privacyPolicyLabel),
+                trailing: ExcludeSemantics(
+                  child: Icon(Icons.open_in_new_rounded, color: g.inkMuted),
+                ),
                 onTap: _openPrivacyPolicy,
               ),
             ],

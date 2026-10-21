@@ -8,8 +8,9 @@ import '../../../core/api/dio_provider.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/api/server_url.dart';
 import '../../../core/logging/logs.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
 import '../data/auth_repository.dart';
@@ -48,6 +49,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _keepSignedIn = false;
   bool _obscurePassword = true;
   bool _submitting = false;
+  bool _serverExpanded = false;
   _ConnectionState _connectionState = _ConnectionState.idle;
   int _failureCount = 0;
   int _cooldownSeconds = 0;
@@ -100,7 +102,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final authState = ref.watch(authControllerProvider);
     final serverConfig = ref.watch(serverConfigControllerProvider);
 
@@ -120,6 +122,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         authState.status == AuthStatus.failure &&
         authState.errorMessage == 'login';
     final isChecking = _connectionState == _ConnectionState.checking;
+    // The field opens itself when the server is the likely problem, and
+    // stays open (latched) so it doesn't vanish while being edited.
+    final serverOpen = _serverExpanded =
+        _serverExpanded ||
+        (_didSeedServer && !validation.isValid) ||
+        _connectionState == _ConnectionState.invalid ||
+        (showBackendError && authState.errorKind == AuthErrorKind.network);
+    final insecureWarning = Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 0),
+      child: Text(
+        l10n.insecureHttpWarning,
+        style: hText(context, 13.5, color: g.warn.fg),
+      ),
+    );
 
     return AuthFormShell(
       title: l10n.loginHeading,
@@ -141,81 +157,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 const SizedBox(height: HoomiSpacing.md),
               ],
 
-              AuthFieldLabel(l10n.serverUrl),
-              TextFormField(
-                key: const Key('login.server'),
-                controller: _serverController,
-                enabled: !isSubmitting,
-                style: _fieldStyle(colors),
-                decoration: authInputDecoration(colors),
-                keyboardType: TextInputType.url,
-                autocorrect: false,
-                enableSuggestions: false,
-                autofillHints: const [AutofillHints.url],
-                textInputAction: TextInputAction.next,
-                onFieldSubmitted: (_) => _emailFocus.requestFocus(),
-                validator: (value) => validateServerUrl(value ?? '').isValid
-                    ? null
-                    : l10n.invalidServerUrlError,
-                onChanged: (_) {
-                  setState(() => _connectionState = _ConnectionState.idle);
-                },
-              ),
-              if (showInsecureWarning) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  l10n.insecureHttpWarning,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-                ),
-              ],
-              const SizedBox(height: HoomiSpacing.sm),
-              Wrap(
-                spacing: HoomiSpacing.sm,
-                runSpacing: HoomiSpacing.sm,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  OutlinedButton(
-                    onPressed: isSubmitting || isChecking
-                        ? null
-                        : _checkConnection,
-                    child: Text(
-                      isChecking
-                          ? l10n.connectionChecking
-                          : l10n.checkServerConnection,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  if (_connectionLabel(l10n) case final label?)
-                    Semantics(
-                      liveRegion: true,
-                      child: Chip(
-                        avatar: Icon(
-                          _connectionState == _ConnectionState.connected
-                              ? Icons.check_circle_outline
-                              : Icons.error_outline,
-                          size: 18,
-                          color: _connectionState == _ConnectionState.connected
-                              ? colors.success
-                              : colors.danger,
-                        ),
-                        label: Text(label),
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-
               AuthFieldLabel(l10n.email),
               TextFormField(
                 key: const Key('login.email'),
                 controller: _emailController,
                 focusNode: _emailFocus,
                 enabled: !isSubmitting,
-                style: _fieldStyle(colors),
-                decoration: authInputDecoration(colors),
+                style: authFieldStyle(context),
+                decoration: authFieldDecoration(context),
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
                 enableSuggestions: false,
@@ -242,9 +191,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 controller: _passwordController,
                 focusNode: _passwordFocus,
                 enabled: !isSubmitting,
-                style: _fieldStyle(colors),
-                decoration: authInputDecoration(
-                  colors,
+                style: authFieldStyle(context),
+                decoration: authFieldDecoration(
+                  context,
                   suffixIcon: PasswordVisibilityButton(
                     obscured: _obscurePassword,
                     showTooltip: l10n.showPassword,
@@ -281,70 +230,109 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         : (v) => setState(() => _keepSignedIn = v),
                   ),
                   if (widget.onResetPassword != null)
-                    TextButton(
+                    HButton.ghost(
+                      label: l10n.forgotPassword,
                       onPressed: isSubmitting ? null : widget.onResetPassword,
-                      child: Text(
-                        l10n.forgotPassword,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
                     ),
                 ],
               ),
               const SizedBox(height: HoomiSpacing.md),
 
-              FilledButton(
-                key: const Key('login.submit'),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
+              // Server: collapsed to one row under the credentials; most
+              // people never change it.
+              if (serverOpen) ...[
+                AuthFieldLabel(l10n.serverUrl),
+                TextFormField(
+                  key: const Key('login.server'),
+                  controller: _serverController,
+                  enabled: !isSubmitting,
+                  style: authFieldStyle(context),
+                  decoration: authFieldDecoration(context),
+                  keyboardType: TextInputType.url,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  autofillHints: const [AutofillHints.url],
+                  textInputAction: TextInputAction.next,
+                  onFieldSubmitted: (_) => _emailFocus.requestFocus(),
+                  validator: (value) => validateServerUrl(value ?? '').isValid
+                      ? null
+                      : l10n.invalidServerUrlError,
+                  onChanged: (_) {
+                    setState(() => _connectionState = _ConnectionState.idle);
+                  },
                 ),
+                if (showInsecureWarning) insecureWarning,
+                const SizedBox(height: HoomiSpacing.sm),
+                Wrap(
+                  spacing: HoomiSpacing.sm,
+                  runSpacing: HoomiSpacing.sm,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    HButton.glass(
+                      icon: Icons.wifi_find_rounded,
+                      loading: isChecking,
+                      label: isChecking
+                          ? l10n.connectionChecking
+                          : l10n.checkServerConnection,
+                      onPressed: isSubmitting ? null : _checkConnection,
+                    ),
+                    ?_connectionResult(context, l10n),
+                  ],
+                ),
+              ] else ...[
+                _ServerRow(
+                  host: _hostOf(_serverController.text),
+                  enabled: !isSubmitting,
+                  onTap: () {
+                    setState(() => _serverExpanded = true);
+                    _checkConnection();
+                  },
+                ),
+                if (showInsecureWarning) insecureWarning,
+              ],
+              const SizedBox(height: HoomiSpacing.lg),
+
+              HButton(
+                key: const Key('login.submit'),
+                full: true,
                 onPressed: _cooldownSeconds > 0 || isSubmitting
                     ? null
                     : _submit,
-                child: Text(
-                  _cooldownSeconds > 0
-                      ? l10n.authRetryInSeconds(_cooldownSeconds)
-                      : isSubmitting
-                      ? l10n.signingIn
-                      : l10n.signInToHoomi,
-                  textAlign: TextAlign.center,
-                ),
+                label: _cooldownSeconds > 0
+                    ? l10n.authRetryInSeconds(_cooldownSeconds)
+                    : isSubmitting
+                    ? l10n.signingIn
+                    : l10n.signInToHoomi,
               ),
-              const SizedBox(height: HoomiSpacing.md),
+              const SizedBox(height: HoomiSpacing.sm),
 
               if (passkeysSupportedPlatform) ...[
-                OutlinedButton.icon(
+                HButton.glass(
                   key: const Key('login.passkey'),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                  ),
+                  full: true,
+                  icon: Icons.fingerprint_rounded,
+                  label: l10n.authPasskeySignIn,
                   onPressed: _cooldownSeconds > 0 || isSubmitting
                       ? null
                       : _passkeyLogin,
-                  icon: const Icon(Icons.fingerprint),
-                  label: Text(
-                    l10n.authPasskeySignIn,
-                    textAlign: TextAlign.center,
-                  ),
                 ),
-                const SizedBox(height: HoomiSpacing.md),
+                const SizedBox(height: HoomiSpacing.sm),
               ],
 
-              ..._socialButtons(l10n, colors, disabled: isSubmitting),
+              ..._socialButtons(l10n, disabled: isSubmitting),
 
+              const SizedBox(height: HoomiSpacing.sm),
               Wrap(
                 alignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
                     l10n.newToHoomi,
-                    style: TextStyle(fontSize: 13, color: colors.inkSoft),
+                    style: hText(context, 14.5, color: g.inkSoft),
                   ),
-                  TextButton(
+                  HButton.ghost(
+                    label: l10n.createAccount,
                     onPressed: isSubmitting ? null : widget.onCreateAccount,
-                    child: Text(
-                      l10n.createAccount,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
                   ),
                 ],
               ),
@@ -357,44 +345,40 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   /// "or continue with" + one button per provider from `GET /status` (A1).
   /// Nothing while loading or when the server offers none.
-  List<Widget> _socialButtons(
-    AppLocalizations l10n,
-    HoomiColors colors, {
-    required bool disabled,
-  }) {
+  List<Widget> _socialButtons(AppLocalizations l10n, {required bool disabled}) {
     final providers =
         ref.watch(socialAuthProvidersProvider).valueOrNull ?? const [];
     if (providers.isEmpty) return const [];
+    final g = context.glass;
     return [
+      const SizedBox(height: HoomiSpacing.sm),
       Row(
         children: [
-          const Expanded(child: Divider()),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-            child: Text(
-              l10n.authSocialDivider,
-              style: TextStyle(fontSize: 13, color: colors.inkSoft),
+          Expanded(child: Divider(color: g.hair)),
+          Flexible(
+            flex: 3,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+              child: Text(
+                l10n.authSocialDivider,
+                textAlign: TextAlign.center,
+                style: hText(context, 13.5, color: g.inkSoft),
+              ),
             ),
           ),
-          const Expanded(child: Divider()),
+          Expanded(child: Divider(color: g.hair)),
         ],
       ),
       const SizedBox(height: HoomiSpacing.md),
       for (final provider in providers) ...[
-        OutlinedButton(
+        HButton.glass(
           key: Key('login.social.${provider.slug}'),
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size.fromHeight(48),
-          ),
+          full: true,
+          label: _socialLabel(l10n, provider),
           onPressed: disabled ? null : () => _socialLogin(provider),
-          child: Text(
-            _socialLabel(l10n, provider),
-            textAlign: TextAlign.center,
-          ),
         ),
         const SizedBox(height: HoomiSpacing.sm),
       ],
-      const SizedBox(height: HoomiSpacing.sm),
     ];
   }
 
@@ -441,16 +425,50 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
-  TextStyle _fieldStyle(HoomiColors colors) =>
-      TextStyle(fontSize: 14, fontWeight: FontWeight.w400, color: colors.ink);
+  /// Host (and explicit port) of [url] for the collapsed server row.
+  String _hostOf(String url) {
+    final uri = Uri.tryParse(url.trim());
+    final host = uri?.host ?? '';
+    if (host.isEmpty) return url.trim();
+    return uri!.hasPort ? '$host:${uri.port}' : host;
+  }
 
-  String? _connectionLabel(AppLocalizations l10n) {
-    return switch (_connectionState) {
-      _ConnectionState.connected => l10n.connected,
-      _ConnectionState.unreachable => l10n.serverNotReachable,
-      _ConnectionState.invalid => l10n.invalidServerUrlError,
-      _ => null,
+  /// Result of the last connection check: a pill for reachable /
+  /// unreachable, a danger line for an unusable URL.
+  Widget? _connectionResult(BuildContext context, AppLocalizations l10n) {
+    final Widget result = switch (_connectionState) {
+      _ConnectionState.connected => HPill(
+        tone: HTone.ok,
+        icon: Icons.check_circle_rounded,
+        label: l10n.connected,
+      ),
+      _ConnectionState.unreachable => HPill(
+        tone: HTone.danger,
+        icon: Icons.error_rounded,
+        label: l10n.serverNotReachable,
+      ),
+      _ConnectionState.invalid => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.error_rounded, size: 18, color: context.glass.danger.fg),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              l10n.invalidServerUrlError,
+              style: hText(
+                context,
+                13.5,
+                weight: FontWeight.w700,
+                color: context.glass.danger.fg,
+              ),
+            ),
+          ),
+        ],
+      ),
+      _ => const SizedBox.shrink(),
     };
+    if (result is SizedBox) return null;
+    return Semantics(liveRegion: true, child: result);
   }
 
   /// Persists the typed server URL and rebuilds the HTTP client for it.
@@ -472,6 +490,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _checkConnection() async {
     if (_connectionState == _ConnectionState.checking) return;
+    final checked = _serverController.text;
     setState(() => _connectionState = _ConnectionState.checking);
     if (!await _applyServerUrl()) return;
 
@@ -483,7 +502,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       printLog('[LoginScreen] server check failed: $e');
       connected = false;
     }
-    if (!mounted) return;
+    // Edited meanwhile (which reset the state to idle): the result is for
+    // the old URL, so drop it instead of showing a stale pill.
+    if (!mounted || _serverController.text != checked) return;
     setState(() {
       _connectionState = connected
           ? _ConnectionState.connected
@@ -535,6 +556,77 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 }
 
+/// Collapsed server: "Server: {host} · Change" in a field-style pill.
+class _ServerRow extends StatelessWidget {
+  const _ServerRow({
+    required this.host,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final String host;
+  final bool enabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final l10n = AppLocalizations.of(context)!;
+    final pill = BorderRadius.circular(999);
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        child: Material(
+          key: const Key('login.serverRow'),
+          color: g.field,
+          shape: RoundedRectangleBorder(
+            borderRadius: pill,
+            side: BorderSide(color: g.hair),
+          ),
+          child: InkWell(
+            borderRadius: pill,
+            onTap: enabled ? onTap : null,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 18, 8),
+                child: Row(
+                  children: [
+                    Icon(Icons.dns_rounded, size: 20, color: g.inkMuted),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        l10n.loginServerRow(host),
+                        style: hText(context, 14.5, color: g.inkSoft),
+                      ),
+                    ),
+                    ExcludeSemantics(
+                      child: Text(
+                        ' · ',
+                        style: hText(context, 14.5, color: g.inkMuted),
+                      ),
+                    ),
+                    Text(
+                      l10n.loginServerChange,
+                      style: hText(
+                        context,
+                        14.5,
+                        weight: FontWeight.w800,
+                        color: g.accentText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// "Keep me signed in" checkbox whose label is part of the tap target.
 class _KeepSignedInToggle extends StatelessWidget {
   const _KeepSignedInToggle({
@@ -549,10 +641,10 @@ class _KeepSignedInToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     return MergeSemantics(
       child: InkWell(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        borderRadius: BorderRadius.circular(999),
         onTap: onChanged == null ? null : () => onChanged!(!value),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
@@ -564,11 +656,15 @@ class _KeepSignedInToggle extends StatelessWidget {
                 onChanged: onChanged == null
                     ? null
                     : (v) => onChanged!(v ?? false),
-                fillColor: WidgetStateProperty.resolveWith(
-                  (states) => states.contains(WidgetState.selected)
-                      ? colors.accent
-                      : null,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(6),
                 ),
+                side: BorderSide(color: g.inkMuted, width: 1.5),
+                fillColor: WidgetStateProperty.resolveWith(
+                  (states) =>
+                      states.contains(WidgetState.selected) ? g.accent : null,
+                ),
+                checkColor: g.accentInk,
               ),
               Flexible(
                 child: Padding(
@@ -577,7 +673,7 @@ class _KeepSignedInToggle extends StatelessWidget {
                   ),
                   child: Text(
                     label,
-                    style: TextStyle(fontSize: 13, color: colors.inkSoft),
+                    style: hText(context, 14.5, color: g.inkSoft),
                   ),
                 ),
               ),

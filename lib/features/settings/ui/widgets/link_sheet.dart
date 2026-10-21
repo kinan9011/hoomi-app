@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/api/server_config_provider.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// `<server>/<path>` on the server the app talks to. The Hoomi web app is
@@ -18,12 +19,13 @@ String serverLink(WidgetRef ref, String path) {
 }
 
 Future<void> copyLink(BuildContext context, String link, String copied) async {
-  final messenger = ScaffoldMessenger.of(context);
   await Clipboard.setData(ClipboardData(text: link));
-  messenger.showSnackBar(SnackBar(content: Text(copied)));
+  if (!context.mounted) return;
+  showHToast(context, copied);
 }
 
-/// Shows a freshly created link with Copy and Share actions.
+/// Shows a freshly created link in a glass sheet with Share and Copy
+/// actions.
 Future<void> showLinkSheet(
   BuildContext context, {
   required String title,
@@ -31,76 +33,54 @@ Future<void> showLinkSheet(
   required String link,
   required String copiedMessage,
 }) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
+  return showGlassSheet<void>(
+    context,
+    title: title,
     builder: (sheetContext) {
       final l10n = AppLocalizations.of(sheetContext)!;
-      final theme = Theme.of(sheetContext);
-      return SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
-          0,
-          HoomiSpacing.md,
-          HoomiSpacing.lg + MediaQuery.viewPaddingOf(sheetContext).bottom,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(title, style: theme.textTheme.titleMedium),
+      final g = sheetContext.glass;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(body, style: hText(sheetContext, 15, color: g.inkSoft)),
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: g.field,
+              borderRadius: BorderRadius.circular(g.radius),
+              border: Border.all(color: g.hair),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              body,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+            // Links read left-to-right even in Arabic.
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: SelectableText(
+                link,
+                style: hText(
+                  sheetContext,
+                  14.5,
+                ).copyWith(fontFamily: 'monospace'),
               ),
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            Container(
-              padding: const EdgeInsets.all(HoomiSpacing.sm),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              ),
-              // Links read left-to-right even in Arabic.
-              child: Directionality(
-                textDirection: TextDirection.ltr,
-                child: SelectableText(
-                  link,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontFamily: 'monospace',
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Wrap(
-              spacing: HoomiSpacing.sm,
-              runSpacing: HoomiSpacing.sm,
-              alignment: WrapAlignment.end,
-              children: [
-                OutlinedButton.icon(
-                  onPressed: () => Share.share(link, subject: title),
-                  icon: const Icon(Icons.share_outlined),
-                  label: Text(l10n.settingsShareLink),
-                ),
-                FilledButton.icon(
-                  onPressed: () async {
-                    await copyLink(sheetContext, link, copiedMessage);
-                    if (sheetContext.mounted) Navigator.of(sheetContext).pop();
-                  },
-                  icon: const Icon(Icons.copy_outlined),
-                  label: Text(l10n.copyLinkTooltip),
-                ),
-              ],
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 18),
+          HButton(
+            full: true,
+            icon: Icons.copy_rounded,
+            label: l10n.copyLinkTooltip,
+            onPressed: () async {
+              await copyLink(sheetContext, link, copiedMessage);
+              if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+            },
+          ),
+          const SizedBox(height: 8),
+          HButton.glass(
+            full: true,
+            icon: Icons.share_outlined,
+            label: l10n.settingsShareLink,
+            onPressed: () => Share.share(link, subject: title),
+          ),
+        ],
       );
     },
   );

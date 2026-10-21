@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/roles_controller.dart';
 import '../../models/settings_models.dart';
 import 'role_display.dart';
+import 'settings_row_icon.dart';
 
 /// One collection role. A system role keeps its name and can't be deleted,
 /// but its permissions are editable — except Owner, which is fully locked.
@@ -24,28 +26,14 @@ class RoleListTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
     final isDeleting = ref.watch(rolesControllerProvider).deletingId == role.id;
-    final muted = theme.textTheme.bodySmall?.copyWith(
-      color: colorScheme.onSurfaceVariant,
-    );
-    final meta = [
-      if (role.isSystem) l10n.roleSystemLabel,
-      l10n.roleMemberCount(role.userCount),
-    ].join(' · ');
 
-    return ListTile(
-      leading: Icon(
-        role.isSystem ? Icons.lock_outlined : Icons.shield_outlined,
-        color: colorScheme.secondary,
+    return HRow(
+      leading: SettingsRowIcon(
+        role.isSystem ? Icons.lock_outline_rounded : Icons.shield_outlined,
       ),
-      title: Text(
-        roleDisplayName(l10n, role.name),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      title: Text(roleDisplayName(l10n, role.name)),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -53,11 +41,19 @@ class RoleListTile extends ConsumerWidget {
           if (role.description.isNotEmpty)
             Text(
               role.description,
-              style: muted,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-          Text(meta, style: muted),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (role.isSystem) HPill(label: l10n.roleSystemLabel),
+              Text(l10n.roleMemberCount(role.userCount)),
+            ],
+          ),
         ],
       ),
       onTap: role.isSystem && role.name == 'Owner' ? null : onEdit,
@@ -68,10 +64,10 @@ class RoleListTile extends ConsumerWidget {
               dimension: 24,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          : IconButton(
-              icon: Icon(Icons.delete_outline, color: colorScheme.error),
+          : HIconButton(
+              icon: Icons.delete_outline_rounded,
+              label: l10n.roleDeleteTooltip,
               onPressed: () => _confirmDelete(context, ref),
-              tooltip: l10n.roleDeleteTooltip,
             ),
     );
   }
@@ -85,19 +81,15 @@ class RoleListTile extends ConsumerWidget {
       );
       return;
     }
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => ConfirmDeleteSheet(
-        icon: Icons.delete_outline,
-        title: l10n.roleDeleteTitle,
-        description: l10n.roleDeleteBody(role.name),
-        destructiveLabel: l10n.roleDeleteAction,
-        keepLabel: l10n.cancel,
-        onConfirm: () =>
-            ref.read(rolesControllerProvider.notifier).deleteRole(role.id),
-      ),
+    await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.delete_outline,
+      title: l10n.roleDeleteTitle,
+      description: l10n.roleDeleteBody(role.name),
+      destructiveLabel: l10n.roleDeleteAction,
+      keepLabel: l10n.cancel,
+      onConfirm: () =>
+          ref.read(rolesControllerProvider.notifier).deleteRole(role.id),
     );
   }
 }

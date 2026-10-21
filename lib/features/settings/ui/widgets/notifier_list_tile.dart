@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/notifiers_controller.dart';
 import '../../models/settings_models.dart';
 import 'settings_error_text.dart';
+import 'settings_row_icon.dart';
 
 enum _NotifierAction { test, edit, delete }
 
@@ -27,29 +30,28 @@ class NotifierListTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final g = context.glass;
     final state = ref.watch(notifiersControllerProvider);
     final controller = ref.read(notifiersControllerProvider.notifier);
     final busy =
         state.testingId == notifier.id || state.deletingId == notifier.id;
-    final service = _serviceLabel(l10n, notifier.url);
-    final status = notifier.isActive
-        ? l10n.notifierIsActive
-        : l10n.notifierIsInactive;
 
-    return ListTile(
-      leading: Icon(_iconForUrl(notifier.url), color: colorScheme.secondary),
+    return HRow(
+      leading: SettingsRowIcon(_iconForUrl(notifier.url)),
       title: Text(notifier.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text(
-        '$service · $status',
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: notifier.isActive
-              ? colorScheme.primary
-              : colorScheme.onSurfaceVariant,
-        ),
+      subtitle: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(_serviceLabel(l10n, notifier.url)),
+          HPill(
+            label: notifier.isActive
+                ? l10n.notifierIsActive
+                : l10n.notifierIsInactive,
+            tone: notifier.isActive ? HTone.ok : HTone.info,
+          ),
+        ],
       ),
       onTap: canManage ? onEdit : null,
       trailing: !canManage
@@ -57,8 +59,9 @@ class NotifierListTile extends ConsumerWidget {
           : Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Switch(
+                HToggle(
                   value: notifier.isActive,
+                  semanticLabel: l10n.notifierIsActive,
                   onChanged: (v) => controller.toggleActive(notifier.id, v),
                 ),
                 if (busy)
@@ -72,6 +75,7 @@ class NotifierListTile extends ConsumerWidget {
                 else
                   PopupMenuButton<_NotifierAction>(
                     tooltip: l10n.settingsActionsFor(notifier.name),
+                    icon: Icon(Icons.more_horiz_rounded, color: g.inkMuted),
                     onSelected: (action) => switch (action) {
                       _NotifierAction.test => _test(context, ref),
                       _NotifierAction.edit => onEdit(),
@@ -99,11 +103,11 @@ class NotifierListTile extends ConsumerWidget {
                         child: ListTile(
                           leading: Icon(
                             Icons.delete_outline,
-                            color: colorScheme.error,
+                            color: g.danger.fg,
                           ),
                           title: Text(
                             l10n.notifierDelete,
-                            style: TextStyle(color: colorScheme.error),
+                            style: TextStyle(color: g.danger.fg),
                           ),
                           contentPadding: EdgeInsets.zero,
                         ),
@@ -138,20 +142,16 @@ class NotifierListTile extends ConsumerWidget {
 
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => ConfirmDeleteSheet(
-        icon: Icons.webhook_outlined,
-        title: l10n.notifierDeleteTitle(notifier.name),
-        description: l10n.notifierDeleteBody,
-        destructiveLabel: l10n.notifierDelete,
-        keepLabel: l10n.cancel,
-        onConfirm: () => ref
-            .read(notifiersControllerProvider.notifier)
-            .deleteNotifier(notifier.id),
-      ),
+    await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.webhook_outlined,
+      title: l10n.notifierDeleteTitle(notifier.name),
+      description: l10n.notifierDeleteBody,
+      destructiveLabel: l10n.notifierDelete,
+      keepLabel: l10n.cancel,
+      onConfirm: () => ref
+          .read(notifiersControllerProvider.notifier)
+          .deleteNotifier(notifier.id),
     );
   }
 }

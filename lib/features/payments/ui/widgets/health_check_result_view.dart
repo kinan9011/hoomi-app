@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'purchase_loading_button.dart';
@@ -26,99 +26,70 @@ class HealthCheckResultView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-    final colors = theme.extension<HoomiColors>();
 
     if (isChecking) {
       return LoadingView(message: l10n.payWizardStep3Checking);
     }
 
-    if (success == true) {
-      return Container(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        decoration: BoxDecoration(
-          color:
-              colors?.successContainer ?? theme.colorScheme.tertiaryContainer,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ExcludeSemantics(
-              child: Icon(
-                Icons.check_circle_outline,
-                size: 32,
-                color: colors?.success ?? theme.colorScheme.primary,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            // The message (not the icon) is the live region, so screen
-            // readers announce the result itself.
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                l10n.payWizardStep3SuccessMsg,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colors?.success ?? theme.colorScheme.primary,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            PurchaseLoadingButton(
-              label: l10n.payWizardStep3Finish,
-              onPressed: onFinish,
-              isLoading: false,
-            ),
-          ],
-        ),
-      );
-    }
-
+    final ok = success == true;
+    final tone = g.tone(ok ? HTone.ok : HTone.danger);
     return Container(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colors?.dangerContainer ?? theme.colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        color: tone.bg,
+        borderRadius: BorderRadius.circular(g.radius),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           ExcludeSemantics(
             child: Icon(
-              Icons.error_outline,
-              size: 32,
-              color: colors?.danger ?? theme.colorScheme.error,
+              ok ? Icons.check_circle_rounded : Icons.error_rounded,
+              size: 36,
+              color: tone.fg,
             ),
           ),
-          const SizedBox(height: HoomiSpacing.sm),
+          const SizedBox(height: 10),
+          // The message (not the icon) is the live region, so screen readers
+          // announce the result itself.
           Semantics(
             liveRegion: true,
             child: Text(
-              errorMessage ?? l10n.payWizardStep3FailureMsg,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors?.danger ?? theme.colorScheme.error,
+              ok
+                  ? l10n.payWizardStep3SuccessMsg
+                  : errorMessage ?? l10n.payWizardStep3FailureMsg,
+              style: hText(
+                context,
+                15,
+                weight: FontWeight.w700,
+                color: tone.fg,
+                height: 1.35,
               ),
               textAlign: TextAlign.center,
             ),
           ),
-          const SizedBox(height: HoomiSpacing.md),
-          Wrap(
-            spacing: HoomiSpacing.sm,
-            runSpacing: HoomiSpacing.sm,
-            alignment: WrapAlignment.center,
-            children: [
-              FilledButton(
-                onPressed: onRetry,
-                child: Text(l10n.payWizardStep3Retry),
-              ),
-              TextButton(
-                onPressed: onGoBack,
-                child: Text(l10n.payWizardStep3Back),
-              ),
-            ],
-          ),
+          const SizedBox(height: 16),
+          if (ok)
+            PurchaseLoadingButton(
+              label: l10n.payWizardStep3Finish,
+              onPressed: onFinish,
+              isLoading: false,
+            )
+          else
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                HButton(label: l10n.payWizardStep3Retry, onPressed: onRetry),
+                HButton.ghost(
+                  label: l10n.payWizardStep3Back,
+                  onPressed: onGoBack,
+                ),
+              ],
+            ),
         ],
       ),
     );

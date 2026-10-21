@@ -6,9 +6,11 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/shared_view_repository.dart';
@@ -34,16 +36,25 @@ class SharedItemViewerScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        // Start-aligned and ellipsised: a centred title shrinks to nothing
+        // beside the Open Hoomi button at large text.
+        centerTitle: false,
         title: Text(
           collection.isNotEmpty ? collection : l10n.sharedViewerTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
         automaticallyImplyLeading: false,
         actions: [
-          TextButton(
-            onPressed: () => context.go('/'),
-            child: Text(l10n.sharedViewerOpenApp),
+          // Flexible: the label ellipsises instead of overflowing the bar.
+          Flexible(
+            child: HButton.ghost(
+              small: true,
+              label: l10n.sharedViewerOpenApp,
+              onPressed: () => context.go('/'),
+            ),
           ),
-          const SizedBox(width: HoomiSpacing.xs),
+          const SizedBox(width: HoomiSpacing.sm),
         ],
       ),
       body: SafeArea(
@@ -119,21 +130,13 @@ class _SharedItemListState extends State<_SharedItemList> {
     );
   }
 
-  void _clear() {
-    _debounce?.cancel();
-    setState(_searchController.clear);
-    widget.notifier.search('');
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final state = widget.state;
     final items = state.items;
-    final meta = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
+    final meta = hText(context, 13.5, color: g.inkSoft);
     final owner = state.share?.ownerName.trim() ?? '';
     final expiresAt = state.share?.expiresAt;
     final showSearch =
@@ -143,115 +146,160 @@ class _SharedItemListState extends State<_SharedItemList> {
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-        child: RefreshIndicator(
-          onRefresh: widget.notifier.reload,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.sm,
-                ),
-                sliver: SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (owner.isNotEmpty)
-                        Text(l10n.sharedViewerSharedBy(owner), style: meta),
-                      if (expiresAt != null)
-                        Text(
-                          l10n.sharedViewerAvailableUntil(
-                            DateFormat.yMMMd(
-                              l10n.localeName,
-                            ).format(expiresAt.toLocal()),
-                          ),
-                          style: meta,
-                        ),
-                      Text(
-                        l10n.sharedViewerItemCount(state.total),
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      if (showSearch) ...[
-                        const SizedBox(height: HoomiSpacing.sm),
-                        TextField(
-                          controller: _searchController,
-                          onChanged: _onQueryChanged,
-                          textInputAction: TextInputAction.search,
-                          decoration: InputDecoration(
-                            hintText: l10n.sharedViewerSearchHint,
-                            prefixIcon: const Icon(Icons.search),
-                            suffixIcon: _searchController.text.isEmpty
-                                ? null
-                                : IconButton(
-                                    tooltip: MaterialLocalizations.of(
-                                      context,
-                                    ).deleteButtonTooltip,
-                                    icon: const Icon(Icons.close),
-                                    onPressed: _clear,
-                                  ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-              if (items.isEmpty)
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: EmptyStateView(
-                    icon: Icons.search_off_outlined,
-                    title: l10n.sharedViewerNoMatches(state.query),
-                  ),
-                )
-              else
+        child: BackdropGroup(
+          child: RefreshIndicator(
+            onRefresh: widget.notifier.reload,
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(
                     HoomiSpacing.md,
-                    0,
                     HoomiSpacing.md,
-                    HoomiSpacing.lg,
+                    HoomiSpacing.md,
+                    HoomiSpacing.sm,
                   ),
-                  sliver: SliverList.separated(
-                    itemCount: items.length,
-                    separatorBuilder: (_, _) =>
-                        const SizedBox(height: HoomiSpacing.sm),
-                    itemBuilder: (context, index) {
-                      // Fetch the next page a few rows before the end.
-                      if (index >= items.length - 5 &&
-                          state.hasMore &&
-                          !state.loadingMore &&
-                          !state.loadMoreFailed) {
-                        WidgetsBinding.instance.addPostFrameCallback(
-                          (_) => widget.notifier.loadMore(),
-                        );
-                      }
-                      return _SharedItemCard(item: items[index]);
-                    },
-                  ),
-                ),
-              // Only while a page loads (an idle spinner never settles).
-              if (state.loadingMore || state.loadMoreFailed)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: HoomiSpacing.lg),
-                    child: Center(
-                      child: state.loadMoreFailed
-                          ? TextButton(
-                              onPressed: widget.notifier.loadMore,
-                              child: Text(l10n.commonRetry),
-                            )
-                          : const CircularProgressIndicator(),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (owner.isNotEmpty)
+                          Text(l10n.sharedViewerSharedBy(owner), style: meta),
+                        if (expiresAt != null)
+                          Text(
+                            l10n.sharedViewerAvailableUntil(
+                              DateFormat.yMMMd(
+                                l10n.localeName,
+                              ).format(expiresAt.toLocal()),
+                            ),
+                            style: meta,
+                          ),
+                        Text(
+                          l10n.sharedViewerItemCount(state.total),
+                          style: hText(context, 17, weight: FontWeight.w800),
+                        ),
+                        if (showSearch) ...[
+                          const SizedBox(height: HoomiSpacing.sm),
+                          HField(
+                            controller: _searchController,
+                            onChanged: _onQueryChanged,
+                            hint: l10n.sharedViewerSearchHint,
+                            icon: Icons.search_rounded,
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 ),
-            ],
+                if (items.isEmpty)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: EmptyStateView(
+                      icon: Icons.search_off_outlined,
+                      title: l10n.sharedViewerNoMatches(state.query),
+                    ),
+                  )
+                else
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(
+                      HoomiSpacing.md,
+                      0,
+                      HoomiSpacing.md,
+                      HoomiSpacing.lg,
+                    ),
+                    sliver: SliverList.separated(
+                      itemCount: items.length,
+                      separatorBuilder: (_, _) =>
+                          const SizedBox(height: HoomiSpacing.sm),
+                      itemBuilder: (context, index) {
+                        // Fetch the next page a few rows before the end.
+                        if (index >= items.length - 5 &&
+                            state.hasMore &&
+                            !state.loadingMore &&
+                            !state.loadMoreFailed) {
+                          WidgetsBinding.instance.addPostFrameCallback(
+                            (_) => widget.notifier.loadMore(),
+                          );
+                        }
+                        return _SharedItemCard(item: items[index]);
+                      },
+                    ),
+                  ),
+                // Only while a page loads (an idle spinner never settles).
+                if (state.loadingMore || state.loadMoreFailed)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: HoomiSpacing.lg),
+                      child: Center(
+                        child: state.loadMoreFailed
+                            ? TextButton(
+                                onPressed: widget.notifier.loadMore,
+                                child: Text(l10n.commonRetry),
+                              )
+                            : const CircularProgressIndicator(),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The item's public thumbnail, or the inventory glyph when it has none (or
+/// the image fails to load).
+class _ItemThumb extends StatelessWidget {
+  const _ItemThumb({required this.url, required this.size});
+
+  final String? url;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final fallback = HThumb(
+      icon: Icons.inventory_2_outlined,
+      hue: context.glass.hue,
+      size: size,
+    );
+    final u = url;
+    if (u == null) return fallback;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.3),
+      child: Image.network(
+        u,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => fallback,
+      ),
+    );
+  }
+}
+
+class _TagPill extends StatelessWidget {
+  const _TagPill(this.tag);
+
+  final String tag;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(
+        color: g.accentSoft,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        tag,
+        style: hText(
+          context,
+          12.5,
+          weight: FontWeight.w700,
+          color: g.accentText,
         ),
       ),
     );
@@ -266,141 +314,169 @@ class _SharedItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final meta = theme.textTheme.bodySmall?.copyWith(
-      color: scheme.onSurfaceVariant,
-    );
+    final g = context.glass;
+    final meta = hText(context, 13, color: g.inkSoft);
     final assetId = item.assetId?.trim() ?? '';
     final location = item.locationName?.trim() ?? '';
-    final placeholder = Icon(
-      Icons.inventory_2_outlined,
-      size: 22,
-      color: scheme.onPrimaryContainer,
-    );
 
-    return Card(
-      margin: EdgeInsets.zero,
-      elevation: 0,
-      color: scheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        side: BorderSide(color: scheme.outlineVariant),
+    return GlassCard(
+      padding: const EdgeInsets.all(14),
+      onTap: () => Navigator.of(context).push<void>(
+        MaterialPageRoute(builder: (_) => _SharedItemDetailScreen(item: item)),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 44,
-              height: 44,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: scheme.primaryContainer,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              ),
-              child: switch (item.thumbnailUrl) {
-                final url? => Image.network(
-                  url,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => placeholder,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _ItemThumb(url: item.thumbnailUrl, size: 52),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Name gets the full width; side-by-side metadata squeezed
+                // it to one letter per line at large text scales.
+                Text(
+                  item.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: hText(context, 16, weight: FontWeight.w800),
                 ),
-                null => placeholder,
-              },
-            ),
-            const SizedBox(width: HoomiSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Name gets the full width; side-by-side metadata squeezed
-                  // it to one letter per line at large text scales.
+                if (item.quantity > 1 ||
+                    assetId.isNotEmpty ||
+                    location.isNotEmpty) ...[
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Wrap(
+                    spacing: HoomiSpacing.md,
+                    runSpacing: HoomiSpacing.xs,
+                    children: [
+                      if (item.quantity > 1)
+                        Text(
+                          l10n.sharedViewerQuantity(item.quantity),
+                          style: meta,
+                        ),
+                      if (assetId.isNotEmpty) Text('#$assetId', style: meta),
+                      if (location.isNotEmpty)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.location_on_outlined,
+                              size: 14,
+                              color: g.inkSoft,
+                            ),
+                            const SizedBox(width: 2),
+                            Flexible(
+                              child: Text(
+                                location,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: meta,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ],
+                if (item.description.trim().isNotEmpty) ...[
+                  const SizedBox(height: HoomiSpacing.xs),
                   Text(
-                    item.name,
+                    item.description.trim(),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: hText(context, 13.5),
                   ),
-                  if (item.quantity > 1 ||
-                      assetId.isNotEmpty ||
-                      location.isNotEmpty) ...[
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Wrap(
-                      spacing: HoomiSpacing.md,
-                      runSpacing: HoomiSpacing.xs,
-                      children: [
-                        if (item.quantity > 1)
-                          Text(
-                            l10n.sharedViewerQuantity(item.quantity),
-                            style: meta,
-                          ),
-                        if (assetId.isNotEmpty) Text('#$assetId', style: meta),
-                        if (location.isNotEmpty)
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.location_on_outlined,
-                                size: 14,
-                                color: scheme.onSurfaceVariant,
-                              ),
-                              const SizedBox(width: 2),
-                              Flexible(
-                                child: Text(
-                                  location,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: meta,
-                                ),
-                              ),
-                            ],
-                          ),
-                      ],
-                    ),
-                  ],
-                  if (item.description.trim().isNotEmpty) ...[
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Text(
-                      item.description.trim(),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
-                  if (item.tags.isNotEmpty) ...[
-                    const SizedBox(height: HoomiSpacing.sm),
-                    Wrap(
-                      spacing: HoomiSpacing.xs,
-                      runSpacing: HoomiSpacing.xs,
-                      children: [
-                        for (final tag in item.tags)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: HoomiSpacing.sm,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: scheme.secondaryContainer,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Text(
-                              tag,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: scheme.onSecondaryContainer,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
                 ],
-              ),
+                if (item.tags.isNotEmpty) ...[
+                  const SizedBox(height: HoomiSpacing.sm),
+                  Wrap(
+                    spacing: HoomiSpacing.xs,
+                    runSpacing: HoomiSpacing.xs,
+                    children: [for (final tag in item.tags) _TagPill(tag)],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Read-only Detail page for one shared item (Detail pattern, no shell
+/// chrome, no auth): everything the public share exposes about it.
+class _SharedItemDetailScreen extends StatelessWidget {
+  const _SharedItemDetailScreen({required this.item});
+
+  final SharedItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final assetId = item.assetId?.trim() ?? '';
+    final location = item.locationName?.trim() ?? '';
+    final description = item.description.trim();
+
+    return DetailScreen(
+      child: DetailLayout(
+        hero: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            HeroBox(
+              hue: g.hue,
+              icon: Icons.inventory_2_outlined,
+              child: item.thumbnailUrl == null
+                  ? null
+                  : Image.network(
+                      item.thumbnailUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => Center(
+                        child: Icon(
+                          Icons.inventory_2_outlined,
+                          size: 84,
+                          color: g.modTone(g.hue).fg,
+                        ),
+                      ),
+                    ),
+            ),
+            HeroTitle(
+              title: item.name,
+              chips: [for (final tag in item.tags) _TagPill(tag)],
             ),
           ],
         ),
+        body: [
+          const SizedBox(height: HoomiSpacing.md),
+          HFacts(
+            facts: [
+              HFact(
+                label: l10n.itemFormQuantityLabel,
+                value: '${item.quantity}',
+                icon: Icons.numbers_rounded,
+              ),
+              if (assetId.isNotEmpty)
+                HFact(
+                  label: l10n.itemFormAssetIdLabel,
+                  value: assetId,
+                  icon: Icons.qr_code_2_rounded,
+                ),
+              if (location.isNotEmpty)
+                HFact(
+                  label: l10n.itemFormLocationLabel,
+                  value: location,
+                  icon: Icons.location_on_outlined,
+                ),
+            ],
+          ),
+          if (description.isNotEmpty) ...[
+            SecTitle(title: l10n.itemFormDescriptionLabel),
+            GlassCard(
+              child: Text(description, style: hText(context, 15, height: 1.4)),
+            ),
+          ],
+        ],
       ),
     );
   }

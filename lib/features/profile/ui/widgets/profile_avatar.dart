@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../auth/models/auth_models.dart';
 
-/// Renders user initials in a colored circle.
+/// Renders user initials in an accent-filled circle (`MoreScreen` profile
+/// card, `hoomi-screens2.jsx:322`).
 /// No avatar URL exists in AuthUser (confirmed in RESEARCH.md) — always initials.
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({super.key, required this.user, this.size = 80.0});
@@ -14,22 +15,22 @@ class ProfileAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final initials = extractInitials(user);
 
     return Semantics(
       label: user.name.isNotEmpty ? user.name : user.email,
       child: CircleAvatar(
         radius: size / 2,
-        backgroundColor: colors.accentSoft,
+        backgroundColor: g.accent,
         child: Text(
           initials,
           // Scales with the avatar, not the user's text size, so two letters
           // always fit inside the circle.
           textScaler: TextScaler.noScaling,
           style: theme.textTheme.titleLarge?.copyWith(
-            color: colors.accent,
-            fontWeight: FontWeight.w600,
+            color: g.accentInk,
+            fontWeight: FontWeight.w800,
             fontSize: size * 0.36,
           ),
         ),

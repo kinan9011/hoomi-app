@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/generated/manifest.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
@@ -109,7 +111,7 @@ class _McpForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
     final level = mcpAccessLevels.contains(config.accessLevel)
         ? config.accessLevel
         : mcpAccessLevels.first;
@@ -122,10 +124,9 @@ class _McpForm extends StatelessWidget {
           title: l10n.adminMcpRuntimeSection,
           description: l10n.adminMcpScopeNote,
           focus: true,
-          child: SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.mcpConfigEnabled),
-            subtitle: Text(l10n.adminMcpRuntimeDescription),
+          child: AdminToggleRow(
+            title: l10n.mcpConfigEnabled,
+            subtitle: l10n.adminMcpRuntimeDescription,
             value: config.enabled,
             onChanged: enabled
                 ? (value) => onChanged((c) => c.copyWith(enabled: value))
@@ -136,33 +137,29 @@ class _McpForm extends StatelessWidget {
         HoomiOneUiFormSection(
           title: l10n.mcpConfigAccessLevel,
           description: l10n.adminMcpAccessLevelDescription,
-          child: RadioGroup<String>(
-            groupValue: level,
-            onChanged: (value) {
-              if (value == null || !active) return;
-              onChanged((c) => c.copyWith(accessLevel: value));
-            },
-            child: Column(
-              children: [
-                for (final option in mcpAccessLevels)
-                  RadioListTile<String>(
-                    value: option,
-                    enabled: active,
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(_levelTitle(l10n, option)),
-                    subtitle: Text(_levelHelp(l10n, option)),
-                  ),
-              ],
-            ),
+          child: Column(
+            children: [
+              for (var i = 0; i < mcpAccessLevels.length; i++)
+                AdminChoiceRow(
+                  divider: i > 0,
+                  title: _levelTitle(l10n, mcpAccessLevels[i]),
+                  subtitle: _levelHelp(l10n, mcpAccessLevels[i]),
+                  selected: mcpAccessLevels[i] == level,
+                  onTap: active
+                      ? () => onChanged(
+                          (c) => c.copyWith(accessLevel: mcpAccessLevels[i]),
+                        )
+                      : null,
+                ),
+            ],
           ),
         ),
         const SizedBox(height: HoomiOneUi.sectionSpacing),
         HoomiOneUiFormSection(
           title: l10n.mcpConfigAdminOperations,
           description: l10n.adminMcpAdminOperationsDescription,
-          child: SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.mcpConfigAdminOperations),
+          child: AdminToggleRow(
+            title: l10n.mcpConfigAdminOperations,
             value: config.adminOperations,
             onChanged: active
                 ? (value) =>
@@ -177,12 +174,12 @@ class _McpForm extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(Icons.vpn_key_outlined, color: colorScheme.primary),
+                  Icon(Icons.vpn_key_outlined, color: g.accentText),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       l10n.adminMcpApiKeysTitle,
-                      style: HoomiOneUi.mainList(context),
+                      style: hText(context, 16, weight: FontWeight.w700),
                     ),
                   ),
                 ],
@@ -190,14 +187,12 @@ class _McpForm extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 l10n.adminMcpApiKeysBody,
-                style: HoomiOneUi.subList(
-                  context,
-                )?.copyWith(color: colorScheme.onSurfaceVariant),
+                style: hText(context, 14, color: g.inkSoft),
               ),
               const SizedBox(height: 12),
-              OutlinedButton.icon(
-                icon: const Icon(Icons.open_in_new),
-                label: Text(l10n.adminMcpManageApiKeys),
+              HButton.glass(
+                icon: Icons.open_in_new_rounded,
+                label: l10n.adminMcpManageApiKeys,
                 onPressed: () => context.push(Routes.apiKeys_),
               ),
             ],

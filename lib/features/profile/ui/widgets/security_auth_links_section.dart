@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/loading_view.dart';
-import '../../../../core/widgets/one_ui.dart';
-import '../../../../core/widgets/settings_card.dart';
-import '../../../../core/widgets/settings_tile.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/auth_link_flow.dart';
 import '../../data/security_controller.dart';
 import '../../models/security_models.dart';
+import 'security_method_card.dart';
 
 class SecurityAuthLinksSection extends ConsumerStatefulWidget {
   const SecurityAuthLinksSection({super.key});
@@ -33,32 +33,24 @@ class _SecurityAuthLinksSectionState
     AppLocalizations l10n,
     List<AvailableAuthProvider> providers,
   ) async {
-    final slug = await showModalBottomSheet<String>(
-      context: context,
-      useSafeArea: true,
-      builder: (sheetContext) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            ListTile(
+    final slug = await showGlassSheet<String>(
+      context,
+      title: l10n.profileLinkAccountPick,
+      builder: (sheetContext) => GlassList(
+        children: [
+          for (final (i, provider) in providers.indexed)
+            HRow(
+              key: ValueKey('link.${provider.slug}'),
+              divider: i > 0,
+              leading: const ProfileIconSquare(Icons.link),
               title: Text(
-                l10n.profileLinkAccountPick,
-                style: HoomiOneUi.title(sheetContext),
+                provider.displayName.isEmpty
+                    ? _providerName(provider.slug)
+                    : provider.displayName,
               ),
+              onTap: () => Navigator.of(sheetContext).pop(provider.slug),
             ),
-            for (final provider in providers)
-              ListTile(
-                key: ValueKey('link.${provider.slug}'),
-                leading: const Icon(Icons.link),
-                title: Text(
-                  provider.displayName.isEmpty
-                      ? _providerName(provider.slug)
-                      : provider.displayName,
-                ),
-                onTap: () => Navigator.of(sheetContext).pop(provider.slug),
-              ),
-          ],
-        ),
+        ],
       ),
     );
     if (slug == null || !mounted) return;
@@ -99,13 +91,7 @@ class _SecurityAuthLinksSectionState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.securityLinkedAccountsSection,
-          style: HoomiOneUi.title(
-            context,
-          )?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: HoomiSpacing.sm),
+        SecTitle(title: l10n.securityLinkedAccountsSection),
         state.authLinks.when(
           loading: () => const Padding(
             padding: EdgeInsets.all(HoomiSpacing.lg),
@@ -116,47 +102,53 @@ class _SecurityAuthLinksSectionState
             retryLabel: l10n.securityLoadRetry,
             onRetry: () => ref.read(securityControllerProvider.notifier).load(),
           ),
-          data: (links) => SettingsCard(
+          data: (links) => GlassList(
             children: [
               if (links.isEmpty)
-                SettingsTile(
-                  icon: Icons.link_off,
-                  title: l10n.securityLinkedAccountsNone,
+                HRow(
+                  leading: const ProfileIconSquare(Icons.link_off),
+                  title: Text(l10n.securityLinkedAccountsNone),
                 )
               else
-                ...links.map(
-                  (link) => SettingsTile(
+                for (final (i, link) in links.indexed)
+                  HRow(
                     key: ValueKey(link.id),
-                    icon: Icons.link,
-                    title: link.displayName.isEmpty
-                        ? _providerName(link.providerSlug)
-                        : link.displayName,
-                    subtitle: link.providerEmail,
-                    trailing: IconButton(
-                      icon: _unlinkingId == link.id
-                          ? const SizedBox.square(
-                              dimension: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.link_off),
-                      tooltip: l10n.securityLinkedAccountsUnlink,
-                      onPressed: _unlinkingId == null
-                          ? () => _confirmUnlink(context, l10n, link.id)
-                          : null,
+                    divider: i > 0,
+                    leading: const ProfileIconSquare(Icons.link),
+                    title: Text(
+                      link.displayName.isEmpty
+                          ? _providerName(link.providerSlug)
+                          : link.displayName,
                     ),
+                    subtitle: link.providerEmail.isEmpty
+                        ? null
+                        : Text(link.providerEmail),
+                    trailing: _unlinkingId == link.id
+                        ? const SizedBox.square(
+                            dimension: 44,
+                            child: Center(child: _Spinner()),
+                          )
+                        : HIconButton(
+                            icon: Icons.link_off,
+                            label: l10n.securityLinkedAccountsUnlink,
+                            size: 44,
+                            onPressed: _unlinkingId == null
+                                ? () => _confirmUnlink(context, l10n, link.id)
+                                : null,
+                          ),
                   ),
-                ),
               if (state.availableProviders.isNotEmpty)
-                SettingsTile(
+                HRow(
                   key: const Key('security.links.add'),
-                  icon: Icons.add_link,
-                  title: l10n.profileLinkAccount,
+                  divider: true,
+                  leading: const ProfileIconSquare(Icons.add_link),
+                  title: Text(l10n.profileLinkAccount),
                   trailing: _starting
-                      ? const SizedBox.square(
-                          dimension: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : null,
+                      ? const _Spinner()
+                      : Icon(
+                          Icons.chevron_right_rounded,
+                          color: context.glass.inkMuted,
+                        ),
                   onTap: _starting
                       ? null
                       : () => _pickProvider(l10n, state.availableProviders),
@@ -213,3 +205,13 @@ String _providerName(String slug) => slug
     .where((part) => part.isNotEmpty)
     .map((part) => part[0].toUpperCase() + part.substring(1))
     .join(' ');
+
+class _Spinner extends StatelessWidget {
+  const _Spinner();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.square(
+    dimension: 20,
+    child: CircularProgressIndicator(strokeWidth: 2),
+  );
+}

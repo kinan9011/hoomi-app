@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
@@ -89,37 +92,40 @@ class _AdminSubscriptionsScreenState
           // The add button sits beside the view switch rather than in the
           // header: next to the large title it squeezes it on phones.
           SliverToBoxAdapter(
-            child: Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: HoomiSpacing.sm,
-              runSpacing: HoomiSpacing.sm,
-              children: [
-                SegmentedButton<_SubscriptionsView>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(
-                      value: _SubscriptionsView.tiers,
-                      icon: const Icon(Icons.layers_outlined),
-                      label: Text(l10n.adminTiersTab),
-                    ),
-                    ButtonSegment(
-                      value: _SubscriptionsView.users,
-                      icon: const Icon(Icons.people_outline),
-                      label: Text(l10n.adminUsersTab),
-                    ),
-                  ],
-                  selected: {_view},
-                  onSelectionChanged: (selection) =>
-                      setState(() => _view = selection.first),
-                ),
-                if (_view == _SubscriptionsView.tiers)
-                  FilledButton.icon(
-                    onPressed: () => _openTierForm(null),
-                    icon: const Icon(Icons.add),
-                    label: Text(l10n.adminAddTier),
+            child: LayoutBuilder(
+              builder: (context, c) => Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: HoomiSpacing.sm,
+                runSpacing: HoomiSpacing.sm,
+                children: [
+                  HoomiViewToggle<_SubscriptionsView>(
+                    // Icon-only (with tooltips) when the labels would not fit.
+                    showLabels:
+                        c.maxWidth >= 340 && !HoomiOneUi.isLargeText(context),
+                    selected: _view,
+                    onChanged: (view) => setState(() => _view = view),
+                    options: [
+                      HoomiViewOption(
+                        value: _SubscriptionsView.tiers,
+                        icon: Icons.layers_outlined,
+                        label: l10n.adminTiersTab,
+                      ),
+                      HoomiViewOption(
+                        value: _SubscriptionsView.users,
+                        icon: Icons.people_outline,
+                        label: l10n.adminUsersTab,
+                      ),
+                    ],
                   ),
-              ],
+                  if (_view == _SubscriptionsView.tiers)
+                    HButton(
+                      onPressed: () => _openTierForm(null),
+                      icon: Icons.add,
+                      label: l10n.adminAddTier,
+                    ),
+                ],
+              ),
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.md)),
@@ -240,22 +246,23 @@ class _AdminSubscriptionsScreenState
               ]
             : [
                 SliverToBoxAdapter(
-                  child: CheckboxListTile(
-                    value: allVisibleSelected,
-                    controlAffinity: ListTileControlAffinity.leading,
-                    contentPadding: EdgeInsets.zero,
-                    onChanged: state.isBusy
-                        ? null
-                        : (_) => notifier.toggleSelectVisible(),
-                    title: Text(l10n.adminSelectAllVisible),
-                    subtitle: Text(
-                      l10n.adminUsersCount(visible.length),
-                      style: HoomiOneUi.subList(context),
+                  child: Builder(
+                    builder: (context) => CheckboxListTile(
+                      value: allVisibleSelected,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      contentPadding: EdgeInsets.zero,
+                      onChanged: state.isBusy
+                          ? null
+                          : (_) => notifier.toggleSelectVisible(),
+                      title: Text(l10n.adminSelectAllVisible),
+                      subtitle: Text(
+                        l10n.adminUsersCount(visible.length),
+                        style: hText(context, 14, color: context.glass.inkSoft),
+                      ),
                     ),
                   ),
                 ),
-                const SliverToBoxAdapter(child: Divider(height: 1)),
-                SliverList.separated(
+                AdminCardSliver(
                   itemCount: visible.length,
                   itemBuilder: (_, i) => UserTierListTile(
                     key: ValueKey(visible[i].userId),
@@ -263,7 +270,6 @@ class _AdminSubscriptionsScreenState
                     tiers: tiers,
                     onManage: () => _manage(visible[i]),
                   ),
-                  separatorBuilder: (_, _) => const Divider(height: 1),
                 ),
               ],
       ),
@@ -318,15 +324,15 @@ class _BulkAssignBarState extends ConsumerState<_BulkAssignBar> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
     final tierId = widget.tiers.any((t) => t.id == _tierId) ? _tierId : null;
     final busy = widget.busy;
 
     final selection = Row(
       children: [
-        IconButton(
-          tooltip: l10n.adminClearSelection,
-          icon: const Icon(Icons.close),
+        HIconButton(
+          label: l10n.adminClearSelection,
+          icon: Icons.close_rounded,
           onPressed: busy
               ? null
               : () => ref
@@ -336,7 +342,7 @@ class _BulkAssignBarState extends ConsumerState<_BulkAssignBar> {
         Expanded(
           child: Text(
             l10n.adminUsersSelected(widget.selectedCount),
-            style: Theme.of(context).textTheme.bodyLarge,
+            style: hText(context, 15, weight: FontWeight.w600),
           ),
         ),
       ],
@@ -354,19 +360,15 @@ class _BulkAssignBarState extends ConsumerState<_BulkAssignBar> {
       ],
       onChanged: busy ? null : (value) => setState(() => _tierId = value),
     );
-    final apply = FilledButton(
+    final apply = HButton(
       onPressed: tierId != null && !busy ? _apply : null,
-      child: busy
-          ? const SizedBox.square(
-              dimension: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : Text(l10n.adminApply),
+      loading: busy,
+      label: l10n.adminApply,
     );
 
-    return Material(
-      color: colorScheme.surfaceContainerHigh,
-      shape: Border(top: BorderSide(color: colorScheme.outlineVariant)),
+    return GlassSurface(
+      decoration: g.bar,
+      blur: g.barBlur,
       child: SafeArea(
         top: false,
         child: HoomiOneUiResponsiveContent(

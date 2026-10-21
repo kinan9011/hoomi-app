@@ -2,16 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/onboarding/data/onboarding_config.dart';
 
 void main() {
-  test('resolves the 4 default functional steps in order, once each', () {
+  test('resolves the default steps in order, once each', () {
     final steps = resolveOnboardingSteps();
     final kinds = steps.map((s) => s.kind).toList();
 
     expect(kinds, [
       OnboardingStepKind.intro,
+      // 'language' and 'currency' share the "Language & currency" step.
       OnboardingStepKind.language,
-      OnboardingStepKind.currency,
       OnboardingStepKind.modules,
-      OnboardingStepKind.dashboard,
+      // The 'dashboard' id places the Look step that replaced it.
+      OnboardingStepKind.look,
     ]);
   });
 
@@ -22,6 +23,13 @@ void main() {
       steps.length,
       uniqueKinds.length,
       reason: 'each functional id must yield exactly one step',
+    );
+  });
+
+  test('replay keeps only apps and look', () {
+    expect(
+      [for (final s in replayOnboardingSteps()) s.kind],
+      [OnboardingStepKind.modules, OnboardingStepKind.look],
     );
   });
 }

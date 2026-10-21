@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/unblock_requests_controller.dart';
@@ -46,10 +47,10 @@ class AdminUnblockScreen extends ConsumerWidget {
               runSpacing: HoomiSpacing.sm,
               children: [
                 for (final filter in UnblockRequestFilter.values)
-                  ChoiceChip(
-                    label: Text(filterLabel(filter)),
+                  HChip(
+                    label: filterLabel(filter),
                     selected: state.filter == filter,
-                    onSelected: (_) => notifier.setFilter(filter),
+                    onTap: () => notifier.setFilter(filter),
                   ),
               ],
             ),

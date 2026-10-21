@@ -8,9 +8,10 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import '../../../../core/logging/logs.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/breakpoints.dart';
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_mark.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -68,7 +69,6 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final statusAsync = ref.watch(subscriptionStatusNotifierProvider);
 
     ref.listen(subscriptionStatusNotifierProvider, (prev, next) {
@@ -95,37 +95,13 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           ),
           data: (status) => Column(
             children: [
-              if (_isPurchasing) ...[
-                LinearProgressIndicator(
-                  backgroundColor: colors.accentSoft,
-                  valueColor: AlwaysStoppedAnimation<Color>(colors.accent),
-                ),
-                Semantics(
-                  liveRegion: true,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: HoomiSpacing.sm,
-                      horizontal: HoomiSpacing.md,
-                    ),
-                    child: Text(
-                      l10n.payActivating,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 14, color: colors.inkSoft),
-                    ),
-                  ),
-                ),
-              ],
+              if (_isPurchasing) const _ActivatingBanner(),
+              // GlassScreen caps the width on desktop, so three cards don't
+              // stretch edge to edge on a wide window.
               Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: Center(
-                    // Cap the width so three cards don't stretch edge to
-                    // edge on a desktop window.
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1080),
-                      child: _buildContent(context, status),
-                    ),
-                  ),
+                child: GlassScreen(
+                  bottomBar: false,
+                  children: _buildContent(context, status),
                 ),
               ),
             ],
@@ -135,114 +111,76 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     );
   }
 
-  Widget _buildContent(BuildContext context, SubscriptionStatus status) {
+  List<Widget> _buildContent(BuildContext context, SubscriptionStatus status) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            const ExcludeSemantics(child: HoomiMark(size: 40)),
-            const SizedBox(width: HoomiSpacing.sm + HoomiSpacing.xs),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    return [
+      BigTitle(
+        title: l10n.payChoosePlan,
+        subtitle: l10n.payPaywallSubheading,
+        leading: const ExcludeSemantics(child: HoomiMark(size: 48)),
+      ),
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final cards = _buildCards(context, status);
+          switch (constraints.breakpoint) {
+            case LayoutBreakpoint.compact:
+              return Column(
                 children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.payChoosePlan,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.5,
-                        color: colors.ink,
-                      ),
+                  for (final card in cards)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+                      child: card,
                     ),
-                  ),
-                  Text(
-                    l10n.payPaywallSubheading,
-                    style: TextStyle(fontSize: 14, color: colors.inkSoft),
-                  ),
                 ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: HoomiSpacing.lg),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final cards = _buildCards(context, status);
-            switch (constraints.breakpoint) {
-              case LayoutBreakpoint.compact:
-                return Column(
+              );
+            case LayoutBreakpoint.medium:
+              return Wrap(
+                spacing: HoomiSpacing.md,
+                runSpacing: HoomiSpacing.md,
+                children: [
+                  for (final card in cards)
+                    SizedBox(
+                      width: (constraints.maxWidth - HoomiSpacing.md) / 2,
+                      child: card,
+                    ),
+                ],
+              );
+            case LayoutBreakpoint.expanded:
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final card in cards)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                        child: card,
-                      ),
-                  ],
-                );
-              case LayoutBreakpoint.medium:
-                return Wrap(
-                  spacing: HoomiSpacing.md,
-                  runSpacing: HoomiSpacing.md,
-                  children: [
-                    for (final card in cards)
-                      SizedBox(
-                        width: (constraints.maxWidth - HoomiSpacing.md) / 2,
-                        child: card,
-                      ),
-                  ],
-                );
-              case LayoutBreakpoint.expanded:
-                return IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (var i = 0; i < cards.length; i++) ...[
-                        Expanded(child: cards[i]),
-                        if (i != cards.length - 1)
-                          const SizedBox(width: HoomiSpacing.md),
-                      ],
+                    for (var i = 0; i < cards.length; i++) ...[
+                      Expanded(child: cards[i]),
+                      if (i != cards.length - 1)
+                        const SizedBox(width: HoomiSpacing.md),
                     ],
-                  ),
-                );
-            }
-          },
-        ),
-        const SizedBox(height: HoomiSpacing.lg),
-        if (_purchaseError != null) ...[
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              _purchaseError!,
-              style: TextStyle(color: colors.danger),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-        ],
-        Center(
-          child: TextButton.icon(
-            onPressed: _isRestoring ? null : _restorePurchases,
-            icon: _isRestoring
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.restore),
-            label: Text(
-              _isRestoring ? l10n.payRestoreLoading : l10n.payRestoreAction,
-            ),
+                  ],
+                ),
+              );
+          }
+        },
+      ),
+      if (_purchaseError != null)
+        Semantics(
+          liveRegion: true,
+          child: HBanner(
+            tone: HTone.danger,
+            icon: Icons.error_outline,
+            title: _purchaseError!,
           ),
         ),
-      ],
-    );
+      const SizedBox(height: HoomiSpacing.md),
+      Center(
+        child: HButton.ghost(
+          icon: Icons.restore,
+          label: _isRestoring ? l10n.payRestoreLoading : l10n.payRestoreAction,
+          loading: _isRestoring,
+          onPressed: _restorePurchases,
+        ),
+      ),
+    ];
   }
 
   List<Widget> _buildCards(BuildContext context, SubscriptionStatus status) {
@@ -364,5 +302,41 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         setState(() => _isRestoring = false);
       }
     }
+  }
+}
+
+/// Shown above the scrolling plans while the store sheet is open, so it stays
+/// visible however far the plans are scrolled.
+class _ActivatingBanner extends StatelessWidget {
+  const _ActivatingBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+      child: Column(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(
+              backgroundColor: g.accentSoft,
+              valueColor: AlwaysStoppedAnimation<Color>(g.accent),
+            ),
+          ),
+          Semantics(
+            liveRegion: true,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+              child: Text(
+                AppLocalizations.of(context)!.payActivating,
+                textAlign: TextAlign.center,
+                style: hText(context, 14, color: g.inkSoft),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_status_notifier.dart';
 import '../../models/subscription_models.dart';
@@ -17,7 +19,7 @@ class TierBadge extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
 
     return ref
@@ -26,38 +28,25 @@ class TierBadge extends ConsumerWidget {
           loading: () => const SizedBox.shrink(),
           error: (error, stackTrace) => const SizedBox.shrink(),
           data: (status) {
-            return switch (status.tier) {
-              SubscriptionTier.free => Chip(
-                label: Text(l10n.payTierFree),
-                backgroundColor: Colors.transparent,
-                side: BorderSide(color: theme.colorScheme.outline),
-                visualDensity: VisualDensity.compact,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                labelStyle: theme.textTheme.labelLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              SubscriptionTier.premium => Chip(
-                label: Text(l10n.payTierPremium),
-                backgroundColor: theme.colorScheme.primaryContainer,
-                visualDensity: VisualDensity.compact,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                labelStyle: theme.textTheme.labelLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: theme.colorScheme.onPrimaryContainer,
-                ),
-              ),
-              SubscriptionTier.selfHost => Chip(
-                label: Text(l10n.payTierSelfHost),
-                backgroundColor: theme.colorScheme.secondaryContainer,
-                visualDensity: VisualDensity.compact,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                labelStyle: theme.textTheme.labelLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: theme.colorScheme.onSecondaryContainer,
-                ),
-              ),
+            // Free is outlined; Premium takes the accent wash; Self-Host the
+            // "ok" tone.
+            final (Color? bg, Color fg) = switch (status.tier) {
+              SubscriptionTier.free => (null, g.inkSoft),
+              SubscriptionTier.premium => (g.accentSoft, g.accentText),
+              SubscriptionTier.selfHost => (g.ok.bg, g.ok.fg),
             };
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: bg,
+                borderRadius: BorderRadius.circular(999),
+                border: bg == null ? Border.all(color: g.hair) : null,
+              ),
+              child: Text(
+                tierLabel(l10n, status.tier),
+                style: hText(context, 13, weight: FontWeight.w700, color: fg),
+              ),
+            );
           },
         );
   }

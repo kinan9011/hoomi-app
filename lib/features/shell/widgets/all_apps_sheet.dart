@@ -18,8 +18,9 @@ import '../data/shell_layout_controller.dart';
 /// Opens the All apps sheet (`AllAppsSheet`, `hoomi-home.jsx:188-229`): a
 /// grid of the apps the user can open (tap opens; in pin mode tap adds or
 /// removes a bottom-bar shortcut), the apps that are off with "Turn on", and
-/// "Manage apps".
-Future<void> showAllApps(BuildContext context) {
+/// "Manage apps". [pinMode] opens it already choosing bar shortcuts (Look &
+/// feel "Add a shortcut").
+Future<void> showAllApps(BuildContext context, {bool pinMode = false}) {
   // The sheet's own context is gone once it closes; navigate from the root
   // navigator's (it sits below the router, so `go`/`push` still work).
   final navContext = Navigator.of(context, rootNavigator: true).context;
@@ -27,23 +28,27 @@ Future<void> showAllApps(BuildContext context) {
     context,
     title: AppLocalizations.of(context)!.shellAllApps,
     tall: true,
-    builder: (_) => _AllAppsBody(navigatorContext: navContext),
+    builder: (_) =>
+        _AllAppsBody(navigatorContext: navContext, pinMode: pinMode),
   );
 }
 
 /// Content of [showAllApps].
 class _AllAppsBody extends ConsumerStatefulWidget {
-  const _AllAppsBody({required this.navigatorContext});
+  const _AllAppsBody({required this.navigatorContext, this.pinMode = false});
 
   /// Context that outlives the sheet, used to open a module after closing.
   final BuildContext navigatorContext;
+
+  /// Start in pin mode.
+  final bool pinMode;
 
   @override
   ConsumerState<_AllAppsBody> createState() => _AllAppsBodyState();
 }
 
 class _AllAppsBodyState extends ConsumerState<_AllAppsBody> {
-  bool _pinMode = false;
+  late bool _pinMode = widget.pinMode;
 
   void _tap(HoomiModule m) {
     final l10n = AppLocalizations.of(context)!;

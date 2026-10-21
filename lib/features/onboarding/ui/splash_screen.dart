@@ -3,14 +3,19 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/glass/glass.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
+import 'onboarding_logo_tile.dart';
 
-/// Full-screen splash shown at the `/loading` route.
+/// Full-screen splash shown at the `/loading` route: the logo on a glass
+/// tile over the app's glass background, the localized wordmark and
+/// tagline, and a small spinner near the bottom.
 ///
-/// Runs [Future.wait] over a 1 500 ms timer and [authControllerProvider]
-/// session check in [initState]. All navigation is handled by the GoRouter
-/// redirect — this widget never calls [Navigator] or `context.go()`.
+/// Starts the [authControllerProvider] session check in [initState]. All
+/// navigation is handled by the GoRouter redirect — this widget never calls
+/// [Navigator] or `context.go()`. Back is blocked.
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
@@ -23,86 +28,67 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   void initState() {
     super.initState();
     // The router redirect fires when authControllerProvider state changes, so
-    // nothing awaits this. (A 1.5s "minimum display" delay used to sit next
-    // to it but nothing waited on it either.) Do NOT call context.go().
+    // nothing awaits this. Do NOT call context.go().
     unawaited(ref.read(authControllerProvider.notifier).checkSession());
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>();
-
-    // Accent color: use `colors.primary` (terracotta) as the splash background.
-    // When the Phase 33 HoomiColors DS-v2 tokens are merged, these can be
-    // updated to `colors.accent` / `colors.accentInk` respectively.
-    final accentBg = colors?.primary ?? theme.colorScheme.primary;
-    final accentInk = colors?.onPrimary ?? Colors.white;
-
+    final l = AppLocalizations.of(context)!;
+    final g = context.glass;
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: accentBg,
-        body: Stack(
-          children: [
-            Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // HoomiMark tile — 88×88dp, semi-transparent white bg.
-                  Container(
-                    width: 88,
-                    height: 88,
-                    decoration: BoxDecoration(
-                      color: const Color(0x26FFFFFF), // rgba(255,255,255,0.15)
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    child: Icon(
-                      Icons.home_outlined,
-                      size: 48,
-                      color: accentInk,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  // Wordmark — fixed exception TextStyle (spec: 44sp/w600/lh1.0/ls-1.6)
-                  Text(
-                    'hoomi',
-                    style: TextStyle(
-                      fontSize: 44,
-                      fontWeight: FontWeight.w600,
-                      height: 1.0,
-                      letterSpacing: -1.6,
-                      color: accentInk,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  // Tagline — bodyMedium at 85% opacity.
-                  Text(
-                    'your home, organised.',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: accentInk.withValues(alpha: 0.85),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // Spinner — bottom-anchored, centered horizontally.
-            Positioned(
-              bottom: 64,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: accentInk,
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const OnboardingLogoTile(size: 112),
+                      const SizedBox(height: 24),
+                      Text(
+                        l.splashWordmark,
+                        textAlign: TextAlign.center,
+                        style: hText(
+                          context,
+                          44,
+                          weight: FontWeight.w800,
+                          height: 1.0,
+                          letterSpacing: -1.6,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l.splashTagline,
+                        textAlign: TextAlign.center,
+                        style: hText(context, 16, color: g.inkSoft),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ),
-          ],
+              PositionedDirectional(
+                bottom: 64,
+                start: 0,
+                end: 0,
+                child: Center(
+                  child: SizedBox.square(
+                    dimension: 22,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.5,
+                      strokeCap: StrokeCap.round,
+                      color: g.accent,
+                      semanticsLabel: l.commonLoading,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

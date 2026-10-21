@@ -148,6 +148,9 @@
   "adminModulesLoadError": "Failed to load modules.",
   "adminModulesTitle": "Modules",
   "adminPanelTitle": "Admin Panel",
+  "adminShellGroupPeople": "People and billing",
+  "adminShellGroupContent": "Content",
+  "adminShellGroupInstance": "Instance",
   "adminPrivacyUrl": "Privacy URL",
   "adminSave": "Save",
   "adminSaveChanges": "Save changes",
@@ -297,6 +300,51 @@
   "appearanceTextSizeStandard": "Standard",
   "appearanceTextSizeLarge": "Large",
   "appearanceTextSizeLargest": "Largest",
+  "appearanceSubtitle": "Changes show up right away.",
+  "appearanceStartFromStyle": "Start from a style",
+  "appearancePresetFrost": "Frost",
+  "appearancePresetAurora": "Aurora",
+  "appearancePresetDaylight": "Daylight",
+  "appearanceColours": "Colours",
+  "appearanceMainColour": "Main colour",
+  "appearanceFineTuneColour": "Fine-tune colour",
+  "appearanceCustomColour": "Custom colour…",
+  "appearanceBackground": "Background",
+  "appearanceBgBlobs": "Blobs",
+  "appearanceBgGradient": "Gradient",
+  "appearanceBgPlain": "Plain",
+  "appearanceGlassCards": "Glass & cards",
+  "appearanceBlur": "Blur",
+  "appearanceBlurOff": "Off",
+  "appearanceCardCover": "Card cover",
+  "appearanceGlassColour": "Glass colour",
+  "appearanceTintNeutral": "Neutral",
+  "appearanceTintTinted": "Tinted",
+  "appearanceCornerRoundness": "Corner roundness",
+  "appearanceCornerSharp": "Sharp",
+  "appearanceCornerSoft": "Soft",
+  "appearanceCornerRound": "Round",
+  "appearanceTextSample": "This is how text will look across Hoomi.",
+  "appearanceSpacing": "Spacing",
+  "appearanceHomeScreen": "Home screen",
+  "appearanceHomeHint": "Mix app icons and widgets any way you like. Start from a layout, then edit.",
+  "appearanceHomeSetIcons": "Home set to icons",
+  "appearanceHomeSetWidgets": "Home set to widgets",
+  "appearanceHomeSetMix": "Home set to mix",
+  "appearanceGoToHomeEdit": "Go to Home and tap Edit",
+  "appearanceBottomBar": "Bottom bar",
+  "appearanceShortcuts": "Shortcuts (up to 3)",
+  "appearanceShortcutsNote": "Home, Scan and More are always in the bar.",
+  "appearanceShortcutMoveEarlier": "Move {name} earlier",
+  "@appearanceShortcutMoveEarlier": {"placeholders": {"name": {"type": "String"}}},
+  "appearanceShortcutRemove": "Remove {name}",
+  "@appearanceShortcutRemove": {"placeholders": {"name": {"type": "String"}}},
+  "appearanceAddShortcut": "Add a shortcut",
+  "appearanceMenuSidebar": "Menu & sidebar",
+  "appearanceResetTitle": "Reset to default?",
+  "appearanceResetBody": "This brings back the Frost style and the default Home, bottom bar and menu.",
+  "appearanceResetConfirm": "Reset",
+  "appearanceResetDone": "Back to default look",
   "apply": "Apply",
   "@apply": {
     "description": "Generic apply button label"
@@ -4326,6 +4374,15 @@
   "loginEmailRequired": "Email is required",
   "loginHeading": "Welcome back",
   "loginPasswordRequired": "Password is required",
+  "loginServerRow": "Server: {host}",
+  "@loginServerRow": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "loginServerChange": "Change",
   "maintenanceAddAction": "Add Maintenance",
   "maintenanceCompletedToggleLabel": "Mark as Completed",
   "maintenanceCostLabel": "Cost",
@@ -4726,6 +4783,45 @@
   "modulePlaceholderBody": "This module route is ready now. Its full workflow will arrive in a later phase.",
   "modulePlaceholderTitle": "Module Coming Next",
   "more": "More",
+  "moreProfileRole": "{collection} · {role}",
+  "@moreProfileRole": {
+    "description": "More hub profile card: active collection and the user's role in it.",
+    "placeholders": {
+      "collection": {"type": "String"},
+      "role": {"type": "String"}
+    }
+  },
+  "moreHousehold": "Household",
+  "moreInviteSomeone": "Invite someone",
+  "moreInviteSomeoneSub": "Send a link or code",
+  "moreSwitchHousehold": "Switch household",
+  "moreCollectionSettings": "Collection settings",
+  "moreMakeItYours": "Make it yours",
+  "moreLookAndFeelSub": "Colours, glass, text size",
+  "moreYourAppsSub": "Turn apps on or off",
+  "moreAllAppsSub": "Open any of your apps",
+  "moreAccessData": "Access & data",
+  "moreNotificationsNew": "{count} new",
+  "@moreNotificationsNew": {
+    "description": "More hub Notifications row subtitle: unread count.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "moreNotificationsNone": "Nothing new",
+  "moreSecurity": "Security & sign-in",
+  "moreSecuritySub": "Two-step sign-in, passkeys, sessions",
+  "moreSyncBackup": "Sync & backup",
+  "moreHelp": "Help",
+  "moreHelpTips": "Help & tips",
+  "moreHelpTipsSub": "Guides and support links",
+  "moreHelpDocs": "Documentation",
+  "moreHelpReportBug": "Report a bug",
+  "moreHelpRequestFeature": "Request a feature",
+  "moreShowWelcome": "Show welcome again",
+  "moreShowWelcomeSub": "Replay the first steps",
+  "moreAdvanced": "Advanced",
+  "moreAdvancedSub": "Server address and developer options",
   "name": "Name",
   "nameLabel": "Name",
   "navTags": "Tags",
@@ -4862,6 +4958,43 @@
   "onboardingWelcomeBody": "Your home, organized your way.",
   "onboardingWelcomeCta": "Get started",
   "onboardingWelcomeTitle": "Welcome to Hoomi",
+  "onboardingWelcomeLead": "Keep track of everything at home: your things, food, bills and more. All in one place, shared with your family.",
+  "onboardingLangCurrencyTitle": "Language & currency",
+  "onboardingLangCurrencySubtitle": "Choose how Hoomi talks to you and shows prices.",
+  "onboardingLanguage": "Language",
+  "onboardingCurrency": "Currency",
+  "onboardingAppsTitle": "What do you want to keep track of?",
+  "onboardingAppsSubtitle": "Pick as many as you like. {items} and {rooms} are always included.",
+  "@onboardingAppsSubtitle": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "rooms": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingLookTitle": "Pick a look",
+  "onboardingLookSubtitle": "You can change colours, glass and text size later in Look & feel.",
+  "onboardingContinue": "Continue",
+  "onboardingContinueToSignIn": "Continue to sign in",
+  "onboardingDone": "Done",
+  "onboardingFinishError": "Couldn't finish setup. Please try again.",
+  "onboardingSkip": "Skip",
+  "onboardingStepOf": "Step {current} of {total}",
+  "@onboardingStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "splashWordmark": "hoomi",
+  "splashTagline": "your home, organised.",
   "openModuleDrawer": "Open Module Drawer",
   "openSourceLicensesLabel": "Open Source Licenses",
   "orContinueWith": "Or continue with",
@@ -9219,6 +9352,8 @@
   "search": "Search",
   "securityActiveSessions": "Active Sessions",
   "securityAuthenticatorApp": "Authenticator App",
+  "securityStatusOn": "On",
+  "securityStatusOff": "Off",
   "securityDangerZone": "Danger Zone",
   "securityDaysAgo": "{days}d ago",
   "@securityDaysAgo": {
@@ -9387,6 +9522,24 @@
   "settingsModulesSaveSuccess": "Saved",
   "settingsModulesSubtitle": "Turn modules on or off. Core modules are always on.",
   "settingsModulesTitle": "Modules",
+  "modulesYourAppsTitle": "Your apps",
+  "modulesYourAppsSubtitle": "Turn on only what you need. You can change this any time.",
+  "modulesTurnedOn": "{name} turned on",
+  "@modulesTurnedOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modulesTurnedOff": "{name} turned off",
+  "@modulesTurnedOff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "settingsPlaceholderBody": "App settings and account preferences will appear here after the settings phase.",
   "settingsPlaceholderTitle": "Settings Coming Next",
   "settingsSectionAccessControl": "Access Control",
@@ -15612,6 +15765,10 @@
       }
     }
   },
+  "noHomeTitle": "Name your home",
+  "noHomeSubtitle": "Family members you invite will see this name.",
+  "noHomeInvitePrompt": "Got an invite from someone? You can join their home instead.",
+  "noHomeJoin": "Join",
   "dashboardHomeLoadErrorTitle": "Couldn't load your home",
   "dashboardHomeLoadErrorBody": "Check your connection and try again.",
   "dashboardSignOut": "Sign out",

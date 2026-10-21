@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/hoomi_mark.dart';
 
-/// Scaffold for every pre-auth screen: brand mark, heading, subtitle, form.
+/// Scaffold for every pre-auth screen: brand mark, heading, subtitle, form,
+/// over the app's glass background (the scaffold is transparent).
 ///
 /// Phones get a full-width scrolling column; from 720dp the form sits in a
-/// centered card. The content never exceeds [_maxContentWidth], and always
+/// centered [GlassCard]. The content never exceeds [_maxContentWidth], and always
 /// scrolls, so the keyboard or a large text scale cannot overflow it.
 class AuthFormShell extends StatelessWidget {
   const AuthFormShell({
@@ -31,7 +32,7 @@ class AuthFormShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     final content = Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -42,31 +43,26 @@ class AuthFormShell extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: HoomiMark(size: 48),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 24),
         Semantics(
           header: true,
           child: Text(
             title,
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.8,
-              height: 1.2,
-              color: colors.ink,
+            style: hText(
+              context,
+              30,
+              weight: FontWeight.w800,
+              letterSpacing: -0.6,
+              height: 1.15,
             ),
           ),
         ),
         const SizedBox(height: HoomiSpacing.sm),
         Text(
           subtitle,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w400,
-            color: colors.inkSoft,
-            height: 1.5,
-          ),
+          style: hText(context, 15.5, color: g.inkSoft, height: 1.4),
         ),
-        const SizedBox(height: HoomiSpacing.xl),
+        const SizedBox(height: 28),
         child,
       ],
     );
@@ -92,7 +88,7 @@ class AuthFormShell extends StatelessWidget {
                       constraints: const BoxConstraints(
                         maxWidth: _maxContentWidth + 2 * 40,
                       ),
-                      child: HoomiCard(
+                      child: GlassCard(
                         padding: const EdgeInsets.all(40),
                         child: content,
                       ),
@@ -103,17 +99,19 @@ class AuthFormShell extends StatelessWidget {
                       ),
                       child: content,
                     );
-              return SingleChildScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: const EdgeInsets.all(HoomiSpacing.lg),
-                child: ConstrainedBox(
-                  // Fill the viewport so short forms stay vertically centered.
-                  constraints: BoxConstraints(
-                    minHeight: (constraints.maxHeight - 2 * HoomiSpacing.lg)
-                        .clamp(0, double.infinity),
+              return BackdropGroup(
+                child: SingleChildScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: const EdgeInsets.all(HoomiSpacing.lg),
+                  child: ConstrainedBox(
+                    // Fill the viewport so short forms stay vertically centered.
+                    constraints: BoxConstraints(
+                      minHeight: (constraints.maxHeight - 2 * HoomiSpacing.lg)
+                          .clamp(0, double.infinity),
+                    ),
+                    child: Center(child: body),
                   ),
-                  child: Center(child: body),
                 ),
               );
             },

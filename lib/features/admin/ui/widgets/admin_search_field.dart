@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../../core/env.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/widgets/glass/glass.dart';
 
 /// Debounced search box for admin lists. Clearing fires immediately.
 class AdminSearchField extends StatefulWidget {
@@ -36,42 +36,28 @@ class _AdminSearchFieldState extends State<AdminSearchField> {
   }
 
   void _onChanged(String value) {
-    setState(() {});
     _debounce?.cancel();
+    // Clearing (the field's own clear button) applies immediately.
+    if (value.isEmpty) {
+      widget.onChanged('');
+      return;
+    }
     _debounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () {
       if (mounted) widget.onChanged(value.trim());
     });
   }
 
-  void _clear() {
-    _debounce?.cancel();
-    _controller.clear();
-    setState(() {});
-    widget.onChanged('');
-  }
-
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return SearchBar(
+    return HField(
       controller: _controller,
-      hintText: widget.hintText,
-      leading: const Icon(Icons.search),
-      elevation: const WidgetStatePropertyAll(0),
-      textInputAction: TextInputAction.search,
+      hint: widget.hintText,
+      icon: Icons.search_rounded,
       onChanged: _onChanged,
       onSubmitted: (value) {
         _debounce?.cancel();
         widget.onChanged(value.trim());
       },
-      trailing: [
-        if (_controller.text.isNotEmpty)
-          IconButton(
-            tooltip: l10n.clearSearch,
-            icon: const Icon(Icons.close),
-            onPressed: _clear,
-          ),
-      ],
     );
   }
 }

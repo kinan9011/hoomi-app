@@ -4,7 +4,10 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
+import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/meta_chip.dart';
@@ -154,9 +157,8 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
       color: colorScheme.onSurfaceVariant,
     );
 
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
+    return HoomiCard(
+      padding: EdgeInsets.zero,
       child: ExpansionTile(
         // Expand affordance on the start side; trailing holds delete.
         controlAffinity: ListTileControlAffinity.leading,
@@ -204,7 +206,7 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
               )
             : IconButton(
                 icon: const Icon(Icons.delete_outline),
-                color: colorScheme.error,
+                color: context.glass.danger.fg,
                 tooltip: l10n.adminDeleteCollection,
                 onPressed: _confirmDelete,
               ),
@@ -286,71 +288,86 @@ class _MemberTile extends StatelessWidget {
     final name = member.userName.trim().isEmpty
         ? member.userEmail
         : member.userName;
-    return ListTile(
-      leading: ExcludeSemantics(
-        child: CircleAvatar(
-          child: Text(name.isNotEmpty ? name[0].toUpperCase() : '?'),
-        ),
-      ),
-      title: Text(
-        name,
-        style: theme.textTheme.bodyMedium,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-      subtitle: Text(
-        l10n.adminMemberEmailRole(member.userEmail, member.roleName),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      ),
-      trailing: busy
-          ? const SizedBox.square(
-              dimension: 48,
-              child: Center(
-                child: SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-              ),
-            )
-          : PopupMenuButton<_MemberAction>(
-              tooltip: l10n.moreOptions,
-              icon: const Icon(Icons.more_vert),
-              onSelected: (action) => switch (action) {
-                _MemberAction.changeRole => onChangeRole(),
-                _MemberAction.remove => onRemove(),
-              },
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: _MemberAction.changeRole,
-                  child: Row(
-                    children: [
-                      const Icon(Icons.badge_outlined),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Flexible(child: Text(l10n.adminMemberChangeRole)),
-                    ],
-                  ),
-                ),
-                PopupMenuItem(
-                  value: _MemberAction.remove,
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.person_remove_outlined,
-                        color: theme.colorScheme.error,
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Flexible(
-                        child: Text(
-                          l10n.adminRemoveMemberAction,
-                          style: TextStyle(color: theme.colorScheme.error),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
+      child: HRow(
+        divider: true,
+        leading: ExcludeSemantics(
+          child: Container(
+            width: 36,
+            height: 36,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: g.accentSoft,
             ),
+            child: Text(
+              name.isNotEmpty ? name[0].toUpperCase() : '?',
+              style: hText(
+                context,
+                15,
+                weight: FontWeight.w800,
+                color: g.accentText,
+              ),
+            ),
+          ),
+        ),
+        title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        subtitle: Text(
+          l10n.adminMemberEmailRole(member.userEmail, member.roleName),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        trailing: busy
+            ? const SizedBox.square(
+                dimension: 48,
+                child: Center(
+                  child: SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                ),
+              )
+            : PopupMenuButton<_MemberAction>(
+                tooltip: l10n.moreOptions,
+                icon: const Icon(Icons.more_vert),
+                onSelected: (action) => switch (action) {
+                  _MemberAction.changeRole => onChangeRole(),
+                  _MemberAction.remove => onRemove(),
+                },
+                itemBuilder: (_) => [
+                  PopupMenuItem(
+                    value: _MemberAction.changeRole,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.badge_outlined),
+                        const SizedBox(width: HoomiSpacing.sm),
+                        Flexible(child: Text(l10n.adminMemberChangeRole)),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem(
+                    value: _MemberAction.remove,
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.person_remove_outlined,
+                          color: theme.colorScheme.error,
+                        ),
+                        const SizedBox(width: HoomiSpacing.sm),
+                        Flexible(
+                          child: Text(
+                            l10n.adminRemoveMemberAction,
+                            style: TextStyle(color: theme.colorScheme.error),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+      ),
     );
   }
 }
@@ -433,15 +450,15 @@ class _RoleDialogState extends ConsumerState<_RoleDialog> {
         },
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.cancel,
           onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(
+        HButton(
+          label: l10n.adminSaveChanges,
           onPressed: _selected == widget.currentRoleId
               ? null
               : () => Navigator.pop(context, _selected),
-          child: Text(l10n.adminSaveChanges),
         ),
       ],
     );

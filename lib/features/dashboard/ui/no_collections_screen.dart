@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import 'widgets/no_home_sheets.dart';
@@ -10,11 +10,14 @@ import 'widgets/no_home_sheets.dart';
 /// Empty state shown when the signed-in user's home (collection) can't be
 /// shown: either they belong to none, or loading it failed.
 ///
-/// Offers to create a home (`POST /groups`) or join one with an invite code
-/// or link (`POST /groups/invitations/{token}`), each in a bottom sheet. On
-/// success the new home becomes the active group (as in the group switcher)
-/// and [onRetry] reloads the collection, so the dashboard replaces this
-/// screen. Retry (primary when [loadFailed]) and Sign out stay available.
+/// No home: "Name your home" (`hoomi-screens2.jsx:401-405`, the design's
+/// last onboarding step, which needs a session) with the name field and
+/// Create (`POST /groups`), then a glass card offering to join with an
+/// invite code or link (`POST /groups/invitations/{token}`) in a sheet.
+/// Load failed: the error with a primary Retry, Create in a sheet and the
+/// same join card. On success the new home becomes the active group (as in
+/// the group switcher) and [onRetry] reloads the collection, so the
+/// dashboard replaces this screen. Retry and Sign out stay available.
 ///
 /// Create/join are sent without `X-Tenant`: the active group is usually the
 /// one that just failed to load.
@@ -34,57 +37,30 @@ class NoCollectionsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-    const tall = Size.fromHeight(48);
 
-    final retryButton = loadFailed
-        ? FilledButton.icon(
+    final retry = loadFailed
+        ? HButton(
+            full: true,
+            icon: Icons.refresh_rounded,
+            label: l10n.retry,
             onPressed: onRetry,
-            icon: const Icon(Icons.refresh),
-            label: Text(l10n.retry, textAlign: TextAlign.center),
-            style: FilledButton.styleFrom(minimumSize: tall),
           )
-        : TextButton.icon(
+        : HButton.ghost(
+            full: true,
+            icon: Icons.refresh_rounded,
+            label: l10n.retry,
             onPressed: onRetry,
-            icon: const Icon(Icons.refresh),
-            label: Text(l10n.retry, textAlign: TextAlign.center),
-            style: TextButton.styleFrom(minimumSize: tall),
           );
-    final createButton = loadFailed
-        ? OutlinedButton.icon(
-            onPressed: () => showCreateHomeSheet(context, onDone: onRetry),
-            icon: const Icon(Icons.add_home_outlined),
-            label: Text(
-              l10n.dashboardNoHomeCreateAction,
-              textAlign: TextAlign.center,
-            ),
-            style: OutlinedButton.styleFrom(minimumSize: tall),
-          )
-        : FilledButton.icon(
-            onPressed: () => showCreateHomeSheet(context, onDone: onRetry),
-            icon: const Icon(Icons.add_home_outlined),
-            label: Text(
-              l10n.dashboardNoHomeCreateAction,
-              textAlign: TextAlign.center,
-            ),
-            style: FilledButton.styleFrom(minimumSize: tall),
-          );
-    final joinButton = OutlinedButton.icon(
-      onPressed: () => showJoinHomeSheet(context, onDone: onRetry),
-      icon: const Icon(Icons.group_add_outlined),
-      label: Text(l10n.dashboardNoHomeJoinAction, textAlign: TextAlign.center),
-      style: OutlinedButton.styleFrom(minimumSize: tall),
-    );
 
     return Center(
       // Scrolls on short landscape screens / large text instead of
       // overflowing.
       child: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: HoomiSpacing.lg,
-          vertical: HoomiSpacing.xl,
+          horizontal: 20,
+          vertical: 24,
         ),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -92,61 +68,117 @@ class NoCollectionsScreen extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Icon(
-                loadFailed
-                    ? Icons.cloud_off_outlined
-                    : Icons.home_work_outlined,
-                size: 48,
-                color: colors.primary,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
               Semantics(
                 header: true,
                 child: Text(
                   loadFailed
                       ? l10n.dashboardHomeLoadErrorTitle
-                      : l10n.dashboardNoHomeTitle,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    color: colors.onSurface,
+                      : l10n.noHomeTitle,
+                  style: hText(
+                    context,
+                    28,
+                    weight: FontWeight.w800,
+                    height: 1.15,
+                    letterSpacing: -0.6,
                   ),
-                  textAlign: TextAlign.center,
                 ),
               ),
-              const SizedBox(height: HoomiSpacing.sm),
+              const SizedBox(height: 6),
               Text(
                 loadFailed
                     ? l10n.dashboardHomeLoadErrorBody
-                    : l10n.dashboardNoHomeBody,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colors.onSurfaceVariant,
-                ),
-                textAlign: TextAlign.center,
+                    : l10n.noHomeSubtitle,
+                style: hText(context, 15.5, color: g.inkSoft, height: 1.4),
               ),
-              const SizedBox(height: HoomiSpacing.lg),
+              const SizedBox(height: 18),
               // Load failed: retrying is the likely fix, so it leads. No
-              // home: creating or joining one is.
+              // home: naming a new one is.
               if (loadFailed) ...[
-                retryButton,
-                const SizedBox(height: HoomiSpacing.sm),
-              ],
-              createButton,
-              const SizedBox(height: HoomiSpacing.sm),
-              joinButton,
-              if (!loadFailed) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                retryButton,
-              ],
-              const SizedBox(height: HoomiSpacing.sm),
-              TextButton(
+                retry,
+                const SizedBox(height: 10),
+                HButton.tonal(
+                  full: true,
+                  icon: Icons.add_home_rounded,
+                  label: l10n.dashboardNoHomeCreateAction,
+                  onPressed: () =>
+                      showCreateHomeSheet(context, onDone: onRetry),
+                ),
+              ] else
+                CreateHomeSheet(inline: true, onDone: onRetry),
+              const SizedBox(height: 18),
+              _JoinCard(
+                onJoin: () => showJoinHomeSheet(context, onDone: onRetry),
+              ),
+              const SizedBox(height: 18),
+              if (!loadFailed) ...[retry, const SizedBox(height: 4)],
+              HButton.ghost(
+                full: true,
+                icon: Icons.logout_rounded,
+                label: l10n.dashboardSignOut,
                 onPressed: () =>
                     ref.read(authControllerProvider.notifier).logout(),
-                style: TextButton.styleFrom(minimumSize: tall),
-                child: Text(l10n.dashboardSignOut, textAlign: TextAlign.center),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "Got an invite from someone?" glass card with a tonal Join
+/// (`hoomi-screens2.jsx:405`). The button moves under the text at large
+/// text sizes so the copy keeps a readable width.
+class _JoinCard extends StatelessWidget {
+  const _JoinCard({required this.onJoin});
+
+  final VoidCallback onJoin;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final l10n = AppLocalizations.of(context)!;
+    final big = MediaQuery.textScalerOf(context).scale(1) * g.textScale > 1.3;
+    final join = HButton.tonal(
+      icon: Icons.group_add_rounded,
+      label: l10n.noHomeJoin,
+      tooltip: l10n.dashboardNoHomeJoinAction,
+      onPressed: onJoin,
+    );
+    final text = Text(
+      l10n.noHomeInvitePrompt,
+      style: hText(context, 14.5, color: g.inkSoft, height: 1.4),
+    );
+    final icon = ExcludeSemantics(
+      child: Icon(Icons.group_add_rounded, size: 26, color: g.accentText),
+    );
+    return GlassCard(
+      padding: const EdgeInsets.all(14),
+      child: big
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    icon,
+                    const SizedBox(width: 12),
+                    Expanded(child: text),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Align(alignment: AlignmentDirectional.centerEnd, child: join),
+              ],
+            )
+          : Row(
+              children: [
+                icon,
+                const SizedBox(width: 12),
+                Expanded(child: text),
+                const SizedBox(width: 12),
+                join,
+              ],
+            ),
     );
   }
 }

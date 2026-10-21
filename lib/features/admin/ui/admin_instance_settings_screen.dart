@@ -313,11 +313,13 @@ class _AdminInstanceSettingsScreenState
                   onChanged: (v) => setState(() => _registrationEnabled = v),
                 ),
                 _switch(
+                  divider: true,
                   title: l10n.adminInviteOnly,
                   value: _inviteOnly,
                   onChanged: (v) => setState(() => _inviteOnly = v),
                 ),
                 _switch(
+                  divider: true,
                   title: l10n.adminRequireTwoFactor,
                   value: _requireTwoFactor,
                   onChanged: (v) => setState(() => _requireTwoFactor = v),
@@ -394,6 +396,7 @@ class _AdminInstanceSettingsScreenState
                   onChanged: (v) => setState(() => _subscriptionsEnabled = v),
                 ),
                 _switch(
+                  divider: true,
                   title: l10n.adminSelfSelectFreeTier,
                   value: _selfSelectFreeTierEnabled,
                   onChanged: (v) =>
@@ -421,6 +424,7 @@ class _AdminInstanceSettingsScreenState
                       setState(() => _ownerRoleManagementEnabled = v),
                 ),
                 _switch(
+                  divider: true,
                   title: l10n.adminLandingPageEnabled,
                   value: _landingPageEnabled,
                   onChanged: (v) => setState(() => _landingPageEnabled = v),
@@ -524,11 +528,12 @@ class _AdminInstanceSettingsScreenState
     required String title,
     required bool value,
     required ValueChanged<bool> onChanged,
+    bool divider = false,
   }) {
-    return SwitchListTile(
-      title: Text(title),
+    return AdminToggleRow(
+      title: title,
       value: value,
-      contentPadding: EdgeInsets.zero,
+      divider: divider,
       onChanged: _isSaving ? null : onChanged,
     );
   }

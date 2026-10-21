@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -19,6 +21,7 @@ class UnblockRequestCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colorScheme = theme.colorScheme;
@@ -64,7 +67,24 @@ class UnblockRequestCard extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ExcludeSemantics(
-                child: CircleAvatar(radius: 18, child: Text(_initials(name))),
+                child: Container(
+                  width: 36,
+                  height: 36,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: g.accentSoft,
+                  ),
+                  child: Text(
+                    _initials(name),
+                    style: hText(
+                      context,
+                      15,
+                      weight: FontWeight.w800,
+                      color: g.accentText,
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(width: HoomiSpacing.sm),
               Expanded(
@@ -131,20 +151,17 @@ class UnblockRequestCard extends ConsumerWidget {
                 spacing: HoomiSpacing.sm,
                 overflowSpacing: HoomiSpacing.sm,
                 children: [
-                  TextButton.icon(
+                  HButton.danger(
+                    icon: Icons.cancel_outlined,
+                    label: l10n.adminDeny,
                     onPressed: anyActing ? null : () => _onDeny(context, ref),
-                    icon: const Icon(Icons.cancel_outlined),
-                    label: Text(l10n.adminDeny),
-                    style: TextButton.styleFrom(
-                      foregroundColor: colorScheme.error,
-                    ),
                   ),
-                  FilledButton.icon(
+                  HButton(
+                    icon: Icons.check_circle_outlined,
+                    label: l10n.adminApprove,
                     onPressed: anyActing
                         ? null
                         : () => _onApprove(context, ref),
-                    icon: const Icon(Icons.check_circle_outlined),
-                    label: Text(l10n.adminApprove),
                   ),
                 ],
               ),
@@ -211,7 +228,6 @@ class _DenyDialogState extends State<_DenyDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
     return AlertDialog(
       title: Text(l10n.adminDenyTitle),
       content: TextField(
@@ -227,17 +243,13 @@ class _DenyDialogState extends State<_DenyDialog> {
         ),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.cancel,
           onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(
+        HButton.danger(
+          label: l10n.adminDeny,
           onPressed: () => Navigator.pop(context, _reason.text.trim()),
-          style: FilledButton.styleFrom(
-            backgroundColor: colorScheme.error,
-            foregroundColor: colorScheme.onError,
-          ),
-          child: Text(l10n.adminDeny),
         ),
       ],
     );

@@ -736,6 +736,24 @@ abstract class AppLocalizations {
   /// **'Admin Panel'**
   String get adminPanelTitle;
 
+  /// No description provided for @adminShellGroupPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People and billing'**
+  String get adminShellGroupPeople;
+
+  /// No description provided for @adminShellGroupContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get adminShellGroupContent;
+
+  /// No description provided for @adminShellGroupInstance.
+  ///
+  /// In en, this message translates to:
+  /// **'Instance'**
+  String get adminShellGroupInstance;
+
   /// No description provided for @adminPrivacyUrl.
   ///
   /// In en, this message translates to:
@@ -1461,6 +1479,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Largest'**
   String get appearanceTextSizeLargest;
+
+  /// No description provided for @appearanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes show up right away.'**
+  String get appearanceSubtitle;
+
+  /// No description provided for @appearanceStartFromStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a style'**
+  String get appearanceStartFromStyle;
+
+  /// No description provided for @appearancePresetFrost.
+  ///
+  /// In en, this message translates to:
+  /// **'Frost'**
+  String get appearancePresetFrost;
+
+  /// No description provided for @appearancePresetAurora.
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora'**
+  String get appearancePresetAurora;
+
+  /// No description provided for @appearancePresetDaylight.
+  ///
+  /// In en, this message translates to:
+  /// **'Daylight'**
+  String get appearancePresetDaylight;
+
+  /// No description provided for @appearanceColours.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours'**
+  String get appearanceColours;
+
+  /// No description provided for @appearanceMainColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Main colour'**
+  String get appearanceMainColour;
+
+  /// No description provided for @appearanceFineTuneColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine-tune colour'**
+  String get appearanceFineTuneColour;
+
+  /// No description provided for @appearanceCustomColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom colour…'**
+  String get appearanceCustomColour;
+
+  /// No description provided for @appearanceBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get appearanceBackground;
+
+  /// No description provided for @appearanceBgBlobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Blobs'**
+  String get appearanceBgBlobs;
+
+  /// No description provided for @appearanceBgGradient.
+  ///
+  /// In en, this message translates to:
+  /// **'Gradient'**
+  String get appearanceBgGradient;
+
+  /// No description provided for @appearanceBgPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain'**
+  String get appearanceBgPlain;
+
+  /// No description provided for @appearanceGlassCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass & cards'**
+  String get appearanceGlassCards;
+
+  /// No description provided for @appearanceBlur.
+  ///
+  /// In en, this message translates to:
+  /// **'Blur'**
+  String get appearanceBlur;
+
+  /// No description provided for @appearanceBlurOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get appearanceBlurOff;
+
+  /// No description provided for @appearanceCardCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Card cover'**
+  String get appearanceCardCover;
+
+  /// No description provided for @appearanceGlassColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass colour'**
+  String get appearanceGlassColour;
+
+  /// No description provided for @appearanceTintNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral'**
+  String get appearanceTintNeutral;
+
+  /// No description provided for @appearanceTintTinted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tinted'**
+  String get appearanceTintTinted;
+
+  /// No description provided for @appearanceCornerRoundness.
+  ///
+  /// In en, this message translates to:
+  /// **'Corner roundness'**
+  String get appearanceCornerRoundness;
+
+  /// No description provided for @appearanceCornerSharp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharp'**
+  String get appearanceCornerSharp;
+
+  /// No description provided for @appearanceCornerSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft'**
+  String get appearanceCornerSoft;
+
+  /// No description provided for @appearanceCornerRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get appearanceCornerRound;
+
+  /// No description provided for @appearanceTextSample.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how text will look across Hoomi.'**
+  String get appearanceTextSample;
+
+  /// No description provided for @appearanceSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Spacing'**
+  String get appearanceSpacing;
+
+  /// No description provided for @appearanceHomeScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Home screen'**
+  String get appearanceHomeScreen;
+
+  /// No description provided for @appearanceHomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix app icons and widgets any way you like. Start from a layout, then edit.'**
+  String get appearanceHomeHint;
+
+  /// No description provided for @appearanceHomeSetIcons.
+  ///
+  /// In en, this message translates to:
+  /// **'Home set to icons'**
+  String get appearanceHomeSetIcons;
+
+  /// No description provided for @appearanceHomeSetWidgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Home set to widgets'**
+  String get appearanceHomeSetWidgets;
+
+  /// No description provided for @appearanceHomeSetMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Home set to mix'**
+  String get appearanceHomeSetMix;
+
+  /// No description provided for @appearanceGoToHomeEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home and tap Edit'**
+  String get appearanceGoToHomeEdit;
+
+  /// No description provided for @appearanceBottomBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom bar'**
+  String get appearanceBottomBar;
+
+  /// No description provided for @appearanceShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts (up to 3)'**
+  String get appearanceShortcuts;
+
+  /// No description provided for @appearanceShortcutsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Home, Scan and More are always in the bar.'**
+  String get appearanceShortcutsNote;
+
+  /// No description provided for @appearanceShortcutMoveEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} earlier'**
+  String appearanceShortcutMoveEarlier(String name);
+
+  /// No description provided for @appearanceShortcutRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String appearanceShortcutRemove(String name);
+
+  /// No description provided for @appearanceAddShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a shortcut'**
+  String get appearanceAddShortcut;
+
+  /// No description provided for @appearanceMenuSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu & sidebar'**
+  String get appearanceMenuSidebar;
+
+  /// No description provided for @appearanceResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default?'**
+  String get appearanceResetTitle;
+
+  /// No description provided for @appearanceResetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This brings back the Frost style and the default Home, bottom bar and menu.'**
+  String get appearanceResetBody;
+
+  /// No description provided for @appearanceResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get appearanceResetConfirm;
+
+  /// No description provided for @appearanceResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to default look'**
+  String get appearanceResetDone;
 
   /// Generic apply button label
   ///
@@ -12133,6 +12409,18 @@ abstract class AppLocalizations {
   /// **'Password is required'**
   String get loginPasswordRequired;
 
+  /// No description provided for @loginServerRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Server: {host}'**
+  String loginServerRow(String host);
+
+  /// No description provided for @loginServerChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get loginServerChange;
+
   /// No description provided for @maintenanceAddAction.
   ///
   /// In en, this message translates to:
@@ -12997,6 +13285,162 @@ abstract class AppLocalizations {
   /// **'More'**
   String get more;
 
+  /// More hub profile card: active collection and the user's role in it.
+  ///
+  /// In en, this message translates to:
+  /// **'{collection} · {role}'**
+  String moreProfileRole(String collection, String role);
+
+  /// No description provided for @moreHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Household'**
+  String get moreHousehold;
+
+  /// No description provided for @moreInviteSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone'**
+  String get moreInviteSomeone;
+
+  /// No description provided for @moreInviteSomeoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a link or code'**
+  String get moreInviteSomeoneSub;
+
+  /// No description provided for @moreSwitchHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch household'**
+  String get moreSwitchHousehold;
+
+  /// No description provided for @moreCollectionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection settings'**
+  String get moreCollectionSettings;
+
+  /// No description provided for @moreMakeItYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get moreMakeItYours;
+
+  /// No description provided for @moreLookAndFeelSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours, glass, text size'**
+  String get moreLookAndFeelSub;
+
+  /// No description provided for @moreYourAppsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn apps on or off'**
+  String get moreYourAppsSub;
+
+  /// No description provided for @moreAllAppsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Open any of your apps'**
+  String get moreAllAppsSub;
+
+  /// No description provided for @moreAccessData.
+  ///
+  /// In en, this message translates to:
+  /// **'Access & data'**
+  String get moreAccessData;
+
+  /// More hub Notifications row subtitle: unread count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String moreNotificationsNew(int count);
+
+  /// No description provided for @moreNotificationsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new'**
+  String get moreNotificationsNone;
+
+  /// No description provided for @moreSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security & sign-in'**
+  String get moreSecurity;
+
+  /// No description provided for @moreSecuritySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step sign-in, passkeys, sessions'**
+  String get moreSecuritySub;
+
+  /// No description provided for @moreSyncBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync & backup'**
+  String get moreSyncBackup;
+
+  /// No description provided for @moreHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get moreHelp;
+
+  /// No description provided for @moreHelpTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & tips'**
+  String get moreHelpTips;
+
+  /// No description provided for @moreHelpTipsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides and support links'**
+  String get moreHelpTipsSub;
+
+  /// No description provided for @moreHelpDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Documentation'**
+  String get moreHelpDocs;
+
+  /// No description provided for @moreHelpReportBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a bug'**
+  String get moreHelpReportBug;
+
+  /// No description provided for @moreHelpRequestFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a feature'**
+  String get moreHelpRequestFeature;
+
+  /// No description provided for @moreShowWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Show welcome again'**
+  String get moreShowWelcome;
+
+  /// No description provided for @moreShowWelcomeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay the first steps'**
+  String get moreShowWelcomeSub;
+
+  /// No description provided for @moreAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get moreAdvanced;
+
+  /// No description provided for @moreAdvancedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address and developer options'**
+  String get moreAdvancedSub;
+
   /// No description provided for @name.
   ///
   /// In en, this message translates to:
@@ -13518,6 +13962,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome to Hoomi'**
   String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingWelcomeLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep track of everything at home: your things, food, bills and more. All in one place, shared with your family.'**
+  String get onboardingWelcomeLead;
+
+  /// No description provided for @onboardingLangCurrencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language & currency'**
+  String get onboardingLangCurrencyTitle;
+
+  /// No description provided for @onboardingLangCurrencySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Hoomi talks to you and shows prices.'**
+  String get onboardingLangCurrencySubtitle;
+
+  /// No description provided for @onboardingLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get onboardingLanguage;
+
+  /// No description provided for @onboardingCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get onboardingCurrency;
+
+  /// No description provided for @onboardingAppsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to keep track of?'**
+  String get onboardingAppsTitle;
+
+  /// No description provided for @onboardingAppsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick as many as you like. {items} and {rooms} are always included.'**
+  String onboardingAppsSubtitle(String items, String rooms);
+
+  /// No description provided for @onboardingLookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a look'**
+  String get onboardingLookTitle;
+
+  /// No description provided for @onboardingLookSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change colours, glass and text size later in Look & feel.'**
+  String get onboardingLookSubtitle;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// No description provided for @onboardingContinueToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to sign in'**
+  String get onboardingContinueToSignIn;
+
+  /// No description provided for @onboardingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get onboardingDone;
+
+  /// No description provided for @onboardingFinishError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t finish setup. Please try again.'**
+  String get onboardingFinishError;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStepOf(int current, int total);
+
+  /// No description provided for @splashWordmark.
+  ///
+  /// In en, this message translates to:
+  /// **'hoomi'**
+  String get splashWordmark;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'your home, organised.'**
+  String get splashTagline;
 
   /// No description provided for @openModuleDrawer.
   ///
@@ -23324,6 +23870,18 @@ abstract class AppLocalizations {
   /// **'Authenticator App'**
   String get securityAuthenticatorApp;
 
+  /// No description provided for @securityStatusOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get securityStatusOn;
+
+  /// No description provided for @securityStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get securityStatusOff;
+
   /// No description provided for @securityDangerZone.
   ///
   /// In en, this message translates to:
@@ -23833,6 +24391,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Modules'**
   String get settingsModulesTitle;
+
+  /// No description provided for @modulesYourAppsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your apps'**
+  String get modulesYourAppsTitle;
+
+  /// No description provided for @modulesYourAppsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on only what you need. You can change this any time.'**
+  String get modulesYourAppsSubtitle;
+
+  /// No description provided for @modulesTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} turned on'**
+  String modulesTurnedOn(String name);
+
+  /// No description provided for @modulesTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} turned off'**
+  String modulesTurnedOff(String name);
 
   /// No description provided for @settingsPlaceholderBody.
   ///
@@ -41299,6 +41881,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome to {name}'**
   String dashboardNoHomeWelcome(String name);
+
+  /// No description provided for @noHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your home'**
+  String get noHomeTitle;
+
+  /// No description provided for @noHomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family members you invite will see this name.'**
+  String get noHomeSubtitle;
+
+  /// No description provided for @noHomeInvitePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got an invite from someone? You can join their home instead.'**
+  String get noHomeInvitePrompt;
+
+  /// No description provided for @noHomeJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get noHomeJoin;
 
   /// No description provided for @dashboardHomeLoadErrorTitle.
   ///

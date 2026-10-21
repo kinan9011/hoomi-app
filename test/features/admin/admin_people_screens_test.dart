@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/admin/controllers/users_controller.dart';
 import 'package:hoomi_app/features/admin/data/admin_repository.dart';
 import 'package:hoomi_app/features/admin/ui/admin_collections_screen.dart';
@@ -264,7 +265,7 @@ void main() {
 
       testWidgets('unblock requests', (tester) async {
         await _pump(tester, () => const AdminUnblockScreen(), locale: locale);
-        expect(find.byType(FilledButton), findsOneWidget);
+        expect(find.byType(HButton), findsNWidgets(2));
       });
     });
   }
@@ -299,7 +300,7 @@ void main() {
     expect(tester.takeException(), isNull);
     _expectNoSqueezedText(tester);
     // Save with an empty form shows validation instead of calling the API.
-    await tester.tap(find.byType(FilledButton).last);
+    await tester.tap(find.byType(HButton).last);
     await tester.pumpAndSettle();
     expect(find.text('Dieses Feld ist erforderlich.'), findsWidgets);
   });

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/backup_controller.dart';
 import '../../models/admin_models.dart';
@@ -302,21 +303,14 @@ class _ScheduleDialogState extends ConsumerState<ScheduleDialog> {
         ),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.cancel,
           onPressed: submitting ? null : () => Navigator.pop(context, false),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(
+        HButton(
+          label: l10n.adminSave,
+          loading: submitting,
           onPressed: submitting ? null : _save,
-          child: submitting
-              ? Semantics(
-                  label: l10n.adminSave,
-                  child: const SizedBox.square(
-                    dimension: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
-                )
-              : Text(l10n.adminSave),
         ),
       ],
     );

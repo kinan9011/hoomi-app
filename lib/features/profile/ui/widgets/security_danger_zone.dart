@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/one_ui.dart';
-import '../../../../core/widgets/settings_card.dart';
-import '../../../../core/widgets/settings_tile.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/profile_controller.dart';
 import '../../data/security_controller.dart';
 import 'reauth_dialog.dart';
+import 'security_method_card.dart';
 
 class SecurityDangerZone extends ConsumerWidget {
   const SecurityDangerZone({super.key});
@@ -17,7 +16,7 @@ class SecurityDangerZone extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final userEmail = ref.watch(
       profileControllerProvider.select(
         (state) => state.valueOrNull?.email ?? '',
@@ -30,32 +29,43 @@ class SecurityDangerZone extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.securityDangerZone,
-          style: HoomiOneUi.title(context)?.copyWith(
-            color: theme.colorScheme.error,
-            fontWeight: FontWeight.w600,
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 26, 4, 12),
+          child: Semantics(
+            header: true,
+            child: Text(
+              l10n.securityDangerZone,
+              style: hText(
+                context,
+                19,
+                weight: FontWeight.w800,
+                color: g.danger.fg,
+              ),
+            ),
           ),
         ),
-        const SizedBox(height: HoomiSpacing.sm),
-        SettingsCard(
+        GlassList(
           children: [
-            SettingsTile(
-              icon: Icons.delete_forever,
-              title: l10n.securityDeleteAccount,
-              subtitle: l10n.securityDeleteAccountBody,
-              isDestructive: true,
+            HRow(
+              leading: const ProfileIconSquare(
+                Icons.delete_forever,
+                danger: true,
+              ),
+              title: Text(
+                l10n.securityDeleteAccount,
+                style: hText(
+                  context,
+                  16,
+                  weight: FontWeight.w700,
+                  color: g.danger.fg,
+                ),
+              ),
+              subtitle: Text(l10n.securityDeleteAccountBody),
               onTap: isDeleting || userEmail.isEmpty
                   ? null
-                  : () => showModalBottomSheet<void>(
-                      context: context,
-                      isScrollControlled: true,
-                      useSafeArea: true,
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(HoomiOneUi.focusBlockRadius),
-                        ),
-                      ),
+                  : () => showGlassSheet<void>(
+                      context,
+                      title: l10n.securityDeleteAccountTitle,
                       builder: (_) => _DeleteAccountSheet(userEmail: userEmail),
                     ),
             ),
@@ -104,8 +114,7 @@ class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final isDeleting = ref.watch(
       securityControllerProvider.select((state) => state.isDeleting),
     );
@@ -113,127 +122,73 @@ class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
         _emailController.text.trim().toLowerCase() ==
         widget.userEmail.trim().toLowerCase();
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.only(
-        left: HoomiOneUi.minimumSideMargin,
-        right: HoomiOneUi.minimumSideMargin,
-        top: HoomiOneUi.sectionSpacing,
-        bottom:
-            HoomiOneUi.sectionSpacing + MediaQuery.viewInsetsOf(context).bottom,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Drag handle
-          Center(
-            child: Container(
-              width: 32,
-              height: 4,
-              margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-              decoration: BoxDecoration(
-                color: colors.outlineVariant,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.securityDeleteAccountBody,
+          style: hText(context, 14.5, color: g.inkSoft),
+        ),
+        const SizedBox(height: HoomiSpacing.lg),
+        Text(
+          l10n.securityDeleteAccountConfirmLabel,
+          style: hText(context, 14.5, weight: FontWeight.w800),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        TextField(
+          controller: _emailController,
+          enabled: !isDeleting,
+          keyboardType: TextInputType.emailAddress,
+          autofillHints: const [AutofillHints.email],
+          decoration: InputDecoration(
+            labelText: l10n.securityDeleteAccountEmailLabel,
+            hintText: l10n.securityDeleteAccountConfirmHint,
           ),
-
-          // Danger icon header
-          Center(
-            child: Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                color: colors.danger.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Icon(Icons.delete_forever, size: 28, color: colors.danger),
-            ),
-          ),
+          onChanged: (_) => setState(() {}),
+          onSubmitted: (_) {
+            if (emailMatches && !isDeleting) _deleteAccount();
+          },
+        ),
+        if (_showError) ...[
           const SizedBox(height: HoomiSpacing.md),
-
-          // Title
-          Text(
-            l10n.securityDeleteAccountTitle,
-            style: theme.textTheme.titleLarge?.copyWith(
-              color: colors.ink,
-              fontWeight: FontWeight.w600,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-
-          // Description
-          Text(
-            l10n.securityDeleteAccountBody,
-            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-
-          // Instructions
-          Text(
-            l10n.securityDeleteAccountConfirmLabel,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colors.inkMuted,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-
-          // Email Input
-          TextField(
-            controller: _emailController,
-            enabled: !isDeleting,
-            keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email],
-            decoration: InputDecoration(
-              labelText: l10n.securityDeleteAccountEmailLabel,
-              hintText: l10n.securityDeleteAccountConfirmHint,
-            ),
-            onChanged: (_) => setState(() {}),
-            onSubmitted: (_) {
-              if (emailMatches && !isDeleting) _deleteAccount();
-            },
-          ),
-
-          if (_showError) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                l10n.securityDeleteAccountError,
-                style: TextStyle(color: colors.danger, fontSize: 13),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ],
-          const SizedBox(height: HoomiSpacing.lg),
-
-          // Stacked full-width actions: long translations stay readable.
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: colors.danger,
-              foregroundColor: colors.accentInk,
-            ),
-            onPressed: emailMatches && !isDeleting ? _deleteAccount : null,
-            child: isDeleting
-                ? SizedBox.square(
-                    dimension: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: colors.accentInk,
+          Semantics(
+            liveRegion: true,
+            child: Row(
+              children: [
+                Icon(Icons.error_outline_rounded, size: 18, color: g.danger.fg),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l10n.securityDeleteAccountError,
+                    style: hText(
+                      context,
+                      13.5,
+                      weight: FontWeight.w700,
+                      color: g.danger.fg,
                     ),
-                  )
-                : Text(l10n.securityDeleteAccountConfirm),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          OutlinedButton(
-            onPressed: isDeleting ? null : () => Navigator.of(context).pop(),
-            child: Text(l10n.cancel),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
-      ),
+        const SizedBox(height: HoomiSpacing.lg),
+        // Stacked full-width actions: long translations stay readable.
+        HButton.danger(
+          icon: Icons.delete_forever,
+          label: l10n.securityDeleteAccountConfirm,
+          full: true,
+          loading: isDeleting,
+          onPressed: emailMatches && !isDeleting ? _deleteAccount : null,
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        HButton.glass(
+          label: l10n.cancel,
+          full: true,
+          onPressed: isDeleting ? null : () => Navigator.of(context).pop(),
+        ),
+      ],
     );
   }
 }

@@ -1,16 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/env.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/currencies/currencies_controller.dart';
+import '../../../settings/data/locale_notifier.dart';
 import '../../data/onboarding_flow_controller.dart';
-import 'wizard_scaffold.dart';
+import 'wizard_parts.dart';
 
-/// Locale codes offered in onboarding. Mirrors the supported locales shipped in
-/// `AppLocalizations` plus the brief's `de` requirement.
-const _supportedLocaleCodes = <String>['en', 'ar', 'de'];
+/// Shortlist used before the currency list has ever been loaded (onboarding
+/// runs before sign-in, so `/currencies` may not have been fetched yet).
+const _fallbackCurrencies = <(String, String)>[
+  ('USD', 'USD — US Dollar'),
+  ('EUR', 'EUR — Euro'),
+  ('GBP', 'GBP — British Pound'),
+  ('AED', 'AED — UAE Dirham'),
+  ('SAR', 'SAR — Saudi Riyal'),
+  ('EGP', 'EGP — Egyptian Pound'),
+  ('TRY', 'TRY — Turkish Lira'),
+  ('INR', 'INR — Indian Rupee'),
+  ('CNY', 'CNY — Chinese Yuan'),
+  ('JPY', 'JPY — Japanese Yen'),
+  ('CAD', 'CAD — Canadian Dollar'),
+  ('AUD', 'AUD — Australian Dollar'),
+];
 
+/// Offered languages with their own names (design order EN / DE / AR).
+const _languages = <(String, String)>[
+  ('en', 'English'),
+  ('de', 'Deutsch'),
+  ('ar', 'العربية'),
+];
+
+/// "Language & currency": language tiles switch the app language right away
+/// (the wizard keeps its state; Arabic re-lays out right-to-left), and the
+/// currency comes from the full list Settings uses once it has been loaded
+/// on this device, else from [_fallbackCurrencies]. A part whose `Env` step
+/// flag is off is hidden.
 class LanguageStep extends ConsumerWidget {
   const LanguageStep({super.key});
 
@@ -19,94 +47,140 @@ class LanguageStep extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final flow = ref.watch(onboardingFlowProvider);
     final flowCtl = ref.read(onboardingFlowProvider.notifier);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final loaded = ref.watch(currenciesControllerProvider);
+    final currencies = loaded.isEmpty
+        ? _fallbackCurrencies
+        : [
+            for (final c in loaded)
+              (c.code.toUpperCase(), '${c.code.toUpperCase()} — ${c.name}'),
+          ];
+    final code = flow.inProgress.currency.toUpperCase();
+    final current = currencies.where((c) => c.$1 == code).firstOrNull;
 
-    return WizardScaffold(
-      key: const ValueKey('wizard.language'),
-      stepIndex: flow.stepIndex,
-      totalSteps: flow.totalSteps,
-      title: l.onboardingStepLanguageTitle,
-      subtitle: l.onboardingStepLanguageSubtitle,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final code in _supportedLocaleCodes)
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        StepHeading(
+          title: l.onboardingLangCurrencyTitle,
+          subtitle: l.onboardingLangCurrencySubtitle,
+        ),
+        if (Env.enableOnboardingLanguageStep) ...[
+          StepLabel(l.onboardingLanguage, top: 0),
+          for (final (lang, name) in _languages)
             Padding(
-              padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-              child: _LanguageTile(
-                code: code,
-                selected: flow.inProgress.locale == code,
-                onTap: () => flowCtl.setLocale(code),
-                colors: colors,
+              padding: const EdgeInsets.only(bottom: 10),
+              child: ChoiceTile(
+                key: ValueKey('language.tile.$lang'),
+                selected: flow.inProgress.locale == lang,
+                label: name,
+                onTap: () {
+                  flowCtl.setLocale(lang);
+                  ref.read(localeNotifierProvider.notifier).setLocale(lang);
+                },
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        name,
+                        style: hText(context, 16, weight: FontWeight.w700),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    ChoiceCheck(on: flow.inProgress.locale == lang),
+                  ],
+                ),
               ),
             ),
         ],
-      ),
-      primaryCta: l.onboardingCommonNext,
-      onPrimary: flowCtl.next,
-      showBack: flow.stepIndex > 0,
-      backCta: l.onboardingCommonBack,
-      onBack: flowCtl.back,
+        if (Env.enableOnboardingCurrencyStep) ...[
+          StepLabel(l.onboardingCurrency, top: 10),
+          GlassList(
+            children: [
+              HRow(
+                key: const ValueKey('wizard.currency.picker'),
+                leading: Icon(
+                  Icons.payments_rounded,
+                  color: context.glass.accentText,
+                ),
+                title: Text(current?.$2 ?? code),
+                trailing: Icon(
+                  Icons.unfold_more_rounded,
+                  color: context.glass.inkMuted,
+                ),
+                onTap: () async {
+                  final picked = await showGlassSheet<String>(
+                    context,
+                    title: l.onboardingStepCurrencyTitle,
+                    builder: (_) =>
+                        _CurrencySheet(options: currencies, selected: code),
+                  );
+                  if (picked != null) flowCtl.setCurrency(picked);
+                },
+              ),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }
 
-class _LanguageTile extends StatelessWidget {
-  const _LanguageTile({
-    required this.code,
-    required this.selected,
-    required this.onTap,
-    required this.colors,
-  });
+/// Searchable currency list inside a glass sheet; pops the picked code.
+class _CurrencySheet extends StatefulWidget {
+  const _CurrencySheet({required this.options, required this.selected});
 
-  final String code;
-  final bool selected;
-  final VoidCallback onTap;
-  final HoomiColors colors;
+  final List<(String, String)> options;
+  final String selected;
+
+  @override
+  State<_CurrencySheet> createState() => _CurrencySheetState();
+}
+
+class _CurrencySheetState extends State<_CurrencySheet> {
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      key: ValueKey('language.tile.$code'),
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.md,
+    final l = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final q = _query.trim().toLowerCase();
+    final shown = [
+      for (final o in widget.options)
+        if (q.isEmpty || o.$2.toLowerCase().contains(q)) o,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HField(
+          icon: Icons.search_rounded,
+          hint: l.actionSearch,
+          onChanged: (v) => setState(() => _query = v),
         ),
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          border: Border.all(
-            color: selected ? colors.accent : colors.hairline,
-            width: selected ? 1.5 : 1,
+        const SizedBox(height: 12),
+        if (shown.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              l.globalSearchNoResults,
+              textAlign: TextAlign.center,
+              style: hText(context, 15, color: g.inkSoft),
+            ),
+          )
+        else
+          GlassList(
+            children: [
+              for (final (code, label) in shown)
+                HRow(
+                  key: ValueKey('wizard.currency.$code'),
+                  title: Text(label),
+                  trailing: code == widget.selected
+                      ? Icon(Icons.check_rounded, color: g.accent)
+                      : null,
+                  onTap: () => Navigator.of(context).pop(code),
+                ),
+            ],
           ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: selected ? colors.accent : colors.inkMuted,
-            ),
-            const SizedBox(width: HoomiSpacing.md),
-            Text(
-              _labelFor(code),
-              style: TextStyle(
-                color: colors.ink,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-              ),
-            ),
-          ],
-        ),
-      ),
+      ],
     );
   }
-
-  static String _labelFor(String code) => switch (code) {
-    'en' => 'English',
-    'ar' => 'العربية',
-    'de' => 'Deutsch',
-    _ => code,
-  };
 }

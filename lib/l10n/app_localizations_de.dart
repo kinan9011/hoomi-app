@@ -359,6 +359,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get adminPanelTitle => 'Administration';
 
   @override
+  String get adminShellGroupPeople => 'Personen und Abrechnung';
+
+  @override
+  String get adminShellGroupContent => 'Inhalte';
+
+  @override
+  String get adminShellGroupInstance => 'Instanz';
+
+  @override
   String get adminPrivacyUrl => 'Datenschutz-URL';
 
   @override
@@ -737,6 +746,143 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appearanceTextSizeLargest => 'Am größten';
+
+  @override
+  String get appearanceSubtitle => 'Änderungen siehst du sofort.';
+
+  @override
+  String get appearanceStartFromStyle => 'Mit einem Stil starten';
+
+  @override
+  String get appearancePresetFrost => 'Frost';
+
+  @override
+  String get appearancePresetAurora => 'Polarlicht';
+
+  @override
+  String get appearancePresetDaylight => 'Tageslicht';
+
+  @override
+  String get appearanceColours => 'Farben';
+
+  @override
+  String get appearanceMainColour => 'Hauptfarbe';
+
+  @override
+  String get appearanceFineTuneColour => 'Farbe feinjustieren';
+
+  @override
+  String get appearanceCustomColour => 'Eigene Farbe…';
+
+  @override
+  String get appearanceBackground => 'Hintergrund';
+
+  @override
+  String get appearanceBgBlobs => 'Kleckse';
+
+  @override
+  String get appearanceBgGradient => 'Verlauf';
+
+  @override
+  String get appearanceBgPlain => 'Schlicht';
+
+  @override
+  String get appearanceGlassCards => 'Glas & Karten';
+
+  @override
+  String get appearanceBlur => 'Unschärfe';
+
+  @override
+  String get appearanceBlurOff => 'Aus';
+
+  @override
+  String get appearanceCardCover => 'Kartendeckkraft';
+
+  @override
+  String get appearanceGlassColour => 'Glasfarbe';
+
+  @override
+  String get appearanceTintNeutral => 'Neutral';
+
+  @override
+  String get appearanceTintTinted => 'Getönt';
+
+  @override
+  String get appearanceCornerRoundness => 'Eckenrundung';
+
+  @override
+  String get appearanceCornerSharp => 'Eckig';
+
+  @override
+  String get appearanceCornerSoft => 'Weich';
+
+  @override
+  String get appearanceCornerRound => 'Rund';
+
+  @override
+  String get appearanceTextSample => 'So sieht Text überall in Hoomi aus.';
+
+  @override
+  String get appearanceSpacing => 'Abstände';
+
+  @override
+  String get appearanceHomeScreen => 'Startbildschirm';
+
+  @override
+  String get appearanceHomeHint =>
+      'Kombiniere App-Symbole und Widgets ganz nach Wunsch. Starte mit einem Layout und bearbeite es dann.';
+
+  @override
+  String get appearanceHomeSetIcons => 'Startseite zeigt jetzt Symbole';
+
+  @override
+  String get appearanceHomeSetWidgets => 'Startseite zeigt jetzt Widgets';
+
+  @override
+  String get appearanceHomeSetMix => 'Startseite zeigt jetzt eine Mischung';
+
+  @override
+  String get appearanceGoToHomeEdit =>
+      'Zur Startseite und auf Bearbeiten tippen';
+
+  @override
+  String get appearanceBottomBar => 'Untere Leiste';
+
+  @override
+  String get appearanceShortcuts => 'Verknüpfungen (bis zu 3)';
+
+  @override
+  String get appearanceShortcutsNote =>
+      'Start, Scannen und Mehr sind immer in der Leiste.';
+
+  @override
+  String appearanceShortcutMoveEarlier(String name) {
+    return '$name nach vorne';
+  }
+
+  @override
+  String appearanceShortcutRemove(String name) {
+    return '$name entfernen';
+  }
+
+  @override
+  String get appearanceAddShortcut => 'Verknüpfung hinzufügen';
+
+  @override
+  String get appearanceMenuSidebar => 'Menü & Seitenleiste';
+
+  @override
+  String get appearanceResetTitle => 'Auf Standard zurücksetzen?';
+
+  @override
+  String get appearanceResetBody =>
+      'Damit kommen der Stil Frost sowie die Standard-Startseite, -Leiste und -Menü zurück.';
+
+  @override
+  String get appearanceResetConfirm => 'Zurücksetzen';
+
+  @override
+  String get appearanceResetDone => 'Zurück zum Standard-Look';
 
   @override
   String get apply => 'Anwenden';
@@ -6848,6 +6994,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get loginPasswordRequired => 'Passwort ist erforderlich';
 
   @override
+  String loginServerRow(String host) {
+    return 'Server: $host';
+  }
+
+  @override
+  String get loginServerChange => 'Ändern';
+
+  @override
   String get maintenanceAddAction => 'Wartung hinzufügen';
 
   @override
@@ -7385,6 +7539,88 @@ class AppLocalizationsDe extends AppLocalizations {
   String get more => 'Mehr';
 
   @override
+  String moreProfileRole(String collection, String role) {
+    return '$collection · $role';
+  }
+
+  @override
+  String get moreHousehold => 'Haushalt';
+
+  @override
+  String get moreInviteSomeone => 'Jemanden einladen';
+
+  @override
+  String get moreInviteSomeoneSub => 'Link oder Code senden';
+
+  @override
+  String get moreSwitchHousehold => 'Haushalt wechseln';
+
+  @override
+  String get moreCollectionSettings => 'Sammlungseinstellungen';
+
+  @override
+  String get moreMakeItYours => 'Mach es zu deinem';
+
+  @override
+  String get moreLookAndFeelSub => 'Farben, Glas, Textgröße';
+
+  @override
+  String get moreYourAppsSub => 'Apps ein- oder ausschalten';
+
+  @override
+  String get moreAllAppsSub => 'Eine deiner Apps öffnen';
+
+  @override
+  String get moreAccessData => 'Zugriff & Daten';
+
+  @override
+  String moreNotificationsNew(int count) {
+    return '$count neu';
+  }
+
+  @override
+  String get moreNotificationsNone => 'Nichts Neues';
+
+  @override
+  String get moreSecurity => 'Sicherheit & Anmeldung';
+
+  @override
+  String get moreSecuritySub => 'Zwei-Schritt-Anmeldung, Passkeys, Sitzungen';
+
+  @override
+  String get moreSyncBackup => 'Sync & Sicherung';
+
+  @override
+  String get moreHelp => 'Hilfe';
+
+  @override
+  String get moreHelpTips => 'Hilfe & Tipps';
+
+  @override
+  String get moreHelpTipsSub => 'Anleitungen und Support-Links';
+
+  @override
+  String get moreHelpDocs => 'Dokumentation';
+
+  @override
+  String get moreHelpReportBug => 'Fehler melden';
+
+  @override
+  String get moreHelpRequestFeature => 'Funktion wünschen';
+
+  @override
+  String get moreShowWelcome => 'Willkommen erneut zeigen';
+
+  @override
+  String get moreShowWelcomeSub => 'Die ersten Schritte wiederholen';
+
+  @override
+  String get moreAdvanced => 'Erweitert';
+
+  @override
+  String get moreAdvancedSub => 'Serveradresse und Entwickleroptionen';
+
+  @override
   String get name => 'Name';
 
   @override
@@ -7679,6 +7915,65 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingWelcomeTitle => 'Willkommen bei Hoomi';
+
+  @override
+  String get onboardingWelcomeLead =>
+      'Behalte alles zu Hause im Blick: deine Sachen, Lebensmittel, Rechnungen und mehr. Alles an einem Ort, gemeinsam mit deiner Familie.';
+
+  @override
+  String get onboardingLangCurrencyTitle => 'Sprache & Währung';
+
+  @override
+  String get onboardingLangCurrencySubtitle =>
+      'Wähle, in welcher Sprache Hoomi mit dir spricht und wie Preise angezeigt werden.';
+
+  @override
+  String get onboardingLanguage => 'Sprache';
+
+  @override
+  String get onboardingCurrency => 'Währung';
+
+  @override
+  String get onboardingAppsTitle => 'Was möchtest du im Blick behalten?';
+
+  @override
+  String onboardingAppsSubtitle(String items, String rooms) {
+    return 'Wähle so viele, wie du möchtest. $items und $rooms sind immer dabei.';
+  }
+
+  @override
+  String get onboardingLookTitle => 'Wähle einen Look';
+
+  @override
+  String get onboardingLookSubtitle =>
+      'Farben, Glas und Textgröße kannst du später unter „Aussehen“ ändern.';
+
+  @override
+  String get onboardingContinue => 'Weiter';
+
+  @override
+  String get onboardingContinueToSignIn => 'Weiter zur Anmeldung';
+
+  @override
+  String get onboardingDone => 'Fertig';
+
+  @override
+  String get onboardingFinishError =>
+      'Einrichtung konnte nicht abgeschlossen werden. Bitte versuche es erneut.';
+
+  @override
+  String get onboardingSkip => 'Überspringen';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'Schritt $current von $total';
+  }
+
+  @override
+  String get splashWordmark => 'hoomi';
+
+  @override
+  String get splashTagline => 'dein Zuhause, organisiert.';
 
   @override
   String get openModuleDrawer => 'Open Module Drawer';
@@ -13416,6 +13711,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get securityAuthenticatorApp => 'Authentifizierungs-App';
 
   @override
+  String get securityStatusOn => 'Ein';
+
+  @override
+  String get securityStatusOff => 'Aus';
+
+  @override
   String get securityDangerZone => 'Gefahrenbereich';
 
   @override
@@ -13715,6 +14016,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsModulesTitle => 'Module';
+
+  @override
+  String get modulesYourAppsTitle => 'Deine Apps';
+
+  @override
+  String get modulesYourAppsSubtitle =>
+      'Aktiviere nur, was du brauchst. Du kannst das jederzeit ändern.';
+
+  @override
+  String modulesTurnedOn(String name) {
+    return '$name eingeschaltet';
+  }
+
+  @override
+  String modulesTurnedOff(String name) {
+    return '$name ausgeschaltet';
+  }
 
   @override
   String get settingsPlaceholderBody =>
@@ -24003,6 +24321,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String dashboardNoHomeWelcome(String name) {
     return 'Willkommen in $name';
   }
+
+  @override
+  String get noHomeTitle => 'Gib deinem Zuhause einen Namen';
+
+  @override
+  String get noHomeSubtitle =>
+      'Familienmitglieder, die du einlädst, sehen diesen Namen.';
+
+  @override
+  String get noHomeInvitePrompt =>
+      'Hast du eine Einladung bekommen? Dann kannst du stattdessen diesem Zuhause beitreten.';
+
+  @override
+  String get noHomeJoin => 'Beitreten';
 
   @override
   String get dashboardHomeLoadErrorTitle =>

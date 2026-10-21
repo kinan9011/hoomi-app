@@ -304,6 +304,7 @@ class HSlider extends StatelessWidget {
     this.step,
     this.format,
     required this.onChanged,
+    this.onChangeEnd,
   });
 
   final String label;
@@ -311,6 +312,10 @@ class HSlider extends StatelessWidget {
   final double? step;
   final String Function(double)? format;
   final ValueChanged<double> onChanged;
+
+  /// Called once when a drag (or tap / key step) ends, e.g. to persist a
+  /// value that [onChanged] only applied live.
+  final ValueChanged<double>? onChangeEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -362,6 +367,7 @@ class HSlider extends StatelessWidget {
                   label: text,
                   semanticFormatterCallback: (_) => text,
                   onChanged: onChanged,
+                  onChangeEnd: onChangeEnd,
                 ),
               ),
             ),

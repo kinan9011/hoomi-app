@@ -5,7 +5,8 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/collections_controller.dart';
 import 'widgets/admin_search_field.dart';
@@ -81,10 +82,10 @@ class AdminCollectionsScreen extends ConsumerWidget {
                         ),
                         child: Text(
                           l10n.adminCollectionsCount(visible.length),
-                          style: HoomiOneUi.subList(context)?.copyWith(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
+                          style: hText(
+                            context,
+                            14,
+                            color: context.glass.inkSoft,
                           ),
                         ),
                       ),

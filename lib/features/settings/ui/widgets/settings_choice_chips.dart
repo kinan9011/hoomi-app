@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 
-/// Single-choice picker for settings rows.
+/// Single-choice picker for settings rows: glass [HChip]s.
 ///
 /// Chips size to their label and wrap onto the next line, so long German or
 /// Arabic labels never get squeezed into one letter per line the way the
@@ -23,14 +23,14 @@ class SettingsChoiceChips<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: HoomiSpacing.sm,
-      runSpacing: HoomiSpacing.sm,
+      spacing: 8,
+      runSpacing: 8,
       children: [
         for (final (value, label) in options)
-          ChoiceChip(
-            label: Text(label),
+          HChip(
+            label: label,
             selected: value == selected,
-            onSelected: (_) {
+            onTap: () {
               if (value != selected) onSelected(value);
             },
           ),

@@ -184,7 +184,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('SERVER URL'), findsOneWidget);
+    // Wave 11: the server URL is collapsed into a "Server: … · Change" row.
+    expect(find.text('Server: localhost:7745'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('login.serverRow')));
+    await tester.pumpAndSettle();
+    expect(find.text('Server URL'), findsOneWidget);
   });
 
   testWidgets('invalid server url shows invalidServerUrlError', (tester) async {
@@ -208,8 +212,11 @@ void main() {
       ]),
     );
 
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('login.serverRow')));
+    await tester.pumpAndSettle();
     await tester.enterText(
-      find.byType(TextFormField).first,
+      find.byKey(const Key('login.server')),
       'ftp://example.com',
     );
     await tester.tap(find.text('Check Server Connection'));
@@ -341,15 +348,17 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.tap(find.byKey(const Key('login.serverRow')));
+    await tester.pumpAndSettle();
     await tester.enterText(
-      find.byType(TextFormField).first,
+      find.byKey(const Key('login.server')),
       'https://demo.hoomi.app',
     );
     await tester.enterText(
-      find.byType(TextFormField).at(1),
+      find.byKey(const Key('login.email')),
       'user@example.com',
     );
-    await tester.enterText(find.byType(TextFormField).at(2), 'secret');
+    await tester.enterText(find.byKey(const Key('login.password')), 'secret');
     await tester.tap(find.text('Sign In to Hoomi'));
     await tester.pumpAndSettle();
 

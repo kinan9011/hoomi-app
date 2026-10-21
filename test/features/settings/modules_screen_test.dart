@@ -58,7 +58,8 @@ void main() {
     );
 
     final expenses = find.byKey(const ValueKey('settings.module.expenses'));
-    await tester.ensureVisible(expenses);
+    // The rows are a lazy list now: scroll the Money group into view.
+    await tester.scrollUntilVisible(expenses, 200);
     await tester.pump();
     await tester.tap(expenses);
     await tester.pump();

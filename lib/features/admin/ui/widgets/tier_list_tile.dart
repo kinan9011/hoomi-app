@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -48,6 +50,7 @@ class TierListTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final g = context.glass;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final hoomiColors = theme.extension<HoomiColors>();
@@ -71,9 +74,7 @@ class TierListTile extends ConsumerWidget {
             padding: const EdgeInsetsDirectional.only(top: HoomiSpacing.xs),
             child: Icon(
               Icons.layers_outlined,
-              color: tier.isActive
-                  ? colorScheme.primary
-                  : colorScheme.onSurfaceVariant,
+              color: tier.isActive ? g.accentText : g.inkSoft,
             ),
           ),
           const SizedBox(width: HoomiSpacing.md),
@@ -83,16 +84,14 @@ class TierListTile extends ConsumerWidget {
               children: [
                 Text(
                   tier.name,
-                  style: theme.textTheme.titleMedium,
+                  style: hText(context, 16, weight: FontWeight.w700),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: HoomiSpacing.xs),
                 Text(
                   adminTierPriceLabel(tier, l10n),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
+                  style: hText(context, 14, color: g.inkSoft),
                 ),
                 if (tier.description.trim().isNotEmpty) ...[
                   const SizedBox(height: HoomiSpacing.xs),
@@ -100,9 +99,7 @@ class TierListTile extends ConsumerWidget {
                     tier.description,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    style: hText(context, 13, color: g.inkSoft),
                   ),
                 ],
                 const SizedBox(height: HoomiSpacing.sm),

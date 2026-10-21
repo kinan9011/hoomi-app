@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/glass/glass.dart';
+
+/// Full-width glass pill for a purchase step. Primary by default; [outlined]
+/// is the quieter glass pill for plans that aren't the recommended one.
 class PurchaseLoadingButton extends StatelessWidget {
   const PurchaseLoadingButton({
     super.key,
@@ -15,33 +19,11 @@ class PurchaseLoadingButton extends StatelessWidget {
   final bool outlined;
 
   @override
-  Widget build(BuildContext context) {
-    // Min (not fixed) height: long German labels and large text wrap instead
-    // of clipping.
-    const minimumSize = Size(double.infinity, 48);
-    final child = isLoading
-        ? SizedBox(
-            width: 16,
-            height: 16,
-            // Default (primary) colour: onPrimary vanished on the grey
-            // disabled background. Label keeps the busy button named.
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              semanticsLabel: label,
-            ),
-          )
-        : Text(label, textAlign: TextAlign.center);
-    final pressed = isLoading ? null : onPressed;
-    return outlined
-        ? OutlinedButton(
-            style: OutlinedButton.styleFrom(minimumSize: minimumSize),
-            onPressed: pressed,
-            child: child,
-          )
-        : FilledButton(
-            style: FilledButton.styleFrom(minimumSize: minimumSize),
-            onPressed: pressed,
-            child: child,
-          );
-  }
+  Widget build(BuildContext context) => HButton(
+    kind: outlined ? HButtonKind.glass : HButtonKind.primary,
+    label: label,
+    full: true,
+    loading: isLoading,
+    onPressed: onPressed,
+  );
 }

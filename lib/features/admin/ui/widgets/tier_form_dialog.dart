@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/subscription_tiers_controller.dart';
 import '../../models/admin_models.dart';
@@ -233,7 +234,7 @@ class _AdminTierFormState extends ConsumerState<AdminTierForm> {
     ),
     child: Semantics(
       header: true,
-      child: Text(title, style: Theme.of(context).textTheme.titleSmall),
+      child: Text(title, style: hText(context, 15, weight: FontWeight.w800)),
     ),
   );
 
@@ -366,9 +367,7 @@ class _AdminTierFormState extends ConsumerState<AdminTierForm> {
             _section(l10n.adminTierSectionLimits),
             Text(
               l10n.adminTierLimitsHelper,
-              style: HoomiOneUi.subList(context)?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+              style: hText(context, 14, color: context.glass.inkSoft),
             ),
             const SizedBox(height: HoomiSpacing.md),
             _grid([
@@ -421,20 +420,16 @@ class _AdminTierFormState extends ConsumerState<AdminTierForm> {
             spacing: HoomiSpacing.sm,
             overflowSpacing: HoomiSpacing.sm,
             children: [
-              TextButton(
+              HButton.ghost(
+                label: l10n.cancel,
                 onPressed: isSubmitting
                     ? null
                     : () => Navigator.pop(context, false),
-                child: Text(l10n.cancel),
               ),
-              FilledButton(
+              HButton(
+                label: l10n.adminSaveChanges,
+                loading: isSubmitting,
                 onPressed: isSubmitting ? null : _save,
-                child: isSubmitting
-                    ? const SizedBox.square(
-                        dimension: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(l10n.adminSaveChanges),
               ),
             ],
           ),

@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/permissions/auth_user_permissions.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../controllers/invites_controller.dart';
 import 'widgets/invitation_list_tile.dart';
 import 'widgets/link_sheet.dart';
@@ -27,82 +28,66 @@ class InvitesScreen extends ConsumerWidget {
     final user = ref.watch(authControllerProvider).user;
     final canInvite = user?.can('users:invite') ?? false;
 
-    return ResponsiveScaffold(
-      appBar: AppBar(title: Text(l10n.invitesTitle)),
+    final hasInvites = state.invitations.valueOrNull?.isNotEmpty ?? false;
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
       floatingActionButton: canInvite
-          ? FloatingActionButton.extended(
-              onPressed: state.isCreating
-                  ? null
-                  : () => createInvite(context, ref),
-              icon: const Icon(Icons.person_add_alt_1_outlined),
-              label: Text(l10n.inviteCreate),
+          ? HFab(
+              icon: Icons.person_add_alt_1_rounded,
+              label: l10n.inviteCreate,
+              onPressed: () {
+                if (!state.isCreating) createInvite(context, ref);
+              },
             )
           : null,
-      body: Column(
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: notifier.load,
         children: [
-          if (state.sectionError != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
-                HoomiSpacing.md,
-                0,
-              ),
-              child: AuthErrorBanner(
-                message: settingsErrorText(l10n, state.sectionError),
-              ),
+          BigTitle(
+            title: l10n.invitesTitle,
+            subtitle: hasInvites ? l10n.invitesListHint : null,
+          ),
+          if (state.sectionError != null) ...[
+            AuthErrorBanner(
+              message: settingsErrorText(l10n, state.sectionError),
             ),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: notifier.load,
-              child: state.invitations.when(
-                loading: () => const LoadingView(),
-                error: (error, _) => ErrorView(
-                  message: settingsErrorText(
-                    l10n,
-                    error,
-                    fallback: l10n.invitesLoadError,
-                  ),
-                  onRetry: notifier.load,
+            const SizedBox(height: 12),
+          ],
+          ...state.invitations.when(
+            loading: () => [const SizedBox(height: 320, child: LoadingView())],
+            error: (error, _) => [
+              ErrorView(
+                message: settingsErrorText(
+                  l10n,
+                  error,
+                  fallback: l10n.invitesLoadError,
                 ),
-                data: (invitations) {
-                  if (invitations.isEmpty) {
-                    return EmptyStateView(
-                      icon: Icons.mail_lock_outlined,
-                      title: l10n.invitesEmpty,
-                      subtitle: canInvite ? l10n.invitesEmptyAction : null,
-                    );
-                  }
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 96),
-                    itemCount: invitations.length + 1,
-                    itemBuilder: (_, i) => i == 0
-                        ? Padding(
-                            padding: const EdgeInsets.fromLTRB(
-                              HoomiSpacing.md,
-                              HoomiSpacing.sm,
-                              HoomiSpacing.md,
-                              HoomiSpacing.xs,
-                            ),
-                            child: Text(
-                              l10n.invitesListHint,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
-                                  ),
-                            ),
-                          )
-                        : InvitationListTile(
-                            invitation: invitations[i - 1],
-                            canDelete: canInvite,
-                          ),
-                  );
-                },
+                onRetry: notifier.load,
               ),
-            ),
+            ],
+            data: (invitations) => [
+              if (invitations.isEmpty)
+                EmptyStateView(
+                  icon: Icons.mail_lock_outlined,
+                  title: l10n.invitesEmpty,
+                  subtitle: canInvite ? l10n.invitesEmptyAction : null,
+                )
+              else
+                GlassList(
+                  children: [
+                    for (final invitation in invitations)
+                      InvitationListTile(
+                        key: ValueKey(invitation.id),
+                        invitation: invitation,
+                        canDelete: canInvite,
+                      ),
+                  ],
+                ),
+              // Keeps the last row clear of the FAB.
+              if (canInvite) const SizedBox(height: 72),
+            ],
           ),
         ],
       ),
@@ -113,11 +98,9 @@ class InvitesScreen extends ConsumerWidget {
   /// one-time link.
   static Future<void> createInvite(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
-    final options = await showModalBottomSheet<(int, Duration)>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
+    final options = await showGlassSheet<(int, Duration)>(
+      context,
+      title: l10n.inviteCreateTitle,
       builder: (_) => const _CreateInviteSheet(),
     );
     if (options == null || !context.mounted) return;
@@ -150,60 +133,43 @@ class _CreateInviteSheetState extends State<_CreateInviteSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        0,
-        HoomiSpacing.md,
-        HoomiSpacing.lg + MediaQuery.viewPaddingOf(context).bottom,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.inviteCreateTitle,
-              style: theme.textTheme.titleMedium,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          Text(
-            l10n.inviteCreateHint,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Text(l10n.inviteUsesLabel, style: theme.textTheme.labelLarge),
-          const SizedBox(height: HoomiSpacing.sm),
-          SettingsChoiceChips<int>(
-            options: [
-              for (final n in const [1, 5, 10, 25]) (n, '$n'),
-            ],
-            selected: _uses,
-            onSelected: (n) => setState(() => _uses = n),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Text(l10n.inviteValidForLabel, style: theme.textTheme.labelLarge),
-          const SizedBox(height: HoomiSpacing.sm),
-          SettingsChoiceChips<int>(
-            options: [
-              for (final d in const [1, 7, 30]) (d, l10n.inviteValidDays(d)),
-            ],
-            selected: _days,
-            onSelected: (d) => setState(() => _days = d),
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-          FilledButton.icon(
-            onPressed: () =>
-                Navigator.of(context).pop((_uses, Duration(days: _days))),
-            icon: const Icon(Icons.link),
-            label: Text(l10n.inviteCreate),
-          ),
-        ],
-      ),
+    final label = hText(context, 14.5, weight: FontWeight.w800);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.inviteCreateHint,
+          style: hText(context, 14.5, color: context.glass.inkSoft),
+        ),
+        const SizedBox(height: 18),
+        Text(l10n.inviteUsesLabel, style: label),
+        const SizedBox(height: 10),
+        SettingsChoiceChips<int>(
+          options: [
+            for (final n in const [1, 5, 10, 25]) (n, '$n'),
+          ],
+          selected: _uses,
+          onSelected: (n) => setState(() => _uses = n),
+        ),
+        const SizedBox(height: 18),
+        Text(l10n.inviteValidForLabel, style: label),
+        const SizedBox(height: 10),
+        SettingsChoiceChips<int>(
+          options: [
+            for (final d in const [1, 7, 30]) (d, l10n.inviteValidDays(d)),
+          ],
+          selected: _days,
+          onSelected: (d) => setState(() => _days = d),
+        ),
+        const SizedBox(height: 22),
+        HButton(
+          full: true,
+          icon: Icons.link_rounded,
+          label: l10n.inviteCreate,
+          onPressed: () =>
+              Navigator.of(context).pop((_uses, Duration(days: _days))),
+        ),
+      ],
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
 import 'package:hoomi_app/features/onboarding/ui/onboarding_screen.dart';
@@ -11,6 +12,7 @@ import 'package:hoomi_app/features/preferences/data/preferences_repository.dart'
 import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _MockDio extends Mock implements Dio {}
 
@@ -35,7 +37,9 @@ Widget _wrap(Widget child) {
   );
 }
 
-ProviderContainer _container({UserPreferences? initial}) {
+Future<ProviderContainer> _container({UserPreferences? initial}) async {
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
   final dio = _MockDio();
   const init = UserPreferences(
     locale: 'en',
@@ -60,17 +64,23 @@ ProviderContainer _container({UserPreferences? initial}) {
   );
   final repo = _StubRepo(_StubApi(dio));
   final c = ProviderContainer(
-    overrides: [preferencesRepositoryProvider.overrideWith((ref) => repo)],
+    overrides: [
+      preferencesRepositoryProvider.overrideWith((ref) => repo),
+      // The language step lists the device's cached currencies.
+      sharedPreferencesProvider.overrideWithValue(prefs),
+    ],
   );
   addTearDown(c.dispose);
   return c;
 }
 
 void main() {
-  testWidgets('wizard host cycles through steps on Next taps', (tester) async {
+  testWidgets('wizard host cycles through steps on Continue taps', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       UncontrolledProviderScope(
-        container: _container(),
+        container: await _container(),
         child: _wrap(const OnboardingScreen()),
       ),
     );
@@ -80,35 +90,29 @@ void main() {
     expect(find.byKey(const ValueKey('wizard.welcome')), findsOneWidget);
     expect(find.text('Welcome to Hoomi'), findsOneWidget);
 
-    // Advance to step 1 — Language.
+    // Advance to step 1 — Language & currency.
     await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('wizard.language')), findsOneWidget);
-    expect(find.text('Choose your language'), findsOneWidget);
+    expect(find.text('Language & currency'), findsOneWidget);
 
-    // Advance to step 2 — Currency.
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('wizard.currency')), findsOneWidget);
-    expect(find.text('Choose your currency'), findsOneWidget);
-
-    // Advance to step 3 — Modules.
-    await tester.tap(find.text('Next'));
+    // Advance to step 2 — Apps (the old currency step is part of step 1).
+    await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('wizard.modules')), findsOneWidget);
-    expect(find.text("Pick what you'll track"), findsOneWidget);
+    expect(find.text('What do you want to keep track of?'), findsOneWidget);
 
-    // Advance to step 4 — Dashboard prompt.
-    await tester.tap(find.text('Next'));
+    // Advance to step 3 — Look (replaces the old dashboard prompt).
+    await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('wizard.dashboard')), findsOneWidget);
-    expect(find.text('Your dashboard'), findsOneWidget);
+    expect(find.byKey(const ValueKey('wizard.look')), findsOneWidget);
+    expect(find.text('Pick a look'), findsOneWidget);
   });
 
   testWidgets('Back button returns to the previous step', (tester) async {
     await tester.pumpWidget(
       UncontrolledProviderScope(
-        container: _container(),
+        container: await _container(),
         child: _wrap(const OnboardingScreen()),
       ),
     );
@@ -118,7 +122,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('wizard.language')), findsOneWidget);
 
-    await tester.tap(find.text('Back'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('wizard.welcome')), findsOneWidget);
   });

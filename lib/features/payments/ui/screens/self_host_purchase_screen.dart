@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/api/server_url.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/payment_repository.dart';
 import '../../data/self_host_purchase_controller.dart';
@@ -40,46 +42,52 @@ class _SelfHostPurchaseScreenState
     return Scaffold(
       appBar: AppBar(title: Text(l10n.payWizardTitle)),
       body: SafeArea(
-        // Scrolls so the keyboard / large text never overflows a step;
+        // Scrolls so the keyboard / large text never overflows a step; the
         // capped width keeps the form readable on tablet and desktop.
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  WizardStepIndicator(currentStep: state.step, totalSteps: 3),
-                  const SizedBox(height: HoomiSpacing.lg),
-                  switch (state.step) {
-                    0 => _buildPurchaseStep(context, state),
-                    1 => _buildUrlStep(context),
-                    _ => _buildVerifyStep(context, state),
-                  },
-                ],
+        child: GlassScreen(
+          bottomBar: false,
+          children: [
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    WizardStepIndicator(currentStep: state.step, totalSteps: 3),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    GlassCard(
+                      padding: const EdgeInsets.all(20),
+                      child: switch (state.step) {
+                        0 => _buildPurchaseStep(context, state),
+                        1 => _buildUrlStep(context),
+                        _ => _buildVerifyStep(context, state),
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );
   }
 
+  TextStyle _heading(BuildContext context) =>
+      hText(context, 22, weight: FontWeight.w800, height: 1.2);
+
   Widget _buildPurchaseStep(BuildContext context, SelfHostWizardState state) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.payWizardStep1Label, style: theme.textTheme.headlineSmall),
+        Text(l10n.payWizardStep1Label, style: _heading(context)),
         const SizedBox(height: HoomiSpacing.sm),
         Text(
           l10n.payWizardStep1Body,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
+          style: hText(context, 15, color: g.inkSoft, height: 1.4),
         ),
         const SizedBox(height: HoomiSpacing.lg),
         PurchaseLoadingButton(
@@ -92,14 +100,14 @@ class _SelfHostPurchaseScreenState
               .purchase,
         ),
         if (state.error != null) ...[
-          const SizedBox(height: HoomiSpacing.md),
           Semantics(
             liveRegion: true,
-            child: Text(
-              payStoreErrorText(l10n, state.error) ?? l10n.payWizardStep1Error,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.error,
-              ),
+            child: HBanner(
+              tone: HTone.danger,
+              icon: Icons.error_outline,
+              title:
+                  payStoreErrorText(l10n, state.error) ??
+                  l10n.payWizardStep1Error,
             ),
           ),
         ],
@@ -115,10 +123,7 @@ class _SelfHostPurchaseScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.payWizardStep2Label,
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
+          Text(l10n.payWizardStep2Label, style: _heading(context)),
           const SizedBox(height: HoomiSpacing.md),
           TextFormField(
             controller: _urlController,
@@ -156,18 +161,13 @@ class _SelfHostPurchaseScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.payWizardStep3Label,
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
+        Text(l10n.payWizardStep3Label, style: _heading(context)),
         if (state.serverUrl != null) ...[
           const SizedBox(height: HoomiSpacing.xs),
           Text(
             state.serverUrl!,
             textDirection: TextDirection.ltr,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
+            style: hText(context, 15, color: context.glass.inkSoft),
           ),
         ],
         const SizedBox(height: HoomiSpacing.md),

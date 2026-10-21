@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Shows a short result message for an admin action.
@@ -13,7 +14,7 @@ void showAdminSnackBar(BuildContext context, String message) {
 
 /// Asks the admin to confirm an action. Returns true only on confirm.
 ///
-/// [destructive] paints the confirm button in the theme's error colors.
+/// [destructive] paints the confirm button in the danger tone.
 /// The actions sit in an [OverflowBar], so long labels stack instead of
 /// squeezing at narrow widths or large text.
 Future<bool> confirmAdminAction(
@@ -24,27 +25,25 @@ Future<bool> confirmAdminAction(
   bool destructive = false,
 }) async {
   final l10n = AppLocalizations.of(context)!;
-  final colorScheme = Theme.of(context).colorScheme;
   final result = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
       title: Text(title),
       content: Text(body),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.cancel,
           onPressed: () => Navigator.pop(ctx, false),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(
-          onPressed: () => Navigator.pop(ctx, true),
-          style: destructive
-              ? FilledButton.styleFrom(
-                  backgroundColor: colorScheme.error,
-                  foregroundColor: colorScheme.onError,
-                )
-              : null,
-          child: Text(confirmLabel),
-        ),
+        destructive
+            ? HButton.danger(
+                label: confirmLabel,
+                onPressed: () => Navigator.pop(ctx, true),
+              )
+            : HButton(
+                label: confirmLabel,
+                onPressed: () => Navigator.pop(ctx, true),
+              ),
       ],
     ),
   );

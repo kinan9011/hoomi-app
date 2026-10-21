@@ -405,6 +405,33 @@ void main() {
     expect(v, isNotNull);
   });
 
+  testWidgets('HSlider reports the drag end once', (tester) async {
+    final changes = <double>[];
+    final ends = <double>[];
+    await pumpGlass(
+      tester,
+      HSlider(
+        label: 'Blur',
+        value: 20,
+        min: 0,
+        max: 40,
+        step: 1,
+        onChanged: changes.add,
+        onChangeEnd: ends.add,
+      ),
+    );
+    final gesture = await tester.startGesture(
+      tester.getTopLeft(find.byType(Slider)) + const Offset(4, 14),
+    );
+    await gesture.moveBy(const Offset(40, 0));
+    await tester.pump();
+    expect(changes, isNotEmpty);
+    expect(ends, isEmpty);
+    await gesture.up();
+    await tester.pump();
+    expect(ends, hasLength(1));
+  });
+
   testWidgets('HStepper does not go below min', (tester) async {
     num value = 1;
     await pumpGlass(

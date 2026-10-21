@@ -6,9 +6,10 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/api/app_exception.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
@@ -105,23 +106,21 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
             children: [
               Text(l10n.adminBackupExportConfirmBody),
               const SizedBox(height: 8),
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
+              AdminToggleRow(
+                title: l10n.adminBackupIncludeAttachments,
                 value: includeAttachments,
-                title: Text(l10n.adminBackupIncludeAttachments),
-                onChanged: (v) =>
-                    setDialogState(() => includeAttachments = v ?? true),
+                onChanged: (v) => setDialogState(() => includeAttachments = v),
               ),
             ],
           ),
           actions: [
-            TextButton(
+            HButton.ghost(
+              label: l10n.cancel,
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text(l10n.cancel),
             ),
-            FilledButton(
+            HButton(
+              label: l10n.adminBackupExport,
               onPressed: () => Navigator.pop(ctx, true),
-              child: Text(l10n.adminBackupExport),
             ),
           ],
         ),
@@ -234,14 +233,14 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
         onRefresh: isFiles ? _notifier.loadBackups : _notifier.loadSchedules,
         slivers: [
           SliverToBoxAdapter(
-            child: TabBar(
-              controller: _tabController,
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              tabs: [
-                Tab(text: l10n.adminBackupFilesTab),
-                Tab(text: l10n.adminBackupSchedulesTab),
+            child: AdminTabSwitch(
+              icons: const [
+                Icons.folder_zip_outlined,
+                Icons.event_repeat_outlined,
               ],
+              labels: [l10n.adminBackupFilesTab, l10n.adminBackupSchedulesTab],
+              selected: _tabController.index,
+              onSelect: (i) => _tabController.index = i,
             ),
           ),
           const SliverToBoxAdapter(
@@ -269,23 +268,21 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
             children: [
               Text(
                 l10n.adminBackupActionsHint,
-                style: HoomiOneUi.subList(context)?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
+                style: hText(context, 14, color: context.glass.inkSoft),
               ),
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  FilledButton.icon(
-                    icon: const Icon(Icons.backup_outlined),
-                    label: Text(l10n.adminBackupExport),
+                  HButton(
+                    icon: Icons.backup_outlined,
+                    label: l10n.adminBackupExport,
                     onPressed: busy ? null : _export,
                   ),
-                  OutlinedButton.icon(
-                    icon: const Icon(Icons.settings_backup_restore),
-                    label: Text(l10n.adminBackupImport),
+                  HButton.glass(
+                    icon: Icons.settings_backup_restore,
+                    label: l10n.adminBackupImport,
                     onPressed: busy ? null : _import,
                   ),
                 ],
@@ -334,22 +331,17 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
               ]
             : [
                 SliverToBoxAdapter(
-                  child: HoomiOneUiInteractionBlock(
-                    padding: EdgeInsets.zero,
-                    child: Column(
-                      children: [
-                        for (var i = 0; i < backups.length; i++) ...[
-                          _BackupTile(
-                            key: ValueKey(backups[i].id),
-                            file: backups[i],
-                            state: state,
-                            onDownload: () => _download(backups[i]),
-                            onDelete: () => _deleteBackup(backups[i]),
-                          ),
-                          if (i != backups.length - 1) const Divider(height: 1),
-                        ],
-                      ],
-                    ),
+                  child: GlassList(
+                    children: [
+                      for (final file in backups)
+                        _BackupTile(
+                          key: ValueKey(file.id),
+                          file: file,
+                          state: state,
+                          onDownload: () => _download(file),
+                          onDelete: () => _deleteBackup(file),
+                        ),
+                    ],
                   ),
                 ),
               ],
@@ -359,9 +351,9 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
 
   List<Widget> _buildSchedulesTab(BuildContext context, BackupState state) {
     final l10n = AppLocalizations.of(context)!;
-    final addButton = FilledButton.tonalIcon(
-      icon: const Icon(Icons.add),
-      label: Text(l10n.adminBackupAddSchedule),
+    final addButton = HButton.tonal(
+      icon: Icons.add,
+      label: l10n.adminBackupAddSchedule,
       onPressed: state.isSubmitting ? null : () => _editSchedule(),
     );
 
@@ -401,24 +393,19 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
               ),
               const SliverToBoxAdapter(child: SizedBox(height: 12)),
               SliverToBoxAdapter(
-                child: HoomiOneUiInteractionBlock(
-                  padding: EdgeInsets.zero,
-                  child: Column(
-                    children: [
-                      for (var i = 0; i < schedules.length; i++) ...[
-                        _ScheduleTile(
-                          key: ValueKey(schedules[i].id),
-                          schedule: schedules[i],
-                          busy: state.isSubmitting,
-                          onToggle: (v) =>
-                              _notifier.setScheduleEnabled(schedules[i], v),
-                          onEdit: () => _editSchedule(schedules[i]),
-                          onDelete: () => _deleteSchedule(schedules[i]),
-                        ),
-                        if (i != schedules.length - 1) const Divider(height: 1),
-                      ],
-                    ],
-                  ),
+                child: GlassList(
+                  children: [
+                    for (final schedule in schedules)
+                      _ScheduleTile(
+                        key: ValueKey(schedule.id),
+                        schedule: schedule,
+                        busy: state.isSubmitting,
+                        onToggle: (v) =>
+                            _notifier.setScheduleEnabled(schedule, v),
+                        onEdit: () => _editSchedule(schedule),
+                        onDelete: () => _deleteSchedule(schedule),
+                      ),
+                  ],
                 ),
               ),
               SliverToBoxAdapter(
@@ -426,9 +413,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
                   padding: const EdgeInsets.only(top: 12),
                   child: Text(
                     l10n.adminBackupDestinationsNote,
-                    style: HoomiOneUi.subList(context)?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
+                    style: hText(context, 14, color: context.glass.inkSoft),
                   ),
                 ),
               ),
@@ -482,18 +467,23 @@ class _JobProgress extends StatelessWidget {
               Expanded(
                 child: Text(
                   [label, ?percent, if (module is String) module].join(' · '),
-                  style: Theme.of(context).textTheme.labelLarge,
+                  style: hText(context, 14, weight: FontWeight.w700),
                 ),
               ),
               if (onCancel != null)
-                TextButton(
+                HButton.ghost(
+                  small: true,
+                  label: l10n.adminBackupCancelJob,
                   onPressed: onCancel,
-                  child: Text(l10n.adminBackupCancelJob),
                 ),
             ],
           ),
           const SizedBox(height: 8),
-          LinearProgressIndicator(value: fraction > 0 ? fraction : null),
+          LinearProgressIndicator(
+            value: fraction > 0 ? fraction : null,
+            minHeight: 8,
+            borderRadius: BorderRadius.circular(99),
+          ),
         ],
       ),
     );
@@ -517,9 +507,7 @@ class _BackupTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final danger = theme.extension<HoomiColors>()?.danger ?? colorScheme.error;
+    final g = context.glass;
     final isDeleting = state.deletingId == file.id;
     final isDownloading = state.downloadingId == file.id;
     final metadata = l10n.adminBackupFileMetadata(
@@ -527,41 +515,41 @@ class _BackupTile extends StatelessWidget {
       _formatDate(context, file.createdAt),
     );
 
-    return ListTile(
-      minVerticalPadding: 12,
-      leading: Icon(
-        file.isScheduled ? Icons.schedule_outlined : Icons.folder_zip_outlined,
-        color: colorScheme.onSurfaceVariant,
+    return HRow(
+      leading: HThumb(
+        icon: file.isScheduled
+            ? Icons.schedule_outlined
+            : Icons.folder_zip_outlined,
+        hue: g.hue,
+        size: 40,
       ),
       title: Text(file.filename, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text(
         file.isScheduled
             ? '$metadata · ${l10n.adminBackupScheduledBadge}'
             : metadata,
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-        ),
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (isDownloading || isDeleting)
-            const Padding(
-              padding: EdgeInsets.all(12),
-              child: SizedBox.square(
-                dimension: 24,
+            const SizedBox.square(
+              dimension: 44,
+              child: Padding(
+                padding: EdgeInsets.all(10),
                 child: CircularProgressIndicator(strokeWidth: 2),
               ),
             )
           else
-            IconButton(
-              tooltip: l10n.adminBackupDownload,
-              icon: Icon(kIsWeb ? Icons.download_outlined : Icons.ios_share),
+            HIconButton(
+              label: l10n.adminBackupDownload,
+              icon: kIsWeb ? Icons.download_outlined : Icons.ios_share,
               onPressed: state.downloadingId == null ? onDownload : null,
             ),
-          IconButton(
-            tooltip: l10n.adminDelete,
-            icon: Icon(Icons.delete_outline, color: danger),
+          const SizedBox(width: 4),
+          HIconButton(
+            label: l10n.adminDelete,
+            icon: Icons.delete_outline,
             onPressed: state.deletingId == null && !isDownloading
                 ? onDelete
                 : null,
@@ -591,9 +579,8 @@ class _ScheduleTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final danger = theme.extension<HoomiColors>()?.danger ?? colorScheme.error;
+    final g = context.glass;
+    final danger = g.danger.fg;
     final lastRun = schedule.lastRunAt;
     final lines = [
       scheduleSummary(context, schedule),
@@ -603,31 +590,26 @@ class _ScheduleTile extends StatelessWidget {
       l10n.adminBackupDestinationsCount(schedule.destinations.length),
     ];
 
-    return ListTile(
-      minVerticalPadding: 12,
+    return HRow(
+      leading: Opacity(
+        opacity: schedule.enabled ? 1 : 0.55,
+        child: HThumb(icon: Icons.event_repeat_outlined, hue: g.hue, size: 40),
+      ),
       onTap: busy ? null : onEdit,
-      leading: Icon(
-        Icons.event_repeat_outlined,
-        color: schedule.enabled
-            ? colorScheme.primary
-            : colorScheme.onSurfaceVariant,
-      ),
       title: Text(schedule.name, maxLines: 2, overflow: TextOverflow.ellipsis),
-      subtitle: Text(
-        lines.join('\n'),
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-        ),
-      ),
-      isThreeLine: true,
+      subtitle: Text(lines.join('\n')),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Semantics(
-            label: l10n.adminBackupScheduleEnabled,
-            child: Switch(
-              value: schedule.enabled,
-              onChanged: busy ? null : onToggle,
+          Opacity(
+            opacity: busy ? 0.5 : 1,
+            child: IgnorePointer(
+              ignoring: busy,
+              child: HToggle(
+                value: schedule.enabled,
+                semanticLabel: l10n.adminBackupScheduleEnabled,
+                onChanged: onToggle,
+              ),
             ),
           ),
           PopupMenuButton<String>(
@@ -726,48 +708,41 @@ class _ImportDialogState extends State<_ImportDialog> {
           children: [
             Text(l10n.adminBackupImportBody),
             const SizedBox(height: 16),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.attach_file),
-              label: Text(
-                file?.name ?? l10n.adminBackupSelectFile,
-                overflow: TextOverflow.ellipsis,
-              ),
+            HButton.glass(
+              full: true,
+              icon: Icons.attach_file,
+              label: file?.name ?? l10n.adminBackupSelectFile,
               onPressed: _pick,
             ),
             const SizedBox(height: 16),
             Text(
               l10n.adminBackupStrategy,
-              style: Theme.of(context).textTheme.titleSmall,
+              style: hText(context, 14, weight: FontWeight.w800),
             ),
-            RadioGroup<String>(
-              groupValue: _strategy,
-              onChanged: (v) => setState(() => _strategy = v ?? _strategy),
-              child: Column(
-                children: [
-                  RadioListTile<String>(
-                    contentPadding: EdgeInsets.zero,
-                    value: BackupStrategy.merge,
-                    title: Text(l10n.adminBackupStrategyMerge),
-                    subtitle: Text(l10n.adminBackupStrategyMergeHelp),
-                  ),
-                  RadioListTile<String>(
-                    contentPadding: EdgeInsets.zero,
-                    value: BackupStrategy.cleanRestore,
-                    title: Text(l10n.adminBackupStrategyReplace),
-                    subtitle: Text(l10n.adminBackupStrategyReplaceHelp),
-                  ),
-                ],
-              ),
+            AdminChoiceRow(
+              title: l10n.adminBackupStrategyMerge,
+              subtitle: l10n.adminBackupStrategyMergeHelp,
+              selected: _strategy == BackupStrategy.merge,
+              onTap: () => setState(() => _strategy = BackupStrategy.merge),
+            ),
+            AdminChoiceRow(
+              divider: true,
+              title: l10n.adminBackupStrategyReplace,
+              subtitle: l10n.adminBackupStrategyReplaceHelp,
+              selected: _strategy == BackupStrategy.cleanRestore,
+              onTap: () =>
+                  setState(() => _strategy = BackupStrategy.cleanRestore),
             ),
           ],
         ),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.cancel,
           onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(
+        HButton(
+          label: l10n.adminBackupStartImport,
           onPressed: file == null
               ? null
               : () => Navigator.pop(
@@ -779,7 +754,6 @@ class _ImportDialogState extends State<_ImportDialog> {
                     bytes: file.bytes,
                   ),
                 ),
-          child: Text(l10n.adminBackupStartImport),
         ),
       ],
     );

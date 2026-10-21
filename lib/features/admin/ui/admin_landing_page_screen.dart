@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
@@ -42,7 +43,7 @@ class _AdminLandingPageScreenState
     super.initState();
     _htmlController.addListener(_onEdited);
     ref.listenManual(
-      landingPageControllerProvider.select((s) => s.content.value),
+      landingPageControllerProvider.select((s) => s.content.valueOrNull),
       (_, next) => _apply(next),
       fireImmediately: true,
     );
@@ -134,7 +135,6 @@ class _AdminLandingPageScreenState
 
   Widget _buildForm(BuildContext context, LandingPageState state) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
     final isCode = _mode == _modeCode;
 
     return Form(
@@ -146,30 +146,26 @@ class _AdminLandingPageScreenState
             title: l10n.adminLandingPageModeLabel,
             description: l10n.adminLandingPageModeDescription,
             focus: true,
-            child: RadioGroup<String>(
-              groupValue: _mode,
-              onChanged: (value) {
-                if (value == null || state.isSubmitting) return;
-                setState(() => _mode = value);
-              },
-              child: Column(
-                children: [
-                  RadioListTile<String>(
-                    value: _modeVisual,
-                    contentPadding: EdgeInsets.zero,
-                    enabled: !state.isSubmitting,
-                    title: Text(l10n.adminLandingPageModeVisual),
-                    subtitle: Text(l10n.adminLandingPageVisualHelper),
-                  ),
-                  RadioListTile<String>(
-                    value: _modeCode,
-                    contentPadding: EdgeInsets.zero,
-                    enabled: !state.isSubmitting,
-                    title: Text(l10n.adminLandingPageModeCode),
-                    subtitle: Text(l10n.adminLandingPageHtmlHelper),
-                  ),
-                ],
-              ),
+            child: Column(
+              children: [
+                AdminChoiceRow(
+                  title: l10n.adminLandingPageModeVisual,
+                  subtitle: l10n.adminLandingPageVisualHelper,
+                  selected: _mode == _modeVisual,
+                  onTap: state.isSubmitting
+                      ? null
+                      : () => setState(() => _mode = _modeVisual),
+                ),
+                AdminChoiceRow(
+                  divider: true,
+                  title: l10n.adminLandingPageModeCode,
+                  subtitle: l10n.adminLandingPageHtmlHelper,
+                  selected: _mode == _modeCode,
+                  onTap: state.isSubmitting
+                      ? null
+                      : () => setState(() => _mode = _modeCode),
+                ),
+              ],
             ),
           ),
           if (isCode) ...[
@@ -190,7 +186,7 @@ class _AdminLandingPageScreenState
                   fontFamilyFallback: const ['Courier New', 'Menlo'],
                   fontSize: 14,
                   height: 1.5,
-                  color: colorScheme.onSurface,
+                  color: context.glass.ink,
                 ),
                 minLines: 12,
                 maxLines: 24,

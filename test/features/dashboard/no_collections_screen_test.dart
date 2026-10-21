@@ -8,6 +8,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/dashboard/ui/no_collections_screen.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/no_home_sheets.dart';
 import 'package:hoomi_app/features/settings/controllers/active_group_notifier.dart';
@@ -133,10 +134,14 @@ void main() {
     ) async {
       await pump(tester);
 
-      expect(find.text('No home found'), findsOneWidget);
-      expect(find.text('Create a home'), findsOneWidget);
-      expect(find.text('Join with invite code'), findsOneWidget);
+      // Redesign: "Name your home" with the name field and Create inline,
+      // and a Join card (the old Create / Join buttons opened sheets).
+      expect(find.text('Name your home'), findsOneWidget);
+      expect(find.byKey(const ValueKey('noHomeNameField')), findsOneWidget);
+      expect(find.text('Create home'), findsOneWidget);
+      expect(find.text('Join'), findsOneWidget);
       expect(find.text('Sign out'), findsOneWidget);
+      await tester.ensureVisible(find.text('Retry'));
       await tester.tap(find.text('Retry'));
       expect(reloads, 1);
     });
@@ -149,14 +154,13 @@ void main() {
       expect(find.text("Couldn't load your home"), findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);
       expect(find.text('Create a home'), findsOneWidget);
-      expect(find.text('Join with invite code'), findsOneWidget);
+      expect(find.text('Join'), findsOneWidget);
     });
 
     testWidgets('create: empty or blank name is rejected without a request', (
       tester,
     ) async {
       await pump(tester);
-      await openSheet(tester, 'Create a home');
 
       await tester.enterText(
         find.byKey(const ValueKey('noHomeNameField')),
@@ -182,7 +186,6 @@ void main() {
         final completer = Completer<GroupInfo>();
         stubCreate(() => completer.future);
         await pump(tester);
-        await openSheet(tester, 'Create a home');
 
         await tester.enterText(
           find.byKey(const ValueKey('noHomeNameField')),
@@ -190,13 +193,16 @@ void main() {
         );
         await submit(tester, 'Create home');
 
-        final saving = tester.widget<FilledButton>(
-          find.ancestor(
-            of: find.byType(CircularProgressIndicator),
-            matching: find.byType(FilledButton),
+        // HButton(loading:) ignores taps and shows a spinner.
+        final submitButton = find.widgetWithText(HButton, 'Create home');
+        expect(tester.widget<HButton>(submitButton).loading, isTrue);
+        expect(
+          find.descendant(
+            of: submitButton,
+            matching: find.byType(CircularProgressIndicator),
           ),
+          findsOneWidget,
         );
-        expect(saving.onPressed, isNull);
         verify(
           () => repo.createGroup(
             'Our flat',
@@ -210,7 +216,9 @@ void main() {
 
         expect(active.calls, [_created]);
         expect(reloads, 1);
-        expect(find.text('Create home'), findsNothing); // sheet closed
+        // Inline (no sheet to close): done saving; the reload swaps the
+        // screen for the dashboard.
+        expect(tester.widget<HButton>(submitButton).loading, isFalse);
         expect(find.text('Welcome to Our flat'), findsOneWidget);
         // Created group already has its currency: no extra fetch.
         verifyNever(
@@ -230,7 +238,6 @@ void main() {
         ),
       );
       await pump(tester);
-      await openSheet(tester, 'Create a home');
 
       await tester.enterText(
         find.byKey(const ValueKey('noHomeNameField')),
@@ -246,9 +253,10 @@ void main() {
       expect(active.calls, isEmpty);
       expect(reloads, 0);
       // Submit is enabled again for a retry.
-      final button = tester.widget<FilledButton>(
-        find.widgetWithText(FilledButton, 'Create home'),
+      final button = tester.widget<HButton>(
+        find.widgetWithText(HButton, 'Create home'),
       );
+      expect(button.loading, isFalse);
       expect(button.onPressed, isNotNull);
     });
 
@@ -259,7 +267,6 @@ void main() {
         () => Future.error(const ServerException(message: 'Unknown Error')),
       );
       await pump(tester);
-      await openSheet(tester, 'Create a home');
 
       await tester.enterText(
         find.byKey(const ValueKey('noHomeNameField')),
@@ -276,7 +283,7 @@ void main() {
       (tester) async {
         stubAccept(() async => _joined);
         await pump(tester);
-        await openSheet(tester, 'Join with invite code');
+        await openSheet(tester, 'Join');
 
         // Typed in lower case; base32 codes are upper case.
         await tester.enterText(
@@ -305,7 +312,7 @@ void main() {
     ) async {
       stubAccept(() async => _joined);
       await pump(tester);
-      await openSheet(tester, 'Join with invite code');
+      await openSheet(tester, 'Join');
 
       await tester.enterText(
         find.byKey(const ValueKey('noHomeCodeField')),
@@ -328,7 +335,7 @@ void main() {
       tester,
     ) async {
       await pump(tester);
-      await openSheet(tester, 'Join with invite code');
+      await openSheet(tester, 'Join');
 
       await tester.enterText(
         find.byKey(const ValueKey('noHomeCodeField')),
@@ -355,7 +362,7 @@ void main() {
         () => Future.error(const NotFoundException(message: 'Not Found')),
       );
       await pump(tester);
-      await openSheet(tester, 'Join with invite code');
+      await openSheet(tester, 'Join');
 
       await tester.enterText(
         find.byKey(const ValueKey('noHomeCodeField')),
@@ -391,7 +398,7 @@ void main() {
           ),
         );
         await pump(tester);
-        await openSheet(tester, 'Join with invite code');
+        await openSheet(tester, 'Join');
         await tester.enterText(
           find.byKey(const ValueKey('noHomeCodeField')),
           _token,
@@ -416,7 +423,7 @@ void main() {
         ),
       );
       await pump(tester);
-      await openSheet(tester, 'Join with invite code');
+      await openSheet(tester, 'Join');
       await tester.enterText(
         find.byKey(const ValueKey('noHomeCodeField')),
         _token,
@@ -492,16 +499,14 @@ void main() {
         TextDirection.rtl,
       );
 
-      await openSheet(tester, 'إنشاء منزل');
+      // Create is inline on the screen now.
       await tester.enterText(find.byKey(const ValueKey('noHomeNameField')), '');
       await submit(tester, 'إنشاء المنزل');
       await tester.pump();
       expect(find.text('أدخل اسمًا لمنزلك'), findsOneWidget);
       expect(tester.takeException(), isNull);
-      await tester.tap(find.text('إلغاء'));
-      await tester.pumpAndSettle();
 
-      await openSheet(tester, 'الانضمام برمز دعوة');
+      await openSheet(tester, 'انضم');
       await tester.enterText(
         find.byKey(const ValueKey('noHomeCodeField')),
         _token,
@@ -512,9 +517,67 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets(
+      'create sheet (group switcher): cancel, then create closes it',
+      (tester) async {
+        stubCreate(() async => _created);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              settingsRepositoryProvider.overrideWithValue(repo),
+              activeGroupNotifierProvider.overrideWith((ref) => active),
+            ],
+            child: MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              theme: AppTheme.buildTheme(
+                state: AppearanceState(),
+                brightness: Brightness.light,
+              ),
+              home: Scaffold(
+                body: Builder(
+                  builder: (context) => TextButton(
+                    onPressed: () =>
+                        showCreateHomeSheet(context, onDone: () => reloads++),
+                    child: const Text('open'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        expect(find.text('Create a home'), findsOneWidget); // sheet title
+        await tester.tap(find.text('Cancel'));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('noHomeNameField')), findsNothing);
+
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const ValueKey('noHomeNameField')),
+          '  Our flat  ',
+        );
+        await submit(tester, 'Create home');
+        await tester.pumpAndSettle();
+        verify(
+          () => repo.createGroup(
+            'Our flat',
+            skipTenant: true,
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
+        expect(active.calls, [_created]);
+        expect(reloads, 1);
+        expect(find.text('Create home'), findsNothing); // sheet closed
+        expect(find.text('Welcome to Our flat'), findsOneWidget);
+      },
+    );
+
     testWidgets('renders in dark mode', (tester) async {
       await pump(tester, brightness: Brightness.dark);
-      await openSheet(tester, 'Join with invite code');
+      await openSheet(tester, 'Join');
       expect(tester.takeException(), isNull);
       expect(find.text('Join a home'), findsOneWidget);
     });

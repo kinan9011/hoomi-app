@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
 
-/// Inline error panel. Also used outside auth (settings, trash, …), so the
-/// API stays a plain message.
+/// Inline error panel: a danger [HBanner] announced as a live region. Also
+/// used outside auth (settings, trash, …), so the API stays a plain message.
 class AuthErrorBanner extends StatelessWidget {
   const AuthErrorBanner({super.key, required this.message});
 
@@ -13,31 +13,14 @@ class AuthErrorBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Semantics(
       liveRegion: true,
       container: true,
-      child: Container(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        decoration: BoxDecoration(
-          color: colors.errorContainer,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.error_outline, size: 20, color: colors.onErrorContainer),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(
-              child: Text(
-                message,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.onErrorContainer,
-                ),
-              ),
-            ),
-          ],
-        ),
+      child: HBanner(
+        tone: HTone.danger,
+        icon: Icons.error_outline_rounded,
+        title: message,
+        margin: EdgeInsets.zero,
       ),
     );
   }

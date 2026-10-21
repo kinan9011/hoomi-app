@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
 import '../models/auth_models.dart';
@@ -54,7 +55,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final authState = ref.watch(authControllerProvider);
 
     final showBackendError =
@@ -63,11 +64,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final isSubmitting =
         _submitting || authState.status == AuthStatus.authenticating;
 
-    final fieldStyle = TextStyle(
-      fontSize: 14,
-      fontWeight: FontWeight.w400,
-      color: isSubmitting ? colors.inkMuted : colors.ink,
-    );
+    final fieldStyle = authFieldStyle(context, enabled: !isSubmitting);
 
     final passwordToggle = PasswordVisibilityButton(
       obscured: _obscurePassword,
@@ -108,13 +105,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.name],
-                decoration: authInputDecoration(colors),
+                decoration: authFieldDecoration(context),
                 onFieldSubmitted: (_) => _emailFocus.requestFocus(),
                 validator: (value) => (value == null || value.trim().isEmpty)
                     ? l10n.registerNameRequired
                     : null,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: HoomiSpacing.md),
 
               AuthFieldLabel(l10n.email),
               TextFormField(
@@ -128,7 +125,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 autocorrect: false,
                 enableSuggestions: false,
                 autofillHints: const [AutofillHints.email],
-                decoration: authInputDecoration(colors),
+                decoration: authFieldDecoration(context),
                 onFieldSubmitted: (_) => _groupTokenFocus.requestFocus(),
                 validator: (value) {
                   final trimmed = value?.trim() ?? '';
@@ -139,7 +136,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   return null;
                 },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: HoomiSpacing.md),
 
               AuthFieldLabel(l10n.groupTokenLabel),
               TextFormField(
@@ -151,12 +148,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 autocorrect: false,
                 enableSuggestions: false,
                 textInputAction: TextInputAction.next,
-                decoration: authInputDecoration(
-                  colors,
-                ).copyWith(helperText: l10n.authGroupTokenHelper),
+                decoration: authFieldDecoration(
+                  context,
+                  helperText: l10n.authGroupTokenHelper,
+                ),
                 onFieldSubmitted: (_) => _passwordFocus.requestFocus(),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: HoomiSpacing.md),
 
               AuthFieldLabel(l10n.password),
               TextFormField(
@@ -170,8 +168,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 enableSuggestions: false,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.newPassword],
-                decoration: authInputDecoration(
-                  colors,
+                decoration: authFieldDecoration(
+                  context,
                   suffixIcon: passwordToggle,
                 ),
                 onFieldSubmitted: (_) => _confirmPasswordFocus.requestFocus(),
@@ -186,7 +184,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   return null;
                 },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: HoomiSpacing.md),
 
               AuthFieldLabel(l10n.confirmPasswordLabel),
               TextFormField(
@@ -200,7 +198,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 enableSuggestions: false,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.newPassword],
-                decoration: authInputDecoration(colors),
+                decoration: authFieldDecoration(context),
                 onFieldSubmitted: (_) => _submit(),
                 validator: (v) => (v == null || v.isEmpty)
                     ? l10n.registerConfirmPasswordRequired
@@ -208,7 +206,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           ? l10n.registerPasswordMismatch
                           : null),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: HoomiSpacing.md),
 
               FormField<bool>(
                 initialValue: _termsAccepted,
@@ -228,21 +226,34 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             },
                       title: Text(
                         l10n.registerTermsLabel,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: isSubmitting ? colors.inkMuted : colors.ink,
+                        style: hText(
+                          context,
+                          14.5,
+                          color: isSubmitting ? g.inkMuted : g.ink,
                         ),
                       ),
                       controlAffinity: ListTileControlAffinity.leading,
                       contentPadding: EdgeInsets.zero,
-                      activeColor: colors.accent,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(g.radius),
+                      ),
+                      checkboxShape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      activeColor: g.accent,
+                      checkColor: g.accentInk,
                     ),
                     if (field.hasError)
                       Padding(
                         padding: const EdgeInsetsDirectional.only(start: 12),
                         child: Text(
                           field.errorText!,
-                          style: TextStyle(color: colors.danger, fontSize: 12),
+                          style: hText(
+                            context,
+                            13,
+                            weight: FontWeight.w700,
+                            color: g.danger.fg,
+                          ),
                         ),
                       ),
                   ],
@@ -250,29 +261,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               ),
               const SizedBox(height: HoomiSpacing.md),
 
-              FilledButton(
+              HButton(
                 key: const Key('register.submit'),
-                onPressed: isSubmitting ? null : _submit,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 14,
-                    horizontal: HoomiSpacing.md,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-                  ),
-                ),
-                child: isSubmitting
-                    ? SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.5,
-                          semanticsLabel: l10n.createAccountCta,
-                          color: Theme.of(context).colorScheme.onPrimary,
-                        ),
-                      )
-                    : Text(l10n.createAccountCta, textAlign: TextAlign.center),
+                full: true,
+                loading: isSubmitting,
+                label: l10n.createAccountCta,
+                // `loading` ignores taps and keeps the button undimmed.
+                onPressed: _submit,
               ),
               const SizedBox(height: HoomiSpacing.md),
 
@@ -282,14 +277,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 children: [
                   Text(
                     l10n.alreadyHaveAccountPrompt,
-                    style: TextStyle(fontSize: 13, color: colors.inkSoft),
+                    style: hText(context, 14.5, color: g.inkSoft),
                   ),
-                  TextButton(
+                  HButton.ghost(
+                    label: l10n.signInInstead,
                     onPressed: isSubmitting ? null : widget.onSignIn,
-                    child: Text(
-                      l10n.signInInstead,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
                   ),
                 ],
               ),

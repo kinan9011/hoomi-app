@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/auth_providers_controller.dart';
 import '../models/admin_models.dart';
@@ -40,15 +40,14 @@ class AdminAuthScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(authProvidersControllerProvider);
     final notifier = ref.read(authProvidersControllerProvider.notifier);
-    final hasProviders = state.providers.value?.isNotEmpty ?? false;
+    final hasProviders = state.providers.valueOrNull?.isNotEmpty ?? false;
 
     return Scaffold(
       // appBar: showAppBar ? _buildAppBar(context) : null,
-      floatingActionButton: hasProviders
-          ? FloatingActionButton.extended(
-              icon: const Icon(Icons.add),
-              label: Text(l10n.adminAuthAddProvider),
-              onPressed: state.isSubmitting ? null : () => _openEditor(context),
+      floatingActionButton: hasProviders && !state.isSubmitting
+          ? HFab(
+              label: l10n.adminAuthAddProvider,
+              onPressed: () => _openEditor(context),
             )
           : null,
       body: AdminSectionBody(
@@ -88,32 +87,26 @@ class AdminAuthScreen extends ConsumerWidget {
                       icon: Icons.key_outlined,
                       title: l10n.adminAuthEmptyHeading,
                       subtitle: l10n.adminAuthEmptyBody,
-                      action: FilledButton.icon(
+                      action: HButton(
                         onPressed: () => _openEditor(context),
-                        icon: const Icon(Icons.add),
-                        label: Text(l10n.adminAuthAddProvider),
+                        icon: Icons.add_rounded,
+                        label: l10n.adminAuthAddProvider,
                       ),
                     ),
                   ),
                 ]
               : [
                   SliverToBoxAdapter(
-                    child: HoomiOneUiInteractionBlock(
-                      padding: EdgeInsets.zero,
-                      child: Column(
-                        children: [
-                          for (var i = 0; i < providers.length; i++) ...[
-                            AuthProviderListTile(
-                              key: ValueKey(providers[i].slug),
-                              provider: providers[i],
-                              onEdit: () =>
-                                  _openEditor(context, existing: providers[i]),
-                            ),
-                            if (i != providers.length - 1)
-                              const Divider(height: 1),
-                          ],
-                        ],
-                      ),
+                    child: GlassList(
+                      children: [
+                        for (final provider in providers)
+                          AuthProviderListTile(
+                            key: ValueKey(provider.slug),
+                            provider: provider,
+                            onEdit: () =>
+                                _openEditor(context, existing: provider),
+                          ),
+                      ],
                     ),
                   ),
                   // Room for the extended FAB over the last row.

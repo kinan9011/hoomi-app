@@ -50,7 +50,10 @@ void main() {
 
     test('admin shell uses scroll-safe navigation for all destinations', () {
       final source = File('$adminUiRoot/admin_shell.dart').readAsStringSync();
-      expect(source, contains('NavigationDrawer('));
+      // Hub pattern: the sidebar/drawer menu is a scrolling ListView of
+      // shared NavRow rows (was a Material NavigationDrawer).
+      expect(source, contains('NavRow('));
+      expect(source, isNot(contains('NavigationDrawer(')));
       expect(source, isNot(contains('NavigationRail(')));
     });
 

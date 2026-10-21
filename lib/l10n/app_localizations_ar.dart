@@ -352,6 +352,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminPanelTitle => 'لوحة الإدارة';
 
   @override
+  String get adminShellGroupPeople => 'الأشخاص والفوترة';
+
+  @override
+  String get adminShellGroupContent => 'المحتوى';
+
+  @override
+  String get adminShellGroupInstance => 'المثيل';
+
+  @override
   String get adminPrivacyUrl => 'رابط الخصوصية';
 
   @override
@@ -722,6 +731,142 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearanceTextSizeLargest => 'الأكبر';
+
+  @override
+  String get appearanceSubtitle => 'تظهر التغييرات فورًا.';
+
+  @override
+  String get appearanceStartFromStyle => 'ابدأ من نمط';
+
+  @override
+  String get appearancePresetFrost => 'صقيع';
+
+  @override
+  String get appearancePresetAurora => 'شفق';
+
+  @override
+  String get appearancePresetDaylight => 'ضوء النهار';
+
+  @override
+  String get appearanceColours => 'الألوان';
+
+  @override
+  String get appearanceMainColour => 'اللون الرئيسي';
+
+  @override
+  String get appearanceFineTuneColour => 'ضبط اللون بدقة';
+
+  @override
+  String get appearanceCustomColour => 'لون مخصص…';
+
+  @override
+  String get appearanceBackground => 'الخلفية';
+
+  @override
+  String get appearanceBgBlobs => 'فقاعات';
+
+  @override
+  String get appearanceBgGradient => 'تدرّج';
+
+  @override
+  String get appearanceBgPlain => 'سادة';
+
+  @override
+  String get appearanceGlassCards => 'الزجاج والبطاقات';
+
+  @override
+  String get appearanceBlur => 'التمويه';
+
+  @override
+  String get appearanceBlurOff => 'إيقاف';
+
+  @override
+  String get appearanceCardCover => 'تغطية البطاقة';
+
+  @override
+  String get appearanceGlassColour => 'لون الزجاج';
+
+  @override
+  String get appearanceTintNeutral => 'محايد';
+
+  @override
+  String get appearanceTintTinted => 'ملوّن';
+
+  @override
+  String get appearanceCornerRoundness => 'استدارة الزوايا';
+
+  @override
+  String get appearanceCornerSharp => 'حادة';
+
+  @override
+  String get appearanceCornerSoft => 'ناعمة';
+
+  @override
+  String get appearanceCornerRound => 'مستديرة';
+
+  @override
+  String get appearanceTextSample => 'هكذا سيظهر النص في كل أنحاء Hoomi.';
+
+  @override
+  String get appearanceSpacing => 'المسافات';
+
+  @override
+  String get appearanceHomeScreen => 'الشاشة الرئيسية';
+
+  @override
+  String get appearanceHomeHint =>
+      'امزج أيقونات التطبيقات والأدوات كما تحب. ابدأ من تخطيط ثم عدّله.';
+
+  @override
+  String get appearanceHomeSetIcons => 'تم ضبط الرئيسية على الأيقونات';
+
+  @override
+  String get appearanceHomeSetWidgets => 'تم ضبط الرئيسية على الأدوات';
+
+  @override
+  String get appearanceHomeSetMix => 'تم ضبط الرئيسية على مزيج';
+
+  @override
+  String get appearanceGoToHomeEdit => 'انتقل إلى الرئيسية واضغط تعديل';
+
+  @override
+  String get appearanceBottomBar => 'الشريط السفلي';
+
+  @override
+  String get appearanceShortcuts => 'الاختصارات (حتى 3)';
+
+  @override
+  String get appearanceShortcutsNote =>
+      'الرئيسية والمسح والمزيد موجودة دائمًا في الشريط.';
+
+  @override
+  String appearanceShortcutMoveEarlier(String name) {
+    return 'تقديم $name';
+  }
+
+  @override
+  String appearanceShortcutRemove(String name) {
+    return 'إزالة $name';
+  }
+
+  @override
+  String get appearanceAddShortcut => 'إضافة اختصار';
+
+  @override
+  String get appearanceMenuSidebar => 'القائمة والشريط الجانبي';
+
+  @override
+  String get appearanceResetTitle => 'إعادة التعيين إلى الافتراضي؟';
+
+  @override
+  String get appearanceResetBody =>
+      'سيعيد هذا نمط الصقيع والرئيسية والشريط السفلي والقائمة الافتراضية.';
+
+  @override
+  String get appearanceResetConfirm => 'إعادة تعيين';
+
+  @override
+  String get appearanceResetDone => 'تمت العودة إلى المظهر الافتراضي';
 
   @override
   String get apply => 'تطبيق';
@@ -6816,6 +6961,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginPasswordRequired => 'كلمة المرور مطلوبة';
 
   @override
+  String loginServerRow(String host) {
+    return 'الخادم: $host';
+  }
+
+  @override
+  String get loginServerChange => 'تغيير';
+
+  @override
   String get maintenanceAddAction => 'إضافة صيانة';
 
   @override
@@ -7349,6 +7502,88 @@ class AppLocalizationsAr extends AppLocalizations {
   String get more => 'المزيد';
 
   @override
+  String moreProfileRole(String collection, String role) {
+    return '$collection · $role';
+  }
+
+  @override
+  String get moreHousehold => 'المنزل';
+
+  @override
+  String get moreInviteSomeone => 'دعوة شخص';
+
+  @override
+  String get moreInviteSomeoneSub => 'أرسل رابطًا أو رمزًا';
+
+  @override
+  String get moreSwitchHousehold => 'تبديل المنزل';
+
+  @override
+  String get moreCollectionSettings => 'إعدادات المجموعة';
+
+  @override
+  String get moreMakeItYours => 'اجعله على ذوقك';
+
+  @override
+  String get moreLookAndFeelSub => 'الألوان، الزجاج، حجم النص';
+
+  @override
+  String get moreYourAppsSub => 'تشغيل التطبيقات أو إيقافها';
+
+  @override
+  String get moreAllAppsSub => 'افتح أيًّا من تطبيقاتك';
+
+  @override
+  String get moreAccessData => 'الوصول والبيانات';
+
+  @override
+  String moreNotificationsNew(int count) {
+    return '$count جديدة';
+  }
+
+  @override
+  String get moreNotificationsNone => 'لا جديد';
+
+  @override
+  String get moreSecurity => 'الأمان وتسجيل الدخول';
+
+  @override
+  String get moreSecuritySub => 'التحقق بخطوتين، مفاتيح المرور، الجلسات';
+
+  @override
+  String get moreSyncBackup => 'المزامنة والنسخ الاحتياطي';
+
+  @override
+  String get moreHelp => 'المساعدة';
+
+  @override
+  String get moreHelpTips => 'المساعدة والنصائح';
+
+  @override
+  String get moreHelpTipsSub => 'أدلة وروابط الدعم';
+
+  @override
+  String get moreHelpDocs => 'التوثيق';
+
+  @override
+  String get moreHelpReportBug => 'الإبلاغ عن خطأ';
+
+  @override
+  String get moreHelpRequestFeature => 'طلب ميزة';
+
+  @override
+  String get moreShowWelcome => 'عرض الترحيب مجددًا';
+
+  @override
+  String get moreShowWelcomeSub => 'أعد الخطوات الأولى';
+
+  @override
+  String get moreAdvanced => 'متقدم';
+
+  @override
+  String get moreAdvancedSub => 'عنوان الخادم وخيارات المطوّر';
+
+  @override
   String get name => 'الاسم';
 
   @override
@@ -7641,6 +7876,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingWelcomeTitle => 'مرحبًا بك في Hoomi';
+
+  @override
+  String get onboardingWelcomeLead =>
+      'تابع كل ما في منزلك: أغراضك وطعامك وفواتيرك والمزيد. كل شيء في مكان واحد، ومشترك مع عائلتك.';
+
+  @override
+  String get onboardingLangCurrencyTitle => 'اللغة والعملة';
+
+  @override
+  String get onboardingLangCurrencySubtitle =>
+      'اختر اللغة التي يحدّثك بها Hoomi وطريقة عرض الأسعار.';
+
+  @override
+  String get onboardingLanguage => 'اللغة';
+
+  @override
+  String get onboardingCurrency => 'العملة';
+
+  @override
+  String get onboardingAppsTitle => 'ما الذي تريد متابعته؟';
+
+  @override
+  String onboardingAppsSubtitle(String items, String rooms) {
+    return 'اختر ما تشاء. $items و$rooms مضمّنة دائمًا.';
+  }
+
+  @override
+  String get onboardingLookTitle => 'اختر مظهرًا';
+
+  @override
+  String get onboardingLookSubtitle =>
+      'يمكنك تغيير الألوان والزجاج وحجم النص لاحقًا من «المظهر».';
+
+  @override
+  String get onboardingContinue => 'متابعة';
+
+  @override
+  String get onboardingContinueToSignIn => 'المتابعة إلى تسجيل الدخول';
+
+  @override
+  String get onboardingDone => 'تم';
+
+  @override
+  String get onboardingFinishError =>
+      'تعذّر إكمال الإعداد. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get onboardingSkip => 'تخطٍّ';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get splashWordmark => 'هومي';
+
+  @override
+  String get splashTagline => 'منزلك، منظَّم.';
 
   @override
   String get openModuleDrawer => 'افتح درج الوحدات';
@@ -13331,6 +13625,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get securityAuthenticatorApp => 'تطبيق المصادقة';
 
   @override
+  String get securityStatusOn => 'مفعّل';
+
+  @override
+  String get securityStatusOff => 'متوقف';
+
+  @override
   String get securityDangerZone => 'منطقة الخطر';
 
   @override
@@ -13630,6 +13930,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsModulesTitle => 'الوحدات';
+
+  @override
+  String get modulesYourAppsTitle => 'تطبيقاتك';
+
+  @override
+  String get modulesYourAppsSubtitle =>
+      'فعّل ما تحتاجه فقط. يمكنك التغيير في أي وقت.';
+
+  @override
+  String modulesTurnedOn(String name) {
+    return 'تم تفعيل $name';
+  }
+
+  @override
+  String modulesTurnedOff(String name) {
+    return 'تم إيقاف $name';
+  }
 
   @override
   String get settingsPlaceholderBody =>
@@ -23839,6 +24156,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String dashboardNoHomeWelcome(String name) {
     return 'مرحبًا بك في $name';
   }
+
+  @override
+  String get noHomeTitle => 'سمِّ منزلك';
+
+  @override
+  String get noHomeSubtitle => 'سيرى أفراد العائلة الذين تدعوهم هذا الاسم.';
+
+  @override
+  String get noHomeInvitePrompt =>
+      'هل وصلتك دعوة من أحد؟ يمكنك الانضمام إلى منزله بدلًا من ذلك.';
+
+  @override
+  String get noHomeJoin => 'انضم';
 
   @override
   String get dashboardHomeLoadErrorTitle => 'تعذّر تحميل منزلك';

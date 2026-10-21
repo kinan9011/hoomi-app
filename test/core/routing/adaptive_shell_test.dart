@@ -30,6 +30,7 @@ import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:hoomi_app/features/shell/widgets/desk_sidebar.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_drawer.dart';
 import 'package:hoomi_app/features/shell/widgets/glass_bottom_bar.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -505,11 +506,16 @@ void main() {
     await pumpShellApp(tester, width: 390, initialLocation: Routes.more_);
     await tester.tap(find.byTooltip('Open menu'));
     await tester.pumpAndSettle();
-    expect(find.text('Your apps'), findsOneWidget);
+    // The More hub lists "Your apps" too; look only inside the drawer.
+    final drawerYourApps = find.descendant(
+      of: find.byType(GlassDrawer),
+      matching: find.text('Your apps'),
+    );
+    expect(drawerYourApps, findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Your apps'), findsNothing);
+    expect(drawerYourApps, findsNothing);
     expect(routerLocation(tester), Routes.more_);
   });
 

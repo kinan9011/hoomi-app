@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/auth/passkeys.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/data/social_login.dart';
 import '../../data/security_controller.dart';
@@ -46,32 +48,58 @@ class _SecurityWebAuthnSectionState
       return const SizedBox.shrink();
     }
 
-    return SecurityMethodCard(
-      icon: Icons.fingerprint,
-      title: l10n.securityPasskeyTitle,
+    final registered = passkeys.isEmpty ? count : passkeys.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SecurityMethodBody(
-          count == 0 && passkeys.isEmpty
-              ? l10n.profilePasskeyNone
-              : l10n.securityPasskeysRegistered(
-                  passkeys.isEmpty ? count : passkeys.length,
-                ),
-        ),
-        for (final passkey in passkeys)
-          _PasskeyTile(key: ValueKey(passkey.id), passkey: passkey),
-        const SizedBox(height: HoomiSpacing.sm),
-        if (canAdd)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton.icon(
-              key: const Key('security.passkey.add'),
-              onPressed: _adding ? null : _add,
-              icon: const Icon(Icons.add),
-              label: Text(l10n.profilePasskeyAdd),
+        SecurityMethodCard(
+          icon: Icons.fingerprint,
+          title: l10n.securityPasskeyTitle,
+          children: [
+            SecurityStatusPill(
+              label: registered == 0
+                  ? l10n.securityStatusOff
+                  : l10n.securityStatusOn,
+              tone: registered == 0 ? HTone.warn : HTone.ok,
+              icon: registered == 0
+                  ? Icons.shield_outlined
+                  : Icons.check_circle_outline_rounded,
             ),
-          )
-        else
-          SecurityMethodBody(l10n.profilePasskeyAddOnWeb),
+            SecurityMethodBody(
+              count == 0 && passkeys.isEmpty
+                  ? l10n.profilePasskeyNone
+                  : l10n.securityPasskeysRegistered(registered),
+            ),
+            if (!canAdd) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              SecurityMethodBody(l10n.profilePasskeyAddOnWeb),
+            ],
+          ],
+        ),
+        if (passkeys.isNotEmpty) ...[
+          const SizedBox(height: HoomiSpacing.md),
+          GlassList(
+            children: [
+              for (final (i, passkey) in passkeys.indexed)
+                _PasskeyTile(
+                  key: ValueKey(passkey.id),
+                  passkey: passkey,
+                  divider: i > 0,
+                ),
+            ],
+          ),
+        ],
+        if (canAdd) ...[
+          const SizedBox(height: HoomiSpacing.md),
+          HButton.tonal(
+            key: const Key('security.passkey.add'),
+            icon: Icons.add_rounded,
+            label: l10n.profilePasskeyAdd,
+            full: true,
+            loading: _adding,
+            onPressed: _adding ? null : _add,
+          ),
+        ],
       ],
     );
   }
@@ -111,9 +139,10 @@ class _SecurityWebAuthnSectionState
 enum _PasskeyAction { rename, remove }
 
 class _PasskeyTile extends ConsumerWidget {
-  const _PasskeyTile({super.key, required this.passkey});
+  const _PasskeyTile({super.key, required this.passkey, this.divider = false});
 
   final WebAuthnCredential passkey;
+  final bool divider;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -122,13 +151,11 @@ class _PasskeyTile extends ConsumerWidget {
       Localizations.localeOf(context).toLanguageTag(),
     );
     final lastUsed = passkey.lastUsedAt;
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.key_outlined),
+    return HRow(
+      divider: divider,
+      leading: const ProfileIconSquare(Icons.key_outlined),
       title: Text(
         passkey.name.trim().isEmpty ? l10n.profilePasskeyUnnamed : passkey.name,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
       ),
       subtitle: Text(
         lastUsed != null
@@ -138,6 +165,8 @@ class _PasskeyTile extends ConsumerWidget {
               ),
       ),
       trailing: PopupMenuButton<_PasskeyAction>(
+        tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+        iconColor: context.glass.inkMuted,
         onSelected: (action) => switch (action) {
           _PasskeyAction.rename => _rename(context, ref, l10n),
           _PasskeyAction.remove => _remove(context, ref, l10n),

@@ -4,17 +4,20 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
-import '../../../core/widgets/section_header.dart';
-import '../../../core/widgets/settings_card.dart';
-import '../../../core/widgets/settings_tile.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
+import '../../auth/ui/auth_fields.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../controllers/tools_controller.dart';
 import 'widgets/settings_error_text.dart';
+import 'widgets/settings_row_icon.dart';
 
+/// Tools hub (Hub pattern): import/export/backup links, maintenance
+/// utilities and the owner-only wipe, each a `GlassList` of rows. Utilities
+/// and the wipe ask in a glass sheet first.
 class ToolsScreen extends ConsumerWidget {
   const ToolsScreen({super.key});
 
@@ -22,6 +25,7 @@ class ToolsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(toolsControllerProvider);
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     final user = ref.watch(authControllerProvider).user;
     final canEdit = user?.can('items:edit') ?? false;
     // Wiping needs the collection's Owner role (403 owner_required).
@@ -29,44 +33,43 @@ class ToolsScreen extends ConsumerWidget {
     final canBackup =
         (user?.isSuperuser ?? false) || (user?.can('backups:view') ?? false);
 
-    Widget sectionHeader(String label) => Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.xs,
-        HoomiSpacing.lg,
-        HoomiSpacing.xs,
-        HoomiSpacing.sm,
-      ),
-      child: SectionHeader(label: label),
+    Widget spinner() => const SizedBox.square(
+      dimension: 24,
+      child: CircularProgressIndicator(strokeWidth: 2),
     );
+
+    Widget link(IconData icon, String title, String body, VoidCallback onTap) =>
+        HRow(
+          leading: SettingsRowIcon(icon),
+          title: Text(title),
+          subtitle: Text(body),
+          trailing: ExcludeSemantics(
+            child: Icon(Icons.chevron_right_rounded, color: g.inkMuted),
+          ),
+          onTap: onTap,
+        );
 
     Widget utility(
       ToolsAction action,
       IconData icon,
       String title,
       String body,
-    ) {
-      final running = state.running == action;
-      return SettingsTile(
-        icon: icon,
-        title: title,
-        subtitle: body,
-        trailing: running
-            ? const SizedBox.square(
-                dimension: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : null,
-        onTap: state.isSubmitting
-            ? null
-            : () => _runUtility(context, ref, action, title, body),
-      );
-    }
+    ) => HRow(
+      leading: SettingsRowIcon(icon),
+      title: Text(title),
+      subtitle: Text(body),
+      trailing: state.running == action ? spinner() : null,
+      onTap: state.isSubmitting
+          ? null
+          : () => _runUtility(context, ref, action, title, body),
+    );
 
-    return ResponsiveScaffold(
-      appBar: AppBar(title: Text(l10n.toolsTile)),
-      body: ListView(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(context),
         children: [
+          BigTitle(title: l10n.toolsTile),
           if (state.sectionError != null)
             AuthErrorBanner(
               message: settingsErrorText(
@@ -76,28 +79,28 @@ class ToolsScreen extends ConsumerWidget {
               ),
             ),
 
-          sectionHeader(l10n.toolsSectionData),
-          SettingsCard(
+          SecTitle(title: l10n.toolsSectionData),
+          GlassList(
             children: [
-              SettingsTile(
-                icon: Icons.swap_vert,
-                title: l10n.importsTitle,
-                subtitle: l10n.toolsCsvExportDescription,
-                onTap: () => context.push(Routes.settingsImports_),
+              link(
+                Icons.swap_vert_rounded,
+                l10n.importsTitle,
+                l10n.toolsCsvExportDescription,
+                () => context.push(Routes.settingsImports_),
               ),
               if (canBackup)
-                SettingsTile(
-                  icon: Icons.backup_outlined,
-                  title: l10n.adminBackupTitle,
-                  subtitle: l10n.toolsBackupExportDescription,
-                  onTap: () => context.push(Routes.adminBackup_),
+                link(
+                  Icons.backup_outlined,
+                  l10n.adminBackupTitle,
+                  l10n.toolsBackupExportDescription,
+                  () => context.push(Routes.adminBackup_),
                 ),
             ],
           ),
 
           if (canEdit) ...[
-            sectionHeader(l10n.toolsSectionUtilities),
-            SettingsCard(
+            SecTitle(title: l10n.toolsSectionUtilities),
+            GlassList(
               children: [
                 utility(
                   ToolsAction.ensureAssetIds,
@@ -134,19 +137,21 @@ class ToolsScreen extends ConsumerWidget {
           ],
 
           if (canWipe) ...[
-            sectionHeader(l10n.toolsSectionDangerZone),
-            SettingsCard(
+            SecTitle(title: l10n.toolsSectionDangerZone),
+            GlassList(
               children: [
-                SettingsTile(
-                  icon: Icons.delete_forever_outlined,
-                  title: l10n.toolsWipeTitle,
-                  subtitle: l10n.toolsWipeBody,
-                  isDestructive: true,
+                HRow(
+                  leading: const SettingsRowIcon(
+                    Icons.delete_forever_outlined,
+                    danger: true,
+                  ),
+                  title: Text(
+                    l10n.toolsWipeTitle,
+                    style: TextStyle(color: g.danger.fg),
+                  ),
+                  subtitle: Text(l10n.toolsWipeBody),
                   trailing: state.running == ToolsAction.wipeInventory
-                      ? const SizedBox.square(
-                          dimension: 24,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
+                      ? spinner()
                       : null,
                   onTap: state.isSubmitting
                       ? null
@@ -155,7 +160,6 @@ class ToolsScreen extends ConsumerWidget {
               ],
             ),
           ],
-          const SizedBox(height: HoomiSpacing.xl),
         ],
       ),
     );
@@ -169,40 +173,42 @@ class ToolsScreen extends ConsumerWidget {
     String body,
   ) async {
     final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title),
-        content: Text(body),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
+    final confirmed = await showGlassSheet<bool>(
+      context,
+      title: title,
+      builder: (ctx) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(body, style: hText(ctx, 15, color: ctx.glass.inkSoft)),
+          const SizedBox(height: 18),
+          HButton(
+            full: true,
+            label: l10n.toolsRun,
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l10n.toolsRun),
+          ),
+          const SizedBox(height: 8),
+          HButton.ghost(
+            full: true,
+            label: l10n.cancel,
+            onPressed: () => Navigator.pop(ctx, false),
           ),
         ],
       ),
     );
     if (confirmed != true || !context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
     final count = await ref.read(toolsControllerProvider.notifier).run(action);
-    if (count == null) return; // the error banner explains it
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.toolsActionResult(count))),
-    );
+    if (count == null || !context.mounted) return; // the banner explains it
+    showHToast(context, l10n.toolsActionResult(count));
   }
 
   Future<void> _onWipeInventory(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
-    final options = await showDialog<_WipeOptions>(
-      context: context,
-      builder: (_) => const _WipeConfirmDialog(),
+    final options = await showGlassSheet<_WipeOptions>(
+      context,
+      title: l10n.toolsWipeTitle,
+      builder: (_) => const _WipeSheet(),
     );
     if (options == null || !context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
     final count = await ref
         .read(toolsControllerProvider.notifier)
         .wipeInventory(
@@ -211,10 +217,8 @@ class ToolsScreen extends ConsumerWidget {
           wipeLocations: options.locations,
           wipeMaintenance: options.maintenance,
         );
-    if (count == null) return;
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.toolsWipeResult(count))),
-    );
+    if (count == null || !context.mounted) return;
+    showHToast(context, l10n.toolsWipeResult(count));
   }
 }
 
@@ -225,14 +229,16 @@ class _WipeOptions {
   final bool maintenance;
 }
 
-class _WipeConfirmDialog extends StatefulWidget {
-  const _WipeConfirmDialog();
+/// Wipe confirmation: the explanation, three optional extras and a typed
+/// DELETE that unlocks the red button.
+class _WipeSheet extends StatefulWidget {
+  const _WipeSheet();
 
   @override
-  State<_WipeConfirmDialog> createState() => _WipeConfirmDialogState();
+  State<_WipeSheet> createState() => _WipeSheetState();
 }
 
-class _WipeConfirmDialogState extends State<_WipeConfirmDialog> {
+class _WipeSheetState extends State<_WipeSheet> {
   final _ctrl = TextEditingController();
   bool _tags = false;
   bool _locations = false;
@@ -247,67 +253,76 @@ class _WipeConfirmDialogState extends State<_WipeConfirmDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-    CheckboxListTile option(String label, bool value, ValueChanged<bool> set) =>
-        CheckboxListTile(
-          contentPadding: EdgeInsets.zero,
-          dense: true,
-          controlAffinity: ListTileControlAffinity.leading,
+    final g = context.glass;
+    Widget option(String label, bool value, ValueChanged<bool> set, bool top) =>
+        HRow(
+          divider: top,
           title: Text(label),
-          value: value,
-          onChanged: (v) => setState(() => set(v ?? false)),
+          trailing: HToggle(
+            value: value,
+            semanticLabel: label,
+            onChanged: (v) => setState(() => set(v)),
+          ),
+          onTap: () => setState(() => set(!value)),
         );
 
-    return AlertDialog(
-      icon: Icon(Icons.warning_amber_rounded, color: colorScheme.error),
-      title: Text(l10n.toolsWipeTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.toolsWipeDialogBody),
-            const SizedBox(height: HoomiSpacing.sm),
-            option(l10n.toolsWipeAlsoTags, _tags, (v) => _tags = v),
-            option(
-              l10n.toolsWipeAlsoLocations,
-              _locations,
-              (v) => _locations = v,
+            const ExcludeSemantics(
+              child: SettingsRowIcon(Icons.warning_amber_rounded, danger: true),
             ),
-            option(
-              l10n.toolsWipeAlsoMaintenance,
-              _maintenance,
-              (v) => _maintenance = v,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _ctrl,
-              autocorrect: false,
-              decoration: InputDecoration(
-                labelText: l10n.toolsWipeConfirmLabel,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                l10n.toolsWipeDialogBody,
+                style: hText(context, 15, color: g.inkSoft),
               ),
-              onChanged: (_) => setState(() {}),
             ),
           ],
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
+        const SizedBox(height: 8),
+        option(l10n.toolsWipeAlsoTags, _tags, (v) => _tags = v, false),
+        option(
+          l10n.toolsWipeAlsoLocations,
+          _locations,
+          (v) => _locations = v,
+          true,
         ),
-        FilledButton(
+        option(
+          l10n.toolsWipeAlsoMaintenance,
+          _maintenance,
+          (v) => _maintenance = v,
+          true,
+        ),
+        const SizedBox(height: 12),
+        AuthFieldLabel(l10n.toolsWipeConfirmLabel),
+        TextField(
+          controller: _ctrl,
+          autocorrect: false,
+          style: authFieldStyle(context),
+          decoration: authFieldDecoration(context),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 18),
+        HButton.danger(
+          full: true,
+          label: l10n.toolsWipeConfirm,
           onPressed: _ctrl.text.trim() == 'DELETE'
               ? () => Navigator.pop(
                   context,
                   _WipeOptions(_tags, _locations, _maintenance),
                 )
               : null,
-          style: FilledButton.styleFrom(
-            backgroundColor: colorScheme.error,
-            foregroundColor: colorScheme.onError,
-          ),
-          child: Text(l10n.toolsWipeConfirm),
+        ),
+        const SizedBox(height: 8),
+        HButton.ghost(
+          full: true,
+          label: l10n.cancel,
+          onPressed: () => Navigator.pop(context),
         ),
       ],
     );

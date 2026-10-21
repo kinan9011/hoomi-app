@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/user_subscriptions_controller.dart';
 import '../../models/admin_models.dart';
@@ -118,7 +120,7 @@ class _ManageSubscriptionDialogState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final user = widget.user;
     final name = user.userName.trim().isEmpty ? user.userEmail : user.userName;
     final expires = _expiresAt;
@@ -133,14 +135,9 @@ class _ManageSubscriptionDialogState
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(name, style: theme.textTheme.titleSmall),
+            Text(name, style: hText(context, 15, weight: FontWeight.w700)),
             if (name != user.userEmail)
-              Text(
-                user.userEmail,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
+              Text(user.userEmail, style: hText(context, 13, color: g.inkSoft)),
             const SizedBox(height: HoomiSpacing.md),
             DropdownButtonFormField<String>(
               initialValue: _tierId,
@@ -176,30 +173,29 @@ class _ManageSubscriptionDialogState
                     ),
             ),
             if (expires != null) ...[
-              OutlinedButton.icon(
+              HButton.glass(
                 onPressed: _saving ? null : _pickDate,
-                icon: const Icon(Icons.event_outlined),
-                label: Text(
-                  '${l10n.adminExpiryDate}: '
-                  '${DateFormat.yMMMd(l10n.localeName).format(expires)}',
-                ),
+                icon: Icons.event_outlined,
+                label:
+                    '${l10n.adminExpiryDate}: '
+                    '${DateFormat.yMMMd(l10n.localeName).format(expires)}',
               ),
               const SizedBox(height: HoomiSpacing.sm),
               Wrap(
                 spacing: HoomiSpacing.sm,
                 runSpacing: HoomiSpacing.sm,
                 children: [
-                  ActionChip(
-                    label: Text(l10n.adminQuickAdd30Days),
-                    onPressed: _saving ? null : () => _extend(days: 30),
+                  HChip(
+                    label: l10n.adminQuickAdd30Days,
+                    onTap: _saving ? null : () => _extend(days: 30),
                   ),
-                  ActionChip(
-                    label: Text(l10n.adminQuickAdd3Months),
-                    onPressed: _saving ? null : () => _extend(months: 3),
+                  HChip(
+                    label: l10n.adminQuickAdd3Months,
+                    onTap: _saving ? null : () => _extend(months: 3),
                   ),
-                  ActionChip(
-                    label: Text(l10n.adminQuickAdd1Year),
-                    onPressed: _saving ? null : () => _extend(years: 1),
+                  HChip(
+                    label: l10n.adminQuickAdd1Year,
+                    onTap: _saving ? null : () => _extend(years: 1),
                   ),
                 ],
               ),
@@ -219,18 +215,14 @@ class _ManageSubscriptionDialogState
         ),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
+          label: l10n.cancel,
           onPressed: _saving ? null : () => Navigator.pop(context, false),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(
+        HButton(
+          label: l10n.adminSaveChanges,
+          loading: _saving,
           onPressed: _saving || _tierId == null ? null : _save,
-          child: _saving
-              ? const SizedBox.square(
-                  dimension: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(l10n.adminSaveChanges),
         ),
       ],
     );

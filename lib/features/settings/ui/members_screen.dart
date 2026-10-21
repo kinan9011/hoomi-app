@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/permissions/auth_user_permissions.dart';
-import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../controllers/members_controller.dart';
 import 'widgets/member_list_tile.dart';
 import 'widgets/settings_error_text.dart';
@@ -44,76 +44,68 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
     final canRemove = user?.can('users:remove') ?? false;
     final canChangeRole = user?.can('roles:edit') ?? false;
 
-    return ResponsiveScaffold(
-      appBar: AppBar(title: Text(l10n.membersTitle)),
-      body: Column(
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: notifier.load,
         children: [
-          if (state.sectionError != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
-                HoomiSpacing.md,
-                0,
-              ),
-              child: AuthErrorBanner(
-                message: settingsErrorText(l10n, state.sectionError),
-              ),
+          BigTitle(title: l10n.membersTitle),
+          if (state.sectionError != null) ...[
+            AuthErrorBanner(
+              message: settingsErrorText(l10n, state.sectionError),
             ),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: HoomiSpacing.sm,
-            ),
-            child: TextField(
-              onChanged: notifier.setSearchQuery,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: l10n.membersSearchHint,
-                prefixIcon: const Icon(Icons.search),
-                border: const OutlineInputBorder(),
-              ),
-            ),
+            const SizedBox(height: 12),
+          ],
+          // Keyed: the banner above comes and goes without losing the query.
+          HField(
+            key: const ValueKey('members.search'),
+            hint: l10n.membersSearchHint,
+            icon: Icons.search_rounded,
+            onChanged: notifier.setSearchQuery,
           ),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: notifier.load,
-              child: state.members.when(
-                loading: () => const LoadingView(),
-                error: (error, _) => ErrorView(
-                  message: settingsErrorText(
-                    l10n,
-                    error,
-                    fallback: l10n.membersLoadError,
-                  ),
-                  onRetry: notifier.load,
+          const SizedBox(height: 14),
+          ...state.members.when(
+            loading: () => [const SizedBox(height: 320, child: LoadingView())],
+            error: (error, _) => [
+              ErrorView(
+                message: settingsErrorText(
+                  l10n,
+                  error,
+                  fallback: l10n.membersLoadError,
                 ),
-                data: (all) {
-                  final members = notifier.filteredMembers;
-                  if (members.isEmpty) {
-                    return EmptyStateView(
-                      icon: all.isEmpty
-                          ? Icons.group_off_outlined
-                          : Icons.search_off,
-                      title: all.isEmpty
-                          ? l10n.membersEmpty
-                          : l10n.membersNoMatches,
-                      subtitle: all.isEmpty ? l10n.membersEmptyHint : null,
-                    );
-                  }
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                    itemCount: members.length,
-                    itemBuilder: (_, i) => MemberListTile(
-                      member: members[i],
-                      canRemove: canRemove,
-                      canChangeRole: canChangeRole,
-                    ),
-                  );
-                },
+                onRetry: notifier.load,
               ),
-            ),
+            ],
+            data: (all) {
+              final members = notifier.filteredMembers;
+              if (members.isEmpty) {
+                return [
+                  EmptyStateView(
+                    icon: all.isEmpty
+                        ? Icons.group_off_outlined
+                        : Icons.search_off,
+                    title: all.isEmpty
+                        ? l10n.membersEmpty
+                        : l10n.membersNoMatches,
+                    subtitle: all.isEmpty ? l10n.membersEmptyHint : null,
+                  ),
+                ];
+              }
+              return [
+                GlassList(
+                  children: [
+                    for (final m in members)
+                      MemberListTile(
+                        key: ValueKey(m.id),
+                        member: m,
+                        canRemove: canRemove,
+                        canChangeRole: canChangeRole,
+                      ),
+                  ],
+                ),
+              ];
+            },
           ),
         ],
       ),

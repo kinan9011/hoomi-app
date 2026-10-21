@@ -846,8 +846,9 @@ void main() {
       collectionController: collection,
     );
 
-    expect(find.text('No home found'), findsOneWidget);
+    expect(find.text('Name your home'), findsOneWidget); // redesign title
     expect(find.text('Sign out'), findsOneWidget);
+    await tester.ensureVisible(find.text('Retry'));
     await tester.tap(find.text('Retry'));
     await tester.pump();
     expect(collection.loadCalls, 1);
@@ -871,7 +872,7 @@ void main() {
     );
 
     expect(find.text("Couldn't load your home"), findsOneWidget);
-    expect(find.text('No home found'), findsNothing);
+    expect(find.text('Name your home'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
