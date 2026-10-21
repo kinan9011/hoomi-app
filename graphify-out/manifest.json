@@ -120,7 +120,7 @@
     "semantic_hash": ""
   },
   "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java": {
-    "mtime": 1792428500.576416,
+    "mtime": 1792570787.1118543,
     "ast_hash": "ff717aa8efcaa4397dfe66ae387bcd1e",
     "semantic_hash": ""
   },
@@ -990,8 +990,8 @@
     "semantic_hash": ""
   },
   "lib/features/_shared/enabled_modules_store.dart": {
-    "mtime": 1792458769.4377148,
-    "ast_hash": "77b5588a01251f99c0dbf6b6f756f27f",
+    "mtime": 1792567454.036441,
+    "ast_hash": "5bb94a7829aacec13dff79f4c8c8f358",
     "semantic_hash": ""
   },
   "lib/features/_shared/module_card.dart": {
@@ -1235,8 +1235,8 @@
     "semantic_hash": ""
   },
   "lib/features/auth/auth_controller.dart": {
-    "mtime": 1792459700.7671323,
-    "ast_hash": "5ae3261d16288dc7d905b0dccc81b8d2",
+    "mtime": 1792567454.0356905,
+    "ast_hash": "5412987823503300887da088900f94e3",
     "semantic_hash": ""
   },
   "lib/features/auth/data/auth_repository.dart": {
@@ -1835,8 +1835,8 @@
     "semantic_hash": ""
   },
   "lib/features/expenses/ui/expenses_budget_list_screen.dart": {
-    "mtime": 1792503408.7676508,
-    "ast_hash": "b64c3e78dd467562b80a2486e34b84c6",
+    "mtime": 1792569568.5672662,
+    "ast_hash": "d5be84777436bbbd2f95be6454f8a750",
     "semantic_hash": ""
   },
   "lib/features/expenses/ui/expenses_category_form_screen.dart": {
@@ -2220,8 +2220,8 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_items_list_screen.dart": {
-    "mtime": 1792494377.0124283,
-    "ast_hash": "d0a83dba344048c676a01f5d14275c4b",
+    "mtime": 1792567539.9868944,
+    "ast_hash": "993f4ae605f72c66290bd00fcd58dd93",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_barcode_field.dart": {
@@ -2695,8 +2695,8 @@
     "semantic_hash": ""
   },
   "lib/features/locations/ui/location_detail_screen.dart": {
-    "mtime": 1792484545.3552983,
-    "ast_hash": "ba3303ffff86b5bb0578e63dc1aae07a",
+    "mtime": 1792567428.7214375,
+    "ast_hash": "35f065e5f03e6a4f9d469f226dca1a04",
     "semantic_hash": ""
   },
   "lib/features/locations/ui/locations_screen.dart": {
@@ -2885,8 +2885,8 @@
     "semantic_hash": ""
   },
   "lib/features/onboarding/data/onboarding_flush_service.dart": {
-    "mtime": 1792546223.3368418,
-    "ast_hash": "456875919463b76a19212c55a36ead2b",
+    "mtime": 1792567454.036763,
+    "ast_hash": "58e97b7522f28a883e590fa952a11a58",
     "semantic_hash": ""
   },
   "lib/features/onboarding/data/onboarding_notifier.dart": {
@@ -3160,8 +3160,8 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_catalog_screen.dart": {
-    "mtime": 1792521256.8823066,
-    "ast_hash": "dff5eb12765ea6db4c46c8a2d39df665",
+    "mtime": 1792567544.5919201,
+    "ast_hash": "ac8c0c9835325eba7b1c69a60709040a",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_dashboard_screen.dart": {
@@ -3215,8 +3215,8 @@
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_spool_detail_screen.dart": {
-    "mtime": 1792547695.9856477,
-    "ast_hash": "7f338fdec282663965f4f5746e806ffd",
+    "mtime": 1792567408.7876823,
+    "ast_hash": "e534cf05edb37c4dcd467cc70bc41fad",
     "semantic_hash": ""
   },
   "lib/features/printing/ui/printing_weight_history_screen.dart": {
@@ -4855,8 +4855,8 @@
     "semantic_hash": ""
   },
   "lib/features/utilities/ui/utilities_reading_history_screen.dart": {
-    "mtime": 1792503479.106944,
-    "ast_hash": "cd6050253551942f49f8d0c7322d5f12",
+    "mtime": 1792567544.5689201,
+    "ast_hash": "92ccabfc23189e1e71962ce67e079cb5",
     "semantic_hash": ""
   },
   "lib/features/utilities/ui/utilities_stats_screen.dart": {
@@ -5485,23 +5485,23 @@
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations.dart": {
-    "mtime": 1792565984.3367734,
-    "ast_hash": "311ae96e40eeef53e7b778866c8cfa80",
+    "mtime": 1792569449.5781395,
+    "ast_hash": "5db5a629a011303849ab65ef94064b76",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_ar.dart": {
-    "mtime": 1792565983.6877778,
-    "ast_hash": "dc6300bf2189073257277b212a16efff",
+    "mtime": 1792569448.9341395,
+    "ast_hash": "78f8c14f5579467cd04e11408d08e5ed",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_de.dart": {
-    "mtime": 1792565983.932776,
-    "ast_hash": "fd6c3bbf4ae4382bb6f13c4eab5ce1e0",
+    "mtime": 1792569449.1901395,
+    "ast_hash": "c37b8d77ab3b150ad27ac4f7a14f5148",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_en.dart": {
-    "mtime": 1792565984.1207747,
-    "ast_hash": "1b9f6ff9b0783bc547dd9c6403baa9be",
+    "mtime": 1792569449.3711395,
+    "ast_hash": "43c917219c7221efc2bbb4a2848989d1",
     "semantic_hash": ""
   },
   "lib/main.dart": {
@@ -5515,132 +5515,132 @@
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_application.h": {
-    "mtime": 1792448226.1357527,
+    "mtime": 1792569315.4220924,
     "ast_hash": "5774eb642609ea54649f5a74272b973f",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h": {
-    "mtime": 1792448226.1394734,
+    "mtime": 1792569315.425395,
     "ast_hash": "8730d7034562b44bcab7c48c894ba862",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h": {
-    "mtime": 1792448226.1410916,
+    "mtime": 1792569315.425933,
     "ast_hash": "5997440e26e079541337c498925226f1",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h": {
-    "mtime": 1792448226.1090915,
+    "mtime": 1792569315.4188237,
     "ast_hash": "5b259053180f6c3a637a3760f5e78921",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_dart_project.h": {
-    "mtime": 1792448226.147269,
+    "mtime": 1792569315.4285247,
     "ast_hash": "1ddbe3c8a2821804ced450e37fa9701a",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_engine.h": {
-    "mtime": 1792448226.1370914,
+    "mtime": 1792569315.4227648,
     "ast_hash": "1b028c1fa72fa880b3f8ceb15c1c69df",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_event_channel.h": {
-    "mtime": 1792448226.14618,
+    "mtime": 1792569315.4281728,
     "ast_hash": "f3234aba146e57eced1b9febac78a1ec",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h": {
-    "mtime": 1792448226.1400914,
+    "mtime": 1792569315.4255772,
     "ast_hash": "4f7385406239c0eb8b31855e75b9addc",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h": {
-    "mtime": 1792448226.1487021,
+    "mtime": 1792569315.4311233,
     "ast_hash": "c31254629784a8fd48a5ec671df85e64",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_message_codec.h": {
-    "mtime": 1792448226.1408546,
+    "mtime": 1792569315.4257631,
     "ast_hash": "4e0c2c7002baf140a95f0067b781d498",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_method_call.h": {
-    "mtime": 1792448226.0990915,
+    "mtime": 1792569315.4180925,
     "ast_hash": "1187bb4f46363e874137ce4f71356e8b",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_method_channel.h": {
-    "mtime": 1792448226.1340914,
+    "mtime": 1792569315.4200892,
     "ast_hash": "de7b99c808de5c710ade00638cf7e484",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_method_codec.h": {
-    "mtime": 1792448226.1420915,
+    "mtime": 1792569315.4262538,
     "ast_hash": "1593085ded6e4a14d8129a5d9a95edb8",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_method_response.h": {
-    "mtime": 1792448226.139273,
+    "mtime": 1792569315.4251063,
     "ast_hash": "3373ee1d610372294796ae24f7b10b59",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_pixel_buffer_texture.h": {
-    "mtime": 1792448226.1350915,
+    "mtime": 1792569315.420274,
     "ast_hash": "613a2389f2fda4d844e82e63b690a975",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h": {
-    "mtime": 1792448226.1480916,
+    "mtime": 1792569315.4308217,
     "ast_hash": "3d850b5432140f7e565baa806ee1f716",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h": {
-    "mtime": 1792448226.1475022,
+    "mtime": 1792569315.4290926,
     "ast_hash": "9093dc992b7f0c62c899bb5ee75437bb",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h": {
-    "mtime": 1792448226.1390657,
+    "mtime": 1792569315.424202,
     "ast_hash": "cde1b5d81be59769b872be4d62b4bae8",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h": {
-    "mtime": 1792448226.1435187,
+    "mtime": 1792569315.4268334,
     "ast_hash": "09d4ac26822e07f1c2f16d89380b40dc",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_string_codec.h": {
-    "mtime": 1792448226.1450915,
+    "mtime": 1792569315.4270926,
     "ast_hash": "5edcd4ae8b7d3acb2e56bf8bfad75d4d",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_texture.h": {
-    "mtime": 1792448226.1361895,
+    "mtime": 1792569315.4225945,
     "ast_hash": "d1894650bbfe9ba65c6f0b195645a9a5",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_texture_gl.h": {
-    "mtime": 1792448226.1386268,
+    "mtime": 1792569315.4230926,
     "ast_hash": "3a535810e25ecd4fd017a2eb197dab30",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_texture_registrar.h": {
-    "mtime": 1792448226.1479633,
+    "mtime": 1792569315.430479,
     "ast_hash": "455c45888f33294a5054d8adacac5a2e",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_value.h": {
-    "mtime": 1792448226.1120915,
+    "mtime": 1792569315.4190927,
     "ast_hash": "0fad916a7405474cce0f6d85509a12ac",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/fl_view.h": {
-    "mtime": 1792448226.1230915,
+    "mtime": 1792569315.4198835,
     "ast_hash": "e27fc7ec7888b59ffac04a45e4461699",
     "semantic_hash": ""
   },
   "linux/flutter/ephemeral/flutter_linux/flutter_linux.h": {
-    "mtime": 1792448226.0780914,
+    "mtime": 1792569315.4170926,
     "ast_hash": "1dcce1af8eb3052e29d06a756f0535db",
     "semantic_hash": ""
   },
@@ -6415,8 +6415,8 @@
     "semantic_hash": ""
   },
   "test/features/auth/auth_controller_logout_purge_test.dart": {
-    "mtime": 1791804860.8670664,
-    "ast_hash": "fc8162657fd3042033cd352db41219cf",
+    "mtime": 1792567629.3949974,
+    "ast_hash": "74fe905ea96672f64c3062db2b54196c",
     "semantic_hash": ""
   },
   "test/features/auth/auth_controller_test.dart": {
@@ -7255,8 +7255,8 @@
     "semantic_hash": ""
   },
   "test/features/onboarding/onboarding_flush_service_test.dart": {
-    "mtime": 1792546397.5989528,
-    "ast_hash": "502cc3911e551de640bf70071e8c866f",
+    "mtime": 1792567612.6886961,
+    "ast_hash": "cd24aa82d3b012815b016dd5fe30694a",
     "semantic_hash": ""
   },
   "test/features/onboarding/onboarding_local_first_flush_test.dart": {
@@ -11350,8 +11350,8 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/execution-progress.md": {
-    "mtime": 1792566038.0504105,
-    "ast_hash": "f781004900e32f1724b0af1a45aa387b",
+    "mtime": 1792566161.210983,
+    "ast_hash": "61dcef35d0aa1c51a75e7da0647642d1",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/wave-00-baseline.md": {
@@ -11495,7 +11495,7 @@
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_inputs.dart": {
-    "mtime": 1792550650.208617,
+    "mtime": 1792569522.907154,
     "ast_hash": "7a766598de7d0193e2966a4327f5e414",
     "semantic_hash": ""
   },
@@ -11565,8 +11565,8 @@
     "semantic_hash": ""
   },
   "lib/features/shell/data/shell_layout_controller.dart": {
-    "mtime": 1792546265.0589173,
-    "ast_hash": "155e81f17596a4bb39e2d8baf7a4fc43",
+    "mtime": 1792567454.034914,
+    "ast_hash": "74897ae1382518cd0aadc9e7ee730e67",
     "semantic_hash": ""
   },
   "lib/features/shell/data/shell_layout_store.dart": {
@@ -11595,8 +11595,8 @@
     "semantic_hash": ""
   },
   "test/features/shell/shell_layout_controller_test.dart": {
-    "mtime": 1792546286.9710143,
-    "ast_hash": "a7c3a48f9cd4509fb1f49ceae4772ae7",
+    "mtime": 1792567612.6892443,
+    "ast_hash": "d82ad4e181e24b61d9d60144bfb51190",
     "semantic_hash": ""
   },
   "test/features/shell/shell_layout_test.dart": {
@@ -11630,8 +11630,8 @@
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/glass_top_bar.dart": {
-    "mtime": 1792544228.4287927,
-    "ast_hash": "8b961c61454d965f54145958cf1b1ebf",
+    "mtime": 1792567419.0907457,
+    "ast_hash": "af26d1c2e2a3e2ea0319e87770cdd27c",
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/household_header.dart": {
@@ -11730,8 +11730,8 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/home/widget_bodies.dart": {
-    "mtime": 1792546333.3079119,
-    "ast_hash": "fb535a0092eb34aa876c7ec5809a8900",
+    "mtime": 1792567668.8519516,
+    "ast_hash": "80cedb16f8dcace26d3c3f7414e36885",
     "semantic_hash": ""
   },
   "test/core/widgets/glass/wiggle_test.dart": {
@@ -14465,8 +14465,8 @@
     "semantic_hash": ""
   },
   "test/features/onboarding/onboarding_redesign_test.dart": {
-    "mtime": 1792546318.878639,
-    "ast_hash": "d4e44ec39117a12ce72095670357e451",
+    "mtime": 1792568238.9332914,
+    "ast_hash": "076ca6363d21deb015a3be49cb94ab52",
     "semantic_hash": ""
   },
   "test/features/profile/profile_redesign_test.dart": {
@@ -14805,8 +14805,8 @@
     "semantic_hash": ""
   },
   "test/features/dashboard/home_shortcuts_test.dart": {
-    "mtime": 1792546353.9551816,
-    "ast_hash": "9a0ee22cda4c313a8f04091dd7d21901",
+    "mtime": 1792567584.7792077,
+    "ast_hash": "1cc2890e13ade9c65cf1dac15b341cd9",
     "semantic_hash": ""
   },
   "test/features/dashboard/legacy_dashboard_prefs_test.dart": {
@@ -14870,8 +14870,8 @@
     "semantic_hash": ""
   },
   ".superpowers/sdd/wave-12-polish-and-hardening/progress.md": {
-    "mtime": 1792565242.642617,
-    "ast_hash": "b637e7d00a888c211f661ce4d2bbe015",
+    "mtime": 1792566133.7317638,
+    "ast_hash": "bf26c2fc263a97c3ba5695815b5104e1",
     "semantic_hash": ""
   },
   ".superpowers/sdd/wave-12-polish-and-hardening/shared-context.md": {

@@ -21,8 +21,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | 09 | money | done | `8cfece0e` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6186 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 10 | home-and-hobbies | done | `dbb1afd0` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6501 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 11 | settings-account-onboarding | done | `c79b1bb2` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6903 ~29 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 12 | polish-and-hardening | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +7033 ~29 0 fail; `route_inventory_test` pass; goldens 12/12 stable x2; `flutter build linux --debug` ok |
-| final | verification | pending | | |
+| 12 | polish-and-hardening | done | `32a2a788` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +7033 ~29 0 fail; `route_inventory_test` pass; goldens 12/12 stable x2; `flutter build linux --debug` ok |
+| final | verification | done | fixes `8c68959f` `e880389b` `ff25c639` `3b9504c1` + report (see git log) | `dart format` 0 changed; analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +7039 ~29 0 fail (1 flaky run, see below); `flutter build linux --release` ok; `flutter build apk --debug` ok |
 
 ## Orchestrator notes
 
@@ -568,3 +568,96 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
   - Shopping list at 320 px / 2x text: first row below the fold, long quantities cut off.
   - Calendar day cells ≈37 px at 320 px (grid geometry can't fit 44); maintenance "this week" count covers loaded pages only; "Spent on" excludes subcategories; expense filter Reset/Apply not pinned; Pantry −/+ reloads 7 requests; room-detail bulk bar has no Delete for delete-only users; shared-viewer search lacks `textInputAction`.
   - Parked minors: `HoomiOneUiViewingHeader` used only by tests; orphan `@utilitiesReadingsReadingsPagination` ARB metadata (pre-existing); `fetchBranding` duplicated (admin keeps its error mapping); nav_rows premium lock paths unreachable while payments are off.
+
+## Final verification
+
+Fresh session, 2026-10-21, on `redesign/hoomi-glass` (start HEAD `32a2a788`). No new features; fixes are separate commits. Nothing pushed, no stash/reset.
+
+### Waves
+
+| Wave | Commit |
+|------|--------|
+| 00 baseline | `c3c64be3` (+ `d01ad4f3` format-only) |
+| 01 theme-engine | `177e4017` |
+| 02 glass-primitives | `4565b74d` |
+| 03 module-identity-and-layout-model | `83fd8dd8` |
+| 04 adaptive-shell | `8cb6738a` |
+| 05 home | `379986f3` |
+| 06 search-scanner-notifications | `58abd354` |
+| 07 inventory-core | `66ae7a57` |
+| 08 food-and-shopping | `494778ae` |
+| 09 money | `8cfece0e` |
+| 10 home-and-hobbies | `dbb1afd0` |
+| 11 settings-account-onboarding | `c79b1bb2` |
+| 12 polish-and-hardening | `32a2a788` |
+| final fixes | `8c68959f`, `e880389b`, `ff25c639`, `3b9504c1` |
+
+### Checks (real outputs)
+
+| Check | At `32a2a788` (before fixes) | Final tree (after fixes) |
+|---|---|---|
+| `dart format --set-exit-if-changed lib/ test/` | exit 0, 1924 files, 0 changed | exit 0, 1924 files, 0 changed |
+| `flutter analyze` | 155 issues, all info; per (rule, file) counts identical to `BASELINE.md` | 155 issues, all info; per (rule, file) identical to `BASELINE.md` |
+| `flutter test -j 2` | **+7033, 29 skipped, 0 failed** (18:58 min) | **+7039, 29 skipped, 0 failed** (`--reporter expanded`, 18:12 min) |
+| `flutter build linux --release` | — | ok, `build/linux/x64/release/bundle/hoomi_app` (built twice on the final code; 1:42 min last run) |
+| `flutter build apk --debug` | — | ok, `build/app/outputs/flutter-apk/app-debug.apk` (Android SDK at `~/Android/Sdk`) |
+
+- Flaky: one full run on the final tree ended `+7038 ~29 -1` with the compact reporter, which printed no test name. It happened while `test/core/notifications/notification_service_test.dart` and `test/core/env_test.dart` were running. `test/core` re-ran clean (+752, 0 failed), those two files passed 3/3, and the next full run passed (row above). Neither file is touched by the redesign. Recorded as flaky, not deleted.
+- Two failures in an intermediate run were caused by my own fixes and resolved before commit: the `look_and_feel` golden (an `HSlider` height change, reverted, see limitations) and a German 320 px / 2x overflow in the budget list (fixed in `ff25c639`).
+- Route guard: `test/redesign/route_inventory_test.dart` passes in the full run. The manifest only adds `recipesCook` and `maintenanceDetail`; no baseline id, path, screen, parent, chrome flag or redirect changed; all 33 `show_in_drawer` routes stay reachable in the new drawer tree.
+
+### Review
+
+4 read-only reviewer agents (keep-all-features, l10n/RTL/a11y, architecture/decisions, correctness), plus my own verification of each finding before fixing.
+
+Confirmed OK:
+- D1 (all 12 axes stored, migrated as specified, read by `HoomiGlass`), D2/D7 (3 slots, hidden on `/scan` and `/notifications`, 600/900 breakpoints, 76 px rail, 264 px sidebar), D9 (no new pub deps; `liquid_glass_easy` and `flutter_reorderable_grid_view` removed; Material icons only; logo asset used), D8 (no prototype data or no-op buttons outside the debug-only `/dev/glass` gallery).
+- RTL: no breaks in added code (asymmetric insets none, directional icons mirror via `matchTextDirection`, forced LTR only for URLs/codes).
+- a11y: no unlabeled icon-only controls; glass primitives and shell honour `disableAnimations`.
+- en/ar ARB key sets equal; generated localizations in sync.
+
+Found and fixed:
+- `8c68959f` **D4 keep-all-features:** the wide Food, Shopping and Recipes Home widgets had lost the old pantry cards' one-tap links (expiring food → food detail, active list → list detail, recipe → recipe detail). Restored as `_Shortcuts` links + 3 tests. Wave 12's shortcut audit had not listed the pantry section.
+- `e880389b` **D5 layout sync:**
+  - Onboarding flush on an existing account (new device/reinstall) called `EnabledModulesController.setAll`, which emitted user toggles; the layout controller then edited the synced layout, stamped it newer and mirrored it over the server copy. `setAll(..., notify: false)` when the server layout is kept. Test added.
+  - Logout removed `shell_layout_v1` but not the legacy dashboard keys, so the next user's first launch after the update migrated the previous user's dashboard (and could push it to their account). Logout now removes `kLegacyDashboardPrefKeys`. Test added.
+  - `visibleBarSlots` now caps at `kMaxBarSlots` (an oversized stored/server layout rendered more than 3 tabs). Test added.
+- `ff25c639` **l10n:**
+  - `app_de.arb` lacked 683 keys (pre-existing gap: master lacked 1155; 283 are used by redesigned screens) → translated (existing de terminology and "du"), inserted in place without reordering the file.
+  - 9 shopping strings were still English in ar and de, `itemTagsSection` in ar → translated.
+  - Duplicate ARB key `printingSpoolLoadError` (Wave 10 added the load-into-printer error under an existing key, so the older "Could not load this spool…" text won) → new key `printingSpoolLoadIntoPrinterError`.
+  - Desktop search pill hint `'Ctrl K'` was hard-coded → `shellShortcutCtrlK` (de "Strg K").
+  - Budget list percent label overflowed at 320 px / 2x in German → `Flexible` + ellipsis.
+- `3b9504c1` **reduce motion / blur budget:** room-detail bulk-bar `AnimatedSwitcher` now honours `disableAnimations`; food list, printing catalog grid and meter reading history wrap their glass cards in `GlassBlurBudget`.
+
+### Remaining limitations (not fixed)
+
+- **No GUI smoke or device testing.** Headless session: no `flutter run` walk on Linux or an Android emulator, no dark/Arabic/Largest visual pass, no raster profiling. Builds and widget/golden tests only. Camera/OCR/scanner, wakelock, haptics, passkeys/SSO/biometrics, keyboard insets, map tiles remain untested on devices (see wave limitations).
+- **German copy** for the 683 added keys is machine-translated and only checked for placeholders/ICU validity, not by a native speaker; other long German strings may still overflow where no 320 px / 2x test exists.
+- **Printing selection mode** (`printing_dashboard_screen.dart`) still shows a Material `SliverAppBar` under the shell's `GlassTopBar` (`printingRoot` has `show_drawer: true`), i.e. two bars while selecting; deliberate in Wave 10, but it departs from the "selection modes use `GlassFormTopBar` / close-leading `shellTopBar`" rule. Fix = `show_drawer: false` + own `shellTopBar`.
+- **`HSlider`** touch area is 28 px tall (< 44 px rule). Raising it changes the Look & feel layout/golden, so it was reverted; needs a design call + golden update.
+- **D5 race:** layout edits made after load but before server prefs arrive on a fresh install are stamped `now()` and win over the server copy. Low impact (seconds-long window).
+- **Shopping Home widget:** the old inline "add item" field is not restored; adding is one more tap (open list → add).
+- **Route guard** checks ids and redirects, not paths/screens (paths verified manually this time).
+- **Dead code** left: `lib/core/widgets/settings_card.dart`, `settings_tile.dart`, `lib/features/_shared/module_card.dart`, `food/ui/widgets/food_expiry_alert_row.dart` (only tests import them), `subscription_tracker_calendar_screen.dart` (fully commented out), `printing/data/printing_stats_provider.dart` (unused). `recipesCategories` is a pre-existing "coming soon" placeholder route (route id must stay). Raw `Card`s remain in `utilities_meter_form_screen.dart` and `wardrobe_dedup_settings_sheet.dart`; plus the Material-by-choice list in Wave 12.
+- **Blur budget** not individually verified on: printing materials/manufacturers, expenses tags/templates, utilities contracts, shared viewer, subscription budgets.
+- Everything listed under the waves' own limitations still applies (e.g. Wave 9/12 deferred minors, shopping list at 320 px / 2x, calendar cells ≈37 px).
+
+### Backend handoff items (from the waves)
+
+- Lending API sends no item name (Home lent row says "An item is still with {name}") — Wave 5.
+- TPL-R1: default fields in `ItemTemplateSummary` / `GET /templates` — Wave 7.
+- FD-R1: `foodItemId=` filter on `GET /recipes` for "Cook it" recall — Wave 8.
+- Food list `q` doesn't match barcode ("You already have N" omitted) — Wave 6.
+- No server filter for "Needs attention" / "Lent out" item chips — Wave 7.
+- Wardrobe: no re-suggest call, no cover field on lists, summaries without item ids, no worn history, no rules API — Wave 10.
+
+### D8 omissions (design-only, not built)
+
+Transaction Split, "Added by", budget "Past months", subscription reminder toggle, subscription "Paid so far"/payments history, meter reading photo pill and author (Wave 9); "Dry it" spool action, wardrobe "Another idea", tile photos, outfit mini tiles/last worn/collage, clothing "Outfit" action, "In these outfits"/"Worn" history, rule sentence builder (Wave 10); food "You already have N" (Wave 6); "Needs attention"/"Lent out" chips (Wave 7); biometrics toggle, instance-disabled module state (Wave 11).
+
+### Open product questions
+
+- Payments are off (`paymentsEnabled` const false): premium lock paths, upgrade cards in legacy Home blocks (can overflow at large text) and locked-module fetching are untested in a payments-on build.
+- Should the printing selection bar, `HSlider` hit area and the remaining Material forms be brought onto glass primitives (design decision)?
+- Native-speaker review of German (and Arabic) copy before release.

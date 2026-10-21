@@ -1447,18 +1447,5 @@
   "1445": "ImportReadingRow",
   "1446": "ImportReadingsResult",
   "1447": "IngestItemResult",
-  "1448": "IngestReadingItem",
-  "1449": "IngestResponse",
-  "1450": "ItemAttachment",
-  "1451": "ItemTreeNode?",
-  "1452": "ItemTypeSpec",
-  "1453": "ItemTypeSpecGroup",
-  "1457": "MeterContractOut",
-  "1459": "MeterCreate",
-  "1460": "MeterDeviceCreate",
-  "1461": "MeterDeviceOut",
-  "1462": "MeterDeviceUpdate",
-  "1464": "MeterReadingCreate",
-  "1466": "TimeSeriesBucket",
-  "1468": "_AppLocalizationsDelegate"
+  "1453": "ItemTypeSpecGroup"
 }
