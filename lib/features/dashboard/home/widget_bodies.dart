@@ -30,6 +30,7 @@ import '../../payments/models/subscription_models.dart';
 import '../../payments/ui/widgets/subscription_guard.dart';
 import '../../printing/data/printing_spools_controller.dart';
 import '../../recipes/data/recipe_list_controller.dart';
+import '../../recipes/models/recipe_models.dart' show RecipeOutSummary;
 import '../../reports/ui/widgets/reports_insights_section.dart';
 import '../../settings/controllers/collection_controller.dart';
 import '../../shell/models/shell_layout.dart' show HomeBlockSize;
@@ -400,32 +401,63 @@ class _FoodBody extends ConsumerWidget {
     return _whenAsync(
       ref.watch(attentionFoodProvider),
       onRetry: () => ref.invalidate(attentionFoodProvider),
-      (food) => _fit(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _Big(
-              l10n.homeFoodCount(food.total),
-              l10n.homeFoodCaption(food.total),
-              wide: wide,
-            ),
-            if (food.items.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (final f in food.items.take(wide ? 4 : 1))
-                    _FoodPill(food: f),
-                ],
-              ),
+      (food) {
+        final big = _Big(
+          l10n.homeFoodCount(food.total),
+          l10n.homeFoodCaption(food.total),
+          wide: wide,
+        );
+        if (wide) {
+          // The old expiry card opened each food in one tap.
+          return _Shortcuts(
+            top: _fit(big),
+            links: [
+              for (final f in food.items.take(4))
+                _Link(
+                  icon: _foodExpired(f)
+                      ? Icons.error_rounded
+                      : Icons.schedule_rounded,
+                  label: _foodLabel(l10n, f),
+                  route: Routes.pantryFoodDetail_(id: f.id),
+                ),
             ],
-          ],
-        ),
-      ),
+          );
+        }
+        return _fit(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              big,
+              if (food.items.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                _FoodPill(food: food.items.first),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
+}
+
+int? _foodDays(FoodItemOut food) {
+  final expiry = food.expiryDate;
+  return expiry == null ? null : daysUntilExpiry(expiry, DateTime.now());
+}
+
+bool _foodExpired(FoodItemOut food) => (_foodDays(food) ?? 0) < 0;
+
+/// "Name · when" (expired, today, tomorrow, in N days) or just the name.
+String _foodLabel(AppLocalizations l10n, FoodItemOut food) {
+  final when = switch (_foodDays(food)) {
+    null => null,
+    < 0 => l10n.homeFoodExpired,
+    0 => l10n.homeFoodToday,
+    1 => l10n.homeFoodTomorrow,
+    final d => l10n.homeDays(d),
+  };
+  return when == null ? food.name : '${food.name} · $when';
 }
 
 class _FoodPill extends StatelessWidget {
@@ -435,21 +467,9 @@ class _FoodPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final expiry = food.expiryDate;
-    final days = expiry == null
-        ? null
-        : daysUntilExpiry(expiry, DateTime.now());
-    final when = switch (days) {
-      null => null,
-      < 0 => l10n.homeFoodExpired,
-      0 => l10n.homeFoodToday,
-      1 => l10n.homeFoodTomorrow,
-      final d => l10n.homeDays(d),
-    };
-    final expired = days != null && days < 0;
+    final expired = _foodExpired(food);
     return HPill(
-      label: when == null ? food.name : '${food.name} · $when',
+      label: _foodLabel(AppLocalizations.of(context)!, food),
       tone: expired ? HTone.danger : HTone.warn,
       icon: expired ? Icons.error_rounded : Icons.schedule_rounded,
     );
@@ -619,7 +639,7 @@ class _ShoppingBody extends ConsumerWidget {
               if (!i.checked) i.name,
           ].take(4).join(', ')
         : '';
-    return _fit(
+    final figure = _fit(
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -636,6 +656,18 @@ class _ShoppingBody extends ConsumerWidget {
           ],
         ],
       ),
+    );
+    if (!wide) return figure;
+    // The old active-list card opened the list in one tap.
+    return _Shortcuts(
+      top: figure,
+      links: [
+        _Link(
+          icon: HoomiModule.shopping.glyph,
+          label: list.name,
+          route: Routes.shoppingListDetail_(id: list.id),
+        ),
+      ],
     );
   }
 }
@@ -880,11 +912,28 @@ class _RecipesBody extends ConsumerWidget {
         );
       }
     }
-    final ready = state.recipes
-        .where((r) => r.readiness?.status == RecipeReadinessStatus.ready)
-        .length;
-    return _fit(
+    bool isReady(RecipeOutSummary r) =>
+        r.readiness?.status == RecipeReadinessStatus.ready;
+    final ready = state.recipes.where(isReady).length;
+    final figure = _fit(
       _Big(_count(context, ready), l10n.homeRecipesCaption(ready), wide: wide),
+    );
+    if (!wide) return figure;
+    // The old active-recipes card opened each recipe in one tap; ready
+    // ones first.
+    return _Shortcuts(
+      top: figure,
+      links: [
+        for (final r in [
+          ...state.recipes.where(isReady),
+          ...state.recipes.where((r) => !isReady(r)),
+        ].take(3))
+          _Link(
+            icon: HoomiModule.recipes.glyph,
+            label: r.name,
+            route: Routes.recipesDetail_(id: r.id),
+          ),
+      ],
     );
   }
 }

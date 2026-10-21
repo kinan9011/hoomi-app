@@ -10,16 +10,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/routing/generated/manifest.dart';
 import 'package:hoomi_app/features/_shared/module_definitions.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_upcoming_provider.dart';
 import 'package:hoomi_app/features/dashboard/home/home_widget_registry.dart';
+import 'package:hoomi_app/features/dashboard/home/today_attention_provider.dart';
 import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
+import 'package:hoomi_app/features/food/models/food_models.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/data/printing_spools_controller.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
+import 'package:hoomi_app/features/recipes/data/recipe_list_controller.dart';
+import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
+import 'package:hoomi_app/features/shopping/data/shopping_list_preview_provider.dart';
+import 'package:hoomi_app/features/shopping/data/shopping_lists_controller.dart';
 import 'package:hoomi_app/features/shell/models/shell_layout.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_picker_providers.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_dashboard_summary_provider.dart';
@@ -28,6 +35,7 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../core/widgets/glass/glass_test_app.dart';
 import '../../helpers/screen_matrix.dart' show kHoomiTapTargetGuideline;
+import '../recipes/meal_plan_fakes.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -42,6 +50,8 @@ const _targets = [
   '/items/:id',
   '/subscription-tracker/:id',
   '/recipes/:id',
+  '/pantry/food/:id',
+  '/shopping/:id',
 ];
 
 /// Pumps [module]'s wide Home body (4×2 block body: 320 × 134) as the
@@ -384,6 +394,62 @@ void main() {
     testWidgets('a later event opens its route', (tester) async {
       await _pumpWide(tester, HoomiModule.calendar, upcoming());
       await _tapExpect(tester, 'Lasagne', Routes.recipesDetail_(id: 'r1'));
+    });
+  });
+
+  // Final verification: the old pantry section's cards (expiring food,
+  // active shopping list, active recipes) opened their rows in one tap.
+  group('pantry', () {
+    testWidgets('an expiring food opens its page', (tester) async {
+      final milk = FoodItemOut(
+        id: 'f1',
+        name: 'Milk',
+        description: '',
+        unit: PantryUnit.piece,
+        expiryDate: DateTime.now().add(const Duration(days: 1)),
+        lowStockThreshold: 0,
+        barcode: '',
+        notes: '',
+        icon: '',
+        imageURL: '',
+      );
+      await _pumpWide(tester, HoomiModule.food, [
+        attentionFoodProvider.overrideWith(
+          (ref) async => (total: 1, items: [milk]),
+        ),
+      ]);
+      await _tapExpect(
+        tester,
+        'Milk · ${_l10n.homeFoodTomorrow}',
+        Routes.pantryFoodDetail_(id: 'f1'),
+      );
+    });
+
+    testWidgets('the active shopping list opens', (tester) async {
+      await _pumpWide(tester, HoomiModule.shopping, [
+        shoppingListsControllerProvider.overrideWith(
+          (ref) => FakeShoppingListsController([
+            shoppingList(id: 'l1', name: 'Weekly shop'),
+          ]),
+        ),
+        shoppingListPreviewProvider.overrideWith((ref, id) async => const []),
+      ]);
+      await _tapExpect(
+        tester,
+        'Weekly shop',
+        Routes.shoppingListDetail_(id: 'l1'),
+      );
+    });
+
+    testWidgets('a recipe opens its page', (tester) async {
+      await _pumpWide(tester, HoomiModule.recipes, [
+        recipePickerControllerProvider.overrideWith(
+          (ref) => FakeRecipeListController(const [
+            RecipeOutSummary(id: 'r1', name: 'Pancakes'),
+          ]),
+        ),
+      ]);
+      await _tapExpect(tester, 'Pancakes', Routes.recipesDetail_(id: 'r1'));
     });
   });
 
