@@ -165,30 +165,33 @@ class _UtilitiesReadingHistoryScreenState
         onPressed: () => _showReadingSheet(context),
       ),
       body: _responsiveBody(
-        ListView.builder(
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 120),
-          controller: _scrollController,
-          itemCount: state.readings.length + (state.hasMore ? 1 : 0),
-          itemBuilder: (ctx, i) {
-            if (i < state.readings.length) {
-              return _ReadingRow(
-                reading: state.readings[i],
-                colors: colors,
+        GlassBlurBudget(
+          itemCount: state.readings.length,
+          child: ListView.builder(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 120),
+            controller: _scrollController,
+            itemCount: state.readings.length + (state.hasMore ? 1 : 0),
+            itemBuilder: (ctx, i) {
+              if (i < state.readings.length) {
+                return _ReadingRow(
+                  reading: state.readings[i],
+                  colors: colors,
+                  l10n: l10n,
+                );
+              }
+              return _LoadMoreFooter(
+                isLoading: state.isLoadingMore,
+                hasError: state.isLoadingMoreError,
+                onLoadMore: () => ref
+                    .read(
+                      readingHistoryControllerProvider(widget.meterId).notifier,
+                    )
+                    .loadMore(),
                 l10n: l10n,
+                colors: colors,
               );
-            }
-            return _LoadMoreFooter(
-              isLoading: state.isLoadingMore,
-              hasError: state.isLoadingMoreError,
-              onLoadMore: () => ref
-                  .read(
-                    readingHistoryControllerProvider(widget.meterId).notifier,
-                  )
-                  .loadMore(),
-              l10n: l10n,
-              colors: colors,
-            );
-          },
+            },
+          ),
         ),
       ),
     );

@@ -423,7 +423,9 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
       else
         const SizedBox(height: HoomiSpacing.md),
       AnimatedSwitcher(
-        duration: const Duration(milliseconds: 300),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 300),
         child: items.isSelectionMode
             ? BulkSelectionBar(
                 key: const ValueKey('bulk_bar'),

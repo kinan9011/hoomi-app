@@ -446,22 +446,25 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
 
     if (_viewMode == PrintingViewMode.grid) {
       final crossAxisCount = isDesktop ? 4 : 2;
-      return GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: crossAxisCount,
-          // Height follows text scale so large fonts don't overflow.
-          mainAxisExtent: 64 + MediaQuery.textScalerOf(context).scale(116),
-          crossAxisSpacing: HoomiSpacing.sm,
-          mainAxisSpacing: HoomiSpacing.sm,
-        ),
+      return GlassBlurBudget(
         itemCount: items.length,
-        itemBuilder: (_, i) => _CatalogGridCard(
-          item: items[i],
-          selected: state.isSelected(items[i].id),
-          onSelected: () => controller.toggleSelection(items[i]),
-          onTap: () => _openImport(context, items[i]),
+        child: GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: crossAxisCount,
+            // Height follows text scale so large fonts don't overflow.
+            mainAxisExtent: 64 + MediaQuery.textScalerOf(context).scale(116),
+            crossAxisSpacing: HoomiSpacing.sm,
+            mainAxisSpacing: HoomiSpacing.sm,
+          ),
+          itemCount: items.length,
+          itemBuilder: (_, i) => _CatalogGridCard(
+            item: items[i],
+            selected: state.isSelected(items[i].id),
+            onSelected: () => controller.toggleSelection(items[i]),
+            onTap: () => _openImport(context, items[i]),
+          ),
         ),
       );
     }

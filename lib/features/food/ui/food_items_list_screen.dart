@@ -439,22 +439,26 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         ];
       case FoodViewMode.list:
         return <Widget>[
-          SliverPadding(
-            padding: padding,
-            sliver: SliverList.separated(
-              itemCount: visibleItems.length,
-              separatorBuilder: (context, index) => const SizedBox(height: 10),
-              itemBuilder: (context, index) {
-                final item = visibleItems[index];
-                return FoodItemCard(
-                  key: ValueKey<String>('food-list-${item.id}'),
-                  item: item,
-                  isBusy: _pendingItemActions.contains(item.id),
-                  onTap: () => _openItem(item.id),
-                  onMarkConsumed: () => _markConsumed(item.id),
-                  onDelete: () => _deleteItem(item.id),
-                );
-              },
+          GlassBlurBudget(
+            itemCount: visibleItems.length,
+            child: SliverPadding(
+              padding: padding,
+              sliver: SliverList.separated(
+                itemCount: visibleItems.length,
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 10),
+                itemBuilder: (context, index) {
+                  final item = visibleItems[index];
+                  return FoodItemCard(
+                    key: ValueKey<String>('food-list-${item.id}'),
+                    item: item,
+                    isBusy: _pendingItemActions.contains(item.id),
+                    onTap: () => _openItem(item.id),
+                    onMarkConsumed: () => _markConsumed(item.id),
+                    onDelete: () => _deleteItem(item.id),
+                  );
+                },
+              ),
             ),
           ),
         ];
