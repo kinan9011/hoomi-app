@@ -141,6 +141,25 @@ void main() {
     expect(find.text('How should this look on Home?'), findsNothing);
   });
 
+  testWidgets('width and height steppers set the exact size', (tester) async {
+    final c = await _pump(tester, home: [HomeBlock.widget('food')]);
+    await _open(tester, 'block:food');
+
+    expect(find.text('Width'), findsOneWidget);
+    expect(find.text('Height'), findsOneWidget);
+    // Phone: 4 wide, 4 tall by default. Width + once, Height + twice.
+    final plus = find.byTooltip('Increase quantity');
+    await tester.tap(plus.at(0));
+    await tester.pumpAndSettle();
+    await tester.tap(plus.at(1));
+    await tester.pumpAndSettle();
+    await tester.tap(plus.at(1));
+    await tester.pumpAndSettle();
+
+    final b = c.state.home.single;
+    expect((b.cols, b.rows, b.grid), (5, 6, 2));
+  });
+
   testWidgets('today sheet has no icon option', (tester) async {
     await _pump(
       tester,

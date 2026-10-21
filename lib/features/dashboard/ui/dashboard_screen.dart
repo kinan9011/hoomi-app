@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/gestures.dart' show kLongPressTimeout;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -42,6 +43,7 @@ import '../home/home_block_sheet.dart';
 import '../home/home_block_view.dart';
 import '../home/home_grid.dart';
 import '../home/home_widget_registry.dart';
+import '../home/widget_bodies.dart' show HomeBlockSpan;
 import '../home/today_attention_provider.dart';
 import '../home/widget_bodies.dart' show homeLowSuppliesProvider;
 import '../utilities/utilities_dashboard_data.dart';
@@ -427,8 +429,6 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
   Offset _resizeTravel = Offset.zero;
   (int, int) _resizeFrom = (2, 2);
 
-  static const int _maxRows = 6;
-
   List<HomeBlock> _visible(Map<String, HomeWidgetSpec> registry) => [
     for (final b in visibleHome(
       ref.read(shellLayoutControllerProvider),
@@ -487,17 +487,14 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
                 cols: resize.cols,
                 rows: resize.rows,
                 size: _sizeFor(registry[b.id]!, resize.cols),
+                grid: 2,
               )
             : b,
       if (!editing) HomeBlock.icon(_kAllAppsId),
     ];
 
     final bp = context.breakpoint;
-    final columns = switch (bp) {
-      LayoutBreakpoint.compact => 4,
-      LayoutBreakpoint.medium => 6,
-      LayoutBreakpoint.expanded => 8,
-    };
+    final columns = homeGridColumns(bp);
     // Phone gaps up to 900 px (D7); desktop 16 × 16.
     final desk = bp == LayoutBreakpoint.expanded;
     final rowGap = desk ? 16.0 : 14.0;
@@ -508,23 +505,25 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
       rowsOf: (b) => registry[b.id]?.rows ?? 2,
     );
     final rows = homeGridRowCount(cells);
-    double span(int n, double unit, double gap) => n * unit + (n - 1) * gap;
+    // Cells sit on a pitch (cell + gap) and each block is its span of pitches
+    // less one gap, so the half-steps keep the original spacing.
+    final rowPitch = (_rowHeight + rowGap) / kHomeGridScale;
+    double span(int n, double pitch, double gap) => n * pitch - gap;
 
     return LayoutBuilder(
       builder: (context, c) {
-        final cellWidth =
-            (c.maxWidth - _out - (columns - 1) * colGap) / columns;
+        final colPitch = (c.maxWidth - _out + colGap) / columns;
         final children = <Widget>[];
         for (final (i, b) in items.indexed) {
           final cell = cells[i];
-          final w = span(cell.colSpan, cellWidth, colGap);
-          final h = span(cell.rowSpan, _rowHeight, rowGap);
+          final w = span(cell.colSpan, colPitch, colGap);
+          final h = span(cell.rowSpan, rowPitch, rowGap);
           children.add(
             PositionedDirectional(
               // Keyed so a block keeps its state when the order changes.
               key: ValueKey(b.id),
-              start: cell.col * (cellWidth + colGap),
-              top: cell.row * (_rowHeight + rowGap),
+              start: cell.col * colPitch,
+              top: cell.row * rowPitch,
               width: w + _out,
               height: h + _out,
               child: b.id == _kAllAppsId
@@ -545,25 +544,21 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
                       Size(w, h),
                       cell: cell,
                       columns: columns,
-                      step: Offset(cellWidth + colGap, _rowHeight + rowGap),
+                      step: Offset(colPitch, rowPitch),
                     ),
             ),
           );
         }
         return SizedBox(
-          height: rows == 0 ? 0 : _out + span(rows, _rowHeight, rowGap),
+          height: rows == 0 ? 0 : _out + span(rows, rowPitch, rowGap),
           child: Stack(clipBehavior: Clip.none, children: children),
         );
       },
     );
   }
 
-  /// Wide body from 4 columns when the widget has one; small otherwise.
   static HomeBlockSize _sizeFor(HomeWidgetSpec spec, int cols) =>
-      (cols >= 4 && spec.sizes.contains(HomeBlockSize.wide)) ||
-          !spec.sizes.contains(HomeBlockSize.small)
-      ? HomeBlockSize.wide
-      : HomeBlockSize.small;
+      homeSizeFor(spec.sizes, cols);
 
   void _resizeStart(HomeBlock b, HomeCell cell) {
     _resizeTravel = Offset.zero;
@@ -594,10 +589,11 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
       columns,
     );
     final rows = (_resizeFrom.$2 + (_resizeTravel.dy / step.dy).round()).clamp(
-      1,
-      _maxRows,
+      kHomeMinRows,
+      kHomeMaxRows,
     );
     if (cols != r.cols || rows != r.rows) {
+      HapticFeedback.selectionClick();
       setState(() => _resize = (id: r.id, cols: cols, rows: rows));
     }
   }
@@ -649,13 +645,17 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
             label: title,
             onTap: onTap,
           )
-        : HomeWidgetCard(
-            spec: spec,
-            // The design's card says just "Today" (`hoomi-home.jsx:112`).
-            title: b.id == kTodayBlockId ? l10n.homeTodayTitle : title,
-            size: b.size ?? HomeBlockSize.small,
-            editing: editing,
-            onTap: onTap,
+        : HomeBlockSpan(
+            rows: cell.rowSpan,
+            baseRows: spec.rows * kHomeGridScale,
+            child: HomeWidgetCard(
+              spec: spec,
+              // The design's card says just "Today" (`hoomi-home.jsx:112`).
+              title: b.id == kTodayBlockId ? l10n.homeTodayTitle : title,
+              size: b.size ?? HomeBlockSize.small,
+              editing: editing,
+              onTap: onTap,
+            ),
           );
 
     final feedback = Material(
@@ -706,20 +706,34 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
       ),
     );
 
-    // Drag-only: screen readers pick small / wide in the block sheet.
+    // Drag-only: screen readers get Width / Height steppers in the block
+    // sheet. Wins against the page scroll at once: it starts on pointer-down
+    // and its slop (4 px) is under the list's (18 px), so the user never
+    // has to press and hold.
     Widget handle(Offset axes, Widget grip) => ExcludeSemantics(
-      child: GestureDetector(
+      child: RawGestureDetector(
         behavior: HitTestBehavior.opaque,
-        onPanStart: (_) => _resizeStart(b, cell),
-        onPanUpdate: (d) => _resizeMove(
-          d.delta,
-          axes,
-          step,
-          spec.sizes.contains(HomeBlockSize.small) ? 2 : 4,
-          columns,
-        ),
-        onPanEnd: (_) => _resizeEnd(spec),
-        onPanCancel: () => _resizeEnd(spec),
+        gestures: {
+          PanGestureRecognizer:
+              GestureRecognizerFactoryWithHandlers<PanGestureRecognizer>(
+                PanGestureRecognizer.new,
+                (r) => r
+                  ..dragStartBehavior = DragStartBehavior.down
+                  ..gestureSettings = const DeviceGestureSettings(touchSlop: 2)
+                  ..onStart = ((_) => _resizeStart(b, cell))
+                  ..onUpdate = ((d) => _resizeMove(
+                    d.delta,
+                    axes,
+                    step,
+                    homeMinCols(
+                      hasSmall: spec.sizes.contains(HomeBlockSize.small),
+                    ),
+                    columns,
+                  ))
+                  ..onEnd = ((_) => _resizeEnd(spec))
+                  ..onCancel = (() => _resizeEnd(spec)),
+              ),
+        },
         child: Center(child: grip),
       ),
     );
@@ -776,27 +790,27 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
             PositionedDirectional(
               end: 0,
               top: kHomeBadgeOutset,
-              bottom: 36,
-              width: 28,
-              child: handle(const Offset(1, 0), pill(6, 32)),
+              bottom: 48,
+              width: 36,
+              child: handle(const Offset(1, 0), pill(6, 36)),
             ),
             PositionedDirectional(
               start: kHomeBadgeOutset,
-              end: 36,
+              end: 48,
               bottom: 0,
-              height: 28,
-              child: handle(const Offset(0, 1), pill(32, 6)),
+              height: 36,
+              child: handle(const Offset(0, 1), pill(36, 6)),
             ),
             PositionedDirectional(
               end: 0,
               bottom: 0,
-              width: 36,
-              height: 36,
+              width: 48,
+              height: 48,
               child: handle(
                 const Offset(1, 1),
                 Container(
-                  width: 26,
-                  height: 26,
+                  width: 32,
+                  height: 32,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: gripColor,
@@ -807,7 +821,7 @@ class _HomeGridState extends ConsumerState<_HomeGrid> {
                     flipX: Directionality.of(context) != TextDirection.rtl,
                     child: Icon(
                       Icons.open_in_full_rounded,
-                      size: 14,
+                      size: 18,
                       color: dark ? const Color(0xFF111111) : Colors.white,
                     ),
                   ),

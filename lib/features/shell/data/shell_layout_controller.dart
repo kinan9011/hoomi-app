@@ -255,7 +255,7 @@ class ShellLayoutController extends StateNotifier<ShellLayout> {
           home: [
             for (final b in s.home)
               b.id == id && b.kind == HomeBlockKind.widget
-                  ? b.copyWith(cols: cols, rows: rows, size: size)
+                  ? b.copyWith(cols: cols, rows: rows, size: size, grid: 2)
                   : b,
           ],
         ),

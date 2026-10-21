@@ -27757,6 +27757,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeBlockWideDesc => 'Zeigt mehr Details';
 
   @override
+  String get homeBlockWidth => 'Breite';
+
+  @override
+  String get homeBlockHeight => 'Höhe';
+
+  @override
   String get homeMoveEarlier => 'Nach vorne';
 
   @override
@@ -27832,7 +27838,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeEditHint =>
-      'Zum Verschieben ziehen. Tippe auf eine Kachel, um sie zum Symbol oder Widget zu machen.';
+      'Ziehe an der Ecke eines Widgets, um die Größe zu ändern. Halte eine Kachel gedrückt, um sie zu verschieben. Tippe darauf für weitere Optionen.';
 
   @override
   String get homeTodayTitle => 'Heute';

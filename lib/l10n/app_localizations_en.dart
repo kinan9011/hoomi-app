@@ -27296,6 +27296,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeBlockWideDesc => 'Shows more detail';
 
   @override
+  String get homeBlockWidth => 'Width';
+
+  @override
+  String get homeBlockHeight => 'Height';
+
+  @override
   String get homeMoveEarlier => 'Move earlier';
 
   @override
@@ -27370,7 +27376,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeEditHint =>
-      'Drag to move. Tap a tile to make it an icon or a widget.';
+      'Drag the corner of a widget to resize it. Hold a tile to move it. Tap it for more options.';
 
   @override
   String get homeTodayTitle => 'Today';

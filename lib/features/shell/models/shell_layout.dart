@@ -30,9 +30,14 @@ class HomeBlock with _$HomeBlock {
     HomeBlockSize? size,
 
     /// Widget span the user dragged it to, in grid cells; null = [size]'s
-    /// default (2 or 4 columns, the widget's own rows).
+    /// default (4 or 8 columns, the widget's own rows).
     int? cols,
     int? rows,
+
+    /// Cell resolution [cols] / [rows] were saved at. null = the original
+    /// coarse grid (half as many cells); 2 = the current fine grid. Lets old
+    /// layouts keep their look without rewriting them.
+    int? grid,
   }) = _HomeBlock;
 
   factory HomeBlock.icon(String id) =>

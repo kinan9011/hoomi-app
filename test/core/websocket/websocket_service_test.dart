@@ -465,6 +465,71 @@ void main() {
     );
   });
 
+  group('WebSocketService background handling', () {
+    test('suspend closes the socket quietly, resume reconnects at once', () {
+      final channels = <_FakeChannel>[];
+      final service = WebSocketService(
+        baseUrl: 'http://localhost:7745',
+        token: 'tok',
+        channelFactory: (_, _) {
+          final c = _FakeChannel(StreamController<dynamic>().stream);
+          channels.add(c);
+          return c;
+        },
+      );
+      service.connect();
+
+      service.suspend();
+      expect(service.suspended, isTrue);
+      expect(service.connectionState.value, WsConnectionState.disconnected);
+      expect(channels.single.sink.closed, isTrue);
+
+      service.resume();
+      expect(service.suspended, isFalse);
+      expect(channels, hasLength(2));
+      service.dispose();
+    });
+
+    test('resume without suspend does nothing', () {
+      var connects = 0;
+      final service = WebSocketService(
+        baseUrl: 'http://localhost:7745',
+        token: 'tok',
+        channelFactory: (_, _) {
+          connects++;
+          return _FakeChannel(StreamController<dynamic>().stream);
+        },
+      );
+      service.connect();
+      service.resume();
+      expect(connects, 1);
+      service.dispose();
+    });
+
+    testWidgets('a hung handshake is abandoned and retried', (tester) async {
+      var connects = 0;
+      final service = WebSocketService(
+        baseUrl: 'http://localhost:7745',
+        token: 'tok',
+        channelFactory: (_, _) {
+          connects++;
+          return _FakeChannel(
+            StreamController<dynamic>().stream,
+            ready: Completer<void>().future,
+          );
+        },
+      );
+      service.connect();
+      await tester.pump(WebSocketService.handshakeTimeout);
+      expect(service.connectionState.value, WsConnectionState.reconnecting);
+      await tester.pump(const Duration(seconds: 3));
+      expect(connects, 2);
+      service.dispose();
+      // Let the second handshake's timeout timer expire.
+      await tester.pump(WebSocketService.handshakeTimeout);
+    });
+  });
+
   group('WebSocket URL derivation', () {
     test('replaces http with ws', () {
       final uri = Uri.parse('http://localhost:7745');

@@ -46234,6 +46234,18 @@ abstract class AppLocalizations {
   /// **'Shows more detail'**
   String get homeBlockWideDesc;
 
+  /// No description provided for @homeBlockWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get homeBlockWidth;
+
+  /// No description provided for @homeBlockHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get homeBlockHeight;
+
   /// No description provided for @homeMoveEarlier.
   ///
   /// In en, this message translates to:
@@ -46375,7 +46387,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeEditHint.
   ///
   /// In en, this message translates to:
-  /// **'Drag to move. Tap a tile to make it an icon or a widget.'**
+  /// **'Drag the corner of a widget to resize it. Hold a tile to move it. Tap it for more options.'**
   String get homeEditHint;
 
   /// No description provided for @homeTodayTitle.

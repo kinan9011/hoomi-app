@@ -27,9 +27,14 @@ mixin _$HomeBlock {
   HomeBlockSize? get size => throw _privateConstructorUsedError;
 
   /// Widget span the user dragged it to, in grid cells; null = [size]'s
-  /// default (2 or 4 columns, the widget's own rows).
+  /// default (4 or 8 columns, the widget's own rows).
   int? get cols => throw _privateConstructorUsedError;
   int? get rows => throw _privateConstructorUsedError;
+
+  /// Cell resolution [cols] / [rows] were saved at. null = the original
+  /// coarse grid (half as many cells); 2 = the current fine grid. Lets old
+  /// layouts keep their look without rewriting them.
+  int? get grid => throw _privateConstructorUsedError;
 
   /// Serializes this HomeBlock to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -53,6 +58,7 @@ abstract class $HomeBlockCopyWith<$Res> {
     HomeBlockSize? size,
     int? cols,
     int? rows,
+    int? grid,
   });
 }
 
@@ -76,6 +82,7 @@ class _$HomeBlockCopyWithImpl<$Res, $Val extends HomeBlock>
     Object? size = freezed,
     Object? cols = freezed,
     Object? rows = freezed,
+    Object? grid = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -99,6 +106,10 @@ class _$HomeBlockCopyWithImpl<$Res, $Val extends HomeBlock>
                 ? _value.rows
                 : rows // ignore: cast_nullable_to_non_nullable
                       as int?,
+            grid: freezed == grid
+                ? _value.grid
+                : grid // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -121,6 +132,7 @@ abstract class _$$HomeBlockImplCopyWith<$Res>
     HomeBlockSize? size,
     int? cols,
     int? rows,
+    int? grid,
   });
 }
 
@@ -143,6 +155,7 @@ class __$$HomeBlockImplCopyWithImpl<$Res>
     Object? size = freezed,
     Object? cols = freezed,
     Object? rows = freezed,
+    Object? grid = freezed,
   }) {
     return _then(
       _$HomeBlockImpl(
@@ -166,6 +179,10 @@ class __$$HomeBlockImplCopyWithImpl<$Res>
             ? _value.rows
             : rows // ignore: cast_nullable_to_non_nullable
                   as int?,
+        grid: freezed == grid
+            ? _value.grid
+            : grid // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -180,6 +197,7 @@ class _$HomeBlockImpl extends _HomeBlock {
     @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.size,
     this.cols,
     this.rows,
+    this.grid,
   }) : super._();
 
   factory _$HomeBlockImpl.fromJson(Map<String, dynamic> json) =>
@@ -194,15 +212,21 @@ class _$HomeBlockImpl extends _HomeBlock {
   final HomeBlockSize? size;
 
   /// Widget span the user dragged it to, in grid cells; null = [size]'s
-  /// default (2 or 4 columns, the widget's own rows).
+  /// default (4 or 8 columns, the widget's own rows).
   @override
   final int? cols;
   @override
   final int? rows;
 
+  /// Cell resolution [cols] / [rows] were saved at. null = the original
+  /// coarse grid (half as many cells); 2 = the current fine grid. Lets old
+  /// layouts keep their look without rewriting them.
+  @override
+  final int? grid;
+
   @override
   String toString() {
-    return 'HomeBlock(id: $id, kind: $kind, size: $size, cols: $cols, rows: $rows)';
+    return 'HomeBlock(id: $id, kind: $kind, size: $size, cols: $cols, rows: $rows, grid: $grid)';
   }
 
   @override
@@ -214,12 +238,14 @@ class _$HomeBlockImpl extends _HomeBlock {
             (identical(other.kind, kind) || other.kind == kind) &&
             (identical(other.size, size) || other.size == size) &&
             (identical(other.cols, cols) || other.cols == cols) &&
-            (identical(other.rows, rows) || other.rows == rows));
+            (identical(other.rows, rows) || other.rows == rows) &&
+            (identical(other.grid, grid) || other.grid == grid));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, kind, size, cols, rows);
+  int get hashCode =>
+      Object.hash(runtimeType, id, kind, size, cols, rows, grid);
 
   /// Create a copy of HomeBlock
   /// with the given fields replaced by the non-null parameter values.
@@ -243,6 +269,7 @@ abstract class _HomeBlock extends HomeBlock {
     final HomeBlockSize? size,
     final int? cols,
     final int? rows,
+    final int? grid,
   }) = _$HomeBlockImpl;
   const _HomeBlock._() : super._();
 
@@ -258,11 +285,17 @@ abstract class _HomeBlock extends HomeBlock {
   HomeBlockSize? get size;
 
   /// Widget span the user dragged it to, in grid cells; null = [size]'s
-  /// default (2 or 4 columns, the widget's own rows).
+  /// default (4 or 8 columns, the widget's own rows).
   @override
   int? get cols;
   @override
   int? get rows;
+
+  /// Cell resolution [cols] / [rows] were saved at. null = the original
+  /// coarse grid (half as many cells); 2 = the current fine grid. Lets old
+  /// layouts keep their look without rewriting them.
+  @override
+  int? get grid;
 
   /// Create a copy of HomeBlock
   /// with the given fields replaced by the non-null parameter values.

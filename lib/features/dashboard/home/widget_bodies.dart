@@ -5,6 +5,7 @@
 // that doesn't fit is clipped (legacy sections scroll instead).
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -66,6 +67,37 @@ import '../utilities/widget_meter_summary.dart';
 import 'today_attention_provider.dart';
 
 // ─── Shared pieces ────────────────────────────────────────────────────────────
+
+/// Grid rows the enclosing widget block spans (fine grid), and the rows it
+/// had by default. Bodies read it to show more entries when it's taller.
+class HomeBlockSpan extends InheritedWidget {
+  const HomeBlockSpan({
+    super.key,
+    required this.rows,
+    required this.baseRows,
+    required super.child,
+  });
+
+  final int rows;
+  final int baseRows;
+
+  static HomeBlockSpan? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<HomeBlockSpan>();
+
+  @override
+  bool updateShouldNotify(HomeBlockSpan old) =>
+      rows != old.rows || baseRows != old.baseRows;
+}
+
+/// [base] list entries, plus one per grid row the block was stretched by.
+// ponytail: a grid row (~55 px) is about one list line; bodies clip, so a
+// miss costs a cut-off line, not an overflow. Measure with LayoutBuilder if
+// it ever looks off.
+int homeListCap(BuildContext context, int base) {
+  final span = HomeBlockSpan.maybeOf(context);
+  if (span == null) return base;
+  return base + math.max(0, span.rows - span.baseRows);
+}
 
 /// Lays [child] out at its natural height and clips whatever doesn't fit,
 /// so a body never overflows its block (or paints the debug stripes).
@@ -311,7 +343,7 @@ class TodayHomeBody extends ConsumerWidget {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              for (final (i, a) in items.take(2).indexed)
+              for (final (i, a) in items.take(homeListCap(context, 2)).indexed)
                 HRow(
                   divider: i > 0,
                   leading: ModIcon.module(a.module, size: 34),
@@ -412,7 +444,7 @@ class _FoodBody extends ConsumerWidget {
           return _Shortcuts(
             top: _fit(big),
             links: [
-              for (final f in food.items.take(4))
+              for (final f in food.items.take(homeListCap(context, 4)))
                 _Link(
                   icon: _foodExpired(f)
                       ? Icons.error_rounded
@@ -637,7 +669,7 @@ class _ShoppingBody extends ConsumerWidget {
                         .valueOrNull ??
                     const [])
               if (!i.checked) i.name,
-          ].take(4).join(', ')
+          ].take(homeListCap(context, 4)).join(', ')
         : '';
     final figure = _fit(
       Column(
@@ -817,7 +849,7 @@ class _CalendarBody extends ConsumerWidget {
         return _Shortcuts(
           top: figure,
           links: [
-            for (final e in events.take(3))
+            for (final e in events.take(homeListCap(context, 3)))
               _Link(icon: e.icon, label: e.title, route: e.route),
           ],
         );
@@ -927,7 +959,7 @@ class _RecipesBody extends ConsumerWidget {
         for (final r in [
           ...state.recipes.where(isReady),
           ...state.recipes.where((r) => !isReady(r)),
-        ].take(3))
+        ].take(homeListCap(context, 3)))
           _Link(
             icon: HoomiModule.recipes.glyph,
             label: r.name,
@@ -1067,7 +1099,7 @@ class _PrintingBody extends ConsumerWidget {
     final spools = [
       for (final s in [...lowSpools, ...state.allSpools])
         if (!s.archived && seen.add(s.id)) s,
-    ].take(2);
+    ].take(homeListCap(context, 2));
     return _Shortcuts(
       top: figure,
       links: [

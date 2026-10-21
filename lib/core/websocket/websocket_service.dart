@@ -64,6 +64,15 @@ class WebSocketService {
   bool _hasConnected = false;
   Timer? _staleTimer;
 
+  /// True while the app is in the background: the socket is closed on
+  /// purpose (the OS freezes it anyway), so the UI must not show it as lost.
+  bool get suspended => _suspended;
+  bool _suspended = false;
+
+  /// A handshake that neither completes nor fails (radio still waking up
+  /// after unlock) would otherwise sit until [staleAfter].
+  static const handshakeTimeout = Duration(seconds: 10);
+
   /// The backend pings every 10s (HandleCacheWS); a socket silent for longer
   /// than this is dead even if the OS never reported it closed.
   static const staleAfter = Duration(seconds: 35);
@@ -177,6 +186,7 @@ class WebSocketService {
       final ready = channel.ready;
       if (ready is Future<void>) {
         ready
+            .timeout(handshakeTimeout)
             .then((_) {
               // A superseded or intentionally closed channel must not flip
               // the state back to connected.
@@ -188,7 +198,17 @@ class WebSocketService {
                 _hasConnected = true;
               }
             })
-            .catchError((_) {});
+            .catchError((Object e) {
+              // Only a hung handshake needs us: real failures already
+              // arrive through the stream's onError/onDone.
+              if (e is TimeoutException &&
+                  !_disposed &&
+                  identical(channel, _channel)) {
+                printLog('[WebSocket] handshake timed out');
+                _closeChannel();
+                _scheduleReconnect();
+              }
+            });
       }
 
       _streamSubscription = (_channel.stream as Stream<dynamic>).listen(
@@ -313,8 +333,21 @@ class WebSocketService {
 
   /// Reset backoff counter and reconnect immediately.
   void manualReconnect() {
+    _suspended = false;
     _reconnectAttempts = 0;
     connect();
+  }
+
+  /// App went to the background: close the socket without the banner.
+  void suspend() {
+    _suspended = true;
+    disconnect();
+  }
+
+  /// App came back: reconnect now instead of waiting out a stale timer and
+  /// a backoff step. No-op unless [suspend] was called.
+  void resume() {
+    if (_suspended && !_disposed) manualReconnect();
   }
 
   /// Release all resources. After calling dispose, the service cannot be used.

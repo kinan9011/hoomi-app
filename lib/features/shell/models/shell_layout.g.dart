@@ -17,6 +17,7 @@ _$HomeBlockImpl _$$HomeBlockImplFromJson(Map<String, dynamic> json) =>
       ),
       cols: (json['cols'] as num?)?.toInt(),
       rows: (json['rows'] as num?)?.toInt(),
+      grid: (json['grid'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$HomeBlockImplToJson(_$HomeBlockImpl instance) =>
@@ -26,6 +27,7 @@ Map<String, dynamic> _$$HomeBlockImplToJson(_$HomeBlockImpl instance) =>
       'size': _$HomeBlockSizeEnumMap[instance.size],
       'cols': instance.cols,
       'rows': instance.rows,
+      'grid': instance.grid,
     };
 
 const _$HomeBlockKindEnumMap = {

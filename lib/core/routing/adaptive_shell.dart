@@ -198,7 +198,10 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    final ws = ref.read(webSocketServiceProvider);
+    if (state == AppLifecycleState.hidden) ws.suspend();
     if (state == AppLifecycleState.resumed) {
+      ws.resume();
       ref.read(notificationsControllerProvider.notifier).fetchUnreadCount();
       // Picks up a newer server shell layout (D5); load() never throws.
       unawaited(ref.read(preferencesControllerProvider.notifier).load());
@@ -430,11 +433,17 @@ class _WsReconnectionBanner extends ConsumerWidget {
       builder: (context, state, _) {
         const margin = EdgeInsetsDirectional.fromSTEB(16, 8, 16, 4);
         final banner = switch (state) {
-          WsConnectionState.reconnecting => HBanner(
-            icon: Icons.cloud_sync_rounded,
-            title: l10n.wsReconnecting,
-            margin: margin,
+          WsConnectionState.reconnecting => _ShowAfter(
+            // A quick reconnect (unlock, brief signal dip) is not news.
+            delay: const Duration(seconds: 4),
+            child: HBanner(
+              icon: Icons.cloud_sync_rounded,
+              title: l10n.wsReconnecting,
+              margin: margin,
+            ),
           ),
+          WsConnectionState.disconnected when service.suspended =>
+            const SizedBox.shrink(),
           WsConnectionState.disconnected => HBanner(
             tone: HTone.danger,
             icon: Icons.cloud_off_rounded,
@@ -456,6 +465,41 @@ class _WsReconnectionBanner extends ConsumerWidget {
       },
     );
   }
+}
+
+/// Renders [child] only once it has been mounted for [delay]. Leaving the
+/// tree and coming back restarts the clock.
+class _ShowAfter extends StatefulWidget {
+  const _ShowAfter({required this.delay, required this.child});
+
+  final Duration delay;
+  final Widget child;
+
+  @override
+  State<_ShowAfter> createState() => _ShowAfterState();
+}
+
+class _ShowAfterState extends State<_ShowAfter> {
+  Timer? _timer;
+  bool _shown = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(widget.delay, () {
+      if (mounted) setState(() => _shown = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      _shown ? widget.child : const SizedBox.shrink();
 }
 
 class _QuickCreateIntent extends Intent {

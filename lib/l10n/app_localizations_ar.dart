@@ -27663,6 +27663,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeBlockWideDesc => 'تعرض تفاصيل أكثر';
 
   @override
+  String get homeBlockWidth => 'العرض';
+
+  @override
+  String get homeBlockHeight => 'الارتفاع';
+
+  @override
   String get homeMoveEarlier => 'نقل إلى الأمام';
 
   @override
@@ -27737,7 +27743,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeEditHint =>
-      'اسحب للنقل. اضغط على مربع لتحويله إلى أيقونة أو أداة.';
+      'اسحب زاوية الأداة لتغيير حجمها. اضغط مطولاً على مربع لنقله. اضغط عليه لخيارات أخرى.';
 
   @override
   String get homeTodayTitle => 'اليوم';

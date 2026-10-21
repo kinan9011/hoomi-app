@@ -5,12 +5,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell/data/module_nav_tree.dart';
 import '../../shell/data/shell_layout_controller.dart';
 import '../../shell/models/shell_layout.dart';
+import 'home_grid.dart';
 import 'home_widget_registry.dart';
 
 /// Opens the shape sheet for the Home block [blockId].
@@ -80,6 +82,13 @@ class _HomeBlockSheet extends ConsumerWidget {
       Navigator.of(context).pop();
     }
 
+    // Exact size, the non-drag way to resize (same limits as the handles).
+    final columns = homeGridColumns(context.breakpoint);
+    final minCols = homeMinCols(hasSmall: sizes.contains(HomeBlockSize.small));
+    final span = homeBlockSpanOf(block, columns, specRows: spec?.rows ?? 2);
+    void resize(int cols, int rows) =>
+        c.resizeHomeBlock(blockId, cols, rows, homeSizeFor(sizes, cols));
+
     // Moves act on the order the user sees (hidden blocks keep their place
     // at the end, as with drag).
     final visible = [
@@ -120,6 +129,23 @@ class _HomeBlockSheet extends ConsumerWidget {
               ),
           ],
         ),
+        if (spec != null && block.kind == HomeBlockKind.widget) ...[
+          const SizedBox(height: 12),
+          _SpanStepper(
+            label: l10n.homeBlockWidth,
+            value: span.cols,
+            min: minCols,
+            max: columns,
+            onChanged: (v) => resize(v, span.rows),
+          ),
+          _SpanStepper(
+            label: l10n.homeBlockHeight,
+            value: span.rows,
+            min: kHomeMinRows,
+            max: kHomeMaxRows,
+            onChanged: (v) => resize(span.cols, v),
+          ),
+        ],
         if (at >= 0) ...[
           const SizedBox(height: 12),
           Row(
@@ -157,6 +183,46 @@ class _HomeBlockSheet extends ConsumerWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+/// One "Width" / "Height" row: label and a − / + stepper, in grid cells.
+class _SpanStepper extends StatelessWidget {
+  const _SpanStepper({
+    required this.label,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.onChanged,
+  });
+
+  final String label;
+  final int value, min, max;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(label, style: hText(context, 15, color: g.ink)),
+          ),
+          // HStepper fills its width, so it needs a bounded one.
+          SizedBox(
+            width: 160,
+            child: HStepper(
+              value: value,
+              min: min,
+              semanticLabel: label,
+              onChanged: (v) => onChanged(v.toInt().clamp(min, max)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

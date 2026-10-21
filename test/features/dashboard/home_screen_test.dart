@@ -400,6 +400,39 @@ void main() {
     expect(_faded(tester), 0);
   });
 
+  testWidgets('dragging the corner handle resizes at once, page stays put', (
+    tester,
+  ) async {
+    final c = await _pump(
+      tester,
+      home: [HomeBlock.widget('inventory'), ..._icons],
+      usable: const {'food', 'shopping', 'expenses', 'calendar', 'inventory'},
+      // Short enough that the page can scroll, tall enough to show the corner.
+      size: const Size(390, 700),
+    );
+    await _edit(tester);
+
+    final scrollable = tester.state<ScrollableState>(
+      find.byType(Scrollable).first,
+    );
+    // No hold: down, then straight down-and-right in a few moves.
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byIcon(Icons.open_in_full_rounded)),
+    );
+    for (var i = 0; i < 6; i++) {
+      await gesture.moveBy(const Offset(8, 24));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    final b = c.state.home.firstWhere((b) => b.id == 'inventory');
+    expect(b.grid, 2);
+    expect(b.rows, greaterThan(4), reason: 'grew taller than the 4 default');
+    expect(b.cols, greaterThan(4), reason: 'and wider than half the width');
+    expect(scrollable.position.pixels, 0, reason: 'the page did not scroll');
+  });
+
   testWidgets('hovering an icon over a wide block swaps once', (tester) async {
     final c = await _pump(
       tester,
