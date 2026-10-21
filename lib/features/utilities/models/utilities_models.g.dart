@@ -15,6 +15,7 @@ _$MeterCreateImpl _$$MeterCreateImplFromJson(Map<String, dynamic> json) =>
       meterNumber: json['meterNumber'] as String?,
       notes: json['notes'] as String? ?? '',
       active: json['active'] as bool? ?? true,
+      sumDevices: json['sumDevices'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$MeterCreateImplToJson(_$MeterCreateImpl instance) =>
@@ -26,6 +27,7 @@ Map<String, dynamic> _$$MeterCreateImplToJson(_$MeterCreateImpl instance) =>
       'meterNumber': instance.meterNumber,
       'notes': instance.notes,
       'active': instance.active,
+      'sumDevices': instance.sumDevices,
     };
 
 const _$MeterTypeEnumMap = {
@@ -47,6 +49,7 @@ _$MeterUpdateImpl _$$MeterUpdateImplFromJson(Map<String, dynamic> json) =>
       meterNumber: json['meterNumber'] as String?,
       notes: json['notes'] as String?,
       active: json['active'] as bool?,
+      sumDevices: json['sumDevices'] as bool?,
     );
 
 Map<String, dynamic> _$$MeterUpdateImplToJson(_$MeterUpdateImpl instance) =>
@@ -58,6 +61,7 @@ Map<String, dynamic> _$$MeterUpdateImplToJson(_$MeterUpdateImpl instance) =>
       'meterNumber': instance.meterNumber,
       'notes': instance.notes,
       'active': instance.active,
+      'sumDevices': instance.sumDevices,
     };
 
 _$MeterOutImpl _$$MeterOutImplFromJson(Map<String, dynamic> json) =>
@@ -71,6 +75,7 @@ _$MeterOutImpl _$$MeterOutImplFromJson(Map<String, dynamic> json) =>
       meterNumber: json['meterNumber'] as String?,
       notes: json['notes'] as String? ?? '',
       active: json['active'] as bool? ?? true,
+      sumDevices: json['sumDevices'] as bool? ?? false,
       createdAt: _nullableDateTimeFromJson(json['createdAt']),
       updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
       lastReadingAt: _nullableDateTimeFromJson(json['lastReadingAt']),
@@ -87,6 +92,7 @@ Map<String, dynamic> _$$MeterOutImplToJson(_$MeterOutImpl instance) =>
       'meterNumber': instance.meterNumber,
       'notes': instance.notes,
       'active': instance.active,
+      'sumDevices': instance.sumDevices,
       'createdAt': apiDateTimeOrNull(instance.createdAt),
       'updatedAt': apiDateTimeOrNull(instance.updatedAt),
       'lastReadingAt': apiDateTimeOrNull(instance.lastReadingAt),

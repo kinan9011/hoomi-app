@@ -15,6 +15,7 @@ import '../../shell/widgets/glass_top_bar.dart';
 import '../data/utilities_reading_history_controller.dart';
 import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
+import 'widgets/meter_detail_data.dart';
 import 'widgets/utilities_reading_form_sheet.dart';
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
@@ -85,6 +86,12 @@ class _UtilitiesReadingHistoryScreenState
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(readingHistoryControllerProvider(widget.meterId));
+    final deviceNames = {
+      for (final d
+          in ref.watch(meterSubMetersProvider(widget.meterId)).valueOrNull ??
+              const <MeterDeviceOut>[])
+        d.id: d.name,
+    };
 
     // State guard 1: loading with no data yet
     if (state.status == ReadingHistoryStatus.loading &&
@@ -173,8 +180,10 @@ class _UtilitiesReadingHistoryScreenState
             itemCount: state.readings.length + (state.hasMore ? 1 : 0),
             itemBuilder: (ctx, i) {
               if (i < state.readings.length) {
+                final deviceId = state.readings[i].deviceId;
                 return _ReadingRow(
                   reading: state.readings[i],
+                  deviceName: deviceId == null ? null : deviceNames[deviceId],
                   colors: colors,
                   l10n: l10n,
                 );
@@ -217,9 +226,11 @@ class _ReadingRow extends StatelessWidget {
     required this.reading,
     required this.colors,
     required this.l10n,
+    this.deviceName,
   });
 
   final MeterReadingOut reading;
+  final String? deviceName;
   final HoomiColors colors;
   final AppLocalizations l10n;
 
@@ -254,6 +265,18 @@ class _ReadingRow extends StatelessWidget {
                     '${reading.value}',
                     style: hText(context, 17, weight: FontWeight.w800),
                   ),
+                  if (deviceName != null) ...[
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Text(
+                      deviceName!,
+                      style: hText(
+                        context,
+                        13.5,
+                        weight: FontWeight.w600,
+                        color: colors.accent,
+                      ),
+                    ),
+                  ],
                   if (reading.note.isNotEmpty) ...[
                     const SizedBox(height: HoomiSpacing.xs),
                     Text(

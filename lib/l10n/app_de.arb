@@ -9131,5 +9131,10 @@
   },
   "searchNothingFoundBody": "Prüfe die Schreibweise oder versuche ein anderes Wort.",
   "searchEsc": "Esc",
-  "shellShortcutCtrlK": "Strg K"
+  "shellShortcutCtrlK": "Strg K",
+  "utilitiesSumDevicesTitle": "Total = Summe der Unterzähler",
+  "utilitiesSumDevicesHelp": "Jeder Unterzähler (z. B. eine Heizung) erhält eigene Ablesungen. Verbrauch und Kosten des Zählers sind deren Summe.",
+  "utilitiesReadingSubMeter": "Unterzähler",
+  "utilitiesReadingWholeMeter": "Gesamter Zähler",
+  "utilitiesReadingSubMeterRequired": "Unterzähler wählen"
 }

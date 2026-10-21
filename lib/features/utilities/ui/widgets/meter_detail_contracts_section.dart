@@ -10,6 +10,12 @@ import '../../data/utilities_device_list_controller.dart';
 import '../../models/utilities_models.dart';
 import '../utilities_meter_detail_screen.dart';
 
+String _fmt(double v) {
+  if (v.abs() >= 100) return v.toStringAsFixed(0);
+  if (v.abs() >= 10) return v.toStringAsFixed(1);
+  return v.toStringAsFixed(2);
+}
+
 class MeterDetailDevicesSection extends ConsumerWidget {
   const MeterDetailDevicesSection({super.key, required this.meter});
 
@@ -20,6 +26,16 @@ class MeterDetailDevicesSection extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(deviceListControllerProvider(meter.id));
+    // Per-sub-meter consumption for the current window (deviceId -> consumed).
+    final consumedByDevice = <String, double>{
+      for (final b
+          in ref
+                  .watch(meterStatsProvider(meter.id))
+                  .valueOrNull
+                  ?.deviceBreakdown ??
+              const <DeviceBreakdownItem>[])
+        b.deviceId: b.consumed,
+    };
 
     final children = <Widget>[];
     switch (state.status) {
@@ -78,7 +94,16 @@ class MeterDetailDevicesSection extends ConsumerWidget {
                       style: TextStyle(fontSize: 14, color: colors.ink),
                     ),
                   ),
-                  if (d.externalId != null && d.externalId!.isNotEmpty)
+                  if (consumedByDevice[d.id] case final used?)
+                    Text(
+                      '${_fmt(used)} ${meter.unit}',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: colors.ink,
+                      ),
+                    )
+                  else if (d.externalId != null && d.externalId!.isNotEmpty)
                     Text(
                       d.externalId!,
                       style: TextStyle(fontSize: 12, color: colors.inkMuted),

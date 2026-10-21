@@ -9550,5 +9550,10 @@
   },
   "searchNothingFoundBody": "تحقق من الإملاء أو جرّب كلمة أخرى.",
   "searchEsc": "Esc",
-  "shellShortcutCtrlK": "Ctrl K"
+  "shellShortcutCtrlK": "Ctrl K",
+  "utilitiesSumDevicesTitle": "المجموع = مجموع العدادات الفرعية",
+  "utilitiesSumDevicesHelp": "لكل عداد فرعي (مثل مدفأة) قراءاته الخاصة. استهلاك العداد وتكلفته هما مجموعها.",
+  "utilitiesReadingSubMeter": "العداد الفرعي",
+  "utilitiesReadingWholeMeter": "العداد كاملاً",
+  "utilitiesReadingSubMeterRequired": "اختر عداداً فرعياً"
 }

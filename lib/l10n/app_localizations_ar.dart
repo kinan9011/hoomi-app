@@ -27773,4 +27773,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shellShortcutCtrlK => 'Ctrl K';
+
+  @override
+  String get utilitiesSumDevicesTitle => 'المجموع = مجموع العدادات الفرعية';
+
+  @override
+  String get utilitiesSumDevicesHelp =>
+      'لكل عداد فرعي (مثل مدفأة) قراءاته الخاصة. استهلاك العداد وتكلفته هما مجموعها.';
+
+  @override
+  String get utilitiesReadingSubMeter => 'العداد الفرعي';
+
+  @override
+  String get utilitiesReadingWholeMeter => 'العداد كاملاً';
+
+  @override
+  String get utilitiesReadingSubMeterRequired => 'اختر عداداً فرعياً';
 }

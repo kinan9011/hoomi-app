@@ -24,6 +24,26 @@ final meterStatsProvider = FutureProvider.autoDispose
       }
     });
 
+/// The meter row (for its `sumDevices` flag). Null on failure.
+final meterRecordProvider = FutureProvider.autoDispose
+    .family<MeterOut?, String>((ref, id) async {
+      try {
+        return await ref.read(utilitiesRepositoryProvider).fetchMeter(id);
+      } catch (_) {
+        return null;
+      }
+    });
+
+/// Sub-meters (devices) of a meter, active or not; empty on failure.
+final meterSubMetersProvider = FutureProvider.autoDispose
+    .family<List<MeterDeviceOut>, String>((ref, id) async {
+      try {
+        return await ref.read(utilitiesRepositoryProvider).fetchDevices(id);
+      } catch (_) {
+        return const <MeterDeviceOut>[];
+      }
+    });
+
 // ─── Reading-type / source labels ─────────────────────────────────────────────
 
 String utilitiesReadingSourceLabel(AppLocalizations l10n, ReadingSource src) {

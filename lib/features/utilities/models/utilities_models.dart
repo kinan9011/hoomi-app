@@ -101,6 +101,7 @@ class MeterCreate with _$MeterCreate {
     String? meterNumber,
     @Default('') String notes,
     @Default(true) bool active,
+    @Default(false) bool sumDevices,
   }) = _MeterCreate;
 
   factory MeterCreate.fromJson(Map<String, dynamic> json) =>
@@ -117,6 +118,7 @@ class MeterUpdate with _$MeterUpdate {
     String? meterNumber,
     String? notes,
     bool? active,
+    bool? sumDevices,
   }) = _MeterUpdate;
 
   factory MeterUpdate.fromJson(Map<String, dynamic> json) =>
@@ -135,6 +137,10 @@ class MeterOut with _$MeterOut {
     String? meterNumber,
     @Default('') String notes,
     @Default(true) bool active,
+
+    /// When true the meter total (consumption and cost) is the sum of its
+    /// devices (sub-meters), e.g. one gas contract with a meter per heater.
+    @Default(false) bool sumDevices,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)

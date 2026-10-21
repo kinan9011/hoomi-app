@@ -27407,4 +27407,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shellShortcutCtrlK => 'Ctrl K';
+
+  @override
+  String get utilitiesSumDevicesTitle => 'Total = sum of sub-meters';
+
+  @override
+  String get utilitiesSumDevicesHelp =>
+      'Each sub-meter (e.g. a heater) gets its own readings. The meter\'s consumption and cost are the sum of them.';
+
+  @override
+  String get utilitiesReadingSubMeter => 'Sub-meter';
+
+  @override
+  String get utilitiesReadingWholeMeter => 'Whole meter';
+
+  @override
+  String get utilitiesReadingSubMeterRequired => 'Choose a sub-meter';
 }

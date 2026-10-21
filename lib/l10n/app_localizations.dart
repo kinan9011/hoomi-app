@@ -46443,6 +46443,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ctrl K'**
   String get shellShortcutCtrlK;
+
+  /// Switch label on the meter form: meter total is the sum of its sub-meters
+  ///
+  /// In en, this message translates to:
+  /// **'Total = sum of sub-meters'**
+  String get utilitiesSumDevicesTitle;
+
+  /// Help text under the sum-of-sub-meters switch
+  ///
+  /// In en, this message translates to:
+  /// **'Each sub-meter (e.g. a heater) gets its own readings. The meter\'s consumption and cost are the sum of them.'**
+  String get utilitiesSumDevicesHelp;
+
+  /// Label above the sub-meter chips in the add-reading sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-meter'**
+  String get utilitiesReadingSubMeter;
+
+  /// Chip: reading is for the whole meter, not a sub-meter
+  ///
+  /// In en, this message translates to:
+  /// **'Whole meter'**
+  String get utilitiesReadingWholeMeter;
+
+  /// Error when a sub-meter is required but none is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sub-meter'**
+  String get utilitiesReadingSubMeterRequired;
 }
 
 class _AppLocalizationsDelegate

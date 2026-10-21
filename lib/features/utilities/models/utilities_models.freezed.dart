@@ -28,6 +28,7 @@ mixin _$MeterCreate {
   String? get meterNumber => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   bool get active => throw _privateConstructorUsedError;
+  bool get sumDevices => throw _privateConstructorUsedError;
 
   /// Serializes this MeterCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -54,6 +55,7 @@ abstract class $MeterCreateCopyWith<$Res> {
     String? meterNumber,
     String notes,
     bool active,
+    bool sumDevices,
   });
 }
 
@@ -79,6 +81,7 @@ class _$MeterCreateCopyWithImpl<$Res, $Val extends MeterCreate>
     Object? meterNumber = freezed,
     Object? notes = null,
     Object? active = null,
+    Object? sumDevices = null,
   }) {
     return _then(
       _value.copyWith(
@@ -110,6 +113,10 @@ class _$MeterCreateCopyWithImpl<$Res, $Val extends MeterCreate>
                 ? _value.active
                 : active // ignore: cast_nullable_to_non_nullable
                       as bool,
+            sumDevices: null == sumDevices
+                ? _value.sumDevices
+                : sumDevices // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -133,6 +140,7 @@ abstract class _$$MeterCreateImplCopyWith<$Res>
     String? meterNumber,
     String notes,
     bool active,
+    bool sumDevices,
   });
 }
 
@@ -157,6 +165,7 @@ class __$$MeterCreateImplCopyWithImpl<$Res>
     Object? meterNumber = freezed,
     Object? notes = null,
     Object? active = null,
+    Object? sumDevices = null,
   }) {
     return _then(
       _$MeterCreateImpl(
@@ -188,6 +197,10 @@ class __$$MeterCreateImplCopyWithImpl<$Res>
             ? _value.active
             : active // ignore: cast_nullable_to_non_nullable
                   as bool,
+        sumDevices: null == sumDevices
+            ? _value.sumDevices
+            : sumDevices // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -204,6 +217,7 @@ class _$MeterCreateImpl implements _MeterCreate {
     this.meterNumber,
     this.notes = '',
     this.active = true,
+    this.sumDevices = false,
   });
 
   factory _$MeterCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -226,10 +240,13 @@ class _$MeterCreateImpl implements _MeterCreate {
   @override
   @JsonKey()
   final bool active;
+  @override
+  @JsonKey()
+  final bool sumDevices;
 
   @override
   String toString() {
-    return 'MeterCreate(name: $name, type: $type, unit: $unit, icon: $icon, meterNumber: $meterNumber, notes: $notes, active: $active)';
+    return 'MeterCreate(name: $name, type: $type, unit: $unit, icon: $icon, meterNumber: $meterNumber, notes: $notes, active: $active, sumDevices: $sumDevices)';
   }
 
   @override
@@ -244,7 +261,9 @@ class _$MeterCreateImpl implements _MeterCreate {
             (identical(other.meterNumber, meterNumber) ||
                 other.meterNumber == meterNumber) &&
             (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.active, active) || other.active == active));
+            (identical(other.active, active) || other.active == active) &&
+            (identical(other.sumDevices, sumDevices) ||
+                other.sumDevices == sumDevices));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -258,6 +277,7 @@ class _$MeterCreateImpl implements _MeterCreate {
     meterNumber,
     notes,
     active,
+    sumDevices,
   );
 
   /// Create a copy of MeterCreate
@@ -283,6 +303,7 @@ abstract class _MeterCreate implements MeterCreate {
     final String? meterNumber,
     final String notes,
     final bool active,
+    final bool sumDevices,
   }) = _$MeterCreateImpl;
 
   factory _MeterCreate.fromJson(Map<String, dynamic> json) =
@@ -302,6 +323,8 @@ abstract class _MeterCreate implements MeterCreate {
   String get notes;
   @override
   bool get active;
+  @override
+  bool get sumDevices;
 
   /// Create a copy of MeterCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -324,6 +347,7 @@ mixin _$MeterUpdate {
   String? get meterNumber => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
   bool? get active => throw _privateConstructorUsedError;
+  bool? get sumDevices => throw _privateConstructorUsedError;
 
   /// Serializes this MeterUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -350,6 +374,7 @@ abstract class $MeterUpdateCopyWith<$Res> {
     String? meterNumber,
     String? notes,
     bool? active,
+    bool? sumDevices,
   });
 }
 
@@ -375,6 +400,7 @@ class _$MeterUpdateCopyWithImpl<$Res, $Val extends MeterUpdate>
     Object? meterNumber = freezed,
     Object? notes = freezed,
     Object? active = freezed,
+    Object? sumDevices = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -406,6 +432,10 @@ class _$MeterUpdateCopyWithImpl<$Res, $Val extends MeterUpdate>
                 ? _value.active
                 : active // ignore: cast_nullable_to_non_nullable
                       as bool?,
+            sumDevices: freezed == sumDevices
+                ? _value.sumDevices
+                : sumDevices // ignore: cast_nullable_to_non_nullable
+                      as bool?,
           )
           as $Val,
     );
@@ -429,6 +459,7 @@ abstract class _$$MeterUpdateImplCopyWith<$Res>
     String? meterNumber,
     String? notes,
     bool? active,
+    bool? sumDevices,
   });
 }
 
@@ -453,6 +484,7 @@ class __$$MeterUpdateImplCopyWithImpl<$Res>
     Object? meterNumber = freezed,
     Object? notes = freezed,
     Object? active = freezed,
+    Object? sumDevices = freezed,
   }) {
     return _then(
       _$MeterUpdateImpl(
@@ -484,6 +516,10 @@ class __$$MeterUpdateImplCopyWithImpl<$Res>
             ? _value.active
             : active // ignore: cast_nullable_to_non_nullable
                   as bool?,
+        sumDevices: freezed == sumDevices
+            ? _value.sumDevices
+            : sumDevices // ignore: cast_nullable_to_non_nullable
+                  as bool?,
       ),
     );
   }
@@ -500,6 +536,7 @@ class _$MeterUpdateImpl implements _MeterUpdate {
     this.meterNumber,
     this.notes,
     this.active,
+    this.sumDevices,
   });
 
   factory _$MeterUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -519,10 +556,12 @@ class _$MeterUpdateImpl implements _MeterUpdate {
   final String? notes;
   @override
   final bool? active;
+  @override
+  final bool? sumDevices;
 
   @override
   String toString() {
-    return 'MeterUpdate(name: $name, type: $type, unit: $unit, icon: $icon, meterNumber: $meterNumber, notes: $notes, active: $active)';
+    return 'MeterUpdate(name: $name, type: $type, unit: $unit, icon: $icon, meterNumber: $meterNumber, notes: $notes, active: $active, sumDevices: $sumDevices)';
   }
 
   @override
@@ -537,7 +576,9 @@ class _$MeterUpdateImpl implements _MeterUpdate {
             (identical(other.meterNumber, meterNumber) ||
                 other.meterNumber == meterNumber) &&
             (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.active, active) || other.active == active));
+            (identical(other.active, active) || other.active == active) &&
+            (identical(other.sumDevices, sumDevices) ||
+                other.sumDevices == sumDevices));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -551,6 +592,7 @@ class _$MeterUpdateImpl implements _MeterUpdate {
     meterNumber,
     notes,
     active,
+    sumDevices,
   );
 
   /// Create a copy of MeterUpdate
@@ -576,6 +618,7 @@ abstract class _MeterUpdate implements MeterUpdate {
     final String? meterNumber,
     final String? notes,
     final bool? active,
+    final bool? sumDevices,
   }) = _$MeterUpdateImpl;
 
   factory _MeterUpdate.fromJson(Map<String, dynamic> json) =
@@ -595,6 +638,8 @@ abstract class _MeterUpdate implements MeterUpdate {
   String? get notes;
   @override
   bool? get active;
+  @override
+  bool? get sumDevices;
 
   /// Create a copy of MeterUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -619,6 +664,10 @@ mixin _$MeterOut {
   String? get meterNumber => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   bool get active => throw _privateConstructorUsedError;
+
+  /// When true the meter total (consumption and cost) is the sum of its
+  /// devices (sub-meters), e.g. one gas contract with a meter per heater.
+  bool get sumDevices => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -651,6 +700,7 @@ abstract class $MeterOutCopyWith<$Res> {
     String? meterNumber,
     String notes,
     bool active,
+    bool sumDevices,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -684,6 +734,7 @@ class _$MeterOutCopyWithImpl<$Res, $Val extends MeterOut>
     Object? meterNumber = freezed,
     Object? notes = null,
     Object? active = null,
+    Object? sumDevices = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
     Object? lastReadingAt = freezed,
@@ -726,6 +777,10 @@ class _$MeterOutCopyWithImpl<$Res, $Val extends MeterOut>
                 ? _value.active
                 : active // ignore: cast_nullable_to_non_nullable
                       as bool,
+            sumDevices: null == sumDevices
+                ? _value.sumDevices
+                : sumDevices // ignore: cast_nullable_to_non_nullable
+                      as bool,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -763,6 +818,7 @@ abstract class _$$MeterOutImplCopyWith<$Res>
     String? meterNumber,
     String notes,
     bool active,
+    bool sumDevices,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -795,6 +851,7 @@ class __$$MeterOutImplCopyWithImpl<$Res>
     Object? meterNumber = freezed,
     Object? notes = null,
     Object? active = null,
+    Object? sumDevices = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
     Object? lastReadingAt = freezed,
@@ -837,6 +894,10 @@ class __$$MeterOutImplCopyWithImpl<$Res>
             ? _value.active
             : active // ignore: cast_nullable_to_non_nullable
                   as bool,
+        sumDevices: null == sumDevices
+            ? _value.sumDevices
+            : sumDevices // ignore: cast_nullable_to_non_nullable
+                  as bool,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -867,6 +928,7 @@ class _$MeterOutImpl implements _MeterOut {
     this.meterNumber,
     this.notes = '',
     this.active = true,
+    this.sumDevices = false,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -898,6 +960,12 @@ class _$MeterOutImpl implements _MeterOut {
   @override
   @JsonKey()
   final bool active;
+
+  /// When true the meter total (consumption and cost) is the sum of its
+  /// devices (sub-meters), e.g. one gas contract with a meter per heater.
+  @override
+  @JsonKey()
+  final bool sumDevices;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
@@ -910,7 +978,7 @@ class _$MeterOutImpl implements _MeterOut {
 
   @override
   String toString() {
-    return 'MeterOut(id: $id, groupId: $groupId, name: $name, type: $type, unit: $unit, icon: $icon, meterNumber: $meterNumber, notes: $notes, active: $active, createdAt: $createdAt, updatedAt: $updatedAt, lastReadingAt: $lastReadingAt)';
+    return 'MeterOut(id: $id, groupId: $groupId, name: $name, type: $type, unit: $unit, icon: $icon, meterNumber: $meterNumber, notes: $notes, active: $active, sumDevices: $sumDevices, createdAt: $createdAt, updatedAt: $updatedAt, lastReadingAt: $lastReadingAt)';
   }
 
   @override
@@ -928,6 +996,8 @@ class _$MeterOutImpl implements _MeterOut {
                 other.meterNumber == meterNumber) &&
             (identical(other.notes, notes) || other.notes == notes) &&
             (identical(other.active, active) || other.active == active) &&
+            (identical(other.sumDevices, sumDevices) ||
+                other.sumDevices == sumDevices) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -949,6 +1019,7 @@ class _$MeterOutImpl implements _MeterOut {
     meterNumber,
     notes,
     active,
+    sumDevices,
     createdAt,
     updatedAt,
     lastReadingAt,
@@ -979,6 +1050,7 @@ abstract class _MeterOut implements MeterOut {
     final String? meterNumber,
     final String notes,
     final bool active,
+    final bool sumDevices,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -1008,6 +1080,11 @@ abstract class _MeterOut implements MeterOut {
   String get notes;
   @override
   bool get active;
+
+  /// When true the meter total (consumption and cost) is the sum of its
+  /// devices (sub-meters), e.g. one gas contract with a meter per heater.
+  @override
+  bool get sumDevices;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;

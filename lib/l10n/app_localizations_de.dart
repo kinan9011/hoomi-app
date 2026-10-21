@@ -27869,4 +27869,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shellShortcutCtrlK => 'Strg K';
+
+  @override
+  String get utilitiesSumDevicesTitle => 'Total = Summe der Unterzähler';
+
+  @override
+  String get utilitiesSumDevicesHelp =>
+      'Jeder Unterzähler (z. B. eine Heizung) erhält eigene Ablesungen. Verbrauch und Kosten des Zählers sind deren Summe.';
+
+  @override
+  String get utilitiesReadingSubMeter => 'Unterzähler';
+
+  @override
+  String get utilitiesReadingWholeMeter => 'Gesamter Zähler';
+
+  @override
+  String get utilitiesReadingSubMeterRequired => 'Unterzähler wählen';
 }

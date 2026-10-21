@@ -17554,5 +17554,15 @@
   "searchNothingFoundBody": "Check the spelling or try another word.",
   "searchEsc": "Esc",
   "shellShortcutCtrlK": "Ctrl K",
-  "@shellShortcutCtrlK": {"description": "Keyboard shortcut hint shown in the desktop search pill (modifier key + K)."}
+  "@shellShortcutCtrlK": {"description": "Keyboard shortcut hint shown in the desktop search pill (modifier key + K)."},
+  "utilitiesSumDevicesTitle": "Total = sum of sub-meters",
+  "@utilitiesSumDevicesTitle": {"description": "Switch label on the meter form: meter total is the sum of its sub-meters"},
+  "utilitiesSumDevicesHelp": "Each sub-meter (e.g. a heater) gets its own readings. The meter's consumption and cost are the sum of them.",
+  "@utilitiesSumDevicesHelp": {"description": "Help text under the sum-of-sub-meters switch"},
+  "utilitiesReadingSubMeter": "Sub-meter",
+  "@utilitiesReadingSubMeter": {"description": "Label above the sub-meter chips in the add-reading sheet"},
+  "utilitiesReadingWholeMeter": "Whole meter",
+  "@utilitiesReadingWholeMeter": {"description": "Chip: reading is for the whole meter, not a sub-meter"},
+  "utilitiesReadingSubMeterRequired": "Choose a sub-meter",
+  "@utilitiesReadingSubMeterRequired": {"description": "Error when a sub-meter is required but none is chosen"}
 }

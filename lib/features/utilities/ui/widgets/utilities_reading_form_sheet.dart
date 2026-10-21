@@ -70,6 +70,8 @@ class UtilitiesReadingFormSheet extends ConsumerStatefulWidget {
 class _UtilitiesReadingFormSheetState
     extends ConsumerState<UtilitiesReadingFormSheet> {
   late String _meterId = widget.meterId;
+  String? _deviceId;
+  bool _deviceMissing = false;
   ReadingType _type = ReadingType.cumulative;
   ReadingSource _source = ReadingSource.manual;
   late DateTime _readingAt;
@@ -135,6 +137,18 @@ class _UtilitiesReadingFormSheetState
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
+    // Sub-meter is mandatory when the meter total is the sum of sub-meters.
+    final sumDevices =
+        ref.read(meterRecordProvider(_meterId)).valueOrNull?.sumDevices ??
+        false;
+    final subMeters =
+        (ref.read(meterSubMetersProvider(_meterId)).valueOrNull ??
+                const <MeterDeviceOut>[])
+            .where((d) => d.active);
+    if (sumDevices && subMeters.isNotEmpty && _deviceId == null) {
+      setState(() => _deviceMissing = true);
+      return;
+    }
     final trimmed = _valueController.text.trim();
     final parsed = double.tryParse(trimmed);
     if (trimmed.isEmpty || parsed == null) {
@@ -150,6 +164,7 @@ class _UtilitiesReadingFormSheetState
             _meterId,
             MeterReadingCreate(
               meterId: _meterId,
+              deviceId: _deviceId,
               value: parsed,
               readingType: _type,
               readingAt: _readingAt,
@@ -178,6 +193,14 @@ class _UtilitiesReadingFormSheetState
     final l10n = AppLocalizations.of(context)!;
     final g = context.glass;
     final meters = widget.meters;
+    final sumDevices =
+        ref.watch(meterRecordProvider(_meterId)).valueOrNull?.sumDevices ??
+        false;
+    final subMeters =
+        (ref.watch(meterSubMetersProvider(_meterId)).valueOrNull ??
+                const <MeterDeviceOut>[])
+            .where((d) => d.active)
+            .toList(growable: false);
 
     // Scrolls itself for hosts that are not a glass sheet (quick add); inside
     // the glass sheet's own scroll view it simply sizes to its content.
@@ -192,7 +215,12 @@ class _UtilitiesReadingFormSheetState
               HSeg<String>(
                 value: _meterId,
                 onChanged: (id) {
-                  if (!_submitting) setState(() => _meterId = id);
+                  if (_submitting) return;
+                  setState(() {
+                    _meterId = id;
+                    _deviceId = null;
+                    _deviceMissing = false;
+                  });
                 },
                 options: [
                   for (final m in meters)
@@ -215,9 +243,55 @@ class _UtilitiesReadingFormSheetState
                       selected: m.id == _meterId,
                       onTap: _submitting
                           ? null
-                          : () => setState(() => _meterId = m.id),
+                          : () => setState(() {
+                              _meterId = m.id;
+                              _deviceId = null;
+                              _deviceMissing = false;
+                            }),
                     ),
                 ],
+              ),
+            const SizedBox(height: 16),
+          ],
+          if (subMeters.isNotEmpty) ...[
+            _Label(l10n.utilitiesReadingSubMeter, top: 0),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (!sumDevices)
+                  HChip(
+                    label: l10n.utilitiesReadingWholeMeter,
+                    selected: _deviceId == null,
+                    onTap: _submitting
+                        ? null
+                        : () => setState(() => _deviceId = null),
+                  ),
+                for (final d in subMeters)
+                  HChip(
+                    label: d.name,
+                    selected: d.id == _deviceId,
+                    onTap: _submitting
+                        ? null
+                        : () => setState(() {
+                            _deviceId = d.id;
+                            _deviceMissing = false;
+                          }),
+                  ),
+              ],
+            ),
+            if (_deviceMissing)
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(6, 8, 6, 0),
+                child: Text(
+                  l10n.utilitiesReadingSubMeterRequired,
+                  style: hText(
+                    context,
+                    13.5,
+                    weight: FontWeight.w600,
+                    color: g.danger.fg,
+                  ),
+                ),
               ),
             const SizedBox(height: 16),
           ],

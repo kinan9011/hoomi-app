@@ -64,6 +64,7 @@ class _UtilitiesMeterFormScreenState
   final _unitFocus = FocusNode();
 
   MeterType? _selectedType;
+  bool _sumDevices = false;
   String _selectedIconKey = _defaultIconKey;
   Color? _selectedColor;
 
@@ -135,6 +136,7 @@ class _UtilitiesMeterFormScreenState
         _meterNumberController.text = meter.meterNumber ?? '';
         _notesController.text = meter.notes;
         _selectedType = meter.type;
+        _sumDevices = meter.sumDevices;
 
         final iconData = MeterIconData.parse(meter.icon);
         _selectedIconKey = iconData.iconKey.isNotEmpty
@@ -233,6 +235,7 @@ class _UtilitiesMeterFormScreenState
             icon: _iconValue,
             meterNumber: _meterNumberValue,
             notes: _notesController.text.trim(),
+            sumDevices: _sumDevices,
           ),
         );
       } else {
@@ -245,6 +248,7 @@ class _UtilitiesMeterFormScreenState
             meterNumber: _meterNumberValue,
             notes: _notesController.text.trim(),
             active: true,
+            sumDevices: _sumDevices,
           ),
         );
         if (!mounted) return;
@@ -254,6 +258,7 @@ class _UtilitiesMeterFormScreenState
           _meterNumberController.clear();
           _notesController.clear();
           setState(() {
+            _sumDevices = false;
             _selectedColor = null;
             _selectedIconKey = _defaultIconKey;
             _nameError = null;
@@ -778,6 +783,16 @@ class _UtilitiesMeterFormScreenState
                                       ],
                                     ),
                                   ),
+                                ),
+                                const SizedBox(height: HoomiSpacing.md),
+                                SwitchListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  title: Text(l10n.utilitiesSumDevicesTitle),
+                                  subtitle: Text(l10n.utilitiesSumDevicesHelp),
+                                  value: _sumDevices,
+                                  onChanged: submitting
+                                      ? null
+                                      : (v) => setState(() => _sumDevices = v),
                                 ),
                                 const SizedBox(height: HoomiSpacing.md),
                                 TextField(
