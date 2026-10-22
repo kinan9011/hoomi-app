@@ -46456,6 +46456,12 @@ abstract class AppLocalizations {
   /// **'Food'**
   String get searchChipFood;
 
+  /// No description provided for @searchSectionShoppingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'On shopping lists'**
+  String get searchSectionShoppingItems;
+
   /// No description provided for @searchOpenApp.
   ///
   /// In en, this message translates to:

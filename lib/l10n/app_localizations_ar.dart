@@ -27793,6 +27793,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchChipFood => 'الطعام';
 
   @override
+  String get searchSectionShoppingItems => 'في قوائم التسوق';
+
+  @override
   String get searchOpenApp => 'فتح التطبيق';
 
   @override

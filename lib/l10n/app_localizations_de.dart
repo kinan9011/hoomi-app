@@ -27894,6 +27894,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchChipFood => 'Lebensmittel';
 
   @override
+  String get searchSectionShoppingItems => 'Auf Einkaufslisten';
+
+  @override
   String get searchOpenApp => 'App öffnen';
 
   @override

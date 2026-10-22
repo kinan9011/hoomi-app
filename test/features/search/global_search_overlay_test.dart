@@ -38,6 +38,9 @@ class _FakeSearchRepository extends SearchRepository {
   List<SearchHit> hits = const [];
   Object? error;
   final queries = <String>[];
+
+  /// The `kinds` of each call, in order (empty = all).
+  final kindsCalls = <Set<String>>[];
   String? maintenanceItem;
 
   /// Answers this query only after [slowFor].
@@ -47,13 +50,21 @@ class _FakeSearchRepository extends SearchRepository {
   @override
   Future<List<SearchHit>> search(
     String q, {
-    int limit = 40,
+    int limit = 100,
+    Set<String> kinds = const {},
     CancelToken? cancelToken,
   }) async {
     queries.add(q);
+    kindsCalls.add(kinds);
     if (q == slowQuery) await Future<void>.delayed(slowFor);
     if (error != null) throw error!;
-    return hits;
+    // Like the server: only the requested kinds are searched.
+    return kinds.isEmpty
+        ? hits
+        : [
+            for (final h in hits)
+              if (kinds.contains(h.kind)) h,
+          ];
   }
 
   int maintenanceLookups = 0;
@@ -153,6 +164,11 @@ void main() {
           path: '/items/:id',
           builder: (_, state) =>
               Text('item page ${state.pathParameters['id']}'),
+        ),
+        GoRoute(
+          path: '/shopping/:id',
+          builder: (_, state) =>
+              Text('list page ${state.pathParameters['id']}'),
         ),
         GoRoute(
           path: '/utilities',
@@ -429,6 +445,49 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.textContaining(RegExp(r'^Tag \d$')), findsNWidgets(5));
+  });
+
+  testWidgets('SRCH-16: a source chip re-queries that source and shows all '
+      'its hits', (tester) async {
+    repo.hits = [
+      for (var i = 0; i < 8; i++) _hit('pantry.food', 'f-$i', 'Milk $i'),
+      _hit('item', 'i-1', 'Milk frother'),
+    ];
+    await pumpOverlay(tester);
+    await tester.enterText(find.byType(TextField), 'milk');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(repo.kindsCalls, [isEmpty], reason: 'All searches every kind');
+    expect(find.textContaining(RegExp(r'^Milk \d$')), findsNWidgets(5));
+
+    await tester.tap(chip('Food'));
+    await tester.pump();
+    await tester.pump();
+    expect(repo.kindsCalls.last, {'pantry.food'});
+    expect(find.textContaining(RegExp(r'^Milk \d$')), findsNWidgets(8));
+    expect(grp('item'), findsNothing);
+
+    // Apps / Screens chips are matched on the device: no new call.
+    final calls = repo.queries.length;
+    await tester.tap(chip('Apps'));
+    await tester.pump();
+    expect(repo.queries.length, calls);
+  });
+
+  testWidgets('SRCH-16b: a shopping-list entry shows under its section and '
+      'opens its list', (tester) async {
+    repo.hits = [
+      _hit('pantry.shopping_item', 'si-1', 'Oat milk', 'Weekly', 'l-9'),
+    ];
+    final router = await pumpRouted(tester);
+    await tester.enterText(find.byType(TextField), 'oat');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(inGroup('shopping_item', 'Oat milk'), findsOneWidget);
+    expect(find.text('On shopping lists'), findsWidgets);
+
+    await tester.tap(find.text('Oat milk'));
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/shopping/l-9');
   });
 
   testWidgets('SRCH-17: tapping an item closes search and opens its page', (
@@ -967,6 +1026,15 @@ void main() {
       expect(seen!.queryParameters, {'q': 'lam', 'limit': 7});
       expect(hits.map((h) => h.title), ['Lamp']);
       expect(hits.single.subtitle, '');
+
+      await SearchRepository(
+        dio,
+      ).search('lam', kinds: {'pantry.food', 'pantry.supplies'});
+      expect(seen!.queryParameters, {
+        'q': 'lam',
+        'limit': 100,
+        'kinds': 'pantry.food,pantry.supplies',
+      });
     });
   });
 }

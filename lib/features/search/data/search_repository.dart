@@ -53,16 +53,22 @@ class SearchRepository {
   final Dio _dio;
 
   /// Hits grouped by kind (core kinds first). The server shares [limit]
-  /// round-robin between kinds (max 100).
+  /// round-robin between kinds (max 100). [kinds] restricts the search to
+  /// those hit kinds (a server without the filter searches everything).
   Future<List<SearchHit>> search(
     String q, {
-    int limit = 40,
+    int limit = 100,
+    Set<String> kinds = const {},
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/search',
-        queryParameters: {'q': q, 'limit': limit},
+        queryParameters: {
+          'q': q,
+          'limit': limit,
+          if (kinds.isNotEmpty) 'kinds': kinds.join(','),
+        },
         cancelToken: cancelToken,
       ),
     );

@@ -33,7 +33,8 @@ const double _panelTop = 70;
 /// Content cap of the full-screen sheet below 900 px (tablets).
 const double _sheetMaxWidth = 720;
 
-/// Max rows shown per client-filtered section.
+/// Max rows shown per section under the "All" chip; a source chip shows every
+/// hit the server returns for it.
 const int _perSection = 5;
 
 /// Glass search overlay: one debounced `GET /search` across every usable
@@ -187,6 +188,15 @@ final Map<String, _KindSpec> _kinds = {
     owner: HoomiModule.shopping,
     showSubtitle: false,
   ),
+  // A shopping-list entry opens its list.
+  'pantry.shopping_item': _KindSpec(
+    section: 'shopping_item',
+    label: (l) => l.searchSectionShoppingItems,
+    icon: Icons.checklist,
+    route: (_) => Routes.shoppingRoot_,
+    parentRoute: (listId) => Routes.shoppingListDetail_(id: listId),
+    owner: HoomiModule.shopping,
+  ),
   'pantry.store': _KindSpec(
     section: 'store',
     label: (l) => l.shoppingStoresTitle,
@@ -265,15 +275,19 @@ class _Section {
 }
 
 /// Groups [hits] into sections in server order, drops kinds the app can't
-/// show or the user can't use, and caps each section at [_perSection].
-List<_Section> _group(Iterable<SearchHit> hits, Set<String> usable) {
+/// show or the user can't use, and caps each section at [cap] when given.
+List<_Section> _group(
+  Iterable<SearchHit> hits,
+  Set<String> usable, {
+  int? cap,
+}) {
   final sections = <String, _Section>{};
   for (final hit in hits) {
     final spec = _kinds[hit.kind];
     if (spec == null) continue;
     if (spec.module != null && !usable.contains(spec.module!.id)) continue;
     final section = sections.putIfAbsent(spec.section, () => _Section(spec));
-    if (section.hits.length < _perSection) section.hits.add((hit, spec));
+    if (cap == null || section.hits.length < cap) section.hits.add((hit, spec));
   }
   return sections.values.toList(growable: false);
 }
@@ -291,7 +305,18 @@ class _ChipSpec {
 
   /// Null for always-available chips (core kinds, Apps, Screens).
   final HoomiModule? module;
+
+  /// Apps and Screens are matched on the device; the server has no say.
+  bool get isLocal => groups.isNotEmpty && groups.every(_localGroups.contains);
+
+  /// Server hit kinds this chip covers; empty for "All" (and local chips).
+  Set<String> get serverKinds => {
+    for (final e in _kinds.entries)
+      if (groups.contains(e.value.section)) e.key,
+  };
 }
+
+const _localGroups = {'apps', 'screens'};
 
 /// Design chips (All · Apps · Items · Food · Rooms · Money) first, then one
 /// per remaining source the search endpoint returns — none is dropped.
@@ -334,7 +359,7 @@ final List<_ChipSpec> _chipSpecs = [
   _ChipSpec(
     'shopping',
     (l) => l.moduleShortShopping,
-    groups: const {'shopping', 'store'},
+    groups: const {'shopping', 'shopping_item', 'store'},
     module: HoomiModule.shopping,
   ),
   _ChipSpec(
@@ -484,8 +509,29 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     );
   }
 
+  /// Picks a source chip. A server-backed chip re-queries that source alone,
+  /// so its rows are not limited to its share of the "All" results.
+  void _selectChip(_ChipSpec chip) {
+    if (chip.id == _chipId) return;
+    setState(() => _chipId = chip.id);
+    final query = _controller.text.trim();
+    if (query.length < Env.searchMinChars) return;
+    _debounce?.cancel();
+    if (chip.isLocal) {
+      _searchSeq++;
+      _cancelToken?.cancel();
+      setState(() {
+        _isLoading = false;
+        _failure = null;
+      });
+      return;
+    }
+    _executeSearch(query);
+  }
+
   /// One `GET /search` call (SN7) replaces the old per-module fan-out; the
-  /// server searches every module the user may use in this collection.
+  /// server searches every module the user may use in this collection, or
+  /// only the selected chip's kinds.
   Future<void> _executeSearch(String query) async {
     final seq = ++_searchSeq;
     _cancelToken?.cancel();
@@ -500,7 +546,11 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     try {
       hits = await ref
           .read(searchRepositoryProvider)
-          .search(query, cancelToken: cancelToken);
+          .search(
+            query,
+            kinds: _chipSpecs.firstWhere((c) => c.id == _chipId).serverKinds,
+            cancelToken: cancelToken,
+          );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       failure = _SearchFailure.failed;
@@ -757,7 +807,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
             HChip(
               label: c.label(l10n),
               selected: c.id == selected.id,
-              onTap: () => setState(() => _chipId = c.id),
+              onTap: () => _selectChip(c),
             ),
           ],
         ],
@@ -781,7 +831,11 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
 
     final apps = _matchingApps(queryText, l10n);
     final screens = _matchingScreens(queryText, l10n);
-    final sections = _group(_hits, ref.watch(usableModulesProvider));
+    final sections = _group(
+      _hits,
+      ref.watch(usableModulesProvider),
+      cap: chip.id == 'all' ? _perSection : null,
+    );
     final groups = [
       if (apps.isNotEmpty)
         _Group('apps', l10n.searchChipApps, [
