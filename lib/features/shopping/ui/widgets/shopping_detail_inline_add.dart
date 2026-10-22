@@ -39,64 +39,102 @@ class _ShoppingDetailInlineAddState
   Future<void> _add() async {
     if (_submitting) return;
     final l10n = AppLocalizations.of(context)!;
-    final name = _controller.text.trim();
-    if (name.isEmpty) {
+    final lines = parseShoppingLines(_controller.text);
+    if (lines.isEmpty) {
       setState(() => _errorText = l10n.shoppingItemNameRequired);
       _focusNode.requestFocus();
       return;
     }
-
-    final provider = shoppingDetailControllerProvider(widget.listId);
-    final detail = ref.read(provider);
-    final notifier = ref.read(provider.notifier);
-    final duplicate = findOpenShoppingDuplicate(detail.items, name);
 
     setState(() {
       _submitting = true;
       _errorText = null;
     });
 
-    final bool ok;
-    if (duplicate != null) {
-      final quantity = duplicate.quantity + 1;
-      ok = await notifier.updateItem(
-        duplicate.id,
-        shoppingItemUpdateFrom(duplicate).copyWith(quantity: quantity),
+    final messenger = ScaffoldMessenger.of(context);
+    final single = lines.length == 1;
+    // ponytail: sequential calls, no bulk endpoint; fine for tens of lines.
+    final failed = <String>[];
+    var added = 0;
+    for (final line in lines) {
+      final ok = await _addOne(
+        line.name,
+        line.quantity,
+        messenger,
+        l10n,
+        single,
       );
-      if (ok && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
+      if (!mounted) return;
+      if (ok) {
+        added++;
+      } else {
+        failed.add(
+          line.quantity > 1 ? '${line.quantity}x ${line.name}' : line.name,
+        );
+      }
+    }
+
+    if (!single && added > 0) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.shoppingItemsAdded(added))),
+      );
+    }
+    setState(() {
+      _submitting = false;
+      if (failed.isNotEmpty) _errorText = l10n.shoppingItemAddFailure;
+    });
+    // Keep only the lines that failed so a retry does not duplicate the rest.
+    _controller.text = failed.join('\n');
+    _focusNode.requestFocus();
+  }
+
+  /// Adds [name] x [quantity], or bumps the open item of the same name.
+  /// Reads the list state fresh so repeated names inside one paste bump.
+  Future<bool> _addOne(
+    String name,
+    int quantity,
+    ScaffoldMessengerState messenger,
+    AppLocalizations l10n,
+    bool announceBump,
+  ) async {
+    final provider = shoppingDetailControllerProvider(widget.listId);
+    final detail = ref.read(provider);
+    final notifier = ref.read(provider.notifier);
+    final duplicate = findOpenShoppingDuplicate(detail.items, name);
+
+    if (duplicate != null) {
+      final bumped = duplicate.quantity + quantity;
+      final ok = await notifier.updateItem(
+        duplicate.id,
+        shoppingItemUpdateFrom(duplicate).copyWith(quantity: bumped),
+      );
+      if (ok && announceBump && mounted) {
+        messenger.showSnackBar(
           SnackBar(
             content: Text(
-              l10n.shoppingItemQuantityBumped(duplicate.name, quantity),
+              l10n.shoppingItemQuantityBumped(duplicate.name, bumped),
             ),
           ),
         );
       }
-    } else {
-      final defaultCategory = detail.list?.defaultCategory;
-      ok = await notifier.addItem(
-        ShoppingItemCreate(
-          name: name,
-          quantity: 1,
-          unit: PantryUnit.piece.toJson(),
-          category: defaultCategory == 'supplies' ? 'supplies' : 'food',
-        ),
-      );
+      return ok;
     }
-
-    if (!mounted) return;
-    setState(() {
-      _submitting = false;
-      if (!ok) _errorText = l10n.shoppingItemAddFailure;
-    });
-    if (ok) _controller.clear();
-    _focusNode.requestFocus();
+    final defaultCategory = detail.list?.defaultCategory;
+    return notifier.addItem(
+      ShoppingItemCreate(
+        name: name,
+        quantity: quantity,
+        unit: PantryUnit.piece.toJson(),
+        category: defaultCategory == 'supplies' ? 'supplies' : 'food',
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final g = context.glass;
+    final lineCount = parseShoppingLines(_controller.text).length;
     // A TextField styled like HField: HField has no maxLength / error text.
     final field = Container(
       constraints: const BoxConstraints(minHeight: 52),
@@ -114,7 +152,11 @@ class _ShoppingDetailInlineAddState
             child: TextField(
               controller: _controller,
               focusNode: _focusNode,
-              maxLength: 255,
+              // Multi-line so a pasted list keeps its newlines; the done
+              // action still submits instead of typing one.
+              minLines: 1,
+              maxLines: 4,
+              keyboardType: TextInputType.text,
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.done,
               style: hText(context, 16),
@@ -134,9 +176,7 @@ class _ShoppingDetailInlineAddState
                   color: g.ink.withValues(alpha: 0.55),
                 ),
               ),
-              onChanged: (_) {
-                if (_errorText != null) setState(() => _errorText = null);
-              },
+              onChanged: (_) => setState(() => _errorText = null),
               onSubmitted: (_) => _add(),
             ),
           ),
@@ -152,7 +192,9 @@ class _ShoppingDetailInlineAddState
             Expanded(child: field),
             const SizedBox(width: 8),
             HButton(
-              label: l10n.shoppingInlineAddTooltip,
+              label: lineCount > 1
+                  ? l10n.shoppingInlineAddCount(lineCount)
+                  : l10n.shoppingInlineAddTooltip,
               onPressed: _submitting ? null : _add,
             ),
           ],
@@ -181,6 +223,36 @@ class _ShoppingDetailInlineAddState
       ],
     );
   }
+}
+
+final _bullet = RegExp(r'^(?:[-*•·]|\d+[.)]|\[[ xX]?\])\s*');
+final _leadingQty = RegExp(r'^(\d+)\s*[x×]?\s+(.+)$');
+final _trailingQty = RegExp(r'^(.+?)\s+[x×]\s*(\d+)$');
+
+/// One item per non-empty line. Strips bullets / numbering / checkboxes and
+/// reads "2x Bread", "2 Bread" or "Bread x2" as a quantity (default 1).
+// ponytail: no comma split, no unit parsing ("500g" stays in the name).
+List<({String name, int quantity})> parseShoppingLines(String text) {
+  final out = <({String name, int quantity})>[];
+  for (final raw in text.split(RegExp(r'\r?\n'))) {
+    var line = raw.trim().replaceFirst(_bullet, '').trim();
+    var quantity = 1;
+    final lead = _leadingQty.firstMatch(line);
+    final trail = _trailingQty.firstMatch(line);
+    if (lead != null) {
+      quantity = int.parse(lead[1]!);
+      line = lead[2]!.trim();
+    } else if (trail != null) {
+      quantity = int.parse(trail[2]!);
+      line = trail[1]!.trim();
+    }
+    if (line.isEmpty) continue;
+    out.add((
+      name: line.length > 255 ? line.substring(0, 255) : line,
+      quantity: quantity < 1 ? 1 : quantity,
+    ));
+  }
+  return out;
 }
 
 /// The unchecked item called [name] (case-insensitive), if any. A checked

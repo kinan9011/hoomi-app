@@ -2620,6 +2620,22 @@
   },
   "shoppingInlineAddHint": "Zur Liste hinzufügen…",
   "shoppingInlineAddTooltip": "Hinzufügen",
+  "shoppingInlineAddCount": "{count} Artikel hinzufügen",
+  "@shoppingInlineAddCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingItemsAdded": "{count, plural, =1{1 Artikel hinzugefügt} other{{count} Artikel hinzugefügt}}",
+  "@shoppingItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shopHomeToBuy": "{count, plural, =1{1 zu kaufen} other{{count} zu kaufen}}",
   "shopHomeAllDone": "Alles erledigt",
   "shopHomeInCart": "{done} von {total} im Wagen",

@@ -20805,6 +20805,18 @@ abstract class AppLocalizations {
   /// **'Add'**
   String get shoppingInlineAddTooltip;
 
+  /// No description provided for @shoppingInlineAddCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} items'**
+  String shoppingInlineAddCount(int count);
+
+  /// No description provided for @shoppingItemsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Added 1 item} other{Added {count} items}}'**
+  String shoppingItemsAdded(int count);
+
   /// No description provided for @shopHomeToBuy.
   ///
   /// In en, this message translates to:

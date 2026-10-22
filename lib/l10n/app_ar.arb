@@ -4466,6 +4466,22 @@
   },
   "shoppingInlineAddHint": "إضافة إلى القائمة…",
   "shoppingInlineAddTooltip": "إضافة",
+  "shoppingInlineAddCount": "إضافة {count} عناصر",
+  "@shoppingInlineAddCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingItemsAdded": "تمت إضافة {count} عناصر",
+  "@shoppingItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shopHomeToBuy": "{count, plural, =0{لا شيء للشراء} =1{عنصر واحد للشراء} =2{عنصران للشراء} few{{count} عناصر للشراء} many{{count} عنصرًا للشراء} other{{count} عنصر للشراء}}",
   "shopHomeAllDone": "تم كل شيء",
   "shopHomeInCart": "{done} من {total} في السلة",

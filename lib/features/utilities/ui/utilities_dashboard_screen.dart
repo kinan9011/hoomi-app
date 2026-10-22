@@ -757,6 +757,7 @@ class _Header extends StatelessWidget {
         }
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 4.0,
           children: [
             Expanded(child: title),
             buttons,

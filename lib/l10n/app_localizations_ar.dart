@@ -12068,6 +12068,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingInlineAddTooltip => 'إضافة';
 
   @override
+  String shoppingInlineAddCount(int count) {
+    return 'إضافة $count عناصر';
+  }
+
+  @override
+  String shoppingItemsAdded(int count) {
+    return 'تمت إضافة $count عناصر';
+  }
+
+  @override
   String shopHomeToBuy(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

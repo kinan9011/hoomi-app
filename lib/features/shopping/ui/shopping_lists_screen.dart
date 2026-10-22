@@ -523,6 +523,7 @@ class _HomeHeader extends StatelessWidget {
     );
     final buttons = Row(
       mainAxisSize: MainAxisSize.min,
+      spacing: 4.0,
       children: [
         for (final (icon, label, route) in [
           (

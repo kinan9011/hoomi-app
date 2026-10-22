@@ -12138,6 +12138,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingInlineAddTooltip => 'Hinzufügen';
 
   @override
+  String shoppingInlineAddCount(int count) {
+    return '$count Artikel hinzufügen';
+  }
+
+  @override
+  String shoppingItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel hinzugefügt',
+      one: '1 Artikel hinzugefügt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String shopHomeToBuy(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

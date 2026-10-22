@@ -8384,6 +8384,22 @@
   },
   "shoppingInlineAddHint": "Add to list…",
   "shoppingInlineAddTooltip": "Add",
+  "shoppingInlineAddCount": "Add {count} items",
+  "@shoppingInlineAddCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingItemsAdded": "{count, plural, =1{Added 1 item} other{Added {count} items}}",
+  "@shoppingItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shopHomeToBuy": "{count, plural, =1{1 to buy} other{{count} to buy}}",
   "@shopHomeToBuy": {
     "placeholders": {
