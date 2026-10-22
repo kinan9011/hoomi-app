@@ -600,6 +600,16 @@ class Routes {
   static const String importHomebox_ = '/import/homebox';
   static const importSpoolman = RouteRef('/import/spoolman', []);
   static const String importSpoolman_ = '/import/spoolman';
+  static const importWallos = RouteRef('/import/wallos', []);
+  static const String importWallos_ = '/import/wallos';
+  static const importFirefly = RouteRef('/import/firefly', []);
+  static const String importFirefly_ = '/import/firefly';
+  static const importMealie = RouteRef('/import/mealie', []);
+  static const String importMealie_ = '/import/mealie';
+  static const importTandoor = RouteRef('/import/tandoor', []);
+  static const String importTandoor_ = '/import/tandoor';
+  static const importGrocy = RouteRef('/import/grocy', []);
+  static const String importGrocy_ = '/import/grocy';
   static const wardrobeRoot = RouteRef('/wardrobe', []);
   static const String wardrobeRoot_ = '/wardrobe';
   static const wardrobeItemNew = RouteRef('/wardrobe/items/new', []);
@@ -3408,6 +3418,76 @@ final routeManifest = <RouteSpec>[
     path: '/import/spoolman',
     module: 'standalone',
     screenFactory: (c, s) => screenFactories['importSpoolman']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'importHub',
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'importWallos',
+    path: '/import/wallos',
+    module: 'standalone',
+    screenFactory: (c, s) => screenFactories['importWallos']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'importHub',
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'importFirefly',
+    path: '/import/firefly',
+    module: 'standalone',
+    screenFactory: (c, s) => screenFactories['importFirefly']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'importHub',
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'importMealie',
+    path: '/import/mealie',
+    module: 'standalone',
+    screenFactory: (c, s) => screenFactories['importMealie']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'importHub',
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'importTandoor',
+    path: '/import/tandoor',
+    module: 'standalone',
+    screenFactory: (c, s) => screenFactories['importTandoor']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'importHub',
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'importGrocy',
+    path: '/import/grocy',
+    module: 'standalone',
+    screenFactory: (c, s) => screenFactories['importGrocy']!(c, s),
     showInDrawer: false,
     showDrawer: false,
     showBackButton: false,

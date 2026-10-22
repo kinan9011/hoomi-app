@@ -12,13 +12,28 @@ import '../../shell/data/shell_layout_controller.dart';
 import '../../shell/widgets/glass_top_bar.dart';
 
 /// Importer ids, for tests and routing.
-enum ImportSource { homebox, spoolman, moneyLover, bank }
+enum ImportSource {
+  homebox,
+  spoolman,
+  moneyLover,
+  bank,
+  wallos,
+  firefly,
+  mealie,
+  tandoor,
+  grocy,
+}
 
 /// Module an [ImportSource] needs to be usable.
 HoomiModule importSourceModule(ImportSource s) => switch (s) {
   ImportSource.homebox => HoomiModule.inventory,
   ImportSource.spoolman => HoomiModule.printing,
-  ImportSource.moneyLover || ImportSource.bank => HoomiModule.expenses,
+  ImportSource.moneyLover ||
+  ImportSource.bank ||
+  ImportSource.firefly => HoomiModule.expenses,
+  ImportSource.wallos => HoomiModule.subscriptionTracker,
+  ImportSource.mealie || ImportSource.tandoor => HoomiModule.recipes,
+  ImportSource.grocy => HoomiModule.food,
 };
 
 /// Sources shown for the modules that are on and usable.
@@ -28,12 +43,18 @@ List<ImportSource> importSourcesFor(Set<String> usableModules) => [
 ];
 
 /// Where each source's flow lives. Money Lover and bank files go through the
-/// expenses import screen (format preset for Money Lover).
+/// expenses import screen (format preset for Money Lover), mounted under
+/// `/import/bank` so it stacks on the hub's root navigator.
 String importSourceRoute(ImportSource s) => switch (s) {
   ImportSource.homebox => Routes.importHomebox_,
   ImportSource.spoolman => Routes.importSpoolman_,
-  ImportSource.moneyLover => '${Routes.expensesImport_}?format=moneylover',
-  ImportSource.bank => Routes.expensesImport_,
+  ImportSource.moneyLover => '${Routes.importHub_}/bank?format=moneylover',
+  ImportSource.bank => '${Routes.importHub_}/bank',
+  ImportSource.wallos => Routes.importWallos_,
+  ImportSource.firefly => Routes.importFirefly_,
+  ImportSource.mealie => Routes.importMealie_,
+  ImportSource.tandoor => Routes.importTandoor_,
+  ImportSource.grocy => Routes.importGrocy_,
 };
 
 /// "Import data": one tile per source whose module is on in this collection.
@@ -73,6 +94,11 @@ class _ImportHubScreenState extends ConsumerState<ImportHubScreen> {
         l10n.migrationBankTitle,
         l10n.migrationBankSubtitle,
       ),
+      ImportSource.wallos => ('Wallos', l10n.migrationWallosSubtitle),
+      ImportSource.firefly => ('Firefly III', l10n.migrationFireflySubtitle),
+      ImportSource.mealie => ('Mealie', l10n.migrationMealieSubtitle),
+      ImportSource.tandoor => ('Tandoor', l10n.migrationTandoorSubtitle),
+      ImportSource.grocy => ('Grocy', l10n.migrationGrocySubtitle),
     };
 
     return Scaffold(

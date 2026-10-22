@@ -211,8 +211,10 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
       _pickedPath = f.path;
       _pickedSize = f.size;
       final detected = expensesImportFormatForFilename(f.name);
-      // A plain .csv keeps the preset Money Lover format.
-      _format = _format == 'moneylover' && detected == 'csv-default'
+      // A plain .csv keeps a preset Money Lover / Firefly III format.
+      _format =
+          (_format == 'moneylover' || _format == 'firefly') &&
+              detected == 'csv-default'
           ? _format
           : detected ?? _format;
     });

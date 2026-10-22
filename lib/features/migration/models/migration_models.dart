@@ -23,6 +23,20 @@ enum MigrationError {
   server,
 }
 
+/// Services Hoomi can read live (the phone talks to the user's own server).
+enum LiveSourceId { wallos, firefly, mealie, tandoor, grocy }
+
+/// What a live source found, for the preview list.
+enum LiveKind {
+  subscriptions,
+  accounts,
+  transactions,
+  recipes,
+  locations,
+  products,
+  shoppingLists,
+}
+
 /// What Hoomi's import routes return: `{imported, skipped, errors[]}`.
 @freezed
 class ImportSummary with _$ImportSummary {
@@ -105,6 +119,25 @@ class HomeboxImportState with _$HomeboxImportState {
     MigrationError? error,
     String? errorDetail,
   }) = _HomeboxImportState;
+}
+
+/// Live import of Wallos / Firefly III / Mealie / Tandoor / Grocy: read the
+/// server, show what was found, then write into Hoomi.
+@freezed
+class LiveImportState with _$LiveImportState {
+  const factory LiveImportState({
+    @Default(MigrationPhase.idle) MigrationPhase phase,
+
+    /// What the server holds, set once it was read.
+    @Default(<LiveKind, int>{}) Map<LiveKind, int> counts,
+
+    /// Progress of the current step.
+    @Default(0) int done,
+    @Default(0) int total,
+    ImportSummary? summary,
+    MigrationError? error,
+    String? errorDetail,
+  }) = _LiveImportState;
 }
 
 @freezed

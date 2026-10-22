@@ -62,7 +62,14 @@ Future<ProviderContainer> _pump(
   Completer<void>? gate,
   bool signedIn = true,
   bool prefsLoaded = true,
-  Set<String> usable = const {'inventory', 'printing', 'expenses'},
+  Set<String> usable = const {
+    'inventory',
+    'printing',
+    'expenses',
+    'subscriptionTracker',
+    'recipes',
+    'food',
+  },
 }) async {
   tester.view.physicalSize = const Size(390, 900);
   tester.view.devicePixelRatio = 1;
@@ -115,6 +122,16 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
+  test('every source route nests under the hub (root navigator)', () {
+    for (final s in ImportSource.values) {
+      expect(importSourceRoute(s), startsWith('/import/'), reason: s.name);
+    }
+    expect(
+      importSourceRoute(ImportSource.moneyLover),
+      '/import/bank?format=moneylover',
+    );
+  });
+
   group('hub tiles follow the enabled modules', () {
     test('importSourcesFor', () {
       expect(importSourcesFor({'inventory'}), [ImportSource.homebox]);
@@ -122,14 +139,36 @@ void main() {
       expect(importSourcesFor({'expenses'}), [
         ImportSource.moneyLover,
         ImportSource.bank,
+        ImportSource.firefly,
+      ]);
+      expect(importSourcesFor({'subscriptionTracker'}), [ImportSource.wallos]);
+      expect(importSourcesFor({'food'}), [ImportSource.grocy]);
+      expect(importSourcesFor({'recipes'}), [
+        ImportSource.mealie,
+        ImportSource.tandoor,
       ]);
       expect(importSourcesFor(const {}), isEmpty);
-      expect(importSourcesFor({'inventory', 'printing', 'expenses'}), [
-        ImportSource.homebox,
-        ImportSource.spoolman,
-        ImportSource.moneyLover,
-        ImportSource.bank,
-      ]);
+      expect(
+        importSourcesFor({
+          'inventory',
+          'printing',
+          'expenses',
+          'subscriptionTracker',
+          'recipes',
+          'food',
+        }),
+        [
+          ImportSource.homebox,
+          ImportSource.spoolman,
+          ImportSource.moneyLover,
+          ImportSource.bank,
+          ImportSource.wallos,
+          ImportSource.firefly,
+          ImportSource.mealie,
+          ImportSource.tandoor,
+          ImportSource.grocy,
+        ],
+      );
     });
 
     testWidgets('shows a tile per usable module', (tester) async {

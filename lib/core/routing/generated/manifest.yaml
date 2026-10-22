@@ -1547,6 +1547,46 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: false
+  - id: importWallos
+    path: /import/wallos
+    module: standalone
+    parent: importHub
+    screen: LiveImportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: importFirefly
+    path: /import/firefly
+    module: standalone
+    parent: importHub
+    screen: LiveImportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: importMealie
+    path: /import/mealie
+    module: standalone
+    parent: importHub
+    screen: LiveImportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: importTandoor
+    path: /import/tandoor
+    module: standalone
+    parent: importHub
+    screen: LiveImportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: importGrocy
+    path: /import/grocy
+    module: standalone
+    parent: importHub
+    screen: LiveImportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
   # Wardrobe (Phase 2 routing/shell foundation; Phase 3 core item journey;
   # Phase 4 lifecycle/planning — looks, calendar, lending, reports). No
   # Sets route exists anywhere in this tree — the backend Sets capability

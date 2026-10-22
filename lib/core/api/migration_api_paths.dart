@@ -27,4 +27,28 @@ abstract final class MigrationApiPaths {
 
   // ── Spoolman (user's server) ─────────────────────────────────────────────
   static const String spoolmanExportSpools = '/api/v1/export/spools';
+
+  // ── Firefly III (user's server) ──────────────────────────────────────────
+  static const String fireflyAccounts = '/api/v1/accounts';
+  static const String fireflyTransactions = '/api/v1/transactions';
+
+  // ── Mealie (user's server) ───────────────────────────────────────────────
+  static const String mealieRecipes = '/api/recipes';
+  static String mealieRecipe(String slug) => '/api/recipes/$slug';
+  static String mealieImage(String id) =>
+      '/api/media/recipes/$id/images/original.webp';
+
+  // ── Tandoor (user's server) ──────────────────────────────────────────────
+  static const String tandoorRecipes = '/api/recipe/';
+  static String tandoorRecipe(int id) => '/api/recipe/$id/';
+
+  // ── Grocy (user's server) ────────────────────────────────────────────────
+  static String grocyObjects(String entity) => '/api/objects/$entity';
+  static String grocyRecipePicture(String b64Name) =>
+      '/api/files/recipepictures/${Uri.encodeComponent(b64Name)}';
+
+  // ── Wallos (user's server) ───────────────────────────────────────────────
+  static const String wallosSubscriptions =
+      '/api/subscriptions/get_subscriptions.php';
+  static const String wallosCurrencies = '/api/currencies/get_currencies.php';
 }

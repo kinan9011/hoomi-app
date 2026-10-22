@@ -27904,7 +27904,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get migrationPromptBody =>
-      'انقل بياناتك من Homebox أو Spoolman أو Money Lover أو من بنكك إلى Hoomi بدلاً من إدخالها من جديد.';
+      'انقل بياناتك من تطبيق آخر أو من بنكك إلى Hoomi بدلاً من إدخالها من جديد.';
 
   @override
   String get migrationPromptImport => 'استيراد بياناتي';
@@ -27920,11 +27920,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get migrationHubEmpty =>
-      'فعّل المخزون أو الطباعة ثلاثية الأبعاد أو المصروفات في تطبيقاتك لرؤية مصادر الاستيراد.';
+      'فعّل المخزون أو المخزن أو الوصفات أو الاشتراكات أو الطباعة ثلاثية الأبعاد أو المصروفات في تطبيقاتك لرؤية مصادر الاستيراد.';
 
   @override
   String get migrationSettingsSubtitle =>
-      'انقل بياناتك من Homebox أو Spoolman أو Money Lover أو بنك';
+      'انقل بياناتك من Homebox وGrocy وMealie وFirefly III وغيرها';
 
   @override
   String get migrationHomeboxSubtitle => 'العناصر والمواقع والوسوم والصور';
@@ -28200,6 +28200,153 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get migrationViewSpools => 'عرض البكرات';
+
+  @override
+  String get migrationWallosSubtitle => 'الاشتراكات والأسعار وتواريخ التجديد';
+
+  @override
+  String get migrationWallosHint =>
+      'افتح ملفك الشخصي في Wallos وانسخ مفتاح API. يتم تخطي الاشتراكات غير النشطة.';
+
+  @override
+  String get migrationFireflySubtitle => 'الحسابات والمعاملات';
+
+  @override
+  String get migrationFireflyHint =>
+      'في Firefly III افتح الخيارات > الملف الشخصي > OAuth وأنشئ رمز وصول شخصيًا. يصبح كل حساب أصول حسابًا في Hoomi.';
+
+  @override
+  String get migrationFireflyFile => 'استيراد ملف CSV من Firefly III';
+
+  @override
+  String get migrationMealieSubtitle => 'وصفات مع المكونات والخطوات والصور';
+
+  @override
+  String get migrationMealieHint =>
+      'في Mealie افتح ملفك الشخصي > رموز API وأنشئ رمزًا.';
+
+  @override
+  String get migrationTandoorSubtitle => 'وصفات مع المكونات والخطوات والصور';
+
+  @override
+  String get migrationTandoorHint =>
+      'في Tandoor افتح الإعدادات > API وأنشئ رمزًا بصلاحية القراءة.';
+
+  @override
+  String get migrationGrocySubtitle =>
+      'المنتجات والمخزون والمواقع وقوائم التسوق والوصفات';
+
+  @override
+  String get migrationGrocyHint =>
+      'في Grocy افتح قائمة المستخدم > إدارة مفاتيح API وأضف مفتاحًا. لا يتم استيراد المهام والبطاريات.';
+
+  @override
+  String get migrationLiveRead => 'القراءة من الخادم';
+
+  @override
+  String migrationLiveProgressReading(int done, int total) {
+    return 'جارٍ القراءة من الخادم: $done من $total';
+  }
+
+  @override
+  String migrationLiveProgressWriting(int done, int total) {
+    return 'جارٍ الاستيراد: $done من $total';
+  }
+
+  @override
+  String get migrationLiveFound => 'تم العثور عليه على خادمك';
+
+  @override
+  String get migrationLiveImport => 'استيراد إلى Hoomi';
+
+  @override
+  String migrationLiveSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count اشتراك',
+      one: 'اشتراك واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveAccounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حساب',
+      one: 'حساب واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count معاملة',
+      one: 'معاملة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveRecipes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count وصفة',
+      one: 'وصفة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveLocations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count موقع',
+      one: 'موقع واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveProducts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منتج',
+      one: 'منتج واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveShoppingLists(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قائمة تسوق',
+      one: 'قائمة تسوق واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrationViewSubscriptions => 'عرض الاشتراكات';
+
+  @override
+  String get migrationViewRecipes => 'عرض الوصفات';
+
+  @override
+  String get migrationViewPantry => 'عرض المخزن';
+
+  @override
+  String get migrationViewExpenses => 'عرض المصروفات';
 
   @override
   String get customHeaders => 'ترويسات مخصصة';

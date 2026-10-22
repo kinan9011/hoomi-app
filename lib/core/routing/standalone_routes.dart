@@ -124,6 +124,33 @@ final List<RouteBase> standaloneTopLevelRoutes = [
         path: 'spoolman',
         builder: (c, s) => screenFactories['importSpoolman']!(c, s),
       ),
+      GoRoute(
+        path: 'wallos',
+        builder: (c, s) => screenFactories['importWallos']!(c, s),
+      ),
+      GoRoute(
+        path: 'firefly',
+        builder: (c, s) => screenFactories['importFirefly']!(c, s),
+      ),
+      GoRoute(
+        path: 'mealie',
+        builder: (c, s) => screenFactories['importMealie']!(c, s),
+      ),
+      GoRoute(
+        path: 'tandoor',
+        builder: (c, s) => screenFactories['importTandoor']!(c, s),
+      ),
+      GoRoute(
+        path: 'grocy',
+        builder: (c, s) => screenFactories['importGrocy']!(c, s),
+      ),
+      // Bank / Money Lover files reuse the expenses import screen, but under
+      // /import: pushing the shell-branch /expenses/import over this root
+      // route duplicates page keys in go_router.
+      GoRoute(
+        path: 'bank',
+        builder: (c, s) => screenFactories['expensesImport']!(c, s),
+      ),
     ],
   ),
   GoRoute(path: '/utilities/meters', redirect: (_, _) => Routes.utilitiesRoot_),

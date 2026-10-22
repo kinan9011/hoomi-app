@@ -28004,7 +28004,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get migrationPromptBody =>
-      'Übertrage deine Daten aus Homebox, Spoolman, Money Lover oder von deiner Bank nach Hoomi, statt sie neu einzutippen.';
+      'Übertrage deine Daten aus einer anderen App oder von deiner Bank nach Hoomi, statt sie neu einzutippen.';
 
   @override
   String get migrationPromptImport => 'Meine Daten importieren';
@@ -28021,11 +28021,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get migrationHubEmpty =>
-      'Aktiviere Inventar, 3D-Druck oder Ausgaben in deinen Apps, um Importquellen zu sehen.';
+      'Aktiviere Inventar, Vorrat, Rezepte, Abos, 3D-Druck oder Ausgaben in deinen Apps, um Importquellen zu sehen.';
 
   @override
   String get migrationSettingsSubtitle =>
-      'Daten aus Homebox, Spoolman, Money Lover oder einer Bank übernehmen';
+      'Daten aus Homebox, Grocy, Mealie, Firefly III und mehr übernehmen';
 
   @override
   String get migrationHomeboxSubtitle => 'Gegenstände, Orte, Tags und Fotos';
@@ -28304,6 +28304,155 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get migrationViewSpools => 'Spulen ansehen';
+
+  @override
+  String get migrationWallosSubtitle => 'Abos, Preise und Verlängerungsdaten';
+
+  @override
+  String get migrationWallosHint =>
+      'Öffne in Wallos dein Profil und kopiere den API-Schlüssel. Inaktive Abos werden übersprungen.';
+
+  @override
+  String get migrationFireflySubtitle => 'Konten und Buchungen';
+
+  @override
+  String get migrationFireflyHint =>
+      'Öffne in Firefly III Optionen > Profil > OAuth und erstelle ein persönliches Zugriffstoken. Jedes Bestandskonto wird zu einem Konto in Hoomi.';
+
+  @override
+  String get migrationFireflyFile => 'Firefly-III-CSV-Export importieren';
+
+  @override
+  String get migrationMealieSubtitle =>
+      'Rezepte mit Zutaten, Schritten und Fotos';
+
+  @override
+  String get migrationMealieHint =>
+      'Öffne in Mealie dein Benutzerprofil > API-Tokens und erstelle ein Token.';
+
+  @override
+  String get migrationTandoorSubtitle =>
+      'Rezepte mit Zutaten, Schritten und Fotos';
+
+  @override
+  String get migrationTandoorHint =>
+      'Öffne in Tandoor Einstellungen > API und erstelle ein Token mit Lesezugriff.';
+
+  @override
+  String get migrationGrocySubtitle =>
+      'Produkte, Vorrat, Orte, Einkaufslisten und Rezepte';
+
+  @override
+  String get migrationGrocyHint =>
+      'Öffne in Grocy das Benutzermenü > API-Schlüssel verwalten und füge einen Schlüssel hinzu. Aufgaben und Batterien werden nicht importiert.';
+
+  @override
+  String get migrationLiveRead => 'Vom Server lesen';
+
+  @override
+  String migrationLiveProgressReading(int done, int total) {
+    return 'Lese vom Server: $done von $total';
+  }
+
+  @override
+  String migrationLiveProgressWriting(int done, int total) {
+    return 'Importiere: $done von $total';
+  }
+
+  @override
+  String get migrationLiveFound => 'Auf deinem Server gefunden';
+
+  @override
+  String get migrationLiveImport => 'In Hoomi importieren';
+
+  @override
+  String migrationLiveSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Abos',
+      one: '1 Abo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveAccounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Konten',
+      one: '1 Konto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen',
+      one: '1 Buchung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveRecipes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rezepte',
+      one: '1 Rezept',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveLocations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Orte',
+      one: '1 Ort',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveProducts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Produkte',
+      one: '1 Produkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationLiveShoppingLists(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einkaufslisten',
+      one: '1 Einkaufsliste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrationViewSubscriptions => 'Abos ansehen';
+
+  @override
+  String get migrationViewRecipes => 'Rezepte ansehen';
+
+  @override
+  String get migrationViewPantry => 'Vorratskammer ansehen';
+
+  @override
+  String get migrationViewExpenses => 'Ausgaben ansehen';
 
   @override
   String get customHeaders => 'Eigene Header';

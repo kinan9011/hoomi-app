@@ -978,6 +978,325 @@ abstract class _HomeboxImportState implements HomeboxImportState {
 }
 
 /// @nodoc
+mixin _$LiveImportState {
+  MigrationPhase get phase => throw _privateConstructorUsedError;
+
+  /// What the server holds, set once it was read.
+  Map<LiveKind, int> get counts => throw _privateConstructorUsedError;
+
+  /// Progress of the current step.
+  int get done => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+  ImportSummary? get summary => throw _privateConstructorUsedError;
+  MigrationError? get error => throw _privateConstructorUsedError;
+  String? get errorDetail => throw _privateConstructorUsedError;
+
+  /// Create a copy of LiveImportState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LiveImportStateCopyWith<LiveImportState> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LiveImportStateCopyWith<$Res> {
+  factory $LiveImportStateCopyWith(
+    LiveImportState value,
+    $Res Function(LiveImportState) then,
+  ) = _$LiveImportStateCopyWithImpl<$Res, LiveImportState>;
+  @useResult
+  $Res call({
+    MigrationPhase phase,
+    Map<LiveKind, int> counts,
+    int done,
+    int total,
+    ImportSummary? summary,
+    MigrationError? error,
+    String? errorDetail,
+  });
+
+  $ImportSummaryCopyWith<$Res>? get summary;
+}
+
+/// @nodoc
+class _$LiveImportStateCopyWithImpl<$Res, $Val extends LiveImportState>
+    implements $LiveImportStateCopyWith<$Res> {
+  _$LiveImportStateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of LiveImportState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? phase = null,
+    Object? counts = null,
+    Object? done = null,
+    Object? total = null,
+    Object? summary = freezed,
+    Object? error = freezed,
+    Object? errorDetail = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            phase: null == phase
+                ? _value.phase
+                : phase // ignore: cast_nullable_to_non_nullable
+                      as MigrationPhase,
+            counts: null == counts
+                ? _value.counts
+                : counts // ignore: cast_nullable_to_non_nullable
+                      as Map<LiveKind, int>,
+            done: null == done
+                ? _value.done
+                : done // ignore: cast_nullable_to_non_nullable
+                      as int,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+            summary: freezed == summary
+                ? _value.summary
+                : summary // ignore: cast_nullable_to_non_nullable
+                      as ImportSummary?,
+            error: freezed == error
+                ? _value.error
+                : error // ignore: cast_nullable_to_non_nullable
+                      as MigrationError?,
+            errorDetail: freezed == errorDetail
+                ? _value.errorDetail
+                : errorDetail // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of LiveImportState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ImportSummaryCopyWith<$Res>? get summary {
+    if (_value.summary == null) {
+      return null;
+    }
+
+    return $ImportSummaryCopyWith<$Res>(_value.summary!, (value) {
+      return _then(_value.copyWith(summary: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$LiveImportStateImplCopyWith<$Res>
+    implements $LiveImportStateCopyWith<$Res> {
+  factory _$$LiveImportStateImplCopyWith(
+    _$LiveImportStateImpl value,
+    $Res Function(_$LiveImportStateImpl) then,
+  ) = __$$LiveImportStateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    MigrationPhase phase,
+    Map<LiveKind, int> counts,
+    int done,
+    int total,
+    ImportSummary? summary,
+    MigrationError? error,
+    String? errorDetail,
+  });
+
+  @override
+  $ImportSummaryCopyWith<$Res>? get summary;
+}
+
+/// @nodoc
+class __$$LiveImportStateImplCopyWithImpl<$Res>
+    extends _$LiveImportStateCopyWithImpl<$Res, _$LiveImportStateImpl>
+    implements _$$LiveImportStateImplCopyWith<$Res> {
+  __$$LiveImportStateImplCopyWithImpl(
+    _$LiveImportStateImpl _value,
+    $Res Function(_$LiveImportStateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of LiveImportState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? phase = null,
+    Object? counts = null,
+    Object? done = null,
+    Object? total = null,
+    Object? summary = freezed,
+    Object? error = freezed,
+    Object? errorDetail = freezed,
+  }) {
+    return _then(
+      _$LiveImportStateImpl(
+        phase: null == phase
+            ? _value.phase
+            : phase // ignore: cast_nullable_to_non_nullable
+                  as MigrationPhase,
+        counts: null == counts
+            ? _value._counts
+            : counts // ignore: cast_nullable_to_non_nullable
+                  as Map<LiveKind, int>,
+        done: null == done
+            ? _value.done
+            : done // ignore: cast_nullable_to_non_nullable
+                  as int,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+        summary: freezed == summary
+            ? _value.summary
+            : summary // ignore: cast_nullable_to_non_nullable
+                  as ImportSummary?,
+        error: freezed == error
+            ? _value.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as MigrationError?,
+        errorDetail: freezed == errorDetail
+            ? _value.errorDetail
+            : errorDetail // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _$LiveImportStateImpl implements _LiveImportState {
+  const _$LiveImportStateImpl({
+    this.phase = MigrationPhase.idle,
+    final Map<LiveKind, int> counts = const <LiveKind, int>{},
+    this.done = 0,
+    this.total = 0,
+    this.summary,
+    this.error,
+    this.errorDetail,
+  }) : _counts = counts;
+
+  @override
+  @JsonKey()
+  final MigrationPhase phase;
+
+  /// What the server holds, set once it was read.
+  final Map<LiveKind, int> _counts;
+
+  /// What the server holds, set once it was read.
+  @override
+  @JsonKey()
+  Map<LiveKind, int> get counts {
+    if (_counts is EqualUnmodifiableMapView) return _counts;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_counts);
+  }
+
+  /// Progress of the current step.
+  @override
+  @JsonKey()
+  final int done;
+  @override
+  @JsonKey()
+  final int total;
+  @override
+  final ImportSummary? summary;
+  @override
+  final MigrationError? error;
+  @override
+  final String? errorDetail;
+
+  @override
+  String toString() {
+    return 'LiveImportState(phase: $phase, counts: $counts, done: $done, total: $total, summary: $summary, error: $error, errorDetail: $errorDetail)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LiveImportStateImpl &&
+            (identical(other.phase, phase) || other.phase == phase) &&
+            const DeepCollectionEquality().equals(other._counts, _counts) &&
+            (identical(other.done, done) || other.done == done) &&
+            (identical(other.total, total) || other.total == total) &&
+            (identical(other.summary, summary) || other.summary == summary) &&
+            (identical(other.error, error) || other.error == error) &&
+            (identical(other.errorDetail, errorDetail) ||
+                other.errorDetail == errorDetail));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    phase,
+    const DeepCollectionEquality().hash(_counts),
+    done,
+    total,
+    summary,
+    error,
+    errorDetail,
+  );
+
+  /// Create a copy of LiveImportState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LiveImportStateImplCopyWith<_$LiveImportStateImpl> get copyWith =>
+      __$$LiveImportStateImplCopyWithImpl<_$LiveImportStateImpl>(
+        this,
+        _$identity,
+      );
+}
+
+abstract class _LiveImportState implements LiveImportState {
+  const factory _LiveImportState({
+    final MigrationPhase phase,
+    final Map<LiveKind, int> counts,
+    final int done,
+    final int total,
+    final ImportSummary? summary,
+    final MigrationError? error,
+    final String? errorDetail,
+  }) = _$LiveImportStateImpl;
+
+  @override
+  MigrationPhase get phase;
+
+  /// What the server holds, set once it was read.
+  @override
+  Map<LiveKind, int> get counts;
+
+  /// Progress of the current step.
+  @override
+  int get done;
+  @override
+  int get total;
+  @override
+  ImportSummary? get summary;
+  @override
+  MigrationError? get error;
+  @override
+  String? get errorDetail;
+
+  /// Create a copy of LiveImportState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LiveImportStateImplCopyWith<_$LiveImportStateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
 mixin _$SpoolmanImportState {
   MigrationPhase get phase => throw _privateConstructorUsedError;
   int get spoolCount => throw _privateConstructorUsedError;

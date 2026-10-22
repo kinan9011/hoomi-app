@@ -46645,7 +46645,7 @@ abstract class AppLocalizations {
   /// Body of the one-time import prompt sheet
   ///
   /// In en, this message translates to:
-  /// **'Bring your data from Homebox, Spoolman, Money Lover or your bank into Hoomi instead of typing it again.'**
+  /// **'Bring your data from another app or your bank into Hoomi instead of typing it again.'**
   String get migrationPromptBody;
 
   /// Primary button of the import prompt sheet
@@ -46675,13 +46675,13 @@ abstract class AppLocalizations {
   /// Empty state of the import hub when no module with an import source is on
   ///
   /// In en, this message translates to:
-  /// **'Turn on Inventory, 3D Printing or Expenses in your apps to see import sources.'**
+  /// **'Turn on Inventory, Pantry, Recipes, Subscriptions, 3D Printing or Expenses in your apps to see import sources.'**
   String get migrationHubEmpty;
 
   /// Subtitle of the Import data row in Settings > Tools
   ///
   /// In en, this message translates to:
-  /// **'Bring your data from Homebox, Spoolman, Money Lover or a bank'**
+  /// **'Bring your data from Homebox, Grocy, Mealie, Firefly III and more'**
   String get migrationSettingsSubtitle;
 
   /// Subtitle of the Homebox tile in the import hub
@@ -47067,6 +47067,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View spools'**
   String get migrationViewSpools;
+
+  /// Subtitle of the Wallos tile in the import hub
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions, prices and renewal dates'**
+  String get migrationWallosSubtitle;
+
+  /// Wallos: how to get the API key
+  ///
+  /// In en, this message translates to:
+  /// **'In Wallos open Profile and copy your API key. Inactive subscriptions are skipped.'**
+  String get migrationWallosHint;
+
+  /// Subtitle of the Firefly III tile in the import hub
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts and transactions'**
+  String get migrationFireflySubtitle;
+
+  /// Firefly III: how to get the token
+  ///
+  /// In en, this message translates to:
+  /// **'In Firefly III open Options > Profile > OAuth and create a personal access token. Each asset account becomes an account in Hoomi.'**
+  String get migrationFireflyHint;
+
+  /// Firefly III: button to import a CSV export instead of reading the server
+  ///
+  /// In en, this message translates to:
+  /// **'Import a Firefly III CSV export'**
+  String get migrationFireflyFile;
+
+  /// Subtitle of the Mealie tile in the import hub
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes with ingredients, steps and photos'**
+  String get migrationMealieSubtitle;
+
+  /// Mealie: how to get the token
+  ///
+  /// In en, this message translates to:
+  /// **'In Mealie open your user profile > API tokens and create a token.'**
+  String get migrationMealieHint;
+
+  /// Subtitle of the Tandoor tile in the import hub
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes with ingredients, steps and photos'**
+  String get migrationTandoorSubtitle;
+
+  /// Tandoor: how to get the token
+  ///
+  /// In en, this message translates to:
+  /// **'In Tandoor open Settings > API and create a token with read access.'**
+  String get migrationTandoorHint;
+
+  /// Subtitle of the Grocy tile in the import hub
+  ///
+  /// In en, this message translates to:
+  /// **'Products, stock, locations, shopping lists and recipes'**
+  String get migrationGrocySubtitle;
+
+  /// Grocy: how to get the API key
+  ///
+  /// In en, this message translates to:
+  /// **'In Grocy open the user menu > Manage API keys and add a key. Chores and batteries are not imported.'**
+  String get migrationGrocyHint;
+
+  /// Button that reads the user's server before importing
+  ///
+  /// In en, this message translates to:
+  /// **'Read from server'**
+  String get migrationLiveRead;
+
+  /// Import progress while reading the user's server
+  ///
+  /// In en, this message translates to:
+  /// **'Reading from your server: {done} of {total}'**
+  String migrationLiveProgressReading(int done, int total);
+
+  /// Import progress while writing into Hoomi
+  ///
+  /// In en, this message translates to:
+  /// **'Importing: {done} of {total}'**
+  String migrationLiveProgressWriting(int done, int total);
+
+  /// Title of the list of what was found on the user's server
+  ///
+  /// In en, this message translates to:
+  /// **'Found on your server'**
+  String get migrationLiveFound;
+
+  /// Button that imports what was read from the server
+  ///
+  /// In en, this message translates to:
+  /// **'Import into Hoomi'**
+  String get migrationLiveImport;
+
+  /// Count of subscriptions found
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subscription} other{{count} subscriptions}}'**
+  String migrationLiveSubscriptions(int count);
+
+  /// Count of accounts found
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 account} other{{count} accounts}}'**
+  String migrationLiveAccounts(int count);
+
+  /// Count of transactions found
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction} other{{count} transactions}}'**
+  String migrationLiveTransactions(int count);
+
+  /// Count of recipes found
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recipe} other{{count} recipes}}'**
+  String migrationLiveRecipes(int count);
+
+  /// Count of locations found
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 location} other{{count} locations}}'**
+  String migrationLiveLocations(int count);
+
+  /// Count of products found
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 product} other{{count} products}}'**
+  String migrationLiveProducts(int count);
+
+  /// Count of shopping lists found
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 shopping list} other{{count} shopping lists}}'**
+  String migrationLiveShoppingLists(int count);
+
+  /// Button to open the subscriptions after an import
+  ///
+  /// In en, this message translates to:
+  /// **'View subscriptions'**
+  String get migrationViewSubscriptions;
+
+  /// Button to open the recipes after an import
+  ///
+  /// In en, this message translates to:
+  /// **'View recipes'**
+  String get migrationViewRecipes;
+
+  /// Button to open the pantry after an import
+  ///
+  /// In en, this message translates to:
+  /// **'View pantry'**
+  String get migrationViewPantry;
+
+  /// Button to open the expenses after an import
+  ///
+  /// In en, this message translates to:
+  /// **'View expenses'**
+  String get migrationViewExpenses;
 
   /// Settings row / button: optional extra HTTP headers sent to the server
   ///

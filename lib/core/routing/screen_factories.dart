@@ -9,7 +9,9 @@ import '../../features/calendar/ui/calendar_screen.dart';
 import '../offline/requires_connection_screen.dart';
 import '../../features/dashboard/ui/dashboard_screen.dart';
 import '../../features/migration/ui/homebox_import_screen.dart';
+import '../../features/migration/models/migration_models.dart';
 import '../../features/migration/ui/import_hub_screen.dart';
+import '../../features/migration/ui/live_import_screen.dart';
 import '../../features/migration/ui/spoolman_import_screen.dart';
 import '../../features/expenses/ui/expenses_account_detail_screen.dart';
 import '../../features/expenses/ui/expenses_account_form_screen.dart';
@@ -462,6 +464,13 @@ final Map<String, ScreenFactory> screenFactories = {
   'importHub': (c, s) => const ImportHubScreen(),
   'importHomebox': (c, s) => const HomeboxImportScreen(),
   'importSpoolman': (c, s) => const SpoolmanImportScreen(),
+  'importWallos': (c, s) => const LiveImportScreen(source: LiveSourceId.wallos),
+  'importFirefly': (c, s) =>
+      const LiveImportScreen(source: LiveSourceId.firefly),
+  'importMealie': (c, s) => const LiveImportScreen(source: LiveSourceId.mealie),
+  'importTandoor': (c, s) =>
+      const LiveImportScreen(source: LiveSourceId.tandoor),
+  'importGrocy': (c, s) => const LiveImportScreen(source: LiveSourceId.grocy),
   'billingRoot': (c, s) =>
       const OfflineGuard(icon: Icons.payments_outlined, child: PaywallScreen()),
   'billingSelfHostPurchase': (c, s) => const OfflineGuard(
