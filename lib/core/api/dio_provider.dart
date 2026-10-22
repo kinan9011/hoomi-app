@@ -182,6 +182,7 @@ String apiCacheKey({
 void _applyCertificatePinning(Dio dio) {
   const pinned = Env.pinnedCertSha256;
   if (!kReleaseMode ||
+      !Env.hasDefaultServer ||
       pinned.isEmpty ||
       pinned == 'REPLACE_WITH_PRODUCTION_CERT_SHA256') {
     return;

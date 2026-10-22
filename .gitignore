@@ -53,3 +53,8 @@ android/key.properties
 tool/audit/out/
 gsd-core/
 .worktrees/
+
+# Build-time secrets / dart-define files — NEVER commit (template: configs/env.example.props)
+configs/env.props
+configs/*.local.props
+configs/signing.env

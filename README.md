@@ -17,3 +17,19 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Build config
+
+Build-time settings (server URL, Sentry DSN, certificate pin, store id, ...)
+live in `configs/env.props`, which is git-ignored. Create it from the template:
+
+```bash
+cp configs/env.example.props configs/env.props   # or: task env:setup
+flutter run --dart-define-from-file=configs/env.props
+flutter build appbundle --dart-define-from-file=configs/env.props
+```
+
+Leave `DEFAULT_BASE_URL` empty for store builds: the app ships without a
+server and users connect their own. CI writes the file from the
+`ENV_PROPS` secret. Every key is documented in `configs/env.example.props` and
+read in `lib/core/env.dart`.

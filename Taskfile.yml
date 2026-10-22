@@ -27,9 +27,17 @@ tasks:
     cmds:
       - "{{.FLUTTER}} pub get"
 
+  env:setup:
+    desc: Create configs/env.props from configs/env.example.props if missing
+    status:
+      - test -f {{.ENV_PROPS}}
+    cmds:
+      - cp configs/env.example.props {{.ENV_PROPS}}
+      - echo "Created {{.ENV_PROPS}} from the example. Edit it (DEFAULT_BASE_URL, SENTRY_DSN, ...)."
+
   run:
     desc: "Run the app (pass device with -- -d <device>)"
-    deps: [get]
+    deps: [get, env:setup]
     cmds:
       - "{{.FLUTTER}} run --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
 
@@ -79,13 +87,13 @@ tasks:
 
   build:apk:
     desc: "Build release APK (pass extra flags with -- <flags>)"
-    deps: [get]
+    deps: [get, env:setup]
     cmds:
       - "{{.FLUTTER}} build apk --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
 
   build:appbundle:
     desc: Build signed AAB (android/app/build.gradle reads the keystore straight from configs/signing.env)
-    deps: [get]
+    deps: [get, env:setup]
     preconditions:
       - sh: test -f {{.SIGNING_ENV}}
         msg: "{{.SIGNING_ENV}} not found. Run 'task setup:keystore' first."
@@ -94,25 +102,25 @@ tasks:
 
   build:ios:
     desc: "Build iOS release, no codesign (pass extra flags with -- <flags>)"
-    deps: [get]
+    deps: [get, env:setup]
     cmds:
       - "{{.FLUTTER}} build ios --dart-define-from-file={{.ENV_PROPS}} --no-codesign {{.CLI_ARGS}}"
 
   build:web:
     desc: "Build web release (pass extra flags with -- <flags>)"
-    deps: [get]
+    deps: [get, env:setup]
     cmds:
       - "{{.FLUTTER}} build web --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
 
   build:linux:
     desc: "Build Linux desktop release (pass extra flags with -- <flags>)"
-    deps: [get]
+    deps: [get, env:setup]
     cmds:
       - "{{.FLUTTER}} build linux --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
 
   build:windows:
     desc: "Build Windows desktop release (pass extra flags with -- <flags>)"
-    deps: [get]
+    deps: [get, env:setup]
     cmds:
       - "{{.FLUTTER}} build windows --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
 

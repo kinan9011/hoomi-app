@@ -27991,4 +27991,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String wardrobeAiReportNoMail(String email) {
     return 'No mail app found. Email $email instead.';
   }
+
+  @override
+  String get supportTitle => 'Support the developer';
+
+  @override
+  String get supportMoreSub => 'Free and ad-free. Help keep it going.';
+
+  @override
+  String get supportIntro =>
+      'Hoomi is free, has no ads and no tracking. One developer builds and maintains it. If it helps you, a small contribution keeps it going.';
+
+  @override
+  String get supportBuyMeACoffee => 'Buy me a coffee';
+
+  @override
+  String get supportPayPal => 'PayPal';
+
+  @override
+  String get supportThanks =>
+      'Thank you. Using Hoomi and telling a friend helps just as much.';
+
+  @override
+  String get supportNudgeTitle => 'Enjoying Hoomi?';
+
+  @override
+  String get supportNudgeBody =>
+      'Hoomi is free and made by one developer. If it is useful to you, you can help keep it going.';
+
+  @override
+  String get supportNudgeAction => 'See how to help';
+
+  @override
+  String get supportNudgeLater => 'Not now';
 }

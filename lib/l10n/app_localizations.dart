@@ -47313,6 +47313,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No mail app found. Email {email} instead.'**
   String wardrobeAiReportNoMail(String email);
+
+  /// Title of the Support page and its row in More
+  ///
+  /// In en, this message translates to:
+  /// **'Support the developer'**
+  String get supportTitle;
+
+  /// Subtitle of the Support row in More
+  ///
+  /// In en, this message translates to:
+  /// **'Free and ad-free. Help keep it going.'**
+  String get supportMoreSub;
+
+  /// Intro text on the Support page
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi is free, has no ads and no tracking. One developer builds and maintains it. If it helps you, a small contribution keeps it going.'**
+  String get supportIntro;
+
+  /// Support link label
+  ///
+  /// In en, this message translates to:
+  /// **'Buy me a coffee'**
+  String get supportBuyMeACoffee;
+
+  /// Support link label (brand name)
+  ///
+  /// In en, this message translates to:
+  /// **'PayPal'**
+  String get supportPayPal;
+
+  /// Closing line on the Support page
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Using Hoomi and telling a friend helps just as much.'**
+  String get supportThanks;
+
+  /// Title of the one-time support reminder sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying Hoomi?'**
+  String get supportNudgeTitle;
+
+  /// Body of the support reminder sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi is free and made by one developer. If it is useful to you, you can help keep it going.'**
+  String get supportNudgeBody;
+
+  /// Button on the support reminder sheet that opens the Support page
+  ///
+  /// In en, this message translates to:
+  /// **'See how to help'**
+  String get supportNudgeAction;
+
+  /// Dismiss button on the support reminder sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get supportNudgeLater;
 }
 
 class _AppLocalizationsDelegate

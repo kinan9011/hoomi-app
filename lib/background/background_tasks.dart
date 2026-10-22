@@ -91,6 +91,8 @@ Future<void> _runExpiryNotifications() async {
   final baseUrl = (customUrl != null && customUrl.trim().isNotEmpty)
       ? customUrl.trim()
       : Env.defaultBaseUrl;
+  // No server connected (and none built in): nothing to ask.
+  if (baseUrl.isEmpty) return;
 
   // ── 4. Build a bare Dio instance (no Riverpod interceptors) ──────────────
   final dio = Dio(
@@ -350,6 +352,7 @@ Future<void> _runSyncPull() async {
   final baseUrl = (customUrl != null && customUrl.trim().isNotEmpty)
       ? customUrl.trim()
       : Env.defaultBaseUrl;
+  if (baseUrl.isEmpty) return;
 
   final dio = Dio(
     BaseOptions(

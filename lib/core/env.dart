@@ -5,12 +5,17 @@ import 'package:flutter/foundation.dart';
 /// All app-wide constants live here — never hardcode values in feature code.
 abstract final class Env {
   // ── Server / API ──────────────────────────────────────────────────────────
-  /// Default backend URL. Override at build time:
-  ///   --dart-define=DEFAULT_BASE_URL=https://hoomi-backend.kinan.me
+  /// Built-in backend URL. Empty (the default) means the build ships without
+  /// a server and the user connects their own. Set at build
+  /// time, normally from `configs/env.props` (see `configs/env.example.props`):
+  ///   --dart-define-from-file=configs/env.props
   static const String defaultBaseUrl = String.fromEnvironment(
     'DEFAULT_BASE_URL',
-    defaultValue: 'https://hoomi-backend.kinan.me',
+    defaultValue: '',
   );
+
+  /// True when this build has a built-in server to fall back to.
+  static const bool hasDefaultServer = defaultBaseUrl != '';
 
   /// Pinned SHA-256 fingerprint (hex, colons optional) of the production API's
   /// LEAF certificate, enforced in release builds for [defaultBaseUrl]'s host
@@ -107,6 +112,13 @@ abstract final class Env {
   static const bool enableReports = true;
   static const bool enableAdminPanel = true;
   static const bool enableSelfHost = true;
+
+  /// Build-time switch for the "Support the developer" page and its 30-day
+  /// reminder. Turn off for a store build that must not carry donation links:
+  /// `--dart-define=ENABLE_SUPPORT_PAGE=false`.
+  static const bool enableSupportPage =
+      String.fromEnvironment('ENABLE_SUPPORT_PAGE', defaultValue: 'true') ==
+      'true';
 
   // ponytail: app is free for now — false unlocks every tier, skips the
   // subscription-status fetch (no offline "unable to verify access") and
@@ -257,9 +269,10 @@ abstract final class Env {
 }
 
 /// Throws [StateError] if the app is running in release mode with a non-HTTPS
-/// API URL. Call once from [main] before [runApp].
+/// built-in API URL (none at all is fine). Call once from [main] before
+/// [runApp].
 void assertHttpsInRelease() {
-  if (kReleaseMode) {
+  if (kReleaseMode && Env.hasDefaultServer) {
     const url = Env.defaultBaseUrl;
     if (!url.startsWith('https://')) {
       throw StateError(

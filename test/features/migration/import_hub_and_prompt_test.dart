@@ -235,6 +235,36 @@ void main() {
       expect(c.read(shellLayoutControllerProvider).importPromptSeen, isTrue);
     });
 
+    testWidgets('"Import my data" still opens the hub when Home is rebuilt '
+        'into a loading state while the sheet is open', (tester) async {
+      // Home swaps the gate out (loading/error/group switch) under the sheet.
+      final showGate = ValueNotifier<bool>(true);
+      addTearDown(showGate.dispose);
+      final c = await _pump(
+        tester,
+        home: ValueListenableBuilder<bool>(
+          valueListenable: showGate,
+          builder: (_, on, _) => on
+              ? const ImportPromptGate(child: Text('home'))
+              : const Text('loading'),
+        ),
+      );
+      await _settle(tester);
+      expect(
+        find.byKey(const ValueKey('import-prompt-import')),
+        findsOneWidget,
+      );
+
+      showGate.value = false;
+      await tester.pump();
+      expect(find.text('loading'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('import-prompt-import')));
+      await _settle(tester);
+      expect(find.text('hub page'), findsOneWidget);
+      expect(c.read(shellLayoutControllerProvider).importPromptSeen, isTrue);
+    });
+
     testWidgets('a saved flag keeps it away', (tester) async {
       await _pump(
         tester,

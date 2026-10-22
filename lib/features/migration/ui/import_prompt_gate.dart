@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/routing/generated/manifest.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/glass/glass.dart';
@@ -51,11 +52,18 @@ class _ImportPromptGateState extends ConsumerState<ImportPromptGate> {
     }
 
     ref.read(importPromptShownProvider.notifier).state = true;
+    // Home swaps this gate out while loading, on an error or on a group
+    // switch, and the sheet outlives it. So everything needed after the sheet
+    // closes is taken now, and the answer is acted on even when unmounted.
+    final router = GoRouter.of(context);
     final go = await _showSheet(context);
-    if (!mounted) return;
-    // Any way out of the sheet answers it.
-    layout.markImportPromptSeen();
-    if (go == true) context.push(Routes.importHub_);
+    try {
+      // Any way out of the sheet answers it.
+      layout.markImportPromptSeen();
+    } catch (e) {
+      printLog('[ImportPromptGate] could not save the answer: $e');
+    }
+    if (go == true) unawaited(router.push<void>(Routes.importHub_));
   }
 
   ProviderSubscription<Object?>? _syncSub;

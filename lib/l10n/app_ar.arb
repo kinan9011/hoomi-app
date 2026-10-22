@@ -9709,5 +9709,15 @@
   "wardrobeAiReportDetailsLabel": "التفاصيل (اختياري)",
   "wardrobeAiReportSend": "إرسال البلاغ",
   "wardrobeAiReportSent": "البلاغ جاهز. أرسله من تطبيق البريد.",
-  "wardrobeAiReportNoMail": "لم يتم العثور على تطبيق بريد. راسلنا على {email} بدلاً من ذلك."
+  "wardrobeAiReportNoMail": "لم يتم العثور على تطبيق بريد. راسلنا على {email} بدلاً من ذلك.",
+  "supportTitle": "ادعم المطوّر",
+  "supportMoreSub": "مجاني وبلا إعلانات. ساعد في استمراره.",
+  "supportIntro": "Hoomi مجاني وخالٍ من الإعلانات والتتبع. يبنيه ويصونه مطوّر واحد. إذا كان مفيدًا لك، فإن مساهمة صغيرة تساعده على الاستمرار.",
+  "supportBuyMeACoffee": "اشترِ لي قهوة",
+  "supportPayPal": "PayPal",
+  "supportThanks": "شكرًا لك. استخدامك Hoomi وإخبار صديق عنه يساعد بالقدر نفسه.",
+  "supportNudgeTitle": "هل يعجبك Hoomi؟",
+  "supportNudgeBody": "Hoomi مجاني ويطوّره شخص واحد. إذا كان مفيدًا لك، يمكنك المساهمة في استمراره.",
+  "supportNudgeAction": "اعرف كيف تساعد",
+  "supportNudgeLater": "ليس الآن"
 }

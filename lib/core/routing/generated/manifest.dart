@@ -324,6 +324,8 @@ class Routes {
   static const String settingsEditProfile_ = '/settings/edit-profile';
   static const settingsAbout = RouteRef('/settings/about', []);
   static const String settingsAbout_ = '/settings/about';
+  static const settingsSupport = RouteRef('/settings/support', []);
+  static const String settingsSupport_ = '/settings/support';
   static const settingsCollection = RouteRef('/settings/collection', []);
   static const String settingsCollection_ = '/settings/collection';
   static const settingsMembers = RouteRef('/settings/members', []);
@@ -2011,6 +2013,20 @@ final routeManifest = <RouteSpec>[
     path: '/settings/about',
     module: 'settings',
     screenFactory: (c, s) => screenFactories['settingsAbout']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'settings',
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'settingsSupport',
+    path: '/settings/support',
+    module: 'settings',
+    screenFactory: (c, s) => screenFactories['settingsSupport']!(c, s),
     showInDrawer: false,
     showDrawer: false,
     showBackButton: false,

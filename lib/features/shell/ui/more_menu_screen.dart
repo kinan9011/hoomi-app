@@ -269,6 +269,13 @@ class MoreMenuScreen extends ConsumerWidget {
                 title: l10n.aboutTitle,
                 onTap: () => open(Routes.settingsAbout_),
               ),
+              if (Env.enableSupportPage)
+                _NavRow(
+                  icon: Icons.favorite_rounded,
+                  title: l10n.supportTitle,
+                  subtitle: l10n.supportMoreSub,
+                  onTap: () => open(Routes.settingsSupport_),
+                ),
             ],
           ),
 

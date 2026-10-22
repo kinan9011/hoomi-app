@@ -94,14 +94,19 @@ Future<void> main() async {
       // Force-update check: started now, awaited by nobody. A slow or down
       // backend must not delay the first frame; the result is read by
       // HoomiApp, which swaps in the blocking update page once it arrives.
-      final checkDio = Dio(
-        BaseOptions(
-          baseUrl: Env.defaultBaseUrl,
-          connectTimeout: const Duration(seconds: 5),
-          receiveTimeout: const Duration(seconds: 5),
-        ),
-      );
-      final staleMinVersion = runForceUpdateCheck(checkDio);
+      // Only the built-in server publishes a minimum version; a build without
+      // one (users bring their own server) has nothing to check.
+      final staleMinVersion = Env.hasDefaultServer
+          ? runForceUpdateCheck(
+              Dio(
+                BaseOptions(
+                  baseUrl: Env.defaultBaseUrl,
+                  connectTimeout: const Duration(seconds: 5),
+                  receiveTimeout: const Duration(seconds: 5),
+                ),
+              ),
+            )
+          : Future<String?>.value();
 
       final sharedPrefs = await SharedPreferences.getInstance();
 

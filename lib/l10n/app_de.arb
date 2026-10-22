@@ -9290,5 +9290,15 @@
   "wardrobeAiReportDetailsLabel": "Details (optional)",
   "wardrobeAiReportSend": "Meldung senden",
   "wardrobeAiReportSent": "Meldung bereit. Sende sie aus deiner Mail-App.",
-  "wardrobeAiReportNoMail": "Keine Mail-App gefunden. Schreibe stattdessen an {email}."
+  "wardrobeAiReportNoMail": "Keine Mail-App gefunden. Schreibe stattdessen an {email}.",
+  "supportTitle": "Entwickler unterstützen",
+  "supportMoreSub": "Kostenlos und werbefrei. Hilf mit, es am Laufen zu halten.",
+  "supportIntro": "Hoomi ist kostenlos, werbefrei und kommt ohne Tracking aus. Ein einzelner Entwickler baut und pflegt es. Wenn es dir hilft, sorgt ein kleiner Beitrag dafür, dass es weitergeht.",
+  "supportBuyMeACoffee": "Spendiere mir einen Kaffee",
+  "supportPayPal": "PayPal",
+  "supportThanks": "Danke. Hoomi zu nutzen und Freunden davon zu erzählen hilft genauso viel.",
+  "supportNudgeTitle": "Gefällt dir Hoomi?",
+  "supportNudgeBody": "Hoomi ist kostenlos und stammt von einem einzelnen Entwickler. Wenn es dir nützt, kannst du helfen, es am Laufen zu halten.",
+  "supportNudgeAction": "So kannst du helfen",
+  "supportNudgeLater": "Jetzt nicht"
 }

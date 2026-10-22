@@ -819,6 +819,14 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: false
+  - id: settingsSupport
+    path: /settings/support
+    parent: settings
+    module: settings
+    screen: SupportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
   - id: settingsCollection
     path: /settings/collection
     parent: settings

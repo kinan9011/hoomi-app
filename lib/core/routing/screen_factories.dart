@@ -94,6 +94,7 @@ import '../../features/shell/ui/more_menu_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../features/tags/ui/tags_list_screen.dart';
 import '../../features/settings/ui/about_screen.dart';
+import '../../features/settings/ui/support_screen.dart';
 import '../../features/settings/ui/api_keys_screen.dart';
 import '../../features/settings/ui/appearance_screen.dart';
 import '../../features/settings/ui/change_password_screen.dart';
@@ -337,6 +338,7 @@ final Map<String, ScreenFactory> screenFactories = {
   'settingsModules': (c, s) => const ModulesScreen(),
   'settingsEditProfile': (c, s) => const EditProfileScreen(),
   'settingsAbout': (c, s) => const AboutScreen(),
+  'settingsSupport': (c, s) => const SupportScreen(),
   'settingsCollection': (c, s) => const CollectionScreen(),
   'settingsMembers': (c, s) => const MembersScreen(),
   'settingsInvites': (c, s) => const InvitesScreen(),

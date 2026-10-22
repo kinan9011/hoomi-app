@@ -65,12 +65,21 @@ jobs:
       - name: Decode keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > /tmp/release.keystore
 
-      - name: Build App Bundle
+      # configs/env.props is git-ignored. Its whole content lives in the
+      # ENV_PROPS secret (see configs/env.example.props); without it the build
+      # ships with no built-in server, like the store builds.
+      - name: Write build config
         run: |
-          flutter build appbundle --release \
-            --dart-define=DEFAULT_BASE_URL=${{ secrets.PROD_API_URL }} \
-            --dart-define=APP_ENV=prod \
-            --dart-define=SENTRY_DSN=${{ secrets.SENTRY_DSN }}
+          if [ -n "$ENV_PROPS" ]; then
+            printf '%s\n' "$ENV_PROPS" > configs/env.props
+          else
+            cp configs/env.example.props configs/env.props
+          fi
+        env:
+          ENV_PROPS: ${{ secrets.ENV_PROPS }}
+
+      - name: Build App Bundle
+        run: flutter build appbundle --release --dart-define-from-file=configs/env.props
         env:
           KEY_STORE_PATH: /tmp/release.keystore
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}

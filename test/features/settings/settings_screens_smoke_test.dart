@@ -159,6 +159,7 @@ final Map<String, Finder Function()> _primary = {
   'settingsEditProfile': () =>
       find.widgetWithText(HButton, _en.saveProfileChanges),
   'settingsAbout': () => find.text(_en.openSourceLicensesLabel),
+  'settingsSupport': () => find.text(_en.supportBuyMeACoffee),
   'settingsCollection': () =>
       find.widgetWithText(HButton, _en.collectionSaveButton),
   'settingsMembers': () => find.text('Jonas'),
@@ -190,6 +191,7 @@ const _noRemoteRead = {
   'settingsChangePassword',
   'settingsEditProfile',
   'settingsAbout',
+  'settingsSupport',
   'settingsTools',
   'settingsImports',
   'profileRoot',

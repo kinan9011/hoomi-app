@@ -28355,4 +28355,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String wardrobeAiReportNoMail(String email) {
     return 'لم يتم العثور على تطبيق بريد. راسلنا على $email بدلاً من ذلك.';
   }
+
+  @override
+  String get supportTitle => 'ادعم المطوّر';
+
+  @override
+  String get supportMoreSub => 'مجاني وبلا إعلانات. ساعد في استمراره.';
+
+  @override
+  String get supportIntro =>
+      'Hoomi مجاني وخالٍ من الإعلانات والتتبع. يبنيه ويصونه مطوّر واحد. إذا كان مفيدًا لك، فإن مساهمة صغيرة تساعده على الاستمرار.';
+
+  @override
+  String get supportBuyMeACoffee => 'اشترِ لي قهوة';
+
+  @override
+  String get supportPayPal => 'PayPal';
+
+  @override
+  String get supportThanks =>
+      'شكرًا لك. استخدامك Hoomi وإخبار صديق عنه يساعد بالقدر نفسه.';
+
+  @override
+  String get supportNudgeTitle => 'هل يعجبك Hoomi؟';
+
+  @override
+  String get supportNudgeBody =>
+      'Hoomi مجاني ويطوّره شخص واحد. إذا كان مفيدًا لك، يمكنك المساهمة في استمراره.';
+
+  @override
+  String get supportNudgeAction => 'اعرف كيف تساعد';
+
+  @override
+  String get supportNudgeLater => 'ليس الآن';
 }
