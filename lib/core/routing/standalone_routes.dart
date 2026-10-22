@@ -112,6 +112,20 @@ final List<RouteBase> standaloneTopLevelRoutes = [
       ),
     ],
   ),
+  GoRoute(
+    path: Routes.importHub_,
+    builder: (c, s) => screenFactories['importHub']!(c, s),
+    routes: [
+      GoRoute(
+        path: 'homebox',
+        builder: (c, s) => screenFactories['importHomebox']!(c, s),
+      ),
+      GoRoute(
+        path: 'spoolman',
+        builder: (c, s) => screenFactories['importSpoolman']!(c, s),
+      ),
+    ],
+  ),
   GoRoute(path: '/utilities/meters', redirect: (_, _) => Routes.utilitiesRoot_),
   // Glass primitive gallery (redesign wave 2). Debug builds only and not in
   // the manifest, so it has no route id, module gate or drawer entry.

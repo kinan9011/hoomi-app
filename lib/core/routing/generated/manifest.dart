@@ -592,6 +592,12 @@ class Routes {
   static const String onboarding_ = '/onboarding';
   static const syncDiagnostics = RouteRef('/sync-diagnostics', []);
   static const String syncDiagnostics_ = '/sync-diagnostics';
+  static const importHub = RouteRef('/import', []);
+  static const String importHub_ = '/import';
+  static const importHomebox = RouteRef('/import/homebox', []);
+  static const String importHomebox_ = '/import/homebox';
+  static const importSpoolman = RouteRef('/import/spoolman', []);
+  static const String importSpoolman_ = '/import/spoolman';
   static const wardrobeRoot = RouteRef('/wardrobe', []);
   static const String wardrobeRoot_ = '/wardrobe';
   static const wardrobeItemNew = RouteRef('/wardrobe/items/new', []);
@@ -3347,6 +3353,48 @@ final routeManifest = <RouteSpec>[
     primary: false,
     premium: false,
     parent: null,
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'importHub',
+    path: '/import',
+    module: 'standalone',
+    screenFactory: (c, s) => screenFactories['importHub']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: null,
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'importHomebox',
+    path: '/import/homebox',
+    module: 'standalone',
+    screenFactory: (c, s) => screenFactories['importHomebox']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'importHub',
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'importSpoolman',
+    path: '/import/spoolman',
+    module: 'standalone',
+    screenFactory: (c, s) => screenFactories['importSpoolman']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'importHub',
     params: [],
     redirectTo: null,
   ),

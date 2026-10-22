@@ -27548,4 +27548,307 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictUnnamedEntity => 'Unnamed entry';
+
+  @override
+  String get migrationPromptTitle => 'Coming from another app?';
+
+  @override
+  String get migrationPromptBody =>
+      'Bring your data from Homebox, Spoolman, Money Lover or your bank into Hoomi instead of typing it again.';
+
+  @override
+  String get migrationPromptImport => 'Import my data';
+
+  @override
+  String get migrationPromptLater => 'Not now';
+
+  @override
+  String get migrationHubTitle => 'Import data';
+
+  @override
+  String get migrationHubSubtitle =>
+      'Move your data from another app into Hoomi.';
+
+  @override
+  String get migrationHubEmpty =>
+      'Turn on Inventory, 3D Printing or Expenses in your apps to see import sources.';
+
+  @override
+  String get migrationSettingsSubtitle =>
+      'Bring your data from Homebox, Spoolman, Money Lover or a bank';
+
+  @override
+  String get migrationHomeboxSubtitle => 'Items, locations, tags and photos';
+
+  @override
+  String get migrationSpoolmanSubtitle => 'Spools, filaments and manufacturers';
+
+  @override
+  String get migrationMoneyLoverSubtitle =>
+      'Transactions from a Money Lover CSV export';
+
+  @override
+  String get migrationBankTitle => 'Bank statement';
+
+  @override
+  String get migrationBankSubtitle =>
+      'Supported: CSV, OFX, QIF, CAMT and MT940 files';
+
+  @override
+  String get migrationFromFile => 'From a file';
+
+  @override
+  String get migrationFromServer => 'From a live server';
+
+  @override
+  String get migrationHomeboxFileHint =>
+      'In Homebox open Tools and export the inventory as CSV, then choose that file.';
+
+  @override
+  String get migrationHomeboxFilePick => 'Choose CSV file';
+
+  @override
+  String get migrationHomeboxLiveHint =>
+      'Your phone reads the Homebox server directly and copies photos and files too. Your login never goes to Hoomi.';
+
+  @override
+  String get migrationLiveWebUnavailable =>
+      'Live import is not available in the browser. Use a file instead.';
+
+  @override
+  String get migrationServerUrl => 'Server address';
+
+  @override
+  String get migrationServerUrlHint => 'http://192.168.1.20:7745';
+
+  @override
+  String get migrationInvalidUrl =>
+      'Enter a valid address, for example http://192.168.1.20:7745';
+
+  @override
+  String get migrationAuthApiKey => 'API key';
+
+  @override
+  String get migrationAuthPassword => 'Login';
+
+  @override
+  String get migrationApiKey => 'API key or token';
+
+  @override
+  String get migrationUsername => 'Email or username';
+
+  @override
+  String get migrationPassword => 'Password';
+
+  @override
+  String get migrationConnectImport => 'Connect and import';
+
+  @override
+  String get migrationFieldRequired => 'This field is required';
+
+  @override
+  String get migrationInsecureTitle => 'This server uses plain HTTP';
+
+  @override
+  String migrationInsecureBody(String url) {
+    return 'Your login details are sent without encryption to $url. Anyone on the network could read them. Continue only on a network you trust, such as your home Wi-Fi.';
+  }
+
+  @override
+  String get migrationInsecureConfirm => 'Send anyway';
+
+  @override
+  String get migrationInsecureReadOnly =>
+      'This server uses plain HTTP, so data is read without encryption.';
+
+  @override
+  String get migrationPhaseConnecting => 'Connecting...';
+
+  @override
+  String migrationPhaseFetching(int done, int total) {
+    return 'Reading items from Homebox: $done of $total';
+  }
+
+  @override
+  String get migrationPhaseImporting => 'Importing into Hoomi...';
+
+  @override
+  String migrationPhaseFiles(int done, int total) {
+    return 'Copying photos and files: $done of $total';
+  }
+
+  @override
+  String get migrationCancel => 'Stop';
+
+  @override
+  String get migrationDoneTitle => 'Import finished';
+
+  @override
+  String migrationDoneItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items imported',
+      one: '1 item imported',
+      zero: 'No items imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationDoneSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records skipped',
+      one: '1 record skipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationDoneFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos and files copied',
+      one: '1 photo or file copied',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationFilesFailedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files could not be copied',
+      one: '1 file could not be copied',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationFileFailedRow(String file, String item, String reason) {
+    return '$file on $item: $reason';
+  }
+
+  @override
+  String get migrationFilesUnavailable =>
+      'Items were imported, but your Hoomi server needs an update before photos and files can be copied.';
+
+  @override
+  String get migrationViewItems => 'View items';
+
+  @override
+  String get migrationDone => 'Done';
+
+  @override
+  String get migrationImportMore => 'Import more';
+
+  @override
+  String get migrationRetry => 'Try again';
+
+  @override
+  String get migrationErrorUnreachable =>
+      'Could not reach the server. Check the address, that your phone is on the same network and that the server is running.';
+
+  @override
+  String get migrationErrorUnauthorized =>
+      'The server refused the login. Check the key or password.';
+
+  @override
+  String get migrationErrorNotRecognised =>
+      'This is not a valid export or server for this import.';
+
+  @override
+  String get migrationErrorFileRead => 'Could not read that file.';
+
+  @override
+  String get migrationErrorNothing => 'There is nothing to import.';
+
+  @override
+  String get migrationErrorServer => 'Hoomi could not import this data.';
+
+  @override
+  String get migrationSpoolmanHint =>
+      'Read your spools from your Spoolman server, or choose a JSON file saved from Spoolman.';
+
+  @override
+  String get migrationSpoolmanLoad => 'Read spools';
+
+  @override
+  String get migrationSpoolmanPickFile => 'Choose JSON file';
+
+  @override
+  String migrationSpoolmanFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spools found',
+      one: '1 spool found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrationLocationsTitle => 'Locations';
+
+  @override
+  String get migrationLocationsHint =>
+      'Spools go to the Hoomi location with the same name.';
+
+  @override
+  String get migrationLocationMatched => 'Matches a Hoomi location';
+
+  @override
+  String get migrationLocationMissing => 'No Hoomi location with this name';
+
+  @override
+  String migrationLocationSpools(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spools',
+      one: '1 spool',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrationCreateMissing => 'Create missing locations';
+
+  @override
+  String migrationCreateFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count locations could not be created',
+      one: '1 location could not be created',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrationLocationsSkip =>
+      'Spools without a matching location are imported without one.';
+
+  @override
+  String get migrationImportSpools => 'Import spools';
+
+  @override
+  String migrationSummaryImported(int count) {
+    return '$count imported';
+  }
+
+  @override
+  String migrationSummarySkipped(int count) {
+    return '$count skipped (already in Hoomi)';
+  }
+
+  @override
+  String get migrationSummaryErrors => 'Problems';
+
+  @override
+  String get migrationViewSpools => 'View spools';
 }

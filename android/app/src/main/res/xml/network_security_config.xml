@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Block cleartext traffic to all domains (enforces HTTPS everywhere) -->
-    <base-config cleartextTrafficPermitted="false">
+    <!-- Cleartext is allowed only so "Import data" can read a Homebox or
+         Spoolman server on the user's LAN (http://192.168.x.x). The import
+         screens warn before sending credentials over http. Hoomi's own API
+         stays https-only: the app enforces it in code and the default host
+         is pinned below. -->
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">hoomi-backend.kinan.me</domain>
+    </domain-config>
     <!-- Allow user-installed certificates in debug builds only (for Charles/mitmproxy) -->
     <debug-overrides>
         <trust-anchors>

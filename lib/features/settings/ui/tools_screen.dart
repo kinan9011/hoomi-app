@@ -88,6 +88,12 @@ class ToolsScreen extends ConsumerWidget {
                 l10n.toolsCsvExportDescription,
                 () => context.push(Routes.settingsImports_),
               ),
+              link(
+                Icons.move_down_rounded,
+                l10n.migrationHubTitle,
+                l10n.migrationSettingsSubtitle,
+                () => context.push(Routes.importHub_),
+              ),
               if (canBackup)
                 link(
                   Icons.backup_outlined,

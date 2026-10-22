@@ -75,6 +75,11 @@ class ShellLayout with _$ShellLayout {
     /// [sidebarPins] and [sidebarHidden].
     @Default(<String>[]) List<String> sidebarPromoted,
 
+    /// The "Coming from another app?" import prompt was answered (either
+    /// way) or the import hub opened. Per user and synced with the layout, so
+    /// it shows once across devices.
+    @Default(false) bool importPromptSeen,
+
     /// Last edit, ms since epoch. 0 = never edited (defaults); the newer of
     /// the local and server copies wins.
     @Default(0) int updatedAt,

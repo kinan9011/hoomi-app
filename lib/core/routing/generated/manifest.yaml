@@ -1513,6 +1513,31 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: false
+  # Import from other apps (lib/features/migration). The screens draw their
+  # own glass top bar; the hub opens expenses import for Money Lover / banks.
+  - id: importHub
+    path: /import
+    module: standalone
+    screen: ImportHubScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: importHomebox
+    path: /import/homebox
+    module: standalone
+    parent: importHub
+    screen: HomeboxImportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: importSpoolman
+    path: /import/spoolman
+    module: standalone
+    parent: importHub
+    screen: SpoolmanImportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
   # Wardrobe (Phase 2 routing/shell foundation; Phase 3 core item journey;
   # Phase 4 lifecycle/planning — looks, calendar, lending, reports). No
   # Sets route exists anywhere in this tree — the backend Sets capability

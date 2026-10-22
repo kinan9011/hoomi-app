@@ -154,7 +154,10 @@ class _WizardState extends ConsumerState<_Wizard> {
     // A cold-start deep link may get here before the layout has loaded.
     await ref.read(shellLayoutControllerProvider.notifier).load();
     final current = ref.read(shellLayoutControllerProvider);
-    if (current.copyWith(updatedAt: 0) == defaultShellLayout()) return true;
+    if (current.copyWith(updatedAt: 0, importPromptSeen: false) ==
+        defaultShellLayout()) {
+      return true;
+    }
     if (!mounted) return false;
     final l = AppLocalizations.of(context)!;
     return ConfirmDeleteSheet.show(

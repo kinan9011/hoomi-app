@@ -91,6 +91,16 @@
 		<string>hoomi.background.notify</string>
 		<string>hoomi.background.sync_pull</string>
 	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<!-- "Import data" reads Homebox / Spoolman servers on the LAN over
+		     http (IP addresses and .local names only; everything else
+		     stays https). -->
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Hoomi connects to a Homebox or Spoolman server on your network when you import your data.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

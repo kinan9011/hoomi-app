@@ -27911,4 +27911,306 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictUnnamedEntity => 'عنصر بلا اسم';
+
+  @override
+  String get migrationPromptTitle => 'هل تنتقل من تطبيق آخر؟';
+
+  @override
+  String get migrationPromptBody =>
+      'انقل بياناتك من Homebox أو Spoolman أو Money Lover أو من بنكك إلى Hoomi بدلاً من إدخالها من جديد.';
+
+  @override
+  String get migrationPromptImport => 'استيراد بياناتي';
+
+  @override
+  String get migrationPromptLater => 'ليس الآن';
+
+  @override
+  String get migrationHubTitle => 'استيراد البيانات';
+
+  @override
+  String get migrationHubSubtitle => 'انقل بياناتك من تطبيق آخر إلى Hoomi.';
+
+  @override
+  String get migrationHubEmpty =>
+      'فعّل المخزون أو الطباعة ثلاثية الأبعاد أو المصروفات في تطبيقاتك لرؤية مصادر الاستيراد.';
+
+  @override
+  String get migrationSettingsSubtitle =>
+      'انقل بياناتك من Homebox أو Spoolman أو Money Lover أو بنك';
+
+  @override
+  String get migrationHomeboxSubtitle => 'العناصر والمواقع والوسوم والصور';
+
+  @override
+  String get migrationSpoolmanSubtitle => 'البكرات والخيوط والمصنّعون';
+
+  @override
+  String get migrationMoneyLoverSubtitle =>
+      'المعاملات من ملف CSV مُصدَّر من Money Lover';
+
+  @override
+  String get migrationBankTitle => 'كشف حساب بنكي';
+
+  @override
+  String get migrationBankSubtitle =>
+      'المدعوم: ملفات CSV وOFX وQIF وCAMT وMT940';
+
+  @override
+  String get migrationFromFile => 'من ملف';
+
+  @override
+  String get migrationFromServer => 'من خادم يعمل';
+
+  @override
+  String get migrationHomeboxFileHint =>
+      'في Homebox افتح الأدوات وصدّر المخزون بصيغة CSV ثم اختر الملف.';
+
+  @override
+  String get migrationHomeboxFilePick => 'اختيار ملف CSV';
+
+  @override
+  String get migrationHomeboxLiveHint =>
+      'يقرأ هاتفك خادم Homebox مباشرة وينسخ الصور والملفات أيضاً. لا تُرسل بيانات الدخول إلى Hoomi أبداً.';
+
+  @override
+  String get migrationLiveWebUnavailable =>
+      'الاستيراد المباشر غير متاح في المتصفح. استخدم ملفاً بدلاً من ذلك.';
+
+  @override
+  String get migrationServerUrl => 'عنوان الخادم';
+
+  @override
+  String get migrationServerUrlHint => 'http://192.168.1.20:7745';
+
+  @override
+  String get migrationInvalidUrl =>
+      'أدخل عنواناً صالحاً، مثل http://192.168.1.20:7745';
+
+  @override
+  String get migrationAuthApiKey => 'مفتاح API';
+
+  @override
+  String get migrationAuthPassword => 'تسجيل الدخول';
+
+  @override
+  String get migrationApiKey => 'مفتاح API أو الرمز';
+
+  @override
+  String get migrationUsername => 'البريد الإلكتروني أو اسم المستخدم';
+
+  @override
+  String get migrationPassword => 'كلمة المرور';
+
+  @override
+  String get migrationConnectImport => 'اتصال واستيراد';
+
+  @override
+  String get migrationFieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get migrationInsecureTitle => 'هذا الخادم يستخدم HTTP غير مشفّر';
+
+  @override
+  String migrationInsecureBody(String url) {
+    return 'تُرسل بيانات الدخول بدون تشفير إلى $url. يمكن لأي شخص على الشبكة قراءتها. تابع فقط على شبكة تثق بها، مثل شبكة Wi-Fi المنزلية.';
+  }
+
+  @override
+  String get migrationInsecureConfirm => 'أرسل على أي حال';
+
+  @override
+  String get migrationInsecureReadOnly =>
+      'يستخدم هذا الخادم HTTP غير مشفّر، لذا تُقرأ البيانات بدون تشفير.';
+
+  @override
+  String get migrationPhaseConnecting => 'جارٍ الاتصال...';
+
+  @override
+  String migrationPhaseFetching(int done, int total) {
+    return 'قراءة العناصر من Homebox: $done من $total';
+  }
+
+  @override
+  String get migrationPhaseImporting => 'جارٍ الاستيراد إلى Hoomi...';
+
+  @override
+  String migrationPhaseFiles(int done, int total) {
+    return 'نسخ الصور والملفات: $done من $total';
+  }
+
+  @override
+  String get migrationCancel => 'إيقاف';
+
+  @override
+  String get migrationDoneTitle => 'اكتمل الاستيراد';
+
+  @override
+  String migrationDoneItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم استيراد $count عنصر',
+      one: 'تم استيراد عنصر واحد',
+      zero: 'لم يُستورد أي عنصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationDoneSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم تخطي $count سجل',
+      one: 'تم تخطي سجل واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationDoneFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم نسخ $count صورة وملف',
+      one: 'تم نسخ صورة أو ملف واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationFilesFailedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّر نسخ $count ملف',
+      one: 'تعذّر نسخ ملف واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String migrationFileFailedRow(String file, String item, String reason) {
+    return '$file في $item: $reason';
+  }
+
+  @override
+  String get migrationFilesUnavailable =>
+      'تم استيراد العناصر، لكن خادم Hoomi يحتاج إلى تحديث قبل أن يمكن نسخ الصور والملفات.';
+
+  @override
+  String get migrationViewItems => 'عرض العناصر';
+
+  @override
+  String get migrationDone => 'تم';
+
+  @override
+  String get migrationImportMore => 'استيراد المزيد';
+
+  @override
+  String get migrationRetry => 'حاول مرة أخرى';
+
+  @override
+  String get migrationErrorUnreachable =>
+      'تعذّر الوصول إلى الخادم. تحقق من العنوان ومن أن هاتفك على الشبكة نفسها ومن أن الخادم يعمل.';
+
+  @override
+  String get migrationErrorUnauthorized =>
+      'رفض الخادم تسجيل الدخول. تحقق من المفتاح أو كلمة المرور.';
+
+  @override
+  String get migrationErrorNotRecognised =>
+      'هذا ليس ملف تصدير أو خادماً صالحاً لهذا الاستيراد.';
+
+  @override
+  String get migrationErrorFileRead => 'تعذّرت قراءة هذا الملف.';
+
+  @override
+  String get migrationErrorNothing => 'لا يوجد شيء لاستيراده.';
+
+  @override
+  String get migrationErrorServer => 'تعذّر على Hoomi استيراد هذه البيانات.';
+
+  @override
+  String get migrationSpoolmanHint =>
+      'اقرأ بكراتك من خادم Spoolman، أو اختر ملف JSON محفوظاً من Spoolman.';
+
+  @override
+  String get migrationSpoolmanLoad => 'قراءة البكرات';
+
+  @override
+  String get migrationSpoolmanPickFile => 'اختيار ملف JSON';
+
+  @override
+  String migrationSpoolmanFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم العثور على $count بكرة',
+      one: 'تم العثور على بكرة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrationLocationsTitle => 'المواقع';
+
+  @override
+  String get migrationLocationsHint =>
+      'تُوضع البكرات في موقع Hoomi الذي يحمل الاسم نفسه.';
+
+  @override
+  String get migrationLocationMatched => 'يطابق موقعاً في Hoomi';
+
+  @override
+  String get migrationLocationMissing => 'لا يوجد موقع في Hoomi بهذا الاسم';
+
+  @override
+  String migrationLocationSpools(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بكرة',
+      one: 'بكرة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrationCreateMissing => 'إنشاء المواقع الناقصة';
+
+  @override
+  String migrationCreateFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّر إنشاء $count موقع',
+      one: 'تعذّر إنشاء موقع واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrationLocationsSkip =>
+      'تُستورد البكرات التي لا موقع مطابقاً لها بدون موقع.';
+
+  @override
+  String get migrationImportSpools => 'استيراد البكرات';
+
+  @override
+  String migrationSummaryImported(int count) {
+    return 'تم استيراد $count';
+  }
+
+  @override
+  String migrationSummarySkipped(int count) {
+    return 'تم تخطي $count (موجود في Hoomi)';
+  }
+
+  @override
+  String get migrationSummaryErrors => 'مشاكل';
+
+  @override
+  String get migrationViewSpools => 'عرض البكرات';
 }

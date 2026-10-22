@@ -46659,6 +46659,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unnamed entry'**
   String get conflictUnnamedEntity;
+
+  /// Title of the one-time import prompt sheet on Home
+  ///
+  /// In en, this message translates to:
+  /// **'Coming from another app?'**
+  String get migrationPromptTitle;
+
+  /// Body of the one-time import prompt sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your data from Homebox, Spoolman, Money Lover or your bank into Hoomi instead of typing it again.'**
+  String get migrationPromptBody;
+
+  /// Primary button of the import prompt sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Import my data'**
+  String get migrationPromptImport;
+
+  /// Dismiss button of the import prompt sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get migrationPromptLater;
+
+  /// Title of the import hub screen and the settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Import data'**
+  String get migrationHubTitle;
+
+  /// Subtitle of the import hub screen
+  ///
+  /// In en, this message translates to:
+  /// **'Move your data from another app into Hoomi.'**
+  String get migrationHubSubtitle;
+
+  /// Empty state of the import hub when no module with an import source is on
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Inventory, 3D Printing or Expenses in your apps to see import sources.'**
+  String get migrationHubEmpty;
+
+  /// Subtitle of the Import data row in Settings > Tools
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your data from Homebox, Spoolman, Money Lover or a bank'**
+  String get migrationSettingsSubtitle;
+
+  /// Subtitle of the Homebox tile in the import hub
+  ///
+  /// In en, this message translates to:
+  /// **'Items, locations, tags and photos'**
+  String get migrationHomeboxSubtitle;
+
+  /// Subtitle of the Spoolman tile in the import hub
+  ///
+  /// In en, this message translates to:
+  /// **'Spools, filaments and manufacturers'**
+  String get migrationSpoolmanSubtitle;
+
+  /// Subtitle of the Money Lover tile in the import hub
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions from a Money Lover CSV export'**
+  String get migrationMoneyLoverSubtitle;
+
+  /// Title of the bank tile in the import hub
+  ///
+  /// In en, this message translates to:
+  /// **'Bank statement'**
+  String get migrationBankTitle;
+
+  /// Subtitle of the bank tile in the import hub, lists the supported file formats
+  ///
+  /// In en, this message translates to:
+  /// **'Supported: CSV, OFX, QIF, CAMT and MT940 files'**
+  String get migrationBankSubtitle;
+
+  /// Section title: import from a file
+  ///
+  /// In en, this message translates to:
+  /// **'From a file'**
+  String get migrationFromFile;
+
+  /// Section title: import from a live server
+  ///
+  /// In en, this message translates to:
+  /// **'From a live server'**
+  String get migrationFromServer;
+
+  /// Hint for the Homebox CSV file import
+  ///
+  /// In en, this message translates to:
+  /// **'In Homebox open Tools and export the inventory as CSV, then choose that file.'**
+  String get migrationHomeboxFileHint;
+
+  /// Button that picks the Homebox CSV file
+  ///
+  /// In en, this message translates to:
+  /// **'Choose CSV file'**
+  String get migrationHomeboxFilePick;
+
+  /// Explains the live Homebox import
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone reads the Homebox server directly and copies photos and files too. Your login never goes to Hoomi.'**
+  String get migrationHomeboxLiveHint;
+
+  /// Shown on web where live import is blocked by CORS
+  ///
+  /// In en, this message translates to:
+  /// **'Live import is not available in the browser. Use a file instead.'**
+  String get migrationLiveWebUnavailable;
+
+  /// Label of the source server URL field
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get migrationServerUrl;
+
+  /// Placeholder example of a source server URL
+  ///
+  /// In en, this message translates to:
+  /// **'http://192.168.1.20:7745'**
+  String get migrationServerUrlHint;
+
+  /// Validation error of the source server URL field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid address, for example http://192.168.1.20:7745'**
+  String get migrationInvalidUrl;
+
+  /// Segment: sign in to Homebox with an API key
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get migrationAuthApiKey;
+
+  /// Segment: sign in to Homebox with username and password
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get migrationAuthPassword;
+
+  /// Label of the Homebox API key field
+  ///
+  /// In en, this message translates to:
+  /// **'API key or token'**
+  String get migrationApiKey;
+
+  /// Label of the Homebox username field
+  ///
+  /// In en, this message translates to:
+  /// **'Email or username'**
+  String get migrationUsername;
+
+  /// Label of the Homebox password field
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get migrationPassword;
+
+  /// Button that starts the live Homebox import
+  ///
+  /// In en, this message translates to:
+  /// **'Connect and import'**
+  String get migrationConnectImport;
+
+  /// Validation error of an empty import field
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get migrationFieldRequired;
+
+  /// Title of the warning shown before sending credentials over http
+  ///
+  /// In en, this message translates to:
+  /// **'This server uses plain HTTP'**
+  String get migrationInsecureTitle;
+
+  /// Warning body before sending credentials over http
+  ///
+  /// In en, this message translates to:
+  /// **'Your login details are sent without encryption to {url}. Anyone on the network could read them. Continue only on a network you trust, such as your home Wi-Fi.'**
+  String migrationInsecureBody(String url);
+
+  /// Confirm button of the plain-HTTP warning
+  ///
+  /// In en, this message translates to:
+  /// **'Send anyway'**
+  String get migrationInsecureConfirm;
+
+  /// Note shown under a plain-HTTP URL that needs no credentials
+  ///
+  /// In en, this message translates to:
+  /// **'This server uses plain HTTP, so data is read without encryption.'**
+  String get migrationInsecureReadOnly;
+
+  /// Import progress: connecting to the source
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting...'**
+  String get migrationPhaseConnecting;
+
+  /// Import progress while reading Homebox items
+  ///
+  /// In en, this message translates to:
+  /// **'Reading items from Homebox: {done} of {total}'**
+  String migrationPhaseFetching(int done, int total);
+
+  /// Import progress: sending data to Hoomi
+  ///
+  /// In en, this message translates to:
+  /// **'Importing into Hoomi...'**
+  String get migrationPhaseImporting;
+
+  /// Import progress while copying attachments
+  ///
+  /// In en, this message translates to:
+  /// **'Copying photos and files: {done} of {total}'**
+  String migrationPhaseFiles(int done, int total);
+
+  /// Button that stops a running import
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get migrationCancel;
+
+  /// Title of the import result card
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished'**
+  String get migrationDoneTitle;
+
+  /// Result: how many items were imported
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items imported} =1{1 item imported} other{{count} items imported}}'**
+  String migrationDoneItems(int count);
+
+  /// Result: how many records were skipped
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record skipped} other{{count} records skipped}}'**
+  String migrationDoneSkipped(int count);
+
+  /// Result: how many attachments were copied
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo or file copied} other{{count} photos and files copied}}'**
+  String migrationDoneFiles(int count);
+
+  /// Result: header of the list of attachments that failed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file could not be copied} other{{count} files could not be copied}}'**
+  String migrationFilesFailedTitle(int count);
+
+  /// One failed attachment row
+  ///
+  /// In en, this message translates to:
+  /// **'{file} on {item}: {reason}'**
+  String migrationFileFailedRow(String file, String item, String reason);
+
+  /// Note when the server returned no import refs
+  ///
+  /// In en, this message translates to:
+  /// **'Items were imported, but your Hoomi server needs an update before photos and files can be copied.'**
+  String get migrationFilesUnavailable;
+
+  /// Button to open the items list after an import
+  ///
+  /// In en, this message translates to:
+  /// **'View items'**
+  String get migrationViewItems;
+
+  /// Button that closes the import result
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get migrationDone;
+
+  /// Button that resets the import screen
+  ///
+  /// In en, this message translates to:
+  /// **'Import more'**
+  String get migrationImportMore;
+
+  /// Button after a failed import
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get migrationRetry;
+
+  /// Import error: source server unreachable
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the server. Check the address, that your phone is on the same network and that the server is running.'**
+  String get migrationErrorUnreachable;
+
+  /// Import error: source server rejected credentials
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused the login. Check the key or password.'**
+  String get migrationErrorUnauthorized;
+
+  /// Import error: the file or server is not what the import expects
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a valid export or server for this import.'**
+  String get migrationErrorNotRecognised;
+
+  /// Import error: file unreadable or empty
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read that file.'**
+  String get migrationErrorFileRead;
+
+  /// Import error: source had no data
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to import.'**
+  String get migrationErrorNothing;
+
+  /// Import error: Hoomi rejected or failed the import
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not import this data.'**
+  String get migrationErrorServer;
+
+  /// Explains the Spoolman import sources
+  ///
+  /// In en, this message translates to:
+  /// **'Read your spools from your Spoolman server, or choose a JSON file saved from Spoolman.'**
+  String get migrationSpoolmanHint;
+
+  /// Button that reads spools from the Spoolman server
+  ///
+  /// In en, this message translates to:
+  /// **'Read spools'**
+  String get migrationSpoolmanLoad;
+
+  /// Button that picks a Spoolman JSON export
+  ///
+  /// In en, this message translates to:
+  /// **'Choose JSON file'**
+  String get migrationSpoolmanPickFile;
+
+  /// Spoolman: how many spools were read
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spool found} other{{count} spools found}}'**
+  String migrationSpoolmanFound(int count);
+
+  /// Spoolman: section title of the location mapping
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get migrationLocationsTitle;
+
+  /// Spoolman: explains location matching
+  ///
+  /// In en, this message translates to:
+  /// **'Spools go to the Hoomi location with the same name.'**
+  String get migrationLocationsHint;
+
+  /// Spoolman: a location with a match
+  ///
+  /// In en, this message translates to:
+  /// **'Matches a Hoomi location'**
+  String get migrationLocationMatched;
+
+  /// Spoolman: a location with no match
+  ///
+  /// In en, this message translates to:
+  /// **'No Hoomi location with this name'**
+  String get migrationLocationMissing;
+
+  /// Spoolman: spools in one location
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spool} other{{count} spools}}'**
+  String migrationLocationSpools(int count);
+
+  /// Spoolman: creates Hoomi locations for unmatched names
+  ///
+  /// In en, this message translates to:
+  /// **'Create missing locations'**
+  String get migrationCreateMissing;
+
+  /// Spoolman: some locations failed to create
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 location could not be created} other{{count} locations could not be created}}'**
+  String migrationCreateFailed(int count);
+
+  /// Spoolman: what happens to unmatched locations
+  ///
+  /// In en, this message translates to:
+  /// **'Spools without a matching location are imported without one.'**
+  String get migrationLocationsSkip;
+
+  /// Spoolman: starts the import
+  ///
+  /// In en, this message translates to:
+  /// **'Import spools'**
+  String get migrationImportSpools;
+
+  /// Spoolman result: imported count
+  ///
+  /// In en, this message translates to:
+  /// **'{count} imported'**
+  String migrationSummaryImported(int count);
+
+  /// Spoolman result: skipped count
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped (already in Hoomi)'**
+  String migrationSummarySkipped(int count);
+
+  /// Spoolman result: header of the error list
+  ///
+  /// In en, this message translates to:
+  /// **'Problems'**
+  String get migrationSummaryErrors;
+
+  /// Button to open the spool list after an import
+  ///
+  /// In en, this message translates to:
+  /// **'View spools'**
+  String get migrationViewSpools;
 }
 
 class _AppLocalizationsDelegate

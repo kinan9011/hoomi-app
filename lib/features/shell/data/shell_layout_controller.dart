@@ -325,8 +325,16 @@ class ShellLayoutController extends StateNotifier<ShellLayout> {
     ),
   );
 
-  /// Onboarding finish / reset.
-  void replaceAll(ShellLayout l) => _edit((_) => l);
+  /// The import prompt was answered or the import hub opened.
+  void markImportPromptSeen() =>
+      _edit((s) => s.importPromptSeen ? s : s.copyWith(importPromptSeen: true));
+
+  /// Onboarding finish / reset. The import-prompt answer is not part of the
+  /// look, so a reset or replay keeps it.
+  void replaceAll(ShellLayout l) => _edit(
+    (s) =>
+        l.copyWith(importPromptSeen: s.importPromptSeen || l.importPromptSeen),
+  );
 }
 
 /// Old dashboard section → Home blocks (Task 3.4). The old sections were

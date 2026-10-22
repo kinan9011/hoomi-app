@@ -20,6 +20,7 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart' show kTodayBlockId;
 import '../../auth/auth_controller.dart';
+import '../../migration/ui/import_prompt_gate.dart';
 import '../../settings/controllers/collection_controller.dart';
 import '../../shell/data/module_nav_tree.dart';
 import '../../shell/data/shell_layout_controller.dart';
@@ -138,66 +139,68 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       child: child,
     );
 
-    return Scaffold(
-      // The list pads the bottom itself so it scrolls under the glass bar.
-      body: SafeArea(
-        bottom: false,
-        child: BackdropGroup(
-          child: RefreshIndicator(
-            semanticsLabel: l10n.dashboardRefreshing,
-            onRefresh: () => _refreshAll(ref),
-            child: LayoutBuilder(
-              builder: (context, c) {
-                // Screen padding (`hoomi-core.jsx:342`): 16 on phones, 32+
-                // with content centred at 1120 on desktop.
-                final side = desk
-                    ? math.max(32.0, (c.maxWidth - 1120) / 2)
-                    : 16.0;
-                return ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: EdgeInsetsDirectional.fromSTEB(
-                    side - kHomeBadgeOutset,
-                    0,
-                    side,
-                    (desk ? 56 : 40) + MediaQuery.paddingOf(context).bottom,
-                  ),
-                  children: [
-                    // Offline: discloses how old the cached numbers are.
-                    inset(
-                      CachedStalenessPill(
-                        lastFetchedAtProvider: dashboardLastFetchedAtProvider,
-                      ),
+    return ImportPromptGate(
+      child: Scaffold(
+        // The list pads the bottom itself so it scrolls under the glass bar.
+        body: SafeArea(
+          bottom: false,
+          child: BackdropGroup(
+            child: RefreshIndicator(
+              semanticsLabel: l10n.dashboardRefreshing,
+              onRefresh: () => _refreshAll(ref),
+              child: LayoutBuilder(
+                builder: (context, c) {
+                  // Screen padding (`hoomi-core.jsx:342`): 16 on phones, 32+
+                  // with content centred at 1120 on desktop.
+                  final side = desk
+                      ? math.max(32.0, (c.maxWidth - 1120) / 2)
+                      : 16.0;
+                  return ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      side - kHomeBadgeOutset,
+                      0,
+                      side,
+                      (desk ? 56 : 40) + MediaQuery.paddingOf(context).bottom,
                     ),
-                    inset(
-                      _GreetingHeader(
-                        desk: desk,
+                    children: [
+                      // Offline: discloses how old the cached numbers are.
+                      inset(
+                        CachedStalenessPill(
+                          lastFetchedAtProvider: dashboardLastFetchedAtProvider,
+                        ),
+                      ),
+                      inset(
+                        _GreetingHeader(
+                          desk: desk,
+                          editing: _edit,
+                          onEdit: () => _setEdit(true),
+                        ),
+                      ),
+                      // Fixed slots: the grid must keep its element when
+                      // these come and go (a drag in progress lives in it).
+                      inset(
+                        isRefreshing
+                            ? const Padding(
+                                padding: EdgeInsetsDirectional.only(bottom: 12),
+                                child: LinearProgressIndicator(),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                      inset(
+                        _edit
+                            ? _EditBar(onDone: () => _setEdit(false))
+                            : const SizedBox.shrink(),
+                      ),
+                      _HomeGrid(
+                        key: const ValueKey('home-grid'),
                         editing: _edit,
                         onEdit: () => _setEdit(true),
                       ),
-                    ),
-                    // Fixed slots: the grid must keep its element when
-                    // these come and go (a drag in progress lives in it).
-                    inset(
-                      isRefreshing
-                          ? const Padding(
-                              padding: EdgeInsetsDirectional.only(bottom: 12),
-                              child: LinearProgressIndicator(),
-                            )
-                          : const SizedBox.shrink(),
-                    ),
-                    inset(
-                      _edit
-                          ? _EditBar(onDone: () => _setEdit(false))
-                          : const SizedBox.shrink(),
-                    ),
-                    _HomeGrid(
-                      key: const ValueKey('home-grid'),
-                      editing: _edit,
-                      onEdit: () => _setEdit(true),
-                    ),
-                  ],
-                );
-              },
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),

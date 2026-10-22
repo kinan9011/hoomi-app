@@ -8,6 +8,9 @@ import 'package:go_router/go_router.dart';
 import '../../features/calendar/ui/calendar_screen.dart';
 import '../offline/requires_connection_screen.dart';
 import '../../features/dashboard/ui/dashboard_screen.dart';
+import '../../features/migration/ui/homebox_import_screen.dart';
+import '../../features/migration/ui/import_hub_screen.dart';
+import '../../features/migration/ui/spoolman_import_screen.dart';
 import '../../features/expenses/ui/expenses_account_detail_screen.dart';
 import '../../features/expenses/ui/expenses_account_form_screen.dart';
 import '../../features/expenses/ui/expenses_account_list_screen.dart';
@@ -413,7 +416,10 @@ final Map<String, ScreenFactory> screenFactories = {
       ExpensesTemplateFormScreen(templateId: s.pathParameters['templateId']!),
 
   'expensesExchangeRates': (c, s) => const ExpensesExchangeRatesScreen(),
-  'expensesImport': (c, s) => const ExpensesImportScreen(),
+  'expensesImport': (c, s) => ExpensesImportScreen(
+    key: ValueKey('expensesImport-${s.uri.queryParameters['format']}'),
+    initialFormat: s.uri.queryParameters['format'],
+  ),
   'expensesStatistics': (c, s) => const ExpensesStatisticsScreen(),
   'expensesClusters': (c, s) => const ExpensesClustersScreen(showAppBar: true),
   'expensesNormalizationRules': (c, s) =>
@@ -465,6 +471,9 @@ final Map<String, ScreenFactory> screenFactories = {
   'profileSecurity': (c, s) => const SecurityScreen(),
   'appearance': (c, s) => const AppearanceScreen(),
   'syncDiagnostics': (c, s) => const SyncDiagnosticsScreen(),
+  'importHub': (c, s) => const ImportHubScreen(),
+  'importHomebox': (c, s) => const HomeboxImportScreen(),
+  'importSpoolman': (c, s) => const SpoolmanImportScreen(),
   'billingRoot': (c, s) =>
       const OfflineGuard(icon: Icons.payments_outlined, child: PaywallScreen()),
   'billingSelfHostPurchase': (c, s) => const OfflineGuard(

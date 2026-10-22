@@ -45,6 +45,7 @@ const int kExpensesImportMaxBytes = 35 * 1024 * 1024;
 /// screen has no mapping step.
 const List<String> kExpensesImportFormats = <String>[
   'csv-default',
+  'moneylover',
   'ofx',
   'qfx',
   'qif',
@@ -88,8 +89,16 @@ const Map<String, String?> _extensionFormats = <String, String?>{
 String? expensesImportFormatForFilename(String name) {
   final dot = name.lastIndexOf('.');
   if (dot < 0 || dot == name.length - 1) return null;
-  return _extensionFormats[name.substring(dot + 1).toLowerCase()];
+  final ext = name.substring(dot + 1).toLowerCase();
+  // Money Lover exports are plain CSV, told apart only by their file name.
+  if (ext == 'csv' && _moneyLoverName.hasMatch(name)) return 'moneylover';
+  return _extensionFormats[ext];
 }
+
+final RegExp _moneyLoverName = RegExp(
+  r'money[\s_-]*lover',
+  caseSensitive: false,
+);
 
 /// Whether [name] has an extension the backend importers can read.
 bool expensesImportSupportsFilename(String name) {
@@ -100,6 +109,7 @@ bool expensesImportSupportsFilename(String name) {
 
 String _formatLabel(String fmt, AppLocalizations l10n) => switch (fmt) {
   'csv-default' => l10n.expensesImportFormatCsvDefault,
+  'moneylover' => 'Money Lover',
   'ofx' => 'OFX',
   'qfx' => 'QFX',
   'qif' => 'QIF',
@@ -138,7 +148,15 @@ class ExpensesImportScreen extends ConsumerStatefulWidget {
   /// Whether to show the top [AppBar]. Defaults to `false` when embedded.
   final bool showAppBar;
 
-  const ExpensesImportScreen({super.key, this.showAppBar = false});
+  /// Importer key preselected in the format dropdown (e.g. `moneylover` from
+  /// the import hub). A picked file's extension may still refine it.
+  final String? initialFormat;
+
+  const ExpensesImportScreen({
+    super.key,
+    this.showAppBar = false,
+    this.initialFormat,
+  });
 
   @override
   ConsumerState<ExpensesImportScreen> createState() =>
@@ -146,7 +164,9 @@ class ExpensesImportScreen extends ConsumerStatefulWidget {
 }
 
 class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
-  String? _format;
+  late String? _format = kExpensesImportFormats.contains(widget.initialFormat)
+      ? widget.initialFormat
+      : null;
   String? _accountId;
   String? _pickedFilename;
   String? _pickedPath;
@@ -190,7 +210,11 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
       _pickedFilename = f.name;
       _pickedPath = f.path;
       _pickedSize = f.size;
-      _format = expensesImportFormatForFilename(f.name) ?? _format;
+      final detected = expensesImportFormatForFilename(f.name);
+      // A plain .csv keeps the preset Money Lover format.
+      _format = _format == 'moneylover' && detected == 'csv-default'
+          ? _format
+          : detected ?? _format;
     });
   }
 

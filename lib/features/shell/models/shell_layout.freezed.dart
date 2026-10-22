@@ -329,6 +329,11 @@ mixin _$ShellLayout {
   /// [sidebarPins] and [sidebarHidden].
   List<String> get sidebarPromoted => throw _privateConstructorUsedError;
 
+  /// The "Coming from another app?" import prompt was answered (either
+  /// way) or the import hub opened. Per user and synced with the layout, so
+  /// it shows once across devices.
+  bool get importPromptSeen => throw _privateConstructorUsedError;
+
   /// Last edit, ms since epoch. 0 = never edited (defaults); the newer of
   /// the local and server copies wins.
   int get updatedAt => throw _privateConstructorUsedError;
@@ -358,6 +363,7 @@ abstract class $ShellLayoutCopyWith<$Res> {
     List<String> sidebarHidden,
     List<String> sidebarChildHidden,
     List<String> sidebarPromoted,
+    bool importPromptSeen,
     int updatedAt,
   });
 }
@@ -384,6 +390,7 @@ class _$ShellLayoutCopyWithImpl<$Res, $Val extends ShellLayout>
     Object? sidebarHidden = null,
     Object? sidebarChildHidden = null,
     Object? sidebarPromoted = null,
+    Object? importPromptSeen = null,
     Object? updatedAt = null,
   }) {
     return _then(
@@ -416,6 +423,10 @@ class _$ShellLayoutCopyWithImpl<$Res, $Val extends ShellLayout>
                 ? _value.sidebarPromoted
                 : sidebarPromoted // ignore: cast_nullable_to_non_nullable
                       as List<String>,
+            importPromptSeen: null == importPromptSeen
+                ? _value.importPromptSeen
+                : importPromptSeen // ignore: cast_nullable_to_non_nullable
+                      as bool,
             updatedAt: null == updatedAt
                 ? _value.updatedAt
                 : updatedAt // ignore: cast_nullable_to_non_nullable
@@ -443,6 +454,7 @@ abstract class _$$ShellLayoutImplCopyWith<$Res>
     List<String> sidebarHidden,
     List<String> sidebarChildHidden,
     List<String> sidebarPromoted,
+    bool importPromptSeen,
     int updatedAt,
   });
 }
@@ -468,6 +480,7 @@ class __$$ShellLayoutImplCopyWithImpl<$Res>
     Object? sidebarHidden = null,
     Object? sidebarChildHidden = null,
     Object? sidebarPromoted = null,
+    Object? importPromptSeen = null,
     Object? updatedAt = null,
   }) {
     return _then(
@@ -500,6 +513,10 @@ class __$$ShellLayoutImplCopyWithImpl<$Res>
             ? _value._sidebarPromoted
             : sidebarPromoted // ignore: cast_nullable_to_non_nullable
                   as List<String>,
+        importPromptSeen: null == importPromptSeen
+            ? _value.importPromptSeen
+            : importPromptSeen // ignore: cast_nullable_to_non_nullable
+                  as bool,
         updatedAt: null == updatedAt
             ? _value.updatedAt
             : updatedAt // ignore: cast_nullable_to_non_nullable
@@ -522,6 +539,7 @@ class _$ShellLayoutImpl implements _ShellLayout {
     final List<String> sidebarHidden = const <String>[],
     final List<String> sidebarChildHidden = const <String>[],
     final List<String> sidebarPromoted = const <String>[],
+    this.importPromptSeen = false,
     this.updatedAt = 0,
   }) : _barSlots = barSlots,
        _home = home,
@@ -614,6 +632,13 @@ class _$ShellLayoutImpl implements _ShellLayout {
     return EqualUnmodifiableListView(_sidebarPromoted);
   }
 
+  /// The "Coming from another app?" import prompt was answered (either
+  /// way) or the import hub opened. Per user and synced with the layout, so
+  /// it shows once across devices.
+  @override
+  @JsonKey()
+  final bool importPromptSeen;
+
   /// Last edit, ms since epoch. 0 = never edited (defaults); the newer of
   /// the local and server copies wins.
   @override
@@ -622,7 +647,7 @@ class _$ShellLayoutImpl implements _ShellLayout {
 
   @override
   String toString() {
-    return 'ShellLayout(barSlots: $barSlots, home: $home, sidebarPins: $sidebarPins, sidebarOrder: $sidebarOrder, sidebarHidden: $sidebarHidden, sidebarChildHidden: $sidebarChildHidden, sidebarPromoted: $sidebarPromoted, updatedAt: $updatedAt)';
+    return 'ShellLayout(barSlots: $barSlots, home: $home, sidebarPins: $sidebarPins, sidebarOrder: $sidebarOrder, sidebarHidden: $sidebarHidden, sidebarChildHidden: $sidebarChildHidden, sidebarPromoted: $sidebarPromoted, importPromptSeen: $importPromptSeen, updatedAt: $updatedAt)';
   }
 
   @override
@@ -652,6 +677,8 @@ class _$ShellLayoutImpl implements _ShellLayout {
               other._sidebarPromoted,
               _sidebarPromoted,
             ) &&
+            (identical(other.importPromptSeen, importPromptSeen) ||
+                other.importPromptSeen == importPromptSeen) &&
             (identical(other.updatedAt, updatedAt) ||
                 other.updatedAt == updatedAt));
   }
@@ -667,6 +694,7 @@ class _$ShellLayoutImpl implements _ShellLayout {
     const DeepCollectionEquality().hash(_sidebarHidden),
     const DeepCollectionEquality().hash(_sidebarChildHidden),
     const DeepCollectionEquality().hash(_sidebarPromoted),
+    importPromptSeen,
     updatedAt,
   );
 
@@ -693,6 +721,7 @@ abstract class _ShellLayout implements ShellLayout {
     final List<String> sidebarHidden,
     final List<String> sidebarChildHidden,
     final List<String> sidebarPromoted,
+    final bool importPromptSeen,
     final int updatedAt,
   }) = _$ShellLayoutImpl;
 
@@ -723,6 +752,12 @@ abstract class _ShellLayout implements ShellLayout {
   /// [sidebarPins] and [sidebarHidden].
   @override
   List<String> get sidebarPromoted;
+
+  /// The "Coming from another app?" import prompt was answered (either
+  /// way) or the import hub opened. Per user and synced with the layout, so
+  /// it shows once across devices.
+  @override
+  bool get importPromptSeen;
 
   /// Last edit, ms since epoch. 0 = never edited (defaults); the newer of
   /// the local and server copies wins.
