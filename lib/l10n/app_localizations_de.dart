@@ -22905,6 +22905,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stFormUrlHint => 'z. B. netflix.com';
 
   @override
+  String get stFormIconUrl => 'Symbol-URL';
+
+  @override
+  String get stFormIconUrlHint => 'z. B. https://example.com/logo.png';
+
+  @override
+  String get stFormTags => 'Tags';
+
+  @override
+  String get stFormTagsHint => 'Tag eingeben und Enter drücken';
+
+  @override
+  String stFormRemoveTag(String tag) {
+    return '$tag entfernen';
+  }
+
+  @override
   String get stFormAutoRenewSubtitle =>
       'Verlängert sich am Ende jedes Zeitraums automatisch';
 

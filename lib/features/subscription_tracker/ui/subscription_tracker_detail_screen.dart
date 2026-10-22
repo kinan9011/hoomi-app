@@ -610,11 +610,7 @@ class _Hero extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       child: Column(
         children: [
-          HThumb(
-            icon: subscriptionCategoryIcon(sub.category),
-            hue: HoomiModule.subscriptionTracker.hue,
-            size: 72,
-          ),
+          SubscriptionThumb(icon: sub.icon, category: sub.category, size: 72),
           const SizedBox(height: 14),
           Text(
             sub.name,

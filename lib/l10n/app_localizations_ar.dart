@@ -22743,6 +22743,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stFormUrlHint => 'مثل netflix.com';
 
   @override
+  String get stFormIconUrl => 'رابط الأيقونة';
+
+  @override
+  String get stFormIconUrlHint => 'مثل https://example.com/logo.png';
+
+  @override
+  String get stFormTags => 'الوسوم';
+
+  @override
+  String get stFormTagsHint => 'اكتب وسمًا ثم اضغط إدخال';
+
+  @override
+  String stFormRemoveTag(String tag) {
+    return 'إزالة $tag';
+  }
+
+  @override
   String get stFormAutoRenewSubtitle => 'يتجدد تلقائيًا في نهاية كل دورة';
 
   @override

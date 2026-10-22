@@ -1,3 +1,4 @@
+import '../../../core/api/api_date.dart';
 import '../../../core/api/migration_api_paths.dart';
 import '../models/migration_models.dart';
 import 'live_source.dart';
@@ -151,8 +152,8 @@ WallosData wallosRows(List<Object?> subscriptions, List<Object?> currencies) {
       'currency': code,
       'billingCycle': cycle,
       'customDays': ?days,
-      'nextBilling': isoDate((next ?? start)!),
-      'startedAt': isoDate((start ?? next)!),
+      'nextBilling': apiDateWithMidnightUTC((next ?? start)!),
+      'startedAt': apiDateWithMidnightUTC((start ?? next)!),
       'autoRenew': '${s['auto_renew']}' != '0',
       'paymentMethod': ?(method.isEmpty ? null : method),
       'contractDuration': '',

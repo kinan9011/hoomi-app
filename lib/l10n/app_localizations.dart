@@ -38596,6 +38596,36 @@ abstract class AppLocalizations {
   /// **'e.g. netflix.com'**
   String get stFormUrlHint;
 
+  /// No description provided for @stFormIconUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon URL'**
+  String get stFormIconUrl;
+
+  /// No description provided for @stFormIconUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. https://example.com/logo.png'**
+  String get stFormIconUrlHint;
+
+  /// No description provided for @stFormTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get stFormTags;
+
+  /// No description provided for @stFormTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a tag and press Enter'**
+  String get stFormTagsHint;
+
+  /// No description provided for @stFormRemoveTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {tag}'**
+  String stFormRemoveTag(String tag);
+
   /// No description provided for @stFormAutoRenewSubtitle.
   ///
   /// In en, this message translates to:

@@ -451,16 +451,83 @@ void main() {
       expect(req.currency, 'EUR');
       expect(req.clearUrl, isTrue);
       expect(req.url, isNull);
-      // Fields the form does not show are never sent (PATCH semantics).
-      expect(req.tags, isNull);
-      expect(req.visibility, isNull);
+      // Tags round-trip; the icon was never set so none is sent or cleared.
+      expect(req.tags, ['family', 'tv']);
       expect(req.icon, isNull);
+      expect(req.clearIcon, isNull);
+      // Fields the form does not show are never sent (PATCH semantics).
+      expect(req.visibility, isNull);
       // Unchanged dates are not re-sent.
       expect(req.nextBilling, isNull);
       expect(req.startedAt, isNull);
       expect(tester.takeException(), isNull);
       // Saved: the form closed.
       expect(find.byKey(const ValueKey('stForm.amount')), findsNothing);
+    });
+
+    testWidgets('edits icon and tags, clears the icon', (tester) async {
+      final repo = _FakeRepo(
+        detail: _sub().copyWith(icon: 'https://example.com/logo.png'),
+      );
+      await _pump(
+        tester,
+        initial: '/subscription-tracker/sub-1/edit',
+        repo: repo,
+        size: const Size(800, 1600),
+      );
+      expect(find.text('https://example.com/logo.png'), findsOneWidget);
+      expect(find.widgetWithText(InputChip, 'family'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const ValueKey('stForm.icon')), '');
+      await tester.tap(find.byTooltip(_l10n(tester).stFormRemoveTag('tv')));
+
+      await tester.enterText(
+        find.byKey(const ValueKey('stForm.tags')),
+        'Music, FAMILY,',
+      );
+      await tester.pump();
+      await tester.tap(find.text(_l10n(tester).subTrackerSaveSubscription));
+      await tester.pumpAndSettle();
+
+      final req = repo.updates.single;
+      expect(req.icon, isNull);
+      expect(req.clearIcon, isTrue);
+      // "FAMILY" is a case-insensitive duplicate; "tv" was removed.
+      expect(req.tags, ['family', 'Music']);
+    });
+
+    testWidgets('rejects an invalid icon URL', (tester) async {
+      final repo = _FakeRepo();
+      await _pump(
+        tester,
+        initial: '/subscription-tracker/sub-1/edit',
+        repo: repo,
+        size: const Size(800, 1600),
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('stForm.icon')),
+        'ftp://example.com/x.png',
+      );
+      await tester.tap(find.text(_l10n(tester).subTrackerSaveSubscription));
+      await tester.pumpAndSettle();
+      expect(repo.updates, isEmpty);
+      expect(find.text(_l10n(tester).subTrackerUrlInvalid), findsOneWidget);
+    });
+
+    testWidgets('prefills when opened from the already loaded detail', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        initial: '/subscription-tracker/sub-1',
+        repo: _FakeRepo(),
+        size: const Size(800, 1400),
+      );
+      await tester.tap(find.byTooltip(_l10n(tester).subTrackerEditTooltip));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Streaming Premium Family'), findsOneWidget);
+      expect(find.text('12.5'), findsOneWidget);
     });
 
     testWidgets('rejects a non-positive amount and keeps the form open', (

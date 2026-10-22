@@ -15,7 +15,6 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../_shared/module_definitions.dart';
 import '../../shell/widgets/glass_top_bar.dart';
 import '../data/export_helper.dart';
 import '../data/subscription_tracker_repository.dart';
@@ -566,9 +565,9 @@ class _SubscriptionExpenseCard extends StatelessWidget {
       ],
     );
     final avatar = ExcludeSemantics(
-      child: HThumb(
-        icon: subscriptionCategoryIcon(sub.category),
-        hue: HoomiModule.subscriptionTracker.hue,
+      child: SubscriptionThumb(
+        icon: sub.icon,
+        category: sub.category,
         size: 40,
       ),
     );

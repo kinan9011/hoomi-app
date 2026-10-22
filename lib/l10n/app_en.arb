@@ -15178,6 +15178,18 @@
   },
   "stFormPaymentMethodHint": "e.g. Visa ending 4242, PayPal",
   "stFormUrlHint": "e.g. netflix.com",
+  "stFormIconUrl": "Icon URL",
+  "stFormIconUrlHint": "e.g. https://example.com/logo.png",
+  "stFormTags": "Tags",
+  "stFormTagsHint": "Type a tag and press Enter",
+  "stFormRemoveTag": "Remove {tag}",
+  "@stFormRemoveTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "stFormAutoRenewSubtitle": "Renews automatically at the end of each cycle",
   "stFormContractNone": "No fixed contract",
   "stFormDiscardTitle": "Discard changes?",

@@ -74,8 +74,8 @@ void main() {
       expect(r['currency'], 'USD');
       expect(r['billingCycle'], 'monthly');
       expect(r.containsKey('customDays'), isFalse);
-      expect(r['nextBilling'], '2026-11-15');
-      expect(r['startedAt'], '2024-01-15');
+      expect(r['nextBilling'], '2026-11-15T00:00:00Z');
+      expect(r['startedAt'], '2024-01-15T00:00:00Z');
       expect(r['category'], 'entertainment');
       expect(r['paymentMethod'], 'Visa');
       expect(r['autoRenew'], isTrue);
@@ -98,7 +98,7 @@ void main() {
       final d = wallosRows([
         _sub({'next_payment': '0000-00-00', 'price': '4,50'}),
       ], _currencies);
-      expect(d.rows.single['nextBilling'], '2024-01-15');
+      expect(d.rows.single['nextBilling'], '2024-01-15T00:00:00Z');
       expect(d.rows.single['amount'], 4.5);
     });
   });

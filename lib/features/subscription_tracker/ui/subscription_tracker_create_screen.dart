@@ -23,6 +23,7 @@ import 'widgets/billing_cycle_badge.dart';
 import 'widgets/category_badge.dart';
 import 'widgets/subscription_form_utils.dart';
 import 'widgets/subscription_list_enums.dart';
+import 'widgets/subscription_row.dart';
 
 const _contractDurations = <String?>[
   null,
@@ -37,8 +38,8 @@ const _contractDurations = <String?>[
 /// `/subscription-tracker/:id/edit`).
 ///
 /// The backend applies PATCH semantics to `PUT /subscriptions/{id}`, so edit
-/// only sends the fields this form shows (tags, icon and visibility are left
-/// untouched) and uses the `clear*` flags to empty optional fields.
+/// only sends the fields this form shows (visibility is left untouched) and
+/// uses the `clear*` flags to empty optional fields.
 class SubscriptionTrackerCreateScreen extends ConsumerStatefulWidget {
   const SubscriptionTrackerCreateScreen({super.key, this.subscriptionId});
 
@@ -60,6 +61,9 @@ class _SubscriptionTrackerCreateScreenState
   final _urlController = TextEditingController();
   final _paymentController = TextEditingController();
   final _notesController = TextEditingController();
+  final _iconController = TextEditingController();
+  final _tagController = TextEditingController();
+  List<String> _tags = [];
 
   String? _currency;
   String _billingCycle = 'monthly';
@@ -74,6 +78,7 @@ class _SubscriptionTrackerCreateScreenState
   bool _isSubmitting = false;
   bool _leaving = false;
   bool _populated = false;
+  bool _listening = false;
   bool _built = false;
   String _initialSnapshot = '';
   TrackedSubscriptionOut? _original;
@@ -93,19 +98,25 @@ class _SubscriptionTrackerCreateScreenState
     final today = calendarDateLocal(DateTime.now());
     _startedAt = today;
     _nextBilling = DateTime(today.year, today.month + 1, today.day);
-    if (_isEditing) {
-      ref.listenManual<SubscriptionTrackerDetailState>(_detailProvider, (
-        _,
-        next,
-      ) {
-        final detail = next.detail;
-        if (detail == null || _populated) return;
-        _applyDetail(detail);
-        if (_built && mounted) setState(() {});
-      }, fireImmediately: true);
-    } else {
-      _initialSnapshot = _snapshot();
-    }
+    if (!_isEditing) _initialSnapshot = _snapshot();
+  }
+
+  // Not initState: a detail already cached by the detail screen fires the
+  // listener immediately, and _applyDetail reads Localizations from context.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isEditing || _listening) return;
+    _listening = true;
+    ref.listenManual<SubscriptionTrackerDetailState>(_detailProvider, (
+      _,
+      next,
+    ) {
+      final detail = next.detail;
+      if (detail == null || _populated) return;
+      _applyDetail(detail);
+      if (_built && mounted) setState(() {});
+    }, fireImmediately: true);
   }
 
   void _applyDetail(TrackedSubscriptionOut d) {
@@ -119,6 +130,8 @@ class _SubscriptionTrackerCreateScreenState
     _urlController.text = d.url ?? '';
     _paymentController.text = d.paymentMethod ?? '';
     _notesController.text = d.notes;
+    _iconController.text = d.icon ?? '';
+    _tags = [...d.tags];
     _currency = d.currency.toUpperCase();
     _billingCycle = subscriptionBillingCycles.contains(d.billingCycle)
         ? d.billingCycle
@@ -138,6 +151,8 @@ class _SubscriptionTrackerCreateScreenState
         d.contractDuration.isNotEmpty ||
         d.cancelBy != null ||
         d.notes.isNotEmpty ||
+        (d.icon?.isNotEmpty ?? false) ||
+        d.tags.isNotEmpty ||
         !d.autoRenew;
     _initialSnapshot = _snapshot();
   }
@@ -151,6 +166,8 @@ class _SubscriptionTrackerCreateScreenState
     _urlController.dispose();
     _paymentController.dispose();
     _notesController.dispose();
+    _iconController.dispose();
+    _tagController.dispose();
     super.dispose();
   }
 
@@ -164,6 +181,9 @@ class _SubscriptionTrackerCreateScreenState
     _urlController.text.trim(),
     _paymentController.text.trim(),
     _notesController.text.trim(),
+    _iconController.text.trim(),
+    _tags.join('\u0002'),
+    _tagController.text.trim(),
     _currency,
     _billingCycle,
     _category,
@@ -253,6 +273,27 @@ class _SubscriptionTrackerCreateScreenState
     return SubscriptionHttpUrl.isValid(url) ? null : l10n.subTrackerUrlInvalid;
   }
 
+  String? _iconError(AppLocalizations l10n) {
+    final url = normalizeWebsiteUrl(_iconController.text);
+    if (url.isEmpty) return null;
+    return SubscriptionHttpUrl.isValid(url) ? null : l10n.subTrackerUrlInvalid;
+  }
+
+  /// Commits the text in the tag field (comma separated) to [_tags].
+  void _commitTag() {
+    final added = _tagController.text
+        .split(RegExp('[,،]'))
+        .map((t) => t.trim())
+        .where((t) => t.isNotEmpty);
+    final seen = _tags.map((t) => t.toLowerCase()).toSet();
+    setState(() {
+      for (final t in added) {
+        if (seen.add(t.toLowerCase())) _tags.add(t);
+      }
+      _tagController.clear();
+    });
+  }
+
   String? _nextBillingError(AppLocalizations l10n) =>
       _nextBilling.isBefore(_startedAt) ? l10n.stFormNextBeforeStart : null;
 
@@ -274,7 +315,9 @@ class _SubscriptionTrackerCreateScreenState
     if (_isSubmitting) return;
     final l10n = AppLocalizations.of(context)!;
     FocusScope.of(context).unfocus();
-    final detailsInvalid = _urlError(l10n) != null;
+    // A tag typed but not yet confirmed would be lost on save.
+    if (_tagController.text.trim().isNotEmpty) _commitTag();
+    final detailsInvalid = _urlError(l10n) != null || _iconError(l10n) != null;
     final valid = _formKey.currentState!.validate();
     if (!valid || detailsInvalid) {
       if (detailsInvalid && !_detailsExpanded) {
@@ -309,6 +352,8 @@ class _SubscriptionTrackerCreateScreenState
         name: _nameController.text.trim(),
         provider: _providerController.text.trim(),
         url: _nullIfEmpty(normalizeWebsiteUrl(_urlController.text)),
+        icon: _nullIfEmpty(normalizeWebsiteUrl(_iconController.text)),
+        tags: _tags,
         category: _category ?? 'other',
         amount: _amount!,
         currency: (_currency ?? 'USD').toUpperCase(),
@@ -347,6 +392,8 @@ class _SubscriptionTrackerCreateScreenState
     if (o == null) return;
     final url = normalizeWebsiteUrl(_urlController.text);
     final payment = _paymentController.text.trim();
+    final icon = normalizeWebsiteUrl(_iconController.text);
+    final hadIcon = o.icon?.isNotEmpty ?? false;
     final hadUrl = o.url?.isNotEmpty ?? false;
     final hadPayment = o.paymentMethod?.isNotEmpty ?? false;
     final custom = _billingCycle == 'custom';
@@ -358,6 +405,9 @@ class _SubscriptionTrackerCreateScreenState
         provider: _providerController.text.trim(),
         url: url.isEmpty ? null : url,
         clearUrl: url.isEmpty && hadUrl ? true : null,
+        icon: icon.isEmpty ? null : icon,
+        clearIcon: icon.isEmpty && hadIcon ? true : null,
+        tags: _tags,
         category: _category ?? 'other',
         amount: _amount,
         currency: (_currency ?? o.currency).toUpperCase(),
@@ -891,6 +941,29 @@ class _SubscriptionTrackerCreateScreenState
               validator: (_) => _urlError(l10n),
             ),
             _gap(),
+            TextFormField(
+              key: const ValueKey('stForm.icon'),
+              controller: _iconController,
+              enabled: !_isSubmitting,
+              decoration: _decoration(
+                context,
+                l10n.stFormIconUrl,
+                hint: l10n.stFormIconUrlHint,
+                prefixIcon: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: SubscriptionThumb(
+                    icon: normalizeWebsiteUrl(_iconController.text),
+                    category: _category ?? 'other',
+                    size: 32,
+                  ),
+                ),
+              ),
+              keyboardType: TextInputType.url,
+              autocorrect: false,
+              textInputAction: TextInputAction.next,
+              validator: (_) => _iconError(l10n),
+            ),
+            _gap(),
             _pair(
               _dateField(
                 context: context,
@@ -972,6 +1045,38 @@ class _SubscriptionTrackerCreateScreenState
               keyboardType: TextInputType.multiline,
               textCapitalization: TextCapitalization.sentences,
             ),
+            _gap(),
+            TextField(
+              key: const ValueKey('stForm.tags'),
+              controller: _tagController,
+              enabled: !_isSubmitting,
+              decoration: _decoration(
+                context,
+                l10n.stFormTags,
+                hint: l10n.stFormTagsHint,
+              ),
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _commitTag(),
+              onChanged: (v) {
+                if (v.contains(',') || v.contains('،')) _commitTag();
+              },
+            ),
+            if (_tags.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              Wrap(
+                spacing: HoomiSpacing.sm,
+                children: [
+                  for (final t in _tags)
+                    InputChip(
+                      label: Text(t),
+                      deleteButtonTooltipMessage: l10n.stFormRemoveTag(t),
+                      onDeleted: _isSubmitting
+                          ? null
+                          : () => setState(() => _tags.remove(t)),
+                    ),
+                ],
+              ),
+            ],
           ],
         ],
       ),

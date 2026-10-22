@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/utils/subscription_http_url.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../_shared/module_definitions.dart';
 import '../../models/subscription_tracker_models.dart';
@@ -19,6 +22,49 @@ IconData subscriptionCategoryIcon(String category) {
     'fitness' => Icons.fitness_center_rounded,
     _ => HoomiModule.subscriptionTracker.glyph,
   };
+}
+
+/// Thumb for a subscription: its [icon] URL when set and valid, else (or when
+/// the image fails to load) the category glyph.
+// ponytail: plain Image.network, not HoomiNetworkImage: that one appends the
+// access_token, which must not go to third-party icon hosts.
+class SubscriptionThumb extends StatelessWidget {
+  const SubscriptionThumb({
+    super.key,
+    required this.icon,
+    required this.category,
+    required this.size,
+  });
+
+  final String? icon;
+  final String category;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final glyph = HThumb(
+      icon: subscriptionCategoryIcon(category),
+      hue: HoomiModule.subscriptionTracker.hue,
+      size: size,
+    );
+    final url = icon?.trim() ?? '';
+    if (url.isEmpty || !SubscriptionHttpUrl.isValid(url)) return glyph;
+    final g = context.glass;
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(
+          math.min(size * 0.3, g.radius * 0.7),
+        ),
+        child: Image.network(
+          url,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => glyph,
+        ),
+      ),
+    );
+  }
 }
 
 /// Short cycle suffix under a price ("a month", "a year", "Every 10 days").
@@ -130,9 +176,9 @@ class SubscriptionRow extends StatelessWidget {
           child: HRow(
             divider: divider,
             onTap: onTap,
-            leading: HThumb(
-              icon: subscriptionCategoryIcon(sub.category),
-              hue: HoomiModule.subscriptionTracker.hue,
+            leading: SubscriptionThumb(
+              icon: sub.icon,
+              category: sub.category,
               size: 44,
             ),
             title: Text(sub.name),
