@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../api/custom_headers.dart';
 import '../api/dio_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../logging/logs.dart';
@@ -69,6 +70,7 @@ class HoomiNetworkImage extends ConsumerWidget {
 
     Widget image = CachedNetworkImage(
       imageUrl: resolvedUrl,
+      httpHeaders: serverImageHeaders(ref, url),
       width: width,
       height: height,
       fit: fit,

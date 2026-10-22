@@ -762,6 +762,7 @@ class _Header extends StatelessWidget {
     );
     final buttons = Wrap(
       alignment: WrapAlignment.end,
+      spacing: 4.0,
       children: [
         for (final (icon, label, route) in [
           (

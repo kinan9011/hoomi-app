@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/api/custom_headers.dart';
 import '../../../core/api/items_api_paths.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../models/shared_item.dart';
@@ -19,17 +20,20 @@ class SharedLinkExpiredException extends AppException {
 /// are attached, so no Authorization header is sent (per D-08).
 class SharedViewRepository {
   /// [dio] exists only so tests can plug in a fake adapter.
-  SharedViewRepository({required String baseUrl, Dio? dio})
-    : _dio =
-          dio ??
-          Dio(
-            BaseOptions(
-              baseUrl: baseUrl,
-              connectTimeout: const Duration(seconds: 15),
-              receiveTimeout: const Duration(seconds: 30),
-              headers: const {'Accept': 'application/json'},
-            ),
-          );
+  SharedViewRepository({
+    required String baseUrl,
+    Map<String, String> customHeaders = const {},
+    Dio? dio,
+  }) : _dio =
+           dio ??
+           Dio(
+             BaseOptions(
+               baseUrl: baseUrl,
+               connectTimeout: const Duration(seconds: 15),
+               receiveTimeout: const Duration(seconds: 30),
+               headers: {...customHeaders, 'Accept': 'application/json'},
+             ),
+           );
 
   final Dio _dio;
 
@@ -88,7 +92,10 @@ class SharedViewRepository {
 
 final sharedViewRepositoryProvider = Provider<SharedViewRepository>((ref) {
   final baseUrl = ref.watch(currentBaseUrlProvider);
-  return SharedViewRepository(baseUrl: baseUrl);
+  return SharedViewRepository(
+    baseUrl: baseUrl,
+    customHeaders: ref.watch(customHeadersProvider),
+  );
 });
 
 /// What the viewer shows: the pages loaded so far for [query].

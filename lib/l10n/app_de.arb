@@ -9253,5 +9253,21 @@
   "migrationSummaryImported": "{count} importiert",
   "migrationSummarySkipped": "{count} übersprungen (bereits in Hoomi)",
   "migrationSummaryErrors": "Probleme",
-  "migrationViewSpools": "Spulen ansehen"
+  "migrationViewSpools": "Spulen ansehen",
+  "customHeaders": "Eigene Header",
+  "customHeadersSub": "Zusätzliche Header für Server hinter einem Proxy",
+  "customHeadersHelp": "Werden nur an deinen Hoomi-Server gesendet. Die meisten brauchen sie nie; leer lassen, außer dein Proxy oder Gateway verlangt sie.",
+  "customHeadersCount": "{count, plural, =1{1 Header} other{{count} Header}}",
+  "customHeadersNone": "Keine",
+  "customHeadersAdd": "Header hinzufügen",
+  "customHeaderName": "Header-Name",
+  "customHeaderValue": "Wert",
+  "customHeadersShow": "Werte anzeigen",
+  "customHeadersHide": "Werte ausblenden",
+  "customHeadersRemove": "Header entfernen",
+  "customHeaderNameInvalid": "„{name}“ ist kein gültiger Header-Name.",
+  "customHeaderReserved": "„{name}“ wird von der App gesetzt und kann nicht überschrieben werden.",
+  "customHeaderDuplicate": "„{name}“ ist doppelt vorhanden.",
+  "customHeaderValueInvalid": "Gib einen Wert für „{name}“ ohne Zeilenumbrüche ein.",
+  "customHeadersSaved": "Eigene Header gespeichert."
 }

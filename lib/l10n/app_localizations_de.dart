@@ -28317,4 +28317,70 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get migrationViewSpools => 'Spulen ansehen';
+
+  @override
+  String get customHeaders => 'Eigene Header';
+
+  @override
+  String get customHeadersSub =>
+      'Zusätzliche Header für Server hinter einem Proxy';
+
+  @override
+  String get customHeadersHelp =>
+      'Werden nur an deinen Hoomi-Server gesendet. Die meisten brauchen sie nie; leer lassen, außer dein Proxy oder Gateway verlangt sie.';
+
+  @override
+  String customHeadersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Header',
+      one: '1 Header',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customHeadersNone => 'Keine';
+
+  @override
+  String get customHeadersAdd => 'Header hinzufügen';
+
+  @override
+  String get customHeaderName => 'Header-Name';
+
+  @override
+  String get customHeaderValue => 'Wert';
+
+  @override
+  String get customHeadersShow => 'Werte anzeigen';
+
+  @override
+  String get customHeadersHide => 'Werte ausblenden';
+
+  @override
+  String get customHeadersRemove => 'Header entfernen';
+
+  @override
+  String customHeaderNameInvalid(String name) {
+    return '„$name“ ist kein gültiger Header-Name.';
+  }
+
+  @override
+  String customHeaderReserved(String name) {
+    return '„$name“ wird von der App gesetzt und kann nicht überschrieben werden.';
+  }
+
+  @override
+  String customHeaderDuplicate(String name) {
+    return '„$name“ ist doppelt vorhanden.';
+  }
+
+  @override
+  String customHeaderValueInvalid(String name) {
+    return 'Gib einen Wert für „$name“ ohne Zeilenumbrüche ein.';
+  }
+
+  @override
+  String get customHeadersSaved => 'Eigene Header gespeichert.';
 }

@@ -1,7 +1,11 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../api/custom_headers.dart';
+import '../../api/server_config_provider.dart';
 
 /// Source for the fullscreen image viewer.
 ///
@@ -66,7 +70,10 @@ class ViewerImage {
 
 /// Resolves the on-disk path used by the viewer for download/edit.
 /// Network sources require a cache lookup; local sources are already on disk.
-Future<File> resolveLocalFile(ViewerImage image) async {
+Future<File> resolveLocalFile(
+  ViewerImage image, {
+  Map<String, String> headers = const {},
+}) async {
   if (image.isLocal) {
     return File(image.filePath!);
   }
@@ -75,7 +82,10 @@ Future<File> resolveLocalFile(ViewerImage image) async {
   // include access_token — without it the backend's attachment endpoint
   // returns 401 (same trick HoomiNetworkImage uses when displaying).
   final cache = DefaultCacheManager();
-  final file = await cache.getSingleFile(resolveNetworkUrl(image));
+  final file = await cache.getSingleFile(
+    resolveNetworkUrl(image),
+    headers: headers,
+  );
   return file;
 }
 
@@ -91,4 +101,25 @@ String resolveNetworkUrl(ViewerImage image) {
       'access_token': image.accessToken!,
   };
   return uri.replace(queryParameters: query).toString();
+}
+
+/// User-configured server headers for fetching [image] (empty when it is not
+/// a backend URL or there is no provider scope, e.g. in widget tests).
+Map<String, String> viewerImageHeaders(
+  BuildContext context,
+  ViewerImage image,
+) {
+  if (!image.isNetwork) return const {};
+  try {
+    final c = ProviderScope.containerOf(context, listen: false);
+    final baseUrl = c.read(currentBaseUrlProvider);
+    final uri = Uri.parse(image.url!);
+    return customHeadersFor(
+      uri.hasAuthority ? uri : Uri.parse(baseUrl).resolveUri(uri),
+      baseUrl,
+      c.read(customHeadersProvider),
+    );
+  } catch (_) {
+    return const {};
+  }
 }

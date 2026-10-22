@@ -9,12 +9,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'app.dart';
 import 'background/background_tasks.dart';
 import 'core/analytics/analytics_service.dart';
+import 'core/api/custom_headers.dart';
 import 'core/api/server_config_provider.dart';
 import 'core/env.dart';
 import 'core/force_update/force_update_checker.dart';
@@ -126,6 +128,9 @@ Future<void> main() async {
       // Old dashboard keys, once the shell layout migrated from them is saved.
       unawaited(clearLegacyDashboardPrefs(sharedPrefs));
       final savedUrl = sharedPrefs.getString(Env.keyCustomServerUrl);
+      final savedHeaders = await readCustomHeaders(
+        const FlutterSecureStorage(),
+      );
       printLog(
         '[App] Custom server URL from prefs: ${savedUrl ?? "(none — using default)"}',
       );
@@ -163,6 +168,7 @@ Future<void> main() async {
               overrides: [
                 sharedPreferencesProvider.overrideWithValue(sharedPrefs),
                 initialServerUrlProvider.overrideWithValue(savedUrl),
+                initialCustomHeadersProvider.overrideWithValue(savedHeaders),
                 appDatabaseProvider.overrideWithValue(appDatabase),
                 // ignore: deprecated_member_use
                 itemsRepositoryProvider.overrideWithProvider(
@@ -223,6 +229,7 @@ Future<void> main() async {
             overrides: [
               sharedPreferencesProvider.overrideWithValue(sharedPrefs),
               initialServerUrlProvider.overrideWithValue(savedUrl),
+              initialCustomHeadersProvider.overrideWithValue(savedHeaders),
               appDatabaseProvider.overrideWithValue(appDatabase),
               // ignore: deprecated_member_use
               itemsRepositoryProvider.overrideWithProvider(

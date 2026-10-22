@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/custom_headers.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/api/server_url.dart';
@@ -12,6 +13,7 @@ import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../settings/ui/widgets/custom_headers_sheet.dart';
 import '../auth_controller.dart';
 import '../data/auth_repository.dart';
 import '../../../core/auth/passkeys.dart';
@@ -122,6 +124,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         authState.status == AuthStatus.failure &&
         authState.errorMessage == 'login';
     final isChecking = _connectionState == _ConnectionState.checking;
+    final customHeaders = ref.watch(customHeadersProvider);
     // The field opens itself when the server is the likely problem, and
     // stays open (latched) so it doesn't vanish while being edited.
     final serverOpen = _serverExpanded =
@@ -275,6 +278,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ? l10n.connectionChecking
                           : l10n.checkServerConnection,
                       onPressed: isSubmitting ? null : _checkConnection,
+                    ),
+                    HButton.ghost(
+                      key: const Key('login.customHeaders'),
+                      icon: Icons.tune_rounded,
+                      label: customHeaders.isEmpty
+                          ? l10n.customHeaders
+                          : '${l10n.customHeaders} (${customHeaders.length})',
+                      onPressed: isSubmitting ? null : _editCustomHeaders,
                     ),
                     ?_connectionResult(context, l10n),
                   ],
@@ -486,6 +497,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     ref.invalidate(dioProvider);
     ref.invalidate(authRepositoryProvider);
     return true;
+  }
+
+  Future<void> _editCustomHeaders() async {
+    await showCustomHeadersSheet(context);
+    // The old connection result was for the old headers.
+    if (mounted) setState(() => _connectionState = _ConnectionState.idle);
   }
 
   Future<void> _checkConnection() async {

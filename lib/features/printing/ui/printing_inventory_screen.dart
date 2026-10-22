@@ -623,6 +623,7 @@ class _PrintingInventoryScreenState
                                     : null,
                                 onPressed: () => _showFilterSheet(context),
                               ),
+                              const SizedBox(width: 4),
                               HIconButton(
                                 icon: Icons.swap_vert_rounded,
                                 label: l10n.sort,

@@ -27851,4 +27851,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationViewSpools => 'View spools';
+
+  @override
+  String get customHeaders => 'Custom headers';
+
+  @override
+  String get customHeadersSub => 'Extra headers for servers behind a proxy';
+
+  @override
+  String get customHeadersHelp =>
+      'Sent only to your Hoomi server. Most people never need these; leave empty unless your proxy or gateway requires them.';
+
+  @override
+  String customHeadersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count headers',
+      one: '1 header',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customHeadersNone => 'None';
+
+  @override
+  String get customHeadersAdd => 'Add header';
+
+  @override
+  String get customHeaderName => 'Header name';
+
+  @override
+  String get customHeaderValue => 'Value';
+
+  @override
+  String get customHeadersShow => 'Show values';
+
+  @override
+  String get customHeadersHide => 'Hide values';
+
+  @override
+  String get customHeadersRemove => 'Remove header';
+
+  @override
+  String customHeaderNameInvalid(String name) {
+    return '\"$name\" is not a valid header name.';
+  }
+
+  @override
+  String customHeaderReserved(String name) {
+    return '\"$name\" is set by the app and cannot be overridden.';
+  }
+
+  @override
+  String customHeaderDuplicate(String name) {
+    return '\"$name\" is listed twice.';
+  }
+
+  @override
+  String customHeaderValueInvalid(String name) {
+    return 'Enter a value for \"$name\" without line breaks.';
+  }
+
+  @override
+  String get customHeadersSaved => 'Custom headers saved.';
 }

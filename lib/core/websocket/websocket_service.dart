@@ -5,17 +5,18 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logger/logger.dart';
-import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../logging/logs.dart';
 
 import '../../features/settings/controllers/active_group_notifier.dart';
+import '../api/custom_headers.dart';
 import '../api/dio_provider.dart';
 import '../api/server_config_provider.dart';
 import '../env.dart';
 import '../network/connectivity_service.dart';
 import '../utils/backoff.dart';
 import 'websocket_event.dart';
+import 'ws_connect_web.dart' if (dart.library.io) 'ws_connect_io.dart';
 
 /// Connection lifecycle states for the WebSocket service.
 enum WsConnectionState { disconnected, connecting, connected, reconnecting }
@@ -37,6 +38,7 @@ class WebSocketService {
     required this.baseUrl,
     required this.token,
     this.groupId,
+    this.headers = const {},
     this.channelFactory,
   });
 
@@ -51,6 +53,10 @@ class WebSocketService {
   /// server scopes the socket to the user's default group, so events for the
   /// collection actually on screen would never arrive.
   final String? groupId;
+
+  /// Extra headers (user-configured, e.g. for a reverse proxy) for the
+  /// upgrade request.
+  final Map<String, String> headers;
 
   /// Optional factory for creating WebSocket channels (for testing).
   final dynamic Function(Uri uri, Iterable<String>? protocols)? channelFactory;
@@ -175,7 +181,7 @@ class WebSocketService {
       if (channelFactory != null) {
         _channel = channelFactory!(wsUri, const []);
       } else {
-        _channel = WebSocketChannel.connect(wsUri);
+        _channel = connectWebSocket(wsUri, headers);
       }
 
       // ponytail: dynamic dispatch — production returns WebSocketChannel (has
@@ -375,11 +381,17 @@ final webSocketServiceProvider = Provider.autoDispose<WebSocketService>((ref) {
   // Collection switch rebuilds the provider: the old group's socket is
   // disposed and a new one opens scoped to the new group.
   final groupId = ref.watch(activeGroupIdProvider);
+  final headers = customHeadersFor(
+    Uri.parse(baseUrl),
+    baseUrl,
+    ref.watch(customHeadersProvider),
+  );
 
   final service = WebSocketService(
     baseUrl: baseUrl,
     token: token ?? '',
     groupId: groupId,
+    headers: headers,
   );
 
   if (token != null && token.isNotEmpty) {

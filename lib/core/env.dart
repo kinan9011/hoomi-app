@@ -169,6 +169,9 @@ abstract final class Env {
   static const String keyCustomServerUrl = 'custom_server_url';
   static const String keyThemeMode = 'theme_mode';
 
+  /// Secure-storage key (not SharedPreferences): header values may be secrets.
+  static const String keyCustomHeaders = 'custom_server_headers';
+
   /// Legacy (pre-redesign) palette name; read once by the appearance
   /// migration, then removed.
   static const String keyAccentPalette = 'accent_palette';

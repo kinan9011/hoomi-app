@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/api/app_exception.dart';
+import '../../../../core/api/custom_headers.dart';
 import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
@@ -259,8 +260,10 @@ class _RedactedPhoto extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final baseUrl = ref.watch(currentBaseUrlProvider);
+    final url = wardrobePublicPhotoUrl(baseUrl, photo.url);
     return Image.network(
-      wardrobePublicPhotoUrl(baseUrl, photo.url),
+      url,
+      headers: serverImageHeaders(ref, url),
       fit: BoxFit.cover,
       semanticLabel: semanticLabel,
       errorBuilder: (context, error, stackTrace) =>

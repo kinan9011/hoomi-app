@@ -82,7 +82,10 @@ Future<void> saveImageToGallery(
 }) async {
   final l10n = AppLocalizations.of(context)!;
   try {
-    final file = await resolveLocalFile(image);
+    final file = await resolveLocalFile(
+      image,
+      headers: viewerImageHeaders(context, image),
+    );
     await Gal.putImage(file.path, album: 'Hoomi');
     if (!context.mounted) return;
     ScaffoldMessenger.of(
@@ -112,7 +115,10 @@ Future<ImageEditResult?> editImageCropRotate(
 }) async {
   final l10n = AppLocalizations.of(context)!;
   try {
-    final canonical = await resolveLocalFile(image);
+    final canonical = await resolveLocalFile(
+      image,
+      headers: viewerImageHeaders(context, image),
+    );
     final originalBytes = await canonical.readAsBytes();
     final tmp = await _copyToTemp(canonical);
     if (!context.mounted) return null;

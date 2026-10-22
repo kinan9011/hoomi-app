@@ -24,6 +24,7 @@ class HField extends StatefulWidget {
     this.inputFormatters,
     this.enabled = true,
     this.maxLength,
+    this.obscureText = false,
   });
 
   final TextEditingController? controller;
@@ -37,6 +38,9 @@ class HField extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
   final bool enabled;
   final int? maxLength;
+
+  /// Hides the text (secrets); also turns off autocorrect and suggestions.
+  final bool obscureText;
 
   @override
   State<HField> createState() => _HFieldState();
@@ -97,6 +101,9 @@ class _HFieldState extends State<HField> {
               inputFormatters: widget.inputFormatters,
               enabled: widget.enabled,
               maxLength: widget.maxLength,
+              obscureText: widget.obscureText,
+              autocorrect: !widget.obscureText,
+              enableSuggestions: !widget.obscureText,
               onChanged: widget.onChanged,
               onSubmitted: widget.onSubmitted,
               style: hText(context, 16),

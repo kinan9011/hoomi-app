@@ -28213,4 +28213,72 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get migrationViewSpools => 'عرض البكرات';
+
+  @override
+  String get customHeaders => 'ترويسات مخصصة';
+
+  @override
+  String get customHeadersSub => 'ترويسات إضافية للخوادم خلف وكيل';
+
+  @override
+  String get customHeadersHelp =>
+      'تُرسل إلى خادم Hoomi الخاص بك فقط. لا يحتاجها معظم المستخدمين؛ اتركها فارغة ما لم يتطلبها الوكيل أو البوابة.';
+
+  @override
+  String customHeadersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ترويسة',
+      many: '$count ترويسة',
+      few: '$count ترويسات',
+      two: 'ترويستان',
+      one: 'ترويسة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customHeadersNone => 'لا شيء';
+
+  @override
+  String get customHeadersAdd => 'إضافة ترويسة';
+
+  @override
+  String get customHeaderName => 'اسم الترويسة';
+
+  @override
+  String get customHeaderValue => 'القيمة';
+
+  @override
+  String get customHeadersShow => 'إظهار القيم';
+
+  @override
+  String get customHeadersHide => 'إخفاء القيم';
+
+  @override
+  String get customHeadersRemove => 'إزالة الترويسة';
+
+  @override
+  String customHeaderNameInvalid(String name) {
+    return '\"$name\" ليس اسم ترويسة صالحًا.';
+  }
+
+  @override
+  String customHeaderReserved(String name) {
+    return '\"$name\" يضبطه التطبيق ولا يمكن تجاوزه.';
+  }
+
+  @override
+  String customHeaderDuplicate(String name) {
+    return '\"$name\" مكرر.';
+  }
+
+  @override
+  String customHeaderValueInvalid(String name) {
+    return 'أدخل قيمة لـ \"$name\" بدون فواصل أسطر.';
+  }
+
+  @override
+  String get customHeadersSaved => 'تم حفظ الترويسات المخصصة.';
 }

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/api/custom_headers.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -250,14 +251,14 @@ class _SharedItemListState extends State<_SharedItemList> {
 
 /// The item's public thumbnail, or the inventory glyph when it has none (or
 /// the image fails to load).
-class _ItemThumb extends StatelessWidget {
+class _ItemThumb extends ConsumerWidget {
   const _ItemThumb({required this.url, required this.size});
 
   final String? url;
   final double size;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final fallback = HThumb(
       icon: Icons.inventory_2_outlined,
       hue: context.glass.hue,
@@ -269,6 +270,7 @@ class _ItemThumb extends StatelessWidget {
       borderRadius: BorderRadius.circular(size * 0.3),
       child: Image.network(
         u,
+        headers: serverImageHeaders(ref, u),
         width: size,
         height: size,
         fit: BoxFit.cover,
@@ -428,14 +430,17 @@ class _SharedItemDetailScreen extends StatelessWidget {
               icon: Icons.inventory_2_outlined,
               child: item.thumbnailUrl == null
                   ? null
-                  : Image.network(
-                      item.thumbnailUrl!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => Center(
-                        child: Icon(
-                          Icons.inventory_2_outlined,
-                          size: 84,
-                          color: g.modTone(g.hue).fg,
+                  : Consumer(
+                      builder: (context, ref, _) => Image.network(
+                        item.thumbnailUrl!,
+                        headers: serverImageHeaders(ref, item.thumbnailUrl!),
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Center(
+                          child: Icon(
+                            Icons.inventory_2_outlined,
+                            size: 84,
+                            color: g.modTone(g.hue).fg,
+                          ),
                         ),
                       ),
                     ),

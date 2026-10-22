@@ -12,6 +12,7 @@ import '../logging/logs.dart';
 import '../offline/outbox_headers.dart';
 import 'auth_api_paths.dart';
 import 'auth_token_store.dart';
+import 'custom_headers.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/error_interceptor.dart';
 import 'interceptors/group_header_interceptor.dart';
@@ -41,6 +42,7 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
     ),
   );
 
+  dio.interceptors.add(_customHeadersInterceptor(ref));
   dio.interceptors.add(
     AuthInterceptor(
       dio: dio,
@@ -65,6 +67,7 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
             },
           ),
         );
+        refreshDio.interceptors.add(_customHeadersInterceptor(ref));
         _applyCertificatePinning(refreshDio);
         try {
           final response = await refreshDio.post<Map<String, dynamic>>(
@@ -129,6 +132,12 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
 
   return dio;
 });
+
+CustomHeadersInterceptor _customHeadersInterceptor(Ref ref) =>
+    CustomHeadersInterceptor(
+      readHeaders: () => ref.read(customHeadersProvider),
+      readBaseUrl: () => ref.read(currentBaseUrlProvider),
+    );
 
 /// Extracts the new session token from a `/users/refresh` response body.
 ///

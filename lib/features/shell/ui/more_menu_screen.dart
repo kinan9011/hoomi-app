@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/api/custom_headers.dart';
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
@@ -25,6 +26,7 @@ import '../../settings/controllers/active_group_notifier.dart';
 import '../../settings/data/locale_notifier.dart';
 import '../../settings/data/settings_repository.dart';
 import '../../settings/models/settings_models.dart';
+import '../../settings/ui/widgets/custom_headers_sheet.dart';
 import '../../settings/ui/widgets/force_offline_tile.dart';
 import '../../settings/ui/widgets/language_selector_tile.dart';
 import '../../settings/ui/widgets/notification_toggle_tile.dart';
@@ -611,6 +613,20 @@ class _AdvancedGroupState extends State<_AdvancedGroup> {
         ),
         if (_open) ...[
           const ServerUrlStubTile(),
+          Consumer(
+            builder: (context, ref, _) => HRow(
+              leading: const NotificationIconSquare(icon: Icons.tune_rounded),
+              title: Text(l10n.customHeaders),
+              subtitle: Text(
+                customHeadersSummary(
+                  l10n,
+                  ref.watch(customHeadersProvider).length,
+                ),
+              ),
+              trailing: Icon(Icons.chevron_right_rounded, color: g.inkMuted),
+              onTap: () => showCustomHeadersSheet(context),
+            ),
+          ),
           if (!kReleaseMode) const ForceOfflineTile(),
         ],
       ],

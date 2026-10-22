@@ -9672,5 +9672,21 @@
   "migrationSummaryImported": "تم استيراد {count}",
   "migrationSummarySkipped": "تم تخطي {count} (موجود في Hoomi)",
   "migrationSummaryErrors": "مشاكل",
-  "migrationViewSpools": "عرض البكرات"
+  "migrationViewSpools": "عرض البكرات",
+  "customHeaders": "ترويسات مخصصة",
+  "customHeadersSub": "ترويسات إضافية للخوادم خلف وكيل",
+  "customHeadersHelp": "تُرسل إلى خادم Hoomi الخاص بك فقط. لا يحتاجها معظم المستخدمين؛ اتركها فارغة ما لم يتطلبها الوكيل أو البوابة.",
+  "customHeadersCount": "{count, plural, =1{ترويسة واحدة} =2{ترويستان} few{{count} ترويسات} many{{count} ترويسة} other{{count} ترويسة}}",
+  "customHeadersNone": "لا شيء",
+  "customHeadersAdd": "إضافة ترويسة",
+  "customHeaderName": "اسم الترويسة",
+  "customHeaderValue": "القيمة",
+  "customHeadersShow": "إظهار القيم",
+  "customHeadersHide": "إخفاء القيم",
+  "customHeadersRemove": "إزالة الترويسة",
+  "customHeaderNameInvalid": "\"{name}\" ليس اسم ترويسة صالحًا.",
+  "customHeaderReserved": "\"{name}\" يضبطه التطبيق ولا يمكن تجاوزه.",
+  "customHeaderDuplicate": "\"{name}\" مكرر.",
+  "customHeaderValueInvalid": "أدخل قيمة لـ \"{name}\" بدون فواصل أسطر.",
+  "customHeadersSaved": "تم حفظ الترويسات المخصصة."
 }

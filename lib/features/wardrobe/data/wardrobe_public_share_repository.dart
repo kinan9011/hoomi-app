@@ -9,6 +9,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/api/custom_headers.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/api/wardrobe_api_paths.dart';
 import '../models/wardrobe_transfer_models.dart';
@@ -34,18 +35,22 @@ class WardrobePublicShareRepository {
   /// [dio] is exposed only so tests can substitute a fake adapter; the
   /// production provider below never passes one, so every real instance
   /// still gets a standalone Dio with no interceptors attached.
-  WardrobePublicShareRepository({required String baseUrl, Dio? dio})
-    : _dio =
-          dio ??
-          Dio(
-            BaseOptions(
-              baseUrl: baseUrl,
-              headers: const {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-              },
-            ),
-          );
+  WardrobePublicShareRepository({
+    required String baseUrl,
+    Map<String, String> customHeaders = const {},
+    Dio? dio,
+  }) : _dio =
+           dio ??
+           Dio(
+             BaseOptions(
+               baseUrl: baseUrl,
+               headers: {
+                 ...customHeaders,
+                 'Accept': 'application/json',
+                 'Content-Type': 'application/json',
+               },
+             ),
+           );
 
   final Dio _dio;
 
@@ -105,7 +110,10 @@ class WardrobePublicShareRepository {
 final wardrobePublicShareRepositoryProvider =
     Provider<WardrobePublicShareRepository>((ref) {
       final baseUrl = ref.watch(currentBaseUrlProvider);
-      return WardrobePublicShareRepository(baseUrl: baseUrl);
+      return WardrobePublicShareRepository(
+        baseUrl: baseUrl,
+        customHeaders: ref.watch(customHeadersProvider),
+      );
     });
 
 /// One load per token — the viewer screen watches this directly rather than

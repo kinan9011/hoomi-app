@@ -283,6 +283,7 @@ class _ViewerImageView extends StatelessWidget {
     // that `resolveLocalFile` uses — keep them in sync via `resolveNetworkUrl`.
     return Image.network(
       resolveNetworkUrl(image),
+      headers: viewerImageHeaders(context, image),
       fit: BoxFit.contain,
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;

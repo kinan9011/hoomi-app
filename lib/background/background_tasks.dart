@@ -7,6 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
+import '../core/api/custom_headers.dart';
 import '../core/env.dart';
 import '../core/offline/attachment_controller.dart';
 import '../core/offline/attachment_upload_queue.dart';
@@ -95,7 +96,10 @@ Future<void> _runExpiryNotifications() async {
   final dio = Dio(
     BaseOptions(
       baseUrl: baseUrl,
-      headers: {'Authorization': 'Bearer $token'},
+      headers: {
+        ...await readCustomHeaders(storage),
+        'Authorization': 'Bearer $token',
+      },
       connectTimeout: const Duration(seconds: 15),
       receiveTimeout: const Duration(seconds: 15),
     ),
@@ -350,7 +354,10 @@ Future<void> _runSyncPull() async {
   final dio = Dio(
     BaseOptions(
       baseUrl: baseUrl,
-      headers: {'Authorization': 'Bearer $token'},
+      headers: {
+        ...await readCustomHeaders(storage),
+        'Authorization': 'Bearer $token',
+      },
       connectTimeout: const Duration(seconds: 15),
       receiveTimeout: const Duration(seconds: 15),
     ),

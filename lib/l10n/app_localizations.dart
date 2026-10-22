@@ -47091,6 +47091,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View spools'**
   String get migrationViewSpools;
+
+  /// Settings row / button: optional extra HTTP headers sent to the server
+  ///
+  /// In en, this message translates to:
+  /// **'Custom headers'**
+  String get customHeaders;
+
+  /// No description provided for @customHeadersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra headers for servers behind a proxy'**
+  String get customHeadersSub;
+
+  /// No description provided for @customHeadersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent only to your Hoomi server. Most people never need these; leave empty unless your proxy or gateway requires them.'**
+  String get customHeadersHelp;
+
+  /// Number of custom headers configured
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 header} other{{count} headers}}'**
+  String customHeadersCount(int count);
+
+  /// No description provided for @customHeadersNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get customHeadersNone;
+
+  /// No description provided for @customHeadersAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add header'**
+  String get customHeadersAdd;
+
+  /// No description provided for @customHeaderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Header name'**
+  String get customHeaderName;
+
+  /// No description provided for @customHeaderValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get customHeaderValue;
+
+  /// No description provided for @customHeadersShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show values'**
+  String get customHeadersShow;
+
+  /// No description provided for @customHeadersHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide values'**
+  String get customHeadersHide;
+
+  /// No description provided for @customHeadersRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove header'**
+  String get customHeadersRemove;
+
+  /// Validation: header name has illegal characters
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" is not a valid header name.'**
+  String customHeaderNameInvalid(String name);
+
+  /// Validation: header name is managed by the app
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" is set by the app and cannot be overridden.'**
+  String customHeaderReserved(String name);
+
+  /// Validation: header name entered twice
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" is listed twice.'**
+  String customHeaderDuplicate(String name);
+
+  /// Validation: header value empty or has line breaks
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value for \"{name}\" without line breaks.'**
+  String customHeaderValueInvalid(String name);
+
+  /// No description provided for @customHeadersSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom headers saved.'**
+  String get customHeadersSaved;
 }
 
 class _AppLocalizationsDelegate
