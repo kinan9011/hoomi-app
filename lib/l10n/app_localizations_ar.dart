@@ -27820,4 +27820,82 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesReadingSubMeterRequired => 'اختر عداداً فرعياً';
+
+  @override
+  String get conflictKindVersionConflict => 'تم التعديل في مكان آخر';
+
+  @override
+  String get syncDiagnosticsConflictVersion => 'تم التعديل في مكان آخر';
+
+  @override
+  String get conflictResolveTitle => 'حل التعارض';
+
+  @override
+  String get conflictResolveIntro =>
+      'تغيّر هذا على الخادم بينما كانت لديك تعديلات غير متزامنة. اختر النسخة التي تريد الاحتفاظ بها، أو اختر حقلاً حقلاً.';
+
+  @override
+  String get conflictResolveDeleteIntro =>
+      'لقد حذفت هذا، لكنه تغيّر على الخادم في هذه الأثناء. هل تحذفه على أي حال أم تحتفظ بنسخة الخادم؟';
+
+  @override
+  String get conflictResolveGoneIntro =>
+      'تم حذف هذا على الخادم، لكن لا تزال لديك تعديلات غير متزامنة. أعد إنشاءه من تعديلاتك أو تجاهلها.';
+
+  @override
+  String get conflictResolveNoDiff =>
+      'لا توجد حقول مختلفة. يمكن تطبيق تغييرك كما هو.';
+
+  @override
+  String get conflictFieldMine => 'نسختي';
+
+  @override
+  String get conflictFieldServer => 'الخادم';
+
+  @override
+  String get conflictFieldEmpty => '(فارغ)';
+
+  @override
+  String get conflictKeepMine => 'احتفظ بنسختي';
+
+  @override
+  String get conflictKeepServer => 'احتفظ بنسخة الخادم';
+
+  @override
+  String get conflictMerge => 'دمج الاختيارات';
+
+  @override
+  String get conflictRecreate => 'إعادة الإنشاء';
+
+  @override
+  String get conflictDiscard => 'تجاهل';
+
+  @override
+  String get conflictResolveError => 'تعذّر تطبيق اختيارك. حاول مرة أخرى.';
+
+  @override
+  String conflictBannerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تعارض',
+      many: '$count تعارضًا',
+      few: '$count تعارضات',
+      two: 'تعارضان',
+      one: 'تعارض واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conflictBannerResolve => 'حل';
+
+  @override
+  String get conflictListTitle => 'تعارضات تحتاج إلى حل';
+
+  @override
+  String get conflictListEmpty => 'لا توجد تعارضات للحل.';
+
+  @override
+  String get conflictUnnamedEntity => 'عنصر بلا اسم';
 }

@@ -175,10 +175,14 @@ void main() {
     ).called(1);
   });
 
-  test('a mapped NotFoundException resolves serverDeletedLocalEdited '
-      'instead of retrying forever', () async {
+  test('a mapped NotFoundException on an update parks serverDeletedLocalEdited '
+      'for the user instead of retrying forever', () async {
     when(
-      () => items.fetchItem('gone', cancelToken: any(named: 'cancelToken')),
+      () => items.updateItem(
+        'gone',
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenThrow(const NotFoundException(message: 'not found'));
 
     final row = await outbox.enqueue(
@@ -186,13 +190,13 @@ void main() {
       entityId: 'gone',
       operation: OutboxOperation.update,
       payload: putPayload('gone'),
-      baselineUpdatedAt: DateTime.utc(2026, 7, 1),
+      baselineVersion: 3,
     );
     await engine.flushOutbox();
 
-    expect(await status(row.id), 'synced');
-    final traces = await store.unreviewedForGroup(groupId: 1);
-    expect(traces.single.kind, ConflictKind.serverDeletedLocalEdited);
+    expect(await status(row.id), 'conflict');
+    final pending = await store.pendingForGroup(groupId: 1);
+    expect(pending.single.kind, ConflictKind.serverDeletedLocalEdited);
   });
 
   test('a spool /use whose first replay failed transiently is still applied '

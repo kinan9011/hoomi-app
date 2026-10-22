@@ -8,6 +8,7 @@ import 'package:dio/dio.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/events/local_mutation_event.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/offline/entity_versions.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';
@@ -300,6 +301,12 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
       return _inner.updateEntry(entryId, request, cancelToken: cancelToken);
     }
     final groupId = _groupId();
+    final baselineVersion = await readCachedEntityVersion(
+      db,
+      groupId,
+      _entityType,
+      entryId,
+    );
     await _applyOptimistic(
       groupId,
       entryId,
@@ -323,6 +330,7 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
         'name': request.name,
         'request': request.toJson(),
       },
+      baselineVersion: baselineVersion,
     );
     _pendingSyncRegistry?.markPending(entryId);
     _fireLocalMutation(groupId, OutboxOperation.update, entryId);
@@ -344,6 +352,12 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
       return _inner.patchEntry(entryId, fields, cancelToken: cancelToken);
     }
     final groupId = _groupId();
+    final baselineVersion = await readCachedEntityVersion(
+      db,
+      groupId,
+      _entityType,
+      entryId,
+    );
     // The fields are JSON-shaped (`YYYY-MM-DD` dates), so merge on JSON.
     await _applyOptimistic(
       groupId,
@@ -357,6 +371,7 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
       entityId: entryId,
       operation: OutboxOperation.update,
       payload: {'id': entryId, 'kind': 'patch', 'request': fields},
+      baselineVersion: baselineVersion,
     );
     _pendingSyncRegistry?.markPending(entryId);
     _fireLocalMutation(groupId, OutboxOperation.update, entryId);
@@ -396,6 +411,12 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
       entityId: entryId,
       operation: OutboxOperation.delete,
       payload: {'id': entryId},
+      baselineVersion: await readCachedEntityVersion(
+        db,
+        groupId,
+        _entityType,
+        entryId,
+      ),
     );
 
     if (groupId != null) {

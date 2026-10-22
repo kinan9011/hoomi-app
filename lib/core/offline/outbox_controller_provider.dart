@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/settings/controllers/active_group_notifier.dart';
+import 'conflict_record_store_provider.dart';
 import 'group_id_hash.dart';
 import 'offline_database_provider.dart';
 import 'outbox_controller.dart';
@@ -24,5 +25,6 @@ final outboxControllerProvider = Provider<OutboxController>((ref) {
     db: db,
     activeGroupId: () => ref.read(outboxActiveGroupIdProvider),
     sessionIdProvider: () => ref.read(outboxSessionIdProvider),
+    conflictStore: ref.watch(conflictRecordStoreProvider),
   );
 });

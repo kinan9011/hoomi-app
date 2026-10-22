@@ -206,6 +206,7 @@ _$WardrobeItemImpl _$$WardrobeItemImplFromJson(
       : WardrobeItemPurchase.fromJson(json['purchase'] as Map<String, dynamic>),
   createdAt: _nullableDateTimeFromJson(json['created_at']),
   updatedAt: _nullableDateTimeFromJson(json['updated_at']),
+  version: (json['version'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$WardrobeItemImplToJson(_$WardrobeItemImpl instance) =>
@@ -220,6 +221,7 @@ Map<String, dynamic> _$$WardrobeItemImplToJson(_$WardrobeItemImpl instance) =>
       'purchase': instance.purchase?.toJson(),
       'created_at': _nullableDateTimeToJson(instance.createdAt),
       'updated_at': _nullableDateTimeToJson(instance.updatedAt),
+      'version': instance.version,
     };
 
 _$WardrobeItemWriteRequestImpl _$$WardrobeItemWriteRequestImplFromJson(

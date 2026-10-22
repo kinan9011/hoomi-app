@@ -619,6 +619,7 @@ class CachedLocationsRepository implements LocationsRepository {
     final g = _gid();
     final id = 'floor:$locationId';
     final cached = g == null ? null : await _read(g, _floorPlanType, id);
+    final cachedVersion = cached?['version'];
     Future<void> writeMarkers(
       List<FloorPlanMarker> list, [
       FloorPlan? saved,
@@ -660,6 +661,7 @@ class CachedLocationsRepository implements LocationsRepository {
         'locationId': locationId,
         'markers': [for (final m in markers) m.toJson()],
       },
+      baselineVersion: cachedVersion is num ? cachedVersion.toInt() : null,
     );
     try {
       final saved = await outbox.dispatch(

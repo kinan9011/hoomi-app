@@ -36,6 +36,7 @@ class SyncDiagnosticsState {
     required this.lastSuccessfulSync,
     required this.resyncRunning,
     this.retryAllSupported = true,
+    this.pendingConflicts = const <ConflictRecordData>[],
   });
 
   final bool isOnline;
@@ -49,6 +50,9 @@ class SyncDiagnosticsState {
   final int completedAttachments;
   final int totalAttachments;
   final List<ConflictRecordData> unreviewedConflicts;
+
+  /// Conflicts still waiting for the user to resolve them.
+  final List<ConflictRecordData> pendingConflicts;
   final Map<String, DateTime> moduleTimestamps;
   final DateTime? lastSuccessfulSync;
   final bool resyncRunning;
@@ -85,6 +89,7 @@ class SyncDiagnosticsState {
     int? completedAttachments,
     int? totalAttachments,
     List<ConflictRecordData>? unreviewedConflicts,
+    List<ConflictRecordData>? pendingConflicts,
     Map<String, DateTime>? moduleTimestamps,
     DateTime? lastSuccessfulSync,
     bool? resyncRunning,
@@ -102,6 +107,7 @@ class SyncDiagnosticsState {
       completedAttachments: completedAttachments ?? this.completedAttachments,
       totalAttachments: totalAttachments ?? this.totalAttachments,
       unreviewedConflicts: unreviewedConflicts ?? this.unreviewedConflicts,
+      pendingConflicts: pendingConflicts ?? this.pendingConflicts,
       moduleTimestamps: moduleTimestamps ?? this.moduleTimestamps,
       lastSuccessfulSync: lastSuccessfulSync ?? this.lastSuccessfulSync,
       resyncRunning: resyncRunning ?? this.resyncRunning,
@@ -236,6 +242,9 @@ class SyncDiagnosticsController extends ChangeNotifier {
     final unreviewed = groupId == null
         ? const <ConflictRecordData>[]
         : await conflictStore.unreviewedForGroup(groupId: groupId);
+    final pendingConflicts = groupId == null
+        ? const <ConflictRecordData>[]
+        : await conflictStore.pendingForGroup(groupId: groupId);
     final moduleTimestamps = await _loadModuleTimestamps(groupId);
     final lastSuccess = await _loadLastSuccessfulSync(groupId);
     return SyncDiagnosticsState(
@@ -250,6 +259,7 @@ class SyncDiagnosticsController extends ChangeNotifier {
       completedAttachments: attachments.completedAttachmentCount,
       totalAttachments: attachments.totalAttachmentCount,
       unreviewedConflicts: unreviewed,
+      pendingConflicts: pendingConflicts,
       moduleTimestamps: moduleTimestamps,
       lastSuccessfulSync: lastSuccess,
       resyncRunning: _retryGuard.isRunning,

@@ -189,6 +189,10 @@ class FloorPlan with _$FloorPlan {
     @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
     @Default(<FloorPlanMarker>[])
     List<FloorPlanMarker> markers,
+
+    /// Row version for optimistic concurrency (`If-Match`). Null from a
+    /// backend that predates versions.
+    int? version,
   }) = _FloorPlan;
 
   factory FloorPlan.fromJson(Map<String, dynamic> json) =>

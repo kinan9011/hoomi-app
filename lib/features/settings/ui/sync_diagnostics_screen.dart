@@ -1,12 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/offline/conflict_record_store.dart';
+import '../../../core/offline/conflict_review_providers.dart';
 import '../../../core/offline/diagnostics_provider.dart';
 import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';
 import '../../../core/offline/sync_engine.dart';
+import '../../../core/offline/ui/conflict_resolve_sheet.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
@@ -315,7 +319,8 @@ class _ConflictsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final count = state.unreviewedConflicts.length;
+    final count =
+        state.pendingConflicts.length + state.unreviewedConflicts.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -325,6 +330,18 @@ class _ConflictsSection extends StatelessWidget {
         else
           GlassList(
             children: [
+              for (final record in state.pendingConflicts)
+                _PendingConflictRow(
+                  key: ValueKey('conflict.pending.${record.id}'),
+                  record: record,
+                  onResolve: () async {
+                    await showConflictResolveSheet(
+                      context,
+                      ConflictRecordSummary.fromConflictRecord(record),
+                    );
+                    unawaited(controller.refresh());
+                  },
+                ),
               for (final record in state.unreviewedConflicts)
                 _ConflictRow(
                   key: ValueKey('conflict.${record.id}'),
@@ -624,6 +641,33 @@ class _ConflictRow extends StatelessWidget {
   }
 }
 
+/// A conflict that still needs the user: opens the resolve sheet.
+class _PendingConflictRow extends StatelessWidget {
+  const _PendingConflictRow({
+    super.key,
+    required this.record,
+    required this.onResolve,
+  });
+
+  final ConflictRecordData record;
+  final VoidCallback onResolve;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return HRow(
+      leading: const _IconSquare(Icons.merge_type_rounded, tone: HTone.warn),
+      title: Text(_describeEntityType(l10n, record.entityType)),
+      subtitle: Text(_describeConflictKind(l10n, record.kind)),
+      trailing: HButton.ghost(
+        small: true,
+        label: l10n.conflictBannerResolve,
+        onPressed: onResolve,
+      ),
+    );
+  }
+}
+
 class _ModuleRow extends StatelessWidget {
   const _ModuleRow({required this.entityType, required this.timestamp});
 
@@ -707,6 +751,7 @@ String _describeConflictKind(AppLocalizations l10n, ConflictKind kind) =>
       ConflictKind.additiveMerge => l10n.syncDiagnosticsConflictMerged,
       ConflictKind.idempotencyConflict =>
         l10n.syncDiagnosticsConflictIdempotency,
+      ConflictKind.versionConflict => l10n.syncDiagnosticsConflictVersion,
     };
 
 String _formatRelative(BuildContext context, DateTime timestamp) {

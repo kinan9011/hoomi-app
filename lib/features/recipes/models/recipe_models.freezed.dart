@@ -3827,6 +3827,10 @@ mixin _$RecipeOut {
       throw _privateConstructorUsedError;
   bool get isFavorite => throw _privateConstructorUsedError;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  int? get version => throw _privateConstructorUsedError;
+
   /// Serializes this RecipeOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -3875,6 +3879,7 @@ abstract class $RecipeOutCopyWith<$Res> {
     String? coverUrl,
     List<RecipeOutSummary> relatedRecipes,
     bool isFavorite,
+    int? version,
   });
 
   $NutritionInfoCopyWith<$Res>? get nutrition;
@@ -3926,6 +3931,7 @@ class _$RecipeOutCopyWithImpl<$Res, $Val extends RecipeOut>
     Object? coverUrl = freezed,
     Object? relatedRecipes = null,
     Object? isFavorite = null,
+    Object? version = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -4045,6 +4051,10 @@ class _$RecipeOutCopyWithImpl<$Res, $Val extends RecipeOut>
                 ? _value.isFavorite
                 : isFavorite // ignore: cast_nullable_to_non_nullable
                       as bool,
+            version: freezed == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -4131,6 +4141,7 @@ abstract class _$$RecipeOutImplCopyWith<$Res>
     String? coverUrl,
     List<RecipeOutSummary> relatedRecipes,
     bool isFavorite,
+    int? version,
   });
 
   @override
@@ -4184,6 +4195,7 @@ class __$$RecipeOutImplCopyWithImpl<$Res>
     Object? coverUrl = freezed,
     Object? relatedRecipes = null,
     Object? isFavorite = null,
+    Object? version = freezed,
   }) {
     return _then(
       _$RecipeOutImpl(
@@ -4303,6 +4315,10 @@ class __$$RecipeOutImplCopyWithImpl<$Res>
             ? _value.isFavorite
             : isFavorite // ignore: cast_nullable_to_non_nullable
                   as bool,
+        version: freezed == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -4345,6 +4361,7 @@ class _$RecipeOutImpl implements _RecipeOut {
     this.coverUrl,
     final List<RecipeOutSummary> relatedRecipes = const <RecipeOutSummary>[],
     required this.isFavorite,
+    this.version,
   }) : _ingredients = ingredients,
        _tags = tags,
        _steps = steps,
@@ -4451,9 +4468,14 @@ class _$RecipeOutImpl implements _RecipeOut {
   @override
   final bool isFavorite;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  final int? version;
+
   @override
   String toString() {
-    return 'RecipeOut(id: $id, name: $name, description: $description, servings: $servings, prepTime: $prepTime, cookTime: $cookTime, instructions: $instructions, imagePath: $imagePath, sourceType: $sourceType, sourceName: $sourceName, sourceUrl: $sourceUrl, importedAt: $importedAt, notes: $notes, cuisine: $cuisine, calories: $calories, nutrition: $nutrition, createdAt: $createdAt, updatedAt: $updatedAt, category: $category, ingredientCount: $ingredientCount, ingredients: $ingredients, tags: $tags, readiness: $readiness, steps: $steps, totalStepTime: $totalStepTime, photos: $photos, coverUrl: $coverUrl, relatedRecipes: $relatedRecipes, isFavorite: $isFavorite)';
+    return 'RecipeOut(id: $id, name: $name, description: $description, servings: $servings, prepTime: $prepTime, cookTime: $cookTime, instructions: $instructions, imagePath: $imagePath, sourceType: $sourceType, sourceName: $sourceName, sourceUrl: $sourceUrl, importedAt: $importedAt, notes: $notes, cuisine: $cuisine, calories: $calories, nutrition: $nutrition, createdAt: $createdAt, updatedAt: $updatedAt, category: $category, ingredientCount: $ingredientCount, ingredients: $ingredients, tags: $tags, readiness: $readiness, steps: $steps, totalStepTime: $totalStepTime, photos: $photos, coverUrl: $coverUrl, relatedRecipes: $relatedRecipes, isFavorite: $isFavorite, version: $version)';
   }
 
   @override
@@ -4515,7 +4537,8 @@ class _$RecipeOutImpl implements _RecipeOut {
               _relatedRecipes,
             ) &&
             (identical(other.isFavorite, isFavorite) ||
-                other.isFavorite == isFavorite));
+                other.isFavorite == isFavorite) &&
+            (identical(other.version, version) || other.version == version));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -4551,6 +4574,7 @@ class _$RecipeOutImpl implements _RecipeOut {
     coverUrl,
     const DeepCollectionEquality().hash(_relatedRecipes),
     isFavorite,
+    version,
   ]);
 
   /// Create a copy of RecipeOut
@@ -4601,6 +4625,7 @@ abstract class _RecipeOut implements RecipeOut {
     final String? coverUrl,
     final List<RecipeOutSummary> relatedRecipes,
     required final bool isFavorite,
+    final int? version,
   }) = _$RecipeOutImpl;
 
   factory _RecipeOut.fromJson(Map<String, dynamic> json) =
@@ -4667,6 +4692,11 @@ abstract class _RecipeOut implements RecipeOut {
   List<RecipeOutSummary> get relatedRecipes;
   @override
   bool get isFavorite;
+
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  int? get version;
 
   /// Create a copy of RecipeOut
   /// with the given fields replaced by the non-null parameter values.

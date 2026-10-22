@@ -7,8 +7,12 @@ import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 
 import '../api/app_exception.dart';
+import 'conflict_record_store.dart';
+import 'entity_versions.dart';
 import 'hoomi_offline_database.dart';
+import 'outbox_headers.dart';
 import 'outbox_operation.dart';
+import 'version_conflict.dart';
 
 /// Durable outbox controller that records mutations to the local
 /// `OutboxEntries` table. Phase 159 only enqueues mutations — Phase 160
@@ -25,16 +29,19 @@ class OutboxController extends ChangeNotifier {
     required AppDatabase db,
     required int? Function() activeGroupId,
     String? Function()? sessionIdProvider,
+    ConflictRecordStore? conflictStore,
     DateTime Function()? clock,
     Random? random,
   }) : _db = db,
        _activeGroupId = activeGroupId,
+       _conflictStore = conflictStore,
        _sessionIdProvider = sessionIdProvider,
        _clock = clock ?? DateTime.now,
        _random = random ?? Random.secure();
 
   final AppDatabase _db;
   final int? Function() _activeGroupId;
+  final ConflictRecordStore? _conflictStore;
   final String? Function()? _sessionIdProvider;
   final DateTime Function() _clock;
   final Random _random;
@@ -75,6 +82,7 @@ class OutboxController extends ChangeNotifier {
     required Map<String, dynamic> payload,
     DateTime? baselineUpdatedAt,
     bool baselineDeleted = false,
+    int? baselineVersion,
   }) async {
     final groupId = _activeGroupId();
     if (groupId == null) {
@@ -100,6 +108,7 @@ class OutboxController extends ChangeNotifier {
             status: const Value('pending'),
             baselineUpdatedAt: Value(baselineUpdatedAt?.millisecondsSinceEpoch),
             baselineDeleted: Value(baselineDeleted ? 1 : 0),
+            baselineVersion: Value(baselineVersion),
           ),
         );
     notifyListeners();
@@ -117,50 +126,73 @@ class OutboxController extends ChangeNotifier {
       attempts: 0,
       baselineUpdatedAt: baselineUpdatedAt,
       baselineDeleted: baselineDeleted,
+      baselineVersion: baselineVersion,
     );
   }
 
+  /// The entity a row belongs to: `payload.id`, or the location id of a
+  /// floor-marker write. Empty for rows that target no existing entity.
+  static String entityIdOf(Map<String, dynamic> payload) =>
+      payload['id'] as String? ?? payload['locationId'] as String? ?? '';
+
+  static OutboxRecord _toRecord(OutboxEntry r) {
+    final payload = jsonDecode(r.payloadJson) as Map<String, dynamic>;
+    return OutboxRecord(
+      id: r.id,
+      groupId: r.groupId,
+      entityType: r.entityType,
+      entityId: entityIdOf(payload),
+      operation:
+          OutboxOperation.fromValue(r.operation) ?? OutboxOperation.update,
+      payload: payload,
+      idempotencyKey: r.idempotencyKey ?? '',
+      sessionId: r.sessionId,
+      createdAt: DateTime.fromMillisecondsSinceEpoch(r.createdAt),
+      attempts: r.attempts,
+      baselineUpdatedAt: r.baselineUpdatedAt == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(r.baselineUpdatedAt!),
+      baselineDeleted: r.baselineDeleted != 0,
+      baselineVersion: r.baselineVersion,
+    );
+  }
+
+  /// Pending rows for the active group in FIFO order. Rows of an entity that
+  /// has a parked `conflict` row are held back: they were written against
+  /// the version the server just rejected, so replaying them before the user
+  /// resolves the conflict would only conflict again (or silently overwrite
+  /// the other side). Other entities keep flushing.
   Future<List<OutboxRecord>> pendingForActiveGroup() async {
     final groupId = _activeGroupId();
     if (groupId == null) return const [];
     final query = _db.select(_db.outboxEntries)
       ..where((t) => t.groupId.equals(groupId))
-      ..where((t) => t.status.equals('pending'))
+      ..where((t) => t.status.isIn(const ['pending', 'conflict']))
       ..orderBy([
         (t) => OrderingTerm.asc(t.createdAt),
         (t) => OrderingTerm.asc(t.id),
       ]);
     final rows = await query.get();
+    final held = <String>{
+      for (final r in rows)
+        if (r.status == 'conflict') ..._holdKey(_toRecord(r)),
+    };
     return rows
-        .map((r) {
-          final payload = jsonDecode(r.payloadJson) as Map<String, dynamic>;
-          final entityId = payload['id'] as String? ?? '';
+        .where((r) => r.status == 'pending')
+        .map(_toRecord)
+        .where((r) {
           // F-004 audit: skip rows whose background dispatch is in flight to
-          // prevent duplicate POSTs when CachedItemsRepository.createItem fires
-          // both the direct network call and the outbox row.
-          if (_inFlightEntityIds.contains(entityId)) return null;
-          return OutboxRecord(
-            id: r.id,
-            groupId: r.groupId,
-            entityType: r.entityType,
-            entityId: entityId,
-            operation:
-                OutboxOperation.fromValue(r.operation) ??
-                OutboxOperation.update,
-            payload: payload,
-            idempotencyKey: r.idempotencyKey ?? '',
-            sessionId: r.sessionId,
-            createdAt: DateTime.fromMillisecondsSinceEpoch(r.createdAt),
-            attempts: r.attempts,
-            baselineUpdatedAt: r.baselineUpdatedAt == null
-                ? null
-                : DateTime.fromMillisecondsSinceEpoch(r.baselineUpdatedAt!),
-            baselineDeleted: r.baselineDeleted != 0,
-          );
+          // prevent duplicate POSTs when CachedItemsRepository.createItem
+          // fires both the direct network call and the outbox row.
+          if (_inFlightEntityIds.contains(r.entityId)) return false;
+          return r.entityId.isEmpty ||
+              !held.contains('${r.entityType}|${r.entityId}');
         })
-        .whereType<OutboxRecord>()
         .toList(growable: false);
   }
+
+  static Iterable<String> _holdKey(OutboxRecord r) =>
+      r.entityId.isEmpty ? const [] : ['${r.entityType}|${r.entityId}'];
 
   Future<List<OutboxRecord>> pendingIdsForActiveGroup() async {
     final rows = await pendingForActiveGroup();
@@ -181,30 +213,22 @@ class OutboxController extends ChangeNotifier {
         (t) => OrderingTerm.asc(t.id),
       ]);
     final rows = await query.get();
-    return rows
-        .map((r) {
-          final payload = jsonDecode(r.payloadJson) as Map<String, dynamic>;
-          final entityId = payload['id'] as String? ?? '';
-          return OutboxRecord(
-            id: r.id,
-            groupId: r.groupId,
-            entityType: r.entityType,
-            entityId: entityId,
-            operation:
-                OutboxOperation.fromValue(r.operation) ??
-                OutboxOperation.update,
-            payload: payload,
-            idempotencyKey: r.idempotencyKey ?? '',
-            sessionId: r.sessionId,
-            createdAt: DateTime.fromMillisecondsSinceEpoch(r.createdAt),
-            attempts: r.attempts,
-            baselineUpdatedAt: r.baselineUpdatedAt == null
-                ? null
-                : DateTime.fromMillisecondsSinceEpoch(r.baselineUpdatedAt!),
-            baselineDeleted: r.baselineDeleted != 0,
-          );
-        })
-        .toList(growable: false);
+    return rows.map(_toRecord).toList(growable: false);
+  }
+
+  /// Rows parked in `status='conflict'` for the active group (stale writes
+  /// the server rejected, waiting for the user), oldest first.
+  Future<List<OutboxRecord>> conflictsForActiveGroup() async {
+    final groupId = _activeGroupId();
+    if (groupId == null) return const [];
+    final query = _db.select(_db.outboxEntries)
+      ..where((t) => t.groupId.equals(groupId))
+      ..where((t) => t.status.equals('conflict'))
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.createdAt),
+        (t) => OrderingTerm.asc(t.id),
+      ]);
+    return (await query.get()).map(_toRecord).toList(growable: false);
   }
 
   /// Resets a previously failed outbox row back to `status='pending'` so
@@ -230,11 +254,171 @@ class OutboxController extends ChangeNotifier {
   /// Marks the outbox row [id] as `synced`, so it is excluded from a future
   /// [pendingForActiveGroup] read and is never replayed by
   /// `SyncEngine.flushOutbox`. Only the targeted row is updated.
+  ///
+  /// A synced update/delete that carried a baseline version moved the server
+  /// row from `n` to `n + 1`. Later queued writes and the cached copy still
+  /// say `n`, which would make the next write conflict with this one, so
+  /// they are advanced here (see [_advanceVersions]).
   Future<void> markSynced(String id) async {
+    final row = await (_db.select(
+      _db.outboxEntries,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
     await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
       const OutboxEntriesCompanion(status: Value('synced')),
     );
+    if (row != null) await _advanceVersions(row);
     notifyListeners();
+  }
+
+  Future<void> _advanceVersions(OutboxEntry row) async {
+    final baseline = row.baselineVersion;
+    final op = OutboxOperation.fromValue(row.operation);
+    if (baseline == null || op != OutboxOperation.update) return;
+    final record = _toRecord(row);
+    if (record.entityId.isEmpty) return;
+    final later =
+        await (_db.select(_db.outboxEntries)
+              ..where((t) => t.groupId.equals(row.groupId))
+              ..where((t) => t.entityType.equals(row.entityType))
+              ..where((t) => t.status.isIn(const ['pending', 'conflict']))
+              ..where((t) => t.baselineVersion.equals(baseline)))
+            .get();
+    for (final r in later) {
+      if (r.id == row.id) continue;
+      if (_toRecord(r).entityId != record.entityId) continue;
+      await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(r.id)))
+          .write(OutboxEntriesCompanion(baselineVersion: Value(baseline + 1)));
+    }
+    final location = cacheLocationFor(row.entityType, record.entityId);
+    if (location == null) return;
+    final cached =
+        await (_db.select(_db.cachedEntities)
+              ..where((t) => t.groupId.equals(row.groupId))
+              ..where((t) => t.entityType.equals(location.type))
+              ..where((t) => t.entityId.equals(location.id)))
+            .getSingleOrNull();
+    if (cached == null) return;
+    try {
+      final decoded = jsonDecode(cached.payloadJson);
+      if (decoded is! Map<String, dynamic> || decoded['version'] != baseline) {
+        return;
+      }
+      decoded['version'] = baseline + 1;
+      await (_db.update(
+        _db.cachedEntities,
+      )..where((t) => t.id.equals(cached.id))).write(
+        CachedEntitiesCompanion(payloadJson: Value(jsonEncode(decoded))),
+      );
+    } catch (_) {
+      // An unreadable cache row just means no baseline next time.
+    }
+  }
+
+  /// Parks outbox row [id] as `status='conflict'`: the server rejected it as
+  /// a stale write (or the entity is gone). It is excluded from
+  /// [pendingForActiveGroup], and so are later rows of the same entity, until
+  /// the user resolves it.
+  Future<void> markConflict(String id) async {
+    await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
+      const OutboxEntriesCompanion(status: Value('conflict')),
+    );
+    notifyListeners();
+  }
+
+  /// Sets the baseline version of every still-pending row of
+  /// [entityType]/[entityId], after the user resolved a conflict on it, so
+  /// the held rows replay against the version the server now has.
+  Future<void> rebaseEntity(
+    String entityType,
+    String entityId,
+    int version,
+  ) async {
+    final rows =
+        await (_db.select(_db.outboxEntries)
+              ..where((t) => t.entityType.equals(entityType))
+              ..where((t) => t.status.equals('pending'))
+              ..where((t) => t.baselineVersion.isNotNull()))
+            .get();
+    var changed = false;
+    for (final r in rows) {
+      if (_toRecord(r).entityId != entityId) continue;
+      await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(r.id)))
+          .write(OutboxEntriesCompanion(baselineVersion: Value(version)));
+      changed = true;
+    }
+    if (changed) notifyListeners();
+  }
+
+  /// Puts the parked conflict row [id] back in the queue after the user
+  /// decided, keeping its position (later rows of the entity wait behind it).
+  /// [payload] / [operation] replace the queued write (a merge, or a recreate
+  /// of a deleted entity); [baselineVersion] is the version it now builds on.
+  ///
+  /// The row gets a fresh idempotency key: the backend stored the rejected
+  /// attempt's 409 under the old one and would replay it.
+  Future<void> requeueResolved(
+    String id, {
+    required Map<String, dynamic> payload,
+    required OutboxOperation operation,
+    int? baselineVersion,
+  }) async {
+    await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
+      OutboxEntriesCompanion(
+        payloadJson: Value(jsonEncode(payload)),
+        operation: Value(operation.value),
+        baselineVersion: Value(baselineVersion),
+        idempotencyKey: Value(_generateIdempotencyKey()),
+        status: const Value('pending'),
+        attempts: const Value(0),
+      ),
+    );
+    notifyListeners();
+  }
+
+  /// Deletes every still-pending row of [entityType]/[entityId] (writes to
+  /// an entity the user decided to drop or that no longer exists). Returns
+  /// how many were removed.
+  Future<int> discardPendingForEntity(
+    String entityType,
+    String entityId,
+  ) async {
+    final rows =
+        await (_db.select(_db.outboxEntries)
+              ..where((t) => t.entityType.equals(entityType))
+              ..where((t) => t.status.equals('pending')))
+            .get();
+    var removed = 0;
+    for (final r in rows) {
+      if (_toRecord(r).entityId != entityId) continue;
+      await (_db.delete(
+        _db.outboxEntries,
+      )..where((t) => t.id.equals(r.id))).go();
+      removed++;
+    }
+    if (removed > 0) notifyListeners();
+    return removed;
+  }
+
+  /// Records [record] as an unresolved conflict (the user's pending choice)
+  /// and parks its row. [current] is the server's copy from the 409 body, or
+  /// null when [kind] is [ConflictKind.serverDeletedLocalEdited].
+  ///
+  /// Shared by the sync engine (replays) and [dispatch] (direct online
+  /// writes) so both surface in the same global banner.
+  Future<void> parkConflict(
+    OutboxRecord record, {
+    required ConflictKind kind,
+    Map<String, dynamic>? current,
+  }) async {
+    await _conflictStore?.recordConflict(
+      record: pendingConflictRecord(
+        record,
+        kind: kind,
+        current: current,
+        detectedAt: _clock(),
+      ),
+    );
+    await markConflict(record.id);
   }
 
   /// Marks the outbox row [id] as `failed` (a permanent 4xx rejection other
@@ -264,7 +448,7 @@ class OutboxController extends ChangeNotifier {
   Future<T> dispatch<T>(OutboxRecord record, Future<T> Function() call) async {
     markDispatching(record.entityId);
     try {
-      final result = await call();
+      final result = await runWithOutboxHeaders(record, call);
       await markSynced(record.id);
       return result;
     } catch (e) {
@@ -274,11 +458,39 @@ class OutboxController extends ChangeNotifier {
       )) {
         throw const QueuedOfflineException();
       }
+      if (await _parkIfStale(record, e)) rethrow;
       await discard(record.id);
       rethrow;
     } finally {
       markDispatchComplete(record.entityId);
     }
+  }
+
+  /// A direct write the server rejected as stale (or on an entity that no
+  /// longer exists) is kept as a conflict for the user to resolve instead of
+  /// being discarded. The error is still rethrown to the caller.
+  Future<bool> _parkIfStale(OutboxRecord record, Object error) async {
+    if (!record.operation.mutatesExisting || record.baselineVersion == null) {
+      return false;
+    }
+    final conflict = versionConflictOf(error);
+    try {
+      if (conflict != null) {
+        await parkConflict(
+          record,
+          kind: ConflictKind.versionConflict,
+          current: conflict.current,
+        );
+        return true;
+      }
+      if (isEntityGone(error) && record.operation == OutboxOperation.update) {
+        await parkConflict(record, kind: ConflictKind.serverDeletedLocalEdited);
+        return true;
+      }
+    } catch (_) {
+      // Fall back to the old behaviour (discard) if parking itself failed.
+    }
+    return false;
   }
 
   /// True when [error] means the request got no response at all. For a
@@ -321,6 +533,7 @@ class OutboxController extends ChangeNotifier {
     String clientId,
     String serverId, {
     DateTime? baselineUpdatedAt,
+    int? baselineVersion,
   }) async {
     final rows = await (_db.select(
       _db.outboxEntries,
@@ -338,6 +551,12 @@ class OutboxController extends ChangeNotifier {
           baselineUpdatedAt:
               r.baselineUpdatedAt == null && baselineUpdatedAt != null
               ? Value(baselineUpdatedAt.millisecondsSinceEpoch)
+              : const Value.absent(),
+          baselineVersion:
+              r.baselineVersion == null &&
+                  baselineVersion != null &&
+                  r.operation != OutboxOperation.create.value
+              ? Value(baselineVersion)
               : const Value.absent(),
         ),
       );
@@ -390,6 +609,7 @@ class OutboxRecord {
     this.attempts = 0,
     this.baselineUpdatedAt,
     this.baselineDeleted = false,
+    this.baselineVersion,
   });
 
   final String id;
@@ -418,4 +638,9 @@ class OutboxRecord {
   /// The resolver compares this against the live server's presence to
   /// classify delete-vs-edit verdicts (D-06, D-08).
   final bool baselineDeleted;
+
+  /// Server `version` of the entity when the write was queued; sent as
+  /// `If-Match`. `null` for creates, entities without a version, and rows
+  /// queued before the backend sent versions (those replay last-write-wins).
+  final int? baselineVersion;
 }

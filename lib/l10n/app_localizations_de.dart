@@ -27916,4 +27916,80 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesReadingSubMeterRequired => 'Unterzähler wählen';
+
+  @override
+  String get conflictKindVersionConflict => 'Anderswo bearbeitet';
+
+  @override
+  String get syncDiagnosticsConflictVersion => 'anderswo bearbeitet';
+
+  @override
+  String get conflictResolveTitle => 'Konflikt lösen';
+
+  @override
+  String get conflictResolveIntro =>
+      'Dies wurde auf dem Server geändert, während du nicht synchronisierte Änderungen hattest. Wähle die Version, die bleiben soll, oder entscheide Feld für Feld.';
+
+  @override
+  String get conflictResolveDeleteIntro =>
+      'Du hast dies gelöscht, aber es wurde inzwischen auf dem Server geändert. Trotzdem löschen oder die Version des Servers behalten?';
+
+  @override
+  String get conflictResolveGoneIntro =>
+      'Dies wurde auf dem Server gelöscht, aber du hast noch nicht synchronisierte Änderungen. Aus deinen Änderungen neu erstellen oder verwerfen.';
+
+  @override
+  String get conflictResolveNoDiff =>
+      'Keine Felder unterscheiden sich. Deine Änderung kann unverändert übernommen werden.';
+
+  @override
+  String get conflictFieldMine => 'Meins';
+
+  @override
+  String get conflictFieldServer => 'Server';
+
+  @override
+  String get conflictFieldEmpty => '(leer)';
+
+  @override
+  String get conflictKeepMine => 'Meins behalten';
+
+  @override
+  String get conflictKeepServer => 'Server behalten';
+
+  @override
+  String get conflictMerge => 'Auswahl zusammenführen';
+
+  @override
+  String get conflictRecreate => 'Neu erstellen';
+
+  @override
+  String get conflictDiscard => 'Verwerfen';
+
+  @override
+  String get conflictResolveError =>
+      'Deine Auswahl konnte nicht angewendet werden. Versuche es erneut.';
+
+  @override
+  String conflictBannerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Konflikte',
+      one: '1 Konflikt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conflictBannerResolve => 'Lösen';
+
+  @override
+  String get conflictListTitle => 'Zu lösende Konflikte';
+
+  @override
+  String get conflictListEmpty => 'Keine Konflikte zu lösen.';
+
+  @override
+  String get conflictUnnamedEntity => 'Unbenannter Eintrag';
 }

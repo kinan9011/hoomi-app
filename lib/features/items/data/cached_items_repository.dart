@@ -141,17 +141,19 @@ class CachedItemsRepository implements ItemsRepository {
   /// created it and the server has never seen the id) or absent from
   /// the cache. The engine falls back to the D-04 server path when the
   /// baseline is `null` (CONFLICT-01, D-01, D-04).
-  Future<({DateTime? updatedAt, bool deleted})> _readBaseline(
+  Future<({DateTime? updatedAt, bool deleted, int? version})> _readBaseline(
     int? groupId,
     String entityId,
   ) async {
-    if (groupId == null) return (updatedAt: null, deleted: false);
+    if (groupId == null) {
+      return (updatedAt: null, deleted: false, version: null);
+    }
     final raw = await _readJson(groupId, entityId);
-    if (raw == null) return (updatedAt: null, deleted: false);
+    if (raw == null) return (updatedAt: null, deleted: false, version: null);
     try {
       final decoded = jsonDecode(raw);
       if (decoded is! Map<String, dynamic>) {
-        return (updatedAt: null, deleted: false);
+        return (updatedAt: null, deleted: false, version: null);
       }
       final updated = decoded['updatedAt'];
       final DateTime? updatedAt = updated is String
@@ -160,9 +162,14 @@ class CachedItemsRepository implements ItemsRepository {
           ? DateTime.fromMillisecondsSinceEpoch(updated, isUtc: true)
           : null;
       final deleted = decoded['deleted'] == true;
-      return (updatedAt: updatedAt, deleted: deleted);
+      final version = decoded['version'];
+      return (
+        updatedAt: updatedAt,
+        deleted: deleted,
+        version: version is num ? version.toInt() : null,
+      );
     } catch (_) {
-      return (updatedAt: null, deleted: false);
+      return (updatedAt: null, deleted: false, version: null);
     }
   }
 
@@ -647,6 +654,7 @@ class CachedItemsRepository implements ItemsRepository {
       },
       baselineUpdatedAt: baseline.updatedAt,
       baselineDeleted: baseline.deleted,
+      baselineVersion: baseline.version,
     );
     return _dispatchUpdate(
       record,
@@ -676,6 +684,7 @@ class CachedItemsRepository implements ItemsRepository {
       payload: {'id': id, 'kind': 'patch', 'request': request.toJson()},
       baselineUpdatedAt: baseline.updatedAt,
       baselineDeleted: baseline.deleted,
+      baselineVersion: baseline.version,
     );
     return _dispatchUpdate(
       record,
@@ -724,6 +733,7 @@ class CachedItemsRepository implements ItemsRepository {
       payload: {'id': id},
       baselineUpdatedAt: baseline.updatedAt,
       baselineDeleted: baseline.deleted,
+      baselineVersion: baseline.version,
     );
 
     if (groupId != null) {
@@ -936,6 +946,7 @@ class CachedItemsRepository implements ItemsRepository {
       );
     }
     final groupId = _groupId();
+    final baselineVersion = await _cachedMaintenanceVersion(groupId, entryId);
     if (groupId != null) {
       await _patchCachedMaintenance(
         groupId,
@@ -960,9 +971,10 @@ class CachedItemsRepository implements ItemsRepository {
         'name': request.name,
         'request': request.toJson(),
       },
+      baselineVersion: baselineVersion,
     );
     _pendingSyncRegistry?.markPending(entryId);
-    return outbox.dispatch(
+    final saved = await outbox.dispatch(
       record,
       () => _inner.updateMaintenanceEntry(
         entryId,
@@ -970,6 +982,16 @@ class CachedItemsRepository implements ItemsRepository {
         cancelToken: cancelToken,
       ),
     );
+    // The entries live inside cached item lists, not rows of their own:
+    // refresh the version there or the next edit would conflict with this one.
+    if (groupId != null && saved.version != null) {
+      await _patchCachedMaintenance(
+        groupId,
+        entryId,
+        (e) => e.copyWith(version: saved.version),
+      );
+    }
+    return saved;
   }
 
   @override
@@ -981,13 +1003,14 @@ class CachedItemsRepository implements ItemsRepository {
     if (outbox == null) {
       return _inner.deleteMaintenanceEntry(entryId, cancelToken: cancelToken);
     }
+    final groupId = _groupId();
     final record = await outbox.enqueue(
       entityType: _maintenanceEntityType,
       entityId: entryId,
       operation: OutboxOperation.delete,
       payload: {'id': entryId},
+      baselineVersion: await _cachedMaintenanceVersion(groupId, entryId),
     );
-    final groupId = _groupId();
     if (groupId != null) {
       await _patchCachedMaintenance(groupId, entryId, (_) => null);
     }
@@ -996,6 +1019,29 @@ class CachedItemsRepository implements ItemsRepository {
       record,
       () => _inner.deleteMaintenanceEntry(entryId, cancelToken: cancelToken),
     );
+  }
+
+  /// Server `version` of maintenance entry [entryId] in the cached item
+  /// maintenance lists; null when unknown (no `If-Match` is sent then).
+  Future<int?> _cachedMaintenanceVersion(int? groupId, String entryId) async {
+    if (groupId == null) return null;
+    final rows =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.equals(_entityType))
+              ..where((t) => t.entityId.like('maintenance:%'))
+              ..where((t) => t.deleted.equals(0)))
+            .get();
+    for (final row in rows) {
+      try {
+        for (final e in _decodeMaintenanceList(row.payloadJson)) {
+          if (e.id == entryId) return e.version;
+        }
+      } catch (_) {
+        continue;
+      }
+    }
+    return null;
   }
 
   /// Applies [change] to [entryId] in every cached item maintenance list of

@@ -314,6 +314,10 @@ class RecipeOut with _$RecipeOut {
     String? coverUrl,
     @Default(<RecipeOutSummary>[]) List<RecipeOutSummary> relatedRecipes,
     required bool isFavorite,
+
+    /// Row version for optimistic concurrency (`If-Match`). Null from a
+    /// backend that predates versions.
+    int? version,
   }) = _RecipeOut;
 
   factory RecipeOut.fromJson(Map<String, dynamic> json) =>

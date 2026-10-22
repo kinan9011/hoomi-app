@@ -33,7 +33,7 @@ import '../data/items_repository.dart';
 import '../data/lending_tab_controller.dart';
 import '../data/maintenance_tab_controller.dart';
 import '../models/item_models.dart';
-import 'conflict_review_sheet.dart';
+import '../../../core/offline/ui/conflict_review_sheet.dart';
 import 'widgets/duplicate_item_dialog.dart';
 import 'widgets/item_delete_dialog.dart';
 import 'widgets/item_detail_attachment_adder.dart';

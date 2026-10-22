@@ -6,7 +6,7 @@ import 'package:hoomi_app/core/offline/conflict_record_store_provider.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/offline_database_provider.dart';
 import 'package:hoomi_app/core/offline/outbox_controller_provider.dart';
-import 'package:hoomi_app/features/items/ui/conflict_review_providers.dart';
+import 'package:hoomi_app/core/offline/conflict_review_providers.dart';
 
 void main() {
   late AppDatabase db;

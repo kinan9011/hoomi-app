@@ -89,11 +89,11 @@ void main() {
     });
 
     test(
-      'fresh AppDatabase starts at schemaVersion=6 with all five tables',
+      'fresh AppDatabase starts at schemaVersion=7 with all five tables',
       () async {
         final db = AppDatabase.forTesting(NativeDatabase.memory());
         addTearDown(db.close);
-        expect(db.schemaVersion, 6);
+        expect(db.schemaVersion, 7);
         expect(await db.select(db.cachedEntities).get(), isEmpty);
         expect(await db.select(db.syncCursors).get(), isEmpty);
         expect(await db.select(db.outboxEntries).get(), isEmpty);
@@ -227,12 +227,63 @@ void main() {
 
         final db = AppDatabase.forTesting(NativeDatabase(dbFile));
         addTearDown(db.close);
-        expect(db.schemaVersion, 6);
+        expect(db.schemaVersion, 7);
         expect(await db.select(db.outboxEntries).get(), hasLength(5));
         expect(await db.select(db.conflictRecords).get(), isEmpty);
         expect(await db.select(db.attachmentUploadEntries).get(), isEmpty);
       },
     );
+
+    test('migration v6 to v7 adds outbox.baseline_version, keeping rows and '
+        'accepting the conflict status', () async {
+      final dir = Directory.systemTemp.createTempSync('hoomi_offline_v6_');
+      addTearDown(() {
+        try {
+          dir.deleteSync(recursive: true);
+        } catch (_) {}
+      });
+      final dbFile = File(p.join(dir.path, 'hoomi.db'));
+
+      // A v7 database with one row, rewound to what a v6 build left behind.
+      final first = AppDatabase.forTesting(NativeDatabase(dbFile));
+      await first
+          .into(first.outboxEntries)
+          .insert(
+            OutboxEntriesCompanion.insert(
+              id: 'v6-1',
+              groupId: 1,
+              entityType: 'item',
+              operation: 'update',
+              payloadJson: '{"id":"a"}',
+              createdAt: 1,
+              baselineUpdatedAt: const Value(99),
+            ),
+          );
+      await first.close();
+      final raw = sqlite3.open(dbFile.path);
+      raw.execute('ALTER TABLE outbox_entries DROP COLUMN baseline_version');
+      raw.execute('PRAGMA user_version = 6');
+      raw.dispose();
+
+      final db = AppDatabase.forTesting(NativeDatabase(dbFile));
+      addTearDown(db.close);
+      final row = (await db.select(db.outboxEntries).get()).single;
+      expect(row.id, 'v6-1');
+      expect(row.baselineUpdatedAt, 99);
+      expect(row.baselineVersion, equals(null));
+
+      await (db.update(
+        db.outboxEntries,
+      )..where((t) => t.id.equals('v6-1'))).write(
+        const OutboxEntriesCompanion(
+          baselineVersion: Value(7),
+          status: Value('conflict'),
+        ),
+      );
+      final updated = (await db.select(db.outboxEntries).get()).single;
+      expect(updated.baselineVersion, 7);
+      expect(updated.status, 'conflict');
+    });
 
     // Regression: onUpgrade's v1->v2 `createTable(outboxEntries)` builds
     // the current schema, and the v3/v5 `addColumn` steps then aborted the

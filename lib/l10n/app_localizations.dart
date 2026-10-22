@@ -46515,6 +46515,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a sub-meter'**
   String get utilitiesReadingSubMeterRequired;
+
+  /// Conflict kind: the server copy changed after the user's offline edit
+  ///
+  /// In en, this message translates to:
+  /// **'Edited elsewhere'**
+  String get conflictKindVersionConflict;
+
+  /// Short conflict kind label in sync diagnostics
+  ///
+  /// In en, this message translates to:
+  /// **'edited elsewhere'**
+  String get syncDiagnosticsConflictVersion;
+
+  /// Title of the conflict resolve sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve conflict'**
+  String get conflictResolveTitle;
+
+  /// Intro text of the conflict resolve sheet for an edit conflict
+  ///
+  /// In en, this message translates to:
+  /// **'This changed on the server while you had unsynced edits. Choose which version to keep, or pick field by field.'**
+  String get conflictResolveIntro;
+
+  /// Intro text of the resolve sheet when a queued delete conflicts
+  ///
+  /// In en, this message translates to:
+  /// **'You deleted this, but it was changed on the server in the meantime. Delete it anyway, or keep the server\'s version?'**
+  String get conflictResolveDeleteIntro;
+
+  /// Intro text of the resolve sheet when the server deleted the entity
+  ///
+  /// In en, this message translates to:
+  /// **'This was deleted on the server, but you still have unsynced edits. Recreate it from your edits, or discard them.'**
+  String get conflictResolveGoneIntro;
+
+  /// Shown when the queued write and the server copy have no differing field
+  ///
+  /// In en, this message translates to:
+  /// **'No fields differ. Your change can be applied as it is.'**
+  String get conflictResolveNoDiff;
+
+  /// Label of the user's value in a conflicting field
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get conflictFieldMine;
+
+  /// Label of the server's value in a conflicting field
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get conflictFieldServer;
+
+  /// Shown for an empty value in the conflict field diff
+  ///
+  /// In en, this message translates to:
+  /// **'(empty)'**
+  String get conflictFieldEmpty;
+
+  /// Resolve action: send the user's write on top of the server version
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get conflictKeepMine;
+
+  /// Resolve action: drop the user's write and take the server copy
+  ///
+  /// In en, this message translates to:
+  /// **'Keep server'**
+  String get conflictKeepServer;
+
+  /// Resolve action: send the user's write with the picked fields taken from the server
+  ///
+  /// In en, this message translates to:
+  /// **'Merge selection'**
+  String get conflictMerge;
+
+  /// Resolve action: create the deleted entity again from the user's edits
+  ///
+  /// In en, this message translates to:
+  /// **'Recreate'**
+  String get conflictRecreate;
+
+  /// Resolve action: drop the user's edits to an entity deleted on the server
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get conflictDiscard;
+
+  /// Error shown when resolving a conflict fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not apply your choice. Try again.'**
+  String get conflictResolveError;
+
+  /// Global sync banner: number of edits that conflict with the server and need the user's decision
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 conflict} other{{count} conflicts}}'**
+  String conflictBannerCount(int count);
+
+  /// Action label on the conflict banner and rows
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve'**
+  String get conflictBannerResolve;
+
+  /// Title of the sheet listing pending conflicts
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts to resolve'**
+  String get conflictListTitle;
+
+  /// Empty state of the pending conflicts sheet
+  ///
+  /// In en, this message translates to:
+  /// **'No conflicts to resolve.'**
+  String get conflictListEmpty;
+
+  /// Fallback title of a conflict row whose entity has no name
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed entry'**
+  String get conflictUnnamedEntity;
 }
 
 class _AppLocalizationsDelegate

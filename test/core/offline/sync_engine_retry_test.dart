@@ -284,8 +284,9 @@ void main() {
 
     await engine.flushOutbox();
 
+    // No pre-fetch any more: the repointed delete goes straight out.
     verify(
-      () => itemsRepository.fetchItem(
+      () => itemsRepository.deleteItem(
         'srv-1',
         cancelToken: any(named: 'cancelToken'),
       ),

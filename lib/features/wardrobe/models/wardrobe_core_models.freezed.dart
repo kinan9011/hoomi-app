@@ -2110,6 +2110,10 @@ mixin _$WardrobeItem {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  int? get version => throw _privateConstructorUsedError;
+
   /// Serializes this WardrobeItem to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -2146,6 +2150,7 @@ abstract class $WardrobeItemCopyWith<$Res> {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? updatedAt,
+    int? version,
   });
 
   $WardrobeItemAttributesCopyWith<$Res> get attributes;
@@ -2177,6 +2182,7 @@ class _$WardrobeItemCopyWithImpl<$Res, $Val extends WardrobeItem>
     Object? purchase = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
+    Object? version = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2220,6 +2226,10 @@ class _$WardrobeItemCopyWithImpl<$Res, $Val extends WardrobeItem>
                 ? _value.updatedAt
                 : updatedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            version: freezed == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -2278,6 +2288,7 @@ abstract class _$$WardrobeItemImplCopyWith<$Res>
       toJson: _nullableDateTimeToJson,
     )
     DateTime? updatedAt,
+    int? version,
   });
 
   @override
@@ -2310,6 +2321,7 @@ class __$$WardrobeItemImplCopyWithImpl<$Res>
     Object? purchase = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
+    Object? version = freezed,
   }) {
     return _then(
       _$WardrobeItemImpl(
@@ -2353,6 +2365,10 @@ class __$$WardrobeItemImplCopyWithImpl<$Res>
             ? _value.updatedAt
             : updatedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        version: freezed == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -2381,6 +2397,7 @@ class _$WardrobeItemImpl implements _WardrobeItem {
       toJson: _nullableDateTimeToJson,
     )
     this.updatedAt,
+    this.version,
   }) : _longTail = longTail;
 
   factory _$WardrobeItemImpl.fromJson(Map<String, dynamic> json) =>
@@ -2418,9 +2435,14 @@ class _$WardrobeItemImpl implements _WardrobeItem {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? updatedAt;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  final int? version;
+
   @override
   String toString() {
-    return 'WardrobeItem(id: $id, groupId: $groupId, name: $name, description: $description, brand: $brand, attributes: $attributes, longTail: $longTail, purchase: $purchase, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'WardrobeItem(id: $id, groupId: $groupId, name: $name, description: $description, brand: $brand, attributes: $attributes, longTail: $longTail, purchase: $purchase, createdAt: $createdAt, updatedAt: $updatedAt, version: $version)';
   }
 
   @override
@@ -2442,7 +2464,8 @@ class _$WardrobeItemImpl implements _WardrobeItem {
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt));
+                other.updatedAt == updatedAt) &&
+            (identical(other.version, version) || other.version == version));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2459,6 +2482,7 @@ class _$WardrobeItemImpl implements _WardrobeItem {
     purchase,
     createdAt,
     updatedAt,
+    version,
   );
 
   /// Create a copy of WardrobeItem
@@ -2495,6 +2519,7 @@ abstract class _WardrobeItem implements WardrobeItem {
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? updatedAt,
+    final int? version,
   }) = _$WardrobeItemImpl;
 
   factory _WardrobeItem.fromJson(Map<String, dynamic> json) =
@@ -2524,6 +2549,11 @@ abstract class _WardrobeItem implements WardrobeItem {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get updatedAt;
+
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  int? get version;
 
   /// Create a copy of WardrobeItem
   /// with the given fields replaced by the non-null parameter values.

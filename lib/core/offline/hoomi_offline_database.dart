@@ -98,6 +98,10 @@ class AttachmentUploadEntries extends Table {
 /// and `baseline_deleted` (CONFLICT-01, D-01) so the resolver can compare
 /// the queued mutation against the server version captured at enqueue
 /// time.
+///
+/// v7 adds `baseline_version` (the entity `version` the queued write was
+/// based on, sent as `If-Match`) and the `conflict` status: a row the
+/// server rejected as a stale write, parked until the user resolves it.
 class OutboxEntries extends Table {
   TextColumn get id => text()();
   IntColumn get groupId => integer().named('group_id')();
@@ -113,6 +117,11 @@ class OutboxEntries extends Table {
       integer().named('baseline_updated_at').nullable()();
   IntColumn get baselineDeleted =>
       integer().named('baseline_deleted').withDefault(const Constant(0))();
+
+  /// Server `version` of the entity when the write was queued; null for
+  /// creates and for entities without a version.
+  IntColumn get baselineVersion =>
+      integer().named('baseline_version').nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -142,7 +151,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -212,6 +221,11 @@ class AppDatabase extends _$AppDatabase {
           'CREATE INDEX IF NOT EXISTS idx_attachment_group_status '
           'ON attachment_upload_entries (group_id, status, next_attempt_at)',
         );
+      }
+      // A DB created at v1 gets the current outbox table from createTable
+      // above (already including this column), so only v2+ add it.
+      if (from >= 2 && from < 7) {
+        await m.addColumn(outboxEntries, outboxEntries.baselineVersion);
       }
     },
     beforeOpen: (details) async {

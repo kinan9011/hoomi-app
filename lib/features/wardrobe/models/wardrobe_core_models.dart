@@ -211,6 +211,10 @@ class WardrobeItem with _$WardrobeItem {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? updatedAt,
+
+    /// Row version for optimistic concurrency (`If-Match`). Null from a
+    /// backend that predates versions.
+    int? version,
   }) = _WardrobeItem;
 
   factory WardrobeItem.fromJson(Map<String, dynamic> json) =>

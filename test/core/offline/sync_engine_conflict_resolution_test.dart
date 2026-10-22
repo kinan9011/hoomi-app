@@ -71,25 +71,17 @@ void main() {
     );
   }
 
-  group('LWW item update', () {
+  group('item update (server-side version check)', () {
     test(
-      'server newer: cache overwritten with server, trace inserted',
+      'replays the update without a pre-fetch and caches the response',
       () async {
-        when(
-          () => itemsRepository.fetchItem(
-            'x',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer(
-          (_) async => detail('x', updatedAt: DateTime.utc(2026, 7, 5)),
-        );
         when(
           () => itemsRepository.updateItem(
             any(),
             any(),
             cancelToken: any(named: 'cancelToken'),
           ),
-        ).thenAnswer((_) async => detail('x'));
+        ).thenAnswer((_) async => detail('x').copyWith(version: 4));
 
         await outbox.enqueue(
           entityType: 'item',
@@ -103,208 +95,115 @@ void main() {
               locationId: 'l',
             ).toJson(),
           },
-          baselineUpdatedAt: DateTime.utc(2026, 7, 1),
+          baselineVersion: 3,
         );
 
         await engine.flushOutbox();
 
         verifyNever(
-          () => itemsRepository.updateItem(
-            any(),
+          () => itemsRepository.fetchItem(
             any(),
             cancelToken: any(named: 'cancelToken'),
           ),
         );
+        verify(
+          () => itemsRepository.updateItem(
+            'x',
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
         final cached = await db.select(db.cachedEntities).getSingle();
         final decoded = jsonDecode(cached.payloadJson) as Map<String, dynamic>;
-        expect(decoded['id'], 'x');
-        final traces = await store.unreviewedForGroup(groupId: activeGroupId);
-        expect(traces, hasLength(1));
-        expect(traces.single.kind, ConflictKind.lwwServerNewer);
+        expect(decoded['version'], 4);
+        expect(await outbox.pendingForActiveGroup(), isEmpty);
+        // A clean replay is not a conflict: nothing to review.
+        expect(await store.unreviewedForGroup(groupId: activeGroupId), isEmpty);
       },
     );
 
-    test('local newer: updateItem replayed, trace inserted', () async {
-      when(
-        () => itemsRepository.fetchItem(
-          'y',
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (_) async => detail('y', updatedAt: DateTime.utc(2026, 7, 1)),
-      );
+    test('404 on an update with a baseline version parks '
+        'serverDeletedLocalEdited', () async {
       when(
         () => itemsRepository.updateItem(
           any(),
           any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer((_) async => detail('y'));
-
-      await outbox.enqueue(
-        entityType: 'item',
-        entityId: 'y',
-        operation: OutboxOperation.update,
-        payload: {
-          'id': 'y',
-          'kind': 'put',
-          'request': const ItemUpdateRequest(
-            name: 'Local',
-            locationId: 'l',
-          ).toJson(),
-        },
-        baselineUpdatedAt: DateTime.utc(2026, 7, 5),
-      );
-
-      await engine.flushOutbox();
-
-      verify(
-        () => itemsRepository.updateItem(
-          'y',
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
-      final traces = await store.unreviewedForGroup(groupId: activeGroupId);
-      expect(traces, hasLength(1));
-      expect(traces.single.kind, ConflictKind.lwwLocalNewer);
-    });
-
-    test('fetchItem succeeds + divergent content: LwwServerNewer trace, '
-        'cache overwritten', () async {
-      when(
-        () => itemsRepository.fetchItem(
-          'diverge',
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (_) async => detail('diverge', updatedAt: DateTime.utc(2026, 7, 5)),
-      );
-      when(
-        () => itemsRepository.updateItem(
-          any(),
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => detail('diverge'));
-
-      await outbox.enqueue(
-        entityType: 'item',
-        entityId: 'diverge',
-        operation: OutboxOperation.update,
-        payload: {
-          'id': 'diverge',
-          'kind': 'put',
-          'request': const ItemUpdateRequest(
-            name: 'Local',
-            locationId: 'l',
-          ).toJson(),
-        },
-        baselineUpdatedAt: DateTime.utc(2026, 7, 1),
-      );
-
-      await engine.flushOutbox();
-
-      verifyNever(
-        () => itemsRepository.updateItem(
-          any(),
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      );
-      final traces = await store.unreviewedForGroup(groupId: activeGroupId);
-      expect(traces, hasLength(1));
-      expect(traces.single.kind, ConflictKind.lwwServerNewer);
-      final cached = await db.select(db.cachedEntities).getSingle();
-      final decoded = jsonDecode(cached.payloadJson) as Map<String, dynamic>;
-      expect(decoded['id'], 'diverge');
-    });
-
-    test(
-      'server 404 + pending update: serverDeletedLocalEdited trace',
-      () async {
-        when(
-          () => itemsRepository.fetchItem(
-            'gone',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenThrow(
-          DioException(
+      ).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: '/items/gone'),
+          response: Response<dynamic>(
             requestOptions: RequestOptions(path: '/items/gone'),
-            response: Response<dynamic>(
-              requestOptions: RequestOptions(path: '/items/gone'),
-              statusCode: 404,
-            ),
+            statusCode: 404,
           ),
-        );
+        ),
+      );
 
-        await outbox.enqueue(
-          entityType: 'item',
-          entityId: 'gone',
-          operation: OutboxOperation.update,
-          payload: {
-            'id': 'gone',
-            'kind': 'put',
-            'request': const ItemUpdateRequest(
-              name: 'Local',
-              locationId: 'l',
-            ).toJson(),
-          },
-          baselineUpdatedAt: DateTime.utc(2026, 7, 1),
-        );
+      await outbox.enqueue(
+        entityType: 'item',
+        entityId: 'gone',
+        operation: OutboxOperation.update,
+        payload: {
+          'id': 'gone',
+          'kind': 'put',
+          'request': const ItemUpdateRequest(
+            name: 'Local',
+            locationId: 'l',
+          ).toJson(),
+        },
+        baselineVersion: 2,
+      );
 
-        await engine.flushOutbox();
+      await engine.flushOutbox();
 
-        final traces = await store.unreviewedForGroup(groupId: activeGroupId);
-        expect(traces, hasLength(1));
-        expect(traces.single.kind, ConflictKind.serverDeletedLocalEdited);
-      },
-    );
+      final pending = await store.pendingForGroup(groupId: activeGroupId);
+      expect(pending, hasLength(1));
+      expect(pending.single.kind, ConflictKind.serverDeletedLocalEdited);
+      expect(pending.single.serverSnapshotJson, isNull);
+      expect(await outbox.conflictsForActiveGroup(), hasLength(1));
+      expect(await outbox.pendingForActiveGroup(), isEmpty);
+    });
 
-    test(
-      'DioException during fetchItem: retryNextCycle, outbox stays pending',
-      () async {
-        when(
-          () => itemsRepository.fetchItem(
-            'transient',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenThrow(
-          DioException(
-            requestOptions: RequestOptions(path: '/items/transient'),
-          ),
-        );
+    test('transient failure: row stays pending, nothing parked', () async {
+      when(
+        () => itemsRepository.updateItem(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        DioException(requestOptions: RequestOptions(path: '/items/transient')),
+      );
 
-        await outbox.enqueue(
-          entityType: 'item',
-          entityId: 'transient',
-          operation: OutboxOperation.update,
-          payload: {
-            'id': 'transient',
-            'kind': 'put',
-            'request': const ItemUpdateRequest(
-              name: 'Local',
-              locationId: 'l',
-            ).toJson(),
-          },
-          baselineUpdatedAt: DateTime.utc(2026, 7, 1),
-        );
+      await outbox.enqueue(
+        entityType: 'item',
+        entityId: 'transient',
+        operation: OutboxOperation.update,
+        payload: {
+          'id': 'transient',
+          'kind': 'put',
+          'request': const ItemUpdateRequest(
+            name: 'Local',
+            locationId: 'l',
+          ).toJson(),
+        },
+        baselineVersion: 1,
+      );
 
-        await engine.flushOutbox();
+      await engine.flushOutbox();
 
-        final rows = await outbox.pendingForActiveGroup();
-        expect(rows, hasLength(1));
-        final traces = await store.unreviewedForGroup(groupId: activeGroupId);
-        expect(traces, isEmpty);
-      },
-    );
+      expect(await outbox.pendingForActiveGroup(), hasLength(1));
+      expect(await store.pendingForGroup(groupId: activeGroupId), isEmpty);
+    });
   });
 
   group('item delete', () {
-    test('server 404 with pending delete: convergedSync, no trace', () async {
+    test('404 on a pending delete: both sides deleted, row synced, no '
+        'conflict', () async {
       when(
-        () => itemsRepository.fetchItem(
-          'gone2',
+        () => itemsRepository.deleteItem(
+          any(),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenThrow(
@@ -322,59 +221,42 @@ void main() {
         entityId: 'gone2',
         operation: OutboxOperation.delete,
         payload: {'id': 'gone2'},
-        baselineUpdatedAt: DateTime.utc(2026, 7, 1),
+        baselineVersion: 1,
       );
 
       await engine.flushOutbox();
 
-      final traces = await store.unreviewedForGroup(groupId: activeGroupId);
-      expect(traces, isEmpty);
-      final rows = await outbox.pendingForActiveGroup();
-      expect(rows, isEmpty);
+      expect(await store.pendingForGroup(groupId: activeGroupId), isEmpty);
+      expect(await outbox.pendingForActiveGroup(), isEmpty);
+      expect(await outbox.conflictsForActiveGroup(), isEmpty);
     });
 
-    test(
-      'server has content + pending delete: localDeletedServerEdited trace',
-      () async {
-        when(
-          () => itemsRepository.fetchItem(
-            'still-here',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-          // Server edited after the baseline (explicit UTC so the verdict
-          // doesn't depend on the machine's time zone).
-        ).thenAnswer(
-          (_) async =>
-              detail('still-here', updatedAt: DateTime.utc(2026, 7, 5)),
-        );
-        when(
-          () => itemsRepository.deleteItem(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async {});
+    test('plain delete: replayed once', () async {
+      when(
+        () => itemsRepository.deleteItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
 
-        await outbox.enqueue(
-          entityType: 'item',
-          entityId: 'still-here',
-          operation: OutboxOperation.delete,
-          payload: {'id': 'still-here'},
-          baselineUpdatedAt: DateTime.utc(2026, 7, 1),
-        );
+      await outbox.enqueue(
+        entityType: 'item',
+        entityId: 'del',
+        operation: OutboxOperation.delete,
+        payload: {'id': 'del'},
+        baselineVersion: 5,
+      );
 
-        await engine.flushOutbox();
+      await engine.flushOutbox();
 
-        final traces = await store.unreviewedForGroup(groupId: activeGroupId);
-        expect(traces, hasLength(1));
-        expect(traces.single.kind, ConflictKind.localDeletedServerEdited);
-        verify(
-          () => itemsRepository.deleteItem(
-            'still-here',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).called(1);
-      },
-    );
+      verify(
+        () => itemsRepository.deleteItem(
+          'del',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+      expect(await outbox.pendingForActiveGroup(), isEmpty);
+    });
   });
 
   group('physical counter dedup (D-13)', () {

@@ -55,6 +55,10 @@ class ItemSummary with _$ItemSummary {
     @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? warrantyExpires,
     String? barcode,
+
+    /// Row version for optimistic concurrency (`If-Match`). Null from a
+    /// backend that predates versions.
+    int? version,
   }) = _ItemSummary;
 
   factory ItemSummary.fromJson(Map<String, dynamic> json) =>
@@ -172,6 +176,10 @@ class ItemDetail with _$ItemDetail {
 
     /// Template the item was created from (TPL7); null otherwise.
     String? templateId,
+
+    /// Row version for optimistic concurrency (`If-Match`). Null from a
+    /// backend that predates versions.
+    int? version,
   }) = _ItemDetail;
 
   factory ItemDetail.fromJson(Map<String, dynamic> json) =>
@@ -369,6 +377,10 @@ class MaintenanceEntrySummary with _$MaintenanceEntrySummary {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num cost,
     @Default(0) int recurringIntervalDays,
     String? itemName,
+
+    /// Row version for optimistic concurrency (`If-Match`). Null from a
+    /// backend that predates versions.
+    int? version,
   }) = _MaintenanceEntrySummary;
 
   factory MaintenanceEntrySummary.fromJson(Map<String, dynamic> json) =>
@@ -905,6 +917,10 @@ class ItemTemplateOut with _$ItemTemplateOut {
 
     /// Live (not trashed) items created from this template (TPL7).
     @Default(0) int usageCount,
+
+    /// Row version for optimistic concurrency (`If-Match`). Null from a
+    /// backend that predates versions.
+    int? version,
   }) = _ItemTemplateOut;
 
   factory ItemTemplateOut.fromJson(Map<String, dynamic> json) =>

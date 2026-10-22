@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../env.dart';
 import '../logging/logs.dart';
+import '../offline/outbox_headers.dart';
 import 'auth_api_paths.dart';
 import 'auth_token_store.dart';
 import 'interceptors/auth_interceptor.dart';
@@ -103,6 +104,9 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(
     GroupHeaderInterceptor(readGroupId: () => ref.read(activeGroupIdProvider)),
   );
+  // Adds Idempotency-Key / If-Match to the write of an outbox dispatch
+  // (see runWithOutboxHeaders); every other request passes untouched.
+  dio.interceptors.add(OutboxHeadersInterceptor());
   dio.interceptors.add(LoggingInterceptor());
   dio.interceptors.add(ErrorInterceptor());
 

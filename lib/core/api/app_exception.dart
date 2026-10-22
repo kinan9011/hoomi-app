@@ -77,8 +77,29 @@ class FilamentHasSpoolsException extends AppException {
 /// HTTP 409 — optimistic-concurrency retry exhaustion on spool weight write
 /// (`/use`, `/measure`, `/adjust-weight`). Caller should refetch the spool
 /// and offer the user a single manual retry.
+///
+/// Also the carrier of the backend's stale-write rejection
+/// (`{"error":"version conflict","code":"version_conflict","current":{…}}`):
+/// [ApiErrorMapper] keeps the whole body in [details], so [isVersionConflict]
+/// and [current] expose the code and the server's current entity.
 class ConflictException extends AppException {
   const ConflictException({required super.message, super.code, super.details});
+
+  /// `code` the backend sends when an `If-Match` version check fails.
+  static const versionConflictCode = 'version_conflict';
+
+  /// True when the write was rejected because the entity changed since the
+  /// version the client based it on.
+  bool get isVersionConflict => code == versionConflictCode;
+
+  /// The server's current copy of the entity from a version-conflict body;
+  /// null for other 409s or when the body carries none.
+  Map<String, dynamic>? get current {
+    final body = details;
+    if (body is! Map) return null;
+    final value = body['current'];
+    return value is Map ? Map<String, dynamic>.from(value) : null;
+  }
 }
 
 /// English placeholders [ApiErrorMapper] uses when the server sent no message.

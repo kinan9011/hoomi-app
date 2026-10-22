@@ -920,6 +920,17 @@ class $OutboxEntriesTable extends OutboxEntries
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _baselineVersionMeta = const VerificationMeta(
+    'baselineVersion',
+  );
+  @override
+  late final GeneratedColumn<int> baselineVersion = GeneratedColumn<int>(
+    'baseline_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -934,6 +945,7 @@ class $OutboxEntriesTable extends OutboxEntries
     status,
     baselineUpdatedAt,
     baselineDeleted,
+    baselineVersion,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1040,6 +1052,15 @@ class $OutboxEntriesTable extends OutboxEntries
         ),
       );
     }
+    if (data.containsKey('baseline_version')) {
+      context.handle(
+        _baselineVersionMeta,
+        baselineVersion.isAcceptableOrUnknown(
+          data['baseline_version']!,
+          _baselineVersionMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1097,6 +1118,10 @@ class $OutboxEntriesTable extends OutboxEntries
         DriftSqlType.int,
         data['${effectivePrefix}baseline_deleted'],
       )!,
+      baselineVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}baseline_version'],
+      ),
     );
   }
 
@@ -1119,6 +1144,10 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
   final String status;
   final int? baselineUpdatedAt;
   final int baselineDeleted;
+
+  /// Server `version` of the entity when the write was queued; null for
+  /// creates and for entities without a version.
+  final int? baselineVersion;
   const OutboxEntry({
     required this.id,
     required this.groupId,
@@ -1132,6 +1161,7 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     required this.status,
     this.baselineUpdatedAt,
     required this.baselineDeleted,
+    this.baselineVersion,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1154,6 +1184,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       map['baseline_updated_at'] = Variable<int>(baselineUpdatedAt);
     }
     map['baseline_deleted'] = Variable<int>(baselineDeleted);
+    if (!nullToAbsent || baselineVersion != null) {
+      map['baseline_version'] = Variable<int>(baselineVersion);
+    }
     return map;
   }
 
@@ -1177,6 +1210,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           ? const Value.absent()
           : Value(baselineUpdatedAt),
       baselineDeleted: Value(baselineDeleted),
+      baselineVersion: baselineVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(baselineVersion),
     );
   }
 
@@ -1198,6 +1234,7 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       status: serializer.fromJson<String>(json['status']),
       baselineUpdatedAt: serializer.fromJson<int?>(json['baselineUpdatedAt']),
       baselineDeleted: serializer.fromJson<int>(json['baselineDeleted']),
+      baselineVersion: serializer.fromJson<int?>(json['baselineVersion']),
     );
   }
   @override
@@ -1216,6 +1253,7 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       'status': serializer.toJson<String>(status),
       'baselineUpdatedAt': serializer.toJson<int?>(baselineUpdatedAt),
       'baselineDeleted': serializer.toJson<int>(baselineDeleted),
+      'baselineVersion': serializer.toJson<int?>(baselineVersion),
     };
   }
 
@@ -1232,6 +1270,7 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     String? status,
     Value<int?> baselineUpdatedAt = const Value.absent(),
     int? baselineDeleted,
+    Value<int?> baselineVersion = const Value.absent(),
   }) => OutboxEntry(
     id: id ?? this.id,
     groupId: groupId ?? this.groupId,
@@ -1249,6 +1288,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
         ? baselineUpdatedAt.value
         : this.baselineUpdatedAt,
     baselineDeleted: baselineDeleted ?? this.baselineDeleted,
+    baselineVersion: baselineVersion.present
+        ? baselineVersion.value
+        : this.baselineVersion,
   );
   OutboxEntry copyWithCompanion(OutboxEntriesCompanion data) {
     return OutboxEntry(
@@ -1274,6 +1316,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       baselineDeleted: data.baselineDeleted.present
           ? data.baselineDeleted.value
           : this.baselineDeleted,
+      baselineVersion: data.baselineVersion.present
+          ? data.baselineVersion.value
+          : this.baselineVersion,
     );
   }
 
@@ -1291,7 +1336,8 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           ..write('sessionId: $sessionId, ')
           ..write('status: $status, ')
           ..write('baselineUpdatedAt: $baselineUpdatedAt, ')
-          ..write('baselineDeleted: $baselineDeleted')
+          ..write('baselineDeleted: $baselineDeleted, ')
+          ..write('baselineVersion: $baselineVersion')
           ..write(')'))
         .toString();
   }
@@ -1310,6 +1356,7 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     status,
     baselineUpdatedAt,
     baselineDeleted,
+    baselineVersion,
   );
   @override
   bool operator ==(Object other) =>
@@ -1326,7 +1373,8 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           other.sessionId == this.sessionId &&
           other.status == this.status &&
           other.baselineUpdatedAt == this.baselineUpdatedAt &&
-          other.baselineDeleted == this.baselineDeleted);
+          other.baselineDeleted == this.baselineDeleted &&
+          other.baselineVersion == this.baselineVersion);
 }
 
 class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
@@ -1342,6 +1390,7 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
   final Value<String> status;
   final Value<int?> baselineUpdatedAt;
   final Value<int> baselineDeleted;
+  final Value<int?> baselineVersion;
   final Value<int> rowid;
   const OutboxEntriesCompanion({
     this.id = const Value.absent(),
@@ -1356,6 +1405,7 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     this.status = const Value.absent(),
     this.baselineUpdatedAt = const Value.absent(),
     this.baselineDeleted = const Value.absent(),
+    this.baselineVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   OutboxEntriesCompanion.insert({
@@ -1371,6 +1421,7 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     this.status = const Value.absent(),
     this.baselineUpdatedAt = const Value.absent(),
     this.baselineDeleted = const Value.absent(),
+    this.baselineVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        groupId = Value(groupId),
@@ -1391,6 +1442,7 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     Expression<String>? status,
     Expression<int>? baselineUpdatedAt,
     Expression<int>? baselineDeleted,
+    Expression<int>? baselineVersion,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1406,6 +1458,7 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
       if (status != null) 'status': status,
       if (baselineUpdatedAt != null) 'baseline_updated_at': baselineUpdatedAt,
       if (baselineDeleted != null) 'baseline_deleted': baselineDeleted,
+      if (baselineVersion != null) 'baseline_version': baselineVersion,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1423,6 +1476,7 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     Value<String>? status,
     Value<int?>? baselineUpdatedAt,
     Value<int>? baselineDeleted,
+    Value<int?>? baselineVersion,
     Value<int>? rowid,
   }) {
     return OutboxEntriesCompanion(
@@ -1438,6 +1492,7 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
       status: status ?? this.status,
       baselineUpdatedAt: baselineUpdatedAt ?? this.baselineUpdatedAt,
       baselineDeleted: baselineDeleted ?? this.baselineDeleted,
+      baselineVersion: baselineVersion ?? this.baselineVersion,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1481,6 +1536,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     if (baselineDeleted.present) {
       map['baseline_deleted'] = Variable<int>(baselineDeleted.value);
     }
+    if (baselineVersion.present) {
+      map['baseline_version'] = Variable<int>(baselineVersion.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1502,6 +1560,7 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
           ..write('status: $status, ')
           ..write('baselineUpdatedAt: $baselineUpdatedAt, ')
           ..write('baselineDeleted: $baselineDeleted, ')
+          ..write('baselineVersion: $baselineVersion, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3669,6 +3728,7 @@ typedef $$OutboxEntriesTableCreateCompanionBuilder =
       Value<String> status,
       Value<int?> baselineUpdatedAt,
       Value<int> baselineDeleted,
+      Value<int?> baselineVersion,
       Value<int> rowid,
     });
 typedef $$OutboxEntriesTableUpdateCompanionBuilder =
@@ -3685,6 +3745,7 @@ typedef $$OutboxEntriesTableUpdateCompanionBuilder =
       Value<String> status,
       Value<int?> baselineUpdatedAt,
       Value<int> baselineDeleted,
+      Value<int?> baselineVersion,
       Value<int> rowid,
     });
 
@@ -3754,6 +3815,11 @@ class $$OutboxEntriesTableFilterComposer
 
   ColumnFilters<int> get baselineDeleted => $composableBuilder(
     column: $table.baselineDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get baselineVersion => $composableBuilder(
+    column: $table.baselineVersion,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3826,6 +3892,11 @@ class $$OutboxEntriesTableOrderingComposer
     column: $table.baselineDeleted,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get baselineVersion => $composableBuilder(
+    column: $table.baselineVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$OutboxEntriesTableAnnotationComposer
@@ -3882,6 +3953,11 @@ class $$OutboxEntriesTableAnnotationComposer
     column: $table.baselineDeleted,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get baselineVersion => $composableBuilder(
+    column: $table.baselineVersion,
+    builder: (column) => column,
+  );
 }
 
 class $$OutboxEntriesTableTableManager
@@ -3927,6 +4003,7 @@ class $$OutboxEntriesTableTableManager
                 Value<String> status = const Value.absent(),
                 Value<int?> baselineUpdatedAt = const Value.absent(),
                 Value<int> baselineDeleted = const Value.absent(),
+                Value<int?> baselineVersion = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => OutboxEntriesCompanion(
                 id: id,
@@ -3941,6 +4018,7 @@ class $$OutboxEntriesTableTableManager
                 status: status,
                 baselineUpdatedAt: baselineUpdatedAt,
                 baselineDeleted: baselineDeleted,
+                baselineVersion: baselineVersion,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3957,6 +4035,7 @@ class $$OutboxEntriesTableTableManager
                 Value<String> status = const Value.absent(),
                 Value<int?> baselineUpdatedAt = const Value.absent(),
                 Value<int> baselineDeleted = const Value.absent(),
+                Value<int?> baselineVersion = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => OutboxEntriesCompanion.insert(
                 id: id,
@@ -3971,6 +4050,7 @@ class $$OutboxEntriesTableTableManager
                 status: status,
                 baselineUpdatedAt: baselineUpdatedAt,
                 baselineDeleted: baselineDeleted,
+                baselineVersion: baselineVersion,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

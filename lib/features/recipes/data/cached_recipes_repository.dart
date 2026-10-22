@@ -10,6 +10,7 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/events/local_mutation_event.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/offline/client_id_generator.dart';
+import '../../../core/offline/entity_versions.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';
@@ -379,6 +380,12 @@ class CachedRecipesRepository implements RecipesRepository {
       entityId: id,
       operation: OutboxOperation.update,
       payload: {'id': id, 'request': request.toJson()},
+      baselineVersion: await readCachedEntityVersion(
+        db,
+        groupId,
+        _entityType,
+        id,
+      ),
     );
     _pendingSyncRegistry?.markPending(id);
     _fireLocalMutation(groupId, OutboxOperation.update, id);
@@ -412,6 +419,12 @@ class CachedRecipesRepository implements RecipesRepository {
       entityId: id,
       operation: OutboxOperation.delete,
       payload: {'id': id},
+      baselineVersion: await readCachedEntityVersion(
+        db,
+        groupId,
+        _entityType,
+        id,
+      ),
     );
 
     if (groupId != null) {

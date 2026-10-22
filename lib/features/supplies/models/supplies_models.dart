@@ -215,6 +215,10 @@ class SupplyItemOut with _$SupplyItemOut {
     SupplyCategoryOut? category,
     SupplyLocationSummary? location,
     @Default(<SupplyItemBatchOut>[]) List<SupplyItemBatchOut> batches,
+
+    /// Row version for optimistic concurrency (`If-Match`). Null from a
+    /// backend that predates versions.
+    int? version,
   }) = _SupplyItemOut;
 
   factory SupplyItemOut.fromJson(Map<String, dynamic> json) =>

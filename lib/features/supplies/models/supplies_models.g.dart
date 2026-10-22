@@ -237,6 +237,7 @@ _$SupplyItemOutImpl _$$SupplyItemOutImplFromJson(
           ?.map((e) => SupplyItemBatchOut.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <SupplyItemBatchOut>[],
+  version: (json['version'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$SupplyItemOutImplToJson(_$SupplyItemOutImpl instance) =>
@@ -259,6 +260,7 @@ Map<String, dynamic> _$$SupplyItemOutImplToJson(_$SupplyItemOutImpl instance) =>
       'category': instance.category,
       'location': instance.location,
       'batches': instance.batches,
+      'version': instance.version,
     };
 
 _$SupplyLocationSummaryImpl _$$SupplyLocationSummaryImplFromJson(

@@ -61,6 +61,7 @@ _$ItemSummaryImpl _$$ItemSummaryImplFromJson(Map<String, dynamic> json) =>
       thumbnailId: json['thumbnailId'] as String?,
       warrantyExpires: _nullableDateOnlyFromJson(json['warrantyExpires']),
       barcode: json['barcode'] as String?,
+      version: (json['version'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$ItemSummaryImplToJson(_$ItemSummaryImpl instance) =>
@@ -84,6 +85,7 @@ Map<String, dynamic> _$$ItemSummaryImplToJson(_$ItemSummaryImpl instance) =>
       'thumbnailId': instance.thumbnailId,
       'warrantyExpires': apiDateOnlyOrNull(instance.warrantyExpires),
       'barcode': instance.barcode,
+      'version': instance.version,
     };
 
 _$ItemCustomFieldImpl _$$ItemCustomFieldImplFromJson(
@@ -216,6 +218,7 @@ _$ItemDetailImpl _$$ItemDetailImplFromJson(
   soldNotes: json['soldNotes'] as String?,
   barcode: json['barcode'] as String?,
   templateId: json['templateId'] as String?,
+  version: (json['version'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$ItemDetailImplToJson(_$ItemDetailImpl instance) =>
@@ -260,6 +263,7 @@ Map<String, dynamic> _$$ItemDetailImplToJson(_$ItemDetailImpl instance) =>
       'soldNotes': instance.soldNotes,
       'barcode': instance.barcode,
       'templateId': instance.templateId,
+      'version': instance.version,
     };
 
 _$ItemsPageImpl _$$ItemsPageImplFromJson(Map<String, dynamic> json) =>
@@ -357,6 +361,7 @@ _$MaintenanceEntrySummaryImpl _$$MaintenanceEntrySummaryImplFromJson(
   cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
   recurringIntervalDays: (json['recurringIntervalDays'] as num?)?.toInt() ?? 0,
   itemName: json['itemName'] as String?,
+  version: (json['version'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$MaintenanceEntrySummaryImplToJson(
@@ -371,6 +376,7 @@ Map<String, dynamic> _$$MaintenanceEntrySummaryImplToJson(
   'cost': _numToJson(instance.cost),
   'recurringIntervalDays': instance.recurringIntervalDays,
   'itemName': instance.itemName,
+  'version': instance.version,
 };
 
 _$MaintenancePageImpl _$$MaintenancePageImplFromJson(
@@ -876,6 +882,7 @@ _$ItemTemplateOutImpl _$$ItemTemplateOutImplFromJson(
           .toList() ??
       const <TemplateField>[],
   usageCount: (json['usageCount'] as num?)?.toInt() ?? 0,
+  version: (json['version'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$ItemTemplateOutImplToJson(
@@ -902,6 +909,7 @@ Map<String, dynamic> _$$ItemTemplateOutImplToJson(
   'includeSoldFields': instance.includeSoldFields,
   'fields': instance.fields.map((e) => e.toJson()).toList(),
   'usageCount': instance.usageCount,
+  'version': instance.version,
 };
 
 _$TemplatesPageImpl _$$TemplatesPageImplFromJson(Map<String, dynamic> json) =>

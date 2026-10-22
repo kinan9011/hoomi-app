@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/offline/entity_versions.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';
@@ -352,6 +353,12 @@ class CachedSuppliesRepository implements SuppliesRepository {
       entityId: id,
       operation: OutboxOperation.update,
       payload: {'id': id, 'request': request.toJson()},
+      baselineVersion: await readCachedEntityVersion(
+        db,
+        _gid(),
+        outboxItemType,
+        id,
+      ),
     );
     return outbox.dispatch(
       record,
@@ -370,6 +377,12 @@ class CachedSuppliesRepository implements SuppliesRepository {
       entityId: id,
       operation: OutboxOperation.delete,
       payload: {'id': id},
+      baselineVersion: await readCachedEntityVersion(
+        db,
+        _gid(),
+        outboxItemType,
+        id,
+      ),
     );
     final g = _gid();
     if (g != null) await _drop(g, _itemType, id);

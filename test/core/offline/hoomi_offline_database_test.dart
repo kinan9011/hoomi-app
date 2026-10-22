@@ -23,7 +23,7 @@ void main() {
       expect(db.outboxEntries, isNotNull);
       expect(db.conflictRecords, isNotNull);
       expect(db.attachmentUploadEntries, isNotNull);
-      expect(db.schemaVersion, 6);
+      expect(db.schemaVersion, 7);
     });
 
     test('insert + read back a cached entity row', () async {

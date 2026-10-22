@@ -267,11 +267,23 @@ class CachedWardrobeItemsRepository extends WardrobeItemsRepository
       return await call();
     } on NetworkException catch (error) {
       if (!_neverReachedServer(error)) rethrow;
+      // Only a full update is version-checked; wear/move/status are
+      // additive events with nothing to conflict on.
+      final groupId = activeGroupId();
+      final cached = kind == 'update' && groupId != null
+          ? await readCachedJson(
+              groupId: groupId,
+              entityType: _detailType,
+              entityId: entityId,
+            )
+          : null;
+      final version = cached?['version'];
       await outbox.enqueue(
         entityType: 'wardrobe_item',
         entityId: entityId,
         operation: OutboxOperation.update,
         payload: {'id': entityId, 'kind': kind, 'request': requestJson},
+        baselineVersion: version is num ? version.toInt() : null,
       );
       pendingSyncRegistry.markPending(entityId);
       throw const WardrobeQueuedOfflineException();

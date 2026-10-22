@@ -31,9 +31,12 @@ import '../utils/backoff.dart';
 import 'conflict_record_store.dart';
 import 'conflict_resolver.dart';
 import 'hoomi_offline_database.dart';
+import 'entity_versions.dart';
 import 'outbox_controller.dart';
+import 'outbox_headers.dart';
 import 'outbox_operation.dart';
 import 'sync_reconciler.dart';
+import 'version_conflict.dart';
 
 /// Lifecycle states for [SyncEngine]'s push/pull cycle, exposed via
 /// [SyncEngine.state]. Mirrors [WebSocketService.connectionState]'s
@@ -57,6 +60,10 @@ enum SyncEngineState { idle, flushing, pulling, error }
 ///   reconnects (plan 160-01) — then stops the current loop iteration.
 /// - A permanent failure (4xx other than 401) marks the entry `'failed'`
 ///   and the loop continues to the next pending entry.
+/// - A stale write (`409 version_conflict`, or a 404 on an update of an
+///   entity that was deleted meanwhile) parks the entry as `'conflict'` and
+///   records it for the user to resolve. Only that entity's later entries
+///   are held; the loop carries on with every other entity.
 /// - A 401 that survives `AuthInterceptor`'s own refresh-and-retry (i.e.
 ///   the interceptor's refresh itself failed) stops the loop without
 ///   marking the entry failed or synced — it stays `'pending'` for the
@@ -277,10 +284,72 @@ class SyncEngine {
       return false;
     }
 
+    if (await _parkOrConverge(record, e)) return true;
+
     // Any other 4xx is a permanent rejection: mark it failed and let the
     // loop continue to the next pending entry.
     await outbox.markFailed(record.id);
     return true;
+  }
+
+  /// Handles the two server answers that are not failures: a stale write
+  /// (`409 version_conflict`) and a 404.
+  ///
+  /// - Version conflict: park the row (and hold that entity's later rows)
+  ///   and record the conflict with the server's `current` copy.
+  /// - 404 on an update of a versioned entity: it was deleted meanwhile —
+  ///   park it as [ConflictKind.serverDeletedLocalEdited] so the user can
+  ///   recreate or discard.
+  /// - 404 on a delete: both sides deleted it — done.
+  ///
+  /// Returns `true` when it handled [error]; the caller then continues with
+  /// the next entry.
+  Future<bool> _parkOrConverge(OutboxRecord record, Object error) async {
+    final conflict = versionConflictOf(error);
+    if (conflict != null && record.operation.mutatesExisting) {
+      await _parkConflict(
+        record,
+        kind: ConflictKind.versionConflict,
+        current: conflict.current,
+      );
+      return true;
+    }
+    if (!isEntityGone(error)) return false;
+    if (record.operation == OutboxOperation.delete &&
+        isVersionedEntityType(record.entityType)) {
+      await outbox.markSynced(record.id);
+      return true;
+    }
+    if (record.operation == OutboxOperation.update &&
+        record.baselineVersion != null) {
+      await _parkConflict(record, kind: ConflictKind.serverDeletedLocalEdited);
+      return true;
+    }
+    return false;
+  }
+
+  Future<void> _parkConflict(
+    OutboxRecord record, {
+    required ConflictKind kind,
+    Map<String, dynamic>? current,
+  }) async {
+    try {
+      await conflictStore.recordConflict(
+        record: pendingConflictRecord(
+          record,
+          kind: kind,
+          current: current,
+          detectedAt: clock(),
+        ),
+      );
+    } catch (e) {
+      // The row must still park: a write the server rejected must not be
+      // replayed in a loop just because the trace could not be saved.
+      developer.log('conflict record write failed', error: e);
+    }
+    await outbox.markConflict(record.id);
+    // Not a sync failure: the banner offers "Resolve", not "Retry".
+    lastError.value = null;
   }
 
   /// Bumps [record]'s persisted attempts counter and schedules a
@@ -339,13 +408,24 @@ class SyncEngine {
       return false;
     }
 
+    if ((e is ConflictException || e is NotFoundException) &&
+        await _parkOrConverge(record, e)) {
+      return true;
+    }
+
     // ValidationException, ForbiddenException, NotFoundException,
     // ConflictException: permanent rejection, mark failed and continue.
     await outbox.markFailed(record.id);
     return true;
   }
 
-  Future<void> _dispatch(OutboxRecord record) async {
+  /// Replays [record]. The write it sends carries the row's
+  /// `Idempotency-Key` and (for an update/delete with a baseline) its
+  /// `If-Match` version, so a stale write is rejected rather than applied.
+  Future<void> _dispatch(OutboxRecord record) =>
+      runWithOutboxHeaders(record, () => _dispatchByType(record));
+
+  Future<void> _dispatchByType(OutboxRecord record) async {
     switch (record.entityType) {
       case 'spool_use':
         await _dispatchSpoolUse(record);
@@ -692,81 +772,33 @@ class SyncEngine {
           record.entityId,
           created.id,
           baselineUpdatedAt: created.updatedAt,
+          baselineVersion: created.version,
         );
       case OutboxOperation.update:
+        // The server checks `If-Match` (sent from the row's baseline
+        // version): a stale write throws a version conflict, which the
+        // flush loop parks for the user. No client-side pre-fetch.
         final id = record.payload['id'] as String;
         final requestJson = record.payload['request'] as Map<String, dynamic>;
         final kind = record.payload['kind'] as String? ?? 'put';
-        final verdict = await _resolveItemUpdateVerdict(
-          record: record,
-          entityId: id,
-          localRequestJson: requestJson,
-          kind: kind,
-        );
-        await _applyItemResolution(
-          verdict: verdict,
-          record: record,
+        // Cache the authoritative response of the replay itself — a
+        // separate re-fetch could fail after the write already landed.
+        final refreshed = await _replayItemUpdate(
           entityId: id,
           requestJson: requestJson,
           kind: kind,
+        );
+        await _writeItemCacheFromServer(
           groupId: groupId,
+          entityId: id,
+          serverSnapshotJson: refreshed,
         );
       case OutboxOperation.delete:
-        final id = record.payload['id'] as String;
-        final verdict = await _resolveItemDeleteVerdict(
-          record: record,
-          entityId: id,
-        );
-        await _applyItemDeleteResolution(
-          verdict: verdict,
-          record: record,
-          entityId: id,
-          groupId: groupId,
-        );
+        // A 404 (already deleted elsewhere) is handled by the flush loop as
+        // convergence; a version conflict parks the delete for the user.
+        await itemsRepository.deleteItem(record.payload['id'] as String);
     }
   }
-
-  Future<ConflictResolution> _resolveItemUpdateVerdict({
-    required OutboxRecord record,
-    required String entityId,
-    required Map<String, dynamic> localRequestJson,
-    required String kind,
-  }) async {
-    final baselineUpdatedAt = record.baselineUpdatedAt;
-    final localPayload = jsonEncode({
-      'id': entityId,
-      'kind': kind,
-      'request': localRequestJson,
-    });
-    String? serverSnapshotJson;
-    DateTime? serverUpdatedAt;
-    bool fetchFailed = false;
-    try {
-      final detail = await itemsRepository.fetchItem(entityId);
-      serverSnapshotJson = jsonEncode(detail.toJson());
-      serverUpdatedAt = detail.updatedAt.toUtc();
-    } catch (e) {
-      // A 404 is a confirmed server-side absence, not a transient failure:
-      // leave serverSnapshotJson null so the resolver picks the
-      // serverDeletedLocalEdited path. Anything else retries next cycle.
-      fetchFailed = !_isNotFound(e);
-    }
-    return resolver.resolveItemUpdate(
-      baselineUpdatedAt: baselineUpdatedAt,
-      localMutationAt: record.createdAt,
-      serverUpdatedAt: serverUpdatedAt,
-      serverSnapshotJson: serverSnapshotJson,
-      localSnapshotJson: localPayload,
-      fetchFailed: fetchFailed,
-    );
-  }
-
-  /// Feature repositories map errors to [AppException] in their `_guard`,
-  /// so a 404 arrives as [NotFoundException]; tests and unguarded
-  /// repositories throw the raw [DioException].
-  static bool _isNotFound(Object e) =>
-      e is NotFoundException ||
-      (e is DioException && e.response?.statusCode == 404);
 
   /// Replays a queued item update and returns the authoritative server
   /// response (used to refresh the cache).
@@ -790,178 +822,6 @@ class SyncEngine {
     return jsonEncode(response.toJson());
   }
 
-  Future<void> _applyItemResolution({
-    required ConflictResolution verdict,
-    required OutboxRecord record,
-    required String entityId,
-    required Map<String, dynamic> requestJson,
-    required String kind,
-    required int groupId,
-  }) async {
-    switch (verdict) {
-      case ConvergedSync():
-        return; // engine marks the outbox row synced
-      case OrdinarySync():
-        // D-05: no conflict — replay, refresh the cache, write no trace.
-        final refreshed = await _replayItemUpdate(
-          entityId: entityId,
-          requestJson: requestJson,
-          kind: kind,
-        );
-        await _writeItemCacheFromServer(
-          groupId: groupId,
-          entityId: entityId,
-          serverSnapshotJson: refreshed,
-        );
-      case RetryNextCycle():
-        throw _RetryRequestedSignal();
-      case LwwServerNewer(:final serverSnapshotJson, :final localSnapshotJson):
-        await _writeItemCacheFromServer(
-          groupId: groupId,
-          entityId: entityId,
-          serverSnapshotJson: serverSnapshotJson,
-        );
-        await _recordTrace(
-          record: record,
-          verdict: verdict,
-          localSnapshotJson: localSnapshotJson,
-          serverSnapshotJson: serverSnapshotJson,
-          resolvedSnapshotJson: serverSnapshotJson,
-        );
-      case LwwLocalNewer(:final localSnapshotJson, :final serverSnapshotJson):
-        // Cache the authoritative server response of the replay itself —
-        // a separate re-fetch could fail after the write already landed
-        // and re-queue an applied mutation.
-        final refreshed = await _replayItemUpdate(
-          entityId: entityId,
-          requestJson: requestJson,
-          kind: kind,
-        );
-        await _writeItemCacheFromServer(
-          groupId: groupId,
-          entityId: entityId,
-          serverSnapshotJson: refreshed,
-        );
-        await _recordTrace(
-          record: record,
-          verdict: verdict,
-          localSnapshotJson: localSnapshotJson,
-          serverSnapshotJson: serverSnapshotJson,
-          resolvedSnapshotJson: refreshed,
-        );
-      case ServerDeletedLocalEdited(:final localSnapshotJson):
-        await _softDeleteItem(entityId: entityId, groupId: groupId);
-        await _recordTrace(
-          record: record,
-          verdict: verdict,
-          localSnapshotJson: localSnapshotJson,
-          serverSnapshotJson: null,
-          resolvedSnapshotJson: null,
-        );
-      case LocalDeletedServerEdited(:final serverSnapshotJson):
-        await _softDeleteItem(entityId: entityId, groupId: groupId);
-        await _recordTrace(
-          record: record,
-          verdict: verdict,
-          localSnapshotJson: null,
-          serverSnapshotJson: serverSnapshotJson,
-          resolvedSnapshotJson: null,
-        );
-      case AdditiveMerge():
-        // Items never use additive merge — treat as a no-op verdict.
-        return;
-    }
-  }
-
-  Future<ConflictResolution> _resolveItemDeleteVerdict({
-    required OutboxRecord record,
-    required String entityId,
-  }) async {
-    final baselineUpdatedAt = record.baselineUpdatedAt;
-    String? serverSnapshotJson;
-    DateTime? serverUpdatedAt;
-    bool fetchFailed = false;
-    try {
-      final detail = await itemsRepository.fetchItem(entityId);
-      serverSnapshotJson = jsonEncode(detail.toJson());
-      serverUpdatedAt = detail.updatedAt.toUtc();
-    } catch (e) {
-      // 404 = server-confirmed absence. Both sides deleted (D-09).
-      fetchFailed = !_isNotFound(e);
-    }
-    return resolver.resolveItemDelete(
-      baselineUpdatedAt: baselineUpdatedAt,
-      serverSnapshotJson: serverSnapshotJson,
-      serverUpdatedAt: serverUpdatedAt,
-      localSnapshotJson: jsonEncode({'id': entityId}),
-      fetchFailed: fetchFailed,
-    );
-  }
-
-  Future<void> _applyItemDeleteResolution({
-    required ConflictResolution verdict,
-    required OutboxRecord record,
-    required String entityId,
-    required int groupId,
-  }) async {
-    switch (verdict) {
-      case ConvergedSync():
-        return;
-      case OrdinarySync():
-        // D-05: server unchanged since the baseline — plain delete.
-        await itemsRepository.deleteItem(entityId);
-      case RetryNextCycle():
-        throw _RetryRequestedSignal();
-      case LwwServerNewer(:final serverSnapshotJson, :final localSnapshotJson):
-        // The cached row was deleted locally; restore it from the
-        // authoritative server snapshot. Then call the delete endpoint so
-        // the queue can drain.
-        await _writeItemCacheFromServer(
-          groupId: groupId,
-          entityId: entityId,
-          serverSnapshotJson: serverSnapshotJson,
-        );
-        await itemsRepository.deleteItem(entityId);
-        await _recordTrace(
-          record: record,
-          verdict: verdict,
-          localSnapshotJson: localSnapshotJson,
-          serverSnapshotJson: serverSnapshotJson,
-          resolvedSnapshotJson: serverSnapshotJson,
-        );
-      case LwwLocalNewer(:final serverSnapshotJson):
-        await itemsRepository.deleteItem(entityId);
-        await _recordTrace(
-          record: record,
-          verdict: verdict,
-          localSnapshotJson: null,
-          serverSnapshotJson: serverSnapshotJson,
-          resolvedSnapshotJson: serverSnapshotJson,
-        );
-      case ServerDeletedLocalEdited(:final localSnapshotJson):
-        await _softDeleteItem(entityId: entityId, groupId: groupId);
-        await _recordTrace(
-          record: record,
-          verdict: verdict,
-          localSnapshotJson: localSnapshotJson,
-          serverSnapshotJson: null,
-          resolvedSnapshotJson: null,
-        );
-      case LocalDeletedServerEdited(:final serverSnapshotJson):
-        await itemsRepository.deleteItem(entityId);
-        await _softDeleteItem(entityId: entityId, groupId: groupId);
-        await _recordTrace(
-          record: record,
-          verdict: verdict,
-          localSnapshotJson: null,
-          serverSnapshotJson: serverSnapshotJson,
-          resolvedSnapshotJson: null,
-        );
-      case AdditiveMerge():
-        return;
-    }
-  }
-
   /// Writes into the cache of the outbox row's own [groupId] — never the
   /// currently active group, which may have changed mid-flush.
   Future<void> _writeItemCacheFromServer({
@@ -981,32 +841,6 @@ class SyncEngine {
             updatedAt: clock().millisecondsSinceEpoch,
           ),
         );
-  }
-
-  Future<void> _softDeleteItem({
-    required String entityId,
-    required int groupId,
-  }) async {
-    final row =
-        await (_db.select(_db.cachedEntities)
-              ..where((t) => t.groupId.equals(groupId))
-              ..where((t) => t.entityType.equals('item'))
-              ..where((t) => t.entityId.equals(entityId)))
-            .getSingleOrNull();
-    if (row == null) return;
-    final softDeleted = row.payloadJson.replaceFirst(
-      '"deleted":false',
-      '"deleted":true',
-    );
-    await (_db.update(
-      _db.cachedEntities,
-    )..where((t) => t.id.equals(row.id))).write(
-      CachedEntitiesCompanion(
-        payloadJson: Value(softDeleted),
-        deleted: const Value(1),
-        updatedAt: Value(clock().millisecondsSinceEpoch),
-      ),
-    );
   }
 
   Future<void> _recordTrace({

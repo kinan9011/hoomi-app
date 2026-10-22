@@ -333,6 +333,7 @@ _$RecipeOutImpl _$$RecipeOutImplFromJson(Map<String, dynamic> json) =>
               .toList() ??
           const <RecipeOutSummary>[],
       isFavorite: json['isFavorite'] as bool,
+      version: (json['version'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$RecipeOutImplToJson(_$RecipeOutImpl instance) =>
@@ -366,6 +367,7 @@ Map<String, dynamic> _$$RecipeOutImplToJson(_$RecipeOutImpl instance) =>
       'coverUrl': instance.coverUrl,
       'relatedRecipes': instance.relatedRecipes.map((e) => e.toJson()).toList(),
       'isFavorite': instance.isFavorite,
+      'version': instance.version,
     };
 
 _$FoodItemSummaryImpl _$$FoodItemSummaryImplFromJson(

@@ -38,7 +38,7 @@ import 'widgets/items_results_grid.dart';
 import 'widgets/items_search_field.dart';
 import 'widgets/items_search_tips_sheet.dart';
 import 'widgets/items_table_view.dart';
-import 'conflict_review_sheet.dart';
+import '../../../core/offline/ui/conflict_review_sheet.dart';
 
 enum _AppBarAction { importCsv, exportCsv, trash }
 

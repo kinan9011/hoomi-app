@@ -406,6 +406,10 @@ mixin _$ItemSummary {
   DateTime? get warrantyExpires => throw _privateConstructorUsedError;
   String? get barcode => throw _privateConstructorUsedError;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  int? get version => throw _privateConstructorUsedError;
+
   /// Serializes this ItemSummary to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -446,6 +450,7 @@ abstract class $ItemSummaryCopyWith<$Res> {
     @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? warrantyExpires,
     String? barcode,
+    int? version,
   });
 
   $ItemLocationSummaryCopyWith<$Res>? get location;
@@ -485,6 +490,7 @@ class _$ItemSummaryCopyWithImpl<$Res, $Val extends ItemSummary>
     Object? thumbnailId = freezed,
     Object? warrantyExpires = freezed,
     Object? barcode = freezed,
+    Object? version = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -564,6 +570,10 @@ class _$ItemSummaryCopyWithImpl<$Res, $Val extends ItemSummary>
                 ? _value.barcode
                 : barcode // ignore: cast_nullable_to_non_nullable
                       as String?,
+            version: freezed == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -616,6 +626,7 @@ abstract class _$$ItemSummaryImplCopyWith<$Res>
     @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? warrantyExpires,
     String? barcode,
+    int? version,
   });
 
   @override
@@ -655,6 +666,7 @@ class __$$ItemSummaryImplCopyWithImpl<$Res>
     Object? thumbnailId = freezed,
     Object? warrantyExpires = freezed,
     Object? barcode = freezed,
+    Object? version = freezed,
   }) {
     return _then(
       _$ItemSummaryImpl(
@@ -734,6 +746,10 @@ class __$$ItemSummaryImplCopyWithImpl<$Res>
             ? _value.barcode
             : barcode // ignore: cast_nullable_to_non_nullable
                   as String?,
+        version: freezed == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -765,6 +781,7 @@ class _$ItemSummaryImpl implements _ItemSummary {
     @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     this.warrantyExpires,
     this.barcode,
+    this.version,
   }) : _tags = tags;
 
   factory _$ItemSummaryImpl.fromJson(Map<String, dynamic> json) =>
@@ -822,9 +839,14 @@ class _$ItemSummaryImpl implements _ItemSummary {
   @override
   final String? barcode;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  final int? version;
+
   @override
   String toString() {
-    return 'ItemSummary(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, insuranceValue: $insuranceValue, archived: $archived, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, location: $location, tags: $tags, imageId: $imageId, thumbnailId: $thumbnailId, warrantyExpires: $warrantyExpires, barcode: $barcode)';
+    return 'ItemSummary(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, insuranceValue: $insuranceValue, archived: $archived, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, location: $location, tags: $tags, imageId: $imageId, thumbnailId: $thumbnailId, warrantyExpires: $warrantyExpires, barcode: $barcode, version: $version)';
   }
 
   @override
@@ -863,7 +885,8 @@ class _$ItemSummaryImpl implements _ItemSummary {
                 other.thumbnailId == thumbnailId) &&
             (identical(other.warrantyExpires, warrantyExpires) ||
                 other.warrantyExpires == warrantyExpires) &&
-            (identical(other.barcode, barcode) || other.barcode == barcode));
+            (identical(other.barcode, barcode) || other.barcode == barcode) &&
+            (identical(other.version, version) || other.version == version));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -889,6 +912,7 @@ class _$ItemSummaryImpl implements _ItemSummary {
     thumbnailId,
     warrantyExpires,
     barcode,
+    version,
   ]);
 
   /// Create a copy of ItemSummary
@@ -929,6 +953,7 @@ abstract class _ItemSummary implements ItemSummary {
     @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? warrantyExpires,
     final String? barcode,
+    final int? version,
   }) = _$ItemSummaryImpl;
 
   factory _ItemSummary.fromJson(Map<String, dynamic> json) =
@@ -976,6 +1001,11 @@ abstract class _ItemSummary implements ItemSummary {
   DateTime? get warrantyExpires;
   @override
   String? get barcode;
+
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  int? get version;
 
   /// Create a copy of ItemSummary
   /// with the given fields replaced by the non-null parameter values.
@@ -1932,6 +1962,10 @@ mixin _$ItemDetail {
   /// Template the item was created from (TPL7); null otherwise.
   String? get templateId => throw _privateConstructorUsedError;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  int? get version => throw _privateConstructorUsedError;
+
   /// Serializes this ItemDetail to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -1998,6 +2032,7 @@ abstract class $ItemDetailCopyWith<$Res> {
     String? soldNotes,
     String? barcode,
     String? templateId,
+    int? version,
   });
 
   $ItemLocationSummaryCopyWith<$Res>? get location;
@@ -2059,6 +2094,7 @@ class _$ItemDetailCopyWithImpl<$Res, $Val extends ItemDetail>
     Object? soldNotes = freezed,
     Object? barcode = freezed,
     Object? templateId = freezed,
+    Object? version = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2222,6 +2258,10 @@ class _$ItemDetailCopyWithImpl<$Res, $Val extends ItemDetail>
                 ? _value.templateId
                 : templateId // ignore: cast_nullable_to_non_nullable
                       as String?,
+            version: freezed == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -2314,6 +2354,7 @@ abstract class _$$ItemDetailImplCopyWith<$Res>
     String? soldNotes,
     String? barcode,
     String? templateId,
+    int? version,
   });
 
   @override
@@ -2376,6 +2417,7 @@ class __$$ItemDetailImplCopyWithImpl<$Res>
     Object? soldNotes = freezed,
     Object? barcode = freezed,
     Object? templateId = freezed,
+    Object? version = freezed,
   }) {
     return _then(
       _$ItemDetailImpl(
@@ -2539,6 +2581,10 @@ class __$$ItemDetailImplCopyWithImpl<$Res>
             ? _value.templateId
             : templateId // ignore: cast_nullable_to_non_nullable
                   as String?,
+        version: freezed == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -2596,6 +2642,7 @@ class _$ItemDetailImpl extends _ItemDetail {
     this.soldNotes,
     this.barcode,
     this.templateId,
+    this.version,
   }) : _tags = tags,
        _attachments = attachments,
        _fields = fields,
@@ -2721,9 +2768,14 @@ class _$ItemDetailImpl extends _ItemDetail {
   @override
   final String? templateId;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  final int? version;
+
   @override
   String toString() {
-    return 'ItemDetail(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, purchaseTime: $purchaseTime, purchaseFrom: $purchaseFrom, insuranceValue: $insuranceValue, insured: $insured, insuranceProvider: $insuranceProvider, insurancePolicyNumber: $insurancePolicyNumber, insuranceStartDate: $insuranceStartDate, insuranceEndDate: $insuranceEndDate, insuranceNotes: $insuranceNotes, lifetimeWarranty: $lifetimeWarranty, warrantyExpires: $warrantyExpires, warrantyDetails: $warrantyDetails, serialNumber: $serialNumber, modelNumber: $modelNumber, manufacturer: $manufacturer, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, notes: $notes, location: $location, tags: $tags, parent: $parent, attachments: $attachments, fields: $fields, archived: $archived, syncChildItemsLocations: $syncChildItemsLocations, soldTime: $soldTime, soldTo: $soldTo, soldPrice: $soldPrice, soldNotes: $soldNotes, barcode: $barcode, templateId: $templateId)';
+    return 'ItemDetail(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, purchaseTime: $purchaseTime, purchaseFrom: $purchaseFrom, insuranceValue: $insuranceValue, insured: $insured, insuranceProvider: $insuranceProvider, insurancePolicyNumber: $insurancePolicyNumber, insuranceStartDate: $insuranceStartDate, insuranceEndDate: $insuranceEndDate, insuranceNotes: $insuranceNotes, lifetimeWarranty: $lifetimeWarranty, warrantyExpires: $warrantyExpires, warrantyDetails: $warrantyDetails, serialNumber: $serialNumber, modelNumber: $modelNumber, manufacturer: $manufacturer, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, notes: $notes, location: $location, tags: $tags, parent: $parent, attachments: $attachments, fields: $fields, archived: $archived, syncChildItemsLocations: $syncChildItemsLocations, soldTime: $soldTime, soldTo: $soldTo, soldPrice: $soldPrice, soldNotes: $soldNotes, barcode: $barcode, templateId: $templateId, version: $version)';
   }
 
   @override
@@ -2805,7 +2857,8 @@ class _$ItemDetailImpl extends _ItemDetail {
                 other.soldNotes == soldNotes) &&
             (identical(other.barcode, barcode) || other.barcode == barcode) &&
             (identical(other.templateId, templateId) ||
-                other.templateId == templateId));
+                other.templateId == templateId) &&
+            (identical(other.version, version) || other.version == version));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2852,6 +2905,7 @@ class _$ItemDetailImpl extends _ItemDetail {
     soldNotes,
     barcode,
     templateId,
+    version,
   ]);
 
   /// Create a copy of ItemDetail
@@ -2918,6 +2972,7 @@ abstract class _ItemDetail extends ItemDetail {
     final String? soldNotes,
     final String? barcode,
     final String? templateId,
+    final int? version,
   }) = _$ItemDetailImpl;
   const _ItemDetail._() : super._();
 
@@ -3014,6 +3069,11 @@ abstract class _ItemDetail extends ItemDetail {
   /// Template the item was created from (TPL7); null otherwise.
   @override
   String? get templateId;
+
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  int? get version;
 
   /// Create a copy of ItemDetail
   /// with the given fields replaced by the non-null parameter values.
@@ -4352,6 +4412,10 @@ mixin _$MaintenanceEntrySummary {
   int get recurringIntervalDays => throw _privateConstructorUsedError;
   String? get itemName => throw _privateConstructorUsedError;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  int? get version => throw _privateConstructorUsedError;
+
   /// Serializes this MaintenanceEntrySummary to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -4381,6 +4445,7 @@ abstract class $MaintenanceEntrySummaryCopyWith<$Res> {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
     int recurringIntervalDays,
     String? itemName,
+    int? version,
   });
 }
 
@@ -4411,6 +4476,7 @@ class _$MaintenanceEntrySummaryCopyWithImpl<
     Object? cost = null,
     Object? recurringIntervalDays = null,
     Object? itemName = freezed,
+    Object? version = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -4450,6 +4516,10 @@ class _$MaintenanceEntrySummaryCopyWithImpl<
                 ? _value.itemName
                 : itemName // ignore: cast_nullable_to_non_nullable
                       as String?,
+            version: freezed == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -4477,6 +4547,7 @@ abstract class _$$MaintenanceEntrySummaryImplCopyWith<$Res>
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
     int recurringIntervalDays,
     String? itemName,
+    int? version,
   });
 }
 
@@ -4507,6 +4578,7 @@ class __$$MaintenanceEntrySummaryImplCopyWithImpl<$Res>
     Object? cost = null,
     Object? recurringIntervalDays = null,
     Object? itemName = freezed,
+    Object? version = freezed,
   }) {
     return _then(
       _$MaintenanceEntrySummaryImpl(
@@ -4546,6 +4618,10 @@ class __$$MaintenanceEntrySummaryImplCopyWithImpl<$Res>
             ? _value.itemName
             : itemName // ignore: cast_nullable_to_non_nullable
                   as String?,
+        version: freezed == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -4566,6 +4642,7 @@ class _$MaintenanceEntrySummaryImpl implements _MaintenanceEntrySummary {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.cost = 0,
     this.recurringIntervalDays = 0,
     this.itemName,
+    this.version,
   });
 
   factory _$MaintenanceEntrySummaryImpl.fromJson(Map<String, dynamic> json) =>
@@ -4594,9 +4671,14 @@ class _$MaintenanceEntrySummaryImpl implements _MaintenanceEntrySummary {
   @override
   final String? itemName;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  final int? version;
+
   @override
   String toString() {
-    return 'MaintenanceEntrySummary(id: $id, itemId: $itemId, completedDate: $completedDate, scheduledDate: $scheduledDate, name: $name, description: $description, cost: $cost, recurringIntervalDays: $recurringIntervalDays, itemName: $itemName)';
+    return 'MaintenanceEntrySummary(id: $id, itemId: $itemId, completedDate: $completedDate, scheduledDate: $scheduledDate, name: $name, description: $description, cost: $cost, recurringIntervalDays: $recurringIntervalDays, itemName: $itemName, version: $version)';
   }
 
   @override
@@ -4617,7 +4699,8 @@ class _$MaintenanceEntrySummaryImpl implements _MaintenanceEntrySummary {
             (identical(other.recurringIntervalDays, recurringIntervalDays) ||
                 other.recurringIntervalDays == recurringIntervalDays) &&
             (identical(other.itemName, itemName) ||
-                other.itemName == itemName));
+                other.itemName == itemName) &&
+            (identical(other.version, version) || other.version == version));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -4633,6 +4716,7 @@ class _$MaintenanceEntrySummaryImpl implements _MaintenanceEntrySummary {
     cost,
     recurringIntervalDays,
     itemName,
+    version,
   );
 
   /// Create a copy of MaintenanceEntrySummary
@@ -4665,6 +4749,7 @@ abstract class _MaintenanceEntrySummary implements MaintenanceEntrySummary {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num cost,
     final int recurringIntervalDays,
     final String? itemName,
+    final int? version,
   }) = _$MaintenanceEntrySummaryImpl;
 
   factory _MaintenanceEntrySummary.fromJson(Map<String, dynamic> json) =
@@ -4691,6 +4776,11 @@ abstract class _MaintenanceEntrySummary implements MaintenanceEntrySummary {
   int get recurringIntervalDays;
   @override
   String? get itemName;
+
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  int? get version;
 
   /// Create a copy of MaintenanceEntrySummary
   /// with the given fields replaced by the non-null parameter values.
@@ -11280,6 +11370,10 @@ mixin _$ItemTemplateOut {
   /// Live (not trashed) items created from this template (TPL7).
   int get usageCount => throw _privateConstructorUsedError;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  int? get version => throw _privateConstructorUsedError;
+
   /// Serializes this ItemTemplateOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -11319,6 +11413,7 @@ abstract class $ItemTemplateOutCopyWith<$Res> {
     bool includeSoldFields,
     List<TemplateField> fields,
     int usageCount,
+    int? version,
   });
 
   $TemplateRefCopyWith<$Res>? get defaultLocation;
@@ -11360,6 +11455,7 @@ class _$ItemTemplateOutCopyWithImpl<$Res, $Val extends ItemTemplateOut>
     Object? includeSoldFields = null,
     Object? fields = null,
     Object? usageCount = null,
+    Object? version = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -11447,6 +11543,10 @@ class _$ItemTemplateOutCopyWithImpl<$Res, $Val extends ItemTemplateOut>
                 ? _value.usageCount
                 : usageCount // ignore: cast_nullable_to_non_nullable
                       as int,
+            version: freezed == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -11498,6 +11598,7 @@ abstract class _$$ItemTemplateOutImplCopyWith<$Res>
     bool includeSoldFields,
     List<TemplateField> fields,
     int usageCount,
+    int? version,
   });
 
   @override
@@ -11539,6 +11640,7 @@ class __$$ItemTemplateOutImplCopyWithImpl<$Res>
     Object? includeSoldFields = null,
     Object? fields = null,
     Object? usageCount = null,
+    Object? version = freezed,
   }) {
     return _then(
       _$ItemTemplateOutImpl(
@@ -11626,6 +11728,10 @@ class __$$ItemTemplateOutImplCopyWithImpl<$Res>
             ? _value.usageCount
             : usageCount // ignore: cast_nullable_to_non_nullable
                   as int,
+        version: freezed == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -11657,6 +11763,7 @@ class _$ItemTemplateOutImpl implements _ItemTemplateOut {
     this.includeSoldFields = false,
     final List<TemplateField> fields = const <TemplateField>[],
     this.usageCount = 0,
+    this.version,
   }) : _defaultTags = defaultTags,
        _fields = fields;
 
@@ -11734,9 +11841,14 @@ class _$ItemTemplateOutImpl implements _ItemTemplateOut {
   @JsonKey()
   final int usageCount;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  final int? version;
+
   @override
   String toString() {
-    return 'ItemTemplateOut(id: $id, name: $name, description: $description, notes: $notes, createdAt: $createdAt, updatedAt: $updatedAt, defaultQuantity: $defaultQuantity, defaultInsured: $defaultInsured, defaultName: $defaultName, defaultDescription: $defaultDescription, defaultManufacturer: $defaultManufacturer, defaultModelNumber: $defaultModelNumber, defaultLifetimeWarranty: $defaultLifetimeWarranty, defaultWarrantyDetails: $defaultWarrantyDetails, defaultLocation: $defaultLocation, defaultTags: $defaultTags, includeWarrantyFields: $includeWarrantyFields, includePurchaseFields: $includePurchaseFields, includeSoldFields: $includeSoldFields, fields: $fields, usageCount: $usageCount)';
+    return 'ItemTemplateOut(id: $id, name: $name, description: $description, notes: $notes, createdAt: $createdAt, updatedAt: $updatedAt, defaultQuantity: $defaultQuantity, defaultInsured: $defaultInsured, defaultName: $defaultName, defaultDescription: $defaultDescription, defaultManufacturer: $defaultManufacturer, defaultModelNumber: $defaultModelNumber, defaultLifetimeWarranty: $defaultLifetimeWarranty, defaultWarrantyDetails: $defaultWarrantyDetails, defaultLocation: $defaultLocation, defaultTags: $defaultTags, includeWarrantyFields: $includeWarrantyFields, includePurchaseFields: $includePurchaseFields, includeSoldFields: $includeSoldFields, fields: $fields, usageCount: $usageCount, version: $version)';
   }
 
   @override
@@ -11786,7 +11898,8 @@ class _$ItemTemplateOutImpl implements _ItemTemplateOut {
                 other.includeSoldFields == includeSoldFields) &&
             const DeepCollectionEquality().equals(other._fields, _fields) &&
             (identical(other.usageCount, usageCount) ||
-                other.usageCount == usageCount));
+                other.usageCount == usageCount) &&
+            (identical(other.version, version) || other.version == version));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -11814,6 +11927,7 @@ class _$ItemTemplateOutImpl implements _ItemTemplateOut {
     includeSoldFields,
     const DeepCollectionEquality().hash(_fields),
     usageCount,
+    version,
   ]);
 
   /// Create a copy of ItemTemplateOut
@@ -11856,6 +11970,7 @@ abstract class _ItemTemplateOut implements ItemTemplateOut {
     final bool includeSoldFields,
     final List<TemplateField> fields,
     final int usageCount,
+    final int? version,
   }) = _$ItemTemplateOutImpl;
 
   factory _ItemTemplateOut.fromJson(Map<String, dynamic> json) =
@@ -11905,6 +12020,11 @@ abstract class _ItemTemplateOut implements ItemTemplateOut {
   /// Live (not trashed) items created from this template (TPL7).
   @override
   int get usageCount;
+
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  int? get version;
 
   /// Create a copy of ItemTemplateOut
   /// with the given fields replaced by the non-null parameter values.

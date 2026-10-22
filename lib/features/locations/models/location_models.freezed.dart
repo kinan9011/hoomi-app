@@ -2945,6 +2945,10 @@ mixin _$FloorPlan {
   @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers => throw _privateConstructorUsedError;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  int? get version => throw _privateConstructorUsedError;
+
   /// Serializes this FloorPlan to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -2967,6 +2971,7 @@ abstract class $FloorPlanCopyWith<$Res> {
     @JsonKey(readValue: _readMarkersVersion) int markersVersion,
     @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
     List<FloorPlanMarker> markers,
+    int? version,
   });
 }
 
@@ -2990,6 +2995,7 @@ class _$FloorPlanCopyWithImpl<$Res, $Val extends FloorPlan>
     Object? imageUrl = freezed,
     Object? markersVersion = null,
     Object? markers = null,
+    Object? version = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3013,6 +3019,10 @@ class _$FloorPlanCopyWithImpl<$Res, $Val extends FloorPlan>
                 ? _value.markers
                 : markers // ignore: cast_nullable_to_non_nullable
                       as List<FloorPlanMarker>,
+            version: freezed == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -3035,6 +3045,7 @@ abstract class _$$FloorPlanImplCopyWith<$Res>
     @JsonKey(readValue: _readMarkersVersion) int markersVersion,
     @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
     List<FloorPlanMarker> markers,
+    int? version,
   });
 }
 
@@ -3057,6 +3068,7 @@ class __$$FloorPlanImplCopyWithImpl<$Res>
     Object? imageUrl = freezed,
     Object? markersVersion = null,
     Object? markers = null,
+    Object? version = freezed,
   }) {
     return _then(
       _$FloorPlanImpl(
@@ -3080,6 +3092,10 @@ class __$$FloorPlanImplCopyWithImpl<$Res>
             ? _value._markers
             : markers // ignore: cast_nullable_to_non_nullable
                   as List<FloorPlanMarker>,
+        version: freezed == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -3096,6 +3112,7 @@ class _$FloorPlanImpl implements _FloorPlan {
     this.markersVersion = floorPlanMarkersFractions,
     @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
     final List<FloorPlanMarker> markers = const <FloorPlanMarker>[],
+    this.version,
   }) : _markers = markers;
 
   factory _$FloorPlanImpl.fromJson(Map<String, dynamic> json) =>
@@ -3129,9 +3146,14 @@ class _$FloorPlanImpl implements _FloorPlan {
     return EqualUnmodifiableListView(_markers);
   }
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  final int? version;
+
   @override
   String toString() {
-    return 'FloorPlan(id: $id, locationId: $locationId, imageUrl: $imageUrl, markersVersion: $markersVersion, markers: $markers)';
+    return 'FloorPlan(id: $id, locationId: $locationId, imageUrl: $imageUrl, markersVersion: $markersVersion, markers: $markers, version: $version)';
   }
 
   @override
@@ -3146,7 +3168,8 @@ class _$FloorPlanImpl implements _FloorPlan {
                 other.imageUrl == imageUrl) &&
             (identical(other.markersVersion, markersVersion) ||
                 other.markersVersion == markersVersion) &&
-            const DeepCollectionEquality().equals(other._markers, _markers));
+            const DeepCollectionEquality().equals(other._markers, _markers) &&
+            (identical(other.version, version) || other.version == version));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3158,6 +3181,7 @@ class _$FloorPlanImpl implements _FloorPlan {
     imageUrl,
     markersVersion,
     const DeepCollectionEquality().hash(_markers),
+    version,
   );
 
   /// Create a copy of FloorPlan
@@ -3182,6 +3206,7 @@ abstract class _FloorPlan implements FloorPlan {
     @JsonKey(readValue: _readMarkersVersion) final int markersVersion,
     @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
     final List<FloorPlanMarker> markers,
+    final int? version,
   }) = _$FloorPlanImpl;
 
   factory _FloorPlan.fromJson(Map<String, dynamic> json) =
@@ -3205,6 +3230,11 @@ abstract class _FloorPlan implements FloorPlan {
   @override
   @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers;
+
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  int? get version;
 
   /// Create a copy of FloorPlan
   /// with the given fields replaced by the non-null parameter values.

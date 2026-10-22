@@ -2695,6 +2695,10 @@ mixin _$SupplyItemOut {
   SupplyLocationSummary? get location => throw _privateConstructorUsedError;
   List<SupplyItemBatchOut> get batches => throw _privateConstructorUsedError;
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  int? get version => throw _privateConstructorUsedError;
+
   /// Serializes this SupplyItemOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -2735,6 +2739,7 @@ abstract class $SupplyItemOutCopyWith<$Res> {
     SupplyCategoryOut? category,
     SupplyLocationSummary? location,
     List<SupplyItemBatchOut> batches,
+    int? version,
   });
 
   $SupplyCategoryOutCopyWith<$Res>? get category;
@@ -2774,6 +2779,7 @@ class _$SupplyItemOutCopyWithImpl<$Res, $Val extends SupplyItemOut>
     Object? category = freezed,
     Object? location = freezed,
     Object? batches = null,
+    Object? version = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2849,6 +2855,10 @@ class _$SupplyItemOutCopyWithImpl<$Res, $Val extends SupplyItemOut>
                 ? _value.batches
                 : batches // ignore: cast_nullable_to_non_nullable
                       as List<SupplyItemBatchOut>,
+            version: freezed == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -2915,6 +2925,7 @@ abstract class _$$SupplyItemOutImplCopyWith<$Res>
     SupplyCategoryOut? category,
     SupplyLocationSummary? location,
     List<SupplyItemBatchOut> batches,
+    int? version,
   });
 
   @override
@@ -2955,6 +2966,7 @@ class __$$SupplyItemOutImplCopyWithImpl<$Res>
     Object? category = freezed,
     Object? location = freezed,
     Object? batches = null,
+    Object? version = freezed,
   }) {
     return _then(
       _$SupplyItemOutImpl(
@@ -3030,6 +3042,10 @@ class __$$SupplyItemOutImplCopyWithImpl<$Res>
             ? _value._batches
             : batches // ignore: cast_nullable_to_non_nullable
                   as List<SupplyItemBatchOut>,
+        version: freezed == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -3061,6 +3077,7 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
     this.category,
     this.location,
     final List<SupplyItemBatchOut> batches = const <SupplyItemBatchOut>[],
+    this.version,
   }) : _batches = batches;
 
   factory _$SupplyItemOutImpl.fromJson(Map<String, dynamic> json) =>
@@ -3118,9 +3135,14 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
     return EqualUnmodifiableListView(_batches);
   }
 
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  final int? version;
+
   @override
   String toString() {
-    return 'SupplyItemOut(id: $id, name: $name, description: $description, quantity: $quantity, unit: $unit, expiryDate: $expiryDate, lowStockThreshold: $lowStockThreshold, price: $price, barcode: $barcode, notes: $notes, icon: $icon, consumedAt: $consumedAt, createdAt: $createdAt, updatedAt: $updatedAt, categoryId: $categoryId, category: $category, location: $location, batches: $batches)';
+    return 'SupplyItemOut(id: $id, name: $name, description: $description, quantity: $quantity, unit: $unit, expiryDate: $expiryDate, lowStockThreshold: $lowStockThreshold, price: $price, barcode: $barcode, notes: $notes, icon: $icon, consumedAt: $consumedAt, createdAt: $createdAt, updatedAt: $updatedAt, categoryId: $categoryId, category: $category, location: $location, batches: $batches, version: $version)';
   }
 
   @override
@@ -3155,12 +3177,13 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
                 other.category == category) &&
             (identical(other.location, location) ||
                 other.location == location) &&
-            const DeepCollectionEquality().equals(other._batches, _batches));
+            const DeepCollectionEquality().equals(other._batches, _batches) &&
+            (identical(other.version, version) || other.version == version));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     id,
     name,
@@ -3180,7 +3203,8 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
     category,
     location,
     const DeepCollectionEquality().hash(_batches),
-  );
+    version,
+  ]);
 
   /// Create a copy of SupplyItemOut
   /// with the given fields replaced by the non-null parameter values.
@@ -3221,6 +3245,7 @@ abstract class _SupplyItemOut implements SupplyItemOut {
     final SupplyCategoryOut? category,
     final SupplyLocationSummary? location,
     final List<SupplyItemBatchOut> batches,
+    final int? version,
   }) = _$SupplyItemOutImpl;
 
   factory _SupplyItemOut.fromJson(Map<String, dynamic> json) =
@@ -3271,6 +3296,11 @@ abstract class _SupplyItemOut implements SupplyItemOut {
   SupplyLocationSummary? get location;
   @override
   List<SupplyItemBatchOut> get batches;
+
+  /// Row version for optimistic concurrency (`If-Match`). Null from a
+  /// backend that predates versions.
+  @override
+  int? get version;
 
   /// Create a copy of SupplyItemOut
   /// with the given fields replaced by the non-null parameter values.

@@ -8,6 +8,7 @@ import 'package:flutter_quill/flutter_quill.dart';
 
 import 'core/notifications/notification_service.dart';
 import 'core/offline/client_id_generator.dart';
+import 'core/offline/ui/conflict_review_sheet.dart';
 import 'core/offline/pending_sync_exception.dart';
 import 'core/api/dio_provider.dart';
 import 'features/auth/auth_controller.dart';
@@ -291,6 +292,14 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
             // Phase 164 OFFUX-03 — the pending/error banner taps land here.
             // Push (not go) so the user returns to whatever screen they were on.
             router.push(Routes.syncDiagnostics_);
+          },
+          // Global "N conflicts · Resolve": opens the conflict list over
+          // whatever screen the user is on (the banner sits above the
+          // Navigator, so the sheet needs the router's own context).
+          onOpenConflicts: () {
+            final navContext =
+                router.routerDelegate.navigatorKey.currentContext;
+            if (navContext != null) showConflictReviewSheet(navContext);
           },
           child: child!,
         ),

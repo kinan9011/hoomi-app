@@ -282,6 +282,7 @@ _$FloorPlanImpl _$$FloorPlanImplFromJson(Map<String, dynamic> json) =>
       markers: _readMarkers(json, 'markers') == null
           ? const <FloorPlanMarker>[]
           : _markersFromJson(_readMarkers(json, 'markers')),
+      version: (json['version'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$FloorPlanImplToJson(_$FloorPlanImpl instance) =>
@@ -291,4 +292,5 @@ Map<String, dynamic> _$$FloorPlanImplToJson(_$FloorPlanImpl instance) =>
       'imagePath': instance.imageUrl,
       'markersVersion': instance.markersVersion,
       'markers': instance.markers,
+      'version': instance.version,
     };

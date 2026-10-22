@@ -27454,4 +27454,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get utilitiesReadingSubMeterRequired => 'Choose a sub-meter';
+
+  @override
+  String get conflictKindVersionConflict => 'Edited elsewhere';
+
+  @override
+  String get syncDiagnosticsConflictVersion => 'edited elsewhere';
+
+  @override
+  String get conflictResolveTitle => 'Resolve conflict';
+
+  @override
+  String get conflictResolveIntro =>
+      'This changed on the server while you had unsynced edits. Choose which version to keep, or pick field by field.';
+
+  @override
+  String get conflictResolveDeleteIntro =>
+      'You deleted this, but it was changed on the server in the meantime. Delete it anyway, or keep the server\'s version?';
+
+  @override
+  String get conflictResolveGoneIntro =>
+      'This was deleted on the server, but you still have unsynced edits. Recreate it from your edits, or discard them.';
+
+  @override
+  String get conflictResolveNoDiff =>
+      'No fields differ. Your change can be applied as it is.';
+
+  @override
+  String get conflictFieldMine => 'Mine';
+
+  @override
+  String get conflictFieldServer => 'Server';
+
+  @override
+  String get conflictFieldEmpty => '(empty)';
+
+  @override
+  String get conflictKeepMine => 'Keep mine';
+
+  @override
+  String get conflictKeepServer => 'Keep server';
+
+  @override
+  String get conflictMerge => 'Merge selection';
+
+  @override
+  String get conflictRecreate => 'Recreate';
+
+  @override
+  String get conflictDiscard => 'Discard';
+
+  @override
+  String get conflictResolveError => 'Could not apply your choice. Try again.';
+
+  @override
+  String conflictBannerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count conflicts',
+      one: '1 conflict',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conflictBannerResolve => 'Resolve';
+
+  @override
+  String get conflictListTitle => 'Conflicts to resolve';
+
+  @override
+  String get conflictListEmpty => 'No conflicts to resolve.';
+
+  @override
+  String get conflictUnnamedEntity => 'Unnamed entry';
 }

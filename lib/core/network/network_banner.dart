@@ -17,6 +17,7 @@ import 'force_offline_provider.dart';
 export '../offline/attachment_controller.dart';
 
 enum BannerStateKind {
+  conflicts,
   offlineViewingCache,
   offlinePendingChanges,
   syncing,
@@ -36,6 +37,7 @@ sealed class BannerState {
     required int total,
   }) = SyncingState;
   const factory BannerState.syncError({Object? error}) = SyncErrorState;
+  const factory BannerState.conflicts({required int count}) = ConflictsState;
 }
 
 final class OfflineViewingCacheState extends BannerState {
@@ -58,6 +60,15 @@ final class SyncingState extends BannerState {
   final int total;
 }
 
+/// Writes the server rejected as stale (or on an entity it deleted) are
+/// parked and wait for the user's decision.
+final class ConflictsState extends BannerState {
+  const ConflictsState({required this.count})
+    : super(kind: BannerStateKind.conflicts);
+
+  final int count;
+}
+
 final class SyncErrorState extends BannerState {
   const SyncErrorState({this.error}) : super(kind: BannerStateKind.syncError);
 
@@ -70,6 +81,7 @@ class BannerSnapshot {
     required this.isOnline,
     required this.syncState,
     this.pendingChanges = 0,
+    this.pendingConflicts = 0,
     this.pendingAttachments = 0,
     this.failedAttachments = 0,
     this.attachmentsActive = false,
@@ -81,6 +93,9 @@ class BannerSnapshot {
   final bool isOnline;
   final SyncEngineState syncState;
   final int pendingChanges;
+
+  /// Parked writes waiting for the user to resolve them.
+  final int pendingConflicts;
   final int pendingAttachments;
   final int failedAttachments;
   final bool attachmentsActive;
@@ -92,7 +107,8 @@ class BannerSnapshot {
 
   int get knownTotalWork => totalWork ?? pendingWork;
 
-  /// Error > active work > offline pending work > offline cache > hidden idle.
+  /// Error > active work > conflicts to resolve > offline pending work >
+  /// offline cache > hidden idle.
   BannerState? get state {
     if (lastError != null ||
         syncState == SyncEngineState.error ||
@@ -103,6 +119,9 @@ class BannerSnapshot {
         syncState == SyncEngineState.pulling ||
         attachmentsActive) {
       return SyncingState(completed: completedWork, total: knownTotalWork);
+    }
+    if (pendingConflicts > 0) {
+      return ConflictsState(count: pendingConflicts);
     }
     if (!isOnline && pendingWork > 0) {
       return OfflinePendingChangesState(count: pendingWork);
@@ -117,6 +136,7 @@ class BannerSnapshot {
     bool? isOnline,
     SyncEngineState? syncState,
     int? pendingChanges,
+    int? pendingConflicts,
     int? pendingAttachments,
     int? failedAttachments,
     bool? attachmentsActive,
@@ -128,6 +148,7 @@ class BannerSnapshot {
       isOnline: isOnline ?? this.isOnline,
       syncState: syncState ?? this.syncState,
       pendingChanges: pendingChanges ?? this.pendingChanges,
+      pendingConflicts: pendingConflicts ?? this.pendingConflicts,
       pendingAttachments: pendingAttachments ?? this.pendingAttachments,
       failedAttachments: failedAttachments ?? this.failedAttachments,
       attachmentsActive: attachmentsActive ?? this.attachmentsActive,
@@ -144,10 +165,12 @@ class BannerSnapshot {
     required AttachmentController attachments,
   }) async {
     final pendingChanges = (await outbox.pendingForActiveGroup()).length;
+    final pendingConflicts = (await outbox.conflictsForActiveGroup()).length;
     return BannerSnapshot(
       isOnline: isOnline,
       syncState: syncEngine.state.value,
       pendingChanges: pendingChanges,
+      pendingConflicts: pendingConflicts,
       pendingAttachments: attachments.pendingAttachmentCount,
       failedAttachments: attachments.failedAttachmentCount,
       attachmentsActive: attachments.isUploading,
@@ -276,11 +299,15 @@ class NetworkBanner extends ConsumerStatefulWidget {
     super.key,
     required this.child,
     this.onOpenDiagnostics,
+    this.onOpenConflicts,
     this.onResync,
   });
 
   final Widget child;
   final VoidCallback? onOpenDiagnostics;
+
+  /// Opens the list of conflicts to resolve (the banner's "Resolve" action).
+  final VoidCallback? onOpenConflicts;
   final Future<void> Function()? onResync;
 
   @override
@@ -339,6 +366,7 @@ class _NetworkBannerState extends ConsumerState<NetworkBanner> {
           retryRunning: _retryGuard.isRunning,
           onRetry: _retry,
           onOpenDiagnostics: widget.onOpenDiagnostics,
+          onOpenConflicts: widget.onOpenConflicts,
         ),
         // A visible banner already sits under the status bar; don't let the
         // page pad for it a second time.
@@ -366,12 +394,14 @@ class _BannerTransition extends StatelessWidget {
     required this.retryRunning,
     required this.onRetry,
     required this.onOpenDiagnostics,
+    required this.onOpenConflicts,
   });
 
   final BannerSnapshot snapshot;
   final bool retryRunning;
   final VoidCallback onRetry;
   final VoidCallback? onOpenDiagnostics;
+  final VoidCallback? onOpenConflicts;
 
   @override
   Widget build(BuildContext context) {
@@ -387,6 +417,7 @@ class _BannerTransition extends StatelessWidget {
               retryRunning: retryRunning,
               onRetry: onRetry,
               onOpenDiagnostics: onOpenDiagnostics,
+              onOpenConflicts: onOpenConflicts,
             ),
     );
   }
@@ -402,6 +433,7 @@ class _BannerContent extends StatelessWidget {
     required this.retryRunning,
     required this.onRetry,
     required this.onOpenDiagnostics,
+    required this.onOpenConflicts,
   });
 
   final BannerState state;
@@ -409,12 +441,19 @@ class _BannerContent extends StatelessWidget {
   final bool retryRunning;
   final VoidCallback onRetry;
   final VoidCallback? onOpenDiagnostics;
+  final VoidCallback? onOpenConflicts;
 
   @override
   Widget build(BuildContext context) {
     final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final (icon, label, toneKind, actionable) = switch (state) {
+      ConflictsState(:final count) => (
+        Icons.merge_type_rounded,
+        l10n.conflictBannerCount(count),
+        HTone.warn,
+        true,
+      ),
       OfflineViewingCacheState() => (
         Icons.cloud_off_rounded,
         l10n.syncBannerOffline,
@@ -441,6 +480,14 @@ class _BannerContent extends StatelessWidget {
       ),
     };
     final tone = g.tone(toneKind);
+    // The conflict banner opens the conflict list, every other one the
+    // sync diagnostics.
+    final onAction = state is ConflictsState
+        ? onOpenConflicts
+        : onOpenDiagnostics;
+    final actionLabel = state is ConflictsState
+        ? l10n.conflictBannerResolve
+        : l10n.syncBannerReview;
     final total = snapshot.knownTotalWork;
     final progress = state is SyncingState && total > 0
         ? (snapshot.completedWork / total).clamp(0.0, 1.0)
@@ -463,14 +510,14 @@ class _BannerContent extends StatelessWidget {
                 style: hText(context, 13.5, weight: FontWeight.w700),
               ),
             ),
-            if (actionable && onOpenDiagnostics != null)
+            if (actionable && onAction != null)
               ConstrainedBox(
                 // HButton.small is 40 high; keep the 44 dp tap target.
                 constraints: const BoxConstraints(minHeight: 44),
                 child: HButton.ghost(
                   small: true,
-                  label: l10n.syncBannerReview,
-                  onPressed: onOpenDiagnostics,
+                  label: actionLabel,
+                  onPressed: onAction,
                 ),
               ),
             if (state is SyncErrorState)
@@ -524,8 +571,8 @@ class _BannerContent extends StatelessWidget {
       container: true,
       liveRegion: true,
       label: label,
-      button: actionable && onOpenDiagnostics != null,
-      onTap: actionable ? onOpenDiagnostics : null,
+      button: actionable && onAction != null,
+      onTap: actionable ? onAction : null,
       // The banner sits above the Navigator, so there is no Material
       // ancestor for the ink of its buttons.
       child: Material(
