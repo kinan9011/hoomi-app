@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/hoomi_mark.dart';
+import '../../../core/widgets/legal_links.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell/widgets/glass_top_bar.dart';
 import 'widgets/settings_row_icon.dart';
@@ -38,25 +38,6 @@ class _AboutScreenState extends State<AboutScreen> {
       });
     } catch (e) {
       printLog('[AboutScreen] _loadVersion: $e');
-    }
-  }
-
-  Future<void> _openPrivacyPolicy() async {
-    var opened = false;
-    try {
-      opened = await launchUrl(
-        Uri.parse(Env.privacyPolicyUrl),
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (e) {
-      printLog('[AboutScreen] _openPrivacyPolicy: $e');
-    }
-    if (!opened && mounted) {
-      showHToast(
-        context,
-        AppLocalizations.of(context)!.aboutLinkError,
-        icon: Icons.error_rounded,
-      );
     }
   }
 
@@ -104,15 +85,21 @@ class _AboutScreenState extends State<AboutScreen> {
                   applicationVersion: _appVersion,
                 ),
               ),
-              // ponytail: no terms-of-service URL exists yet; add a row
-              // here once Env carries one.
               HRow(
                 leading: const SettingsRowIcon(Icons.privacy_tip_outlined),
                 title: Text(l10n.privacyPolicyLabel),
                 trailing: ExcludeSemantics(
                   child: Icon(Icons.open_in_new_rounded, color: g.inkMuted),
                 ),
-                onTap: _openPrivacyPolicy,
+                onTap: () => openLegalLink(context, Env.privacyPolicyUrl),
+              ),
+              HRow(
+                leading: const SettingsRowIcon(Icons.description_outlined),
+                title: Text(l10n.termsOfServiceLabel),
+                trailing: ExcludeSemantics(
+                  child: Icon(Icons.open_in_new_rounded, color: g.inkMuted),
+                ),
+                onTap: () => openLegalLink(context, Env.termsOfServiceUrl),
               ),
             ],
           ),

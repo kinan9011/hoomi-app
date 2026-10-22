@@ -4,6 +4,7 @@ import java.io.FileInputStream
 plugins {
     id("com.android.application")
     id("kotlin-android")
+    id("com.google.gms.google-services")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -61,11 +62,10 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (hasReleaseKeystore) {
-                signingConfigs.getByName("release")
-            } else {
-                // Local dev fallback — CI must always supply keystore env vars
-                signingConfigs.getByName("debug")
+            // Never sign a release with the debug key: the build fails in
+            // gradle.taskGraph.whenReady below when the keystore is missing.
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
             }
             isMinifyEnabled = true
             isShrinkResources = true
@@ -73,6 +73,28 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+    }
+}
+
+// Fail loudly (only when a release task is actually in the graph) instead of
+// silently signing with the debug key. Debug/profile builds and `flutter run`
+// are unaffected.
+gradle.taskGraph.whenReady {
+    val buildingRelease = allTasks.any {
+        it.project == project && it.name.contains("Release", ignoreCase = true)
+    }
+    if (buildingRelease) {
+        if (!hasReleaseKeystore) {
+            throw GradleException(
+                "Release signing is not configured. Set KEY_STORE_PATH, STORE_PASSWORD, " +
+                    "KEY_ALIAS and KEY_PASSWORD (CI) or create android/key.properties " +
+                    "(storeFile, storePassword, keyAlias, keyPassword; see android/SIGNING.md). " +
+                    "Release builds are never signed with the debug key."
+            )
+        }
+        if (!file(releaseStoreFile!!).exists()) {
+            throw GradleException("Release keystore not found at '$releaseStoreFile'. Check KEY_STORE_PATH / key.properties storeFile.")
         }
     }
 }

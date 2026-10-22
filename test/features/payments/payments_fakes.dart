@@ -32,6 +32,9 @@ class FakePaymentRepository extends PaymentRepository {
   final checkedUrls = <String>[];
   int restores = 0;
 
+  /// Store listing of Premium; null = store unavailable (desktop/Stripe).
+  ProductDetails? premiumProduct;
+
   void emit(PurchaseDetails p) => _ctrl.add(p);
 
   @override
@@ -47,6 +50,9 @@ class FakePaymentRepository extends PaymentRepository {
     final r = reply;
     if (r != null) scheduleMicrotask(() => _ctrl.add(purchaseOf(productId, r)));
   }
+
+  @override
+  Future<ProductDetails?> fetchPremiumProduct() async => premiumProduct;
 
   @override
   Future<void> restorePurchases() async => restores++;
@@ -77,3 +83,12 @@ class FixedStatusNotifier extends SubscriptionStatusNotifier {
 
 SubscriptionStatus statusOf(SubscriptionTier tier) =>
     SubscriptionStatus(tier: tier, isActive: true);
+
+ProductDetails premiumProductOf(String price) => ProductDetails(
+  id: kPremiumProductId,
+  title: 'Hoomi Premium',
+  description: 'Premium',
+  price: price,
+  rawPrice: 4.99,
+  currencyCode: 'EUR',
+);

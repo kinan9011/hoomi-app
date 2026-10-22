@@ -1140,9 +1140,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get columns => 'الأعمدة';
 
   @override
-  String get comingSoon => 'قريبًا';
-
-  @override
   String get commonCancel => 'إلغاء';
 
   @override
@@ -3225,9 +3222,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expiry => 'تاريخ الانتهاء';
-
-  @override
-  String get featureComingNext => 'الميزة قادمة لاحقًا';
 
   @override
   String get fileTooLargeAttachment => 'المرفق كبير جداً. حاول ملفاً أصغر.';
@@ -6037,10 +6031,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get membersTitle => 'الأعضاء';
-
-  @override
-  String get modulePlaceholderBody =>
-      'مسار هذه الوحدة جاهز الآن، وستصل تجربتها الكاملة في مرحلة لاحقة.';
 
   @override
   String get more => 'المزيد';
@@ -10774,9 +10764,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeReadinessReady => 'جاهز للطهي';
-
-  @override
-  String get recipesCategoriesTitle => 'فئات الوصفات';
 
   @override
   String get recipesModule => 'الوصفات';
@@ -28281,4 +28268,91 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get customHeadersSaved => 'تم حفظ الترويسات المخصصة.';
+
+  @override
+  String get privacySectionTitle => 'الخصوصية';
+
+  @override
+  String get privacyConsentTitle => 'هل تساعد في تحسين Hoomi؟';
+
+  @override
+  String get privacyConsentBody =>
+      'أرسل تقارير أعطال وإحصاءات استخدام مجهولة الهوية لنتمكن من إصلاح الأخطاء وتحسين التطبيق. لا يُرسل أي شيء ما لم توافق. يمكنك تغيير ذلك في أي وقت من الإعدادات > الخصوصية.';
+
+  @override
+  String get privacyConsentAccept => 'موافق';
+
+  @override
+  String get privacyConsentDecline => 'رفض';
+
+  @override
+  String get privacyCrashReportsTitle => 'تقارير الأعطال';
+
+  @override
+  String get privacyCrashReportsSubtitle => 'إرسال تقارير أعطال مجهولة الهوية';
+
+  @override
+  String get privacyAnalyticsTitle => 'إحصاءات الاستخدام';
+
+  @override
+  String get privacyAnalyticsSubtitle => 'مشاركة إحصاءات استخدام مجهولة الهوية';
+
+  @override
+  String get termsOfServiceLabel => 'شروط الخدمة';
+
+  @override
+  String registerTermsAgreement(String terms, String privacy) {
+    return 'أوافق على $terms و$privacy';
+  }
+
+  @override
+  String get serverInsecurePublicHttp =>
+      'اتصال غير مشفر. استخدمه فقط على شبكات موثوقة. يحظر iOS اتصالات http خارج الشبكة المحلية.';
+
+  @override
+  String get serverHttpBlockedIos =>
+      'يحظر iOS اتصالات http غير المشفرة خارج الشبكة المحلية. استخدم عنوان https://.';
+
+  @override
+  String payTierPriceStore(String price) {
+    return '$price / شهرياً';
+  }
+
+  @override
+  String paySubscriptionDisclosure(String price) {
+    return 'Premium اشتراك يتجدد تلقائياً ($price). يُخصم المبلغ من حسابك في App Store أو Google Play عند تأكيد الشراء. يتجدد الاشتراك تلقائياً ما لم يتم إلغاؤه قبل 24 ساعة على الأقل من نهاية الفترة الحالية، ويُخصم مبلغ التجديد من حسابك خلال 24 ساعة قبل انتهاء الفترة. يمكنك إدارة الاشتراك أو إلغاؤه في أي وقت من إعدادات حسابك في المتجر.';
+  }
+
+  @override
+  String get wardrobeAiReportAction => 'الإبلاغ عن هذا الاقتراح';
+
+  @override
+  String get wardrobeAiReportTitle => 'الإبلاغ عن محتوى الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiReportIntro =>
+      'أخبرنا بما هو خاطئ في هذا المحتوى المُنشأ بالذكاء الاصطناعي. يُفتح البلاغ في تطبيق البريد لديك لتراجعه قبل الإرسال.';
+
+  @override
+  String get wardrobeAiReportReasonOffensive => 'مسيء أو ضار';
+
+  @override
+  String get wardrobeAiReportReasonInaccurate => 'غير دقيق';
+
+  @override
+  String get wardrobeAiReportReasonOther => 'أخرى';
+
+  @override
+  String get wardrobeAiReportDetailsLabel => 'التفاصيل (اختياري)';
+
+  @override
+  String get wardrobeAiReportSend => 'إرسال البلاغ';
+
+  @override
+  String get wardrobeAiReportSent => 'البلاغ جاهز. أرسله من تطبيق البريد.';
+
+  @override
+  String wardrobeAiReportNoMail(String email) {
+    return 'لم يتم العثور على تطبيق بريد. راسلنا على $email بدلاً من ذلك.';
+  }
 }

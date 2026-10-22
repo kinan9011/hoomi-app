@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../env.dart';
+import '../firebase/firebase_status.dart';
 import '../logging/logs.dart';
 
 /// Analytics abstraction — wraps FirebaseAnalytics behind an [Env.enableAnalytics]
@@ -17,20 +18,37 @@ class AnalyticsService {
   static final AnalyticsService instance = AnalyticsService._();
 
   FirebaseAnalytics? _analytics;
+  bool _collectionEnabled = false;
 
   /// Initialise the underlying [FirebaseAnalytics] instance.
-  /// No-op when [Env.enableAnalytics] is false.
-  /// Must be called after [Firebase.initializeApp()].
-  void init() {
-    if (!Env.enableAnalytics) return;
-    _analytics = FirebaseAnalytics.instance;
+  /// No-op when [Env.enableAnalytics] is false or Firebase is not ready.
+  /// Collection stays off until the user opts in ([setCollectionEnabled]).
+  void init({bool consented = false}) {
+    if (!Env.enableAnalytics || !isFirebaseReady) return;
+    try {
+      _analytics = FirebaseAnalytics.instance;
+    } catch (e) {
+      printLog('[Analytics] init failed: $e');
+      return;
+    }
+    setCollectionEnabled(consented);
+  }
+
+  /// Turns collection on or off (user consent). Events are dropped while off.
+  void setCollectionEnabled(bool enabled) {
+    _collectionEnabled = enabled;
+    final analytics = _analytics;
+    if (analytics == null) return;
+    analytics.setAnalyticsCollectionEnabled(enabled).catchError((Object e) {
+      printLog('[Analytics] setAnalyticsCollectionEnabled failed: $e');
+    });
   }
 
   /// Log a named event with optional parameters.
   /// No-op when analytics is disabled or [init] has not been called.
   Future<void> logEvent(String name, {Map<String, Object>? parameters}) async {
     final analytics = _analytics;
-    if (analytics == null) return;
+    if (analytics == null || !_collectionEnabled) return;
     // Callers fire-and-forget; analytics must never surface an error.
     try {
       await analytics.logEvent(name: name, parameters: parameters);
@@ -43,7 +61,7 @@ class AnalyticsService {
   /// No-op when analytics is disabled or [init] has not been called.
   Future<void> logScreenView({required String screenName}) async {
     final analytics = _analytics;
-    if (analytics == null) return;
+    if (analytics == null || !_collectionEnabled) return;
     try {
       await analytics.logScreenView(screenName: screenName);
     } catch (e, st) {

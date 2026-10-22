@@ -3,8 +3,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/routing/generated/manifest.dart';
 
-/// Routes that were already `redirect_to` aliases before the redesign.
+/// Routes that were `redirect_to` aliases before the redesign, or whose
+/// placeholder screen was removed on purpose.
 const _baselineRedirects = {
+  'recipesCategories', // placeholder screen removed (store review)
   'shoppingNew',
   'shoppingStoreNew',
   'subscriptionTrackerCalendar',

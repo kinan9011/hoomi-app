@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
+    <!-- DELIBERATE: global cleartext stays allowed. Hoomi is self-hosted, so the
+         user's server (and Homebox/Spoolman import sources) may live on a LAN
+         over plain http://192.168.x.x or a .local name that cannot have a
+         public certificate. The default backend below is HTTPS-only. -->
     <!-- Cleartext is allowed only so "Import data" can read a Homebox or
          Spoolman server on the user's LAN (http://192.168.x.x). The import
          screens warn before sending credentials over http. Hoomi's own API

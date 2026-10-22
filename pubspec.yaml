@@ -33,7 +33,7 @@ dependencies:
   json_annotation: ^4.9.0
   logger: ^2.5.0
   in_app_purchase: ^3.2.0
-  mobile_scanner: ^6.0.2
+  mobile_scanner: ^7.4.2
   fl_chart: ^0.70.2
   image_picker: ^1.1.2
   file_picker: ^8.0.3
@@ -118,4 +118,6 @@ flutter_assets_generator:
 flutter_launcher_icons:
   android: true
   ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#1C1426"
   image_path: "assets/icons/app_icon.png"

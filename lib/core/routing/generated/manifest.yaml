@@ -401,12 +401,13 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: false
+  # Placeholder screen removed; the id stays (route_ids_baseline) and old deep
+  # links land on the recipes list instead of a dead end.
   - id: recipesCategories
     path: /recipes/categories
     module: recipes
     parent: recipesRoot
-    screen: RecipesCategoriesPlaceholder
-    show_in_drawer: false
+    redirect_to: /recipes
     show_drawer: false
     show_back_button: false
   - id: recipesTags

@@ -635,9 +635,9 @@ class AuthController extends StateNotifier<AuthState> {
       AnalyticsService.instance.logEvent('login');
       // Register FCM token with backend (fire-and-forget; failure is logged,
       // not surfaced to the user — T-75-02-01 mitigation).
-      unawaited(
-        NotificationService.instance.registerFcmToken(read(dioProvider)),
-      );
+      // The notification permission is asked here, once (remembered), not
+      // at launch: the user has just signed in and has context for it.
+      unawaited(_requestPermissionThenRegisterPush());
     } catch (e, st) {
       // The token was issued but the account could not be loaded. A 403 here
       // means the server refuses the account (e.g. 2FA enrollment required).
@@ -657,6 +657,16 @@ class AuthController extends StateNotifier<AuthState> {
         pendingEmail: pendingEmail,
       );
     }
+  }
+
+  /// Asks for notification permission (once), then registers the FCM token
+  /// with the backend. Both are fire-and-forget: failures are logged inside
+  /// [NotificationService], never surfaced (T-75-02-01).
+  Future<void> _requestPermissionThenRegisterPush() async {
+    // Read before the first await: the container may be gone afterwards.
+    final dio = read(dioProvider);
+    await NotificationService.instance.requestPermissionIfNeeded();
+    await NotificationService.instance.registerFcmToken(dio);
   }
 
   /// Fire-and-forget flush of any pending onboarding draft to the backend once

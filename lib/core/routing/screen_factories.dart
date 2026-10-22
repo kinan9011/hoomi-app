@@ -161,8 +161,6 @@ import '../../features/wardrobe/ui/wardrobe_home_screen.dart';
 import '../../features/wardrobe/ui/wishlist/wardrobe_wishlist_detail_screen.dart';
 import '../../features/wardrobe/ui/wishlist/wardrobe_wishlist_form_screen.dart';
 import '../../features/wardrobe/ui/wishlist/wardrobe_wishlist_screen.dart';
-import '../../l10n/app_localizations.dart';
-import '../widgets/feature_placeholder_view.dart';
 
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 
@@ -254,18 +252,6 @@ final Map<String, ScreenFactory> screenFactories = {
   ),
   'recipesRoot': (c, s) => const RecipesScreen(showAppBar: false),
   'recipesNew': (c, s) => const RecipeCreateScreen(showAppBar: true),
-  'recipesCategories': (c, s) {
-    final l10n = AppLocalizations.of(c)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.recipesCategoriesTitle)),
-      body: FeaturePlaceholderView(
-        icon: Icons.apps_outlined,
-        title: l10n.featureComingNext,
-        body: l10n.modulePlaceholderBody,
-        actionLabel: l10n.comingSoon,
-      ),
-    );
-  },
   'recipesTags': (c, s) => const RecipeTagsScreen(showAppBar: true),
   'recipesMealPlan': (c, s) => const MealPlanCalendarScreen(showAppBar: true),
   'recipesDetail': (c, s) =>

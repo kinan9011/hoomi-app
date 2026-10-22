@@ -1154,9 +1154,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get columns => 'Spalten';
 
   @override
-  String get comingSoon => 'Demnächst verfügbar';
-
-  @override
   String get commonCancel => 'Abbrechen';
 
   @override
@@ -3274,9 +3271,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expiry => 'Ablaufdatum';
-
-  @override
-  String get featureComingNext => 'Funktion folgt in Kürze';
 
   @override
   String get fileTooLargeAttachment =>
@@ -6087,10 +6081,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get membersTitle => 'Mitglieder';
-
-  @override
-  String get modulePlaceholderBody =>
-      'Diese Modulseite ist bereits verfügbar. Der vollständige Ablauf folgt in einer späteren Phase.';
 
   @override
   String get more => 'Mehr';
@@ -10852,9 +10842,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recipeReadinessReady => 'Bereit';
-
-  @override
-  String get recipesCategoriesTitle => 'Rezeptkategorien';
 
   @override
   String get recipesModule => 'Rezepte';
@@ -28383,4 +28370,92 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get customHeadersSaved => 'Eigene Header gespeichert.';
+
+  @override
+  String get privacySectionTitle => 'Datenschutz';
+
+  @override
+  String get privacyConsentTitle => 'Hilf mit, Hoomi zu verbessern?';
+
+  @override
+  String get privacyConsentBody =>
+      'Sende anonyme Absturzberichte und Nutzungsstatistiken, damit wir Fehler beheben und die App verbessern können. Ohne deine Zustimmung wird nichts gesendet. Du kannst das jederzeit unter Einstellungen > Datenschutz ändern.';
+
+  @override
+  String get privacyConsentAccept => 'Zustimmen';
+
+  @override
+  String get privacyConsentDecline => 'Ablehnen';
+
+  @override
+  String get privacyCrashReportsTitle => 'Absturzberichte';
+
+  @override
+  String get privacyCrashReportsSubtitle => 'Anonyme Absturzberichte senden';
+
+  @override
+  String get privacyAnalyticsTitle => 'Nutzungsanalyse';
+
+  @override
+  String get privacyAnalyticsSubtitle => 'Anonyme Nutzungsstatistiken teilen';
+
+  @override
+  String get termsOfServiceLabel => 'Nutzungsbedingungen';
+
+  @override
+  String registerTermsAgreement(String terms, String privacy) {
+    return 'Ich stimme den $terms und der $privacy zu';
+  }
+
+  @override
+  String get serverInsecurePublicHttp =>
+      'Unverschlüsselte Verbindung. Nur in vertrauenswürdigen Netzwerken verwenden. iOS blockiert http außerhalb des lokalen Netzwerks.';
+
+  @override
+  String get serverHttpBlockedIos =>
+      'iOS blockiert unverschlüsseltes http außerhalb des lokalen Netzwerks. Verwende eine https://-Adresse.';
+
+  @override
+  String payTierPriceStore(String price) {
+    return '$price / Monat';
+  }
+
+  @override
+  String paySubscriptionDisclosure(String price) {
+    return 'Premium ist ein automatisch verlängerndes Abonnement ($price). Die Zahlung wird bei Kaufbestätigung deinem App-Store- oder Google-Play-Konto belastet. Das Abonnement verlängert sich automatisch, es sei denn, es wird mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt; die Verlängerung wird innerhalb von 24 Stunden vor Ablauf des Zeitraums abgebucht. Du kannst es jederzeit in den Kontoeinstellungen deines Stores verwalten oder kündigen.';
+  }
+
+  @override
+  String get wardrobeAiReportAction => 'Diesen Vorschlag melden';
+
+  @override
+  String get wardrobeAiReportTitle => 'KI-Inhalt melden';
+
+  @override
+  String get wardrobeAiReportIntro =>
+      'Sag uns, was an diesem KI-generierten Inhalt nicht stimmt. Die Meldung öffnet sich in deiner Mail-App, damit du sie vor dem Senden prüfen kannst.';
+
+  @override
+  String get wardrobeAiReportReasonOffensive => 'Anstößig oder schädlich';
+
+  @override
+  String get wardrobeAiReportReasonInaccurate => 'Ungenau';
+
+  @override
+  String get wardrobeAiReportReasonOther => 'Sonstiges';
+
+  @override
+  String get wardrobeAiReportDetailsLabel => 'Details (optional)';
+
+  @override
+  String get wardrobeAiReportSend => 'Meldung senden';
+
+  @override
+  String get wardrobeAiReportSent =>
+      'Meldung bereit. Sende sie aus deiner Mail-App.';
+
+  @override
+  String wardrobeAiReportNoMail(String email) {
+    return 'Keine Mail-App gefunden. Schreibe stattdessen an $email.';
+  }
 }

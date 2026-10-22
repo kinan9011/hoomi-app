@@ -245,7 +245,7 @@ const _authenticatedUser = AuthUser(
 
 void main() {
   setUp(() {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'privacy_consent_decided': true});
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
   });
@@ -327,7 +327,7 @@ void main() {
   });
 
   testWidgets('authenticated boot renders dashboard content', (tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'privacy_consent_decided': true});
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
     await pumpApp(
@@ -345,7 +345,7 @@ void main() {
     tester,
   ) async {
     stillGlassBackground();
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'privacy_consent_decided': true});
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
     await pumpApp(

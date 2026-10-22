@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/glass/glass.dart';
+import '../../../core/widgets/legal_links.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
 import '../models/auth_models.dart';
@@ -224,14 +225,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               setState(() => _termsAccepted = v ?? false);
                               field.didChange(v ?? false);
                             },
-                      title: Text(
-                        l10n.registerTermsLabel,
-                        style: hText(
-                          context,
-                          14.5,
-                          color: isSubmitting ? g.inkMuted : g.ink,
-                        ),
-                      ),
+                      title: LegalAgreementText(enabled: !isSubmitting),
                       controlAffinity: ListTileControlAffinity.leading,
                       contentPadding: EdgeInsets.zero,
                       shape: RoundedRectangleBorder(

@@ -13,6 +13,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_mark.dart';
+import '../../../../core/widgets/legal_links.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../shell/widgets/glass_top_bar.dart';
@@ -71,6 +72,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final statusAsync = ref.watch(subscriptionStatusNotifierProvider);
+    // Store-localized price once the store answers; ARB text until then (and
+    // on desktop, where Stripe sells it).
+    final premiumPrice = _premiumPrice(
+      l10n,
+      ref.watch(premiumProductProvider).valueOrNull,
+    );
 
     ref.listen(subscriptionStatusNotifierProvider, (prev, next) {
       final tier = next.valueOrNull?.tier;
@@ -103,7 +110,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               Expanded(
                 child: GlassScreen(
                   bottomBar: false,
-                  children: _buildContent(context, status),
+                  children: _buildContent(context, status, premiumPrice),
                 ),
               ),
             ],
@@ -113,7 +120,18 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     );
   }
 
-  List<Widget> _buildContent(BuildContext context, SubscriptionStatus status) {
+  static String _premiumPrice(AppLocalizations l10n, ProductDetails? product) {
+    final price = product?.price.trim() ?? '';
+    return price.isEmpty
+        ? l10n.payTierPricePremium
+        : l10n.payTierPriceStore(price);
+  }
+
+  List<Widget> _buildContent(
+    BuildContext context,
+    SubscriptionStatus status,
+    String premiumPrice,
+  ) {
     final l10n = AppLocalizations.of(context)!;
 
     return [
@@ -124,7 +142,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       ),
       LayoutBuilder(
         builder: (context, constraints) {
-          final cards = _buildCards(context, status);
+          final cards = _buildCards(context, status, premiumPrice);
           switch (constraints.breakpoint) {
             case LayoutBreakpoint.compact:
               return Column(
@@ -174,6 +192,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           ),
         ),
       const SizedBox(height: HoomiSpacing.md),
+      _SubscriptionDisclosure(price: premiumPrice),
+      const SizedBox(height: HoomiSpacing.sm),
       Center(
         child: HButton.ghost(
           icon: Icons.restore,
@@ -185,7 +205,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     ];
   }
 
-  List<Widget> _buildCards(BuildContext context, SubscriptionStatus status) {
+  List<Widget> _buildCards(
+    BuildContext context,
+    SubscriptionStatus status,
+    String premiumPrice,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final tier = status.tier;
     final busy = _isStarting || _isPurchasing;
@@ -212,7 +236,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         // Self-host already includes everything Premium has. Compared by
         // tier, not hasAccess(): that is always true while payments are off.
         onTap: tier != SubscriptionTier.free || busy ? null : _purchasePremium,
-        price: l10n.payTierPricePremium,
+        price: premiumPrice,
         ctaLabel: tier == SubscriptionTier.premium
             ? l10n.payTierCtaCurrentPlan
             : l10n.payTierCtaPremiumGet,
@@ -337,6 +361,36 @@ class _ActivatingBanner extends StatelessWidget {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// App Store 3.1.2 disclosures for the auto-renewing Premium subscription,
+/// plus the Terms of Use and Privacy Policy links. Only Premium renews; the
+/// one-time Self-Host plan carries no renewal text.
+class _SubscriptionDisclosure extends StatelessWidget {
+  const _SubscriptionDisclosure({required this.price});
+
+  /// Premium's price with its period, e.g. "4,99 € / month".
+  final String price;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xs),
+      child: Column(
+        children: [
+          Text(
+            l10n.paySubscriptionDisclosure(price),
+            key: const Key('paywall.disclosure'),
+            textAlign: TextAlign.center,
+            style: hText(context, 12.5, color: g.inkMuted),
+          ),
+          const LegalFooterLinks(),
         ],
       ),
     );

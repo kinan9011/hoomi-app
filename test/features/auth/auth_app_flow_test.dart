@@ -211,7 +211,10 @@ void main() {
   // inside testWidgets' fake-async zone and the first test hangs.
   // Onboarding done, so unauthenticated users land on login, not first-run.
   setUp(() {
-    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    SharedPreferences.setMockInitialValues({
+      'onboarding_complete': true,
+      'privacy_consent_decided': true,
+    });
     stillGlassBackground();
   });
 
@@ -401,9 +404,17 @@ void main() {
 
     // Scroll the tile clear of the bottom navigation bar before tapping.
     // The More list, not the sidebar's.
-    final moreList = find
-        .ancestor(of: find.text('Members'), matching: find.byType(Scrollable))
-        .first;
+    // Pinned by widget: lazily built rows scroll 'Members' out of the tree.
+    final moreList = find.byWidget(
+      tester.widget<Scrollable>(
+        find
+            .ancestor(
+              of: find.text('Members'),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      ),
+    );
     await tester.scrollUntilVisible(
       find.text('Sign Out'),
       200,

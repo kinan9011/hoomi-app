@@ -1,10 +1,12 @@
+// ignore_for_file: deprecated_member_use
+// Riverpod 2.x: overrideWithProvider is the supported way to swap a repository
+// for its cached variant until the 3.0 migration.
 import 'dart:async';
 import 'dart:io';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:dio/dio.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,8 +21,10 @@ import 'core/analytics/analytics_service.dart';
 import 'core/api/custom_headers.dart';
 import 'core/api/server_config_provider.dart';
 import 'core/env.dart';
+import 'core/firebase/firebase_status.dart';
+import 'core/privacy/privacy_consent.dart';
 import 'core/force_update/force_update_checker.dart';
-import 'core/force_update/force_update_dialog.dart';
+import 'core/force_update/force_update_provider.dart';
 import 'core/logging/logs.dart';
 import 'core/time/device_time_zone.dart';
 import 'core/notifications/notification_service.dart';
@@ -55,7 +59,6 @@ import 'features/calendar/data/cached_calendar_repository_provider.dart';
 import 'features/calendar/data/calendar_repository.dart';
 import 'features/wardrobe/data/cached_wardrobe_items_repository_provider.dart';
 import 'features/wardrobe/data/wardrobe_items_repository.dart';
-import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -88,7 +91,9 @@ Future<void> main() async {
         );
       }
 
-      // Force-update check — network failure does NOT block launch (D-17)
+      // Force-update check: started now, awaited by nobody. A slow or down
+      // backend must not delay the first frame; the result is read by
+      // HoomiApp, which swaps in the blocking update page once it arrives.
       final checkDio = Dio(
         BaseOptions(
           baseUrl: Env.defaultBaseUrl,
@@ -96,35 +101,30 @@ Future<void> main() async {
           receiveTimeout: const Duration(seconds: 5),
         ),
       );
-      final staleMinVersion = await runForceUpdateCheck(checkDio);
-      if (staleMinVersion != null) {
-        runApp(
-          MaterialApp(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: ForceUpdateDialog(minVersion: staleMinVersion),
-            debugShowCheckedModeBanner: false,
-          ),
-        );
-        return; // Do NOT proceed to normal app launch
+      final staleMinVersion = runForceUpdateCheck(checkDio);
+
+      final sharedPrefs = await SharedPreferences.getInstance();
+
+      // Privacy opt-in (GDPR): both off until the user decides. Seeds the
+      // process-wide gate that Sentry's beforeSend reads.
+      final consent = PrivacyConsent.fromPrefs(sharedPrefs);
+      PrivacyGate.apply(consent);
+
+      // Firebase serves push (FCM) and, with consent, analytics. Init never
+      // throws: with placeholder config it fails, is logged, and the app
+      // continues without push/analytics.
+      if (Env.enablePush || Env.enableAnalytics) {
+        if (await initializeFirebaseSafely()) {
+          AnalyticsService.instance.init(consented: consent.analytics);
+        }
       }
 
-      // Guard: only init Firebase + analytics when the flag is on.
-      // Dummy config files satisfy the native build step; they will not
-      // connect to Firebase when enableAnalytics=false (dev default).
-      if (Env.enableAnalytics) {
-        await Firebase.initializeApp();
-        AnalyticsService.instance.init();
-      }
-
-      // FCM push notifications — NotificationService guards internally when
-      // Firebase is not initialised (e.g. enableAnalytics=false in dev).
+      // FCM / local notification channels. The permission prompt is NOT
+      // shown here: it is requested after the first successful sign-in.
       await NotificationService.instance.init();
-      await NotificationService.instance.requestPermissionIfNeeded();
 
       assertHttpsInRelease();
 
-      final sharedPrefs = await SharedPreferences.getInstance();
       // Old dashboard keys, once the shell layout migrated from them is saved.
       unawaited(clearLegacyDashboardPrefs(sharedPrefs));
       final savedUrl = sharedPrefs.getString(Env.keyCustomServerUrl);
@@ -152,136 +152,84 @@ Future<void> main() async {
         return true;
       };
 
+      final overrides = [
+        forceUpdateMinVersionProvider.overrideWith((ref) => staleMinVersion),
+        sharedPreferencesProvider.overrideWithValue(sharedPrefs),
+        initialServerUrlProvider.overrideWithValue(savedUrl),
+        initialCustomHeadersProvider.overrideWithValue(savedHeaders),
+        appDatabaseProvider.overrideWithValue(appDatabase),
+        itemsRepositoryProvider.overrideWithProvider(
+          cachedItemsRepositoryProvider,
+        ),
+        // Phase 162 / OFFREAD-05: Tier 1 read-rollout.
+        locationsRepositoryProvider.overrideWithProvider(
+          cachedLocationsRepositoryProvider,
+        ),
+        tagsRepositoryProvider.overrideWithProvider(
+          cachedTagsRepositoryProvider,
+        ),
+        foodRepositoryProvider.overrideWithProvider(
+          cachedFoodRepositoryProvider,
+        ),
+        suppliesRepositoryProvider.overrideWithProvider(
+          cachedSuppliesRepositoryProvider,
+        ),
+        shoppingRepositoryProvider.overrideWithProvider(
+          cachedShoppingRepositoryProvider,
+        ),
+        expensesRepositoryProvider.overrideWithProvider(
+          cachedExpensesRepositoryProvider,
+        ),
+        // Phase 162 / OFFREAD-06: dashboard + reports cached reads.
+        dashboardRepositoryProvider.overrideWithProvider(
+          cachedDashboardRepositoryProvider,
+        ),
+        reportsRepositoryProvider.overrideWithProvider(
+          cachedReportsRepositoryProvider,
+        ),
+        // Phase 163 / ROLLOUT-01: Tier 2 write+sync rollout.
+        maintenanceRepositoryProvider.overrideWithProvider(
+          cachedMaintenanceRepositoryProvider,
+        ),
+        recipesRepositoryProvider.overrideWithProvider(
+          cachedRecipesRepositoryProvider,
+        ),
+        templatesRepositoryProvider.overrideWithProvider(
+          cachedTemplatesRepositoryProvider,
+        ),
+        calendarRepositoryProvider.overrideWithProvider(
+          cachedCalendarRepositoryProvider,
+        ),
+        // Wave 7: Wardrobe cached reads + outbox write queue.
+        wardrobeItemsRepositoryProvider.overrideWithProvider(
+          cachedWardrobeItemsRepositoryProvider,
+        ),
+      ];
+
       const sentryDsn = Env.sentryDsn;
       const appEnv = Env.appEnv;
 
-      if (sentryDsn.isNotEmpty) {
+      if (sentryDsn.isNotEmpty && Env.enableCrashReporting) {
         await SentryFlutter.init(
           (options) {
             options.dsn = sentryDsn;
             options.environment = appEnv;
             options.tracesSampleRate = appEnv == 'prod' ? 0.2 : 1.0;
             options.debug = kDebugMode;
+            // Opt-in only: Sentry stays initialised so a later opt-in works
+            // without a restart, but nothing leaves the device until then.
+            options.beforeSend = (event, hint) =>
+                PrivacyGate.crashReportingAllowed ? event : null;
+            options.beforeSendTransaction = (transaction, hint) =>
+                PrivacyGate.crashReportingAllowed ? transaction : null;
           },
           appRunner: () => runApp(
-            ProviderScope(
-              overrides: [
-                sharedPreferencesProvider.overrideWithValue(sharedPrefs),
-                initialServerUrlProvider.overrideWithValue(savedUrl),
-                initialCustomHeadersProvider.overrideWithValue(savedHeaders),
-                appDatabaseProvider.overrideWithValue(appDatabase),
-                // ignore: deprecated_member_use
-                itemsRepositoryProvider.overrideWithProvider(
-                  cachedItemsRepositoryProvider,
-                ),
-                // Phase 162 / OFFREAD-05: Tier 1 read-rollout.
-                locationsRepositoryProvider.overrideWithProvider(
-                  cachedLocationsRepositoryProvider,
-                ),
-                tagsRepositoryProvider.overrideWithProvider(
-                  cachedTagsRepositoryProvider,
-                ),
-                foodRepositoryProvider.overrideWithProvider(
-                  cachedFoodRepositoryProvider,
-                ),
-                suppliesRepositoryProvider.overrideWithProvider(
-                  cachedSuppliesRepositoryProvider,
-                ),
-                shoppingRepositoryProvider.overrideWithProvider(
-                  cachedShoppingRepositoryProvider,
-                ),
-                expensesRepositoryProvider.overrideWithProvider(
-                  cachedExpensesRepositoryProvider,
-                ),
-                // Phase 162 / OFFREAD-06: dashboard + reports cached reads.
-                dashboardRepositoryProvider.overrideWithProvider(
-                  cachedDashboardRepositoryProvider,
-                ),
-                reportsRepositoryProvider.overrideWithProvider(
-                  cachedReportsRepositoryProvider,
-                ),
-                // Phase 163 / ROLLOUT-01: Tier 2 write+sync rollout.
-                maintenanceRepositoryProvider.overrideWithProvider(
-                  cachedMaintenanceRepositoryProvider,
-                ),
-                recipesRepositoryProvider.overrideWithProvider(
-                  cachedRecipesRepositoryProvider,
-                ),
-                templatesRepositoryProvider.overrideWithProvider(
-                  cachedTemplatesRepositoryProvider,
-                ),
-                calendarRepositoryProvider.overrideWithProvider(
-                  cachedCalendarRepositoryProvider,
-                ),
-                // Wave 7: Wardrobe cached reads + outbox write queue.
-                wardrobeItemsRepositoryProvider.overrideWithProvider(
-                  cachedWardrobeItemsRepositoryProvider,
-                ),
-              ],
-              child: const HoomiApp(),
-            ),
+            ProviderScope(overrides: overrides, child: const HoomiApp()),
           ),
         );
       } else {
-        printLog('[App] Sentry DSN not configured — crash reporting disabled');
-        runApp(
-          ProviderScope(
-            overrides: [
-              sharedPreferencesProvider.overrideWithValue(sharedPrefs),
-              initialServerUrlProvider.overrideWithValue(savedUrl),
-              initialCustomHeadersProvider.overrideWithValue(savedHeaders),
-              appDatabaseProvider.overrideWithValue(appDatabase),
-              // ignore: deprecated_member_use
-              itemsRepositoryProvider.overrideWithProvider(
-                cachedItemsRepositoryProvider,
-              ),
-              // Phase 162 / OFFREAD-05: Tier 1 read-rollout.
-              locationsRepositoryProvider.overrideWithProvider(
-                cachedLocationsRepositoryProvider,
-              ),
-              tagsRepositoryProvider.overrideWithProvider(
-                cachedTagsRepositoryProvider,
-              ),
-              foodRepositoryProvider.overrideWithProvider(
-                cachedFoodRepositoryProvider,
-              ),
-              suppliesRepositoryProvider.overrideWithProvider(
-                cachedSuppliesRepositoryProvider,
-              ),
-              shoppingRepositoryProvider.overrideWithProvider(
-                cachedShoppingRepositoryProvider,
-              ),
-              expensesRepositoryProvider.overrideWithProvider(
-                cachedExpensesRepositoryProvider,
-              ),
-              // Phase 162 / OFFREAD-06: dashboard + reports cached reads.
-              dashboardRepositoryProvider.overrideWithProvider(
-                cachedDashboardRepositoryProvider,
-              ),
-              reportsRepositoryProvider.overrideWithProvider(
-                cachedReportsRepositoryProvider,
-              ),
-              // Phase 163 / ROLLOUT-01: Tier 2 write+sync rollout.
-              maintenanceRepositoryProvider.overrideWithProvider(
-                cachedMaintenanceRepositoryProvider,
-              ),
-              recipesRepositoryProvider.overrideWithProvider(
-                cachedRecipesRepositoryProvider,
-              ),
-              templatesRepositoryProvider.overrideWithProvider(
-                cachedTemplatesRepositoryProvider,
-              ),
-              calendarRepositoryProvider.overrideWithProvider(
-                cachedCalendarRepositoryProvider,
-              ),
-              // Wave 7: Wardrobe cached reads + outbox write queue.
-              wardrobeItemsRepositoryProvider.overrideWithProvider(
-                cachedWardrobeItemsRepositoryProvider,
-              ),
-            ],
-            child: const HoomiApp(),
-          ),
-        );
+        printLog('[App] Crash reporting disabled (no DSN or build flag off)');
+        runApp(ProviderScope(overrides: overrides, child: const HoomiApp()));
       }
     },
     (error, stack) {

@@ -295,6 +295,46 @@ void main() {
     );
   });
 
+  testWidgets('store price replaces the ARB price; disclosure shows it', (
+    tester,
+  ) async {
+    final ov = overrides(AsyncData(statusOf(SubscriptionTier.free)));
+    repo.premiumProduct = premiumProductOf('4,49 €');
+    await pumpScreenAt(
+      tester,
+      screenBuilder: () => const PaywallScreen(),
+      overrides: ov,
+      height: 2400, // the whole page is built, not just the first screenful
+    );
+
+    expect(find.text('4,49 € / month'), findsOneWidget);
+    expect(find.text('\$4.99 / month'), findsNothing);
+    final disclosure = tester.widget<Text>(
+      find.byKey(const Key('paywall.disclosure')),
+    );
+    final text = disclosure.data!;
+    expect(text, contains('4,49 € / month'));
+    expect(text, contains('auto-renewing'));
+    expect(text, contains('24 hours'));
+    expect(text, contains('account settings'));
+    // One-time Self-Host plan carries no renewal text.
+    expect(text, isNot(contains('Self-Host')));
+    // Terms + Privacy links sit under the plans.
+    expect(find.byKey(const Key('login.termsLink')), findsOneWidget);
+    expect(find.byKey(const Key('login.privacyLink')), findsOneWidget);
+  });
+
+  testWidgets('no store product: falls back to the ARB price', (tester) async {
+    await pumpScreenAt(
+      tester,
+      screenBuilder: () => const PaywallScreen(),
+      overrides: overrides(AsyncData(statusOf(SubscriptionTier.free))),
+      height: 2400,
+    );
+    expect(find.text('\$4.99 / month'), findsWidgets);
+    expect(find.byKey(const Key('paywall.disclosure')), findsOneWidget);
+  });
+
   testWidgets('purchase and tap targets meet the 44 px guideline', (
     tester,
   ) async {

@@ -156,7 +156,10 @@ void main() {
 
   setUp(() async {
     stillGlassBackground();
-    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    SharedPreferences.setMockInitialValues({
+      'onboarding_complete': true,
+      'privacy_consent_decided': true,
+    });
     prefs = await SharedPreferences.getInstance();
   });
 

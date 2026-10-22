@@ -2176,12 +2176,6 @@ abstract class AppLocalizations {
   /// **'Columns'**
   String get columns;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming Soon'**
-  String get comingSoon;
-
   /// Generic cancel CTA — used by the import progress card
   ///
   /// In en, this message translates to:
@@ -5957,12 +5951,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expiry'**
   String get expiry;
-
-  /// No description provided for @featureComingNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Feature Coming Next'**
-  String get featureComingNext;
 
   /// Error when an attachment exceeds the size limit
   ///
@@ -10636,12 +10624,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members'**
   String get membersTitle;
-
-  /// No description provided for @modulePlaceholderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This module route is ready now. Its full workflow will arrive in a later phase.'**
-  String get modulePlaceholderBody;
 
   /// No description provided for @more.
   ///
@@ -18727,12 +18709,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready to cook'**
   String get recipeReadinessReady;
-
-  /// No description provided for @recipesCategoriesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Recipe Categories'**
-  String get recipesCategoriesTitle;
 
   /// No description provided for @recipesModule.
   ///
@@ -47187,6 +47163,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom headers saved.'**
   String get customHeadersSaved;
+
+  /// Privacy / legal UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacySectionTitle;
+
+  /// Privacy / legal UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Help improve Hoomi?'**
+  String get privacyConsentTitle;
+
+  /// First-run privacy prompt body
+  ///
+  /// In en, this message translates to:
+  /// **'Send anonymous crash reports and usage statistics so we can fix bugs and improve the app. Nothing is sent unless you accept. You can change this any time in Settings > Privacy.'**
+  String get privacyConsentBody;
+
+  /// Privacy / legal UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get privacyConsentAccept;
+
+  /// Privacy / legal UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get privacyConsentDecline;
+
+  /// Privacy / legal UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports'**
+  String get privacyCrashReportsTitle;
+
+  /// Privacy / legal UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Send anonymous crash reports'**
+  String get privacyCrashReportsSubtitle;
+
+  /// Privacy / legal UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Usage analytics'**
+  String get privacyAnalyticsTitle;
+
+  /// Privacy / legal UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Share anonymous usage statistics'**
+  String get privacyAnalyticsSubtitle;
+
+  /// Privacy / legal UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfServiceLabel;
+
+  /// Register checkbox sentence; the two placeholders become tappable links
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the {terms} and {privacy}'**
+  String registerTermsAgreement(String terms, String privacy);
+
+  /// Warning under the server URL when it is http:// and not on the local network
+  ///
+  /// In en, this message translates to:
+  /// **'Unencrypted connection. Only use on trusted networks. iOS blocks http outside the local network.'**
+  String get serverInsecurePublicHttp;
+
+  /// Error on iOS for a non-local http:// server URL
+  ///
+  /// In en, this message translates to:
+  /// **'iOS blocks unencrypted http outside the local network. Use an https:// address.'**
+  String get serverHttpBlockedIos;
+
+  /// Premium price on the paywall card: the store's localized price string followed by the period
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String payTierPriceStore(String price);
+
+  /// App Store 3.1.2 auto-renewal disclosure under the paywall plans
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is an auto-renewing subscription ({price}). Payment is charged to your App Store or Google Play account at confirmation of purchase. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period, and your account is charged for the renewal within 24 hours before the period ends. Manage or cancel it anytime in your store account settings.'**
+  String paySubscriptionDisclosure(String price);
+
+  /// No description provided for @wardrobeAiReportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this suggestion'**
+  String get wardrobeAiReportAction;
+
+  /// No description provided for @wardrobeAiReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report AI content'**
+  String get wardrobeAiReportTitle;
+
+  /// No description provided for @wardrobeAiReportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what is wrong with this AI-generated content. Your report opens in your mail app so you can review it before sending.'**
+  String get wardrobeAiReportIntro;
+
+  /// No description provided for @wardrobeAiReportReasonOffensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or harmful'**
+  String get wardrobeAiReportReasonOffensive;
+
+  /// No description provided for @wardrobeAiReportReasonInaccurate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inaccurate'**
+  String get wardrobeAiReportReasonInaccurate;
+
+  /// No description provided for @wardrobeAiReportReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get wardrobeAiReportReasonOther;
+
+  /// No description provided for @wardrobeAiReportDetailsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get wardrobeAiReportDetailsLabel;
+
+  /// No description provided for @wardrobeAiReportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get wardrobeAiReportSend;
+
+  /// No description provided for @wardrobeAiReportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report ready. Send it from your mail app.'**
+  String get wardrobeAiReportSent;
+
+  /// Toast when no mail app can open the AI content report
+  ///
+  /// In en, this message translates to:
+  /// **'No mail app found. Email {email} instead.'**
+  String wardrobeAiReportNoMail(String email);
 }
 
 class _AppLocalizationsDelegate

@@ -50,9 +50,21 @@ String hoomiDeviceLabel() {
   return kIsWeb ? 'Hoomi web' : 'Hoomi app · $platform';
 }
 
-/// Opens [uri] in the external browser. A provider so tests can fake it.
+/// Opens [uri] for a browser sign-in / account link. A provider so tests can
+/// fake it.
+///
+/// Prefers the in-app browser (Custom Tabs on Android, SFSafariViewController
+/// on iOS) so the user is not thrown out to another app, which App Review
+/// frowns on for login. If that is unavailable or throws, falls back to the
+/// external browser. The `hoomi://auth/...` redirect comes back through app
+/// links either way; the in-app view is closed again by [closeAuthBrowser].
 final externalUrlLauncherProvider = Provider<Future<bool> Function(Uri)>(
   (ref) => (uri) async {
+    try {
+      if (await launchUrl(uri, mode: LaunchMode.inAppBrowserView)) return true;
+    } catch (e) {
+      printLog('[externalUrlLauncher] in-app browser unavailable: $e');
+    }
     try {
       return await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (e) {
@@ -61,6 +73,17 @@ final externalUrlLauncherProvider = Provider<Future<bool> Function(Uri)>(
     }
   },
 );
+
+/// Dismisses the in-app browser (SFSafariViewController stays on top of the
+/// app after a custom-scheme redirect; Custom Tabs close by themselves).
+/// Safe to call when nothing is open or the platform has no such view.
+Future<void> closeAuthBrowser() async {
+  try {
+    await closeInAppWebView();
+  } catch (e) {
+    printLog('[closeAuthBrowser] $e');
+  }
+}
 
 /// Sign-in providers the server offers (from `GET /status`). Empty when the
 /// server has none or can't be reached — the login form still works.

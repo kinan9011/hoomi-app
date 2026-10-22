@@ -71,7 +71,7 @@ Future<void> _runExpiryNotifications() async {
   final plugin = FlutterLocalNotificationsPlugin();
   await plugin.initialize(
     settings: const InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      android: AndroidInitializationSettings('ic_stat_hoomi'),
       iOS: DarwinInitializationSettings(),
     ),
   );

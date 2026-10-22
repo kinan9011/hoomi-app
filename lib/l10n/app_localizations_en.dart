@@ -1134,9 +1134,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get columns => 'Columns';
 
   @override
-  String get comingSoon => 'Coming Soon';
-
-  @override
   String get commonCancel => 'Cancel';
 
   @override
@@ -3216,9 +3213,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expiry => 'Expiry';
-
-  @override
-  String get featureComingNext => 'Feature Coming Next';
 
   @override
   String get fileTooLargeAttachment =>
@@ -5983,10 +5977,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get membersTitle => 'Members';
-
-  @override
-  String get modulePlaceholderBody =>
-      'This module route is ready now. Its full workflow will arrive in a later phase.';
 
   @override
   String get more => 'More';
@@ -10691,9 +10681,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recipeReadinessReady => 'Ready to cook';
-
-  @override
-  String get recipesCategoriesTitle => 'Recipe Categories';
 
   @override
   String get recipesModule => 'Recipes';
@@ -27916,4 +27903,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customHeadersSaved => 'Custom headers saved.';
+
+  @override
+  String get privacySectionTitle => 'Privacy';
+
+  @override
+  String get privacyConsentTitle => 'Help improve Hoomi?';
+
+  @override
+  String get privacyConsentBody =>
+      'Send anonymous crash reports and usage statistics so we can fix bugs and improve the app. Nothing is sent unless you accept. You can change this any time in Settings > Privacy.';
+
+  @override
+  String get privacyConsentAccept => 'Accept';
+
+  @override
+  String get privacyConsentDecline => 'Decline';
+
+  @override
+  String get privacyCrashReportsTitle => 'Crash reports';
+
+  @override
+  String get privacyCrashReportsSubtitle => 'Send anonymous crash reports';
+
+  @override
+  String get privacyAnalyticsTitle => 'Usage analytics';
+
+  @override
+  String get privacyAnalyticsSubtitle => 'Share anonymous usage statistics';
+
+  @override
+  String get termsOfServiceLabel => 'Terms of Service';
+
+  @override
+  String registerTermsAgreement(String terms, String privacy) {
+    return 'I agree to the $terms and $privacy';
+  }
+
+  @override
+  String get serverInsecurePublicHttp =>
+      'Unencrypted connection. Only use on trusted networks. iOS blocks http outside the local network.';
+
+  @override
+  String get serverHttpBlockedIos =>
+      'iOS blocks unencrypted http outside the local network. Use an https:// address.';
+
+  @override
+  String payTierPriceStore(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String paySubscriptionDisclosure(String price) {
+    return 'Premium is an auto-renewing subscription ($price). Payment is charged to your App Store or Google Play account at confirmation of purchase. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period, and your account is charged for the renewal within 24 hours before the period ends. Manage or cancel it anytime in your store account settings.';
+  }
+
+  @override
+  String get wardrobeAiReportAction => 'Report this suggestion';
+
+  @override
+  String get wardrobeAiReportTitle => 'Report AI content';
+
+  @override
+  String get wardrobeAiReportIntro =>
+      'Tell us what is wrong with this AI-generated content. Your report opens in your mail app so you can review it before sending.';
+
+  @override
+  String get wardrobeAiReportReasonOffensive => 'Offensive or harmful';
+
+  @override
+  String get wardrobeAiReportReasonInaccurate => 'Inaccurate';
+
+  @override
+  String get wardrobeAiReportReasonOther => 'Other';
+
+  @override
+  String get wardrobeAiReportDetailsLabel => 'Details (optional)';
+
+  @override
+  String get wardrobeAiReportSend => 'Send report';
+
+  @override
+  String get wardrobeAiReportSent =>
+      'Report ready. Send it from your mail app.';
+
+  @override
+  String wardrobeAiReportNoMail(String email) {
+    return 'No mail app found. Email $email instead.';
+  }
 }

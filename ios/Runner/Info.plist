@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Hoomi App</string>
+	<string>Hoomi</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>hoomi_app</string>
+	<string>Hoomi</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -36,14 +36,20 @@
 			</array>
 		</dict>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Hoomi uses your camera to scan barcodes and QR codes.</string>
+	<string>Hoomi uses your camera to scan barcodes and QR codes and to take photos of items, receipts, recipes and meter readings.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Authenticate to access admin settings</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Hoomi lets you choose photos from your library to attach to items, recipes and receipts.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Hoomi saves QR label images to your photo library.</string>
+	<string>Hoomi saves QR label images and other images you export to your photo library.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Hoomi uses your location to tag transactions with the place you made them.</string>
 	<key>UIApplicationSceneManifest</key>
@@ -104,7 +110,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
-		<string>processing</string>
+		<string>remote-notification</string>
 	</array>
 </dict>
 </plist>

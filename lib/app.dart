@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:go_router/go_router.dart';
 
 import 'core/notifications/notification_service.dart';
 import 'core/offline/client_id_generator.dart';
@@ -12,6 +13,7 @@ import 'core/offline/ui/conflict_review_sheet.dart';
 import 'core/offline/pending_sync_exception.dart';
 import 'core/api/dio_provider.dart';
 import 'features/auth/auth_controller.dart';
+import 'features/auth/data/social_login.dart';
 import 'features/dashboard/ui/widgets/no_home_sheets.dart';
 import 'features/notifications/controllers/notifications_controller.dart';
 import 'features/profile/data/auth_link_flow.dart';
@@ -28,6 +30,10 @@ import 'core/theme/app_theme.dart';
 import 'core/network/network_banner.dart';
 import 'core/widgets/glass/glass_background.dart';
 import 'core/env.dart';
+import 'core/force_update/force_update_dialog.dart';
+import 'core/force_update/force_update_provider.dart';
+import 'core/privacy/privacy_consent.dart';
+import 'core/privacy/privacy_consent_prompt.dart';
 
 class HoomiApp extends ConsumerStatefulWidget {
   const HoomiApp({super.key});
@@ -40,11 +46,25 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
   final _appLinks = AppLinks();
   StreamSubscription<Uri>? _deepLinkSub;
   late final PaymentRepository _paymentRepository;
+  GoRouter? _observedRouter;
+  bool _consentPromptOpen = false;
 
   @override
   void initState() {
     super.initState();
     _paymentRepository = ref.read(paymentRepositoryProvider);
+    // One-time privacy prompt: after sign-in, once the user is past
+    // onboarding. Re-checked on every auth / navigation change (no timers).
+    ref.listenManual(goRouterProvider, (previous, next) {
+      previous?.routerDelegate.removeListener(_maybeAskPrivacyConsent);
+      next.routerDelegate.addListener(_maybeAskPrivacyConsent);
+      _observedRouter = next;
+    }, fireImmediately: true);
+    ref.listenManual(
+      authControllerProvider.select((s) => s.status),
+      (_, _) => _maybeAskPrivacyConsent(),
+      fireImmediately: true,
+    );
     NotificationService.instance.onNotificationTap = _handleNotificationRoute;
     NotificationService.instance.onPushReceived = _refreshNotifications;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -52,6 +72,34 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
       _initializeDeepLinks();
       final pending = NotificationService.instance.consumePendingRoute();
       if (pending != null) _handleNotificationRoute(pending);
+    });
+  }
+
+  void _maybeAskPrivacyConsent() {
+    if (!mounted || _consentPromptOpen) return;
+    if (ref.read(authControllerProvider).status != AuthStatus.authenticated) {
+      return;
+    }
+    if (ref.read(privacyConsentProvider).decided) return;
+    final router = ref.read(goRouterProvider);
+    final path = router.routerDelegate.currentConfiguration.uri.path;
+    if (path.startsWith(Routes.onboarding_)) return;
+    _consentPromptOpen = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // The router's own navigator: this widget sits above it.
+      final navContext = router.routerDelegate.navigatorKey.currentContext;
+      if (!mounted ||
+          navContext == null ||
+          !navContext.mounted ||
+          ref.read(privacyConsentProvider).decided) {
+        _consentPromptOpen = false;
+        return;
+      }
+      try {
+        await showPrivacyConsentPrompt(navContext, ref);
+      } finally {
+        _consentPromptOpen = false;
+      }
     });
   }
 
@@ -180,6 +228,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
 
       case 'auth':
         // Provider sign-in (A1) and account linking (PR6) return here.
+        unawaited(closeAuthBrowser());
         switch (uri.path) {
           case '/callback':
             await ref
@@ -240,6 +289,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
 
   @override
   void dispose() {
+    _observedRouter?.routerDelegate.removeListener(_maybeAskPrivacyConsent);
     _deepLinkSub?.cancel();
     _paymentRepository.dispose();
     if (identical(
@@ -286,24 +336,42 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
       // and Localizations; above it, its Row could not even lay out.
       // GlassBackground paints the blobs once behind every (transparent)
       // scaffold.
-      builder: (context, child) => GlassBackground(
-        child: NetworkBanner(
-          onOpenDiagnostics: () {
-            // Phase 164 OFFUX-03 — the pending/error banner taps land here.
-            // Push (not go) so the user returns to whatever screen they were on.
-            router.push(Routes.syncDiagnostics_);
-          },
-          // Global "N conflicts · Resolve": opens the conflict list over
-          // whatever screen the user is on (the banner sits above the
-          // Navigator, so the sheet needs the router's own context).
-          onOpenConflicts: () {
-            final navContext =
-                router.routerDelegate.navigatorKey.currentContext;
-            if (navContext != null) showConflictReviewSheet(navContext);
-          },
-          child: child!,
+      builder: (context, child) => _ForceUpdateGate(
+        child: GlassBackground(
+          child: NetworkBanner(
+            onOpenDiagnostics: () {
+              // Phase 164 OFFUX-03 — the pending/error banner taps land here.
+              // Push (not go) so the user returns to whatever screen they were on.
+              router.push(Routes.syncDiagnostics_);
+            },
+            // Global "N conflicts · Resolve": opens the conflict list over
+            // whatever screen the user is on (the banner sits above the
+            // Navigator, so the sheet needs the router's own context).
+            onOpenConflicts: () {
+              final navContext =
+                  router.routerDelegate.navigatorKey.currentContext;
+              if (navContext != null) showConflictReviewSheet(navContext);
+            },
+            child: child!,
+          ),
         ),
       ),
     );
+  }
+}
+
+/// Swaps the whole app for the blocking update page once the post-launch
+/// version check (see `forceUpdateMinVersionProvider`) reports a stale
+/// install. Sits inside the MaterialApp, so it has theme and l10n.
+class _ForceUpdateGate extends ConsumerWidget {
+  const _ForceUpdateGate({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final stale = ref.watch(forceUpdateMinVersionProvider).valueOrNull;
+    if (stale != null) return ForceUpdateDialog(minVersion: stale);
+    return child;
   }
 }

@@ -783,7 +783,7 @@ void main() {
 
     testWidgets('about: logo header and glass rows', (tester) async {
       await _pump(tester, const AboutScreen());
-      expect(find.byType(HRow), findsNWidgets(3));
+      expect(find.byType(HRow), findsNWidgets(4));
     });
 
     testWidgets('change password: submit is an HButton, shows loading', (

@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.com.swovo.hoomi"],
+        "components": [
+          { "/": "/items/*" },
+          { "/": "/locations/*" },
+          { "/": "/shared/*" },
+          { "/": "/subscription/confirm" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["TEAMID.com.swovo.hoomi"]
+  }
+}

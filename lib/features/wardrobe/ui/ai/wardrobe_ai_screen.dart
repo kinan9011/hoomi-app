@@ -31,6 +31,7 @@ import '../items/wardrobe_item_format.dart';
 import '../transfer/wardrobe_field_labels.dart';
 import 'wardrobe_ai_consent_sheet.dart';
 import 'wardrobe_ai_labels.dart';
+import 'wardrobe_ai_report_sheet.dart';
 import 'wardrobe_ai_status_chip.dart';
 
 class WardrobeAiScreen extends ConsumerStatefulWidget {
@@ -483,11 +484,30 @@ class _SuggestionCard extends ConsumerWidget {
             ).copyWith(fontStyle: waiting ? FontStyle.italic : null),
           ),
           const SizedBox(height: 6),
-          Text(
-            l10n.wardrobeAiCreatedOn(
-              _formatDateTime(context, suggestion.createdAt),
-            ),
-            style: hText(context, 13, color: g.inkMuted),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.wardrobeAiCreatedOn(
+                    _formatDateTime(context, suggestion.createdAt),
+                  ),
+                  style: hText(context, 13, color: g.inkMuted),
+                ),
+              ),
+              // Nothing to report until the model has produced text.
+              if (!waiting)
+                HIconButton(
+                  icon: Icons.flag_outlined,
+                  label: l10n.wardrobeAiReportAction,
+                  size: 36,
+                  onPressed: () => showWardrobeAiReportSheet(
+                    context,
+                    kind: 'suggestion',
+                    id: suggestion.id,
+                    excerpt: suggestion.reasoning,
+                  ),
+                ),
+            ],
           ),
           if (pending && canManage) ...[
             const SizedBox(height: 12),
@@ -631,6 +651,23 @@ class _ProposalCard extends ConsumerWidget {
             const SizedBox(height: 6),
             Text(rationale, style: hText(context, 15)),
           ],
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: HIconButton(
+              icon: Icons.flag_outlined,
+              label: l10n.wardrobeAiReportAction,
+              size: 36,
+              onPressed: () => showWardrobeAiReportSheet(
+                context,
+                kind: 'proposal',
+                id: proposal.id,
+                excerpt:
+                    '${proposal.fieldKey}: '
+                    '${formatWardrobeAiValue(proposal.value, proposal.fieldKey, locale)}'
+                    '${rationale.isEmpty ? '' : '\n$rationale'}',
+              ),
+            ),
+          ),
           if (canManage &&
               (proposal.status == 'pending' ||
                   proposal.status == 'rejected')) ...[

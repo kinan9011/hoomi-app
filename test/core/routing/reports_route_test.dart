@@ -175,7 +175,7 @@ void main() {
   setUp(() async {
     stillGlassBackground();
     SharedPreferences.setMockInitialValues({
-      'onboarding_complete': true,
+      'onboarding_complete': true, 'privacy_consent_decided': true,
       // Reports is an optional, device-local module.
       Env.keyEnabledModules: <String>['reports'],
     });

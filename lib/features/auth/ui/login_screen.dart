@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +12,7 @@ import '../../../core/api/server_url.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/legal_links.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/ui/widgets/custom_headers_sheet.dart';
@@ -116,8 +118,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
 
     final validation = validateServerUrl(_serverController.text);
-    final showInsecureWarning =
-        validation.status == ServerUrlStatus.validHttpInsecure;
+    final httpPolicy = insecureServerPolicy(
+      validation,
+      platform: defaultTargetPlatform,
+    );
+    final showInsecureWarning = validation.isInsecure;
     final isSubmitting =
         _submitting || authState.status == AuthStatus.authenticating;
     final showBackendError =
@@ -129,14 +134,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     // stays open (latched) so it doesn't vanish while being edited.
     final serverOpen = _serverExpanded =
         _serverExpanded ||
-        (_didSeedServer && !validation.isValid) ||
+        (_didSeedServer &&
+            (!validation.isValid ||
+                httpPolicy == InsecureServerPolicy.blockedOnIos)) ||
         _connectionState == _ConnectionState.invalid ||
         (showBackendError && authState.errorKind == AuthErrorKind.network);
     final insecureWarning = Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 0),
       child: Text(
-        l10n.insecureHttpWarning,
-        style: hText(context, 13.5, color: g.warn.fg),
+        switch (httpPolicy) {
+          InsecureServerPolicy.ok => l10n.insecureHttpWarning,
+          InsecureServerPolicy.warnPublicHttp => l10n.serverInsecurePublicHttp,
+          InsecureServerPolicy.blockedOnIos => l10n.serverHttpBlockedIos,
+        },
+        style: hText(
+          context,
+          13.5,
+          color: httpPolicy == InsecureServerPolicy.blockedOnIos
+              ? g.danger.fg
+              : g.warn.fg,
+        ),
       ),
     );
 
@@ -257,9 +274,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   autofillHints: const [AutofillHints.url],
                   textInputAction: TextInputAction.next,
                   onFieldSubmitted: (_) => _emailFocus.requestFocus(),
-                  validator: (value) => validateServerUrl(value ?? '').isValid
-                      ? null
-                      : l10n.invalidServerUrlError,
+                  validator: (value) {
+                    final result = validateServerUrl(value ?? '');
+                    if (!result.isValid) return l10n.invalidServerUrlError;
+                    final policy = insecureServerPolicy(
+                      result,
+                      platform: defaultTargetPlatform,
+                    );
+                    return policy == InsecureServerPolicy.blockedOnIos
+                        ? l10n.serverHttpBlockedIos
+                        : null;
+                  },
                   onChanged: (_) {
                     setState(() => _connectionState = _ConnectionState.idle);
                   },
@@ -347,6 +372,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 ],
               ),
+              const SizedBox(height: HoomiSpacing.xs),
+              const LegalFooterLinks(),
             ],
           ),
         ),
@@ -486,7 +513,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   /// Returns false (and flags the field) when the URL is not usable.
   Future<bool> _applyServerUrl() async {
     final validation = validateServerUrl(_serverController.text);
-    if (!validation.isValid || validation.normalizedValue == null) {
+    if (!validation.isValid ||
+        validation.normalizedValue == null ||
+        insecureServerPolicy(validation, platform: defaultTargetPlatform) ==
+            InsecureServerPolicy.blockedOnIos) {
       setState(() => _connectionState = _ConnectionState.invalid);
       return false;
     }

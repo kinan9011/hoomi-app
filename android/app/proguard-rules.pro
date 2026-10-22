@@ -25,3 +25,13 @@
 
 # Keep R8 from removing Dart isolate entry points
 -keep class com.google.crypto.tink.** { *; }
+
+# ML Kit text recognition: only the bundled Latin model is used; the optional
+# Chinese/Devanagari/Japanese/Korean option classes are referenced but not shipped.
+-dontwarn com.google.mlkit.vision.text.chinese.**
+-dontwarn com.google.mlkit.vision.text.devanagari.**
+-dontwarn com.google.mlkit.vision.text.japanese.**
+-dontwarn com.google.mlkit.vision.text.korean.**
+
+# Flutter deferred components (Play Core split install) are not used.
+-dontwarn com.google.android.play.core.**

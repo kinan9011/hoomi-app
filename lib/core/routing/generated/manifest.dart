@@ -1331,7 +1331,10 @@ final routeManifest = <RouteSpec>[
     id: 'recipesCategories',
     path: '/recipes/categories',
     module: 'recipes',
-    screenFactory: (c, s) => screenFactories['recipesCategories']!(c, s),
+    screenFactory: // ignore: dead_code
+    (c, s) {
+      throw UnimplementedError('Route recipesCategories');
+    },
     showInDrawer: false,
     showDrawer: false,
     showBackButton: false,
@@ -1339,7 +1342,7 @@ final routeManifest = <RouteSpec>[
     premium: false,
     parent: 'recipesRoot',
     params: [],
-    redirectTo: null,
+    redirectTo: '/recipes',
   ),
   RouteSpec(
     id: 'recipesTags',

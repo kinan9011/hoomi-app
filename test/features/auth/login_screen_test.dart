@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -256,6 +257,59 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  Future<void> pumpWithServer(WidgetTester tester, String url) async {
+    _setLargeSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _TestAuthController(
+      read: container.read,
+      tokenStore: _FakeTokenStore(),
+    );
+    await tester.pumpWidget(
+      _wrap(const LoginScreen(onCreateAccount: _noop), [
+        authControllerProvider.overrideWith((ref) => controller),
+        authRepositoryProvider.overrideWithValue(_FakeAuthRepository(true)),
+        serverConfigControllerProvider.overrideWith(
+          (ref) => _TestServerConfigController(url),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('public http url warns about unencrypted connection', (
+    tester,
+  ) async {
+    await pumpWithServer(tester, 'http://hoomi.example.com');
+    expect(
+      find.textContaining('Unencrypted connection. Only use on trusted'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('public http url is rejected on iOS', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      await pumpWithServer(tester, 'http://hoomi.example.com');
+      // The server field opens by itself, with the blocking message.
+      expect(find.byKey(const Key('login.server')), findsOneWidget);
+      expect(
+        find.textContaining('iOS blocks unencrypted http'),
+        findsAtLeastNWidgets(1),
+      );
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('footer links to privacy policy and terms', (tester) async {
+    await pumpWithServer(tester, 'http://localhost:8080');
+    expect(find.byKey(const Key('login.privacyLink')), findsOneWidget);
+    expect(find.byKey(const Key('login.termsLink')), findsOneWidget);
   });
 
   testWidgets('password toggle changes obscure state', (tester) async {

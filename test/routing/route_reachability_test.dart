@@ -7,7 +7,6 @@ import 'package:hoomi_app/core/routing/module_drawer.dart';
 /// Routes with no in-app entry point on purpose. Every entry needs a reason;
 /// anything else must be in the drawer or referenced from a screen.
 const _allowlist = <String, String>{
-  'recipesCategories': 'placeholder until categories ship',
   'printingExtraFieldDefs': 'screen shelved (commented out)',
   'subscriptionTrackerCalendar': 'screen shelved (commented out)',
   'itemsActivity': 'tab inside item detail; route kept for deep links',

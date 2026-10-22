@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../env.dart';
+import '../firebase/firebase_status.dart';
 import '../logging/logs.dart';
 
 /// Top-level background message handler.
@@ -30,9 +31,10 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 ///   2. Background — handled by [_firebaseMessagingBackgroundHandler].
 ///   3. Terminated — reads initial message on launch via getInitialMessage().
 ///
-/// All Firebase API calls are wrapped in try/catch so that the service
-/// degrades gracefully when Firebase is not initialised (e.g. when
-/// `Env.enableAnalytics` is false in dev builds).
+/// Push is independent of the analytics flag: it runs whenever
+/// [Env.enablePush] is on and Firebase initialised. All Firebase API calls
+/// are guarded and wrapped in try/catch so the service degrades gracefully
+/// when Firebase is unavailable (placeholder config, init threw).
 class NotificationService {
   NotificationService._();
 
@@ -41,6 +43,9 @@ class NotificationService {
 
   bool _initialized = false;
   bool _localInitialized = false;
+
+  /// FCM may only be touched when push is enabled and Firebase initialised.
+  bool get _pushAvailable => Env.enablePush && isFirebaseReady;
   StreamSubscription<RemoteMessage>? _onMessageSub;
 
   final FlutterLocalNotificationsPlugin _localNotifications =
@@ -114,9 +119,7 @@ class NotificationService {
     // work even when Firebase is absent (dev builds) or its init throws.
     if (!_localInitialized) {
       try {
-        const androidSettings = AndroidInitializationSettings(
-          '@mipmap/ic_launcher',
-        );
+        const androidSettings = AndroidInitializationSettings('ic_stat_hoomi');
         const darwinSettings = DarwinInitializationSettings(
           requestAlertPermission: false,
           requestBadgePermission: false,
@@ -150,6 +153,11 @@ class NotificationService {
       } catch (e) {
         printLog('[NotificationService] local notifications init failed: $e');
       }
+    }
+
+    if (!_pushAvailable) {
+      printLog('[NotificationService] push skipped - Firebase not initialised');
+      return;
     }
 
     try {
@@ -204,46 +212,52 @@ class NotificationService {
 
       _initialized = true;
     } catch (e) {
-      // Firebase not configured (e.g. Env.enableAnalytics=false in dev).
-      // Log and continue — push notifications simply won't work in this build.
+      // Firebase misconfigured. Log and continue — push notifications simply won't work in this build.
       printLog(
         '[NotificationService] init() skipped — Firebase unavailable: $e',
       );
     }
   }
 
-  /// Requests FCM permission on first launch only.
+  /// Asks for notification permission once, remembered in SharedPreferences
+  /// (`fcm_permission_asked`). Called after a successful sign-in, never at
+  /// launch, so the system prompt arrives when the user has context.
   ///
-  /// Uses SharedPreferences key `fcm_permission_asked` as a persistent flag.
+  /// Uses FCM's request when push is available, else the local-notifications
+  /// plugin (background-task alerts still need the Android 13+ permission).
   /// Subsequent calls are no-ops (idempotent).
   Future<void> requestPermissionIfNeeded() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (prefs.getBool('fcm_permission_asked') == true) return;
+      if (prefs.getBool(Env.keyNotificationPermissionAsked) == true) return;
+      // Written first: whatever happens below, never prompt twice.
+      await prefs.setBool(Env.keyNotificationPermissionAsked, true);
 
-      await FirebaseMessaging.instance.requestPermission(
-        alert: true,
-        badge: true,
-        sound: true,
-      );
-
-      await prefs.setBool('fcm_permission_asked', true);
-    } catch (e) {
-      // Firebase not available — write the flag anyway so the dialog is not
-      // shown repeatedly on every launch.
-      try {
-        final prefs = await SharedPreferences.getInstance();
-        if (prefs.getBool('fcm_permission_asked') != true) {
-          await prefs.setBool('fcm_permission_asked', true);
-        }
-      } catch (_) {
-        // SharedPreferences also unavailable — silently swallow.
+      if (_pushAvailable) {
+        await FirebaseMessaging.instance.requestPermission(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+      } else {
+        await _requestLocalPermission();
       }
-      printLog(
-        '[NotificationService] requestPermissionIfNeeded() skipped — '
-        'Firebase unavailable: $e',
-      );
+    } catch (e) {
+      printLog('[NotificationService] requestPermissionIfNeeded failed: $e');
     }
+  }
+
+  Future<void> _requestLocalPermission() async {
+    await _localNotifications
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
+    await _localNotifications
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >()
+        ?.requestPermissions(alert: true, badge: true, sound: true);
   }
 
   /// Registers the FCM token with the backend at [/api/v1/devices/register].
@@ -253,6 +267,7 @@ class NotificationService {
   /// - The passed [dio] instance already carries the AuthInterceptor
   ///   (Bearer token), satisfying T-75-02-01.
   Future<void> registerFcmToken(Dio? dio) async {
+    if (!_pushAvailable) return;
     try {
       final token = await FirebaseMessaging.instance.getToken();
       if (token == null) {
@@ -311,6 +326,7 @@ class NotificationService {
     _registerDio = null;
     await _tokenRefreshSub?.cancel();
     _tokenRefreshSub = null;
+    if (!_pushAvailable) return;
     try {
       final token = await FirebaseMessaging.instance.getToken();
       if (token == null) {

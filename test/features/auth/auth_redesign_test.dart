@@ -285,7 +285,10 @@ void main() {
         expect(find.byKey(Key(key)), findsOneWidget, reason: key);
       }
       expect(find.text(l10n.authGroupTokenHelper), findsOneWidget);
-      expect(find.text(l10n.registerTermsLabel), findsOneWidget);
+      expect(
+        find.textContaining(l10n.termsOfServiceLabel, findRichText: true),
+        findsOneWidget,
+      );
       expect(find.text(l10n.createAccountCta), findsOneWidget);
       expect(find.text(l10n.alreadyHaveAccountPrompt), findsOneWidget);
 

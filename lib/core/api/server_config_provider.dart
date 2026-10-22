@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -126,6 +127,11 @@ class ServerConfigController
   Future<void> saveServerUrl(String value) async {
     final result = validateServerUrl(value);
     if (!result.isValid || result.normalizedValue == null) {
+      return;
+    }
+    // iOS App Transport Security refuses non-local http; never persist it.
+    if (insecureServerPolicy(result, platform: defaultTargetPlatform) ==
+        InsecureServerPolicy.blockedOnIos) {
       return;
     }
 

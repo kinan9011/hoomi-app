@@ -30,6 +30,7 @@ import '../../settings/ui/widgets/custom_headers_sheet.dart';
 import '../../settings/ui/widgets/force_offline_tile.dart';
 import '../../settings/ui/widgets/language_selector_tile.dart';
 import '../../settings/ui/widgets/notification_toggle_tile.dart';
+import '../../settings/ui/widgets/privacy_toggle_tiles.dart';
 import '../../settings/ui/widgets/server_url_stub_tile.dart';
 import '../../settings/ui/widgets/theme_selector_tile.dart';
 import '../widgets/all_apps_sheet.dart';
@@ -270,6 +271,10 @@ class MoreMenuScreen extends ConsumerWidget {
               ),
             ],
           ),
+
+          // ── Privacy (opt-in crash reports / usage analytics) ────────
+          SecTitle(title: l10n.privacySectionTitle),
+          const PrivacyToggleTiles(),
 
           // ── Help ────────────────────────────────────────────────────
           SecTitle(title: l10n.moreHelp),

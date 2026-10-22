@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:flutter/services.dart' show DeviceOrientation;
+
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 /// Camera controller double: records start/stop calls and never touches the
@@ -29,30 +31,39 @@ class FakeScannerController extends MobileScannerController {
   MobileScannerState get _running => MobileScannerState(
     availableCameras: cameras,
     cameraDirection: CameraFacing.back,
+    cameraLensType: CameraLensType.any,
     // isInitialized stays false so MobileScanner renders its placeholder
     // instead of a platform texture.
     isInitialized: false,
+    isStarting: false,
     isRunning: true,
     size: Size.zero,
     torchState: torch,
     zoomScale: 1,
+    deviceOrientation: DeviceOrientation.portraitUp,
   );
 
   static const _denied = MobileScannerState(
     availableCameras: null,
     cameraDirection: CameraFacing.back,
+    cameraLensType: CameraLensType.any,
     isInitialized: true,
+    isStarting: false,
     isRunning: false,
     size: Size.zero,
     torchState: TorchState.unavailable,
     zoomScale: 1,
+    deviceOrientation: DeviceOrientation.portraitUp,
     error: MobileScannerException(
       errorCode: MobileScannerErrorCode.permissionDenied,
     ),
   );
 
   @override
-  Future<void> start({CameraFacing? cameraDirection}) async {
+  Future<void> start({
+    CameraFacing? cameraDirection,
+    CameraLensType? cameraLensType,
+  }) async {
     starts++;
     value = denyPermission ? _denied : _running;
   }
@@ -72,7 +83,9 @@ class FakeScannerController extends MobileScannerController {
   }
 
   @override
-  Future<void> switchCamera() async {
+  Future<void> switchCamera([
+    SwitchCameraOption option = const ToggleDirection(),
+  ]) async {
     cameraSwitches++;
   }
 

@@ -229,7 +229,10 @@ void main() {
     stillGlassBackground();
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
-    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    SharedPreferences.setMockInitialValues({
+      'onboarding_complete': true,
+      'privacy_consent_decided': true,
+    });
     prefs = await SharedPreferences.getInstance();
   });
 
@@ -353,6 +356,7 @@ void main() {
       // Quick add needs at least one entry; Pantry gives "Food".
       SharedPreferences.setMockInitialValues({
         'onboarding_complete': true,
+        'privacy_consent_decided': true,
         Env.keyEnabledModules: <String>['food'],
       });
 

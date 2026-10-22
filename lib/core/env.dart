@@ -59,7 +59,13 @@ abstract final class Env {
   // ── Legal / support ───────────────────────────────────────────────────────
   static const String privacyPolicyUrl = 'https://hoomi.swovo.de/privacy';
   static const String termsOfServiceUrl = 'https://hoomi.swovo.de/terms';
-  static const String supportEmail = 'support@hoomi.swovo.de';
+
+  /// Where in-app reports (e.g. AI content) are mailed. Build-time override:
+  /// `--dart-define=SUPPORT_EMAIL=...`.
+  static const String supportEmail = String.fromEnvironment(
+    'SUPPORT_EMAIL',
+    defaultValue: 'support@swovo.de',
+  );
   static const String websiteUrl = 'https://hoomi.swovo.de';
 
   // ── Social links ──────────────────────────────────────────────────────────
@@ -76,7 +82,20 @@ abstract final class Env {
   static const bool enableAnalytics =
       String.fromEnvironment('ENABLE_ANALYTICS', defaultValue: 'false') ==
       'true';
-  static const bool enableCrashReporting = false;
+
+  /// Build-time master switch for crash reporting (Sentry). Even when on,
+  /// events are only sent after the user opts in (see `PrivacyConsent`).
+  /// Disable at build time: `--dart-define=ENABLE_CRASH_REPORTING=false`.
+  static const bool enableCrashReporting =
+      String.fromEnvironment('ENABLE_CRASH_REPORTING', defaultValue: 'true') ==
+      'true';
+
+  /// Build-time switch for FCM push. Independent of [enableAnalytics]:
+  /// Firebase is initialised for push whenever this is on, and push is
+  /// skipped (never a crash) when Firebase init throws, e.g. placeholder
+  /// config files. Disable: `--dart-define=ENABLE_PUSH=false`.
+  static const bool enablePush =
+      String.fromEnvironment('ENABLE_PUSH', defaultValue: 'true') == 'true';
   static const bool enableScanner = true;
   static const bool enableRecipes = true;
   static const bool enableShopping = true;
@@ -187,6 +206,17 @@ abstract final class Env {
   static const String keyCardStyle = 'card_style';
   static const String keyAppLocale = 'app_locale';
   static const String keyNotificationsEnabled = 'notifications_enabled';
+
+  /// Privacy consent (GDPR): both default to off until the user chooses.
+  static const String keyPrivacyCrashReporting = 'privacy_crash_reporting';
+  static const String keyPrivacyAnalytics = 'privacy_analytics';
+
+  /// True once the user answered the one-time consent prompt (or flipped a
+  /// toggle in Settings), so the prompt is never shown again.
+  static const String keyPrivacyDecided = 'privacy_consent_decided';
+
+  /// True once the notification permission was requested after login.
+  static const String keyNotificationPermissionAsked = 'fcm_permission_asked';
   static const String keyItemsViewMode = 'items_view_mode';
   static const String keyFoodViewMode = 'food_view_mode';
   static const String keyFoodVisibleColumns = 'food_visible_columns';

@@ -228,7 +228,7 @@ void main() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
     SharedPreferences.setMockInitialValues({
-      'onboarding_complete': true,
+      'onboarding_complete': true, 'privacy_consent_decided': true,
       // Enabled modules are device-local; turn the optional ones on so the
       // drawer/sidebar assertions cover them.
       Env.keyEnabledModules: <String>['expenses', 'food', 'utilities'],

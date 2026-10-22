@@ -42,6 +42,13 @@ final paymentRepositoryProvider = Provider<PaymentRepository>((ref) {
   return repo;
 });
 
+/// The store listing of the Premium subscription (localized price), or null
+/// where there is no store (desktop/Stripe), the store is unavailable or the
+/// product is not listed. The paywall falls back to its ARB price then.
+final premiumProductProvider = FutureProvider.autoDispose<ProductDetails?>(
+  (ref) => ref.watch(paymentRepositoryProvider).fetchPremiumProduct(),
+);
+
 class PaymentRepository {
   PaymentRepository(this._dio, {InAppPurchase? iap}) : _iapOverride = iap;
 
@@ -77,6 +84,22 @@ class PaymentRepository {
       _iap.restorePurchases().catchError((Object e) {
         printLog('[PaymentRepository] launch restore failed: $e');
       });
+    }
+  }
+
+  /// Store details (title, localized `price`) of [kPremiumProductId]; null
+  /// when unavailable. Never throws: the price is display-only.
+  Future<ProductDetails?> fetchPremiumProduct() async {
+    if (!usesStorePurchases) return null;
+    try {
+      if (!await _iap.isAvailable()) return null;
+      final response = await _iap.queryProductDetails({kPremiumProductId});
+      return response.productDetails
+          .where((p) => p.id == kPremiumProductId)
+          .firstOrNull;
+    } catch (e) {
+      printLog('[PaymentRepository] fetchPremiumProduct failed: $e');
+      return null;
     }
   }
 
