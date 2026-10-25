@@ -320,6 +320,41 @@ void main() {
     await _settleToast(tester);
   });
 
+  testWidgets('add sheet lists extra widgets of usable modules', (
+    tester,
+  ) async {
+    final c = await _pump(
+      tester,
+      home: [HomeBlock.widget(kTodayBlockId, HomeBlockSize.wide)],
+      usable: const {'food', 'shopping'},
+      size: const Size(400, 1400),
+    );
+    await _open(tester, 'add');
+    expect(find.text(_l10n.homeNewWidgets), findsOneWidget);
+    expect(find.text(_l10n.homeExtraUseSoonTitle), findsOneWidget);
+    expect(find.text(_l10n.homeExtraShoppingTitle), findsOneWidget);
+    expect(find.text(_l10n.homeExtraQuickTitle), findsOneWidget);
+    // Owner module not usable here.
+    expect(find.text(_l10n.homeExtraWalletsTitle), findsNothing);
+
+    final add = find.descendant(
+      of: find.ancestor(
+        of: find.text(_l10n.homeExtraUseSoonTitle),
+        matching: find.byType(HRow),
+      ),
+      matching: find.text('Add'),
+    );
+    await tester.ensureVisible(add);
+    await tester.tap(add);
+    await tester.pumpAndSettle();
+    expect(
+      c.state.home.last,
+      HomeBlock.widget('food.expiring', HomeBlockSize.small),
+    );
+    expect(find.text(_l10n.homeExtraUseSoonTitle), findsNothing);
+    await _settleToast(tester);
+  });
+
   testWidgets('add sheet with everything on Home says so', (tester) async {
     await _pump(
       tester,

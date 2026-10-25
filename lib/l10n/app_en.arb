@@ -17924,5 +17924,100 @@
   "supportNudgeAction": "See how to help",
   "@supportNudgeAction": {"description": "Button on the support reminder sheet that opens the Support page"},
   "supportNudgeLater": "Not now",
-  "@supportNudgeLater": {"description": "Dismiss button on the support reminder sheet"}
+  "@supportNudgeLater": {"description": "Dismiss button on the support reminder sheet"},
+  "homeNewWidgets": "New widgets",
+  "homeExtraActionFailed": "Couldn't save that. Try again.",
+  "homeExtraSubsUpcomingTitle": "Upcoming renewals",
+  "homeExtraSubsUpcomingDesc": "Your next subscription payments",
+  "homeExtraSubsCategoryTitle": "Cost by category",
+  "homeExtraSubsCategoryDesc": "What each kind of subscription costs a month",
+  "homeExtraNoRenewals": "No upcoming payments",
+  "homeExtraShoppingTitle": "Shopping list",
+  "homeExtraShoppingDesc": "Check items off as you shop",
+  "homeExtraShoppingAllBought": "Everything is bought",
+  "homeExtraCheckOff": "Check off {name}",
+  "@homeExtraCheckOff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExtraOutfitDesc": "Wear today's pick in one tap",
+  "homeExtraOutfitEmpty": "No clothes yet",
+  "homeExtraOutfitWorn": "Worn today",
+  "homeExtraOutfitPieces": "{count, plural, =1{1 piece} other{{count} pieces}}",
+  "@homeExtraOutfitPieces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeExtraAgendaTitle": "Agenda",
+  "homeExtraAgendaDesc": "What is coming up in the next days",
+  "homeExtraMonthTitle": "Month",
+  "homeExtraMonthDesc": "This month, with a dot on busy days",
+  "homeExtraDueTitle": "Due soon",
+  "homeExtraDueDesc": "Maintenance to do, tick it off here",
+  "homeExtraTasksToDo": "{count, plural, =1{task to do} other{tasks to do}}",
+  "@homeExtraTasksToDo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeExtraMarkDone": "Mark {name} done",
+  "@homeExtraMarkDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExtraUseSoonTitle": "Use soon",
+  "homeExtraUseSoonDesc": "Food to finish before it expires",
+  "homeExtraMarkUsed": "Mark {name} as used",
+  "@homeExtraMarkUsed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExtraCookNowTitle": "Cook now",
+  "homeExtraCookNowDesc": "Recipes you can make with what you have",
+  "homeExtraCookEmpty": "No recipe is close yet",
+  "homeExtraRecipeReady": "Ready to cook",
+  "homeExtraRecipeMissing": "{count, plural, =1{1 ingredient missing} other{{count} ingredients missing}}",
+  "@homeExtraRecipeMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeExtraCook": "Cook {name}",
+  "@homeExtraCook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExtraWalletsTitle": "Wallets",
+  "homeExtraWalletsDesc": "Your balances, with a quick add expense",
+  "homeExtraWalletsEmpty": "No wallets yet",
+  "homeExtraAddExpense": "Add expense",
+  "homeExtraMetersTitle": "Meters",
+  "homeExtraMetersDesc": "This month's use, with a quick add reading",
+  "homeExtraMetersEmpty": "No active meters",
+  "homeExtraAddReading": "Add reading",
+  "homeExtraQuickTitle": "Quick actions",
+  "homeExtraQuickDesc": "Shortcuts to add things fast",
+  "homeQuickAddItem": "Add item",
+  "homeQuickAddFood": "Add food",
+  "homeQuickNewList": "New list",
+  "homeQuickAddSubscription": "Add subscription"
 }

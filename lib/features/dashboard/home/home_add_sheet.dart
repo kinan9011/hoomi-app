@@ -49,6 +49,13 @@ class _HomeAddSheet extends ConsumerWidget {
         if (!on.contains(id) && usable.contains(registry[id]!.module!.id))
           registry[id]!,
     ];
+    final extras = [
+      for (final id in kHomeExtraWidgetIds)
+        if (!on.contains(id) &&
+            (registry[id]!.module == null ||
+                usable.contains(registry[id]!.module!.id)))
+          registry[id]!,
+    ];
 
     void preset(HomePreset p) {
       c.applyHomePreset(p);
@@ -60,7 +67,7 @@ class _HomeAddSheet extends ConsumerWidget {
       showHToast(context, l10n.homeAddedToast(spec.title(l10n)));
     }
 
-    Widget leading(HomeWidgetSpec spec) => spec.module == null
+    Widget leading(HomeWidgetSpec spec) => spec.id == kTodayBlockId
         ? Container(
             width: 42,
             height: 42,
@@ -155,6 +162,31 @@ class _HomeAddSheet extends ConsumerWidget {
               ),
             ],
           ),
+        if (extras.isNotEmpty) ...[
+          SecTitle(title: l10n.homeNewWidgets),
+          for (final (i, spec) in extras.indexed)
+            _AddRow(
+              divider: i > 0,
+              leading: leading(spec),
+              title: spec.title(l10n),
+              subtitle: spec.description?.call(l10n),
+              buttons: [
+                (
+                  HButtonKind.tonal,
+                  l10n.homeAdd,
+                  () => add(
+                    spec,
+                    HomeBlock.widget(
+                      spec.id,
+                      spec.sizes.contains(HomeBlockSize.small)
+                          ? HomeBlockSize.small
+                          : HomeBlockSize.wide,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+        ],
         if (legacy.isNotEmpty) ...[
           SecTitle(title: l10n.homeMoreWidgets),
           for (final (i, spec) in legacy.indexed)

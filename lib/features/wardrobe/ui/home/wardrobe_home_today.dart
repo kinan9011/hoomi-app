@@ -60,7 +60,44 @@ Future<void> pushFromWardrobeHome(
 }
 
 /// How many pieces make today's outfit.
-const int _outfitSize = 3;
+const int kWardrobeOutfitSize = 3;
+
+/// Logs a wear for each piece of [outfit] not yet worn today (the Today
+/// screen's "Wore it" call), toasts the outcome and reloads today's data.
+/// Shared by the Wardrobe home card and the Home "Today's outfit" widget.
+Future<void> logOutfitWear(
+  WidgetRef ref,
+  BuildContext context,
+  List<WardrobeTodayItem> outfit,
+) async {
+  final l10n = AppLocalizations.of(context)!;
+  final repository = ref.read(wardrobeItemsRepositoryProvider);
+  var queued = false;
+  var failed = false;
+  for (final item in outfit.where((i) => !i.isWornToday)) {
+    try {
+      await repository.logWear(item.itemId, const WardrobeWearRequest());
+    } on WardrobeQueuedOfflineException {
+      queued = true;
+    } catch (_) {
+      failed = true;
+    }
+  }
+  if (!context.mounted) return;
+  showHToast(
+    context,
+    failed
+        ? l10n.wardrobeDetailWearLogError
+        : queued
+        ? l10n.wardrobeQueuedOffline
+        : l10n.wardrobeHomeWearThisDone,
+    icon: failed ? Icons.error_outline_rounded : Icons.check_circle_rounded,
+  );
+  ref.invalidate(wardrobeHomeTodayProvider);
+  if (ref.exists(wardrobeDashboardControllerProvider)) {
+    unawaited(ref.read(wardrobeDashboardControllerProvider.notifier).refresh());
+  }
+}
 
 class WardrobeTodayOutfitSection extends ConsumerStatefulWidget {
   const WardrobeTodayOutfitSection({super.key});
@@ -75,37 +112,9 @@ class _WardrobeTodayOutfitSectionState
   bool _busy = false;
 
   Future<void> _wear(List<WardrobeTodayItem> outfit) async {
-    final l10n = AppLocalizations.of(context)!;
-    final repository = ref.read(wardrobeItemsRepositoryProvider);
     setState(() => _busy = true);
-    var queued = false;
-    var failed = false;
-    for (final item in outfit.where((i) => !i.isWornToday)) {
-      try {
-        await repository.logWear(item.itemId, const WardrobeWearRequest());
-      } on WardrobeQueuedOfflineException {
-        queued = true;
-      } catch (_) {
-        failed = true;
-      }
-    }
-    if (!mounted) return;
-    setState(() => _busy = false);
-    showHToast(
-      context,
-      failed
-          ? l10n.wardrobeDetailWearLogError
-          : queued
-          ? l10n.wardrobeQueuedOffline
-          : l10n.wardrobeHomeWearThisDone,
-      icon: failed ? Icons.error_outline_rounded : Icons.check_circle_rounded,
-    );
-    ref.invalidate(wardrobeHomeTodayProvider);
-    if (ref.exists(wardrobeDashboardControllerProvider)) {
-      unawaited(
-        ref.read(wardrobeDashboardControllerProvider.notifier).refresh(),
-      );
-    }
+    await logOutfitWear(ref, context, outfit);
+    if (mounted) setState(() => _busy = false);
   }
 
   @override
@@ -147,7 +156,7 @@ class _WardrobeTodayOutfitSectionState
       return const SizedBox.shrink();
     }
 
-    final outfit = response.items.take(_outfitSize).toList();
+    final outfit = response.items.take(kWardrobeOutfitSize).toList();
     final allWorn = outfit.every((i) => i.isWornToday);
     final itemsById = {
       for (final item in ref.watch(wardrobeItemsControllerProvider).items)
@@ -176,7 +185,7 @@ class _WardrobeTodayOutfitSectionState
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (var i = 0; i < _outfitSize; i++) ...[
+                  for (var i = 0; i < kWardrobeOutfitSize; i++) ...[
                     if (i > 0) const SizedBox(width: 8),
                     Expanded(
                       child: i < outfit.length

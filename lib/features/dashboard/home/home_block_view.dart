@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/glass/glass.dart';
-import '../../_shared/module_definitions.dart' show kTodayBlockId;
 import '../../shell/models/shell_layout.dart' show HomeBlockSize;
 import 'home_widget_registry.dart';
 
@@ -129,7 +128,7 @@ class HomeWidgetCard extends StatelessWidget {
                   style: hText(context, 14.5, weight: FontWeight.w800),
                 ),
               ),
-              if (spec.id != kTodayBlockId)
+              if (spec.route != null)
                 // Points up-and-forward: mirrored in RTL.
                 Transform.flip(
                   flipX: Directionality.of(context) == TextDirection.rtl,

@@ -488,37 +488,49 @@ Future<void> actOnAttention(
       }
     case AttentionKind.completeMaintenance:
       final taskId = a.maintenanceTaskId;
-      // A second tap while the first PATCH is in flight is ignored.
-      if (taskId == null || !_completing.add(taskId)) return;
-      try {
-        // Read everything before the awaits: the row may be gone after.
-        final repo = ref.read(maintenanceRepositoryProvider);
-        final dashboard = ref.read(dashboardControllerProvider.notifier);
-        final today = ref.read(attentionClockProvider)();
-        try {
-          // PATCH sends only the completion date (maintenance audit).
-          await repo.patchEntry(taskId, {'completedDate': apiDateOnly(today)});
-        } catch (error, stackTrace) {
-          printError(error, stackTrace, '[actOnAttention] complete failed');
-          if (context.mounted) {
-            showHToast(
-              context,
-              l10n.todayAttentionCompleteFailed,
-              icon: Icons.error_outline_rounded,
-            );
-          }
-          return;
-        }
-        if (context.mounted) {
-          showHToast(context, l10n.todayAttentionMarkedDone);
-        }
-        await dashboard.reloadMaintenanceAlerts();
-      } finally {
-        _completing.remove(taskId);
-      }
+      if (taskId == null) return;
+      await completeMaintenanceTask(ref, context, taskId);
     case AttentionKind.acknowledge:
       final dismissed = ref.read(attentionDismissedProvider.notifier);
       showHToast(context, l10n.todayAttentionGotIt);
       await dismissed.dismiss(a.id);
+  }
+}
+
+/// Marks maintenance task [taskId] done today and reloads the dashboard
+/// alerts. Shared by the Today rows and the Home "Due soon" widget.
+Future<void> completeMaintenanceTask(
+  WidgetRef ref,
+  BuildContext context,
+  String taskId,
+) async {
+  final l10n = AppLocalizations.of(context)!;
+  // A second tap while the first PATCH is in flight is ignored.
+  if (!_completing.add(taskId)) return;
+  try {
+    // Read everything before the awaits: the row may be gone after.
+    final repo = ref.read(maintenanceRepositoryProvider);
+    final dashboard = ref.read(dashboardControllerProvider.notifier);
+    final today = ref.read(attentionClockProvider)();
+    try {
+      // PATCH sends only the completion date (maintenance audit).
+      await repo.patchEntry(taskId, {'completedDate': apiDateOnly(today)});
+    } catch (error, stackTrace) {
+      printError(error, stackTrace, '[completeMaintenanceTask] failed');
+      if (context.mounted) {
+        showHToast(
+          context,
+          l10n.todayAttentionCompleteFailed,
+          icon: Icons.error_outline_rounded,
+        );
+      }
+      return;
+    }
+    if (context.mounted) {
+      showHToast(context, l10n.todayAttentionMarkedDone);
+    }
+    await dashboard.reloadMaintenanceAlerts();
+  } finally {
+    _completing.remove(taskId);
   }
 }

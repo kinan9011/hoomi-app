@@ -1,6 +1,6 @@
 // Which blocks Home can show as widgets, keyed by block id: the Today list,
 // one per module (scanner is the Scan button, not a block) and the old
-// dashboard's sections (legacy, wide only).
+// dashboard's sections (legacy, wide only) and the extra per-module widgets.
 
 import 'package:flutter/material.dart';
 
@@ -24,6 +24,7 @@ class HomeWidgetSpec {
     required this.route,
     required this.body,
     this.rows = 2,
+    this.description,
   });
 
   final String id;
@@ -49,6 +50,9 @@ class HomeWidgetSpec {
   /// Grid rows the widget spans (legacy sections may need 3).
   final int rows;
 
+  /// One line for the Add sheet (extras); null = the module's own.
+  final String Function(AppLocalizations l10n)? description;
+
   bool get isLegacy => kHomeLegacyWidgetIds.contains(id);
 }
 
@@ -70,12 +74,32 @@ const List<String> kHomeLegacyWidgetIds = [
   'utilities.ingestionHealth',
 ];
 
+/// Extra widgets beyond one per module, in the Add sheet's order. Owner-
+/// prefixed like the legacy ids (so `visibleHome` hides one with its module);
+/// [kQuickActionsWidgetId] has no owner and always shows.
+const String kQuickActionsWidgetId = 'quickActions';
+const List<String> kHomeExtraWidgetIds = [
+  'subscriptionTracker.upcoming',
+  'subscriptionTracker.byCategory',
+  'shopping.checklist',
+  'wardrobe.outfit',
+  'calendar.agenda',
+  'calendar.month',
+  'maintenance.due',
+  'food.expiring',
+  'recipes.cookNow',
+  'expenses.wallets',
+  'utilities.meters',
+  kQuickActionsWidgetId,
+];
+
 /// Every id [homeWidgetRegistry] has a spec for (for `visibleHome`).
 final Set<String> kHomeRegisteredWidgetIds = {
   kTodayBlockId,
   for (final m in HoomiModule.values)
     if (m != HoomiModule.scanner) m.id,
   ...kHomeLegacyWidgetIds,
+  ...kHomeExtraWidgetIds,
 };
 
 /// Legacy section → (owner, title, rows, tap route).
@@ -168,6 +192,133 @@ final Map<String, _Legacy> _legacy = {
   ),
 };
 
+/// Extra widget → (owner, title, description, icon, sizes, rows, tap route).
+typedef _Extra = (
+  HoomiModule? owner,
+  String Function(AppLocalizations) title,
+  String Function(AppLocalizations) description,
+  IconData icon,
+  Set<HomeBlockSize> sizes,
+  int rows,
+  String? route,
+);
+
+/// Hue of the Quick actions widget (no module owns it).
+const double _kQuickActionsHue = 215;
+
+const _wideOnly = {HomeBlockSize.wide};
+
+final Map<String, _Extra> _extra = {
+  'subscriptionTracker.upcoming': (
+    HoomiModule.subscriptionTracker,
+    (l) => l.homeExtraSubsUpcomingTitle,
+    (l) => l.homeExtraSubsUpcomingDesc,
+    Icons.event_repeat_rounded,
+    _widgetSizes,
+    2,
+    Routes.subscriptionTrackerAll_,
+  ),
+  'subscriptionTracker.byCategory': (
+    HoomiModule.subscriptionTracker,
+    (l) => l.homeExtraSubsCategoryTitle,
+    (l) => l.homeExtraSubsCategoryDesc,
+    Icons.donut_small_rounded,
+    _wideOnly,
+    3,
+    HoomiModule.subscriptionTracker.rootRoute,
+  ),
+  'shopping.checklist': (
+    HoomiModule.shopping,
+    (l) => l.homeExtraShoppingTitle,
+    (l) => l.homeExtraShoppingDesc,
+    Icons.checklist_rounded,
+    _widgetSizes,
+    3,
+    HoomiModule.shopping.rootRoute,
+  ),
+  'wardrobe.outfit': (
+    HoomiModule.wardrobe,
+    (l) => l.wardrobeHomeTodaysOutfit,
+    (l) => l.homeExtraOutfitDesc,
+    Icons.checkroom_rounded,
+    _widgetSizes,
+    3,
+    Routes.wardrobeToday_,
+  ),
+  'calendar.agenda': (
+    HoomiModule.calendar,
+    (l) => l.homeExtraAgendaTitle,
+    (l) => l.homeExtraAgendaDesc,
+    Icons.view_agenda_rounded,
+    _widgetSizes,
+    3,
+    HoomiModule.calendar.rootRoute,
+  ),
+  'calendar.month': (
+    HoomiModule.calendar,
+    (l) => l.homeExtraMonthTitle,
+    (l) => l.homeExtraMonthDesc,
+    Icons.calendar_month_rounded,
+    _widgetSizes,
+    4,
+    HoomiModule.calendar.rootRoute,
+  ),
+  'maintenance.due': (
+    HoomiModule.maintenance,
+    (l) => l.homeExtraDueTitle,
+    (l) => l.homeExtraDueDesc,
+    Icons.task_alt_rounded,
+    _widgetSizes,
+    3,
+    HoomiModule.maintenance.rootRoute,
+  ),
+  'food.expiring': (
+    HoomiModule.food,
+    (l) => l.homeExtraUseSoonTitle,
+    (l) => l.homeExtraUseSoonDesc,
+    Icons.hourglass_bottom_rounded,
+    _widgetSizes,
+    3,
+    HoomiModule.food.rootRoute,
+  ),
+  'recipes.cookNow': (
+    HoomiModule.recipes,
+    (l) => l.homeExtraCookNowTitle,
+    (l) => l.homeExtraCookNowDesc,
+    Icons.soup_kitchen_rounded,
+    _widgetSizes,
+    3,
+    HoomiModule.recipes.rootRoute,
+  ),
+  'expenses.wallets': (
+    HoomiModule.expenses,
+    (l) => l.homeExtraWalletsTitle,
+    (l) => l.homeExtraWalletsDesc,
+    Icons.account_balance_wallet_rounded,
+    _widgetSizes,
+    3,
+    Routes.expensesWallets_,
+  ),
+  'utilities.meters': (
+    HoomiModule.utilities,
+    (l) => l.homeExtraMetersTitle,
+    (l) => l.homeExtraMetersDesc,
+    Icons.speed_rounded,
+    _widgetSizes,
+    3,
+    HoomiModule.utilities.rootRoute,
+  ),
+  kQuickActionsWidgetId: (
+    null,
+    (l) => l.homeExtraQuickTitle,
+    (l) => l.homeExtraQuickDesc,
+    Icons.bolt_rounded,
+    _widgetSizes,
+    2,
+    null,
+  ),
+};
+
 /// A premium [module]'s block body blurs behind a lock without the tier, as
 /// the old dashboard's guarded sections did; the overlay keeps the block's
 /// fixed size (the full upgrade card would not fit a 2×2 block). [premium] defaults to
@@ -229,5 +380,23 @@ Map<String, HomeWidgetSpec> homeWidgetRegistry(AppLocalizations l10n) => {
       rows: _legacy[id]!.$3,
       // LegacyHomeBody gates its premium sections itself.
       body: (context, size) => LegacyHomeBody(id: id, title: _legacy[id]!.$2),
+    ),
+  for (final id in kHomeExtraWidgetIds)
+    id: HomeWidgetSpec(
+      id: id,
+      module: _extra[id]!.$1,
+      sizes: _extra[id]!.$5,
+      allowIcon: false,
+      title: _extra[id]!.$2,
+      description: _extra[id]!.$3,
+      icon: _extra[id]!.$4,
+      hue: _extra[id]!.$1?.hue ?? _kQuickActionsHue,
+      route: _extra[id]!.$7,
+      rows: _extra[id]!.$6,
+      body: (context, size) {
+        final body = ExtraHomeBody(id: id, size: size);
+        final owner = _extra[id]!.$1;
+        return owner == null ? body : homePremiumGate(context, owner, body);
+      },
     ),
 };

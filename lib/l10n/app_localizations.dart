@@ -47565,6 +47565,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get supportNudgeLater;
+
+  /// No description provided for @homeNewWidgets.
+  ///
+  /// In en, this message translates to:
+  /// **'New widgets'**
+  String get homeNewWidgets;
+
+  /// No description provided for @homeExtraActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save that. Try again.'**
+  String get homeExtraActionFailed;
+
+  /// No description provided for @homeExtraSubsUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming renewals'**
+  String get homeExtraSubsUpcomingTitle;
+
+  /// No description provided for @homeExtraSubsUpcomingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next subscription payments'**
+  String get homeExtraSubsUpcomingDesc;
+
+  /// No description provided for @homeExtraSubsCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost by category'**
+  String get homeExtraSubsCategoryTitle;
+
+  /// No description provided for @homeExtraSubsCategoryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'What each kind of subscription costs a month'**
+  String get homeExtraSubsCategoryDesc;
+
+  /// No description provided for @homeExtraNoRenewals.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming payments'**
+  String get homeExtraNoRenewals;
+
+  /// No description provided for @homeExtraShoppingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get homeExtraShoppingTitle;
+
+  /// No description provided for @homeExtraShoppingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Check items off as you shop'**
+  String get homeExtraShoppingDesc;
+
+  /// No description provided for @homeExtraShoppingAllBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is bought'**
+  String get homeExtraShoppingAllBought;
+
+  /// No description provided for @homeExtraCheckOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Check off {name}'**
+  String homeExtraCheckOff(String name);
+
+  /// No description provided for @homeExtraOutfitDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear today\'s pick in one tap'**
+  String get homeExtraOutfitDesc;
+
+  /// No description provided for @homeExtraOutfitEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No clothes yet'**
+  String get homeExtraOutfitEmpty;
+
+  /// No description provided for @homeExtraOutfitWorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn today'**
+  String get homeExtraOutfitWorn;
+
+  /// No description provided for @homeExtraOutfitPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 piece} other{{count} pieces}}'**
+  String homeExtraOutfitPieces(int count);
+
+  /// No description provided for @homeExtraAgendaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda'**
+  String get homeExtraAgendaTitle;
+
+  /// No description provided for @homeExtraAgendaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'What is coming up in the next days'**
+  String get homeExtraAgendaDesc;
+
+  /// No description provided for @homeExtraMonthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get homeExtraMonthTitle;
+
+  /// No description provided for @homeExtraMonthDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'This month, with a dot on busy days'**
+  String get homeExtraMonthDesc;
+
+  /// No description provided for @homeExtraDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get homeExtraDueTitle;
+
+  /// No description provided for @homeExtraDueDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance to do, tick it off here'**
+  String get homeExtraDueDesc;
+
+  /// No description provided for @homeExtraTasksToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{task to do} other{tasks to do}}'**
+  String homeExtraTasksToDo(int count);
+
+  /// No description provided for @homeExtraMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} done'**
+  String homeExtraMarkDone(String name);
+
+  /// No description provided for @homeExtraUseSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use soon'**
+  String get homeExtraUseSoonTitle;
+
+  /// No description provided for @homeExtraUseSoonDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Food to finish before it expires'**
+  String get homeExtraUseSoonDesc;
+
+  /// No description provided for @homeExtraMarkUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} as used'**
+  String homeExtraMarkUsed(String name);
+
+  /// No description provided for @homeExtraCookNowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook now'**
+  String get homeExtraCookNowTitle;
+
+  /// No description provided for @homeExtraCookNowDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes you can make with what you have'**
+  String get homeExtraCookNowDesc;
+
+  /// No description provided for @homeExtraCookEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recipe is close yet'**
+  String get homeExtraCookEmpty;
+
+  /// No description provided for @homeExtraRecipeReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to cook'**
+  String get homeExtraRecipeReady;
+
+  /// No description provided for @homeExtraRecipeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ingredient missing} other{{count} ingredients missing}}'**
+  String homeExtraRecipeMissing(int count);
+
+  /// No description provided for @homeExtraCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook {name}'**
+  String homeExtraCook(String name);
+
+  /// No description provided for @homeExtraWalletsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets'**
+  String get homeExtraWalletsTitle;
+
+  /// No description provided for @homeExtraWalletsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your balances, with a quick add expense'**
+  String get homeExtraWalletsDesc;
+
+  /// No description provided for @homeExtraWalletsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallets yet'**
+  String get homeExtraWalletsEmpty;
+
+  /// No description provided for @homeExtraAddExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get homeExtraAddExpense;
+
+  /// No description provided for @homeExtraMetersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meters'**
+  String get homeExtraMetersTitle;
+
+  /// No description provided for @homeExtraMetersDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s use, with a quick add reading'**
+  String get homeExtraMetersDesc;
+
+  /// No description provided for @homeExtraMetersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No active meters'**
+  String get homeExtraMetersEmpty;
+
+  /// No description provided for @homeExtraAddReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reading'**
+  String get homeExtraAddReading;
+
+  /// No description provided for @homeExtraQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get homeExtraQuickTitle;
+
+  /// No description provided for @homeExtraQuickDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts to add things fast'**
+  String get homeExtraQuickDesc;
+
+  /// No description provided for @homeQuickAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get homeQuickAddItem;
+
+  /// No description provided for @homeQuickAddFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food'**
+  String get homeQuickAddFood;
+
+  /// No description provided for @homeQuickNewList.
+  ///
+  /// In en, this message translates to:
+  /// **'New list'**
+  String get homeQuickNewList;
+
+  /// No description provided for @homeQuickAddSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subscription'**
+  String get homeQuickAddSubscription;
 }
 
 class _AppLocalizationsDelegate

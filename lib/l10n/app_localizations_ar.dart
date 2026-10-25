@@ -28552,4 +28552,175 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get supportNudgeLater => 'ليس الآن';
+
+  @override
+  String get homeNewWidgets => 'ودجات جديدة';
+
+  @override
+  String get homeExtraActionFailed => 'تعذّر الحفظ. حاول مرة أخرى.';
+
+  @override
+  String get homeExtraSubsUpcomingTitle => 'التجديدات القادمة';
+
+  @override
+  String get homeExtraSubsUpcomingDesc => 'دفعات اشتراكاتك القادمة';
+
+  @override
+  String get homeExtraSubsCategoryTitle => 'التكلفة حسب الفئة';
+
+  @override
+  String get homeExtraSubsCategoryDesc =>
+      'كم يكلّف كل نوع من الاشتراكات شهريًا';
+
+  @override
+  String get homeExtraNoRenewals => 'لا توجد دفعات قادمة';
+
+  @override
+  String get homeExtraShoppingTitle => 'قائمة التسوق';
+
+  @override
+  String get homeExtraShoppingDesc => 'ضع علامة على المشتريات أثناء التسوق';
+
+  @override
+  String get homeExtraShoppingAllBought => 'تم شراء كل شيء';
+
+  @override
+  String homeExtraCheckOff(String name) {
+    return 'ضع علامة على $name';
+  }
+
+  @override
+  String get homeExtraOutfitDesc => 'ارتدِ اختيار اليوم بنقرة واحدة';
+
+  @override
+  String get homeExtraOutfitEmpty => 'لا توجد ملابس بعد';
+
+  @override
+  String get homeExtraOutfitWorn => 'تم ارتداؤه اليوم';
+
+  @override
+  String homeExtraOutfitPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قطع',
+      one: 'قطعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeExtraAgendaTitle => 'جدول الأعمال';
+
+  @override
+  String get homeExtraAgendaDesc => 'ما هو قادم في الأيام المقبلة';
+
+  @override
+  String get homeExtraMonthTitle => 'الشهر';
+
+  @override
+  String get homeExtraMonthDesc => 'هذا الشهر، مع نقطة في الأيام المشغولة';
+
+  @override
+  String get homeExtraDueTitle => 'مستحق قريبًا';
+
+  @override
+  String get homeExtraDueDesc => 'صيانة مطلوبة، أنجزها من هنا';
+
+  @override
+  String homeExtraTasksToDo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مهام مطلوبة',
+      one: 'مهمة مطلوبة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeExtraMarkDone(String name) {
+    return 'تعيين $name كمنجز';
+  }
+
+  @override
+  String get homeExtraUseSoonTitle => 'استخدمه قريبًا';
+
+  @override
+  String get homeExtraUseSoonDesc => 'طعام يجب استهلاكه قبل انتهاء صلاحيته';
+
+  @override
+  String homeExtraMarkUsed(String name) {
+    return 'تعيين $name كمستهلك';
+  }
+
+  @override
+  String get homeExtraCookNowTitle => 'اطبخ الآن';
+
+  @override
+  String get homeExtraCookNowDesc => 'وصفات يمكنك تحضيرها بما لديك';
+
+  @override
+  String get homeExtraCookEmpty => 'لا توجد وصفة جاهزة بعد';
+
+  @override
+  String get homeExtraRecipeReady => 'جاهزة للطهي';
+
+  @override
+  String homeExtraRecipeMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تنقص $count مكوّنات',
+      one: 'ينقص مكوّن واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeExtraCook(String name) {
+    return 'اطبخ $name';
+  }
+
+  @override
+  String get homeExtraWalletsTitle => 'المحافظ';
+
+  @override
+  String get homeExtraWalletsDesc => 'أرصدتك مع إضافة سريعة للمصروف';
+
+  @override
+  String get homeExtraWalletsEmpty => 'لا توجد محافظ بعد';
+
+  @override
+  String get homeExtraAddExpense => 'إضافة مصروف';
+
+  @override
+  String get homeExtraMetersTitle => 'العدّادات';
+
+  @override
+  String get homeExtraMetersDesc => 'استهلاك هذا الشهر مع إضافة سريعة للقراءة';
+
+  @override
+  String get homeExtraMetersEmpty => 'لا توجد عدّادات نشطة';
+
+  @override
+  String get homeExtraAddReading => 'إضافة قراءة';
+
+  @override
+  String get homeExtraQuickTitle => 'إجراءات سريعة';
+
+  @override
+  String get homeExtraQuickDesc => 'اختصارات لإضافة الأشياء بسرعة';
+
+  @override
+  String get homeQuickAddItem => 'إضافة عنصر';
+
+  @override
+  String get homeQuickAddFood => 'إضافة طعام';
+
+  @override
+  String get homeQuickNewList => 'قائمة جديدة';
+
+  @override
+  String get homeQuickAddSubscription => 'إضافة اشتراك';
 }

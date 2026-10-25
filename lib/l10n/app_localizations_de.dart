@@ -28658,4 +28658,178 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supportNudgeLater => 'Jetzt nicht';
+
+  @override
+  String get homeNewWidgets => 'Neue Widgets';
+
+  @override
+  String get homeExtraActionFailed =>
+      'Konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get homeExtraSubsUpcomingTitle => 'Anstehende Verlängerungen';
+
+  @override
+  String get homeExtraSubsUpcomingDesc => 'Deine nächsten Abozahlungen';
+
+  @override
+  String get homeExtraSubsCategoryTitle => 'Kosten nach Kategorie';
+
+  @override
+  String get homeExtraSubsCategoryDesc =>
+      'Was jede Art von Abo im Monat kostet';
+
+  @override
+  String get homeExtraNoRenewals => 'Keine anstehenden Zahlungen';
+
+  @override
+  String get homeExtraShoppingTitle => 'Einkaufsliste';
+
+  @override
+  String get homeExtraShoppingDesc => 'Hake Artikel beim Einkaufen ab';
+
+  @override
+  String get homeExtraShoppingAllBought => 'Alles gekauft';
+
+  @override
+  String homeExtraCheckOff(String name) {
+    return '$name abhaken';
+  }
+
+  @override
+  String get homeExtraOutfitDesc => 'Trag die heutige Auswahl mit einem Tipp';
+
+  @override
+  String get homeExtraOutfitEmpty => 'Noch keine Kleidung';
+
+  @override
+  String get homeExtraOutfitWorn => 'Heute getragen';
+
+  @override
+  String homeExtraOutfitPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Teile',
+      one: '1 Teil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeExtraAgendaTitle => 'Agenda';
+
+  @override
+  String get homeExtraAgendaDesc => 'Was in den nächsten Tagen ansteht';
+
+  @override
+  String get homeExtraMonthTitle => 'Monat';
+
+  @override
+  String get homeExtraMonthDesc => 'Dieser Monat, mit Punkt an vollen Tagen';
+
+  @override
+  String get homeExtraDueTitle => 'Bald fällig';
+
+  @override
+  String get homeExtraDueDesc => 'Anstehende Wartung, hier abhaken';
+
+  @override
+  String homeExtraTasksToDo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aufgaben offen',
+      one: 'Aufgabe offen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeExtraMarkDone(String name) {
+    return '$name als erledigt markieren';
+  }
+
+  @override
+  String get homeExtraUseSoonTitle => 'Bald verbrauchen';
+
+  @override
+  String get homeExtraUseSoonDesc => 'Essen, das bald ablaufen wird';
+
+  @override
+  String homeExtraMarkUsed(String name) {
+    return '$name als verbraucht markieren';
+  }
+
+  @override
+  String get homeExtraCookNowTitle => 'Jetzt kochen';
+
+  @override
+  String get homeExtraCookNowDesc => 'Rezepte mit dem, was du hast';
+
+  @override
+  String get homeExtraCookEmpty => 'Noch kein Rezept in Reichweite';
+
+  @override
+  String get homeExtraRecipeReady => 'Bereit zum Kochen';
+
+  @override
+  String homeExtraRecipeMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zutaten fehlen',
+      one: '1 Zutat fehlt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeExtraCook(String name) {
+    return '$name kochen';
+  }
+
+  @override
+  String get homeExtraWalletsTitle => 'Konten';
+
+  @override
+  String get homeExtraWalletsDesc =>
+      'Deine Kontostände, mit schnellem Ausgabe-Hinzufügen';
+
+  @override
+  String get homeExtraWalletsEmpty => 'Noch keine Konten';
+
+  @override
+  String get homeExtraAddExpense => 'Ausgabe hinzufügen';
+
+  @override
+  String get homeExtraMetersTitle => 'Zähler';
+
+  @override
+  String get homeExtraMetersDesc =>
+      'Verbrauch diesen Monat, mit schnellem Ablesen';
+
+  @override
+  String get homeExtraMetersEmpty => 'Keine aktiven Zähler';
+
+  @override
+  String get homeExtraAddReading => 'Ablesung hinzufügen';
+
+  @override
+  String get homeExtraQuickTitle => 'Schnellaktionen';
+
+  @override
+  String get homeExtraQuickDesc => 'Kurzbefehle zum schnellen Hinzufügen';
+
+  @override
+  String get homeQuickAddItem => 'Gegenstand hinzufügen';
+
+  @override
+  String get homeQuickAddFood => 'Essen hinzufügen';
+
+  @override
+  String get homeQuickNewList => 'Neue Liste';
+
+  @override
+  String get homeQuickAddSubscription => 'Abo hinzufügen';
 }

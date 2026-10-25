@@ -339,8 +339,14 @@ void main() {
           showRank: false,
           warrantyMode: true,
           items: [
-            _item(1, warranty: today.add(const Duration(days: 3))),
-            _item(2, warranty: today.subtract(const Duration(days: 2))),
+            _item(
+              1,
+              warranty: DateTime(today.year, today.month, today.day + 3),
+            ),
+            _item(
+              2,
+              warranty: DateTime(today.year, today.month, today.day - 2),
+            ),
             _item(3, warranty: today),
           ],
         ),

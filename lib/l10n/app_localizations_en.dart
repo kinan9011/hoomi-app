@@ -28191,4 +28191,176 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportNudgeLater => 'Not now';
+
+  @override
+  String get homeNewWidgets => 'New widgets';
+
+  @override
+  String get homeExtraActionFailed => 'Couldn\'t save that. Try again.';
+
+  @override
+  String get homeExtraSubsUpcomingTitle => 'Upcoming renewals';
+
+  @override
+  String get homeExtraSubsUpcomingDesc => 'Your next subscription payments';
+
+  @override
+  String get homeExtraSubsCategoryTitle => 'Cost by category';
+
+  @override
+  String get homeExtraSubsCategoryDesc =>
+      'What each kind of subscription costs a month';
+
+  @override
+  String get homeExtraNoRenewals => 'No upcoming payments';
+
+  @override
+  String get homeExtraShoppingTitle => 'Shopping list';
+
+  @override
+  String get homeExtraShoppingDesc => 'Check items off as you shop';
+
+  @override
+  String get homeExtraShoppingAllBought => 'Everything is bought';
+
+  @override
+  String homeExtraCheckOff(String name) {
+    return 'Check off $name';
+  }
+
+  @override
+  String get homeExtraOutfitDesc => 'Wear today\'s pick in one tap';
+
+  @override
+  String get homeExtraOutfitEmpty => 'No clothes yet';
+
+  @override
+  String get homeExtraOutfitWorn => 'Worn today';
+
+  @override
+  String homeExtraOutfitPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pieces',
+      one: '1 piece',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeExtraAgendaTitle => 'Agenda';
+
+  @override
+  String get homeExtraAgendaDesc => 'What is coming up in the next days';
+
+  @override
+  String get homeExtraMonthTitle => 'Month';
+
+  @override
+  String get homeExtraMonthDesc => 'This month, with a dot on busy days';
+
+  @override
+  String get homeExtraDueTitle => 'Due soon';
+
+  @override
+  String get homeExtraDueDesc => 'Maintenance to do, tick it off here';
+
+  @override
+  String homeExtraTasksToDo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tasks to do',
+      one: 'task to do',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeExtraMarkDone(String name) {
+    return 'Mark $name done';
+  }
+
+  @override
+  String get homeExtraUseSoonTitle => 'Use soon';
+
+  @override
+  String get homeExtraUseSoonDesc => 'Food to finish before it expires';
+
+  @override
+  String homeExtraMarkUsed(String name) {
+    return 'Mark $name as used';
+  }
+
+  @override
+  String get homeExtraCookNowTitle => 'Cook now';
+
+  @override
+  String get homeExtraCookNowDesc => 'Recipes you can make with what you have';
+
+  @override
+  String get homeExtraCookEmpty => 'No recipe is close yet';
+
+  @override
+  String get homeExtraRecipeReady => 'Ready to cook';
+
+  @override
+  String homeExtraRecipeMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingredients missing',
+      one: '1 ingredient missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeExtraCook(String name) {
+    return 'Cook $name';
+  }
+
+  @override
+  String get homeExtraWalletsTitle => 'Wallets';
+
+  @override
+  String get homeExtraWalletsDesc => 'Your balances, with a quick add expense';
+
+  @override
+  String get homeExtraWalletsEmpty => 'No wallets yet';
+
+  @override
+  String get homeExtraAddExpense => 'Add expense';
+
+  @override
+  String get homeExtraMetersTitle => 'Meters';
+
+  @override
+  String get homeExtraMetersDesc =>
+      'This month\'s use, with a quick add reading';
+
+  @override
+  String get homeExtraMetersEmpty => 'No active meters';
+
+  @override
+  String get homeExtraAddReading => 'Add reading';
+
+  @override
+  String get homeExtraQuickTitle => 'Quick actions';
+
+  @override
+  String get homeExtraQuickDesc => 'Shortcuts to add things fast';
+
+  @override
+  String get homeQuickAddItem => 'Add item';
+
+  @override
+  String get homeQuickAddFood => 'Add food';
+
+  @override
+  String get homeQuickNewList => 'New list';
+
+  @override
+  String get homeQuickAddSubscription => 'Add subscription';
 }

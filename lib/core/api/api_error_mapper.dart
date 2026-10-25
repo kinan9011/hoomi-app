@@ -54,7 +54,10 @@ class ApiErrorMapper {
         ? response.data as Map<String, dynamic>
         : null;
     final statusCode = response.statusCode ?? 0;
-    final message = _extractMessage(data) ?? defaultServerErrorMessage;
+    final message =
+        _extractMessage(data) ??
+        _extractPlainText(response.data) ??
+        defaultServerErrorMessage;
     final code = _extractCode(data);
     final details = data ?? response.data;
 
@@ -99,6 +102,16 @@ class ApiErrorMapper {
       }
     }
     return null;
+  }
+
+  /// Some backend handlers answer 4xx with `http.Error` (plain text, e.g.
+  /// `unsupported format: moneylover`). Keep short non-HTML bodies so the user
+  /// sees the real reason instead of the generic fallback.
+  static String? _extractPlainText(Object? body) {
+    if (body is! String) return null;
+    final text = body.trim();
+    if (text.isEmpty || text.length > 200 || text.startsWith('<')) return null;
+    return text;
   }
 
   static String? _extractCode(Map<String, dynamic>? data) {

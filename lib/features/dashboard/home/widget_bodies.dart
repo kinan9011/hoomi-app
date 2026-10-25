@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/api/app_exception.dart' show ConflictException;
 import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/adaptive_shell.dart'
     show isBranchRoot, openModuleRoute;
@@ -22,10 +23,21 @@ import '../../../core/utils/calendar_days.dart';
 import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
-import '../../_shared/providers.dart' show permittedModulesProvider;
+import '../../_shared/providers.dart'
+    show permittedModulesProvider, usableModulesProvider;
+import '../../calendar/data/calendar_controller.dart';
 import '../../expenses/models/expenses_models.dart'
-    show BudgetOut, BudgetProgressOutX, RepeatCycle;
+    show
+        AccountOut,
+        AccountOutDisplay,
+        BudgetOut,
+        BudgetProgressOutX,
+        RepeatCycle;
+import '../../expenses/ui/widgets/expense_quick_sheet.dart'
+    show showExpenseQuickSheet;
 import '../../expenses/models/expenses_money.dart';
+import '../../food/data/food_repository.dart' show foodRepositoryProvider;
+import '../../food/data/food_sync.dart' show foodDataRevisionProvider;
 import '../../food/models/food_models.dart';
 import '../../payments/models/subscription_models.dart';
 import '../../payments/ui/widgets/subscription_guard.dart';
@@ -34,22 +46,40 @@ import '../../recipes/data/recipe_list_controller.dart';
 import '../../recipes/models/recipe_models.dart' show RecipeOutSummary;
 import '../../reports/ui/widgets/reports_insights_section.dart';
 import '../../settings/controllers/collection_controller.dart';
+import '../../shell/data/module_nav_tree.dart' show shellModulesProvider;
 import '../../shell/models/shell_layout.dart' show HomeBlockSize;
+import '../../shopping/data/shopping_detail_controller.dart';
 import '../../shopping/data/shopping_list_preview_provider.dart';
 import '../../shopping/data/shopping_lists_controller.dart';
+import '../../shopping/models/shopping_models.dart' show ShoppingItemOut;
 import '../../subscription_tracker/data/subscription_tracker_stats_provider.dart';
+import '../../subscription_tracker/models/subscription_tracker_models.dart'
+    show CategoryTotal, TrackedSubscriptionOut;
+import '../../subscription_tracker/ui/subscription_tracker_dashboard_screen.dart'
+    show subscriptionTrackerRootListProvider;
 import '../../subscription_tracker/ui/widgets/subscription_list_enums.dart'
     show formatSubscriptionMoney, formatSubscriptionNumber;
 import '../../supplies/data/supplies_repository.dart';
 import '../../supplies/data/supplies_sync.dart';
 import '../../supplies/models/supplies_models.dart';
+import '../../utilities/ui/widgets/utilities_reading_form_sheet.dart'
+    show showUtilitiesReadingSheet;
+import '../../wardrobe/controllers/wardrobe_item_covers_provider.dart';
 import '../../wardrobe/controllers/wardrobe_picker_providers.dart';
+import '../../wardrobe/data/wardrobe_capabilities_provider.dart';
 import '../../wardrobe/data/wardrobe_dashboard_summary_provider.dart';
+import '../../wardrobe/models/wardrobe_core_models.dart'
+    show WardrobeTodayItemWornToday;
+import '../../wardrobe/ui/home/wardrobe_home_today.dart'
+    show kWardrobeOutfitSize, logOutfitWear, wardrobeHomeTodayProvider;
+import '../../wardrobe/ui/items/widgets/wardrobe_item_card.dart'
+    show WardrobeCoverImage, WardrobeSwatch;
 import '../data/dashboard_controller.dart';
 import '../data/dashboard_expenses_provider.dart';
 import '../data/dashboard_food_providers.dart'
     show dashboardFoodWarningsProvider;
 import '../data/dashboard_upcoming_provider.dart';
+import '../models/dashboard_models.dart' show MaintenanceAlert;
 import '../pantry/pantry_food_warnings_widget.dart';
 import '../pantry/pantry_recent_food_section.dart';
 import '../ui/widgets/budget_progress_widget.dart';
@@ -65,6 +95,8 @@ import '../utilities/widget_cost_breakdown.dart';
 import '../utilities/widget_ingestion_health.dart';
 import '../utilities/widget_meter_summary.dart';
 import 'today_attention_provider.dart';
+
+part 'extra_widget_bodies.dart';
 
 // ─── Shared pieces ────────────────────────────────────────────────────────────
 

@@ -95,6 +95,23 @@ void main() {
       });
     });
 
+    // Regression: Go `http.Error` handlers send plain text; the real reason
+    // (e.g. an importer the server doesn't know) was dropped.
+    test('keeps short plain-text error bodies, drops HTML', () {
+      final plain = ApiErrorMapper.map(
+        _dioExceptionWithStatusCode(
+          400,
+          data: 'unsupported format: moneylover\n',
+        ),
+      );
+      expect(plain.message, 'unsupported format: moneylover');
+
+      final html = ApiErrorMapper.map(
+        _dioExceptionWithStatusCode(502, data: '<html>Bad Gateway</html>'),
+      );
+      expect(userErrorMessage(html, 'localized'), 'localized');
+    });
+
     // Regression: the mapper's English placeholders were shown verbatim,
     // bypassing the caller's localized fallback.
     test('userErrorMessage prefers the fallback over placeholders', () {
