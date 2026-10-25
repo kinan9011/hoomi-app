@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/api_date.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
@@ -29,6 +30,10 @@ class _FakeRepo implements MaintenanceRepository {
   final patches = <(String, Map<String, Object?>)>[];
   final deleted = <String>[];
   final statuses = <String>[];
+  final updates = <(String, MaintenanceEntryUpdate)>[];
+
+  /// Acts like the offline decorator: applies the edit, then reports it queued.
+  bool queueUpdates = false;
 
   @override
   Future<MaintenancePage> fetchMaintenance({
@@ -100,7 +105,17 @@ class _FakeRepo implements MaintenanceRepository {
     String entryId,
     MaintenanceEntryUpdate request, {
     CancelToken? cancelToken,
-  }) => throw UnimplementedError();
+  }) async {
+    updates.add((entryId, request));
+    final i = entries.indexWhere((e) => e.id == entryId);
+    entries[i] = entries[i].copyWith(
+      name: request.name,
+      scheduledDate: request.scheduledDate,
+      completedDate: request.completedDate,
+    );
+    if (queueUpdates) throw const QueuedOfflineException();
+    return entries[i];
+  }
 }
 
 class _MockItemsRepository extends Mock implements ItemsRepository {}
@@ -443,6 +458,45 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Edit Maintenance Record'), findsOneWidget);
+    });
+
+    testWidgets('detail overflow: saving an edit goes through the module', (
+      tester,
+    ) async {
+      await pump(tester, location: '/maintenance/week');
+
+      await tester.tap(find.byTooltip('More actions'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Edit Maintenance'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'Engine service');
+      await tester.tap(find.text('Save Maintenance'));
+      await tester.pumpAndSettle();
+
+      expect(repo.updates.single.$1, 'week');
+      expect(repo.updates.single.$2.name, 'Engine service');
+      // PUT replaces every field: the recurrence the form doesn't edit stays.
+      expect(repo.updates.single.$2.recurringIntervalDays, 90);
+      expect(find.text('Edit Maintenance Record'), findsNothing);
+      expect(find.text('Engine service'), findsWidgets);
+    });
+
+    testWidgets('an edit queued offline closes the form and says so', (
+      tester,
+    ) async {
+      repo.queueUpdates = true;
+      await pump(tester, location: '/maintenance/week');
+
+      await tester.tap(find.byTooltip('More actions'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Edit Maintenance'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'Engine service');
+      await tester.tap(find.text('Save Maintenance'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Edit Maintenance Record'), findsNothing);
+      expect(find.textContaining('Saved offline'), findsOneWidget);
     });
 
     testWidgets('detail overflow: Delete asks, deletes, returns to the list', (

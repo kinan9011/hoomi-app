@@ -51,7 +51,14 @@ Map<String, String> maintenanceDateQuery(
   return {'${prefix}From': apiDateOnly(start), '${prefix}To': apiDateOnly(end)};
 }
 
-enum MaintenanceAction { complete, undoComplete, snooze, delete, loadMore }
+enum MaintenanceAction {
+  complete,
+  undoComplete,
+  snooze,
+  delete,
+  edit,
+  loadMore,
+}
 
 enum MaintenanceSnooze { oneWeek, twoWeeks, oneMonth }
 
@@ -452,6 +459,19 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       date: date,
     );
   }
+
+  /// Saves the edit form. Works offline (the repository queues the PUT and
+  /// patches the module cache); the form shows its own inline error on false.
+  Future<bool> updateEntry(String entryId, MaintenanceEntryUpdate request) =>
+      _mutate(
+        entryId,
+        MaintenanceAction.edit,
+        () => _repository.updateEntry(
+          entryId,
+          request,
+          cancelToken: _cancelToken,
+        ),
+      );
 
   Future<bool> deleteEntry(String entryId) => _mutate(
     entryId,

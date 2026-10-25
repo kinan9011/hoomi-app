@@ -6115,6 +6115,8 @@
   "syncDiagnosticsEntityRecipe": "وصفة",
   "syncDiagnosticsEntityTemplate": "قالب",
   "syncDiagnosticsEntityWardrobeItem": "قطعة ملابس",
+  "syncDiagnosticsEntityFloorPlan": "مخطط الطابق",
+  "syncDiagnosticsEntityFloorMarkers": "علامات مخطط الطابق",
   "syncDiagnosticsConflictServerNewer": "نسخة الخادم أحدث",
   "syncDiagnosticsConflictLocalNewer": "النسخة المحلية أحدث",
   "syncDiagnosticsConflictServerRemoved": "محذوف من الخادم",

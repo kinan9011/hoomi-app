@@ -18531,6 +18531,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get syncDiagnosticsEntityWardrobeItem => 'قطعة ملابس';
 
   @override
+  String get syncDiagnosticsEntityFloorPlan => 'مخطط الطابق';
+
+  @override
+  String get syncDiagnosticsEntityFloorMarkers => 'علامات مخطط الطابق';
+
+  @override
   String get syncDiagnosticsConflictServerNewer => 'نسخة الخادم أحدث';
 
   @override

@@ -1,0 +1,2 @@
+// Generated from APP_LINK_HOST in configs/env.props by `pod install` (see Podfile).
+APP_LINK_HOST = hoomi-backend.kinan.me

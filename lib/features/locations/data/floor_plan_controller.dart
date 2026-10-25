@@ -185,6 +185,9 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
         ),
       );
       return true;
+    } on QueuedOfflineException {
+      // Saved offline: show the plan from the cache; the outbox sends it.
+      return _showQueuedPlan(FloorPlanMutationKind.upload);
     } catch (error) {
       return _fail(error, FloorPlanMutationKind.upload);
     }
@@ -314,8 +317,37 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
         ),
       );
       return true;
+    } on QueuedOfflineException {
+      return _showQueuedPlan(FloorPlanMutationKind.delete);
     } catch (error) {
       return _fail(error, FloorPlanMutationKind.delete);
+    }
+  }
+
+  /// A queued upload/delete: the cached plan already shows the result.
+  Future<bool> _showQueuedPlan(FloorPlanMutationKind kind) async {
+    try {
+      final plan = await _repository.fetchFloorPlan(
+        _locationId,
+        cancelToken: _cancelToken,
+      );
+      _update(
+        (s) => plan == null
+            ? s.copyWith(
+                mutationStatus: FloorPlanMutationStatus.success,
+                clearFloorPlan: true,
+                loadStatus: FloorPlanLoadStatus.empty,
+                placementMode: false,
+              )
+            : s.copyWith(
+                mutationStatus: FloorPlanMutationStatus.success,
+                floorPlan: plan.copyWith(locationId: _locationId),
+                loadStatus: FloorPlanLoadStatus.loaded,
+              ),
+      );
+      return true;
+    } catch (error) {
+      return _fail(error, kind);
     }
   }
 

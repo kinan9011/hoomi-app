@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 
@@ -32,8 +33,10 @@ class CachedLocationsRepository implements LocationsRepository {
     bool Function()? isOnline,
     Duration refreshCooldown = const Duration(seconds: 5),
     OutboxController? outbox,
+    Future<Directory?> Function()? floorPlanDir,
   }) : _inner = inner,
        _outbox = outbox,
+       _floorPlanDir = floorPlanDir,
        _clock = clock ?? DateTime.now,
        _isOnline = isOnline ?? _alwaysOnline,
        _refreshCooldown = refreshCooldown;
@@ -51,8 +54,19 @@ class CachedLocationsRepository implements LocationsRepository {
   /// Outbox entity type for a queued floor plan marker list (SyncEngine).
   static const floorMarkersEntityType = 'location_floor_markers';
 
+  /// Outbox entity type for a queued floor plan image upload (create) or
+  /// plan delete (SyncEngine).
+  static const floorPlanFileEntityType = 'location_floor_plan_file';
+
+  /// Plan id of an image that is still waiting in the outbox. The image
+  /// provider reads its on-disk copy (`<locationId>_pending`) while offline.
+  static const pendingFloorPlanId = 'pending';
+
   final LocationsRepository _inner;
   final OutboxController? _outbox;
+
+  /// Where plan images are kept on disk (null on web: uploads stay online).
+  final Future<Directory?> Function()? _floorPlanDir;
   final AppDatabase db;
   final int? Function() activeGroupId;
   final DateTime Function() _clock;
@@ -192,6 +206,15 @@ class CachedLocationsRepository implements LocationsRepository {
     if (last != null && now.difference(last) < _refreshCooldown) return;
     _lastRefreshAt = now;
 
+    // A plan with queued writes keeps its optimistic cache row until the
+    // outbox has sent them (a refresh now would show the old plan again).
+    final queuedFloors = <String>{
+      for (final r in await _outbox?.pendingForActiveGroup() ?? const [])
+        if (r.entityType == floorMarkersEntityType ||
+            r.entityType == floorPlanFileEntityType)
+          r.entityId,
+    };
+
     for (final key in _trackedKeys.toList(growable: false)) {
       final g = _gid();
       if (g == null) return;
@@ -212,6 +235,7 @@ class CachedLocationsRepository implements LocationsRepository {
           }
         } else if (key.startsWith('$_floorPlanType:item:$g:floor:')) {
           final id = key.substring('$_floorPlanType:item:$g:floor:'.length);
+          if (queuedFloors.contains(id)) continue;
           final plan = await _inner.fetchFloorPlan(id);
           if (_gid() == g) {
             await _write(g, _floorPlanType, 'floor:$id', _encodeFloor(plan));
@@ -598,16 +622,102 @@ class CachedLocationsRepository implements LocationsRepository {
     CancelToken? cancelToken,
   }) async {
     final g = _gid();
-    final plan = await _inner.uploadFloorPlan(
-      locationId,
-      filePath,
-      filename: filename,
-      cancelToken: cancelToken,
-    );
-    if (g != null && _gid() == g) {
-      await _write(g, _floorPlanType, 'floor:$locationId', plan.toJson());
+    final id = 'floor:$locationId';
+    Future<FloorPlan> direct() async {
+      final plan = await _inner.uploadFloorPlan(
+        locationId,
+        filePath,
+        filename: filename,
+        cancelToken: cancelToken,
+      );
+      if (g != null && _gid() == g) {
+        await _write(g, _floorPlanType, id, plan.toJson());
+      }
+      return plan;
     }
-    return plan;
+
+    final outbox = _outbox;
+    final dir = g == null || outbox == null
+        ? null
+        : await _floorPlanDir?.call();
+    if (g == null || outbox == null || dir == null) return direct();
+
+    // The picked file may live in a temp dir: keep a durable copy for the
+    // replay, and the display copy the image provider falls back to.
+    final name = filename ?? filePath.split(RegExp(r'[/\\]')).last;
+    final queued = await Directory(
+      '${dir.path}/queued',
+    ).create(recursive: true);
+    final durable =
+        '${queued.path}/${locationId}_${_clock().microsecondsSinceEpoch}';
+    await File(filePath).copy(durable);
+    await File(durable).copy('${dir.path}/${locationId}_$pendingFloorPlanId');
+
+    final cached = await _read(g, _floorPlanType, id);
+    final base = cached == null || cached['present'] == false
+        ? FloorPlan(locationId: locationId)
+        : FloorPlan.fromJson(cached);
+    // No version: the server bumps it on replace, so a marker edit queued
+    // behind this upload must not carry the old one as If-Match.
+    await _write(
+      g,
+      _floorPlanType,
+      id,
+      base
+          .copyWith(
+            id: pendingFloorPlanId,
+            locationId: locationId,
+            version: null,
+          )
+          .toJson(),
+    );
+    final record = await outbox.enqueue(
+      entityType: floorPlanFileEntityType,
+      entityId: locationId,
+      operation: OutboxOperation.create,
+      payload: {
+        'locationId': locationId,
+        'filePath': durable,
+        'filename': name,
+      },
+    );
+    try {
+      final saved = await outbox.dispatch(
+        record,
+        () => _inner.uploadFloorPlan(
+          locationId,
+          durable,
+          filename: name,
+          cancelToken: cancelToken,
+        ),
+      );
+      if (_gid() == g) await _write(g, _floorPlanType, id, saved.toJson());
+      await _deleteQuietly(durable);
+      return saved;
+    } on QueuedOfflineException {
+      rethrow;
+    } catch (_) {
+      // Rejected: put the cached plan back and drop the copies.
+      if (_gid() == g) {
+        if (cached == null) {
+          await _drop(g, _floorPlanType, id);
+        } else {
+          await _write(g, _floorPlanType, id, cached);
+        }
+      }
+      await _deleteQuietly(durable);
+      await _deleteQuietly('${dir.path}/${locationId}_$pendingFloorPlanId');
+      rethrow;
+    }
+  }
+
+  static Future<void> _deleteQuietly(String path) async {
+    try {
+      final file = File(path);
+      if (file.existsSync()) await file.delete();
+    } catch (e) {
+      printLog('[CachedLocationsRepository] could not delete $path: $e');
+    }
   }
 
   @override
@@ -691,9 +801,38 @@ class CachedLocationsRepository implements LocationsRepository {
     CancelToken? cancelToken,
   }) async {
     final g = _gid();
-    await _inner.deleteFloorPlan(locationId, cancelToken: cancelToken);
-    if (g != null && _gid() == g) {
-      await _write(g, _floorPlanType, 'floor:$locationId', {'present': false});
+    final id = 'floor:$locationId';
+    final outbox = _outbox;
+    if (g == null || outbox == null) {
+      await _inner.deleteFloorPlan(locationId, cancelToken: cancelToken);
+      if (g != null && _gid() == g) {
+        await _write(g, _floorPlanType, id, {'present': false});
+      }
+      return;
+    }
+    final cached = await _read(g, _floorPlanType, id);
+    await _write(g, _floorPlanType, id, {'present': false});
+    // Writes queued for the plan being deleted would only fail on replay.
+    await outbox.discardPendingForEntity(floorMarkersEntityType, locationId);
+    await outbox.discardPendingForEntity(floorPlanFileEntityType, locationId);
+    final record = await outbox.enqueue(
+      entityType: floorPlanFileEntityType,
+      entityId: locationId,
+      operation: OutboxOperation.delete,
+      payload: {'locationId': locationId},
+    );
+    try {
+      await outbox.dispatch(
+        record,
+        () => _inner.deleteFloorPlan(locationId, cancelToken: cancelToken),
+      );
+    } on QueuedOfflineException {
+      rethrow;
+    } catch (_) {
+      if (cached != null && _gid() == g) {
+        await _write(g, _floorPlanType, id, cached);
+      }
+      rethrow;
     }
   }
 }

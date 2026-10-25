@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer' as developer;
+import 'dart:io';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
-import 'package:drift/drift.dart' show Value;
 import 'package:flutter/foundation.dart';
 
+import '../logging/logs.dart';
 import '../../features/items/data/items_repository.dart';
 import '../../features/items/models/item_models.dart';
 import '../../features/locations/data/locations_repository.dart';
@@ -443,6 +444,8 @@ class SyncEngine {
         await _dispatchWardrobe(record);
       case 'location_floor_markers':
         await _dispatchFloorMarkers(record);
+      case 'location_floor_plan_file':
+        await _dispatchFloorPlanFile(record);
       case 'supplies_item':
       case 'supplies_stock':
         await _dispatchSupplies(record);
@@ -558,6 +561,43 @@ class SyncEngine {
       for (final m in payload['markers'] as List)
         FloorPlanMarker.fromJson(m as Map<String, dynamic>),
     ]);
+  }
+
+  /// Floor plan image upload (create) or plan delete, queued offline by
+  /// `CachedLocationsRepository.uploadFloorPlan` / `deleteFloorPlan`.
+  Future<void> _dispatchFloorPlanFile(OutboxRecord record) async {
+    final repo = _locationsRepository;
+    if (repo == null) {
+      throw StateError(
+        'SyncEngine cannot dispatch location_floor_plan_file without locationsRepository',
+      );
+    }
+    final payload = record.payload;
+    final locationId = payload['locationId'] as String;
+    switch (record.operation) {
+      case OutboxOperation.create:
+        final path = payload['filePath'] as String;
+        final file = File(path);
+        if (!file.existsSync()) {
+          // The app's copy was cleared: nothing left to send.
+          printLog('[SyncEngine] floor plan upload skipped, $path is gone');
+          return;
+        }
+        await repo.uploadFloorPlan(
+          locationId,
+          path,
+          filename: payload['filename'] as String?,
+        );
+        try {
+          await file.delete();
+        } catch (_) {
+          // The row is done; a leftover copy is only wasted space.
+        }
+      case OutboxOperation.delete:
+        await repo.deleteFloorPlan(locationId);
+      case OutboxOperation.update:
+        break;
+    }
   }
 
   Future<void> _dispatchRecipe(OutboxRecord record) async {

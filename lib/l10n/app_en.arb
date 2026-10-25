@@ -12486,6 +12486,8 @@
   "syncDiagnosticsEntityRecipe": "Recipe",
   "syncDiagnosticsEntityTemplate": "Template",
   "syncDiagnosticsEntityWardrobeItem": "Wardrobe item",
+  "syncDiagnosticsEntityFloorPlan": "Floor plan",
+  "syncDiagnosticsEntityFloorMarkers": "Floor plan markers",
   "syncDiagnosticsConflictServerNewer": "server newer",
   "syncDiagnosticsConflictLocalNewer": "local newer",
   "syncDiagnosticsConflictServerRemoved": "server removed",

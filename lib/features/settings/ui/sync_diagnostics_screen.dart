@@ -737,6 +737,8 @@ String _describeEntityType(AppLocalizations l10n, String entityType) =>
       'recipe' => l10n.syncDiagnosticsEntityRecipe,
       'template' => l10n.syncDiagnosticsEntityTemplate,
       'wardrobe_item' => l10n.syncDiagnosticsEntityWardrobeItem,
+      'location_floor_plan_file' => l10n.syncDiagnosticsEntityFloorPlan,
+      'location_floor_markers' => l10n.syncDiagnosticsEntityFloorMarkers,
       _ => entityType,
     };
 

@@ -7,6 +7,7 @@ import '../../../core/offline/offline_database_provider.dart';
 import '../../../core/offline/outbox_controller_provider.dart';
 import '../../settings/controllers/active_group_notifier.dart';
 import 'cached_locations_repository.dart';
+import 'floor_plan_controller.dart' show floorPlanImageCacheDirProvider;
 import 'locations_repository.dart';
 
 /// Cache-aware `LocationsRepository` provider used in production.
@@ -23,6 +24,7 @@ final cachedLocationsRepositoryProvider = Provider<LocationsRepository>((ref) {
     },
     isOnline: () => ref.read(onlineStatusProvider).valueOrNull ?? true,
     outbox: ref.watch(outboxControllerProvider),
+    floorPlanDir: () => ref.read(floorPlanImageCacheDirProvider.future),
   );
   ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
     final wasOnline = prev?.valueOrNull ?? false;

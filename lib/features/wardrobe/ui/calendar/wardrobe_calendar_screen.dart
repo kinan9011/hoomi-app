@@ -5,16 +5,14 @@
 // request instead of Recipes' flat date-range list, so this screen keys
 // its provider family by `YYYY-MM` rather than a from/to range).
 //
-// Locale-first day of week: unlike the Recipes calendar (hardcoded
-// Monday), this screen derives `StartingDayOfWeek` from
-// `MaterialLocalizations.firstDayOfWeekIndex`, which is locale-correct
-// (0=Sunday..6=Saturday) and RTL-safe out of the box via table_calendar's
-// own directionality handling.
+// The grid is `CalendarMonthGrid` (not table_calendar, which hides each
+// cell's state from screen readers): each day reads as one node with its
+// date, today/selected and planned/worn status. The first weekday comes from
+// `MaterialLocalizations.firstDayOfWeekIndex`.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_glass.dart';
@@ -23,15 +21,11 @@ import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../_shared/module_definitions.dart';
+import '../../../calendar/ui/widgets/calendar_month_grid.dart';
 import '../../../shell/widgets/glass_top_bar.dart';
 import '../../controllers/wardrobe_calendar_controller.dart';
 import '../../models/wardrobe_planning_models.dart';
 import 'widgets/wardrobe_calendar_day_sheet.dart';
-
-StartingDayOfWeek wardrobeStartingDayOfWeek(BuildContext context) {
-  final index = MaterialLocalizations.of(context).firstDayOfWeekIndex;
-  return StartingDayOfWeek.values[(index + 6) % 7];
-}
 
 String wardrobeMonthKey(DateTime month) =>
     '${month.year.toString().padLeft(4, '0')}-${month.month.toString().padLeft(2, '0')}';
@@ -73,6 +67,11 @@ class _WardrobeCalendarScreenState
     });
   }
 
+  static WardrobeCalendarDay? _dayFor(
+    WardrobeCalendarState state,
+    DateTime day,
+  ) => WardrobeCalendarDaySheet.dayFor(state, DateUtils.dateOnly(day));
+
   Future<void> _openDay(DateTime date) {
     final locale = Localizations.localeOf(context).toString();
     return showGlassSheet<void>(
@@ -104,7 +103,6 @@ class _WardrobeCalendarScreenState
     const previousIcon = Icons.chevron_left_rounded;
     const nextIcon = Icons.chevron_right_rounded;
     final monthLabel = materialLocalizations.formatMonthYear(_focusedDay);
-    final startingDayOfWeek = wardrobeStartingDayOfWeek(context);
     final now = DateTime.now();
     final showingCurrentMonth =
         _focusedDay.year == now.year && _focusedDay.month == now.month;
@@ -118,13 +116,6 @@ class _WardrobeCalendarScreenState
       HoomiModule.wardrobe.hue,
     );
     final wornColor = g.ok.fg;
-
-    Widget dot(Color color) => Container(
-      width: 6,
-      height: 6,
-      margin: const EdgeInsets.symmetric(horizontal: 1),
-      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-    );
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -196,104 +187,47 @@ class _WardrobeCalendarScreenState
                 else
                   // A fixed-size grid: cap the text scale so day numbers
                   // stay inside their cells at 2x.
-                  MediaQuery.withClampedTextScaling(
-                    maxScaleFactor: 1.3,
-                    child: TableCalendar<WardrobeCalendarDay>(
-                      firstDay: _firstAvailableDay,
-                      lastDay: _lastAvailableDay,
-                      focusedDay: _focusedDay,
-                      headerVisible: false,
-                      calendarFormat: CalendarFormat.month,
-                      startingDayOfWeek: startingDayOfWeek,
-                      locale: Localizations.localeOf(context).toString(),
-                      rowHeight: 52,
-                      daysOfWeekHeight: 32,
-                      selectedDayPredicate: (day) =>
-                          _selectedDay != null && isSameDay(_selectedDay, day),
-                      onDaySelected: (selected, focused) {
-                        setState(() {
-                          _selectedDay = DateUtils.dateOnly(selected);
-                          _focusedDay = focused;
-                        });
-                        _openDay(_selectedDay!);
-                      },
-                      onPageChanged: _setFocusedMonth,
-                      eventLoader: (day) {
-                        final match = WardrobeCalendarDaySheet.dayFor(
-                          state,
-                          DateUtils.dateOnly(day),
-                        );
-                        return match == null ? const [] : [match];
-                      },
-                      daysOfWeekStyle: DaysOfWeekStyle(
-                        weekdayStyle: hText(
-                          context,
-                          12,
-                          weight: FontWeight.w700,
-                          color: g.inkMuted,
-                        ),
-                        weekendStyle: hText(
-                          context,
-                          12,
-                          weight: FontWeight.w700,
-                          color: g.accentText,
-                        ),
-                      ),
-                      calendarBuilders: CalendarBuilders<WardrobeCalendarDay>(
-                        markerBuilder: (context, date, events) {
-                          if (events.isEmpty) return null;
-                          final day = events.first;
-                          final hasPlan = day.plans.isNotEmpty;
-                          final hasActual = day.actuals.isNotEmpty;
-                          if (!hasPlan && !hasActual) return null;
-                          return PositionedDirectional(
-                            bottom: 3,
-                            start: 0,
-                            end: 0,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (hasPlan) dot(plannedColor),
-                                if (hasActual) dot(wornColor),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-                      calendarStyle: CalendarStyle(
-                        outsideDaysVisible: false,
-                        cellMargin: const EdgeInsets.all(4),
-                        defaultTextStyle: hText(
-                          context,
-                          15,
-                          weight: FontWeight.w600,
-                        ),
-                        weekendTextStyle: hText(
-                          context,
-                          15,
-                          weight: FontWeight.w600,
-                        ),
-                        todayTextStyle: hText(
-                          context,
-                          15,
-                          weight: FontWeight.w800,
-                        ),
-                        todayDecoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: g.accent, width: 2),
-                        ),
-                        selectedTextStyle: hText(
-                          context,
-                          15,
-                          weight: FontWeight.w800,
-                          color: g.accentInk,
-                        ),
-                        selectedDecoration: BoxDecoration(
-                          color: g.accent,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
+                  CalendarMonthGrid(
+                    month: _focusedDay,
+                    selectedDay: _selectedDay ?? DateTime(1900),
+                    eventCount: (day) => _dayFor(state, day) == null ? 0 : 1,
+                    dotColors: (day) {
+                      final match = _dayFor(state, day);
+                      return [
+                        if (match != null && match.plans.isNotEmpty)
+                          plannedColor,
+                        if (match != null && match.actuals.isNotEmpty)
+                          wornColor,
+                      ];
+                    },
+                    dayStatus: (day) {
+                      final match = _dayFor(state, day);
+                      if (match == null) return null;
+                      final parts = [
+                        if (match.plans.isNotEmpty)
+                          l10n.wardrobeCalendarLegendPlanned,
+                        if (match.actuals.isNotEmpty)
+                          l10n.wardrobeCalendarLegendWorn,
+                      ];
+                      return parts.isEmpty ? null : parts.join(', ');
+                    },
+                    rowHeight: 52,
+                    onDaySelected: (day) {
+                      final date = DateUtils.dateOnly(day);
+                      // A neighbouring month's day: show its month first so
+                      // the day sheet reads the right payload.
+                      if (date.month != _focusedDay.month ||
+                          date.year != _focusedDay.year) {
+                        _setFocusedMonth(date);
+                      }
+                      setState(() => _selectedDay = date);
+                      _openDay(date);
+                    },
+                    onPreviousMonth: () => _setFocusedMonth(
+                      DateTime(_focusedDay.year, _focusedDay.month - 1),
+                    ),
+                    onNextMonth: () => _setFocusedMonth(
+                      DateTime(_focusedDay.year, _focusedDay.month + 1),
                     ),
                   ),
               ],

@@ -105,6 +105,12 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
   void _showNotice(MaintenanceNotice notice) {
     final l10n = AppLocalizations.of(context)!;
     final error = notice.error;
+    // The edit form reports its own failure inline; only "saved offline"
+    // needs a snackbar.
+    if (notice.action == MaintenanceAction.edit &&
+        error is! QueuedOfflineException) {
+      return;
+    }
     final String message;
     if (error is QueuedOfflineException) {
       message = l10n.savedOfflineWillSync;
@@ -139,6 +145,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
           failed
               ? l10n.maintenanceDeleteErrorSnackbar
               : l10n.maintenanceDeletedSnackbar,
+        MaintenanceAction.edit => l10n.maintenanceSaveError,
         MaintenanceAction.loadMore => l10n.maintenanceLoadMoreError,
       };
     }

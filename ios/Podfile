@@ -41,6 +41,17 @@ target 'Runner' do
   end
 end
 
+# Entitlements can't read dart-defines, so mirror APP_LINK_HOST from
+# configs/env.props into an xcconfig (default: hoomi-backend.kinan.me).
+env_props = File.expand_path('../configs/env.props', __dir__)
+app_link_host = 'hoomi-backend.kinan.me'
+if File.exist?(env_props)
+  line = File.readlines(env_props).find { |l| l =~ /\A\s*APP_LINK_HOST\s*=\s*\S/ }
+  app_link_host = line.split('=', 2).last.strip if line
+end
+File.write(File.expand_path('Flutter/AppLinks.xcconfig', __dir__),
+  "// Generated from APP_LINK_HOST in configs/env.props by `pod install` (see Podfile).\nAPP_LINK_HOST = #{app_link_host}\n")
+
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)

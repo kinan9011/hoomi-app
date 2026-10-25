@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/conflict_record_store.dart';
@@ -299,6 +301,62 @@ void main() {
       verify(
         () => locations.updateFloorPlanMarkers('loc-1', [marker]),
       ).called(1);
+    });
+
+    test('location_floor_plan_file replays an upload, then a delete', () async {
+      final locations = _MockLocationsRepository();
+      final engineWithLocations = SyncEngine(
+        itemsRepository: itemsRepo,
+        outbox: outbox,
+        activeGroupId: () => groupId,
+        db: db,
+        resolver: ConflictResolver(),
+        conflictStore: ConflictRecordStore(db: db),
+        locationsRepository: locations,
+      );
+      final dir = await Directory.systemTemp.createTemp('floor_plan_engine');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/upload')..writeAsBytesSync([1]);
+      when(
+        () => locations.uploadFloorPlan(
+          any(),
+          any(),
+          filename: any(named: 'filename'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const FloorPlan(id: 'fp-1'));
+      when(
+        () => locations.deleteFloorPlan(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
+
+      await outbox.enqueue(
+        entityType: 'location_floor_plan_file',
+        entityId: 'loc-1',
+        operation: OutboxOperation.create,
+        payload: {
+          'locationId': 'loc-1',
+          'filePath': file.path,
+          'filename': 'plan.png',
+        },
+      );
+      await outbox.enqueue(
+        entityType: 'location_floor_plan_file',
+        entityId: 'loc-1',
+        operation: OutboxOperation.delete,
+        payload: {'locationId': 'loc-1'},
+      );
+
+      await engineWithLocations.flushOutbox();
+      verifyInOrder([
+        () =>
+            locations.uploadFloorPlan('loc-1', file.path, filename: 'plan.png'),
+        () => locations.deleteFloorPlan('loc-1'),
+      ]);
+      // The queued copy is removed once sent.
+      expect(file.existsSync(), isFalse);
     });
 
     test('supplies stock moves replay restock and consume', () async {

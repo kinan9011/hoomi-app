@@ -6,8 +6,8 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:hoomi.swovo.de</string>
-		<string>webcredentials:hoomi.swovo.de</string>
+		<string>applinks:$(APP_LINK_HOST)</string>
+		<string>webcredentials:$(APP_LINK_HOST)</string>
 	</array>
 </dict>
 </plist>

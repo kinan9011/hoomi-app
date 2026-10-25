@@ -274,7 +274,7 @@ Erste Version.
 | Account deletion URL (Play, web) | **TODO** e.g. `https://hoomi.swovo.de/delete-account` | Play requires a public web page explaining how to delete the account and what data is removed, even though in-app deletion exists. Page must name the app/developer and the steps (below). |
 | App Store URL (iOS) | `https://apps.apple.com/app/hoomi/id000000000` | `Env.appStoreUrlIos`. **TODO** real id via `--dart-define=APP_STORE_ID_IOS=id...` after the App Store Connect record exists. |
 | Play Store URL | `https://play.google.com/store/apps/details?id=com.swovo.hoomi` | `Env.appStoreUrlAndroid` |
-| Universal links / passkeys domain | `hoomi.swovo.de` | `applinks:` and `webcredentials:` in the iOS entitlements. **TODO** host `apple-app-site-association` (needs the Team ID) and Android `assetlinks.json` there. |
+| Universal links / passkeys domain | `hoomi-backend.kinan.me` (`APP_LINK_HOST` in `configs/env.props`) | Android manifest host and iOS `applinks:`/`webcredentials:` entitlements both read `APP_LINK_HOST` (Gradle / `pod install`). **TODO** host `apple-app-site-association` (needs the Team ID) and Android `assetlinks.json` (see `android/ASSETLINKS_TEMPLATE.json`, includes `get_login_creds` for passkeys) on that host. |
 | Donation links ("Support the developer") | **TODO** Buy Me a Coffee and PayPal URLs | Placeholders in the planned `lib/core/support_links.dart` (plan Part 5). Not on any store form. |
 
 Text for the web account-deletion page (copy to the site):

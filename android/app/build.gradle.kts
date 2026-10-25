@@ -24,6 +24,14 @@ val releaseStoreFile   = signingProp("KEY_STORE_PATH",  "storeFile")
 val releaseStorePass   = signingProp("STORE_PASSWORD",  "storePassword")
 val releaseKeyAlias    = signingProp("KEY_ALIAS",       "keyAlias")
 val releaseKeyPass     = signingProp("KEY_PASSWORD",    "keyPassword")
+// Host for verified App Links and passkeys (APP_LINK_HOST in configs/env.props).
+val envProps = Properties().apply {
+    val f = rootProject.file("../configs/env.props")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val appLinkHost = envProps.getProperty("APP_LINK_HOST")?.trim().takeUnless { it.isNullOrEmpty() }
+    ?: "hoomi-backend.kinan.me"
+
 val hasReleaseKeystore = listOf(releaseStoreFile, releaseStorePass, releaseKeyAlias, releaseKeyPass).all { !it.isNullOrBlank() }
 
 android {
@@ -47,6 +55,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["appLinkHost"] = appLinkHost
     }
 
     signingConfigs {

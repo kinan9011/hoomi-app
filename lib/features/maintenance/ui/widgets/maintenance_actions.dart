@@ -107,8 +107,9 @@ Future<void> editMaintenanceEntry(
     context,
     itemId: entry.itemId,
     existing: entry,
+    // _mutate reloads the list; the repository queues it when offline.
+    onUpdate: (request) => notifier.updateEntry(entry.id, request),
   );
-  if (notifier.mounted) await notifier.load();
 }
 
 /// "Snooze until": 1 week / 2 weeks / 1 month / Pick a date.

@@ -43,6 +43,7 @@ Future<void> showMaintenanceFormSheet(
   BuildContext context, {
   required String itemId,
   MaintenanceEntrySummary? existing,
+  Future<bool> Function(MaintenanceEntryUpdate request)? onUpdate,
 }) {
   final l10n = AppLocalizations.of(context)!;
   return showGlassSheet<void>(
@@ -50,17 +51,30 @@ Future<void> showMaintenanceFormSheet(
     title: existing == null
         ? l10n.maintenanceSheetTitleCreate
         : l10n.maintenanceSheetTitleEdit,
-    builder: (_) => MaintenanceFormSheet(itemId: itemId, existing: existing),
+    builder: (_) => MaintenanceFormSheet(
+      itemId: itemId,
+      existing: existing,
+      onUpdate: onUpdate,
+    ),
   );
 }
 
 /// Create / edit form for one maintenance entry (the sheet body; open it with
 /// [showMaintenanceFormSheet]).
 class MaintenanceFormSheet extends ConsumerStatefulWidget {
-  const MaintenanceFormSheet({super.key, required this.itemId, this.existing});
+  const MaintenanceFormSheet({
+    super.key,
+    required this.itemId,
+    this.existing,
+    this.onUpdate,
+  });
 
   final String itemId;
   final MaintenanceEntrySummary? existing;
+
+  /// Saves an edit somewhere other than the item's Maintenance tab (the
+  /// Maintenance module passes its own controller). Null = the tab controller.
+  final Future<bool> Function(MaintenanceEntryUpdate request)? onUpdate;
 
   @override
   ConsumerState<MaintenanceFormSheet> createState() =>
@@ -94,6 +108,15 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
     _notesController = TextEditingController(text: existing?.description ?? '');
     _scheduledDate = existing?.scheduledDate;
     _completedDate = existing?.completedDate;
+    // The tab controller is autoDispose and the Maintenance module has no
+    // tab watching it; without a listener it is disposed (and its in-flight
+    // request cancelled) a frame after _submit reads it.
+    if (widget.onUpdate == null) {
+      ref.listenManual(
+        maintenanceTabControllerProvider(widget.itemId),
+        (_, _) {},
+      );
+    }
   }
 
   @override
@@ -280,12 +303,23 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
     if (name.isEmpty || cost == null || missingDate) return;
 
     setState(() => _isSubmitting = true);
-    final notifier = ref.read(
-      maintenanceTabControllerProvider(widget.itemId).notifier,
-    );
     final messenger = ScaffoldMessenger.of(context);
     final notes = _notesController.text.trim();
     final existing = widget.existing;
+    final onUpdate = widget.onUpdate;
+    final notifier = ref.read(
+      maintenanceTabControllerProvider(widget.itemId).notifier,
+    );
+    MaintenanceEntryUpdate updateRequest(MaintenanceEntrySummary existing) =>
+        MaintenanceEntryUpdate(
+          name: name,
+          scheduledDate: _scheduledDate,
+          completedDate: _completedDate,
+          cost: cost,
+          description: notes.isEmpty ? null : notes,
+          // PUT replaces all fields; the form doesn't edit this one.
+          recurringIntervalDays: existing.recurringIntervalDays,
+        );
     final ok = existing == null
         ? await notifier.createEntry(
             MaintenanceEntryCreate(
@@ -296,18 +330,9 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
               description: notes.isEmpty ? null : notes,
             ),
           )
-        : await notifier.updateEntry(
-            existing.id,
-            MaintenanceEntryUpdate(
-              name: name,
-              scheduledDate: _scheduledDate,
-              completedDate: _completedDate,
-              cost: cost,
-              description: notes.isEmpty ? null : notes,
-              // PUT replaces all fields; the form doesn't edit this one.
-              recurringIntervalDays: existing.recurringIntervalDays,
-            ),
-          );
+        : onUpdate != null
+        ? await onUpdate(updateRequest(existing))
+        : await notifier.updateEntry(existing.id, updateRequest(existing));
     if (!mounted) return;
     if (!ok) {
       // Inline: a snackbar would render underneath this sheet.
@@ -317,7 +342,7 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
       });
       return;
     }
-    if (notifier.lastSaveQueued) {
+    if (onUpdate == null && notifier.lastSaveQueued) {
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.savedOfflineWillSync)),
       );

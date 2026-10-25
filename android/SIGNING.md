@@ -30,10 +30,10 @@ Copy `android/key.properties.example` to `android/key.properties` and fill in va
 
 `android/ASSETLINKS_TEMPLATE.json` is a template only; it is deliberately **not** inside
 `res/` so it is not packed into the APK. The server must host the filled-in file at
-`https://<host>/.well-known/assetlinks.json` (served as `application/json`, no redirects)
+`https://<host>/.well-known/assetlinks.json` (`<host>` is `APP_LINK_HOST` in `configs/env.props`, default `hoomi-backend.kinan.me`; served as `application/json`, no redirects)
 with the **Play App Signing** SHA-256 certificate fingerprint (Play Console >
 Setup > App signing), plus the upload key fingerprint if you also test sideloaded
-release builds. Remove the `_comment` key before hosting.
+release builds. Remove the `_comment` key before hosting. The template includes `common.get_login_creds`, which passkeys need.
 
 ## Firebase / google-services
 

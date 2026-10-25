@@ -27,6 +27,7 @@ class CalendarMonthGrid extends StatelessWidget {
     required this.onPreviousMonth,
     required this.onNextMonth,
     this.dotColors,
+    this.dayStatus,
     this.rowHeight = 46,
   });
 
@@ -40,6 +41,10 @@ class CalendarMonthGrid extends StatelessWidget {
 
   /// One colour per event of the day, in order; the first 3 are drawn.
   final List<Color> Function(DateTime day)? dotColors;
+
+  /// Spoken status of a day ("Planned, Worn"); replaces the "N events" part
+  /// of the day's label when it returns non-null.
+  final String? Function(DateTime day)? dayStatus;
   final double rowHeight;
 
   static const maxDots = 3;
@@ -121,6 +126,7 @@ class CalendarMonthGrid extends StatelessWidget {
                           ),
                           count: eventCount(dayAt(w * 7 + d)),
                           dots: dotColors?.call(dayAt(w * 7 + d)) ?? const [],
+                          status: dayStatus?.call(dayAt(w * 7 + d)),
                           onTap: onDaySelected,
                         ),
                       ),
@@ -146,6 +152,7 @@ class _DayCell extends StatelessWidget {
     required this.count,
     required this.dots,
     required this.onTap,
+    this.status,
   });
 
   final DateTime day;
@@ -154,6 +161,7 @@ class _DayCell extends StatelessWidget {
   final int count;
   final List<Color> dots;
   final ValueChanged<DateTime> onTap;
+  final String? status;
 
   @override
   Widget build(BuildContext context) {
@@ -169,7 +177,10 @@ class _DayCell extends StatelessWidget {
       '${DateFormat.EEEE(locale).format(day)}, '
           '${DateFormat.yMMMMd(locale).format(day)}',
       if (today) material.currentDateLabel,
-      if (count > 0) l10n.calendarEventCount(count),
+      if (status != null)
+        status!
+      else if (count > 0)
+        l10n.calendarEventCount(count),
     ].join(', ');
 
     final fg = selected

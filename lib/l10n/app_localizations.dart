@@ -31952,6 +31952,18 @@ abstract class AppLocalizations {
   /// **'Wardrobe item'**
   String get syncDiagnosticsEntityWardrobeItem;
 
+  /// No description provided for @syncDiagnosticsEntityFloorPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor plan'**
+  String get syncDiagnosticsEntityFloorPlan;
+
+  /// No description provided for @syncDiagnosticsEntityFloorMarkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor plan markers'**
+  String get syncDiagnosticsEntityFloorMarkers;
+
   /// No description provided for @syncDiagnosticsConflictServerNewer.
   ///
   /// In en, this message translates to:

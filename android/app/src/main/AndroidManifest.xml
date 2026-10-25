@@ -109,7 +109,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="hoomi-backend.kinan.me"/>
+                <data android:scheme="https" android:host="${appLinkHost}"/>
                 <data android:pathPrefix="/shared/"/>
                 <data android:pathPrefix="/invite/"/>
             </intent-filter>

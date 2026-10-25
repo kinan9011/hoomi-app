@@ -18379,6 +18379,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncDiagnosticsEntityWardrobeItem => 'Wardrobe item';
 
   @override
+  String get syncDiagnosticsEntityFloorPlan => 'Floor plan';
+
+  @override
+  String get syncDiagnosticsEntityFloorMarkers => 'Floor plan markers';
+
+  @override
   String get syncDiagnosticsConflictServerNewer => 'server newer';
 
   @override

@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:drift/drift.dart';
-
 import 'client_id_generator.dart';
 import 'conflict_entity_specs.dart';
 import 'conflict_record_store.dart';

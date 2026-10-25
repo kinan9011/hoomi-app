@@ -7757,13 +7757,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Balkendiagramm des monatlichen Filamentverbrauchs';
 
   @override
-  String get printingConsumptionFirstUsed => '[de] First used';
+  String get printingConsumptionFirstUsed => 'Erstmals verwendet';
 
   @override
-  String get printingConsumptionLastUsed => '[de] Last used';
+  String get printingConsumptionLastUsed => 'Zuletzt verwendet';
 
   @override
-  String get printingConsumptionNotYetUsed => '[de] Not yet used';
+  String get printingConsumptionNotYetUsed => 'Noch nicht verwendet';
 
   @override
   String get printingConsumptionSection => 'Verbrauch';
@@ -9402,61 +9402,61 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printingWeightAdjustErrorBelowTare =>
-      '[de] Gross weight must exceed empty spool weight';
+      'Das Bruttogewicht muss über dem Leergewicht der Spule liegen';
 
   @override
   String get printingWeightAdjustErrorConflict =>
-      '[de] Spool was modified by another operation. Retry?';
+      'Die Spule wurde durch einen anderen Vorgang geändert. Erneut versuchen?';
 
   @override
   String get printingWeightAdjustErrorConflictFinal =>
-      '[de] Could not apply change. Close the sheet and try again.';
+      'Die Änderung konnte nicht übernommen werden. Schließe das Fenster und versuche es erneut.';
 
   @override
   String get printingWeightAdjustErrorGeneric =>
-      '[de] Invalid value. Check the input and try again.';
+      'Ungültiger Wert. Prüfe die Eingabe und versuche es erneut.';
 
   @override
   String get printingWeightAdjustErrorNegative =>
-      '[de] Value must be non-negative';
+      'Der Wert darf nicht negativ sein';
 
   @override
-  String get printingWeightAdjustFieldGrossWeight => '[de] Gross weight (g)';
+  String get printingWeightAdjustFieldGrossWeight => 'Bruttogewicht (g)';
 
   @override
-  String get printingWeightAdjustFieldLengthUsed => '[de] Length used (mm)';
+  String get printingWeightAdjustFieldLengthUsed => 'Verbrauchte Länge (mm)';
 
   @override
-  String get printingWeightAdjustFieldWeightUsed => '[de] Weight used (g)';
+  String get printingWeightAdjustFieldWeightUsed => 'Verbrauchtes Gewicht (g)';
 
   @override
   String printingWeightAdjustHelperDensity(String density, String diameter) {
-    return '[de] Filament density: $density g/cm³, diameter: $diameter mm';
+    return 'Filamentdichte: $density g/cm³, Durchmesser: $diameter mm';
   }
 
   @override
   String printingWeightAdjustHelperTare(String tare) {
-    return '[de] Empty spool tare: $tare g';
+    return 'Leergewicht der Spule: $tare g';
   }
 
   @override
-  String get printingWeightAdjustModeByLength => '[de] By length';
+  String get printingWeightAdjustModeByLength => 'Nach Länge';
 
   @override
-  String get printingWeightAdjustModeByWeight => '[de] By weight (used)';
+  String get printingWeightAdjustModeByWeight => 'Nach Gewicht (verbraucht)';
 
   @override
-  String get printingWeightAdjustModeFromScale => '[de] From scale';
+  String get printingWeightAdjustModeFromScale => 'Von der Waage';
 
   @override
-  String get printingWeightAdjustRetry => '[de] Retry';
+  String get printingWeightAdjustRetry => 'Erneut versuchen';
 
   @override
-  String get printingWeightAdjustSubmitRecord => '[de] Record measurement';
+  String get printingWeightAdjustSubmitRecord => 'Messung speichern';
 
   @override
   String printingWeightAdjustSubmitUse(String mode) {
-    return '[de] Use $mode';
+    return '$mode verwenden';
   }
 
   @override
@@ -11531,7 +11531,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Aktion konnte nicht abgeschlossen werden. Versuche es erneut.';
 
   @override
-  String get settingsMenuNotificationChannels => '[de] Notification Channels';
+  String get settingsMenuNotificationChannels => 'Benachrichtigungskanäle';
 
   @override
   String get settingsMenuNotificationLog => 'Benachrichtigungsprotokoll';
@@ -18703,6 +18703,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get syncDiagnosticsEntityWardrobeItem => 'Kleidungsstück';
+
+  @override
+  String get syncDiagnosticsEntityFloorPlan => 'Grundriss';
+
+  @override
+  String get syncDiagnosticsEntityFloorMarkers => 'Grundriss-Markierungen';
 
   @override
   String get syncDiagnosticsConflictServerNewer => 'Serverversion neuer';

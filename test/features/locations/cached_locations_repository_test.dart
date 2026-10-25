@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
@@ -346,6 +348,198 @@ void main() {
       expect(row.status, 'pending');
       final cached = await offline.fetchFloorPlan('loc-1');
       expect(cached?.markers.single.itemId, 'i1');
+    });
+  });
+
+  group('floor plan image offline', () {
+    late Directory dir;
+    late OutboxController outbox;
+    late CachedLocationsRepository offline;
+    late File picked;
+    final offlineError = DioException.connectionError(
+      requestOptions: RequestOptions(path: '/floor-plan'),
+      reason: 'offline',
+    );
+
+    setUp(() async {
+      dir = await Directory.systemTemp.createTemp('floor_plans_test');
+      picked = File('${dir.path}/picked.png')..writeAsBytesSync([1, 2, 3]);
+      outbox = OutboxController(
+        db: db,
+        activeGroupId: () => activeGroupId,
+        sessionIdProvider: () => 's',
+      );
+      offline = CachedLocationsRepository(
+        inner: inner,
+        db: db,
+        activeGroupId: () => activeGroupId,
+        outbox: outbox,
+        floorPlanDir: () async => Directory('${dir.path}/plans'),
+      );
+      when(
+        () => inner.fetchFloorPlan(
+          'loc-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+    });
+
+    tearDown(() => dir.delete(recursive: true));
+
+    test('an offline upload is queued and shows as the cached plan', () async {
+      when(
+        () => inner.uploadFloorPlan(
+          'loc-1',
+          any(),
+          filename: any(named: 'filename'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+
+      await expectLater(
+        offline.uploadFloorPlan('loc-1', picked.path, filename: 'plan.png'),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+
+      final row = (await db.select(db.outboxEntries).get()).single;
+      expect(row.entityType, CachedLocationsRepository.floorPlanFileEntityType);
+      expect(row.operation, 'create');
+      expect(row.status, 'pending');
+      final payload = jsonDecode(row.payloadJson) as Map<String, dynamic>;
+      expect(payload['locationId'], 'loc-1');
+      expect(payload['filename'], 'plan.png');
+      // A durable copy for the replay, and the one the image provider shows.
+      expect(File(payload['filePath'] as String).readAsBytesSync(), [1, 2, 3]);
+      expect(
+        File(
+          '${dir.path}/plans/loc-1_${CachedLocationsRepository.pendingFloorPlanId}',
+        ).existsSync(),
+        isTrue,
+      );
+      final cached = await offline.fetchFloorPlan('loc-1');
+      expect(cached?.id, CachedLocationsRepository.pendingFloorPlanId);
+    });
+
+    test('an offline replace keeps the cached markers', () async {
+      const marker = FloorPlanMarker(id: 'm1', x: 0.5, y: 0.25, itemId: 'i1');
+      await db
+          .into(db.cachedEntities)
+          .insert(
+            CachedEntitiesCompanion.insert(
+              id: '1:location_floor_plan:floor:loc-1',
+              groupId: 1,
+              entityType: 'location_floor_plan',
+              entityId: 'floor:loc-1',
+              payloadJson: jsonEncode(
+                const FloorPlan(
+                  id: 'fp-1',
+                  imageUrl: '/img',
+                  markers: [marker],
+                  version: 3,
+                ).toJson(),
+              ),
+              updatedAt: 0,
+            ),
+          );
+      when(
+        () => inner.uploadFloorPlan(
+          'loc-1',
+          any(),
+          filename: any(named: 'filename'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+
+      await expectLater(
+        offline.uploadFloorPlan('loc-1', picked.path),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+
+      final cached = await offline.fetchFloorPlan('loc-1');
+      expect(cached?.markers.single.itemId, 'i1');
+      // The server bumps the version on replace, so none is carried.
+      expect(cached?.version, isNull);
+    });
+
+    test('a rejected upload restores the cache and cleans up', () async {
+      when(
+        () => inner.uploadFloorPlan(
+          'loc-1',
+          any(),
+          filename: any(named: 'filename'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: '/floor-plan'),
+          response: Response(
+            requestOptions: RequestOptions(path: '/floor-plan'),
+            statusCode: 422,
+          ),
+          type: DioExceptionType.badResponse,
+        ),
+      );
+
+      await expectLater(
+        offline.uploadFloorPlan('loc-1', picked.path),
+        throwsA(isA<DioException>()),
+      );
+
+      expect(await db.select(db.outboxEntries).get(), isEmpty);
+      // The optimistic row is gone again: nothing was cached before.
+      final rows = await db.select(db.cachedEntities).get();
+      expect(rows.where((r) => r.entityType == 'location_floor_plan'), isEmpty);
+      expect(Directory('${dir.path}/plans/queued').listSync(), isEmpty);
+    });
+
+    test('an offline delete is queued and the plan disappears', () async {
+      when(
+        () => inner.deleteFloorPlan(
+          'loc-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+
+      await expectLater(
+        offline.deleteFloorPlan('loc-1'),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+
+      final row = (await db.select(db.outboxEntries).get()).single;
+      expect(row.entityType, CachedLocationsRepository.floorPlanFileEntityType);
+      expect(row.operation, 'delete');
+      expect(await offline.fetchFloorPlan('loc-1'), isNull);
+    });
+
+    test('deleting drops marker edits still queued for that plan', () async {
+      when(
+        () => inner.updateFloorPlanMarkers(
+          'loc-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+      when(
+        () => inner.deleteFloorPlan(
+          'loc-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+      await expectLater(
+        offline.updateFloorPlanMarkers('loc-1', const [
+          FloorPlanMarker(id: 'm1', x: 0.5, y: 0.25, itemId: 'i1'),
+        ]),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+      await expectLater(
+        offline.deleteFloorPlan('loc-1'),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+
+      final rows = await db.select(db.outboxEntries).get();
+      expect(rows.map((r) => r.entityType), [
+        CachedLocationsRepository.floorPlanFileEntityType,
+      ]);
     });
   });
 }
