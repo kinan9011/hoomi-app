@@ -1,0 +1,539 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'admin_models.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_UnblockRequest _$UnblockRequestFromJson(Map<String, dynamic> json) =>
+    _UnblockRequest(
+      id: json['id'] as String,
+      userId: json['userId'] as String? ?? '',
+      userName: json['userName'] as String? ?? '',
+      userEmail: json['userEmail'] as String? ?? '',
+      message: json['message'] as String? ?? '',
+      status: json['status'] as String? ?? 'pending',
+      adminReason: json['adminReason'] as String?,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+
+Map<String, dynamic> _$UnblockRequestToJson(_UnblockRequest instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'userId': instance.userId,
+      'userName': instance.userName,
+      'userEmail': instance.userEmail,
+      'message': instance.message,
+      'status': instance.status,
+      'adminReason': instance.adminReason,
+      'createdAt': instance.createdAt.toIso8601String(),
+    };
+
+_AdminSubscriptionTier _$AdminSubscriptionTierFromJson(
+  Map<String, dynamic> json,
+) => _AdminSubscriptionTier(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  slug: json['slug'] as String? ?? '',
+  description: json['description'] as String? ?? '',
+  sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
+  isDefault: json['isDefault'] as bool? ?? false,
+  isTrial: json['isTrial'] as bool? ?? false,
+  isActive: json['isActive'] as bool? ?? true,
+  maxCollections: (json['maxCollections'] as num?)?.toInt() ?? 0,
+  maxMembersPerCollection:
+      (json['maxMembersPerCollection'] as num?)?.toInt() ?? 0,
+  maxGuestsPerCollection:
+      (json['maxGuestsPerCollection'] as num?)?.toInt() ?? 0,
+  storageLimitMb: (json['storageLimitMb'] as num?)?.toInt() ?? 0,
+  aiCallsPerMonth: (json['aiCallsPerMonth'] as num?)?.toInt() ?? 0,
+  apiRequestsPerMinute: (json['apiRequestsPerMinute'] as num?)?.toInt() ?? 0,
+  apiRequestsPerHour: (json['apiRequestsPerHour'] as num?)?.toInt() ?? 0,
+  trialDurationDays: (json['trialDurationDays'] as num?)?.toInt() ?? 0,
+  stripeLink: json['stripeLink'] as String? ?? '',
+  billingInterval: json['billingInterval'] as String?,
+  priceCents: (json['priceCents'] as num?)?.toInt() ?? 0,
+  currency: json['currency'] as String? ?? 'usd',
+);
+
+Map<String, dynamic> _$AdminSubscriptionTierToJson(
+  _AdminSubscriptionTier instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'slug': instance.slug,
+  'description': instance.description,
+  'sortOrder': instance.sortOrder,
+  'isDefault': instance.isDefault,
+  'isTrial': instance.isTrial,
+  'isActive': instance.isActive,
+  'maxCollections': instance.maxCollections,
+  'maxMembersPerCollection': instance.maxMembersPerCollection,
+  'maxGuestsPerCollection': instance.maxGuestsPerCollection,
+  'storageLimitMb': instance.storageLimitMb,
+  'aiCallsPerMonth': instance.aiCallsPerMonth,
+  'apiRequestsPerMinute': instance.apiRequestsPerMinute,
+  'apiRequestsPerHour': instance.apiRequestsPerHour,
+  'trialDurationDays': instance.trialDurationDays,
+  'stripeLink': instance.stripeLink,
+  'billingInterval': instance.billingInterval,
+  'priceCents': instance.priceCents,
+  'currency': instance.currency,
+};
+
+_AdminSubscriptionTierInput _$AdminSubscriptionTierInputFromJson(
+  Map<String, dynamic> json,
+) => _AdminSubscriptionTierInput(
+  name: json['name'] as String,
+  slug: json['slug'] as String,
+  description: json['description'] as String? ?? '',
+  sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
+  isDefault: json['isDefault'] as bool? ?? false,
+  isTrial: json['isTrial'] as bool? ?? false,
+  isActive: json['isActive'] as bool? ?? true,
+  maxCollections: (json['maxCollections'] as num?)?.toInt() ?? 0,
+  maxMembersPerCollection:
+      (json['maxMembersPerCollection'] as num?)?.toInt() ?? 0,
+  maxGuestsPerCollection:
+      (json['maxGuestsPerCollection'] as num?)?.toInt() ?? 0,
+  storageLimitMb: (json['storageLimitMb'] as num?)?.toInt() ?? 0,
+  aiCallsPerMonth: (json['aiCallsPerMonth'] as num?)?.toInt() ?? 0,
+  apiRequestsPerMinute: (json['apiRequestsPerMinute'] as num?)?.toInt() ?? 0,
+  apiRequestsPerHour: (json['apiRequestsPerHour'] as num?)?.toInt() ?? 0,
+  trialDurationDays: (json['trialDurationDays'] as num?)?.toInt() ?? 0,
+  stripeLink: json['stripeLink'] as String? ?? '',
+  billingInterval: json['billingInterval'] as String?,
+  priceCents: (json['priceCents'] as num?)?.toInt() ?? 0,
+  currency: json['currency'] as String? ?? 'usd',
+);
+
+Map<String, dynamic> _$AdminSubscriptionTierInputToJson(
+  _AdminSubscriptionTierInput instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'slug': instance.slug,
+  'description': instance.description,
+  'sortOrder': instance.sortOrder,
+  'isDefault': instance.isDefault,
+  'isTrial': instance.isTrial,
+  'isActive': instance.isActive,
+  'maxCollections': instance.maxCollections,
+  'maxMembersPerCollection': instance.maxMembersPerCollection,
+  'maxGuestsPerCollection': instance.maxGuestsPerCollection,
+  'storageLimitMb': instance.storageLimitMb,
+  'aiCallsPerMonth': instance.aiCallsPerMonth,
+  'apiRequestsPerMinute': instance.apiRequestsPerMinute,
+  'apiRequestsPerHour': instance.apiRequestsPerHour,
+  'trialDurationDays': instance.trialDurationDays,
+  'stripeLink': instance.stripeLink,
+  'billingInterval': instance.billingInterval,
+  'priceCents': instance.priceCents,
+  'currency': instance.currency,
+};
+
+_UserSubscription _$UserSubscriptionFromJson(Map<String, dynamic> json) =>
+    _UserSubscription(
+      userId: json['userId'] as String,
+      userName: json['userName'] as String? ?? '',
+      userEmail: json['userEmail'] as String? ?? '',
+      subscription: json['subscription'] == null
+          ? null
+          : AdminUserSubscriptionDetail.fromJson(
+              json['subscription'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$UserSubscriptionToJson(_UserSubscription instance) =>
+    <String, dynamic>{
+      'userId': instance.userId,
+      'userName': instance.userName,
+      'userEmail': instance.userEmail,
+      'subscription': instance.subscription,
+    };
+
+_AdminUserSubscriptionDetail _$AdminUserSubscriptionDetailFromJson(
+  Map<String, dynamic> json,
+) => _AdminUserSubscriptionDetail(
+  tierId: json['tierId'] as String,
+  status: json['status'] as String? ?? '',
+  expiresAt: json['expiresAt'] == null
+      ? null
+      : DateTime.parse(json['expiresAt'] as String),
+  assignedBy: json['assignedBy'] as String? ?? '',
+  notes: json['notes'] as String?,
+  tier: json['tier'] == null
+      ? null
+      : AdminSubscriptionTier.fromJson(json['tier'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$AdminUserSubscriptionDetailToJson(
+  _AdminUserSubscriptionDetail instance,
+) => <String, dynamic>{
+  'tierId': instance.tierId,
+  'status': instance.status,
+  'expiresAt': instance.expiresAt?.toIso8601String(),
+  'assignedBy': instance.assignedBy,
+  'notes': instance.notes,
+  'tier': instance.tier,
+};
+
+_AdminCollection _$AdminCollectionFromJson(Map<String, dynamic> json) =>
+    _AdminCollection(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      owners:
+          (json['owners'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      memberCount: (json['memberCount'] as num?)?.toInt() ?? 0,
+      require2fa: json['require2fa'] as bool? ?? false,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+
+Map<String, dynamic> _$AdminCollectionToJson(_AdminCollection instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'owners': instance.owners,
+      'memberCount': instance.memberCount,
+      'require2fa': instance.require2fa,
+      'createdAt': instance.createdAt.toIso8601String(),
+    };
+
+_BrandingInput _$BrandingInputFromJson(Map<String, dynamic> json) =>
+    _BrandingInput(appName: json['appName'] as String);
+
+Map<String, dynamic> _$BrandingInputToJson(_BrandingInput instance) =>
+    <String, dynamic>{'appName': instance.appName};
+
+_LandingPageContent _$LandingPageContentFromJson(Map<String, dynamic> json) =>
+    _LandingPageContent(
+      mode: json['mode'] as String? ?? 'visual',
+      customHtml: json['customHtml'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$LandingPageContentToJson(_LandingPageContent instance) =>
+    <String, dynamic>{'mode': instance.mode, 'customHtml': instance.customHtml};
+
+_AuthProvider _$AuthProviderFromJson(Map<String, dynamic> json) =>
+    _AuthProvider(
+      id: json['id'] as String? ?? '',
+      slug: json['slug'] as String,
+      type: json['type'] as String? ?? 'oidc',
+      preset: json['preset'] as String?,
+      enabled: json['enabled'] as bool? ?? false,
+      displayName: json['displayName'] as String? ?? '',
+      clientId: json['clientId'] as String? ?? '',
+      issuerUrl: json['issuerUrl'] as String?,
+      authUrl: json['authUrl'] as String?,
+      tokenUrl: json['tokenUrl'] as String?,
+      userinfoUrl: json['userinfoUrl'] as String?,
+      scopes:
+          (json['scopes'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      autoRegister: json['autoRegister'] as bool? ?? false,
+      autoRedirect: json['autoRedirect'] as bool? ?? false,
+      allowedDomains:
+          (json['allowedDomains'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      allowedGroups:
+          (json['allowedGroups'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      groupClaim: json['groupClaim'] as String?,
+      emailClaim: json['emailClaim'] as String? ?? 'email',
+      nameClaim: json['nameClaim'] as String? ?? 'name',
+      buttonText: json['buttonText'] as String?,
+    );
+
+Map<String, dynamic> _$AuthProviderToJson(_AuthProvider instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'slug': instance.slug,
+      'type': instance.type,
+      'preset': instance.preset,
+      'enabled': instance.enabled,
+      'displayName': instance.displayName,
+      'clientId': instance.clientId,
+      'issuerUrl': instance.issuerUrl,
+      'authUrl': instance.authUrl,
+      'tokenUrl': instance.tokenUrl,
+      'userinfoUrl': instance.userinfoUrl,
+      'scopes': instance.scopes,
+      'autoRegister': instance.autoRegister,
+      'autoRedirect': instance.autoRedirect,
+      'allowedDomains': instance.allowedDomains,
+      'allowedGroups': instance.allowedGroups,
+      'groupClaim': instance.groupClaim,
+      'emailClaim': instance.emailClaim,
+      'nameClaim': instance.nameClaim,
+      'buttonText': instance.buttonText,
+    };
+
+_AuthProviderInput _$AuthProviderInputFromJson(Map<String, dynamic> json) =>
+    _AuthProviderInput(
+      slug: json['slug'] as String,
+      type: json['type'] as String? ?? 'oidc',
+      preset: json['preset'] as String?,
+      enabled: json['enabled'] as bool? ?? true,
+      displayName: json['displayName'] as String,
+      clientId: json['clientId'] as String,
+      clientSecret: json['clientSecret'] as String? ?? '',
+      issuerUrl: json['issuerUrl'] as String?,
+      authUrl: json['authUrl'] as String?,
+      tokenUrl: json['tokenUrl'] as String?,
+      userinfoUrl: json['userinfoUrl'] as String?,
+      scopes:
+          (json['scopes'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      autoRegister: json['autoRegister'] as bool? ?? false,
+      autoRedirect: json['autoRedirect'] as bool? ?? false,
+      allowedDomains:
+          (json['allowedDomains'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      allowedGroups:
+          (json['allowedGroups'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      groupClaim: json['groupClaim'] as String?,
+      emailClaim: json['emailClaim'] as String? ?? 'email',
+      nameClaim: json['nameClaim'] as String? ?? 'name',
+      buttonText: json['buttonText'] as String?,
+    );
+
+Map<String, dynamic> _$AuthProviderInputToJson(_AuthProviderInput instance) =>
+    <String, dynamic>{
+      'slug': instance.slug,
+      'type': instance.type,
+      'preset': instance.preset,
+      'enabled': instance.enabled,
+      'displayName': instance.displayName,
+      'clientId': instance.clientId,
+      'clientSecret': instance.clientSecret,
+      'issuerUrl': instance.issuerUrl,
+      'authUrl': instance.authUrl,
+      'tokenUrl': instance.tokenUrl,
+      'userinfoUrl': instance.userinfoUrl,
+      'scopes': instance.scopes,
+      'autoRegister': instance.autoRegister,
+      'autoRedirect': instance.autoRedirect,
+      'allowedDomains': instance.allowedDomains,
+      'allowedGroups': instance.allowedGroups,
+      'groupClaim': instance.groupClaim,
+      'emailClaim': instance.emailClaim,
+      'nameClaim': instance.nameClaim,
+      'buttonText': instance.buttonText,
+    };
+
+_McpConfig _$McpConfigFromJson(Map<String, dynamic> json) => _McpConfig(
+  version: (json['version'] as num?)?.toInt() ?? 1,
+  enabled: json['enabled'] as bool? ?? false,
+  accessLevel: json['access_level'] as String? ?? 'read_only',
+  modules: json['modules'] as Map<String, dynamic>? ?? const {},
+  adminOperations: json['admin_operations'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$McpConfigToJson(_McpConfig instance) =>
+    <String, dynamic>{
+      'version': instance.version,
+      'enabled': instance.enabled,
+      'access_level': instance.accessLevel,
+      'modules': instance.modules,
+      'admin_operations': instance.adminOperations,
+    };
+
+_BackupFile _$BackupFileFromJson(Map<String, dynamic> json) => _BackupFile(
+  id: json['id'] as String,
+  status: json['status'] as String? ?? 'completed',
+  mode: json['mode'] as String? ?? 'full',
+  modules:
+      (json['modules'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+  size: (json['file_size'] as num?)?.toInt() ?? 0,
+  source: json['source'] as String? ?? 'manual',
+  error: json['error'] as String?,
+  createdAt: DateTime.parse(json['created_at'] as String),
+  completedAt: json['completed_at'] == null
+      ? null
+      : DateTime.parse(json['completed_at'] as String),
+);
+
+Map<String, dynamic> _$BackupFileToJson(_BackupFile instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'status': instance.status,
+      'mode': instance.mode,
+      'modules': instance.modules,
+      'file_size': instance.size,
+      'source': instance.source,
+      'error': instance.error,
+      'created_at': instance.createdAt.toIso8601String(),
+      'completed_at': instance.completedAt?.toIso8601String(),
+    };
+
+_BackupJob _$BackupJobFromJson(Map<String, dynamic> json) => _BackupJob(
+  id: json['id'] as String,
+  type: json['type'] as String? ?? 'export',
+  status: json['status'] as String? ?? 'pending',
+  progress: json['progress'] as Map<String, dynamic>?,
+  error: json['error'] as String?,
+);
+
+Map<String, dynamic> _$BackupJobToJson(_BackupJob instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'type': instance.type,
+      'status': instance.status,
+      'progress': instance.progress,
+      'error': instance.error,
+    };
+
+_BackupSchedule _$BackupScheduleFromJson(Map<String, dynamic> json) =>
+    _BackupSchedule(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      enabled: json['enabled'] as bool? ?? false,
+      frequency: json['frequency'] as String? ?? 'daily',
+      timeOfDay: json['time_of_day'] as String? ?? '02:00',
+      dayOfWeek: (json['day_of_week'] as num?)?.toInt(),
+      dayOfMonth: (json['day_of_month'] as num?)?.toInt(),
+      modules:
+          (json['modules'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      includeAttachments: json['include_attachments'] as bool? ?? true,
+      retentionCount: (json['retention_count'] as num?)?.toInt() ?? 5,
+      destinations:
+          (json['destinations'] as List<dynamic>?)
+              ?.map((e) => e as Map<String, dynamic>)
+              .toList() ??
+          const [],
+      lastRunAt: json['last_run_at'] == null
+          ? null
+          : DateTime.parse(json['last_run_at'] as String),
+      lastRunStatus: json['last_run_status'] as String?,
+    );
+
+Map<String, dynamic> _$BackupScheduleToJson(_BackupSchedule instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'enabled': instance.enabled,
+      'frequency': instance.frequency,
+      'time_of_day': instance.timeOfDay,
+      'day_of_week': instance.dayOfWeek,
+      'day_of_month': instance.dayOfMonth,
+      'modules': instance.modules,
+      'include_attachments': instance.includeAttachments,
+      'retention_count': instance.retentionCount,
+      'destinations': instance.destinations,
+      'last_run_at': instance.lastRunAt?.toIso8601String(),
+      'last_run_status': instance.lastRunStatus,
+    };
+
+_BackupScheduleInput _$BackupScheduleInputFromJson(Map<String, dynamic> json) =>
+    _BackupScheduleInput(
+      name: json['name'] as String,
+      enabled: json['enabled'] as bool? ?? true,
+      frequency: json['frequency'] as String? ?? 'daily',
+      timeOfDay: json['time_of_day'] as String? ?? '02:00',
+      dayOfWeek: (json['day_of_week'] as num?)?.toInt(),
+      dayOfMonth: (json['day_of_month'] as num?)?.toInt(),
+      modules:
+          (json['modules'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      includeAttachments: json['include_attachments'] as bool? ?? true,
+      retentionCount: (json['retention_count'] as num?)?.toInt() ?? 5,
+      destinations:
+          (json['destinations'] as List<dynamic>?)
+              ?.map((e) => e as Map<String, dynamic>)
+              .toList() ??
+          const [],
+    );
+
+Map<String, dynamic> _$BackupScheduleInputToJson(
+  _BackupScheduleInput instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'enabled': instance.enabled,
+  'frequency': instance.frequency,
+  'time_of_day': instance.timeOfDay,
+  'day_of_week': instance.dayOfWeek,
+  'day_of_month': instance.dayOfMonth,
+  'modules': instance.modules,
+  'include_attachments': instance.includeAttachments,
+  'retention_count': instance.retentionCount,
+  'destinations': instance.destinations,
+};
+
+_AppModule _$AppModuleFromJson(Map<String, dynamic> json) => _AppModule(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  description: json['description'] as String? ?? '',
+  icon: json['icon'] as String? ?? '',
+  version: json['version'] as String? ?? '',
+  critical: json['critical'] as bool? ?? false,
+  enabled: json['enabled'] as bool? ?? false,
+  allowed: json['allowed'] as bool? ?? true,
+  warning: json['warning'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$AppModuleToJson(_AppModule instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'icon': instance.icon,
+      'version': instance.version,
+      'critical': instance.critical,
+      'enabled': instance.enabled,
+      'allowed': instance.allowed,
+      'warning': instance.warning,
+    };
+
+_MemberDetail _$MemberDetailFromJson(Map<String, dynamic> json) =>
+    _MemberDetail(
+      id: json['id'] as String,
+      userId: json['userId'] as String,
+      userName: json['userName'] as String,
+      userEmail: json['userEmail'] as String,
+      groupId: json['groupId'] as String,
+      groupName: json['groupName'] as String,
+      roleId: json['roleId'] as String,
+      roleName: json['roleName'] as String,
+      joinedAt: DateTime.parse(json['joinedAt'] as String),
+      has2fa: json['has2fa'] as bool? ?? false,
+      isSuperuser: json['isSuperuser'] as bool? ?? false,
+      isBlocked: json['isBlocked'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$MemberDetailToJson(_MemberDetail instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'userId': instance.userId,
+      'userName': instance.userName,
+      'userEmail': instance.userEmail,
+      'groupId': instance.groupId,
+      'groupName': instance.groupName,
+      'roleId': instance.roleId,
+      'roleName': instance.roleName,
+      'joinedAt': instance.joinedAt.toIso8601String(),
+      'has2fa': instance.has2fa,
+      'isSuperuser': instance.isSuperuser,
+      'isBlocked': instance.isBlocked,
+    };

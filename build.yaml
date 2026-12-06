@@ -1,0 +1,15 @@
+builders:
+  hoomi_app:route_generator:
+    import: "package:hoomi_app/route_generator.dart"
+    builder_factories: ["factoryBuilder"]
+    build_extensions: {".yaml": [".dart"]}
+    auto_apply: root_package
+    build_to: source
+
+targets:
+  $default:
+    builders:
+      hoomi_app:route_generator:
+        enabled: true
+        generate_for:
+          - lib/core/routing/generated/manifest.yaml

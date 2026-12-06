@@ -1,0 +1,16 @@
+[
+  {
+    "_comment": "Template only (not packaged in the APK). Host at https://<host>/.well-known/assetlinks.json with the Play App Signing SHA-256 (Play Console > Setup > App signing). Remove this _comment key before hosting.",
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.swovo.hoomi",
+      "sha256_cert_fingerprints": [
+        "SHA256_CERT_FINGERPRINT"
+      ]
+    }
+  }
+]

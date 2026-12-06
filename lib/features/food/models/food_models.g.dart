@@ -1,0 +1,583 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'food_models.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_FoodCategoryCreate _$FoodCategoryCreateFromJson(Map<String, dynamic> json) =>
+    _FoodCategoryCreate(
+      name: json['name'] as String,
+      description: json['description'] as String,
+    );
+
+Map<String, dynamic> _$FoodCategoryCreateToJson(_FoodCategoryCreate instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+    };
+
+_FoodCategoryUpdate _$FoodCategoryUpdateFromJson(Map<String, dynamic> json) =>
+    _FoodCategoryUpdate(
+      name: json['name'] as String,
+      description: json['description'] as String,
+    );
+
+Map<String, dynamic> _$FoodCategoryUpdateToJson(_FoodCategoryUpdate instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+    };
+
+_FoodCategoryOut _$FoodCategoryOutFromJson(Map<String, dynamic> json) =>
+    _FoodCategoryOut(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      description: json['description'] as String,
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+      itemCount: (json['itemCount'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$FoodCategoryOutToJson(_FoodCategoryOut instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
+      'itemCount': instance.itemCount,
+    };
+
+_FoodItemBatchCreate _$FoodItemBatchCreateFromJson(Map<String, dynamic> json) =>
+    _FoodItemBatchCreate(
+      quantity: _numFromJson(json['quantity']),
+      expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
+      price: _centsFromJson(json['price']),
+      batchNumber: json['batchNumber'] as String,
+      lotNumber: json['lotNumber'] as String,
+      manufacturer: json['manufacturer'] as String,
+      purchaseDate: _nullableDateTimeFromJson(json['purchaseDate']),
+      notes: json['notes'] as String,
+    );
+
+Map<String, dynamic> _$FoodItemBatchCreateToJson(
+  _FoodItemBatchCreate instance,
+) => <String, dynamic>{
+  'quantity': _wireQuantityToJson(instance.quantity),
+  'expiryDate': ?apiDateOnlyOrNull(instance.expiryDate),
+  'price': _centsToJson(instance.price),
+  'batchNumber': instance.batchNumber,
+  'lotNumber': instance.lotNumber,
+  'manufacturer': instance.manufacturer,
+  'purchaseDate': ?apiDateOnlyOrNull(instance.purchaseDate),
+  'notes': instance.notes,
+};
+
+_FoodItemBatchUpdate _$FoodItemBatchUpdateFromJson(Map<String, dynamic> json) =>
+    _FoodItemBatchUpdate(
+      quantity: _numFromJson(json['quantity']),
+      expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
+      price: _centsFromJson(json['price']),
+      batchNumber: json['batchNumber'] as String,
+      lotNumber: json['lotNumber'] as String,
+      manufacturer: json['manufacturer'] as String,
+      purchaseDate: _nullableDateTimeFromJson(json['purchaseDate']),
+      notes: json['notes'] as String,
+    );
+
+Map<String, dynamic> _$FoodItemBatchUpdateToJson(
+  _FoodItemBatchUpdate instance,
+) => <String, dynamic>{
+  'quantity': _wireQuantityToJson(instance.quantity),
+  'expiryDate': _dateOrClearToJson(instance.expiryDate),
+  'price': _centsOrClearToJson(instance.price),
+  'batchNumber': instance.batchNumber,
+  'lotNumber': instance.lotNumber,
+  'manufacturer': instance.manufacturer,
+  'purchaseDate': _dateOrClearToJson(instance.purchaseDate),
+  'notes': instance.notes,
+};
+
+_FoodItemBatchOut _$FoodItemBatchOutFromJson(Map<String, dynamic> json) =>
+    _FoodItemBatchOut(
+      id: json['id'] as String,
+      quantity: _numFromJson(json['quantity']),
+      expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
+      price: _centsFromJson(json['price']),
+      batchNumber: json['batchNumber'] as String,
+      lotNumber: json['lotNumber'] as String,
+      manufacturer: json['manufacturer'] as String,
+      purchaseDate: _nullableDateTimeFromJson(json['purchaseDate']),
+      notes: json['notes'] as String,
+      consumedAt: _nullableDateTimeFromJson(json['consumedAt']),
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+    );
+
+Map<String, dynamic> _$FoodItemBatchOutToJson(_FoodItemBatchOut instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'quantity': _numToJson(instance.quantity),
+      'expiryDate': apiDateOnlyOrNull(instance.expiryDate),
+      'price': _centsToJson(instance.price),
+      'batchNumber': instance.batchNumber,
+      'lotNumber': instance.lotNumber,
+      'manufacturer': instance.manufacturer,
+      'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
+      'notes': instance.notes,
+      'consumedAt': apiDateTimeOrNull(instance.consumedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
+    };
+
+_FoodItemCreate _$FoodItemCreateFromJson(Map<String, dynamic> json) =>
+    _FoodItemCreate(
+      name: json['name'] as String,
+      description: json['description'] as String,
+      categoryId: json['categoryId'] as String?,
+      locationId: json['locationId'] as String?,
+      unit: PantryUnit.fromJson(json['unit'] as String),
+      lowStockThreshold: (json['lowStockThreshold'] as num).toInt(),
+      barcode: json['barcode'] as String,
+      notes: json['notes'] as String,
+      icon: json['icon'] as String,
+      imageURL: json['imageURL'] as String,
+      firstBatch: FoodItemBatchCreate.fromJson(
+        json['firstBatch'] as Map<String, dynamic>,
+      ),
+      brand: json['brand'] as String? ?? '',
+      packageSize: json['packageSize'] as String? ?? '',
+      allergens:
+          (json['allergens'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      nutriScore: json['nutriScore'] as String? ?? '',
+      nutrimentsPer100g: json['nutrimentsPer100g'] == null
+          ? null
+          : FoodNutriments.fromJson(
+              json['nutrimentsPer100g'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$FoodItemCreateToJson(_FoodItemCreate instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'categoryId': instance.categoryId,
+      'locationId': instance.locationId,
+      'unit': _pantryUnitToJson(instance.unit),
+      'lowStockThreshold': instance.lowStockThreshold,
+      'barcode': instance.barcode,
+      'notes': instance.notes,
+      'icon': instance.icon,
+      'imageURL': instance.imageURL,
+      'firstBatch': instance.firstBatch.toJson(),
+      'brand': instance.brand,
+      'packageSize': instance.packageSize,
+      'allergens': instance.allergens,
+      'nutriScore': instance.nutriScore,
+      'nutrimentsPer100g': ?instance.nutrimentsPer100g?.toJson(),
+    };
+
+_FoodItemUpdate _$FoodItemUpdateFromJson(Map<String, dynamic> json) =>
+    _FoodItemUpdate(
+      name: json['name'] as String,
+      description: json['description'] as String,
+      categoryId: json['categoryId'] as String?,
+      locationId: json['locationId'] as String?,
+      unit: PantryUnit.fromJson(json['unit'] as String),
+      lowStockThreshold: (json['lowStockThreshold'] as num).toInt(),
+      barcode: json['barcode'] as String,
+      notes: json['notes'] as String,
+      icon: json['icon'] as String,
+      imageURL: json['imageURL'] as String,
+      brand: json['brand'] as String?,
+      packageSize: json['packageSize'] as String?,
+      allergens: (json['allergens'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      nutriScore: json['nutriScore'] as String?,
+      nutrimentsPer100g: json['nutrimentsPer100g'] == null
+          ? null
+          : FoodNutriments.fromJson(
+              json['nutrimentsPer100g'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$FoodItemUpdateToJson(_FoodItemUpdate instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'categoryId': instance.categoryId,
+      'locationId': instance.locationId,
+      'unit': _pantryUnitToJson(instance.unit),
+      'lowStockThreshold': instance.lowStockThreshold,
+      'barcode': instance.barcode,
+      'notes': instance.notes,
+      'icon': instance.icon,
+      'imageURL': instance.imageURL,
+      'brand': ?instance.brand,
+      'packageSize': ?instance.packageSize,
+      'allergens': ?instance.allergens,
+      'nutriScore': ?instance.nutriScore,
+      'nutrimentsPer100g': ?instance.nutrimentsPer100g?.toJson(),
+    };
+
+_FoodItemOut _$FoodItemOutFromJson(Map<String, dynamic> json) => _FoodItemOut(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  description: json['description'] as String,
+  quantity: json['quantity'] == null ? 0 : _numFromJson(json['quantity']),
+  unit: PantryUnit.fromJson(json['unit'] as String),
+  expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
+  lowStockThreshold: (json['lowStockThreshold'] as num).toInt(),
+  price: _centsFromJson(json['price']),
+  barcode: json['barcode'] as String,
+  notes: json['notes'] as String,
+  icon: json['icon'] as String,
+  imageURL: json['imageURL'] as String,
+  brand: json['brand'] as String? ?? '',
+  packageSize: json['packageSize'] as String? ?? '',
+  allergens:
+      (json['allergens'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  nutriScore: json['nutriScore'] as String? ?? '',
+  nutrimentsPer100g: json['nutrimentsPer100g'] == null
+      ? const FoodNutriments()
+      : FoodNutriments.fromJson(
+          json['nutrimentsPer100g'] as Map<String, dynamic>,
+        ),
+  consumedAt: _nullableDateTimeFromJson(json['consumedAt']),
+  firedReminders:
+      (json['firedReminders'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const <int>[],
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+  category: json['category'] == null
+      ? null
+      : FoodCategoryOut.fromJson(json['category'] as Map<String, dynamic>),
+  location: json['location'] == null
+      ? null
+      : FoodLocationSummary.fromJson(json['location'] as Map<String, dynamic>),
+  warnings:
+      (json['warnings'] as List<dynamic>?)
+          ?.map((e) => FoodWarningOut.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <FoodWarningOut>[],
+  batches:
+      (json['batches'] as List<dynamic>?)
+          ?.map((e) => FoodItemBatchOut.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <FoodItemBatchOut>[],
+);
+
+Map<String, dynamic> _$FoodItemOutToJson(_FoodItemOut instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'quantity': _numToJson(instance.quantity),
+      'unit': _pantryUnitToJson(instance.unit),
+      'expiryDate': apiDateOnlyOrNull(instance.expiryDate),
+      'lowStockThreshold': instance.lowStockThreshold,
+      'price': _centsToJson(instance.price),
+      'barcode': instance.barcode,
+      'notes': instance.notes,
+      'icon': instance.icon,
+      'imageURL': instance.imageURL,
+      'brand': instance.brand,
+      'packageSize': instance.packageSize,
+      'allergens': instance.allergens,
+      'nutriScore': instance.nutriScore,
+      'nutrimentsPer100g': instance.nutrimentsPer100g,
+      'consumedAt': apiDateTimeOrNull(instance.consumedAt),
+      'firedReminders': instance.firedReminders,
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
+      'category': instance.category,
+      'location': instance.location,
+      'warnings': instance.warnings,
+      'batches': instance.batches,
+    };
+
+_FoodItemQuery _$FoodItemQueryFromJson(Map<String, dynamic> json) =>
+    _FoodItemQuery(
+      q: json['q'] as String?,
+      name: json['name'] as String?,
+      categoryId: json['categoryId'] as String?,
+      expired: json['expired'] as bool?,
+      expiringSoon: json['expiringSoon'] as bool?,
+      lowStock: json['lowStock'] as bool?,
+      locationId: json['locationId'] as String?,
+      limit: (json['limit'] as num?)?.toInt(),
+      offset: (json['offset'] as num?)?.toInt(),
+      sort: json['sort'] as String?,
+      order: json['order'] as String?,
+      expiresWithinDays: (json['expiresWithinDays'] as num?)?.toInt(),
+      includeConsumed: json['includeConsumed'] as bool?,
+    );
+
+Map<String, dynamic> _$FoodItemQueryToJson(_FoodItemQuery instance) =>
+    <String, dynamic>{
+      'q': instance.q,
+      'name': instance.name,
+      'categoryId': instance.categoryId,
+      'expired': instance.expired,
+      'expiringSoon': instance.expiringSoon,
+      'lowStock': instance.lowStock,
+      'locationId': instance.locationId,
+      'limit': instance.limit,
+      'offset': instance.offset,
+      'sort': instance.sort,
+      'order': instance.order,
+      'expiresWithinDays': instance.expiresWithinDays,
+      'includeConsumed': instance.includeConsumed,
+    };
+
+_FoodItemPaginatedResult _$FoodItemPaginatedResultFromJson(
+  Map<String, dynamic> json,
+) => _FoodItemPaginatedResult(
+  items: (json['items'] as List<dynamic>)
+      .map((e) => FoodItemOut.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  total: (json['total'] as num).toInt(),
+);
+
+Map<String, dynamic> _$FoodItemPaginatedResultToJson(
+  _FoodItemPaginatedResult instance,
+) => <String, dynamic>{'items': instance.items, 'total': instance.total};
+
+_ConsumeRequest _$ConsumeRequestFromJson(Map<String, dynamic> json) =>
+    _ConsumeRequest(quantity: _numFromJson(json['quantity']));
+
+Map<String, dynamic> _$ConsumeRequestToJson(_ConsumeRequest instance) =>
+    <String, dynamic>{'quantity': _wireQuantityToJson(instance.quantity)};
+
+_FoodWarningOut _$FoodWarningOutFromJson(Map<String, dynamic> json) =>
+    _FoodWarningOut(
+      id: json['id'] as String,
+      warningId: json['warningId'] as String,
+      title: json['title'] as String,
+      publishedDate: _nullableDateTimeFromJson(json['publishedDate']),
+      detailUrl: json['detailUrl'] as String,
+    );
+
+Map<String, dynamic> _$FoodWarningOutToJson(_FoodWarningOut instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'warningId': instance.warningId,
+      'title': instance.title,
+      'publishedDate': apiDateOnlyOrNull(instance.publishedDate),
+      'detailUrl': instance.detailUrl,
+    };
+
+_FoodStats _$FoodStatsFromJson(Map<String, dynamic> json) => _FoodStats(
+  totalItems: (json['totalItems'] as num).toInt(),
+  expiringSoon: (json['expiringSoon'] as num).toInt(),
+  stockValue: json['stockValue'] == null
+      ? 0
+      : _centsOrZeroFromJson(json['stockValue']),
+  healthScore: json['healthScore'] == null
+      ? 0
+      : _numFromJson(json['healthScore']),
+);
+
+Map<String, dynamic> _$FoodStatsToJson(_FoodStats instance) =>
+    <String, dynamic>{
+      'totalItems': instance.totalItems,
+      'expiringSoon': instance.expiringSoon,
+      'stockValue': _centsOrZeroToJson(instance.stockValue),
+      'healthScore': _numToJson(instance.healthScore),
+    };
+
+_FoodExpiryStats _$FoodExpiryStatsFromJson(Map<String, dynamic> json) =>
+    _FoodExpiryStats(
+      expiredCount: (json['expiredCount'] as num?)?.toInt() ?? 0,
+      expiringSoonCount: (json['expiringSoonCount'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$FoodExpiryStatsToJson(_FoodExpiryStats instance) =>
+    <String, dynamic>{
+      'expiredCount': instance.expiredCount,
+      'expiringSoonCount': instance.expiringSoonCount,
+    };
+
+_LocationCount _$LocationCountFromJson(Map<String, dynamic> json) =>
+    _LocationCount(
+      locationId: json['locationId'] as String,
+      locationName: json['locationName'] as String,
+      count: (json['count'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$LocationCountToJson(_LocationCount instance) =>
+    <String, dynamic>{
+      'locationId': instance.locationId,
+      'locationName': instance.locationName,
+      'count': instance.count,
+    };
+
+_FoodLocationSummary _$FoodLocationSummaryFromJson(Map<String, dynamic> json) =>
+    _FoodLocationSummary(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      description: json['description'] as String,
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+    );
+
+Map<String, dynamic> _$FoodLocationSummaryToJson(
+  _FoodLocationSummary instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'description': instance.description,
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
+};
+
+_FoodPriceHistoryOut _$FoodPriceHistoryOutFromJson(Map<String, dynamic> json) =>
+    _FoodPriceHistoryOut(
+      id: json['id'] as String,
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      price: _centsFromJson(json['price']),
+      previousPrice: _centsFromJson(json['previousPrice']),
+    );
+
+Map<String, dynamic> _$FoodPriceHistoryOutToJson(
+  _FoodPriceHistoryOut instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'price': _centsToJson(instance.price),
+  'previousPrice': _centsToJson(instance.previousPrice),
+};
+
+_FoodAuditLogOut _$FoodAuditLogOutFromJson(Map<String, dynamic> json) =>
+    _FoodAuditLogOut(
+      id: json['id'] as String,
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      foodItemId: json['foodItemId'] as String?,
+      itemName: json['itemName'] as String,
+      categoryName: json['categoryName'] as String,
+      locationName: json['locationName'] as String,
+      action: json['action'] as String,
+      quantity: json['quantity'] == null ? 0 : _numFromJson(json['quantity']),
+      unit: PantryUnit.fromJson(json['unit'] as String),
+    );
+
+Map<String, dynamic> _$FoodAuditLogOutToJson(_FoodAuditLogOut instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'foodItemId': instance.foodItemId,
+      'itemName': instance.itemName,
+      'categoryName': instance.categoryName,
+      'locationName': instance.locationName,
+      'action': instance.action,
+      'quantity': _numToJson(instance.quantity),
+      'unit': _pantryUnitToJson(instance.unit),
+    };
+
+_FoodAuditLogPaginatedResult _$FoodAuditLogPaginatedResultFromJson(
+  Map<String, dynamic> json,
+) => _FoodAuditLogPaginatedResult(
+  entries: (json['entries'] as List<dynamic>)
+      .map((e) => FoodAuditLogOut.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  total: (json['total'] as num).toInt(),
+);
+
+Map<String, dynamic> _$FoodAuditLogPaginatedResultToJson(
+  _FoodAuditLogPaginatedResult instance,
+) => <String, dynamic>{'entries': instance.entries, 'total': instance.total};
+
+_FoodAuditLogQuery _$FoodAuditLogQueryFromJson(Map<String, dynamic> json) =>
+    _FoodAuditLogQuery(
+      foodItemId: json['foodItemId'] as String?,
+      action: json['action'] as String?,
+      from: json['from'] as String?,
+      limit: (json['limit'] as num?)?.toInt(),
+      offset: (json['offset'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$FoodAuditLogQueryToJson(_FoodAuditLogQuery instance) =>
+    <String, dynamic>{
+      'foodItemId': instance.foodItemId,
+      'action': instance.action,
+      'from': instance.from,
+      'limit': instance.limit,
+      'offset': instance.offset,
+    };
+
+_FoodBarcodeResult _$FoodBarcodeResultFromJson(Map<String, dynamic> json) =>
+    _FoodBarcodeResult(
+      barcode: json['barcode'] as String,
+      name: json['name'] as String,
+      description: json['description'] as String,
+      brand: json['brand'] as String,
+      quantity: json['quantity'] as String,
+      imageURL: json['imageURL'] as String,
+      categories: json['categories'] as String? ?? '',
+      ingredients: json['ingredients'] as String? ?? '',
+      allergens:
+          (json['allergens'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      labels: json['labels'] as String? ?? '',
+      nutriScore: json['nutriScore'] as String? ?? '',
+      novaGroup: (json['novaGroup'] as num?)?.toInt() ?? 0,
+      servingSize: json['servingSize'] as String? ?? '',
+      nutrimentsPer100g: json['nutrimentsPer100g'] == null
+          ? const FoodNutriments()
+          : FoodNutriments.fromJson(
+              json['nutrimentsPer100g'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$FoodBarcodeResultToJson(_FoodBarcodeResult instance) =>
+    <String, dynamic>{
+      'barcode': instance.barcode,
+      'name': instance.name,
+      'description': instance.description,
+      'brand': instance.brand,
+      'quantity': instance.quantity,
+      'imageURL': instance.imageURL,
+      'categories': instance.categories,
+      'ingredients': instance.ingredients,
+      'allergens': instance.allergens,
+      'labels': instance.labels,
+      'nutriScore': instance.nutriScore,
+      'novaGroup': instance.novaGroup,
+      'servingSize': instance.servingSize,
+      'nutrimentsPer100g': instance.nutrimentsPer100g,
+    };
+
+_FoodNutriments _$FoodNutrimentsFromJson(Map<String, dynamic> json) =>
+    _FoodNutriments(
+      energyKcal: (json['energyKcal'] as num?)?.toDouble(),
+      fat: (json['fat'] as num?)?.toDouble(),
+      saturatedFat: (json['saturatedFat'] as num?)?.toDouble(),
+      carbohydrates: (json['carbohydrates'] as num?)?.toDouble(),
+      sugars: (json['sugars'] as num?)?.toDouble(),
+      fiber: (json['fiber'] as num?)?.toDouble(),
+      proteins: (json['proteins'] as num?)?.toDouble(),
+      salt: (json['salt'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$FoodNutrimentsToJson(_FoodNutriments instance) =>
+    <String, dynamic>{
+      'energyKcal': instance.energyKcal,
+      'fat': instance.fat,
+      'saturatedFat': instance.saturatedFat,
+      'carbohydrates': instance.carbohydrates,
+      'sugars': instance.sugars,
+      'fiber': instance.fiber,
+      'proteins': instance.proteins,
+      'salt': instance.salt,
+    };

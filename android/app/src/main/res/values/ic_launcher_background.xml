@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adaptive icon backdrop. The source art (assets/icons/app_icon.png) is a
+         pink house glyph on a transparent canvas, so a deep plum gives it contrast. -->
+    <color name="ic_launcher_background">#2A1633</color>
+</resources>

@@ -1,0 +1,334 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+# https://taskfile.dev
+
+version: "3"
+
+vars:
+  FLUTTER: flutter
+  DART: dart
+  DEPLOY_SCRIPT: "{{.ROOT_DIR}}/tools/scripts/deploy.py"
+  ENV_PROPS: "configs/env.props"
+  SIGNING_ENV: "configs/signing.env"
+
+tasks:
+  default:
+    desc: List available tasks
+    silent: true
+    cmds:
+      - task --list
+
+  # ─────────────────────────────────────────────────────────────────────
+  # DEV
+  # ─────────────────────────────────────────────────────────────────────
+
+  get:
+    desc: Install dependencies (flutter pub get)
+    aliases: [pub-get]
+    cmds:
+      - "{{.FLUTTER}} pub get"
+
+  env:setup:
+    desc: Create configs/env.props from configs/env.example.props if missing
+    status:
+      - test -f {{.ENV_PROPS}}
+    cmds:
+      - cp configs/env.example.props {{.ENV_PROPS}}
+      - echo "Created {{.ENV_PROPS}} from the example. Edit it (DEFAULT_BASE_URL, SENTRY_DSN, ...)."
+
+  run:
+    desc: "Run the app (pass device with -- -d <device>)"
+    deps: [get, env:setup]
+    cmds:
+      - "{{.FLUTTER}} run --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
+
+  analyze:
+    desc: Run static analysis
+    cmds:
+      - "{{.FLUTTER}} analyze"
+
+  format:
+    desc: Format all Dart code
+    cmds:
+      - "{{.DART}} format ."
+
+  test:
+    desc: "Run tests (pass args with -- <args>)"
+    deps: [get]
+    cmds:
+      - "{{.FLUTTER}} test {{.CLI_ARGS}}"
+
+  codegen:
+    desc: Run build_runner code generation
+    deps: [get]
+    cmds:
+      - "{{.DART}} run build_runner build"
+
+  codegen:watch:
+    desc: Run build_runner in watch mode
+    deps: [get]
+    cmds:
+      - "{{.DART}} run build_runner watch"
+
+  icon:
+    desc: Regenerate launcher icons
+    cmds:
+      - "{{.DART}} run flutter_launcher_icons:main"
+
+  fresh:
+    desc: Clean + get deps + codegen (fresh start after branch switch)
+    cmds:
+      - task: clean
+      - task: get
+      - task: codegen
+
+  # ─────────────────────────────────────────────────────────────────────
+  # BUILD
+  # ─────────────────────────────────────────────────────────────────────
+
+  build:apk:
+    desc: "Build release APK (pass extra flags with -- <flags>)"
+    deps: [get, env:setup]
+    cmds:
+      - "{{.FLUTTER}} build apk --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
+
+  build:appbundle:
+    desc: Build signed AAB (android/app/build.gradle reads the keystore straight from configs/signing.env)
+    deps: [get, env:setup]
+    preconditions:
+      - sh: test -f {{.SIGNING_ENV}}
+        msg: "{{.SIGNING_ENV}} not found. Run 'task setup:keystore' first."
+    cmds:
+      - "{{.FLUTTER}} build appbundle --dart-define-from-file={{.ENV_PROPS}} --no-tree-shake-icons {{.CLI_ARGS}}"
+
+  build:ios:
+    desc: "Build iOS release, no codesign (pass extra flags with -- <flags>)"
+    deps: [get, env:setup]
+    cmds:
+      - "{{.FLUTTER}} build ios --dart-define-from-file={{.ENV_PROPS}} --no-codesign {{.CLI_ARGS}}"
+
+  build:web:
+    desc: "Build web release (pass extra flags with -- <flags>)"
+    deps: [get, env:setup]
+    cmds:
+      - "{{.FLUTTER}} build web --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
+
+  build:linux:
+    desc: "Build Linux desktop release (pass extra flags with -- <flags>)"
+    deps: [get, env:setup]
+    cmds:
+      - "{{.FLUTTER}} build linux --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
+
+  build:windows:
+    desc: "Build Windows desktop release (pass extra flags with -- <flags>)"
+    deps: [get, env:setup]
+    cmds:
+      - "{{.FLUTTER}} build windows --dart-define-from-file={{.ENV_PROPS}} {{.CLI_ARGS}}"
+
+  build:installer:
+    desc: "[Windows only] Build the Inno Setup installer: VS CRT DLL copy + iscc, version read from configs/env.props (I-08)"
+    platforms: [windows]
+    deps: [build:windows]
+    vars:
+      RELEASE_DIR: "build/windows/x64/runner/Release"
+      INSTALLER_DIR: "build/installer"
+      ISS_PATH: "installer/windows_setup.iss"
+    preconditions:
+      - sh: test -f {{.ENV_PROPS}}
+        msg: "{{.ENV_PROPS}} not found. This task reads appName/version/websiteUrl from it - generate it before running build:installer."
+      - sh: command -v iscc
+        msg: "iscc (Inno Setup 6 Compiler) not found on PATH. Install Inno Setup 6 (e.g. choco install innosetup) and ensure its directory is on PATH."
+    cmds:
+      - mkdir -p {{.INSTALLER_DIR}}
+      - |
+        pwsh -NoProfile -Command '
+        $ErrorActionPreference = "Stop"
+
+        # I-05: locate and copy the VC++ runtime CRT DLLs that Flutter/CMake do not
+        # bundle automatically. This is the same vswhere-based lookup formerly
+        # documented in the now-removed redist/README.md (a static doc that could
+        # not itself run), and the same DLL list and logic as the
+        # "Bundle VC++ Runtime DLLs" step in .github/workflows/windows_build.yml -
+        # this task is the local, developer-machine equivalent of that CI step.
+        # If a matching VS install cannot be found, an already-installed machine
+        # can instead copy the five DLLs straight out of C:\Windows\System32 into
+        # {{.RELEASE_DIR}} before running this task again.
+        $releaseDir = "{{.RELEASE_DIR}}"
+        $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+        if (-not (Test-Path $vswhere)) {
+          Write-Error "vswhere.exe not found at $vswhere - is Visual Studio installed?"
+          exit 1
+        }
+        $vsPath = & $vswhere -latest -property installationPath
+        $redistGlob = Join-Path $vsPath "VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT"
+        $redistSrc = (Resolve-Path $redistGlob | Select-Object -Last 1).Path
+        foreach ($dll in @("vcruntime140.dll","vcruntime140_1.dll","msvcp140.dll","msvcp140_1.dll","msvcp140_2.dll")) {
+          $src = Join-Path $redistSrc $dll
+          if (Test-Path $src) { Copy-Item $src $releaseDir -Force; Write-Host "Bundled $dll" }
+          else { Write-Error "$dll not found at $src"; exit 1 }
+        }
+
+        # I-08: read the authoritative appName/version/websiteUrl from
+        # configs/env.props - the same source CI reads via grep - rather than
+        # pubspec.yaml or the .iss scripts local-only sentinel default.
+        $envLines = Get-Content "{{.ENV_PROPS}}"
+        function Read-EnvProp($key) {
+          $line = $envLines | Where-Object { $_ -match "^$key=" } | Select-Object -First 1
+          if (-not $line) { return $null }
+          return $line.Substring($key.Length + 1)
+        }
+        $appName = Read-EnvProp "appName"
+        $version = Read-EnvProp "version"
+        $appUrl = Read-EnvProp "websiteUrl"
+        if (-not $appName) { Write-Error "{{.ENV_PROPS}} is missing an appName= line"; exit 1 }
+        if (-not $version) { Write-Error "{{.ENV_PROPS}} is missing a version= line"; exit 1 }
+
+        # Same per-brand AppId mapping as .github/workflows/windows_build.yml,
+        # .gitea/workflows/windows_build.yml, and tools/scripts/deploy.py
+        # BRAND_APP_IDS (I-01) - keep all four in sync. Swovo existing GUID is
+        # the pre-existing installer default and must never change.
+        #
+        # The leading brace is DOUBLED on purpose: Inno Setup reads a lone "{"
+        # as the start of a constant reference (e.g. the app constant), so a
+        # literal "{" must be escaped by doubling it. This matches the
+        # `#define AppId` default in installer/windows_setup.iss exactly.
+        # Task renders this file as a Go template first, and a doubled brace is
+        # also Go template syntax - so each doubled brace below is emitted via a
+        # Go template string literal. What PowerShell finally sees is a plain
+        # doubled-brace GUID identical to the other three sources.
+        $appId = switch ($appName) {
+          "Approved" { "{{"{{"}}50801E48-F6DF-498A-869F-C6AD5137839D}" }
+          "DrTravel" { "{{"{{"}}EC134F8F-BB3D-4191-A3DE-18C0FDD50716}" }
+          "Swovo"  { "{{"{{"}}506DA48C-D0FA-4F28-A5DA-6C08AE82DAEB}" }
+          default {
+            Write-Error "No AppId mapping for appName $appName - add one here and in .github/workflows/windows_build.yml, .gitea/workflows/windows_build.yml, and tools/scripts/deploy.py BRAND_APP_IDS"
+            exit 1
+          }
+        }
+
+        Write-Host "Building installer for $appName $version (AppId $appId)"
+
+        & iscc `
+          "/DMyAppName=$appName" `
+          "/DMyAppVersion=$version" `
+          "/DMyAppPublisher=Vialovia" `
+          "/DMyAppURL=$appUrl" `
+          "/DAppId=$appId" `
+          "{{.ISS_PATH}}"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+        $installerPath = Join-Path "{{.INSTALLER_DIR}}" "$($appName)_setup.exe"
+        if (-not (Test-Path $installerPath)) {
+          Write-Error "Installer was not created at $installerPath"
+          exit 1
+        }
+        Write-Host "Installer created: $installerPath"
+        '
+
+  # ─────────────────────────────────────────────────────────────────────
+  # DEPLOY (multi-brand via deploy.py)
+  # ─────────────────────────────────────────────────────────────────────
+
+  deploy:status:
+    desc: Show sync differences between Camino and brand clones
+    cmds:
+      - python3 "{{.DEPLOY_SCRIPT}}" status {{.CLI_ARGS}}
+
+  deploy:prepare:dry:
+    desc: "Preview deploy:prepare changes without applying"
+    cmds:
+      - python3 "{{.DEPLOY_SCRIPT}}" prepare --dry-run --verbose {{.CLI_ARGS}}
+
+  deploy:prepare:
+    desc: "[DESTRUCTIVE] Sync code from Camino to all branded clones"
+    cmds:
+      - python3 "{{.DEPLOY_SCRIPT}}" prepare {{.CLI_ARGS}}
+
+  deploy:build:
+    desc: "Build all brand clones (default: APK + AAB, pass -- --targets <t> to override)"
+    cmds:
+      - python3 "{{.DEPLOY_SCRIPT}}" build {{.CLI_ARGS}}
+
+  deploy:all:
+    desc: "[DESTRUCTIVE] Full deploy: prepare + build all brands"
+    cmds:
+      - python3 "{{.DEPLOY_SCRIPT}}" all {{.CLI_ARGS}}
+
+  deploy:
+    desc: "Run deploy.py with custom args (-- <command> [options])"
+    cmds:
+      - python3 "{{.DEPLOY_SCRIPT}}" {{.CLI_ARGS}}
+
+  # ─────────────────────────────────────────────────────────────────────
+  # FASTLANE
+  # ─────────────────────────────────────────────────────────────────────
+
+  fastlane:android:
+    desc: Build AAB and upload to Google Play Store via Fastlane
+    cmds:
+      - bash tools/fastlane_android.sh
+
+  fastlane:ios:
+    desc: Build iOS and upload to TestFlight via Fastlane
+    cmds:
+      - bash tools/fastlane_ios.sh
+
+  # ─────────────────────────────────────────────────────────────────────
+  # CLEAN
+  # ─────────────────────────────────────────────────────────────────────
+
+  clean:
+    desc: Flutter clean only
+    cmds:
+      - "{{.FLUTTER}} clean"
+
+  clean:all:
+    desc: "[DESTRUCTIVE] Deep clean: flutter clean + Pods + lockfiles"
+    prompt: This will remove Pods, Podfile.lock, and pubspec.lock. Continue?
+    cmds:
+      - "{{.FLUTTER}} clean"
+      - rm -rf ios/Pods ios/Podfile.lock
+      - rm -rf macos/Pods macos/Podfile.lock
+      - rm -f pubspec.lock
+
+  clean:build:
+    desc: Remove build/ output directory
+    cmds:
+      - rm -rf build/
+
+  # ─────────────────────────────────────────────────────────────────────
+  # SETUP (one-time / infrequent)
+  # ─────────────────────────────────────────────────────────────────────
+
+  setup:flutter:
+    desc: First-time machine setup (Java, Android SDK, Flutter SDK)
+    prompt: This will install system packages. Continue?
+    cmds:
+      - bash tools/install_flutter.sh
+
+  setup:keystore:
+    desc: Generate signing keystore + configs/signing.env from tools/configs/create-keystore.conf
+    preconditions:
+      - sh: test -f tools/configs/create-keystore.conf
+        msg: "Config not found: tools/configs/create-keystore.conf"
+    cmds:
+      - bash tools/create-keystore.sh
+
+  setup:bundleid:
+    desc: "[DESTRUCTIVE] Change Android/iOS bundle identifiers from tools/configs/change-bundleid.conf"
+    prompt: This renames packages, moves files, and modifies imports. Are you sure?
+    preconditions:
+      - sh: test -f tools/configs/change-bundleid.conf
+        msg: "Config not found: tools/configs/change-bundleid.conf"
+    cmds:
+      - bash tools/change-bundleid.sh
+
+  # ─────────────────────────────────────────────────────────────────────
+  # CI
+  # ─────────────────────────────────────────────────────────────────────
+
+  ci:check:
+    desc: Format check + analyze + tests (CI pipeline)
+    cmds:
+      - "{{.DART}} format --set-exit-if-changed ."
+      - "{{.FLUTTER}} analyze --fatal-infos"
+      - "{{.FLUTTER}} test"

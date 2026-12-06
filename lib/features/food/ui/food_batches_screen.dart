@@ -1,0 +1,1403 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
+import '../../../core/pantry/widgets/pantry_glass.dart';
+import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/utils/calendar_days.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
+import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/inline_error_banner.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/meta_chip.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import 'expiry_format.dart';
+import '../../shell/widgets/glass_top_bar.dart';
+import '../data/food_batches_controller.dart';
+import '../models/food_models.dart';
+
+enum _BatchViewMode { list, grid, table }
+
+enum _BatchStatusFilter { all, active, expiringSoon, expired, consumed }
+
+enum _BatchSortKey { batchNumber, expiry, quantity, price }
+
+enum _BatchAction { edit, delete }
+
+class FoodBatchesScreen extends ConsumerStatefulWidget {
+  const FoodBatchesScreen({super.key, required this.itemId});
+
+  final String itemId;
+
+  @override
+  ConsumerState<FoodBatchesScreen> createState() => _FoodBatchesScreenState();
+}
+
+class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
+  final TextEditingController _searchController = TextEditingController();
+
+  _BatchViewMode _viewMode = _BatchViewMode.list;
+  _BatchStatusFilter _statusFilter = _BatchStatusFilter.all;
+  _BatchSortKey _sortKey = _BatchSortKey.expiry;
+  bool _ascending = true;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(foodBatchesControllerProvider(widget.itemId));
+    final controller = ref.read(
+      foodBatchesControllerProvider(widget.itemId).notifier,
+    );
+    final isWide = MediaQuery.sizeOf(context).width >= 760;
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: BackdropGroup(
+        child: Column(
+          children: [
+            shellTopBar(
+              context,
+              actions: [
+                if (!isWide)
+                  HIconButton(
+                    icon: Icons.add_rounded,
+                    label: l10n.pantryBatchesEmptyCta,
+                    size: 48,
+                    onPressed: () => _openAddSheet(context, controller),
+                  ),
+              ],
+            ),
+            Expanded(child: _buildBody(context, state, controller)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _title() => BigTitle(
+    title: AppLocalizations.of(context)!.pantryBatchesTitle,
+    module: HoomiModule.food,
+  );
+
+  /// Loading / error / empty keep the title (and the top bar above).
+  Widget _stateBody(Widget child) {
+    final side = pantryGutter(MediaQuery.sizeOf(context).width);
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(side, 4, side, 40),
+      children: [
+        _title(),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 320),
+          child: child,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    FoodBatchesState state,
+    FoodBatchesController controller,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+
+    if (state.status == FoodBatchesStatus.loading && state.batches.isEmpty) {
+      return _stateBody(
+        LoadingView(
+          message: l10n.pantryBatchesLoading,
+          semanticsLabel: l10n.pantryBatchesLoading,
+        ),
+      );
+    }
+
+    if (state.status == FoodBatchesStatus.failure && state.batches.isEmpty) {
+      return _stateBody(
+        ErrorView(
+          message: l10n.pantryBatchesError,
+          retryLabel: l10n.retry,
+          onRetry: controller.load,
+        ),
+      );
+    }
+
+    if (state.status == FoodBatchesStatus.empty || state.batches.isEmpty) {
+      return _stateBody(
+        _EmptyBatchesState(onAdd: () => _openAddSheet(context, controller)),
+      );
+    }
+
+    final filteredBatches = _filterAndSort(state.batches);
+    final side = pantryGutter(MediaQuery.sizeOf(context).width);
+    final gutter = EdgeInsets.symmetric(horizontal: side);
+
+    return RefreshIndicator(
+      onRefresh: controller.refresh,
+      child: CustomScrollView(
+        key: PageStorageKey<String>('food-batches-${widget.itemId}'),
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverPadding(
+            padding: gutter.copyWith(top: 4),
+            sliver: SliverToBoxAdapter(child: _title()),
+          ),
+          if (state.status == FoodBatchesStatus.loading)
+            const SliverToBoxAdapter(child: LinearProgressIndicator()),
+          SliverPadding(
+            padding: gutter,
+            sliver: SliverToBoxAdapter(
+              child: _BatchSummary(
+                batches: state.batches,
+                onFilterSelected: (filter) {
+                  setState(() => _statusFilter = filter);
+                },
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: gutter.copyWith(top: 16),
+            sliver: SliverToBoxAdapter(
+              child: _buildToolbar(
+                context,
+                totalCount: state.batches.length,
+                shownCount: filteredBatches.length,
+                controller: controller,
+              ),
+            ),
+          ),
+          if (state.status == FoodBatchesStatus.failure)
+            SliverPadding(
+              padding: gutter.copyWith(top: 12),
+              sliver: SliverToBoxAdapter(
+                child: HoomiInlineErrorBanner(
+                  message: l10n.pantryBatchesError,
+                  retryLabel: l10n.retry,
+                  onRetry: controller.load,
+                ),
+              ),
+            ),
+          if (filteredBatches.isEmpty)
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: _NoResultsState(onClear: _clearFilters),
+            )
+          else
+            ..._buildResultsSlivers(context, filteredBatches, controller),
+          const SliverToBoxAdapter(child: SizedBox(height: 40)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildToolbar(
+    BuildContext context, {
+    required int totalCount,
+    required int shownCount,
+    required FoodBatchesController controller,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+        // One row only when search keeps a usable width next to the
+        // labelled sort/view/add controls.
+        final isWide = constraints.maxWidth >= 1000 * scale;
+        final search = PantrySearchField(
+          controller: _searchController,
+          hint: l10n.pantryBatchesSearchHint,
+          label: l10n.pantryBatchesSearchHint,
+          clearTooltip: l10n.pantryBatchesClearFilters,
+          onChanged: (_) => setState(() {}),
+          onClear: () {
+            _searchController.clear();
+            setState(() {});
+          },
+        );
+
+        final utilityControls = Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            HButton.glass(
+              onPressed: () => _openSortSheet(context),
+              icon: Icons.sort_rounded,
+              label: l10n.pantryBatchesSortButton,
+            ),
+            _ViewModeSelector(
+              selected: _viewMode,
+              // Labelled segments squeezed to a letter per line on phones.
+              iconsOnly: constraints.maxWidth < 560 * scale,
+              onSelected: (mode) => setState(() => _viewMode = mode),
+            ),
+            if (MediaQuery.sizeOf(context).width >= 760)
+              HButton(
+                onPressed: () => _openAddSheet(context, controller),
+                icon: Icons.add_rounded,
+                label: l10n.pantryBatchesEmptyCta,
+              ),
+          ],
+        );
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (isWide)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(child: search),
+                  const SizedBox(width: 12),
+                  utilityControls,
+                ],
+              )
+            else ...[
+              search,
+              const SizedBox(height: 10),
+              utilityControls,
+            ],
+            const SizedBox(height: 12),
+            _StatusFilterBar(
+              selected: _statusFilter,
+              onSelected: (filter) {
+                setState(() => _statusFilter = filter);
+              },
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.pantryBatchesShowingCount(shownCount, totalCount),
+                    style: hText(
+                      context,
+                      13.5,
+                      weight: FontWeight.w600,
+                      color: g.inkSoft,
+                    ),
+                  ),
+                ),
+                if (_hasActiveFilters)
+                  HButton.ghost(
+                    small: true,
+                    onPressed: _clearFilters,
+                    icon: Icons.filter_alt_off_rounded,
+                    label: l10n.pantryBatchesClearFilters,
+                  ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  List<Widget> _buildResultsSlivers(
+    BuildContext context,
+    List<FoodItemBatchOut> batches,
+    FoodBatchesController controller,
+  ) {
+    // Grid cards have a fixed height; at large text they would overflow.
+    final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final viewMode = largeText && _viewMode == _BatchViewMode.grid
+        ? _BatchViewMode.list
+        : _viewMode;
+    final side = pantryGutter(MediaQuery.sizeOf(context).width);
+    switch (viewMode) {
+      case _BatchViewMode.list:
+        return [
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(side, 12, side, 0),
+            sliver: SliverList.separated(
+              itemCount: batches.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                final batch = batches[index];
+                return _AnimatedBatchEntry(
+                  index: index,
+                  child: _BatchCard(
+                    batch: batch,
+                    compact: true,
+                    onTap: () => _openEditSheet(context, controller, batch),
+                    onEdit: () => _openEditSheet(context, controller, batch),
+                    onDelete: () => _confirmDelete(context, controller, batch),
+                  ),
+                );
+              },
+            ),
+          ),
+        ];
+      case _BatchViewMode.grid:
+        return [
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(side, 12, side, 0),
+            sliver: SliverGrid.builder(
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 390,
+                mainAxisExtent: 276,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+              ),
+              itemCount: batches.length,
+              itemBuilder: (context, index) {
+                final batch = batches[index];
+                return _AnimatedBatchEntry(
+                  index: index,
+                  child: _BatchCard(
+                    batch: batch,
+                    compact: false,
+                    onTap: () => _openEditSheet(context, controller, batch),
+                    onEdit: () => _openEditSheet(context, controller, batch),
+                    onDelete: () => _confirmDelete(context, controller, batch),
+                  ),
+                );
+              },
+            ),
+          ),
+        ];
+      case _BatchViewMode.table:
+        return [
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(side, 12, side, 0),
+            sliver: SliverToBoxAdapter(
+              child: _BatchTable(
+                batches: batches,
+                onOpen: (batch) => _openEditSheet(context, controller, batch),
+                onEdit: (batch) => _openEditSheet(context, controller, batch),
+                onDelete: (batch) => _confirmDelete(context, controller, batch),
+              ),
+            ),
+          ),
+        ];
+    }
+  }
+
+  List<FoodItemBatchOut> _filterAndSort(List<FoodItemBatchOut> source) {
+    final query = _searchController.text.trim().toLowerCase();
+    final filtered = source
+        .where((batch) {
+          final matchesQuery =
+              query.isEmpty ||
+              batch.batchNumber.toLowerCase().contains(query) ||
+              batch.lotNumber.toLowerCase().contains(query) ||
+              batch.manufacturer.toLowerCase().contains(query) ||
+              batch.notes.toLowerCase().contains(query);
+          if (!matchesQuery) return false;
+
+          final days = _daysUntilExpiry(batch.expiryDate);
+          return switch (_statusFilter) {
+            _BatchStatusFilter.all => true,
+            _BatchStatusFilter.active =>
+              batch.consumedAt == null && (days == null || days >= 0),
+            _BatchStatusFilter.expiringSoon =>
+              batch.consumedAt == null &&
+                  days != null &&
+                  days >= 0 &&
+                  days <= 7,
+            _BatchStatusFilter.expired =>
+              batch.consumedAt == null && days != null && days < 0,
+            _BatchStatusFilter.consumed => batch.consumedAt != null,
+          };
+        })
+        .toList(growable: false);
+
+    final sorted = filtered.toList(growable: true)
+      ..sort((a, b) {
+        return switch (_sortKey) {
+          _BatchSortKey.batchNumber => _applySortDirection(
+            _normalizedBatchName(a).compareTo(_normalizedBatchName(b)),
+            ascending: _ascending,
+          ),
+          _BatchSortKey.expiry => _compareNullableDates(
+            a.expiryDate,
+            b.expiryDate,
+            ascending: _ascending,
+          ),
+          _BatchSortKey.quantity => _applySortDirection(
+            a.quantity.compareTo(b.quantity),
+            ascending: _ascending,
+          ),
+          _BatchSortKey.price => _compareNullableNumbers(
+            a.price,
+            b.price,
+            ascending: _ascending,
+          ),
+        };
+      });
+    return sorted;
+  }
+
+  bool get _hasActiveFilters =>
+      _searchController.text.isNotEmpty ||
+      _statusFilter != _BatchStatusFilter.all;
+
+  void _clearFilters() {
+    _searchController.clear();
+    setState(() => _statusFilter = _BatchStatusFilter.all);
+  }
+
+  Future<void> _openSortSheet(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final result = await showGlassSheet<({_BatchSortKey key, bool ascending})>(
+      context,
+      title: l10n.pantryBatchesSortBy,
+      builder: (context) =>
+          _BatchSortSheet(initialKey: _sortKey, initialAscending: _ascending),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      _sortKey = result.key;
+      _ascending = result.ascending;
+    });
+  }
+
+  void _openAddSheet(BuildContext context, FoodBatchesController controller) {
+    _openBatchSheet(context, controller);
+  }
+
+  void _openEditSheet(
+    BuildContext context,
+    FoodBatchesController controller,
+    FoodItemBatchOut batch,
+  ) {
+    _openBatchSheet(context, controller, batch: batch);
+  }
+
+  void _openBatchSheet(
+    BuildContext context,
+    FoodBatchesController controller, {
+    FoodItemBatchOut? batch,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      constraints: const BoxConstraints(maxWidth: 600),
+      builder: (sheetContext) => PantryBatchFormSheet(
+        mode: batch == null
+            ? PantryBatchFormMode.addBatch
+            : PantryBatchFormMode.editBatch,
+        kind: PantryBatchKind.food,
+        initialBatch: batch,
+        onBatchSubmit: (food, supplies) async {
+          if (food == null) return;
+          if (batch == null) {
+            await controller.addBatch(food);
+          } else {
+            await controller.updateBatch(
+              batch.id,
+              FoodItemBatchUpdate(
+                quantity: food.quantity,
+                expiryDate: food.expiryDate,
+                price: food.price,
+                batchNumber: food.batchNumber,
+                lotNumber: food.lotNumber,
+                manufacturer: food.manufacturer,
+                purchaseDate: food.purchaseDate,
+                notes: food.notes,
+              ),
+            );
+          }
+          // The sheet used to close even when the save failed, losing the
+          // input with no feedback. Throwing keeps it open with an error
+          // (the API error itself, so a duplicate batch number says so).
+          final error = ref
+              .read(foodBatchesControllerProvider(widget.itemId))
+              .mutationError;
+          if (!_takeMutationSuccess(controller)) {
+            throw error ?? StateError(l10n.foodDetailBatchSaveError);
+          }
+          if (!sheetContext.mounted) return;
+          Navigator.of(sheetContext).pop();
+          messenger
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(
+                  batch == null
+                      ? l10n.foodDetailAddBatchSuccess
+                      : l10n.foodDetailUpdateBatchSuccess,
+                ),
+              ),
+            );
+        },
+      ),
+    );
+  }
+
+  /// Reads and clears the controller's mutation result. (The controller
+  /// itself resyncs the item detail and list through foodDataRevision.)
+  bool _takeMutationSuccess(FoodBatchesController controller) {
+    if (!mounted) return false;
+    final state = ref.read(foodBatchesControllerProvider(widget.itemId));
+    final success = state.mutationStatus == FoodBatchesMutationStatus.success;
+    controller.clearMutationFeedback();
+    return success;
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    FoodBatchesController controller,
+    FoodItemBatchOut batch,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.delete_outline_rounded),
+        title: Text(l10n.pantryBatchDeleteTitle),
+        content: Text(l10n.pantryBatchDeleteDescription),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    await controller.deleteBatch(batch.id);
+    final success = _takeMutationSuccess(controller);
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            success
+                ? l10n.foodDetailDeleteBatchSuccess
+                : l10n.foodDetailBatchDeleteError,
+          ),
+        ),
+      );
+  }
+}
+
+class _BatchSummary extends StatelessWidget {
+  const _BatchSummary({required this.batches, required this.onFilterSelected});
+
+  final List<FoodItemBatchOut> batches;
+  final ValueChanged<_BatchStatusFilter> onFilterSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final active = batches.where((batch) {
+      final days = _daysUntilExpiry(batch.expiryDate);
+      return batch.consumedAt == null && (days == null || days >= 0);
+    }).length;
+    final expiring = batches.where((batch) {
+      final days = _daysUntilExpiry(batch.expiryDate);
+      return batch.consumedAt == null && days != null && days >= 0 && days <= 7;
+    }).length;
+    final expired = batches.where((batch) {
+      final days = _daysUntilExpiry(batch.expiryDate);
+      return batch.consumedAt == null && days != null && days < 0;
+    }).length;
+
+    final entries = [
+      (
+        label: l10n.pantryBatchesSummaryTotal,
+        value: batches.length,
+        icon: Icons.inventory_2_outlined,
+        filter: _BatchStatusFilter.all,
+      ),
+      (
+        label: l10n.pantryBatchesSummaryActive,
+        value: active,
+        icon: Icons.check_circle_outline_rounded,
+        filter: _BatchStatusFilter.active,
+      ),
+      (
+        label: l10n.pantryBatchesSummaryExpiring,
+        value: expiring,
+        icon: Icons.schedule_outlined,
+        filter: _BatchStatusFilter.expiringSoon,
+      ),
+      (
+        label: l10n.pantryBatchesSummaryExpired,
+        value: expired,
+        icon: Icons.event_busy_outlined,
+        filter: _BatchStatusFilter.expired,
+      ),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth >= 980
+            ? 4
+            : constraints.maxWidth >= 360
+            ? 2
+            : 1;
+        final itemWidth = (constraints.maxWidth - (columns - 1) * 10) / columns;
+
+        return Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            for (final entry in entries)
+              SizedBox(
+                width: itemWidth,
+                child: _SummaryCard(
+                  label: entry.label,
+                  value: entry.value,
+                  icon: entry.icon,
+                  onTap: () => onFilterSelected(entry.filter),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _SummaryCard extends StatelessWidget {
+  const _SummaryCard({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final String label;
+  final int value;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+
+    return Semantics(
+      button: true,
+      label: '$label: $value',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: GlassCard(
+        onTap: onTap,
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            HThumb(icon: icon, hue: HoomiModule.food.hue, size: 40),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    NumberFormat.decimalPattern(
+                      Localizations.localeOf(context).toString(),
+                    ).format(value),
+                    style: hText(context, 22, weight: FontWeight.w800),
+                  ),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: hText(context, 12.5, color: g.inkSoft),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ViewModeSelector extends StatelessWidget {
+  const _ViewModeSelector({
+    required this.selected,
+    required this.onSelected,
+    this.iconsOnly = false,
+  });
+
+  final _BatchViewMode selected;
+  final ValueChanged<_BatchViewMode> onSelected;
+  final bool iconsOnly;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final entries = [
+      (
+        _BatchViewMode.list,
+        Icons.view_agenda_outlined,
+        l10n.pantryBatchesViewList,
+      ),
+      (
+        _BatchViewMode.grid,
+        Icons.grid_view_outlined,
+        l10n.pantryBatchesViewGrid,
+      ),
+      (
+        _BatchViewMode.table,
+        Icons.table_rows_outlined,
+        l10n.pantryBatchesViewTable,
+      ),
+    ];
+
+    return HoomiViewToggle<_BatchViewMode>(
+      options: [
+        for (final (mode, icon, label) in entries)
+          HoomiViewOption<_BatchViewMode>(
+            value: mode,
+            icon: icon,
+            label: label,
+          ),
+      ],
+      selected: selected,
+      showLabels: !iconsOnly,
+      onChanged: onSelected,
+    );
+  }
+}
+
+class _StatusFilterBar extends StatelessWidget {
+  const _StatusFilterBar({required this.selected, required this.onSelected});
+
+  final _BatchStatusFilter selected;
+  final ValueChanged<_BatchStatusFilter> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final entries = [
+      (_BatchStatusFilter.all, l10n.pantryBatchesFilterAll),
+      (_BatchStatusFilter.active, l10n.pantryBatchesFilterActive),
+      (_BatchStatusFilter.expiringSoon, l10n.pantryBatchesFilterExpiringSoon),
+      (_BatchStatusFilter.expired, l10n.pantryBatchesFilterExpired),
+      (_BatchStatusFilter.consumed, l10n.pantryBatchesFilterConsumed),
+    ];
+
+    return PantryChipRow(
+      children: [
+        for (final entry in entries)
+          HChip(
+            label: entry.$2,
+            selected: selected == entry.$1,
+            onTap: () => onSelected(entry.$1),
+          ),
+      ],
+    );
+  }
+}
+
+class _BatchCard extends StatelessWidget {
+  const _BatchCard({
+    required this.batch,
+    required this.compact,
+    required this.onTap,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  final FoodItemBatchOut batch;
+  final bool compact;
+  final VoidCallback onTap;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final locale = Localizations.localeOf(context).toString();
+    final name = batch.batchNumber.trim().isEmpty
+        ? l10n.foodBatchUnnamed
+        : batch.batchNumber.trim();
+    final quantity = NumberFormat.decimalPattern(locale).format(batch.quantity);
+
+    return Semantics(
+      container: true,
+      button: true,
+      label: '$name, $quantity',
+      child: HoomiCard(
+        onTap: onTap,
+        child: compact
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _BatchLeadingIcon(batch: batch),
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(child: _BatchDetails(batch: batch)),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  _BatchActions(onEdit: onEdit, onDelete: onDelete),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _BatchLeadingIcon(batch: batch),
+                      const SizedBox(width: HoomiSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: HoomiSpacing.xs),
+                            Text(
+                              l10n.pantryBatchesQuantityValue(quantity),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.inkSoft,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      _BatchActions(onEdit: onEdit, onDelete: onDelete),
+                    ],
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  Expanded(
+                    child: _BatchDetails(batch: batch, showTitle: false),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+class _BatchLeadingIcon extends StatelessWidget {
+  const _BatchLeadingIcon({required this.batch});
+
+  final FoodItemBatchOut batch;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final days = _daysUntilExpiry(batch.expiryDate);
+    final isExpired = days != null && days < 0;
+    final consumed = batch.consumedAt != null;
+    final tone = consumed
+        ? HoomiTone(g.inkMuted, g.field)
+        : days == null
+        ? g.ok
+        : g.tone(expiryTone(days));
+    final icon = consumed
+        ? Icons.check_circle_outline_rounded
+        : isExpired
+        ? Icons.event_busy_outlined
+        : Icons.inventory_2_outlined;
+
+    return Container(
+      width: 48,
+      height: 48,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: tone.bg,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Icon(icon, color: tone.fg),
+    );
+  }
+}
+
+class _BatchDetails extends StatelessWidget {
+  const _BatchDetails({required this.batch, this.showTitle = true});
+
+  final FoodItemBatchOut batch;
+  final bool showTitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final locale = Localizations.localeOf(context).toString();
+    final name = batch.batchNumber.trim().isEmpty
+        ? l10n.foodBatchUnnamed
+        : batch.batchNumber.trim();
+    final quantity = NumberFormat.decimalPattern(locale).format(batch.quantity);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (showTitle) ...[
+          Text(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+        ],
+        Wrap(
+          spacing: HoomiSpacing.xs,
+          runSpacing: HoomiSpacing.xs,
+          children: [
+            HoomiMetaChip(
+              icon: Icons.scale_outlined,
+              label: l10n.pantryBatchesQuantityValue(quantity),
+              color: colors.inkSoft,
+            ),
+            if (batch.expiryDate != null)
+              _ExpiryChip(expiryDate: batch.expiryDate!),
+            if (batch.price != null)
+              HoomiMetaChip(
+                icon: Icons.payments_outlined,
+                label: NumberFormat.simpleCurrency(
+                  locale: locale,
+                ).format(batch.price),
+                color: colors.inkSoft,
+              ),
+            if (batch.consumedAt != null)
+              HoomiMetaChip(
+                icon: Icons.check_circle_outline_rounded,
+                label: l10n.foodBatchConsumed,
+                color: colors.inkMuted,
+              ),
+          ],
+        ),
+        if (batch.lotNumber.isNotEmpty || batch.manufacturer.isNotEmpty) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          Text(
+            [
+              if (batch.lotNumber.isNotEmpty)
+                '${l10n.pantryBatchLotLabel}: ${batch.lotNumber}',
+              if (batch.manufacturer.isNotEmpty)
+                '${l10n.pantryBatchManufacturerLabel}: ${batch.manufacturer}',
+            ].join(' • '),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+          ),
+        ],
+        if (batch.notes.isNotEmpty) ...[
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            batch.notes,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _BatchActions extends StatelessWidget {
+  const _BatchActions({required this.onEdit, required this.onDelete});
+
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    return PopupMenuButton<_BatchAction>(
+      tooltip: l10n.actions,
+      onSelected: (action) {
+        switch (action) {
+          case _BatchAction.edit:
+            onEdit();
+          case _BatchAction.delete:
+            onDelete();
+        }
+      },
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: _BatchAction.edit,
+          child: ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.edit_outlined),
+            title: Text(l10n.pantryBatchEditAction),
+          ),
+        ),
+        PopupMenuItem(
+          value: _BatchAction.delete,
+          child: ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(Icons.delete_outline, color: colors.danger),
+            title: Text(
+              l10n.pantryBatchDeleteAction,
+              style: TextStyle(
+                color: _semanticForeground(context, colors.danger),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ExpiryChip extends StatelessWidget {
+  const _ExpiryChip({required this.expiryDate});
+
+  final DateTime expiryDate;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
+    final days = _daysUntilExpiry(expiryDate)!;
+    final label = switch (days) {
+      < 0 => l10n.foodBatchExpired,
+      0 => l10n.foodBatchExpiresToday,
+      1 => l10n.foodBatchExpiresTomorrow,
+      <= 7 => l10n.foodBatchExpiresInDays(days),
+      _ => l10n.foodBatchExpiresOn(DateFormat.yMMMd(locale).format(expiryDate)),
+    };
+    return HPill(
+      icon: days < 0 ? Icons.event_busy_rounded : Icons.event_rounded,
+      label: label,
+      tone: expiryTone(days),
+    );
+  }
+}
+
+class _BatchTable extends StatelessWidget {
+  const _BatchTable({
+    required this.batches,
+    required this.onOpen,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  final List<FoodItemBatchOut> batches;
+  final ValueChanged<FoodItemBatchOut> onOpen;
+  final ValueChanged<FoodItemBatchOut> onEdit;
+  final ValueChanged<FoodItemBatchOut> onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final locale = Localizations.localeOf(context).toString();
+
+    final g = context.glass;
+
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: DataTable(
+          showCheckboxColumn: false,
+          headingRowColor: WidgetStatePropertyAll(g.field),
+          headingTextStyle: hText(
+            context,
+            13.5,
+            weight: FontWeight.w700,
+            color: g.inkSoft,
+          ),
+          dataTextStyle: hText(context, 14, color: g.ink),
+          columns: [
+            DataColumn(label: Text(l10n.pantryBatchNumberLabel)),
+            DataColumn(label: Text(l10n.quantity), numeric: true),
+            DataColumn(label: Text(l10n.expiry)),
+            DataColumn(label: Text(l10n.price), numeric: true),
+            DataColumn(label: Text(l10n.pantryBatchManufacturerLabel)),
+            DataColumn(label: Text(l10n.actions)),
+          ],
+          rows: [
+            for (final batch in batches)
+              DataRow(
+                onSelectChanged: (_) => onOpen(batch),
+                cells: [
+                  DataCell(
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 240),
+                      child: Text(
+                        batch.batchNumber.trim().isEmpty
+                            ? l10n.foodBatchUnnamed
+                            : batch.batchNumber.trim(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: hText(context, 14, weight: FontWeight.w700),
+                      ),
+                    ),
+                  ),
+                  DataCell(
+                    Text(
+                      NumberFormat.decimalPattern(
+                        locale,
+                      ).format(batch.quantity),
+                    ),
+                  ),
+                  DataCell(
+                    batch.expiryDate == null
+                        ? Text(l10n.pantryBatchExpiryDateNotSet)
+                        : _ExpiryChip(expiryDate: batch.expiryDate!),
+                  ),
+                  DataCell(
+                    Text(
+                      batch.price == null
+                          ? '—'
+                          : NumberFormat.simpleCurrency(
+                              locale: locale,
+                            ).format(batch.price),
+                    ),
+                  ),
+                  DataCell(
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 220),
+                      child: Text(
+                        batch.manufacturer.isEmpty ? '—' : batch.manufacturer,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                  DataCell(
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.edit_outlined),
+                          tooltip: l10n.pantryBatchEditAction,
+                          onPressed: () => onEdit(batch),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline),
+                          color: _semanticForeground(context, colors.danger),
+                          tooltip: l10n.pantryBatchDeleteAction,
+                          onPressed: () => onDelete(batch),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BatchSortSheet extends StatefulWidget {
+  const _BatchSortSheet({
+    required this.initialKey,
+    required this.initialAscending,
+  });
+
+  final _BatchSortKey initialKey;
+  final bool initialAscending;
+
+  @override
+  State<_BatchSortSheet> createState() => _BatchSortSheetState();
+}
+
+class _BatchSortSheetState extends State<_BatchSortSheet> {
+  late _BatchSortKey _selectedKey;
+  late bool _ascending;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedKey = widget.initialKey;
+    _ascending = widget.initialAscending;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final labels = {
+      _BatchSortKey.batchNumber: l10n.pantryBatchNumberLabel,
+      _BatchSortKey.expiry: l10n.expiry,
+      _BatchSortKey.quantity: l10n.quantity,
+      _BatchSortKey.price: l10n.price,
+    };
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final key in _BatchSortKey.values)
+              HChip(
+                label: labels[key]!,
+                selected: _selectedKey == key,
+                onTap: () => setState(() => _selectedKey = key),
+              ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            HChip(
+              icon: Icons.arrow_upward_rounded,
+              label: l10n.pantryBatchesSortAscending,
+              selected: _ascending,
+              onTap: () => setState(() => _ascending = true),
+            ),
+            HChip(
+              icon: Icons.arrow_downward_rounded,
+              label: l10n.pantryBatchesSortDescending,
+              selected: !_ascending,
+              onTap: () => setState(() => _ascending = false),
+            ),
+          ],
+        ),
+        const SizedBox(height: 22),
+        HButton(
+          full: true,
+          icon: Icons.check_rounded,
+          label: l10n.pantryBatchesSortApply,
+          onPressed: () => Navigator.of(
+            context,
+          ).pop((key: _selectedKey, ascending: _ascending)),
+        ),
+      ],
+    );
+  }
+}
+
+class _AnimatedBatchEntry extends StatelessWidget {
+  const _AnimatedBatchEntry({required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(index),
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 180 + (index.clamp(0, 6).toInt() * 35)),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) => Opacity(
+        opacity: value,
+        child: Transform.translate(
+          offset: Offset(0, 10 * (1 - value)),
+          child: child,
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+class _EmptyBatchesState extends StatelessWidget {
+  const _EmptyBatchesState({required this.onAdd});
+
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return EmptyStateView(
+      icon: Icons.inventory_2_rounded,
+      title: l10n.pantryBatchesEmptyTitle,
+      subtitle: l10n.pantryBatchesEmptyBody,
+      action: HButton(
+        onPressed: onAdd,
+        icon: Icons.add_rounded,
+        label: l10n.pantryBatchesEmptyCta,
+      ),
+    );
+  }
+}
+
+class _NoResultsState extends StatelessWidget {
+  const _NoResultsState({required this.onClear});
+
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return EmptyStateView(
+      icon: Icons.search_off_rounded,
+      title: l10n.pantryBatchesNoResultsTitle,
+      subtitle: l10n.pantryBatchesNoResultsBody,
+      action: HButton(
+        onPressed: onClear,
+        icon: Icons.filter_alt_off_rounded,
+        label: l10n.pantryBatchesClearFilters,
+      ),
+    );
+  }
+}
+
+int? _daysUntilExpiry(DateTime? value) {
+  if (value == null) return null;
+  return daysUntilExpiry(value, DateTime.now());
+}
+
+String _normalizedBatchName(FoodItemBatchOut batch) {
+  final value = batch.batchNumber.trim();
+  return (value.isEmpty ? batch.id : value).toLowerCase();
+}
+
+int _applySortDirection(int comparison, {required bool ascending}) {
+  return ascending ? comparison : -comparison;
+}
+
+int _compareNullableDates(DateTime? a, DateTime? b, {required bool ascending}) {
+  if (a == null && b == null) return 0;
+  if (a == null) return 1;
+  if (b == null) return -1;
+  return _applySortDirection(a.compareTo(b), ascending: ascending);
+}
+
+int _compareNullableNumbers(num? a, num? b, {required bool ascending}) {
+  if (a == null && b == null) return 0;
+  if (a == null) return 1;
+  if (b == null) return -1;
+  return _applySortDirection(a.compareTo(b), ascending: ascending);
+}
+
+Color _semanticForeground(BuildContext context, Color color) {
+  final colors = Theme.of(context).extension<HoomiColors>()!;
+  return Theme.of(context).brightness == Brightness.light
+      ? Color.lerp(color, colors.ink, 0.58)!
+      : color;
+}

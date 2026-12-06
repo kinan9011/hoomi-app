@@ -1,0 +1,160 @@
+import 'package:flutter/material.dart';
+
+import 'package:hoomi_app/core/theme/hoomi_glass.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
+
+import '../../models/expenses_models.dart';
+import 'category_type_badge.dart';
+
+/// Parses a category `#RRGGBB` color. The backend stores colors without the
+/// `#` and seeds default categories with an empty color (served as `"#"`), so
+/// anything that is not a valid 6-digit hex falls back to [fallback].
+Color categoryColorFromHex(String hex, Color fallback) {
+  final cleaned = hex.trim().replaceFirst('#', '');
+  if (cleaned.length != 6) return fallback;
+  final value = int.tryParse(cleaned, radix: 16);
+  return value == null ? fallback : Color(0xFF000000 | value);
+}
+
+const Map<String, IconData> _categoryIcons = <String, IconData>{
+  'restaurant_outlined': Icons.restaurant_outlined,
+  'local_cafe_outlined': Icons.local_cafe_outlined,
+  'local_grocery_store_outlined': Icons.local_grocery_store_outlined,
+  'fastfood_outlined': Icons.fastfood_outlined,
+  'liquor_outlined': Icons.liquor_outlined,
+  'directions_car_outlined': Icons.directions_car_outlined,
+  'directions_bus_outlined': Icons.directions_bus_outlined,
+  'local_taxi_outlined': Icons.local_taxi_outlined,
+  'flight_outlined': Icons.flight_outlined,
+  'train_outlined': Icons.train_outlined,
+  'home_outlined': Icons.home_outlined,
+  'electrical_services_outlined': Icons.electrical_services_outlined,
+  'water_drop_outlined': Icons.water_drop_outlined,
+  'wifi_outlined': Icons.wifi_outlined,
+  'weekend_outlined': Icons.weekend_outlined,
+  'medical_services_outlined': Icons.medical_services_outlined,
+  'fitness_center_outlined': Icons.fitness_center_outlined,
+  'local_pharmacy_outlined': Icons.local_pharmacy_outlined,
+  'shopping_bag_outlined': Icons.shopping_bag_outlined,
+  'checkroom_outlined': Icons.checkroom_outlined,
+  'devices_outlined': Icons.devices_outlined,
+  'movie_outlined': Icons.movie_outlined,
+  'music_note_outlined': Icons.music_note_outlined,
+  'sports_esports_outlined': Icons.sports_esports_outlined,
+  'book_outlined': Icons.book_outlined,
+  'account_balance_outlined': Icons.account_balance_outlined,
+  'credit_card_outlined': Icons.credit_card_outlined,
+  'savings_outlined': Icons.savings_outlined,
+  'category_outlined': Icons.category_outlined,
+  'more_horiz_outlined': Icons.more_horiz_outlined,
+};
+
+/// Maps a stored icon name to its Material icon (unknown/empty → generic).
+IconData categoryIconFromName(String name) =>
+    _categoryIcons[name] ?? Icons.category_outlined;
+
+/// Tinted rounded square with the category's icon in its colour.
+class CategoryIconTile extends StatelessWidget {
+  const CategoryIconTile({
+    super.key,
+    required this.color,
+    required this.icon,
+    this.size = 44,
+  });
+
+  final Color color;
+  final IconData icon;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(size * 0.3),
+        border: Border.all(color: color.withValues(alpha: 0.3), width: 1.5),
+      ),
+      child: Icon(icon, size: size / 2, color: color),
+    );
+  }
+}
+
+/// Glass list row ([HRow]) for a category; swipe end-to-start to delete.
+class CategoryTile extends StatelessWidget {
+  const CategoryTile({
+    super.key,
+    required this.category,
+    this.isChild = false,
+    this.childCount = 0,
+    required this.onTap,
+    required this.onDeleteConfirm,
+  });
+
+  final CategoryOut category;
+  final bool isChild;
+  final int childCount;
+  final VoidCallback onTap;
+  final Future<bool?> Function() onDeleteConfirm;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final categoryColor = categoryColorFromHex(category.color, g.inkMuted);
+
+    return Semantics(
+      label: isChild
+          ? '${category.name}, ${l10n.expensesCategorySubcategoryLabel}'
+          : category.name,
+      button: true,
+      child: Dismissible(
+        key: ValueKey(category.id),
+        direction: DismissDirection.endToStart,
+        background: Container(
+          decoration: BoxDecoration(
+            color: g.danger.bg,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          alignment: AlignmentDirectional.centerEnd,
+          padding: const EdgeInsetsDirectional.only(end: 20),
+          child: Icon(Icons.delete_outline_rounded, color: g.danger.fg),
+        ),
+        confirmDismiss: (_) => onDeleteConfirm(),
+        child: HRow(
+          onTap: onTap,
+          leading: Padding(
+            // Subcategories sit indented under their parent.
+            padding: EdgeInsetsDirectional.only(start: isChild ? 22 : 0),
+            child: CategoryIconTile(
+              color: categoryColor,
+              icon: categoryIconFromName(category.icon),
+              size: isChild ? 38 : 44,
+            ),
+          ),
+          title: Text(
+            category.name,
+            style: isChild
+                ? const TextStyle(fontWeight: FontWeight.w600)
+                : null,
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                CategoryTypeBadge(categoryType: category.categoryType),
+                if (!isChild && childCount > 0)
+                  HPill(label: l10n.expensesCategoryChildCount(childCount)),
+              ],
+            ),
+          ),
+          trailing: Icon(Icons.chevron_right_rounded, color: g.inkMuted),
+        ),
+      ),
+    );
+  }
+}

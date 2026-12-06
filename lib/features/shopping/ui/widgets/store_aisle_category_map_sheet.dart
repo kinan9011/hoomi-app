@@ -1,0 +1,264 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
+import '../../../../core/widgets/loading_view.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../food/data/food_repository.dart';
+import '../../../food/models/food_models.dart';
+import '../../data/shopping_stores_controller.dart';
+import '../../models/shopping_models.dart';
+
+class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
+  const StoreAisleCategoryMapSheet({super.key, required this.store});
+
+  final StoreOut store;
+
+  @override
+  ConsumerState<StoreAisleCategoryMapSheet> createState() =>
+      _StoreAisleCategoryMapSheetState();
+}
+
+class _StoreAisleCategoryMapSheetState
+    extends ConsumerState<StoreAisleCategoryMapSheet> {
+  /// Aisles with guaranteed unique ids: legacy aisles without one could not
+  /// be mapped at all before (their chips were disabled).
+  late List<StoreAisle> _aisles;
+  late Map<String, Set<String>> _selected;
+  List<FoodCategoryOut> _categories = const <FoodCategoryOut>[];
+  bool _submitting = false;
+  bool _loading = true;
+  bool _loadFailed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final normalized = normalizeStoreAisles(
+      widget.store.aisles,
+      widget.store.aisleCategoryMap,
+    );
+    _aisles = normalized.aisles;
+    _selected = <String, Set<String>>{
+      for (final aisle in _aisles)
+        aisle.id!: (normalized.categoryMap[aisle.id!] ?? const <String>[])
+            .toSet(),
+    };
+    _loadCategories();
+  }
+
+  Future<void> _loadCategories() async {
+    if (mounted) {
+      setState(() {
+        _loading = true;
+        _loadFailed = false;
+      });
+    }
+
+    try {
+      final categories = await ref
+          .read(foodRepositoryProvider)
+          .fetchCategories();
+      if (!mounted) return;
+      setState(() {
+        _categories = categories;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _loadFailed = true;
+      });
+    }
+  }
+
+  void _toggle(String aisleId, String categoryId) {
+    setState(() {
+      final isCurrentlySelected = (_selected[aisleId] ?? const <String>{})
+          .contains(categoryId);
+
+      for (final entry in _selected.entries) {
+        entry.value.remove(categoryId);
+      }
+
+      if (!isCurrentlySelected) {
+        (_selected[aisleId] ??= <String>{}).add(categoryId);
+      }
+    });
+  }
+
+  Future<void> _save() async {
+    if (_submitting) return;
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final mapping = <String, List<String>>{
+      for (final entry in _selected.entries)
+        if (entry.value.isNotEmpty)
+          entry.key: entry.value.toList(growable: false),
+    };
+
+    setState(() => _submitting = true);
+    final succeeded = await ref
+        .read(shoppingStoresControllerProvider.notifier)
+        .updateStore(
+          widget.store.id,
+          StoreUpdate(
+            name: widget.store.name,
+            description: widget.store.description,
+            address: widget.store.address,
+            color: widget.store.color,
+            aisles: _aisles,
+            aisleCategoryMap: mapping,
+          ),
+        );
+
+    if (!mounted) return;
+    if (succeeded) {
+      navigator.pop();
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.shoppingMappingSaved)),
+      );
+      return;
+    }
+
+    setState(() => _submitting = false);
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.shoppingMappingSaveFailed)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final canSave =
+        !(_submitting || _loading || _loadFailed || _aisles.isEmpty);
+
+    return GlassFooterSheet(
+      maxWidth: 760,
+      title: l10n.shoppingAisleMappingTitle,
+      subtitle: l10n.shoppingAisleMappingDescription,
+      closeLabel: l10n.shoppingDismiss,
+      onClose: _submitting ? null : () => Navigator.of(context).pop(),
+      busy: _submitting,
+      body: _buildContent(context),
+      footer: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final compact = constraints.maxWidth < 420;
+            final cancel = HButton.glass(
+              full: true,
+              label: l10n.shoppingCancel,
+              onPressed: _submitting ? null : () => Navigator.of(context).pop(),
+            );
+            final save = HButton(
+              full: true,
+              label: l10n.shoppingSaveMapping,
+              onPressed: canSave ? _save : null,
+            );
+
+            if (compact) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  save,
+                  const SizedBox(height: HoomiSpacing.sm),
+                  cancel,
+                ],
+              );
+            }
+
+            return Row(
+              children: [
+                Expanded(child: cancel),
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(child: save),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
+    final g = context.glass;
+    final l10n = AppLocalizations.of(context)!;
+
+    if (_loading) {
+      return const LoadingView();
+    }
+
+    if (_loadFailed) {
+      return ErrorView(
+        message: l10n.shoppingAisleMappingLoadFailed,
+        onRetry: _loadCategories,
+        retryLabel: l10n.shoppingRetry,
+      );
+    }
+
+    if (_aisles.isEmpty) {
+      return EmptyStateView(
+        icon: Icons.location_on_outlined,
+        title: l10n.shoppingNoAislesToMap,
+      );
+    }
+
+    if (_categories.isEmpty) {
+      return EmptyStateView(
+        icon: Icons.category_outlined,
+        title: l10n.shoppingAisleCategoryMapEmpty,
+      );
+    }
+
+    return ListView.separated(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      itemCount: _aisles.length,
+      separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.md),
+      itemBuilder: (context, index) {
+        final aisle = _aisles[index];
+        final aisleId = aisle.id!;
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: g.field,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: g.hair),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(HoomiSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  aisle.name,
+                  style: hText(context, 16, weight: FontWeight.w800),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                Wrap(
+                  spacing: HoomiSpacing.xs,
+                  runSpacing: HoomiSpacing.xs,
+                  children: [
+                    for (final category in _categories)
+                      HChip(
+                        label: category.name,
+                        selected: (_selected[aisleId] ?? const <String>{})
+                            .contains(category.id),
+                        onTap: _submitting
+                            ? null
+                            : () => _toggle(aisleId, category.id),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

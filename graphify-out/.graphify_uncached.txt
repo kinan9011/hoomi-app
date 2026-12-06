@@ -1,0 +1,16 @@
+.planning/PROJECT.md
+.planning/REQUIREMENTS.md
+.planning/STATE.md
+.planning/ROADMAP.md
+.planning/MILESTONES.md
+.planning/v3.0-MILESTONE-AUDIT.md
+.planning/research/STACK.md
+.planning/research/PITFALLS.md
+.planning/research/FEATURES.md
+.planning/research/ARCHITECTURE.md
+.planning/research/SUMMARY.md
+.planning/milestones/v3.0-ROADMAP.md
+.planning/milestones/v1.0-MILESTONE-AUDIT.md
+.planning/milestones/v1.0-ROADMAP.md
+.planning/milestones/v1.0-REQUIREMENTS.md
+.planning/milestones/v3.0-REQUIREMENTS.md

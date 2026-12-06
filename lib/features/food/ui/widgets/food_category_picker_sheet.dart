@@ -1,0 +1,163 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/one_ui.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../data/food_categories_controller.dart';
+import 'food_picker_surface.dart';
+
+class FoodCategoryPickerSheet extends ConsumerStatefulWidget {
+  const FoodCategoryPickerSheet({
+    super.key,
+    required this.selectedCategoryId,
+    required this.onSelected,
+    this.showDragHandle = true,
+  });
+
+  final String? selectedCategoryId;
+  final ValueChanged<String?> onSelected;
+  final bool showDragHandle;
+
+  /// Opens the picker as a dialog (wide) or bottom sheet (phone).
+  static Future<void> show(
+    BuildContext context, {
+    required String? selectedCategoryId,
+    required ValueChanged<String?> onSelected,
+  }) {
+    return showFoodPickerSurface<void>(
+      context: context,
+      builder: (_, showDragHandle) => FoodCategoryPickerSheet(
+        selectedCategoryId: selectedCategoryId,
+        showDragHandle: showDragHandle,
+        onSelected: onSelected,
+      ),
+    );
+  }
+
+  @override
+  ConsumerState<FoodCategoryPickerSheet> createState() =>
+      _FoodCategoryPickerSheetState();
+}
+
+class _FoodCategoryPickerSheetState
+    extends ConsumerState<FoodCategoryPickerSheet> {
+  final _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+    final categories = ref.watch(foodCategoriesControllerProvider).categories;
+    final normalizedQuery = _query.trim().toLowerCase();
+    final filtered = normalizedQuery.isEmpty
+        ? categories
+        : categories
+              .where(
+                (category) =>
+                    category.name.toLowerCase().contains(normalizedQuery) ||
+                    category.description.toLowerCase().contains(
+                      normalizedQuery,
+                    ),
+              )
+              .toList(growable: false);
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          HoomiSpacing.md,
+          HoomiSpacing.sm,
+          HoomiSpacing.md,
+          HoomiSpacing.md,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FoodPickerHeader(
+              title: l10n.foodFilterCategory,
+              showDragHandle: widget.showDragHandle,
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextField(
+              controller: _searchController,
+              autofocus: !widget.showDragHandle,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: l10n.foodCategoriesSearchHint,
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _query.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: l10n.foodCategoriesClearSearch,
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() => _query = '');
+                        },
+                        icon: const Icon(Icons.close),
+                      ),
+              ),
+              onChanged: (value) => setState(() => _query = value),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Expanded(
+              child: ListView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                children: [
+                  HoomiOneUiSelectionOption(
+                    title: l10n.foodCategoryNone,
+                    icon: Icons.block_outlined,
+                    selected: widget.selectedCategoryId == null,
+                    onTap: () => _select(null),
+                  ),
+                  Divider(height: 1, color: colors.hairlineSoft),
+                  if (filtered.isEmpty && normalizedQuery.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(HoomiSpacing.lg),
+                      child: Text(
+                        l10n.foodCategoriesNoResults(_query.trim()),
+                        textAlign: TextAlign.center,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colors.inkSoft,
+                        ),
+                      ),
+                    )
+                  else
+                    for (var index = 0; index < filtered.length; index++) ...[
+                      if (index > 0)
+                        Divider(height: 1, color: colors.hairlineSoft),
+                      HoomiOneUiSelectionOption(
+                        title: filtered[index].name,
+                        subtitle: filtered[index].description.isEmpty
+                            ? null
+                            : filtered[index].description,
+                        icon: Icons.category_outlined,
+                        selected:
+                            widget.selectedCategoryId == filtered[index].id,
+                        onTap: () => _select(filtered[index].id),
+                      ),
+                    ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _select(String? id) {
+    widget.onSelected(id);
+    Navigator.of(context).pop();
+  }
+}
